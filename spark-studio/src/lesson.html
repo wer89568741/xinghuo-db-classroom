@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data:; worker-src blob:; connect-src 'none';">
+<title>工单 04 · 商城上线前｜星火数科</title>
+<style>/*STYLE*/</style>
+</head>
+<body data-page="office">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="spark" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#086253"/><path d="M8 30C13 23 15 18 16 8C17 18 21 21 31 22C22 23 19 26 17 34C16 27 13 26 8 30Z" fill="white"/><path d="M28 5Q29 11 35 12Q29 13 28 19Q27 13 21 12Q27 11 28 5Z" fill="#ffbe56"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h11m4 0h3"/><circle cx="11" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 20h18M5 20V4h10v16m0-12h4v12M8.5 8h3m-3 4h3m-3 4h3"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h5"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 2 8"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 5v12H9l-6 4V5zM7 9h10m-10 4h7"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></symbol>
+<symbol id="leaf" viewBox="0 0 30 30"><path d="M15 11C11 9 3 9 3 18c0 6 6 10 12 10s12-4 12-10c0-9-8-9-12-7" fill="#f8972b"/><path d="M14 12C13 6 18 1 28 2c-2 7-8 9-14 10M14 12Q4 12 3 4q10-1 11 8" fill="#287356"/></symbol>
+</defs></svg>
+<header>
+ <div class="brand"><svg><use href="#spark"/></svg>星火数科<span>研发一组</span></div>
+ <nav aria-label="场景">
+ <button id="back"><svg><use href="#home"/></svg>办公室</button>
+ <button id="desk"><svg><use href="#monitor"/></svg>SQL 工位</button>
+ <button id="review"><svg><use href="#file"/></svg>复盘</button>
+ </nav>
+ <div class="tools"><button id="teacher" title="教师控制（Ctrl + Shift + D）"><svg><use href="#gear"/></svg><span>教师控制</span></button><button id="fullscreen" aria-label="切换全屏" title="切换全屏"><svg><use href="#full"/></svg></button></div>
+</header>
+<main id="office">
+ <div class="scene"></div>
+ <button class="beacon" id="hotspot" aria-label="进入实习生工位"><svg><use href="#monitor"/></svg>我的工位</button>
+ <section class="dialogue">
+  <div class="who">老周<span>产品经理</span></div>
+  <div class="topic"><strong>工单 04</strong><span>湘农鲜达 · 商城上线前</span></div>
+  <div class="say"><h1 id="quote">页面已经不让人填负数了，数据库还要再检查一次吗？</h1>
+  <button id="enter" class="primary">去工位验证<svg><use href="#arrow"/></svg></button></div>
+ </section>
+</main>
+<main id="lab" hidden>
+ <div class="intro">
+  <div><div class="caption">工单 04<span>·</span>数据完整性</div><h1 id="question"></h1></div>
+  <div id="switch"><button id="stock">库存检查</button><button id="order">订单归属</button></div>
+ </div>
+ <div class="grid">
+  <section class="editor">
+   <div class="bar"><b><svg><use href="#db"/></svg>Spark SQL Studio</b><button id="reset" title="重置本实验"><svg><use href="#undo"/></svg>重置</button></div>
+   <div class="picker"><span id="pickTitle"></span><div id="presets"></div></div>
+   <div class="editorBox">
+    <pre id="lines" aria-hidden="true"></pre>
+    <div class="code"><pre id="syntax" aria-hidden="true"></pre><textarea id="sql" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" aria-label="课堂 SQL 编辑区" maxlength="1500"></textarea></div>
+   </div>
+   <div class="predict"><div>全班预测<span>哪边能写入？</span></div><div id="choices"><button>两边都能</button><button>仅左边</button><button>两边都不能</button></div></div>
+   <div class="execution"><button id="run"><span>▶</span> 同时执行两组</button><span>Ctrl + Enter</span><small id="engine">本地沙盒</small></div>
+  </section>
+  <section class="preview">
+   <div class="bar"><b><svg class="fruit"><use href="#leaf"/></svg>湘农鲜达</b><span>商城预览</span></div>
+   <div class="goods"><div class="thumb"><svg class="fruit"><use href="#leaf"/></svg><svg class="package"><use href="#file"/></svg></div>
+    <div><h2 id="product"></h2><p id="baseline"></p></div><button id="evidence">查数据</button>
+   </div>
+   <div class="pair">
+    <article id="raw"><h3 id="rawTitle"></h3><div><b id="rawValue"></b><span class="unit"></span></div><strong id="rawStatus">等待执行</strong></article>
+    <article id="checked"><h3 id="checkedTitle"></h3><div><b id="checkedValue"></b><span class="unit"></span></div><strong id="checkedStatus">等待执行</strong></article>
+   </div>
+   <p id="response" role="status" aria-live="polite"></p>
+  </section>
+ </div>
+ <div class="bottom"><button id="hint"><svg><use href="#chat"/></svg>陆沉的提示</button><p>每次都从相同的初始数据运行 <span>·</span> SQLite 离线实算</p><button id="next" class="primary"></button></div>
+</main>
+<dialog id="panel" aria-labelledby="heading"><div class="panelHead"><h2 id="heading"></h2><button id="dismiss" aria-label="关闭">×</button></div><div id="panelBody"></div></dialog>
+<script id="workerSource" type="text/plain">__WORKER__</script>
+<script>/*SCRIPT*/</script>
+</body></html>
