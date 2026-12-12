@@ -1,0 +1,13 @@
+# 保留迁移原稿和旧原型的字节。新协作材料使用 UTF-8 和 LF。
+/archive/** -text
+/docs/** -text
+/README.md text eol=lf
+/AGENTS.md text eol=lf
+/ai/** text eol=lf
+/work/** text eol=lf
+/tools/*.py text eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.wasm binary
+/archive/spark-studio/vendor/sql-wasm-inline.js -diff

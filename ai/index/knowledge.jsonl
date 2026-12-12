@@ -1,0 +1,175 @@
+{"id":"K001","name":"课程目标与考核构成","section":"1.1","topic":"课程定位、考核方式与学习方法","ticket":"01","section_sessions":[1],"suggested_prerequisite":null,"card_state":"未匹配","card_name":null}
+{"id":"K002","name":"SQL Server 与 SSMS 安装","section":"1.2","topic":"环境准备：SQL Server 与 SSMS 安装","ticket":"01","section_sessions":[1],"suggested_prerequisite":"课程目标与考核构成","card_state":"未匹配","card_name":null}
+{"id":"K003","name":"数据","section":"2.1","topic":"数据管理技术的发展","ticket":"01","section_sessions":[2],"suggested_prerequisite":null,"card_state":"未匹配","card_name":null}
+{"id":"K004","name":"数据库","section":"2.1","topic":"数据管理技术的发展","ticket":"01","section_sessions":[2],"suggested_prerequisite":"数据","card_state":"未匹配","card_name":null}
+{"id":"K005","name":"数据库管理系统的定义","section":"2.1","topic":"数据管理技术的发展","ticket":"01","section_sessions":[2],"suggested_prerequisite":"数据库","card_state":"未发布草稿","card_name":"01_数据库管理系统的定义_未发布草稿.md"}
+{"id":"K006","name":"数据库系统的定义","section":"2.1","topic":"数据管理技术的发展","ticket":"01","section_sessions":[2],"suggested_prerequisite":"数据库管理系统的定义","card_state":"未发布草稿","card_name":"02_数据库系统的定义_未发布草稿.md"}
+{"id":"K007","name":"数据库系统的组成","section":"2.2","topic":"数据库系统","ticket":"01","section_sessions":[2],"suggested_prerequisite":"数据库系统的定义","card_state":"未发布草稿","card_name":"03_数据库系统的组成_未发布草稿.md"}
+{"id":"K008","name":"数据库管理员","section":"2.2","topic":"数据库系统","ticket":"01","section_sessions":[2],"suggested_prerequisite":"数据库系统的定义","card_state":"未发布草稿","card_name":"04_数据库管理员_未发布草稿.md"}
+{"id":"K009","name":"DBMS的功能","section":"2.3","topic":"数据库管理系统","ticket":"01","section_sessions":[2],"suggested_prerequisite":"数据库管理系统的定义","card_state":"未发布草稿","card_name":"05_DBMS的功能_未发布草稿.md"}
+{"id":"K010","name":"数据模型三要素","section":"2.4","topic":"数据描述与数据模型","ticket":"01","section_sessions":[3],"suggested_prerequisite":"数据库系统的定义","card_state":"未发布草稿","card_name":"06_数据模型三要素_未发布草稿.md"}
+{"id":"K011","name":"概念模型","section":"2.4","topic":"数据描述与数据模型","ticket":"01","section_sessions":[3],"suggested_prerequisite":"数据模型三要素","card_state":"未发布草稿","card_name":"07_概念模型_未发布草稿.md"}
+{"id":"K012","name":"逻辑模型的定义","section":"2.4","topic":"数据描述与数据模型","ticket":"01","section_sessions":[3],"suggested_prerequisite":"概念模型","card_state":"未发布草稿","card_name":"08_逻辑模型的定义_未发布草稿.md"}
+{"id":"K013","name":"物理模型","section":"2.4","topic":"数据描述与数据模型","ticket":"01","section_sessions":[3],"suggested_prerequisite":"逻辑模型的定义","card_state":"未发布草稿","card_name":"09_物理模型_未发布草稿.md"}
+{"id":"K014","name":"实体与属性","section":"2.5","topic":"概念模型与E-R图","ticket":"01","section_sessions":[3],"suggested_prerequisite":"概念模型","card_state":"未发布草稿","card_name":"10_实体与属性_未发布草稿.md"}
+{"id":"K015","name":"联系类型","section":"2.5","topic":"概念模型与E-R图","ticket":"01","section_sessions":[3],"suggested_prerequisite":"实体与属性","card_state":"未发布草稿","card_name":"11_联系类型_未发布草稿.md"}
+{"id":"K016","name":"E-R图","section":"2.5","topic":"概念模型与E-R图","ticket":"01","section_sessions":[3],"suggested_prerequisite":"联系类型","card_state":"未发布草稿","card_name":"12_E-R图_未发布草稿.md"}
+{"id":"K017","name":"层次与网状模型","section":"2.6","topic":"逻辑模型","ticket":"01","section_sessions":[3],"suggested_prerequisite":"逻辑模型的定义","card_state":"建设保存","card_name":"01_层次与网状模型_建设保存.md"}
+{"id":"K018","name":"关系模型的定义","section":"2.6","topic":"逻辑模型","ticket":"01","section_sessions":[3],"suggested_prerequisite":"逻辑模型的定义","card_state":"建设保存","card_name":"02_关系模型的定义_建设保存.md"}
+{"id":"K019","name":"关系模型的基本术语","section":"2.7","topic":"关系模型","ticket":"01","section_sessions":[3],"suggested_prerequisite":"关系模型的定义","card_state":"建设保存","card_name":"03_关系模型的基本术语_建设保存.md"}
+{"id":"K020","name":"候选码与主码","section":"2.7","topic":"关系模型","ticket":"01","section_sessions":[3],"suggested_prerequisite":"关系模型的基本术语","card_state":"建设保存","card_name":"04_候选码与主码_建设保存.md"}
+{"id":"K021","name":"外码","section":"2.7","topic":"关系模型","ticket":"01","section_sessions":[3],"suggested_prerequisite":"候选码与主码","card_state":"建设保存","card_name":"05_外码_建设保存.md"}
+{"id":"K022","name":"实体完整性","section":"2.7","topic":"关系模型","ticket":"01","section_sessions":[3],"suggested_prerequisite":"候选码与主码","card_state":"建设保存","card_name":"06_实体完整性_建设保存.md"}
+{"id":"K023","name":"参照完整性","section":"2.7","topic":"关系模型","ticket":"01","section_sessions":[3],"suggested_prerequisite":"外码","card_state":"建设保存","card_name":"07_参照完整性_建设保存.md"}
+{"id":"K024","name":"用户定义完整性","section":"2.7","topic":"关系模型","ticket":"01","section_sessions":[3],"suggested_prerequisite":"实体完整性","card_state":"建设保存","card_name":"08_用户定义完整性_建设保存.md"}
+{"id":"K025","name":"存储结构与存取方法","section":"2.8","topic":"数据库设计步骤与物理设计","ticket":"01","section_sessions":[5],"suggested_prerequisite":"物理模型","card_state":"建设保存","card_name":"09_存储结构与存取方法_建设保存.md"}
+{"id":"K026","name":"并运算","section":"3.1","topic":"关系代数的五种基本操作","ticket":"02","section_sessions":[6],"suggested_prerequisite":"关系模型的基本术语","card_state":"建设保存","card_name":"10_并运算_建设保存.md"}
+{"id":"K027","name":"差运算","section":"3.1","topic":"关系代数的五种基本操作","ticket":"02","section_sessions":[6],"suggested_prerequisite":"并运算","card_state":"建设保存","card_name":"11_差运算_建设保存.md"}
+{"id":"K028","name":"交运算","section":"3.1","topic":"关系代数的五种基本操作","ticket":"02","section_sessions":[6],"suggested_prerequisite":"差运算","card_state":"建设保存","card_name":"12_交运算_建设保存.md"}
+{"id":"K029","name":"笛卡尔积","section":"3.1","topic":"关系代数的五种基本操作","ticket":"02","section_sessions":[6],"suggested_prerequisite":"交运算","card_state":"建设保存","card_name":"13_笛卡尔积_建设保存.md"}
+{"id":"K030","name":"投影","section":"3.1","topic":"关系代数的五种基本操作","ticket":"02","section_sessions":[6],"suggested_prerequisite":"关系模型的基本术语","card_state":"建设保存","card_name":"14_投影_建设保存.md"}
+{"id":"K031","name":"选择","section":"3.1","topic":"关系代数的五种基本操作","ticket":"02","section_sessions":[6],"suggested_prerequisite":"关系模型的基本术语","card_state":"建设保存","card_name":"15_选择_建设保存.md"}
+{"id":"K032","name":"连接","section":"3.2","topic":"关系代数的组合操作","ticket":"02","section_sessions":[6],"suggested_prerequisite":"笛卡尔积","card_state":"建设保存","card_name":"01_连接_建设保存.md"}
+{"id":"K033","name":"自然连接","section":"3.2","topic":"关系代数的组合操作","ticket":"02","section_sessions":[6],"suggested_prerequisite":"连接","card_state":"建设保存","card_name":"02_自然连接_建设保存.md"}
+{"id":"K034","name":"除运算","section":"3.2","topic":"关系代数的组合操作","ticket":"02","section_sessions":[6],"suggested_prerequisite":"投影","card_state":"建设保存","card_name":"03_除运算_建设保存.md"}
+{"id":"K035","name":"外连接","section":"3.3","topic":"扩充的关系代数操作","ticket":"02","section_sessions":[6],"suggested_prerequisite":"自然连接","card_state":"建设保存","card_name":"04_外连接_建设保存.md"}
+{"id":"K036","name":"元组关系演算","section":"3.4","topic":"关系演算","ticket":"02","section_sessions":[7],"suggested_prerequisite":"除运算","card_state":"建设保存","card_name":"05_元组关系演算_建设保存.md"}
+{"id":"K037","name":"域关系演算","section":"3.4","topic":"关系演算","ticket":"02","section_sessions":[7],"suggested_prerequisite":"元组关系演算","card_state":"建设保存","card_name":"06_域关系演算_建设保存.md"}
+{"id":"K038","name":"关系运算的安全性","section":"3.5","topic":"关系运算的安全性与等价性","ticket":"02","section_sessions":[7],"suggested_prerequisite":"元组关系演算","card_state":"建设保存","card_name":"07_关系运算的安全性_建设保存.md"}
+{"id":"K039","name":"关系代数的等价变换","section":"3.5","topic":"关系运算的安全性与等价性","ticket":"02","section_sessions":[7],"suggested_prerequisite":"关系运算的安全性","card_state":"建设保存","card_name":"08_关系代数的等价变换_建设保存.md"}
+{"id":"K040","name":"数据冗余","section":"4.1","topic":"关系模式的设计问题","ticket":"03","section_sessions":[11],"suggested_prerequisite":"关系模型的基本术语","card_state":"未发布草稿","card_name":"01_数据冗余_未发布草稿.md"}
+{"id":"K041","name":"插入异常","section":"4.1","topic":"关系模式的设计问题","ticket":"03","section_sessions":[11],"suggested_prerequisite":"数据冗余","card_state":"未发布草稿","card_name":"02_插入异常_未发布草稿.md"}
+{"id":"K042","name":"删除异常","section":"4.1","topic":"关系模式的设计问题","ticket":"03","section_sessions":[11],"suggested_prerequisite":"数据冗余","card_state":"未发布草稿","card_name":"03_删除异常_未发布草稿.md"}
+{"id":"K043","name":"更新异常","section":"4.1","topic":"关系模式的设计问题","ticket":"03","section_sessions":[11],"suggested_prerequisite":"数据冗余","card_state":"未发布草稿","card_name":"04_更新异常_未发布草稿.md"}
+{"id":"K044","name":"函数依赖的定义","section":"4.2","topic":"函数依赖","ticket":"03","section_sessions":[11],"suggested_prerequisite":"候选码与主码","card_state":"未发布草稿","card_name":"05_函数依赖的定义_未发布草稿.md"}
+{"id":"K045","name":"完全函数依赖","section":"4.2","topic":"函数依赖","ticket":"03","section_sessions":[11],"suggested_prerequisite":"函数依赖的定义","card_state":"未发布草稿","card_name":"06_完全函数依赖_未发布草稿.md"}
+{"id":"K046","name":"部分函数依赖","section":"4.2","topic":"函数依赖","ticket":"03","section_sessions":[11],"suggested_prerequisite":"完全函数依赖","card_state":"未发布草稿","card_name":"07_部分函数依赖_未发布草稿.md"}
+{"id":"K047","name":"传递函数依赖","section":"4.2","topic":"函数依赖","ticket":"03","section_sessions":[11],"suggested_prerequisite":"部分函数依赖","card_state":"未发布草稿","card_name":"08_传递函数依赖_未发布草稿.md"}
+{"id":"K048","name":"Armstrong公理","section":"4.2","topic":"函数依赖","ticket":"03","section_sessions":[11],"suggested_prerequisite":"函数依赖的定义","card_state":"未发布草稿","card_name":"09_Armstrong公理_未发布草稿.md"}
+{"id":"K049","name":"属性闭包","section":"4.2","topic":"函数依赖","ticket":"03","section_sessions":[11],"suggested_prerequisite":"Armstrong公理","card_state":"未发布草稿","card_name":"10_属性闭包_未发布草稿.md"}
+{"id":"K050","name":"函数依赖集的最小化","section":"4.2","topic":"函数依赖","ticket":"03","section_sessions":[11],"suggested_prerequisite":"属性闭包","card_state":"未发布草稿","card_name":"11_函数依赖集的最小化_未发布草稿.md"}
+{"id":"K051","name":"候选码求解","section":"4.2","topic":"函数依赖","ticket":"03","section_sessions":[11],"suggested_prerequisite":"属性闭包","card_state":"未发布草稿","card_name":"12_候选码求解_未发布草稿.md"}
+{"id":"K052","name":"第一范式","section":"4.3","topic":"关系模式的范式","ticket":"03","section_sessions":[13],"suggested_prerequisite":"函数依赖的定义","card_state":"未发布草稿","card_name":"13_第一范式_未发布草稿.md"}
+{"id":"K053","name":"第二范式","section":"4.3","topic":"关系模式的范式","ticket":"03","section_sessions":[13],"suggested_prerequisite":"第一范式","card_state":"建设保存","card_name":"09_第二范式_建设保存.md"}
+{"id":"K054","name":"第三范式","section":"4.3","topic":"关系模式的范式","ticket":"03","section_sessions":[13],"suggested_prerequisite":"第二范式","card_state":"建设保存","card_name":"10_第三范式_建设保存.md"}
+{"id":"K055","name":"BCNF","section":"4.3","topic":"关系模式的范式","ticket":"03","section_sessions":[13],"suggested_prerequisite":"第三范式","card_state":"建设保存","card_name":"11_BCNF_建设保存.md"}
+{"id":"K056","name":"范式判断流程","section":"4.3","topic":"关系模式的范式","ticket":"03","section_sessions":[13],"suggested_prerequisite":"第三范式","card_state":"建设保存","card_name":"12_范式判断流程_建设保存.md"}
+{"id":"K057","name":"无损连接","section":"4.4","topic":"关系模式的分解","ticket":"03","section_sessions":[14],"suggested_prerequisite":"第三范式","card_state":"建设保存","card_name":"13_无损连接_建设保存.md"}
+{"id":"K058","name":"保持函数依赖","section":"4.4","topic":"关系模式的分解","ticket":"03","section_sessions":[14],"suggested_prerequisite":"无损连接","card_state":"建设保存","card_name":"14_保持函数依赖_建设保存.md"}
+{"id":"K059","name":"3NF分解算法","section":"4.4","topic":"关系模式的分解","ticket":"03","section_sessions":[14],"suggested_prerequisite":"保持函数依赖","card_state":"建设保存","card_name":"15_3NF分解算法_建设保存.md"}
+{"id":"K060","name":"SQL Server版本","section":"5.1","topic":"SQL Server概述","ticket":"04","section_sessions":[8],"suggested_prerequisite":null,"card_state":"未匹配","card_name":null}
+{"id":"K061","name":"SQL Server服务与组件","section":"5.1","topic":"SQL Server概述","ticket":"04","section_sessions":[8],"suggested_prerequisite":"SQL Server版本","card_state":"未匹配","card_name":null}
+{"id":"K062","name":"实例","section":"5.1","topic":"SQL Server概述","ticket":"04","section_sessions":[8],"suggested_prerequisite":"SQL Server服务与组件","card_state":"建设保存","card_name":"01_实例_建设保存.md"}
+{"id":"K063","name":"身份验证模式选择","section":"5.1","topic":"SQL Server概述","ticket":"04","section_sessions":[8],"suggested_prerequisite":"实例","card_state":"建设保存","card_name":"02_身份验证模式选择_建设保存.md"}
+{"id":"K064","name":"配置管理器","section":"5.1","topic":"SQL Server概述","ticket":"04","section_sessions":[8],"suggested_prerequisite":"实例","card_state":"建设保存","card_name":"03_配置管理器_建设保存.md"}
+{"id":"K065","name":"SSMS对象资源管理器","section":"5.1","topic":"SQL Server概述","ticket":"04","section_sessions":[8],"suggested_prerequisite":"配置管理器","card_state":"建设保存","card_name":"04_SSMS对象资源管理器_建设保存.md"}
+{"id":"K066","name":"查询编辑器","section":"5.1","topic":"SQL Server概述","ticket":"04","section_sessions":[8],"suggested_prerequisite":"SSMS对象资源管理器","card_state":"建设保存","card_name":"05_查询编辑器_建设保存.md"}
+{"id":"K067","name":"数据库引擎优化顾问","section":"5.1","topic":"SQL Server概述","ticket":"04","section_sessions":[8],"suggested_prerequisite":"查询编辑器","card_state":"未匹配","card_name":null}
+{"id":"K068","name":"数据文件与日志文件","section":"5.2","topic":"创建和管理数据库","ticket":"04","section_sessions":[9],"suggested_prerequisite":"数据库","card_state":"建设保存","card_name":"06_数据文件与日志文件_建设保存.md"}
+{"id":"K069","name":"文件组","section":"5.2","topic":"创建和管理数据库","ticket":"04","section_sessions":[9],"suggested_prerequisite":"数据文件与日志文件","card_state":"建设保存","card_name":"07_文件组_建设保存.md"}
+{"id":"K070","name":"系统数据库","section":"5.2","topic":"创建和管理数据库","ticket":"04","section_sessions":[9],"suggested_prerequisite":"数据文件与日志文件","card_state":"未匹配","card_name":null}
+{"id":"K071","name":"CREATE DATABASE","section":"5.2","topic":"创建和管理数据库","ticket":"04","section_sessions":[9],"suggested_prerequisite":"数据文件与日志文件","card_state":"建设保存","card_name":"08_CREATE DATABASE_建设保存.md"}
+{"id":"K072","name":"ALTER DATABASE","section":"5.2","topic":"创建和管理数据库","ticket":"04","section_sessions":[9],"suggested_prerequisite":"CREATE DATABASE","card_state":"建设保存","card_name":"09_ALTER DATABASE_建设保存.md"}
+{"id":"K073","name":"DROP DATABASE","section":"5.2","topic":"创建和管理数据库","ticket":"04","section_sessions":[9],"suggested_prerequisite":"ALTER DATABASE","card_state":"建设保存","card_name":"10_DROP DATABASE_建设保存.md"}
+{"id":"K074","name":"列定义与数据类型","section":"5.3","topic":"创建和管理表","ticket":"04","section_sessions":[9],"suggested_prerequisite":"CREATE DATABASE","card_state":"建设保存","card_name":"11_列定义与数据类型_建设保存.md"}
+{"id":"K075","name":"计算列","section":"5.3","topic":"创建和管理表","ticket":"04","section_sessions":[9],"suggested_prerequisite":"列定义与数据类型","card_state":"建设保存","card_name":"12_计算列_建设保存.md"}
+{"id":"K076","name":"ALTER TABLE","section":"5.3","topic":"创建和管理表","ticket":"04","section_sessions":[9],"suggested_prerequisite":"列定义与数据类型","card_state":"建设保存","card_name":"13_ALTER TABLE_建设保存.md"}
+{"id":"K077","name":"DROP TABLE","section":"5.3","topic":"创建和管理表","ticket":"04","section_sessions":[9],"suggested_prerequisite":"ALTER TABLE","card_state":"建设保存","card_name":"14_DROP TABLE_建设保存.md"}
+{"id":"K078","name":"INSERT语句","section":"5.4","topic":"表的数据操作","ticket":"05","section_sessions":[9,12],"suggested_prerequisite":"列定义与数据类型","card_state":"建设保存","card_name":"15_INSERT语句_建设保存.md"}
+{"id":"K079","name":"UPDATE语句","section":"5.4","topic":"表的数据操作","ticket":"05","section_sessions":[9,12],"suggested_prerequisite":"INSERT语句","card_state":"建设保存","card_name":"16_UPDATE语句_建设保存.md"}
+{"id":"K080","name":"DELETE语句","section":"5.4","topic":"表的数据操作","ticket":"05","section_sessions":[9,12],"suggested_prerequisite":"UPDATE语句","card_state":"建设保存","card_name":"17_DELETE语句_建设保存.md"}
+{"id":"K081","name":"SELECT基本结构","section":"5.5","topic":"简单查询","ticket":"05","section_sessions":[15],"suggested_prerequisite":"列定义与数据类型","card_state":"建设保存","card_name":"18_SELECT基本结构_建设保存.md"}
+{"id":"K082","name":"列别名与计算列","section":"5.5","topic":"简单查询","ticket":"05","section_sessions":[15],"suggested_prerequisite":"SELECT基本结构","card_state":"建设保存","card_name":"19_列别名与计算列_建设保存.md"}
+{"id":"K083","name":"WHERE条件筛选","section":"5.5","topic":"简单查询","ticket":"05","section_sessions":[15],"suggested_prerequisite":"SELECT基本结构","card_state":"建设保存","card_name":"20_WHERE条件筛选_建设保存.md"}
+{"id":"K084","name":"DISTINCT去重","section":"5.5","topic":"简单查询","ticket":"05","section_sessions":[15],"suggested_prerequisite":"WHERE条件筛选","card_state":"建设保存","card_name":"21_DISTINCT去重_建设保存.md"}
+{"id":"K085","name":"ORDER BY排序","section":"5.5","topic":"简单查询","ticket":"05","section_sessions":[15],"suggested_prerequisite":"SELECT基本结构","card_state":"建设保存","card_name":"22_ORDER BY排序_建设保存.md"}
+{"id":"K086","name":"聚合函数","section":"5.5","topic":"简单查询","ticket":"05","section_sessions":[15],"suggested_prerequisite":"SELECT基本结构","card_state":"建设保存","card_name":"23_聚合函数_建设保存.md"}
+{"id":"K087","name":"GROUP BY分组","section":"5.5","topic":"简单查询","ticket":"05","section_sessions":[15],"suggested_prerequisite":"聚合函数","card_state":"建设保存","card_name":"24_GROUP BY分组_建设保存.md"}
+{"id":"K088","name":"HAVING筛选","section":"5.5","topic":"简单查询","ticket":"05","section_sessions":[15],"suggested_prerequisite":"GROUP BY分组","card_state":"建设保存","card_name":"25_HAVING筛选_建设保存.md"}
+{"id":"K089","name":"内连接","section":"5.6","topic":"高级查询","ticket":"06","section_sessions":[15],"suggested_prerequisite":"SELECT基本结构","card_state":"建设保存","card_name":"26_内连接_建设保存.md"}
+{"id":"K090","name":"左外连接","section":"5.6","topic":"高级查询","ticket":"06","section_sessions":[15],"suggested_prerequisite":"内连接","card_state":"建设保存","card_name":"27_左外连接_建设保存.md"}
+{"id":"K091","name":"右外连接","section":"5.6","topic":"高级查询","ticket":"06","section_sessions":[15],"suggested_prerequisite":"左外连接","card_state":"建设保存","card_name":"28_右外连接_建设保存.md"}
+{"id":"K092","name":"自连接","section":"5.6","topic":"高级查询","ticket":"06","section_sessions":[15],"suggested_prerequisite":"内连接","card_state":"建设保存","card_name":"29_自连接_建设保存.md"}
+{"id":"K093","name":"IN子查询","section":"5.6","topic":"高级查询","ticket":"06","section_sessions":[15],"suggested_prerequisite":"内连接","card_state":"建设保存","card_name":"30_IN子查询_建设保存.md"}
+{"id":"K094","name":"EXISTS子查询","section":"5.6","topic":"高级查询","ticket":"06","section_sessions":[15],"suggested_prerequisite":"IN子查询","card_state":"建设保存","card_name":"31_EXISTS子查询_建设保存.md"}
+{"id":"K095","name":"比较运算符子查询","section":"5.6","topic":"高级查询","ticket":"06","section_sessions":[15],"suggested_prerequisite":"IN子查询","card_state":"建设保存","card_name":"32_比较运算符子查询_建设保存.md"}
+{"id":"K096","name":"相关子查询","section":"5.6","topic":"高级查询","ticket":"06","section_sessions":[15],"suggested_prerequisite":"EXISTS子查询","card_state":"建设保存","card_name":"33_相关子查询_建设保存.md"}
+{"id":"K097","name":"UNION并运算","section":"5.6","topic":"高级查询","ticket":"06","section_sessions":[15],"suggested_prerequisite":"SELECT基本结构","card_state":"建设保存","card_name":"34_UNION并运算_建设保存.md"}
+{"id":"K098","name":"TOP限制行数","section":"5.6","topic":"高级查询","ticket":"06","section_sessions":[15],"suggested_prerequisite":"ORDER BY排序","card_state":"建设保存","card_name":"35_TOP限制行数_建设保存.md"}
+{"id":"K099","name":"SELECT INTO生成新表","section":"5.6","topic":"高级查询","ticket":"06","section_sessions":[15],"suggested_prerequisite":"SELECT基本结构","card_state":"建设保存","card_name":"36_SELECT INTO生成新表_建设保存.md"}
+{"id":"K100","name":"视图的概念","section":"5.7","topic":"视图","ticket":"07","section_sessions":[18],"suggested_prerequisite":"SELECT基本结构","card_state":"建设保存","card_name":"37_视图的概念_建设保存.md"}
+{"id":"K101","name":"创建视图","section":"5.7","topic":"视图","ticket":"07","section_sessions":[18],"suggested_prerequisite":"视图的概念","card_state":"建设保存","card_name":"38_创建视图_建设保存.md"}
+{"id":"K102","name":"更新视图的限制","section":"5.7","topic":"视图","ticket":"07","section_sessions":[18],"suggested_prerequisite":"创建视图","card_state":"建设保存","card_name":"39_更新视图的限制_建设保存.md"}
+{"id":"K103","name":"视图的作用","section":"5.7","topic":"视图","ticket":"07","section_sessions":[18],"suggested_prerequisite":"视图的概念","card_state":"建设保存","card_name":"40_视图的作用_建设保存.md"}
+{"id":"K104","name":"索引的概念与分类","section":"5.8","topic":"索引","ticket":"07","section_sessions":[18],"suggested_prerequisite":"视图的作用","card_state":"建设保存","card_name":"41_索引的概念与分类_建设保存.md"}
+{"id":"K105","name":"聚集与非聚集索引","section":"5.8","topic":"索引","ticket":"07","section_sessions":[18],"suggested_prerequisite":"索引的概念与分类","card_state":"建设保存","card_name":"42_聚集与非聚集索引_建设保存.md"}
+{"id":"K106","name":"创建与删除索引","section":"5.8","topic":"索引","ticket":"07","section_sessions":[18],"suggested_prerequisite":"聚集与非聚集索引","card_state":"建设保存","card_name":"43_创建与删除索引_建设保存.md"}
+{"id":"K107","name":"游标的概念与作用","section":"5.9","topic":"游标","ticket":"07","section_sessions":[19],"suggested_prerequisite":"SELECT基本结构","card_state":"建设保存","card_name":"44_游标的概念与作用_建设保存.md"}
+{"id":"K108","name":"游标的使用步骤","section":"5.9","topic":"游标","ticket":"07","section_sessions":[19],"suggested_prerequisite":"游标的概念与作用","card_state":"建设保存","card_name":"45_游标的使用步骤_建设保存.md"}
+{"id":"K109","name":"T-SQL与SQL的区别","section":"6.1","topic":"T-SQL基础","ticket":"08","section_sessions":[20],"suggested_prerequisite":"DBMS的功能","card_state":"建设保存","card_name":"24_T-SQL与SQL的区别_建设保存.md"}
+{"id":"K110","name":"标识符","section":"6.1","topic":"T-SQL基础","ticket":"08","section_sessions":[20],"suggested_prerequisite":"T-SQL与SQL的区别","card_state":"未匹配","card_name":null}
+{"id":"K111","name":"数据类型","section":"6.1","topic":"T-SQL基础","ticket":"08","section_sessions":[20],"suggested_prerequisite":"标识符","card_state":"建设保存","card_name":"25_数据类型_建设保存.md"}
+{"id":"K112","name":"常量","section":"6.1","topic":"T-SQL基础","ticket":"08","section_sessions":[20],"suggested_prerequisite":"数据类型","card_state":"建设保存","card_name":"26_常量_建设保存.md"}
+{"id":"K113","name":"局部变量","section":"6.1","topic":"T-SQL基础","ticket":"08","section_sessions":[20],"suggested_prerequisite":"常量","card_state":"建设保存","card_name":"27_局部变量_建设保存.md"}
+{"id":"K114","name":"全局变量","section":"6.1","topic":"T-SQL基础","ticket":"08","section_sessions":[20],"suggested_prerequisite":"局部变量","card_state":"建设保存","card_name":"28_全局变量_建设保存.md"}
+{"id":"K115","name":"算术与比较运算符","section":"6.2","topic":"运算符与表达式","ticket":"08","section_sessions":[20],"suggested_prerequisite":"数据类型","card_state":"建设保存","card_name":"29_算术与比较运算符_建设保存.md"}
+{"id":"K116","name":"逻辑运算符","section":"6.2","topic":"运算符与表达式","ticket":"08","section_sessions":[20],"suggested_prerequisite":"算术与比较运算符","card_state":"建设保存","card_name":"30_逻辑运算符_建设保存.md"}
+{"id":"K117","name":"运算符优先级","section":"6.2","topic":"运算符与表达式","ticket":"08","section_sessions":[20],"suggested_prerequisite":"逻辑运算符","card_state":"建设保存","card_name":"31_运算符优先级_建设保存.md"}
+{"id":"K118","name":"表达式","section":"6.2","topic":"运算符与表达式","ticket":"08","section_sessions":[20],"suggested_prerequisite":"运算符优先级","card_state":"建设保存","card_name":"32_表达式_建设保存.md"}
+{"id":"K119","name":"字符串函数","section":"6.3","topic":"函数","ticket":"08","section_sessions":[21],"suggested_prerequisite":"表达式","card_state":"建设保存","card_name":"33_字符串函数_建设保存.md"}
+{"id":"K120","name":"日期时间函数","section":"6.3","topic":"函数","ticket":"08","section_sessions":[21],"suggested_prerequisite":"字符串函数","card_state":"建设保存","card_name":"34_日期时间函数_建设保存.md"}
+{"id":"K121","name":"类型转换函数","section":"6.3","topic":"函数","ticket":"08","section_sessions":[21],"suggested_prerequisite":"数据类型","card_state":"建设保存","card_name":"01_类型转换函数_建设保存.md"}
+{"id":"K122","name":"标量函数","section":"6.3","topic":"函数","ticket":"08","section_sessions":[21],"suggested_prerequisite":"类型转换函数","card_state":"建设保存","card_name":"02_标量函数_建设保存.md"}
+{"id":"K123","name":"内联表值函数","section":"6.3","topic":"函数","ticket":"08","section_sessions":[21],"suggested_prerequisite":"标量函数","card_state":"建设保存","card_name":"03_内联表值函数_建设保存.md"}
+{"id":"K124","name":"多语句表值函数","section":"6.3","topic":"函数","ticket":"08","section_sessions":[21],"suggested_prerequisite":"内联表值函数","card_state":"建设保存","card_name":"04_多语句表值函数_建设保存.md"}
+{"id":"K125","name":"批处理与GO","section":"6.4","topic":"批处理与流程控制语句","ticket":"08","section_sessions":[21],"suggested_prerequisite":"局部变量","card_state":"建设保存","card_name":"05_批处理与GO_建设保存.md"}
+{"id":"K126","name":"BEGIN…END","section":"6.4","topic":"批处理与流程控制语句","ticket":"08","section_sessions":[21],"suggested_prerequisite":"批处理与GO","card_state":"建设保存","card_name":"06_BEGIN…END_建设保存.md"}
+{"id":"K127","name":"IF…ELSE","section":"6.4","topic":"批处理与流程控制语句","ticket":"08","section_sessions":[21],"suggested_prerequisite":"BEGIN…END","card_state":"建设保存","card_name":"07_IF…ELSE_建设保存.md"}
+{"id":"K128","name":"CASE表达式","section":"6.4","topic":"批处理与流程控制语句","ticket":"08","section_sessions":[21],"suggested_prerequisite":"IF…ELSE","card_state":"建设保存","card_name":"08_CASE表达式_建设保存.md"}
+{"id":"K129","name":"WHILE循环","section":"6.4","topic":"批处理与流程控制语句","ticket":"08","section_sessions":[21],"suggested_prerequisite":"IF…ELSE","card_state":"建设保存","card_name":"09_WHILE循环_建设保存.md"}
+{"id":"K130","name":"存储过程的概念与优点","section":"6.5","topic":"存储过程","ticket":"08","section_sessions":[22],"suggested_prerequisite":"批处理与GO","card_state":"建设保存","card_name":"10_存储过程的概念与优点_建设保存.md"}
+{"id":"K131","name":"创建与执行存储过程","section":"6.5","topic":"存储过程","ticket":"08","section_sessions":[22],"suggested_prerequisite":"存储过程的概念与优点","card_state":"建设保存","card_name":"11_创建与执行存储过程_建设保存.md"}
+{"id":"K132","name":"参数与OUTPUT","section":"6.5","topic":"存储过程","ticket":"08","section_sessions":[22],"suggested_prerequisite":"创建与执行存储过程","card_state":"建设保存","card_name":"12_参数与OUTPUT_建设保存.md"}
+{"id":"K133","name":"管理与删除存储过程","section":"6.5","topic":"存储过程","ticket":"08","section_sessions":[22],"suggested_prerequisite":"创建与执行存储过程","card_state":"建设保存","card_name":"13_管理与删除存储过程_建设保存.md"}
+{"id":"K134","name":"触发器的概念","section":"6.6","topic":"触发器","ticket":"08","section_sessions":[22],"suggested_prerequisite":"存储过程的概念与优点","card_state":"建设保存","card_name":"14_触发器的概念_建设保存.md"}
+{"id":"K135","name":"DML触发器","section":"6.6","topic":"触发器","ticket":"08","section_sessions":[22],"suggested_prerequisite":"触发器的概念","card_state":"建设保存","card_name":"15_DML触发器_建设保存.md"}
+{"id":"K136","name":"DDL触发器","section":"6.6","topic":"触发器","ticket":"08","section_sessions":[22],"suggested_prerequisite":"DML触发器","card_state":"建设保存","card_name":"16_DDL触发器_建设保存.md"}
+{"id":"K137","name":"inserted与deleted表","section":"6.6","topic":"触发器","ticket":"08","section_sessions":[22],"suggested_prerequisite":"DML触发器","card_state":"建设保存","card_name":"17_inserted与deleted表_建设保存.md"}
+{"id":"K138","name":"触发器综合练习","section":"6.6","topic":"触发器","ticket":"08","section_sessions":[22],"suggested_prerequisite":"inserted与deleted表","card_state":"建设保存","card_name":"18_触发器综合练习_建设保存.md"}
+{"id":"K139","name":"事务的ACID特性","section":"6.7","topic":"事务","ticket":"09","section_sessions":[23],"suggested_prerequisite":"触发器的概念","card_state":"建设保存","card_name":"19_事务的ACID特性_建设保存.md"}
+{"id":"K140","name":"事务语句","section":"6.7","topic":"事务","ticket":"09","section_sessions":[23],"suggested_prerequisite":"事务的ACID特性","card_state":"建设保存","card_name":"20_事务语句_建设保存.md"}
+{"id":"K141","name":"并发问题","section":"6.7","topic":"事务","ticket":"09","section_sessions":[23],"suggested_prerequisite":"事务语句","card_state":"建设保存","card_name":"21_并发问题_建设保存.md"}
+{"id":"K142","name":"封锁协议","section":"6.7","topic":"事务","ticket":"09","section_sessions":[23],"suggested_prerequisite":"并发问题","card_state":"建设保存","card_name":"22_封锁协议_建设保存.md"}
+{"id":"K143","name":"隔离级别","section":"6.7","topic":"事务","ticket":"09","section_sessions":[23],"suggested_prerequisite":"封锁协议","card_state":"建设保存","card_name":"23_隔离级别_建设保存.md"}
+{"id":"K144","name":"四级安全模型","section":"7.1","topic":"数据库的安全管理","ticket":"10","section_sessions":[24],"suggested_prerequisite":"数据库系统的定义","card_state":"建设保存","card_name":"01_四级安全模型_建设保存.md"}
+{"id":"K145","name":"Windows身份验证","section":"7.1","topic":"数据库的安全管理","ticket":"10","section_sessions":[24],"suggested_prerequisite":"四级安全模型","card_state":"建设保存","card_name":"02_Windows身份验证_建设保存.md"}
+{"id":"K146","name":"混合模式","section":"7.1","topic":"数据库的安全管理","ticket":"10","section_sessions":[24],"suggested_prerequisite":"Windows身份验证","card_state":"建设保存","card_name":"03_混合模式_建设保存.md"}
+{"id":"K147","name":"创建登录名","section":"7.1","topic":"数据库的安全管理","ticket":"10","section_sessions":[24],"suggested_prerequisite":"混合模式","card_state":"建设保存","card_name":"04_创建登录名_建设保存.md"}
+{"id":"K148","name":"修改与删除登录名","section":"7.1","topic":"数据库的安全管理","ticket":"10","section_sessions":[24],"suggested_prerequisite":"创建登录名","card_state":"建设保存","card_name":"05_修改与删除登录名_建设保存.md"}
+{"id":"K149","name":"创建数据库用户","section":"7.1","topic":"数据库的安全管理","ticket":"10","section_sessions":[24],"suggested_prerequisite":"创建登录名","card_state":"建设保存","card_name":"06_创建数据库用户_建设保存.md"}
+{"id":"K150","name":"GRANT授权","section":"7.1","topic":"数据库的安全管理","ticket":"10","section_sessions":[24],"suggested_prerequisite":"创建数据库用户","card_state":"建设保存","card_name":"07_GRANT授权_建设保存.md"}
+{"id":"K151","name":"REVOKE收回","section":"7.1","topic":"数据库的安全管理","ticket":"10","section_sessions":[24],"suggested_prerequisite":"GRANT授权","card_state":"建设保存","card_name":"08_REVOKE收回_建设保存.md"}
+{"id":"K152","name":"DENY拒绝","section":"7.1","topic":"数据库的安全管理","ticket":"10","section_sessions":[24],"suggested_prerequisite":"REVOKE收回","card_state":"建设保存","card_name":"09_DENY拒绝_建设保存.md"}
+{"id":"K153","name":"权限类型","section":"7.1","topic":"数据库的安全管理","ticket":"10","section_sessions":[24],"suggested_prerequisite":"GRANT授权","card_state":"建设保存","card_name":"10_权限类型_建设保存.md"}
+{"id":"K154","name":"固定角色","section":"7.1","topic":"数据库的安全管理","ticket":"10","section_sessions":[24],"suggested_prerequisite":"创建数据库用户","card_state":"建设保存","card_name":"11_固定角色_建设保存.md"}
+{"id":"K155","name":"自定义角色","section":"7.1","topic":"数据库的安全管理","ticket":"10","section_sessions":[24],"suggested_prerequisite":"固定角色","card_state":"建设保存","card_name":"12_自定义角色_建设保存.md"}
+{"id":"K156","name":"sa账户与最小权限","section":"7.1","topic":"数据库的安全管理","ticket":"10","section_sessions":[24],"suggested_prerequisite":"固定角色","card_state":"建设保存","card_name":"13_sa账户与最小权限_建设保存.md"}
+{"id":"K157","name":"主键约束","section":"7.2","topic":"数据库的完整性实现","ticket":"04","section_sessions":[9],"suggested_prerequisite":"实体完整性","card_state":"建设保存","card_name":"14_主键约束_建设保存.md"}
+{"id":"K158","name":"外键约束","section":"7.2","topic":"数据库的完整性实现","ticket":"04","section_sessions":[9],"suggested_prerequisite":"参照完整性","card_state":"建设保存","card_name":"15_外键约束_建设保存.md"}
+{"id":"K159","name":"唯一约束","section":"7.2","topic":"数据库的完整性实现","ticket":"04","section_sessions":[9],"suggested_prerequisite":"主键约束","card_state":"建设保存","card_name":"16_唯一约束_建设保存.md"}
+{"id":"K160","name":"检查约束","section":"7.2","topic":"数据库的完整性实现","ticket":"04","section_sessions":[9],"suggested_prerequisite":"用户定义完整性","card_state":"建设保存","card_name":"17_检查约束_建设保存.md"}
+{"id":"K161","name":"默认约束","section":"7.2","topic":"数据库的完整性实现","ticket":"04","section_sessions":[9],"suggested_prerequisite":"检查约束","card_state":"建设保存","card_name":"18_默认约束_建设保存.md"}
+{"id":"K162","name":"非空约束","section":"7.2","topic":"数据库的完整性实现","ticket":"04","section_sessions":[9],"suggested_prerequisite":"唯一约束","card_state":"建设保存","card_name":"19_非空约束_建设保存.md"}
+{"id":"K163","name":"恢复模式","section":"7.3","topic":"数据库的维护","ticket":"10","section_sessions":[24],"suggested_prerequisite":"数据库","card_state":"建设保存","card_name":"20_恢复模式_建设保存.md"}
+{"id":"K164","name":"备份类型","section":"7.3","topic":"数据库的维护","ticket":"10","section_sessions":[24],"suggested_prerequisite":"恢复模式","card_state":"建设保存","card_name":"21_备份类型_建设保存.md"}
+{"id":"K165","name":"备份设备","section":"7.3","topic":"数据库的维护","ticket":"10","section_sessions":[24],"suggested_prerequisite":"备份类型","card_state":"建设保存","card_name":"22_备份设备_建设保存.md"}
+{"id":"K166","name":"还原顺序与NORECOVERY","section":"7.3","topic":"数据库的维护","ticket":"10","section_sessions":[24],"suggested_prerequisite":"备份类型","card_state":"建设保存","card_name":"23_还原顺序与NORECOVERY_建设保存.md"}
+{"id":"K167","name":"分离数据库","section":"7.3","topic":"数据库的维护","ticket":"10","section_sessions":[24],"suggested_prerequisite":"数据文件与日志文件","card_state":"建设保存","card_name":"24_分离数据库_建设保存.md"}
+{"id":"K168","name":"附加数据库","section":"7.3","topic":"数据库的维护","ticket":"10","section_sessions":[24],"suggested_prerequisite":"分离数据库","card_state":"建设保存","card_name":"25_附加数据库_建设保存.md"}
+{"id":"K169","name":"数据导出","section":"7.3","topic":"数据库的维护","ticket":"10","section_sessions":[24],"suggested_prerequisite":"附加数据库","card_state":"建设保存","card_name":"26_数据导出_建设保存.md"}
+{"id":"K170","name":"数据导入","section":"7.3","topic":"数据库的维护","ticket":"10","section_sessions":[24],"suggested_prerequisite":"数据导出","card_state":"建设保存","card_name":"27_数据导入_建设保存.md"}
+{"id":"K171","name":"E-R图设计步骤","section":"8.1","topic":"实验一 画E-R图并转换成关系模型","ticket":"01","section_sessions":[4],"suggested_prerequisite":"E-R图","card_state":"未匹配","card_name":null}
+{"id":"K172","name":"建库建表完整流程","section":"8.2","topic":"实验二 创建和管理数据库与表","ticket":"04","section_sessions":[10],"suggested_prerequisite":"CREATE DATABASE","card_state":"未匹配","card_name":null}
+{"id":"K173","name":"数据增删改综合练习","section":"8.3","topic":"实验三 表的数据操作","ticket":"05","section_sessions":[12],"suggested_prerequisite":"DELETE语句","card_state":"未匹配","card_name":null}
+{"id":"K174","name":"单表查询综合练习","section":"8.4","topic":"实验四 简单查询","ticket":"05","section_sessions":[16],"suggested_prerequisite":"HAVING筛选","card_state":"未匹配","card_name":null}
+{"id":"K175","name":"多表与子查询综合练习","section":"8.5","topic":"实验五 高级查询","ticket":"06","section_sessions":[17],"suggested_prerequisite":"EXISTS子查询","card_state":"未匹配","card_name":null}
