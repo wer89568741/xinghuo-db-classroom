@@ -86,35 +86,62 @@ Background: one flat solid pure magenta color (#FF00FF) everywhere — no gradie
 
 ---
 
-## ⑨ 正式剧情立绘（正常比例 · 《时光代理人》高颜值单人竖版方案）
+## ⑨ 正式剧情立绘（6 人单人竖版 3:4 · 《时光代理人》锐利潮酷都市风）
 
 > [!IMPORTANT]
-> **避坑经验（已实测）**：不要用 `3x2 grid / sprite sheet` 六宫格出图，也不要上传 Q 版或旧 `09-人物对照` 做参考——六宫格会让模型切进廉价设定稿模式，颜值和光影大幅下降。
-> **正确做法**：**单人竖版 3:4、纯文字**先出陈一航或唐悦作为画风锚点，确认惊艳后，再以该成品作为**画风参考图**依次单人生成其余 5 位角色。
+> **色块不变，版型升级**：保留每位角色在 Q 版中的核心颜色与标志配饰（Q 版无需重画），立绘全面升级为《时光代理人》风格（锐利线条、干净高对比赛璐璐块面光影、冷暖逆光、潮酷都市剪裁与动态抓拍姿态，拒绝甜腻柔光与证件照罚站）。
+> **操作顺序**：先用**纯文字（不传参考图）**生成第 1 张（建议先跑唐悦或陈一航），挑出最惊艳的一张；其余 5 张上传该成品图作为**画风参考**，在提示词最前面加上：`Match the exact art style, sharp linework, cel shading and lighting of the reference image.` 即可锁死全员统一画风。
 
-### 测试 A：唐悦（竖版 3:4，4K，纯文字，不传参考图）
-- **保存为**：`hires/portrait-tang.png`
+- **规格**：全部 **竖版 3:4，4K**
+- **保存目录**：`src/assets/raw/hires/portrait-{chen,tang,su,lu,xu,zhou}.png`
 
+### 9.1 唐悦（`portrait-tang.png`）
 ```text
-Breathtaking high-end modern Chinese urban anime (donghua) key visual portrait of a gorgeous 21-year-old Chinese female tech intern, inspired by the sleek cinematic beauty and luminous art style of top-tier urban donghua posters and luxury manhwa illustrations.
-Vertical 3:4 upper-body portrait on a clean soft off-white studio backdrop with delicate warm sunlight rays and subtle floating light dust.
-She is stunningly attractive, fresh and radiant: long glossy jet-black hair tied in a voluminous high half-up ponytail with a coral-red silk scrunchie, wispy airy bangs and loose silken strands catching golden rim light around her face, exquisite delicate facial features, long eyelashes, large sparkling expressive warm-brown anime eyes with jewel-like iris details and crisp highlights, soft rosy blush, a lively captivating teasing smile, head slightly tilted looking at the viewer.
-Outfit: fashionable oversized light oatmeal cable-knit cardigan casually worn over a crisp ivory blouse, delicate small ear studs.
-Art style: ultra-refined delicate colored linework, luminous translucent semi-painted cel shading, gorgeous warm-to-cool ambient lighting (soft pearl skin glow with subtle cool lavender-blue shadows), masterful hair rendering, anime film key-visual quality, magazine-cover charisma. No text, no watermark, no frame.
+Ultra-stylish modern Chinese urban anime (donghua) character key visual in the sharp, sleek, high-fashion aesthetic of Link Click (Shiguang Dailiren) and INPLICK character art. Vertical 3:4 upper-body portrait on a clean minimalist off-white backdrop with a crisp diagonal slash of bright sunlight and subtle graphic shadows.
+A striking, cool-sweet 21-year-old Chinese female tech intern with effortless urban charisma: silky jet-black hair styled in a sharp dynamic high half-up ponytail tied with a coral-red silk ribbon scrunchie, airy layered bangs and wind-swept loose strands catching crisp golden rim light, sleek sharp anime eyes (warm amber-brown irises with crisp geometric highlights, refined eyeliner, NOT big cutesy doll eyes), confident witty side-glance and slight playful smirk.
+Fashion upgrade (keeping her oatmeal-white-coral palette): a sharply tailored oversized light-oatmeal cropped trench jacket with sleek lapel and dark buttons layered over a minimalist crisp white mock-neck top, subtle silver ear cuff. Dynamic candid pose: three-quarter turn glancing over her shoulder, one hand casually tucked in jacket pocket.
+Art style: razor-sharp delicate colored linework, bold clean high-contrast cel shading with crisp cool slate-blue shadows and bright warm sunlit highlights, zero muddy airbrushing or overly soft blush, high-budget urban donghua promotional poster quality. No text, no watermark, no frame.
 ```
 
-### 测试 B：陈一航（竖版 3:4，4K，纯文字，不传参考图）
-- **保存为**：`hires/portrait-chen.png`
-
+### 9.2 陈一航（`portrait-chen.png`）
 ```text
-Breathtaking high-end modern Chinese urban anime (donghua) key visual portrait of a strikingly handsome 21-year-old Chinese male tech intern, inspired by the sleek stylish cinematic aesthetic of Link Click (Shiguang Dailiren) and top-tier modern Chinese anime posters.
-Vertical 3:4 upper-body portrait on a clean soft off-white studio backdrop with crisp morning sunlight and subtle cool-warm cinematic rim lighting.
-He has effortless youthful charisma and sharp good looks: tousled spiky jet-black hair with dynamic layered strands catching warm sunlight along the edges, sharp expressive eyebrows, bright amber-brown eyes with detailed luminous highlights, a confident sunny boyish grin, relaxed three-quarter pose glancing back toward the viewer.
-Outfit: trendy oversized dusty slate-blue hoodie with crisp white drawstrings layered over a clean white crew-neck tee.
-Art style: ultra-refined delicate colored linework, luminous translucent anime shading with cool blue-grey ambient shadows and golden rim light, masterful hair and fabric folds, high-budget anime film key-visual quality. No text, no watermark, no frame.
+Ultra-stylish modern Chinese urban anime (donghua) character key visual in the sharp, sleek, high-fashion aesthetic of Link Click (Shiguang Dailiren) and INPLICK character art. Vertical 3:4 upper-body portrait on a clean minimalist off-white backdrop with a crisp diagonal slash of morning sunlight and subtle cool graphic shadows.
+A strikingly handsome, charismatic 21-year-old Chinese male tech intern with effortless cool-youth energy: tousled spiky jet-black hair with sharp layered locks catching crisp backlit rim light, expressive sharp eyebrows, bright amber-brown eyes with piercing lively gaze and geometric anime highlights, a confident mischievous half-grin.
+Fashion upgrade (keeping his slate-blue palette): a trendy oversized muted slate-blue and charcoal color-block techwear hooded windbreaker jacket with crisp white drawstrings, matte zipper details, layered over a clean white crew-neck tee. Dynamic candid pose: relaxed three-quarter turn looking back at the camera, one hand lightly hooking his hoodie drawstring or shoulder strap.
+Art style: razor-sharp delicate colored linework, bold clean high-contrast cel shading with crisp cool blue-grey shadows and bright sunlit highlights, zero muddy airbrushing, high-budget urban donghua promotional poster quality. No text, no watermark, no frame.
 ```
 
-**验收**：达到《时光代理人》海报 / 精品国漫主视觉的惊艳感，与办公室 2D Q 版形成“平时软萌、剧情惊艳”的反差。确认风格后，其余四人（苏瑾、陆工、许岚、老周）沿用该图作画风参考单人生成。
+### 9.3 苏瑾（`portrait-su.png`）
+```text
+Ultra-stylish modern Chinese urban anime (donghua) character key visual in the sharp, sleek, high-fashion aesthetic of Link Click (Shiguang Dailiren) and INPLICK character art. Vertical 3:4 upper-body portrait on a clean minimalist off-white backdrop with crisp cool-warm studio sunlight and subtle graphic shadows.
+A strikingly cool, sharp-witted 26-year-old Chinese female QA engineer with effortless stylish edge: sleek asymmetrical jet-black ear-length bob tucked behind one ear revealing a minimalist silver ear cuff, sharp cool narrow almond eyes with a knowing teasing smirk and subtly raised eyebrow.
+Fashion upgrade (keeping her forest-green, black and cream palette): a chic sharply structured dark forest-green tech-utility cropped jacket with clean pocket flaps layered over a sleek black fitted turtleneck, modern matte cream over-ear headphones resting around her neck. Dynamic candid pose: slight tilt of the head, one hand casually resting on the headphone cup while looking straight at the viewer.
+Art style: razor-sharp delicate colored linework, bold clean high-contrast cel shading with crisp cool shadows and bright rim light, zero muddy airbrushing, high-budget urban donghua promotional poster quality. No text, no watermark, no frame.
+```
+
+### 9.4 陆工（`portrait-lu.png`）
+```text
+Ultra-stylish modern Chinese urban anime (donghua) character key visual in the sharp, sleek, high-fashion aesthetic of Link Click (Shiguang Dailiren) and INPLICK character art. Vertical 3:4 upper-body portrait on a clean minimalist off-white backdrop with crisp angled daylight and subtle cool graphic shadows.
+A remarkably handsome, composed late-30s Chinese senior male software mentor with effortless cool-uncle charisma: neatly textured short dark hair with subtle distinguished silver-grey strands at the temples, sleek minimalist thin black square glasses catching a sharp diagonal light glint, sharp calm eyes, dry-humored understated half-smile, clean jawline.
+Fashion upgrade (keeping his blue-grey plaid and navy palette): a tailored oversized blue-grey plaid overshirt worn unbuttoned with sleeves casually rolled up showing a minimalist dark wristwatch, layered over a crisp fitted white crew-neck tee; holding a sleek matte dark-navy insulated thermos in one hand. Dynamic candid pose: relaxed three-quarter stance glancing calmly toward the viewer.
+Art style: razor-sharp delicate colored linework, bold clean high-contrast cel shading with crisp cool slate shadows and warm rim light, zero muddy airbrushing, high-budget urban donghua promotional poster quality. No text, no watermark, no frame.
+```
+
+### 9.5 许岚（`portrait-xu.png`）
+```text
+Ultra-stylish modern Chinese urban anime (donghua) character key visual in the sharp, sleek, high-fashion aesthetic of Link Click (Shiguang Dailiren) and INPLICK character art. Vertical 3:4 upper-body portrait on a clean minimalist off-white backdrop with crisp luminous window sunlight and subtle cool graphic shadows.
+A breathtakingly poised, charismatic 32-year-old Chinese female R&D director with effortless high-fashion authority: glossy dark hair swept into an elegant loose low chignon with a few sharp framing strands around her cheekbones, minimalist geometric gold hoop earrings, intelligent sharp eyes with a calm knowing smile.
+Fashion upgrade (keeping her light-grey, white and vivid-blue palette): a razor-sharp tailored light-grey structured designer blazer with sleek lapels draped cleanly over a crisp white silk shirt with open collar; holding a sleek vivid cobalt-blue document folder casually against her side. Dynamic candid pose: confident three-quarter stance, chin slightly lifted, radiating calm leadership.
+Art style: razor-sharp delicate colored linework, bold clean high-contrast cel shading with crisp cool blue-violet shadows and bright sunlit rim light, zero muddy airbrushing, high-budget urban donghua promotional poster quality. No text, no watermark, no frame.
+```
+
+### 9.6 老周（`portrait-zhou.png`）
+```text
+Ultra-stylish modern Chinese urban anime (donghua) character key visual in the sharp, sleek, high-fashion aesthetic of Link Click (Shiguang Dailiren) and INPLICK character art. Vertical 3:4 upper-body portrait on a clean minimalist off-white backdrop with crisp angled sunlight and subtle cool graphic shadows.
+An attractive, expressive early-30s Chinese male product manager with lively urban drama energy: softly tousled chestnut-brown wavy hair with dynamic airy strands, expressive sharp eyebrows slightly knitted in a charming hurried look, energetic eyes, slight wry smile.
+Fashion upgrade (keeping his cream and vivid-orange palette): a crisp tailored cream-beige cotton overshirt jacket worn open over a clean white tee, with a striking vivid-orange minimalist work lanyard and sleek badge around his neck. Dynamic candid pose: mid-stride three-quarter turn, one hand holding a sleek matte-black smartphone near his ear while glancing sideways at the viewer.
+Art style: razor-sharp delicate colored linework, bold clean high-contrast cel shading with crisp cool shadows and bright warm rim light, zero muddy airbrushing, high-budget urban donghua promotional poster quality. No text, no watermark, no frame.
+```
 
 ---
 
