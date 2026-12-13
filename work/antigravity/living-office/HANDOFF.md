@@ -1,5 +1,26 @@
 # AG03 · 美术改向与"活办公室"小样 · 交接记录
 
+## 2026-12-13 18:15 · AG03 阶段收口交接 · 待复核（办公室与转场小样已成型，立绘待单人出图，移交下一 Agent） · Antigravity → GPT / 课堂整合人
+
+- 目标与范围｜本会话完成美术方向重构（2D 日漫社畜剧 + 马维斯式“活办公室” + 仿 Windows/SSMS 模拟电脑 + 丝滑转场），全部产出严格隔离在 `work/antigravity/AG03.md` 与 `work/antigravity/living-office/`，**未改动**主工程 `src/`、共享 PRD、`docs/星火数科_开发前准备/00_常驻办公室视觉与角色切换规范.md` 或其他并行会话目录（`office-layers/`、`office-motion/`、`phase3/`）。
+- 工作现场｜分支 `main`，本会话已在本地 Git 连续提交（见 `git log --oneline -6 -- work/antigravity/AG03.md work/antigravity/living-office`），**无未提交的 AG03 改动**，未推送远端。工作区中其余未暂存/未跟踪文件为先前 0.2.0 与并行会话产物，均保持原样未动。用户生成的 8 张 `5440×3060` 原始高清大图保留在本机 `src/assets/raw/hires/`（已被本目录 `.gitignore` 排除，处理后的 4K 底图与 2× 透明图层已入库）。
+- 已完成｜
+  - 用户已拍板的美术与交互总纲：[AG03.md](../AG03.md)。
+  - 4K 活办公室小样与仿 Windows/SSMS 桌面（离线双击 `dist/index.html` 或 `npx --no-install vite --config work/antigravity/living-office/vite.config.ts`）：[README.md](README.md)、[App.vue](src/App.vue)、[OfficeWorld.vue](src/components/OfficeWorld.vue)、[engine.ts](src/scene/engine.ts)、[layout.ts](src/scene/layout.ts)、[Desktop.vue](src/desktop/Desktop.vue)、[SsmsApp.vue](src/desktop/SsmsApp.vue)、[sqlEngine.ts](src/desktop/sqlEngine.ts)。
+  - 4K 底图与 2× 高清人物图层/精灵管线：[extract_layers.py](tools/extract_layers.py)、[slice_sprites.py](tools/slice_sprites.py)，双分辨率走查脚本 [shots.mjs](tests/shots.mjs) 与 26 张截图 [evidence/](evidence/)。
+  - 进入电脑双转场模式：默认 **屏幕展开（`pop`）**（FLIP 从显示器框展开 + 办公室柔和景深虚化，主角保持 100% 不透明零鬼影）与备选 **绕肩推镜（`shoulder`）**（主角不透明侧滑 + 前景虚化）。
+  - 剧情立绘提示词定稿方案（《时光代理人》风格、单人竖版 3:4 避坑版）：[prompts/PROMPTS.md](prompts/PROMPTS.md) 第 ⑨ 节。
+- 关键决定｜
+  - 全面采用 **2D 日漫社畜剧**（弃用 3D 手办），保留“办公室 Q 版 + 剧情正常比例”双画法。
+  - 保留日式岛型工位：前排主角屏幕实时映射模拟电脑桌面，后排三人改用头顶状态图标；洗手间只画门；允许 2–3 人同时离座。
+  - SQL Server 首期采用 **方案 A**（仿 SSMS 界面与报错 + 浏览器内 sql.js + T-SQL 子集翻译），所有页面标“教学模拟”。
+  - **踩坑结论（不要重复）**：① 坐姿图层在推镜时绝不能做原地半透明淡出，否则会出现“幽灵穿脑”；② 剧情立绘绝不能用 `3×2` 六宫格或传 Q 版参考图出图，否则颜值会降级为廉价设定稿/教材画风，必须**单人竖版 3:4 纯文字**先定画风锚点，再以锚点图统一其余五人。
+- 验证｜`vue-tsc`、`vite build`（4K 底图 + 2× 精灵离线单包）与 Chrome `file://` 断网双分辨率走查（`1920×1080`、`1366×768`）均已通过，零控制台报错；新版双转场已截中途帧人工读图确认无鬼影。未实测：真实教室投影、Edge/Firefox、45 分钟实时连续运行、正式剧情立绘成品、合入主工程 `src/` 后的端到端回归。
+- 下一步（给接手的 GPT / 整合人）｜
+  1. **先读**：[AG03.md](../AG03.md) → 本文件 → [README.md](README.md)，并让用户确认新转场（`pop` 屏幕展开 vs `shoulder` 绕肩推镜）二选一。
+  2. **剧情立绘**：等用户按 [prompts/PROMPTS.md](prompts/PROMPTS.md) 第 ⑨ 节单人竖版 3:4 出《时光代理人》风格定妆照后，生成其余角色并切出对话立绘/头像。
+  3. **正式合入与规范同步**：由整合人决定将 `docs/星火数科_开发前准备/00_常驻办公室视觉与角色切换规范.md` 与 PRD 第 3 节按 AG03 决议更新，并把 `living-office` 的活办公室 + 模拟电脑/仿 SSMS 组件接入主工程 `src/`（对接 `useClassroom()`、`src/lesson/` 实算引擎与 `phase3/` 序章）。
+
 ## 2026-12-13 17:58 · AG03 进入电脑转场重构 · 待复核（消灭半透明鬼影，新增“屏幕展开”与“绕肩推镜”双模式） · Antigravity → 用户
 
 - 目标与范围｜用户反馈旧版推镜“从主角后脑勺半透明穿过去，不丝滑不好看”。重构 [App.vue](src/App.vue) 与 [OfficeWorld.vue](src/components/OfficeWorld.vue) 的进入/返回电脑转场。仅改动 `work/antigravity/living-office/`。

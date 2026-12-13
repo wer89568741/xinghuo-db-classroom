@@ -86,28 +86,35 @@ Background: one flat solid pure magenta color (#FF00FF) everywhere — no gradie
 
 ---
 
-## ⑨ 正式剧情立绘（正常比例 · 《时光代理人》现代都市国漫质感）
+## ⑨ 正式剧情立绘（正常比例 · 《时光代理人》高颜值单人竖版方案）
 
 > [!IMPORTANT]
-> **不要上传任何旧参考图**（不要传 `09-人物对照` 或 Q 版图），纯文字生成，避免被 Q 版简化五官拖累画质。靠发型、穿搭和标志配饰与 Q 版保持同一人身份，平时 Q 版萌、进剧情切高颜值立绘形成反差惊艳感。
+> **避坑经验（已实测）**：不要用 `3x2 grid / sprite sheet` 六宫格出图，也不要上传 Q 版或旧 `09-人物对照` 做参考——六宫格会让模型切进廉价设定稿模式，颜值和光影大幅下降。
+> **正确做法**：**单人竖版 3:4、纯文字**先出陈一航或唐悦作为画风锚点，确认惊艳后，再以该成品作为**画风参考图**依次单人生成其余 5 位角色。
 
-- **上传**：无（纯文字）
-- **规格**：横版 16:9，4K
-- **保存为**：`hires/portraits-test.png`
+### 测试 A：唐悦（竖版 3:4，4K，纯文字，不传参考图）
+- **保存为**：`hires/portrait-tang.png`
 
 ```text
-Ultra-polished modern Chinese urban anime (donghua) character bust sheet in the sleek, stylish cinematic aesthetic of contemporary high-budget urban donghua (clean sharp trendy character design, effortless youthful charisma, fashion-editorial silhouettes, breathtaking sunlit lighting). Arrange SIX distinct adult characters in a perfectly even 3 columns x 2 rows grid on a clean luminous pure white background, shown from chest up, generous breathing space around each head, no borders, no frames, no text, no watermark.
-Art direction: crisp delicate colored linework (deep slate/warm umber lines, zero heavy black outlines), luminous translucent cel-and-soft shading, striking warm sunlight with cool blue-violet ambient shadows and subtle golden rim light on hair and shoulders, finely layered airy hair strands with glossy highlights, sharp expressive anime eyes with detailed irises and sparkling catchlights, attractive modern adult proportions and distinct bone structures. Stylish, cinematic, eye-catching — NOT flat textbook art, NOT stiff passport poses, NOT chibi.
-
-Top left: Chen Yihang (21, male intern) — tousled spiky jet-black hair with dynamic loose strands, bright amber-brown eyes, charismatic carefree boyish grin, trendy oversized muted slate-blue hoodie with crisp white drawstrings over a white crew-neck tee, relaxed 3/4 angle looking over his shoulder slightly.
-Top middle: Tang Yue (21, female intern) — silky long dark hair in a lively high half-up ponytail tied with a coral-red scrunchie, airy curtain bangs, sharp sparkling eyes, witty playful side-smile, stylish light oatmeal cable-knit cardigan casually draped over a crisp ivory blouse.
-Top right: Su Jin (26, female QA engineer) — sleek asymmetrical black ear-length bob tucked behind one ear showing a tiny silver stud, cool sharp almond eyes with a confident teasing smirk, chic loose dark forest-green utility jacket over a black turtleneck, sleek cream over-ear headphones resting around her neck.
-Bottom left: Lu (late 30s, male senior tech mentor) — handsome mature urban mentor with effortless cool-uncle charm, neatly textured dark hair with subtle silver-grey temples, refined thin black square glasses catching a faint light reflection, warm deadpan half-smile, tailored blue-grey plaid shirt with top button open over a white tee.
-Bottom middle: Xu Lan (32, female R&D director) — poised, striking career woman, glossy dark hair in an elegant low chignon with a few soft framing strands, minimalist gold hoop earrings, intelligent composed smile with quiet authority, sharp-cut pale grey blazer over a crisp white silk blouse.
-Bottom right: Zhou (early 30s, male product manager) — softly tousled chestnut-brown wavy hair, charming slightly flustered earnest expression, stylish casual cream overshirt over a white tee with a vivid orange work lanyard around his neck.
+Breathtaking high-end modern Chinese urban anime (donghua) key visual portrait of a gorgeous 21-year-old Chinese female tech intern, inspired by the sleek cinematic beauty and luminous art style of top-tier urban donghua posters and luxury manhwa illustrations.
+Vertical 3:4 upper-body portrait on a clean soft off-white studio backdrop with delicate warm sunlight rays and subtle floating light dust.
+She is stunningly attractive, fresh and radiant: long glossy jet-black hair tied in a voluminous high half-up ponytail with a coral-red silk scrunchie, wispy airy bangs and loose silken strands catching golden rim light around her face, exquisite delicate facial features, long eyelashes, large sparkling expressive warm-brown anime eyes with jewel-like iris details and crisp highlights, soft rosy blush, a lively captivating teasing smile, head slightly tilted looking at the viewer.
+Outfit: fashionable oversized light oatmeal cable-knit cardigan casually worn over a crisp ivory blouse, delicate small ear studs.
+Art style: ultra-refined delicate colored linework, luminous translucent semi-painted cel shading, gorgeous warm-to-cool ambient lighting (soft pearl skin glow with subtle cool lavender-blue shadows), masterful hair rendering, anime film key-visual quality, magazine-cover charisma. No text, no watermark, no frame.
 ```
 
-**验收**：颜值和光影有明显“精品国漫主视觉”惊艳感；六人脸型、眼神、年龄层次分明；发型和衣服与 Q 版一一对应，能认出是同一批同事。确认画风后，再按此图做**单人竖版立绘 + 多表情**。
+### 测试 B：陈一航（竖版 3:4，4K，纯文字，不传参考图）
+- **保存为**：`hires/portrait-chen.png`
+
+```text
+Breathtaking high-end modern Chinese urban anime (donghua) key visual portrait of a strikingly handsome 21-year-old Chinese male tech intern, inspired by the sleek stylish cinematic aesthetic of Link Click (Shiguang Dailiren) and top-tier modern Chinese anime posters.
+Vertical 3:4 upper-body portrait on a clean soft off-white studio backdrop with crisp morning sunlight and subtle cool-warm cinematic rim lighting.
+He has effortless youthful charisma and sharp good looks: tousled spiky jet-black hair with dynamic layered strands catching warm sunlight along the edges, sharp expressive eyebrows, bright amber-brown eyes with detailed luminous highlights, a confident sunny boyish grin, relaxed three-quarter pose glancing back toward the viewer.
+Outfit: trendy oversized dusty slate-blue hoodie with crisp white drawstrings layered over a clean white crew-neck tee.
+Art style: ultra-refined delicate colored linework, luminous translucent anime shading with cool blue-grey ambient shadows and golden rim light, masterful hair and fabric folds, high-budget anime film key-visual quality. No text, no watermark, no frame.
+```
+
+**验收**：达到《时光代理人》海报 / 精品国漫主视觉的惊艳感，与办公室 2D Q 版形成“平时软萌、剧情惊艳”的反差。确认风格后，其余四人（苏瑾、陆工、许岚、老周）沿用该图作画风参考单人生成。
 
 ---
 
