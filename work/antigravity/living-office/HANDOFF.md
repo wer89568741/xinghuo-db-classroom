@@ -1,5 +1,24 @@
 # AG03 · 美术改向与"活办公室"小样 · 交接记录
 
+## 2026-12-13 17:48 · AG03 高清素材接入与验证 · 待复核（4K 底图 + 2× 人物已接入并实测通过，等用户看样） · Antigravity → 用户 / 美术评审 / 课堂整合人
+
+- 目标与范围｜将用户用 nano banana 3 网页版生成的 1–8 号 `5440×3060` 高清图接入活办公室小样，替换原低分辨率底图与精灵。仅改动 `work/antigravity/living-office/`，未碰主工程与其他会话目录。
+- 工作现场｜分支 `main`，上一提交 `bad0860`，本轮新提交见 `git log -- work/antigravity/living-office`。用户提供的 8 张原始 `5440×3060` 原图（共 ~50 MB）保留在本机 `src/assets/raw/hires/`，已通过本目录 `.gitignore` 排除出 Git，避免仓库膨胀；处理后的 4K 底图、2× 坐姿图层与 2× 精灵帧均已提交。
+- 已完成｜
+  - 核验 8 张 `5440×3060` 原图：新旧底图相位偏移仅 `(-0.02, 0.07)` 逻辑像素，工作/摸鱼编辑图相对底图偏移 `< 0.04` 像素，两块前排薄荷屏位置与原逻辑坐标几乎像素级一致；5 张 4×2 精灵表纯洋红底完整。
+  - 更新 [tools/extract_layers.py](tools/extract_layers.py)：在 `5440×3060` 原分辨率下做多边形差分抠图，输出 `3840×2160` 4K 底图（[bg-empty.jpg](src/assets/layers/bg-empty.jpg)，约 1.13 MB）与 2× 超采样坐姿图层（10 张 RGBA），`layers.json` 保持 `1344×756` 逻辑坐标系。
+  - 更新 [tools/slice_sprites.py](tools/slice_sprites.py)：从 `5440×3060` 精灵表抠像切帧，输出 2× 超采样 40 张透明精灵，`sprites.json` 保持 `1344×756` 逻辑宽高。
+  - 重新构建离线包 `dist/index.html`，重跑全套自动走查并更新 [evidence/](evidence/) 全部 26 张截图（`1920-*`、`1366-*`）。人工读图确认：推镜 30%/65% 画面清晰度大幅提升，前排屏幕边无薄荷色杂边，人物线条锐利。
+- 验证｜环境：Windows，Node 24.14.0，本机 Chrome，复用根目录 `node_modules`。
+  - `python -X utf8 tools/extract_layers.py` & `tools/slice_sprites.py` → 通过（4K 底图 + 10 张 2× 坐姿 + 40 张 2× 精灵，全部身高对齐）。
+  - `npx --no-install vue-tsc -p work/antigravity/living-office/tsconfig.json --noEmit` → 通过（0 错误）。
+  - `npx --no-install vite build --config work/antigravity/living-office/vite.config.ts` → 通过（2.54s）。
+  - `node work/antigravity/living-office/tests/shots.mjs`（`file://` 断网）→ 1920×1080 与 1366×768 全部达标：同时离座 3/3、暂停定格、一键安静 0/3、连点只进入 1 次、焦点在 SQL 编辑器、F5 报错 547 且 P1 库存仍为 5、切唐悦可进入、4× 速跑 40s 离座峰值 3、控制台 0 报错。
+  - 未实测：真实教室投影、Edge/Firefox、45 分钟实时连续运行、正式剧情立绘（⑨ 尚未生成）。
+- 下一步｜
+  1. 请用户双击 `dist/index.html` 查看高清版小样（画风、推镜清晰度、动作频率、仿 SSMS 手感）。
+  2. 确认后可继续生成 ⑨ 号正常比例剧情立绘，并由整合人评估规范修订与主工程合入方案。
+
 ## 2026-12-13 17:17 · AG03 高清素材生成清单 · 受阻（等用户用 nano banana 3 网页版出 2K/4K 图） · Antigravity → 用户
 
 - 目标与范围｜用户可用 nano banana 3 网页版出 2K/4K 图，要求给原始参考图和提示词。新增 [prompts/PROMPTS.md](prompts/PROMPTS.md) 和 [prompts/refs/](prompts/refs/)（9 张参考图，按编号命名）。成品放到 `src/assets/raw/hires/`。

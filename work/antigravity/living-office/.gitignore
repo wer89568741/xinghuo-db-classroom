@@ -3,3 +3,5 @@ evidence/_*
 dist/
 node_modules/
 test-results/
+src/assets/raw/hires/*.png
+src/assets/raw/hires/*.jpg

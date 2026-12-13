@@ -2,58 +2,58 @@
   "chen": {
     "idle": {
       "file": "chen-idle.png",
-      "w": 134,
+      "w": 137,
       "h": 262,
-      "ax": 67.0,
+      "ax": 68.5,
       "ay": 262
     },
     "front_a": {
       "file": "chen-front_a.png",
-      "w": 134,
+      "w": 137,
       "h": 262,
-      "ax": 67.0,
+      "ax": 68.5,
       "ay": 262
     },
     "front_b": {
       "file": "chen-front_b.png",
-      "w": 134,
+      "w": 137,
       "h": 262,
-      "ax": 67.0,
+      "ax": 68.5,
       "ay": 262
     },
     "coffee": {
       "file": "chen-coffee.png",
-      "w": 134,
-      "h": 263,
-      "ax": 67.0,
-      "ay": 263
+      "w": 137,
+      "h": 262,
+      "ax": 68.5,
+      "ay": 262
     },
     "back_a": {
       "file": "chen-back_a.png",
-      "w": 132,
+      "w": 134,
       "h": 262,
-      "ax": 66.0,
+      "ax": 67.0,
       "ay": 262
     },
     "back_b": {
       "file": "chen-back_b.png",
-      "w": 132,
+      "w": 133,
       "h": 262,
-      "ax": 66.0,
+      "ax": 66.5,
       "ay": 262
     },
     "side_a": {
       "file": "chen-side_a.png",
-      "w": 127,
+      "w": 129,
       "h": 262,
-      "ax": 63.5,
+      "ax": 64.5,
       "ay": 262
     },
     "side_b": {
       "file": "chen-side_b.png",
-      "w": 127,
+      "w": 129,
       "h": 262,
-      "ax": 63.5,
+      "ax": 64.5,
       "ay": 262
     }
   },
@@ -81,16 +81,16 @@
     },
     "coffee": {
       "file": "tang-coffee.png",
-      "w": 112,
+      "w": 111,
       "h": 254,
-      "ax": 56.0,
+      "ax": 55.5,
       "ay": 254
     },
     "back_a": {
       "file": "tang-back_a.png",
-      "w": 121,
+      "w": 123,
       "h": 254,
-      "ax": 60.5,
+      "ax": 61.5,
       "ay": 254
     },
     "back_b": {
@@ -102,9 +102,9 @@
     },
     "side_a": {
       "file": "tang-side_a.png",
-      "w": 133,
+      "w": 131,
       "h": 254,
-      "ax": 66.5,
+      "ax": 65.5,
       "ay": 254
     },
     "side_b": {
@@ -118,67 +118,67 @@
   "lu": {
     "idle": {
       "file": "lu-idle.png",
-      "w": 133,
+      "w": 134,
       "h": 275,
-      "ax": 66.5,
+      "ax": 67.0,
       "ay": 275
     },
     "front_a": {
       "file": "lu-front_a.png",
-      "w": 133,
+      "w": 135,
       "h": 275,
-      "ax": 66.5,
+      "ax": 67.5,
       "ay": 275
     },
     "front_b": {
       "file": "lu-front_b.png",
-      "w": 133,
+      "w": 135,
       "h": 275,
-      "ax": 66.5,
+      "ax": 67.5,
       "ay": 275
     },
     "coffee": {
       "file": "lu-coffee.png",
-      "w": 133,
+      "w": 135,
       "h": 275,
-      "ax": 66.5,
+      "ax": 67.5,
       "ay": 275
     },
     "back_a": {
       "file": "lu-back_a.png",
-      "w": 139,
+      "w": 141,
       "h": 275,
-      "ax": 69.5,
+      "ax": 70.5,
       "ay": 275
     },
     "back_b": {
       "file": "lu-back_b.png",
-      "w": 137,
+      "w": 140,
       "h": 275,
-      "ax": 68.5,
+      "ax": 70.0,
       "ay": 275
     },
     "side_a": {
       "file": "lu-side_a.png",
-      "w": 131,
+      "w": 132,
       "h": 275,
-      "ax": 65.5,
+      "ax": 66.0,
       "ay": 275
     },
     "side_b": {
       "file": "lu-side_b.png",
-      "w": 130,
+      "w": 132,
       "h": 275,
-      "ax": 65.0,
+      "ax": 66.0,
       "ay": 275
     }
   },
   "su": {
     "idle": {
       "file": "su-idle.png",
-      "w": 129,
+      "w": 130,
       "h": 254,
-      "ax": 64.5,
+      "ax": 65.0,
       "ay": 254
     },
     "front_a": {
@@ -204,23 +204,23 @@
     },
     "back_a": {
       "file": "su-back_a.png",
-      "w": 124,
+      "w": 125,
       "h": 254,
-      "ax": 62.0,
+      "ax": 62.5,
       "ay": 254
     },
     "back_b": {
       "file": "su-back_b.png",
-      "w": 124,
+      "w": 125,
       "h": 254,
-      "ax": 62.0,
+      "ax": 62.5,
       "ay": 254
     },
     "side_a": {
       "file": "su-side_a.png",
-      "w": 121,
+      "w": 120,
       "h": 254,
-      "ax": 60.5,
+      "ax": 60.0,
       "ay": 254
     },
     "side_b": {
@@ -241,9 +241,9 @@
     },
     "front_a": {
       "file": "xu-front_a.png",
-      "w": 118,
+      "w": 119,
       "h": 262,
-      "ax": 59.0,
+      "ax": 59.5,
       "ay": 262
     },
     "front_b": {
@@ -255,9 +255,9 @@
     },
     "coffee": {
       "file": "xu-coffee.png",
-      "w": 119,
+      "w": 118,
       "h": 262,
-      "ax": 59.5,
+      "ax": 59.0,
       "ay": 262
     },
     "back_a": {
@@ -269,9 +269,9 @@
     },
     "back_b": {
       "file": "xu-back_b.png",
-      "w": 117,
+      "w": 118,
       "h": 262,
-      "ax": 58.5,
+      "ax": 59.0,
       "ay": 262
     },
     "side_a": {
