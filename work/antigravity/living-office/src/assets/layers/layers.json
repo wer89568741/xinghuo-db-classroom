@@ -1,0 +1,88 @@
+{
+  "canvas": {
+    "w": 1344,
+    "h": 756
+  },
+  "seated": {
+    "chen": {
+      "work": {
+        "file": "seat-chen-work.png",
+        "x": 375,
+        "y": 354,
+        "w": 181,
+        "h": 335
+      },
+      "slack": {
+        "file": "seat-chen-slack.png",
+        "x": 363,
+        "y": 354,
+        "w": 186,
+        "h": 335
+      }
+    },
+    "tang": {
+      "work": {
+        "file": "seat-tang-work.png",
+        "x": 764,
+        "y": 366,
+        "w": 171,
+        "h": 323
+      },
+      "slack": {
+        "file": "seat-tang-slack.png",
+        "x": 753,
+        "y": 366,
+        "w": 180,
+        "h": 323
+      }
+    },
+    "lu": {
+      "work": {
+        "file": "seat-lu-work.png",
+        "x": 528,
+        "y": 224,
+        "w": 122,
+        "h": 226
+      },
+      "slack": {
+        "file": "seat-lu-slack.png",
+        "x": 528,
+        "y": 224,
+        "w": 140,
+        "h": 238
+      }
+    },
+    "su": {
+      "work": {
+        "file": "seat-su-work.png",
+        "x": 668,
+        "y": 229,
+        "w": 169,
+        "h": 231
+      },
+      "slack": {
+        "file": "seat-su-slack.png",
+        "x": 668,
+        "y": 232,
+        "w": 170,
+        "h": 228
+      }
+    },
+    "xu": {
+      "work": {
+        "file": "seat-xu-work.png",
+        "x": 1028,
+        "y": 273,
+        "w": 171,
+        "h": 276
+      },
+      "slack": {
+        "file": "seat-xu-slack.png",
+        "x": 1036,
+        "y": 273,
+        "w": 199,
+        "h": 277
+      }
+    }
+  }
+}
