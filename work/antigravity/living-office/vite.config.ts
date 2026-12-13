@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'node:path'
+import fs from 'node:fs'
 
 const rootDir = path.resolve(__dirname)
 
@@ -30,11 +31,27 @@ function offlineFilePlugin(): Plugin {
   }
 }
 
+/** 把 sql.js 的 wasm 以 base64 内联，保证 file:// 双击离线可用。 */
+function sqlWasmInline(): Plugin {
+  const id = 'virtual:sql-wasm'
+  return {
+    name: 'ag03-sql-wasm-inline',
+    resolveId(src) {
+      return src === id ? '\0' + id : null
+    },
+    load(src) {
+      if (src !== '\0' + id) return null
+      const file = path.resolve(rootDir, '../../../node_modules/sql.js/dist/sql-wasm.wasm')
+      return `export default ${JSON.stringify(fs.readFileSync(file).toString('base64'))}`
+    },
+  }
+}
+
 export default defineConfig({
   root: rootDir,
   base: './',
   cacheDir: path.join(rootDir, '.vite-cache'),
-  plugins: [vue(), offlineFilePlugin()],
+  plugins: [vue(), sqlWasmInline(), offlineFilePlugin()],
   server: {
     host: '127.0.0.1',
     port: 4185,

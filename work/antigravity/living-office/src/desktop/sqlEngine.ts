@@ -1,7 +1,7 @@
 // 教学模拟：界面与报错仿 SQL Server / SSMS，底层为浏览器内 SQLite（sql.js）。
 // 只覆盖课堂用到的 T-SQL 子集，结果不等于 SQL Server 实测。
 import initSqlJs, { type Database, type SqlJsStatic } from 'sql.js'
-import wasmDataUrl from 'sql.js/dist/sql-wasm.wasm?inline'
+import wasmBase64 from 'virtual:sql-wasm'
 
 export interface ResultSet {
   columns: string[]
@@ -66,8 +66,7 @@ INSERT INTO Orders VALUES ('O1001', 'C1', '2026-11-28', '已成交');
 let sqlStatic: SqlJsStatic | null = null
 let db: Database | null = null
 
-function dataUrlToBytes(url: string): Uint8Array {
-  const base64 = url.slice(url.indexOf(',') + 1)
+function base64ToBytes(base64: string): Uint8Array {
   const bin = atob(base64)
   const bytes = new Uint8Array(bin.length)
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
@@ -76,7 +75,7 @@ function dataUrlToBytes(url: string): Uint8Array {
 
 export async function initEngine(): Promise<void> {
   if (!sqlStatic) {
-    const wasmBinary = dataUrlToBytes(wasmDataUrl)
+    const wasmBinary = base64ToBytes(wasmBase64)
     sqlStatic = await initSqlJs({ wasmBinary: wasmBinary.buffer as ArrayBuffer })
   }
   resetDatabase()

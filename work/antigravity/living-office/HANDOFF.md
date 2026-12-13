@@ -1,5 +1,31 @@
 # AG03 · 美术改向与"活办公室"小样 · 交接记录
 
+## 2026-12-13 17:06 · AG03 活办公室小样 · 待复核（小样可运行，等用户看样） · Antigravity（美术讨论会话） → 用户 / 美术评审 / 课堂整合人
+
+- 目标与范围｜同下一条。本轮把小样做到可运行：活办公室、屏幕联动、推镜进入仿 Windows + 仿 SSMS 的模拟电脑。只写 `work/antigravity/living-office/`、`../AG03.md`。
+- 工作现场｜分支 `main`。上一提交 `9dfcebf`，本轮新提交见 `git log -- work/antigravity/living-office`。其他会话未提交的 0.2.0 改动仍未触碰。`dist/`、`.vite-cache/`、`evidence/_*` 已在本目录 `.gitignore` 中排除；`evidence/` 下的正式截图会提交。
+- 已完成｜
+  - 入口与说明：[README.md](README.md)。构建后双击 `dist/index.html` 即可离线打开，开发预览端口 4185。
+  - 素材：5 人 × 8 帧行走精灵 [src/assets/sprites/](src/assets/sprites/)，切帧工具 [tools/slice_sprites.py](tools/slice_sprites.py)。坐姿图层改为低阈值差分，并对屏幕区做严格掩码（脸部不再半透明，屏幕边不再有薄荷色描边）。
+  - 场景：[layout.ts](src/scene/layout.ts)（坐标、走廊寻路、透视缩放）、[engine.ts](src/scene/engine.ts)（工作 / 摸鱼 / 咖啡 / 洗手间 / 串门状态机，最多 3 人离座，咖啡机和洗手间各一人，工单中的人不离座，暂停，一键安静，叫回主角）、[OfficeWorld.vue](src/components/OfficeWorld.vue)（分层渲染、开门动画、头顶状态图标、漫符、主角屏幕嵌入迷你桌面）。
+  - 模拟电脑：[Desktop.vue](src/desktop/Desktop.vue)、[SsmsApp.vue](src/desktop/SsmsApp.vue)、[ShopApp.vue](src/desktop/ShopApp.vue)、[ChatApp.vue](src/desktop/ChatApp.vue)、[WindowFrame.vue](src/desktop/WindowFrame.vue)、[store.ts](src/desktop/store.ts)、[sqlEngine.ts](src/desktop/sqlEngine.ts)。迷你实例与全屏实例共用一个状态。
+  - 推镜：[App.vue](src/App.vue)。约 1 秒的 CSS transform 推镜，主角背影下沉淡出，末帧切换为同一位置的清晰全屏桌面加深色边框，焦点落在编辑器。Esc 反向返回。H 键显隐控制栏。
+  - 走查脚本 [tests/shots.mjs](tests/shots.mjs)，截图在 [evidence/](evidence/)（`1920-*`、`1366-*` 各 13 张）。
+- 关键决定｜
+  - 用户追加：保留岛型工位，后排屏幕改用头顶图标；洗手间只画门；允许 2–3 人同时离座；SQL Server 用方案 A。
+  - 只有前排和岛头三人接受串门（后排背靠窗，访客没有合理站位）。
+  - Rolldown（Vite 8）不支持对 wasm 使用 `?inline`，改用 vite 配置里的 `virtual:sql-wasm` 插件内联 base64。
+  - 主角屏幕上加了一层透明点击层，因为人物热区会挡住屏幕点击。
+- 验证｜环境：Windows，Node 24.14.0，本机 Chrome，复用根目录 `node_modules`，未安装新包。
+  - `npx --no-install vue-tsc -p work/antigravity/living-office/tsconfig.json --noEmit`：通过。
+  - `npx --no-install vite build --config work/antigravity/living-office/vite.config.ts`：通过（JS 约 1.1 MB，含内联 wasm）。
+  - `node work/antigravity/living-office/tests/shots.mjs`（`file://` 打开，拦截外网）在 1920×1080 和 1366×768 下各跑一次，全部达标：同时离座 3/3；暂停后 0.8 秒内位置不变；一键安静后离座 0/3；按钮加两次脚本调用只进入电脑 1 次；进入后焦点在 SQL 编辑器；F5 返回消息 547 CHECK 冲突，商家后台 P1 仍为 5；切唐悦后点屏幕可进入；4× 速度连跑 40 秒，离座峰值 3；控制台错误 0。
+  - 未实测：真实教室投影、Edge 和 Firefox、45 分钟实时连续运行、触屏、真实 SQL Server 对照、配音。H 键和"返回"按钮的最后两处小改只做了类型检查和构建，没有重跑走查。
+- 下一步｜
+  1. **等用户看样**：构建后双击 `dist/index.html`，或运行开发预览。请用户确认画风、Q 版萌度、动作频率和推镜手感。
+  2. 用户认可后，美术方面需要：更高分辨率的底图（或矢量重绘）、逐帧起身和坐下、走廊避让、老周来访精灵，以及正式剧情立绘（正常比例）。
+  3. 整合方面：把规范修订提议交给整合人。原规范中"3D 手办、最多一人离座、全员背影、洗手间门内不可见"等条目，将由 AG03.md 第 1–7 条替代。还要评估 `OfficeWorld` 与 AG01B `OfficeStage` 接口（hero、paused、reduced、active、sceneKey）的对齐方式，以及仿 SSMS 与主工程 `src/lesson/` 中 sql.js 运行器的合并方式。
+
 ## 2026-12-13 16:41 · AG03 美术改向与活办公室小样 · 进行中 · Antigravity（美术讨论会话） → 美术评审 / 课堂整合人
 
 - 目标与范围｜按用户在本会话的决定（汇总见 [AG03.md](../AG03.md)）把办公室美术改为 2D 日漫社畜剧风格，并做一个"活办公室"小样：人物分层会动、屏幕随状态变化、点击主角屏幕推镜进入仿 Windows 桌面加仿 SSMS。只写本目录和 `../AG03.md`。不改 PRD、[办公室规范](../../../docs/星火数科_开发前准备/00_常驻办公室视觉与角色切换规范.md)、主工程 `src/`，也不碰其他会话的 `office-layers/`、`office-motion/`、`phase3/`。

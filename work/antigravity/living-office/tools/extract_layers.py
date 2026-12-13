@@ -25,8 +25,10 @@ SEATS = {
     "su": [(668, 222), (848, 222), (848, 374), (806, 374), (806, 392), (789, 392), (789, 462), (668, 462)],
     "xu": [(1028, 268), (1248, 268), (1248, 582), (1028, 582)],
 }
+# 前排屏幕区域：这里会叠加真实桌面，图层只保留真正的人物像素，不外扩，避免薄荷色描边。
+SCREEN_RECTS = [(469, 400, 111, 71), (739, 400, 113, 70)]
 POSES = {"work": "seated-work.jpg", "slack": "seated-slack.jpg"}
-THRESH = 22
+THRESH = 11
 
 
 def fill_holes(mask: np.ndarray) -> np.ndarray:
@@ -53,12 +55,19 @@ def extract(bg: np.ndarray, im: np.ndarray, poly: list[tuple[int, int]]) -> tupl
     for i in range(1, n):
         if st[i, cv2.CC_STAT_AREA] >= 60:
             keep[lab == i] = 255
-    m = cv2.morphologyEx(keep, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    m = cv2.morphologyEx(keep, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
     m = cv2.dilate(m, np.ones((9, 9), np.uint8))
     # 边框处补零，便于填洞
     pad = np.pad(m, 1)
     pad = fill_holes(pad)
     m = pad[1:-1, 1:-1] & region
+    strict = ((diff > THRESH * 2.2) & (region > 0)).astype(np.uint8) * 255
+    strict = cv2.morphologyEx(strict, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    for sx, sy, sw, sh in SCREEN_RECTS:
+        ax0, ay0 = max(sx - x0, 0), max(sy - y0, 0)
+        ax1, ay1 = min(sx + sw - x0, m.shape[1]), min(sy + sh - y0, m.shape[0])
+        if ax0 < ax1 and ay0 < ay1:
+            m[ay0:ay1, ax0:ax1] = strict[ay0:ay1, ax0:ax1]
     alpha = cv2.GaussianBlur(m, (0, 0), 2.2)
     alpha = np.minimum(alpha, cv2.GaussianBlur(region, (0, 0), 1.5))
     # 矩形边缘强制淡出，避免硬边
