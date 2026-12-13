@@ -10,6 +10,9 @@ import { preloadAll } from './scene/assets'
 
 const vp = reactive({ w: window.innerWidth, h: window.innerHeight })
 const phase = ref<'office' | 'zoom-in' | 'computer' | 'zoom-out'>('office')
+const transitionMode = ref<'pop' | 'shoulder'>('pop')
+const overlayVisible = ref(false)
+const overlayExpanded = ref(false)
 const showNames = ref(false)
 const showControls = ref(true)
 const reduced = ref(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
@@ -42,24 +45,66 @@ const target = computed(() => {
   return { tw, th, tx, ty, k, x: tx - s.x * k, y: ty - s.y * k }
 })
 
+/** pop 模式：办公室背景只轻推到工位特写（1.42×）并柔和虚化，绝不穿过主角后脑勺。 */
+const popCam = computed(() => {
+  const s = SCREENS[world.hero]
+  const k = fit.value.k * 1.42
+  const cx = s.x + s.w / 2
+  const cy = s.y + s.h / 2
+  return { k, x: vp.w / 2 - cx * k, y: vp.h / 2 - cy * k }
+})
+
 const zoomed = computed(() => phase.value === 'zoom-in' || phase.value === 'computer')
-const DURATION = 1000
+const POP_MS = 560
+const SHOULDER_MS = 780
 
 const worldStyle = computed(() => {
-  const t = zoomed.value ? { x: target.value.x, y: target.value.y, k: target.value.k } : fit.value
+  const isPop = transitionMode.value === 'pop'
+  const dest = isPop ? popCam.value : { x: target.value.x, y: target.value.y, k: target.value.k }
+  const t = zoomed.value ? dest : fit.value
   const animate = (phase.value === 'zoom-in' || phase.value === 'zoom-out') && !reduced.value
+  const ms = isPop ? POP_MS : SHOULDER_MS
+  const ease = isPop ? 'cubic-bezier(0.22, 1, 0.36, 1)' : 'cubic-bezier(0.42, 0, 0.18, 1)'
+  const blurOn = isPop && zoomed.value
   return {
     transform: `translate(${t.x}px, ${t.y}px) scale(${t.k})`,
-    transition: animate ? `transform ${DURATION}ms cubic-bezier(0.62, 0, 0.22, 1)` : 'none',
+    filter: blurOn ? 'blur(5px) brightness(0.76)' : 'none',
+    transition: animate ? `transform ${ms}ms ${ease}, filter ${ms}ms ease` : 'none',
   }
 })
 
-const overlayStyle = computed(() => ({
-  left: `${target.value.tx}px`,
-  top: `${target.value.ty}px`,
-  width: `${target.value.tw}px`,
-  height: `${target.value.th}px`,
-}))
+/** FLIP：桌面层从主角显示器在视口中的精确矩形展开到全屏目标框。 */
+const overlayStyle = computed(() => {
+  const t = target.value
+  const base: Record<string, string | number> = {
+    left: `${t.tx}px`,
+    top: `${t.ty}px`,
+    width: `${t.tw}px`,
+    height: `${t.th}px`,
+    transformOrigin: '0 0',
+  }
+  if (transitionMode.value === 'pop') {
+    const s = SCREENS[world.hero]
+    const sx = fit.value.x + s.x * fit.value.k
+    const sy = fit.value.y + s.y * fit.value.k
+    const sw = s.w * fit.value.k
+    const sh = s.h * fit.value.k
+    const dx = sx - t.tx
+    const dy = sy - t.ty
+    const rx = sw / t.tw
+    const ry = sh / t.th
+    const animate = !reduced.value
+    base.transform = overlayExpanded.value ? 'translate(0px, 0px) scale(1, 1)' : `translate(${dx}px, ${dy}px) scale(${rx}, ${ry})`
+    base.borderRadius = overlayExpanded.value ? '6px' : '16px'
+    base.boxShadow = overlayExpanded.value
+      ? '0 24px 64px rgba(10, 18, 28, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12)'
+      : '0 6px 20px rgba(10, 18, 28, 0.28)'
+    base.transition = animate
+      ? `transform ${POP_MS}ms cubic-bezier(0.22, 1, 0.36, 1), border-radius ${POP_MS}ms ease, box-shadow ${POP_MS}ms ease`
+      : 'none'
+  }
+  return base
+})
 const deskScale = computed(() => target.value.tw / DESK_W)
 
 function syncDeskHeight(): void {
@@ -71,11 +116,14 @@ function wait(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms))
 }
 
+function nextFrame(): Promise<void> {
+  return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))
+}
+
 async function enterComputer(): Promise<void> {
   if (phase.value !== 'office') return
   phase.value = 'zoom-in' // 先占位，连点只进入一次
   enterCount.value++
-  // 主角不在座时先叫回来
   if (!summon(world.hero)) {
     phase.value = 'office'
     const t0 = performance.now()
@@ -84,8 +132,19 @@ async function enterComputer(): Promise<void> {
     phase.value = 'zoom-in'
   }
   world.actors[world.hero].pose = 'work'
-  await nextTick()
-  await wait(reduced.value ? 0 : DURATION + 30)
+  if (transitionMode.value === 'pop') {
+    overlayExpanded.value = false
+    overlayVisible.value = true
+    await nextTick()
+    if (!reduced.value) await nextFrame()
+    overlayExpanded.value = true
+    await wait(reduced.value ? 0 : POP_MS + 20)
+  } else {
+    await nextTick()
+    await wait(reduced.value ? 0 : SHOULDER_MS + 20)
+    overlayVisible.value = true
+    overlayExpanded.value = true
+  }
   world.paused = true // 进入电脑后停止后台走动
   phase.value = 'computer'
   await nextTick()
@@ -95,7 +154,15 @@ async function enterComputer(): Promise<void> {
 async function leaveComputer(): Promise<void> {
   if (phase.value !== 'computer') return
   phase.value = 'zoom-out'
-  await wait(reduced.value ? 0 : DURATION + 30)
+  if (transitionMode.value === 'pop') {
+    overlayExpanded.value = false
+    await wait(reduced.value ? 0 : POP_MS + 20)
+    overlayVisible.value = false
+  } else {
+    overlayVisible.value = false
+    overlayExpanded.value = false
+    await wait(reduced.value ? 0 : SHOULDER_MS + 20)
+  }
   phase.value = 'office'
   world.paused = pausedByTeacher.value
 }
@@ -153,14 +220,27 @@ onBeforeUnmount(() => {
 <template>
   <div class="app" :class="phase">
     <div class="stage">
-      <OfficeWorld :style="worldStyle" :show-names="showNames" :zooming="zoomed" :in-computer="phase === 'computer'" @enter="enterComputer" />
+      <OfficeWorld
+        :style="worldStyle"
+        :show-names="showNames"
+        :zooming="zoomed"
+        :in-computer="overlayVisible"
+        :transition-mode="transitionMode"
+        @enter="enterComputer"
+      />
     </div>
 
     <transition name="bezel">
-      <div v-if="phase === 'computer'" class="bezel" />
+      <div v-if="overlayVisible && (transitionMode === 'shoulder' || overlayExpanded)" class="bezel" :class="transitionMode" />
     </transition>
-    <div v-if="phase === 'computer'" class="overlay" :style="overlayStyle" data-testid="computer">
-      <Desktop :mini="false" :scale="deskScale" :owner="NAMES[world.hero]" />
+    <div
+      v-if="overlayVisible"
+      class="overlay"
+      :class="{ interactive: phase === 'computer' }"
+      :style="overlayStyle"
+      :data-testid="phase === 'computer' ? 'computer' : 'computer-anim'"
+    >
+      <Desktop :mini="phase !== 'computer'" :scale="deskScale" :owner="NAMES[world.hero]" />
     </div>
     <button v-if="phase === 'computer'" class="back" data-testid="back-office" @click="leaveComputer"><ArrowLeft :size="16" /> 返回 <kbd>Esc</kbd></button>
 
@@ -195,6 +275,10 @@ onBeforeUnmount(() => {
         <button data-testid="demo-restroom" @click="force(demoWho, 'restroom')"><DoorOpen :size="15" /> 洗手间</button>
         <button data-testid="demo-visit" @click="force(demoWho, 'visit')"><MessageSquare :size="15" /> 串门</button>
         <button data-testid="demo-slack" @click="force(demoWho, world.actors[demoWho].pose === 'work' ? 'slack' : 'work')"><Users :size="15" /> 摸鱼/干活</button>
+        <select v-model="transitionMode" title="进入电脑转场方式" data-testid="transition-mode">
+          <option value="pop">转场：屏幕展开</option>
+          <option value="shoulder">转场：绕肩推镜</option>
+        </select>
         <select v-model.number="speed" title="演示倍速">
           <option :value="1">1×</option>
           <option :value="2">2×</option>
@@ -242,9 +326,12 @@ select {
   background: #16191e;
   z-index: 50;
 }
+.bezel.pop {
+  background: rgba(16, 22, 30, 0.42);
+}
 .bezel-enter-active,
 .bezel-leave-active {
-  transition: opacity 0.25s ease;
+  transition: opacity 0.42s ease;
 }
 .bezel-enter-from,
 .bezel-leave-to {
@@ -256,6 +343,11 @@ select {
   overflow: hidden;
   border-radius: 3px;
   box-shadow: 0 0 0 1px #000;
+  pointer-events: none;
+  will-change: transform;
+}
+.overlay.interactive {
+  pointer-events: auto;
 }
 .back {
   position: absolute;

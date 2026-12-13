@@ -8,7 +8,12 @@ import { DESK_W } from '../desktop/store'
 import Desktop from '../desktop/Desktop.vue'
 import ColleagueScreen from './ColleagueScreen.vue'
 
-const props = defineProps<{ showNames: boolean; zooming: boolean; inComputer: boolean }>()
+const props = defineProps<{
+  showNames: boolean
+  zooming: boolean
+  inComputer: boolean
+  transitionMode: 'pop' | 'shoulder'
+}>()
 const emit = defineEmits<{ enter: [] }>()
 
 const SEAT_Z: Record<Who, number> = { lu: 10, su: 10, xu: 12, chen: 20, tang: 20 }
@@ -96,15 +101,19 @@ function seatStyle(id: Who, pose: 'work' | 'slack') {
   const L = SEAT_LAYERS[id][pose]
   const a = world.actors[id]
   const on = a.pose === pose ? 1 : 0
-  const heroFade = props.zooming && id === world.hero
+  // 屏幕展开模式：主角原地保持 100% 不透明，绝不鬼影；
+  // 绕肩推镜模式：主角不透明地向侧下方视差滑出镜头并轻微虚化，模拟摄影机绕肩推进。
+  const sidestep = props.zooming && props.transitionMode === 'shoulder' && id === world.hero
+  const dx = id === 'chen' ? -135 : 135
   return {
     left: `${L.x}px`,
     top: `${L.y}px`,
     width: `${L.w}px`,
     height: `${L.h}px`,
-    opacity: heroFade ? 0 : a.seatAlpha * on,
+    opacity: a.seatAlpha * on,
     zIndex: SEAT_Z[id],
-    transform: heroFade ? 'translateY(60px) scale(1.15)' : undefined,
+    transform: sidestep ? `translate(${dx}px, 72px) scale(1.24)` : undefined,
+    filter: sidestep ? 'blur(4px)' : undefined,
   }
 }
 
@@ -248,7 +257,7 @@ function onSeatClick(id: Who): void {
 .seat {
   position: absolute;
   pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.6s ease;
+  transition: opacity 0.35s ease, transform 0.72s cubic-bezier(0.32, 0.08, 0.24, 1), filter 0.55s ease;
   transform-origin: 50% 100%;
 }
 .seat.busy {
