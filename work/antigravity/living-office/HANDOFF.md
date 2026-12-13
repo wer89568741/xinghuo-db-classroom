@@ -1,5 +1,17 @@
 # AG03 · 美术改向与"活办公室"小样 · 交接记录
 
+## 2026-12-13 18:33 +08:00 · AG03 六人剧情立绘与方形头像定妆入库 · 已完成 · Antigravity → Codex / 课堂整合人
+
+- 目标与范围｜用户按 [prompts/PROMPTS.md](prompts/PROMPTS.md) 第 ⑨ 节生成全部 6 位角色的《时光代理人》风格 4K 竖版立绘（`3504×4672`），本轮完成验收、打包入库与交接，未改动 `chen-cut/` 或主工程 `src/`。
+- 工作现场｜分支 `main`，资产与打包脚本已提交于 `5f3b861`（注：该提交也一并纳入了并行会话当时在 `living-office/` 中已落盘的 `chen-cut/` 与复核文件，均原样保留未改）。6 张 4K 原图保留在本机 `src/assets/raw/hires/portrait-{chen,tang,su,lu,xu,zhou}.png`（已被 `.gitignore` 排除）。
+- 已完成｜
+  - 打包脚本：[tools/pack_portraits.py](tools/pack_portraits.py)。
+  - 6 张剧情立绘：`src/assets/portraits/portrait-{chen,tang,su,lu,xu,zhou}.jpg`（`900×1200`）。
+  - 6 张方形头像：`src/assets/portraits/avatar-{chen,tang,su,lu,xu,zhou}.jpg`（`320×320`）。
+  - 清单 [src/assets/portraits/portraits.json](src/assets/portraits/portraits.json) 与 6 人定妆合集留证 [evidence/portraits-cast.jpg](evidence/portraits-cast.jpg)。
+- 验证｜`python -X utf8 tools/pack_portraits.py` 通过；人工读图核验 6 人合集与 6 张头像：画风高度统一、光影通透、人脸居中、识别色块与 4K 活办公室 Q 版 100% 对应。
+- 下一步｜由 Codex / 课堂整合人直接取用 `src/assets/portraits/` 接入对话立绘与 `phase3/` 序章；转场方案继续按 Codex 上一条记录推进。
+
 ## 2026-12-13 18:19 +08:00 · AG03 接手与转场复核 · 待讨论 · Codex → 用户与课堂整合人
 
 - 目标与范围｜已读 [任务卡](../AG03.md)、本交接及 [README](README.md)。用户明确两种转场都不满意，先讨论新镜头。用户已有定妆图，将提供文件或路径。不要自行生成替代立绘或批量扩图。
