@@ -86,21 +86,28 @@ Background: one flat solid pure magenta color (#FF00FF) everywhere — no gradie
 
 ---
 
-## ⑨ 正式剧情立绘（正常比例，可以晚点做）
+## ⑨ 正式剧情立绘（正常比例 · 《时光代理人》现代都市国漫质感）
 
-这一项是全新的设计，不是高清重制。建议等 ①–⑧ 换上、看过效果后再做。先出一张试试画风：
+> [!IMPORTANT]
+> **不要上传任何旧参考图**（不要传 `09-人物对照` 或 Q 版图），纯文字生成，避免被 Q 版简化五官拖累画质。靠发型、穿搭和标志配饰与 Q 版保持同一人身份，平时 Q 版萌、进剧情切高颜值立绘形成反差惊艳感。
 
-- **上传**：`refs/09-人物对照-第一轮A.jpg`、`refs/02-全员工作-原版.jpg`
+- **上传**：无（纯文字）
 - **规格**：横版 16:9，4K
 - **保存为**：`hires/portraits-test.png`
 
 ```text
-Character design sheet for an original Chinese workplace comedy anime set in a small Changsha software company. Six adults shown full body, natural human proportions (about 7 heads tall), standing in a row, evenly spaced, not overlapping, on a flat plain light grey background (#EDEDED). Polished modern TV-anime style, clean crisp line art, soft cel shading, warm friendly expressions, light office-comedy mood. Each person must clearly match their SD chibi version in the reference images (same hairstyle, outfit and colors) so the two styles are recognizably the same person. Distinct faces and body types — they must not look like the same face template.
-Left to right: Chen Yihang (21, male intern, short spiky messy black hair, dusty slate-blue hoodie with white drawstrings, dark pants, sneakers, eager grin); Tang Yue (21, female intern, long black half-up ponytail with a coral-red scrunchie, oatmeal knit cardigan, ivory top, navy skirt, quick teasing smile); Su Jin (26, female QA tester, straight black ear-length bob, loose dark forest-green jacket, cream headphones around neck, sharp mischievous look); Lu (late 30s, male senior engineer, square black glasses, short dark hair greying at the temples, blue-grey plaid shirt with rolled sleeves, navy thermos in hand, calm deadpan face); Xu Lan (32, female R&D manager, neat low bun, tailored light grey blazer, white blouse, blue folder, composed knowing smile); Zhou (early 30s, male product manager, soft wavy chestnut hair, cream overshirt, orange lanyard, phone in hand, slightly flustered).
-No text, no logos, no watermark.
+Ultra-polished modern Chinese urban anime (donghua) character bust sheet in the sleek, stylish cinematic aesthetic of contemporary high-budget urban donghua (clean sharp trendy character design, effortless youthful charisma, fashion-editorial silhouettes, breathtaking sunlit lighting). Arrange SIX distinct adult characters in a perfectly even 3 columns x 2 rows grid on a clean luminous pure white background, shown from chest up, generous breathing space around each head, no borders, no frames, no text, no watermark.
+Art direction: crisp delicate colored linework (deep slate/warm umber lines, zero heavy black outlines), luminous translucent cel-and-soft shading, striking warm sunlight with cool blue-violet ambient shadows and subtle golden rim light on hair and shoulders, finely layered airy hair strands with glossy highlights, sharp expressive anime eyes with detailed irises and sparkling catchlights, attractive modern adult proportions and distinct bone structures. Stylish, cinematic, eye-catching — NOT flat textbook art, NOT stiff passport poses, NOT chibi.
+
+Top left: Chen Yihang (21, male intern) — tousled spiky jet-black hair with dynamic loose strands, bright amber-brown eyes, charismatic carefree boyish grin, trendy oversized muted slate-blue hoodie with crisp white drawstrings over a white crew-neck tee, relaxed 3/4 angle looking over his shoulder slightly.
+Top middle: Tang Yue (21, female intern) — silky long dark hair in a lively high half-up ponytail tied with a coral-red scrunchie, airy curtain bangs, sharp sparkling eyes, witty playful side-smile, stylish light oatmeal cable-knit cardigan casually draped over a crisp ivory blouse.
+Top right: Su Jin (26, female QA engineer) — sleek asymmetrical black ear-length bob tucked behind one ear showing a tiny silver stud, cool sharp almond eyes with a confident teasing smirk, chic loose dark forest-green utility jacket over a black turtleneck, sleek cream over-ear headphones resting around her neck.
+Bottom left: Lu (late 30s, male senior tech mentor) — handsome mature urban mentor with effortless cool-uncle charm, neatly textured dark hair with subtle silver-grey temples, refined thin black square glasses catching a faint light reflection, warm deadpan half-smile, tailored blue-grey plaid shirt with top button open over a white tee.
+Bottom middle: Xu Lan (32, female R&D director) — poised, striking career woman, glossy dark hair in an elegant low chignon with a few soft framing strands, minimalist gold hoop earrings, intelligent composed smile with quiet authority, sharp-cut pale grey blazer over a crisp white silk blouse.
+Bottom right: Zhou (early 30s, male product manager) — softly tousled chestnut-brown wavy hair, charming slightly flustered earnest expression, stylish casual cream overshirt over a white tee with a vivid orange work lanyard around his neck.
 ```
 
-**验收**：六个人的脸明显不同，年龄看得出来（陆工最年长，两位实习生最年轻）；和 Q 版放在一起认得出是同一个人；整体是轻松喜剧的感觉，不要太美型、太偶像化。
+**验收**：颜值和光影有明显“精品国漫主视觉”惊艳感；六人脸型、眼神、年龄层次分明；发型和衣服与 Q 版一一对应，能认出是同一批同事。确认画风后，再按此图做**单人竖版立绘 + 多表情**。
 
 ---
 
