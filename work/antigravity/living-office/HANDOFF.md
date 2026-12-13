@@ -1,5 +1,14 @@
 # AG03 · 美术改向与"活办公室"小样 · 交接记录
 
+## 2026-12-13 18:19 +08:00 · AG03 接手与转场复核 · 待讨论 · Codex → 用户与课堂整合人
+
+- 目标与范围｜已读 [任务卡](../AG03.md)、本交接及 [README](README.md)。用户明确两种转场都不满意，先讨论新镜头。用户已有定妆图，将提供文件或路径。不要自行生成替代立绘或批量扩图。
+- 工作现场｜`main`，接手基线 `c6dfb24`，已核对最近八次提交。0.2.0 和 [AG02](../phase3/HANDOFF.md) 仍含本地未提交文件，见[协调交接](../../coordination/HANDOFF.md)。本次未改主程序、转场代码、PRD 或课包。
+- 已完成｜更正 README 的底图和转场旧描述。核实本机 8 张 5440×3060 原图、3840×2160 底图、10 张坐姿层与 40 张动作精灵。留存 [屏幕展开实帧](evidence/review-chen-pop.jpg) 与 [绕肩实帧](evidence/review-chen-shoulder.jpg)，以模式名称区分本次取帧，旧截图文件名中的百分比不能证明进度或所用模式。
+- 关键决定｜旧方案仅供对照。讨论稿建议让角色手部操作触发切镜，借 A 桌双色便签或 B 桌杯子衔接第一人称近景，最后让桌面铺满视口。禁止穿过头部或让坐姿人物离开椅子滑走。该分镜尚未获选。
+- 验证｜从仓库根运行 `node_modules/.bin/vue-tsc.cmd -p work/antigravity/living-office/tsconfig.json --noEmit` 和 `node_modules/.bin/vite.cmd build --config work/antigravity/living-office/vite.config.ts --outDir evidence/_review-build` 均通过，内联 wasm 单包有体积提示。Playwright 在 1366×768、离线 file 下复核 Chrome、Edge 各两人两模式，主角在座时连点只进入一次、编辑器获焦、Esc 返回。两浏览器均验证 A 桌首次 F5 出现模拟 547、回查仍为 5。Edge 首轮过早点“消息”超时，等查询完成后再切页通过。延迟执行完成会自动选页，后续整合时注意。未实测连续 45 分钟、真实教室、机房 SQL Server 或整合后流程。
+- 下一步｜先与用户选定第一人称切入方式及终帧，再做 A 桌短样。用户提供定妆图后核对人物、服装、比例、立绘与头像裁切。接入前对照 [FirstLessonModule](../phase3/src/components/FirstLessonModule.vue) 及 [课堂状态](../../../src/store/classroom.ts)，保持 E01 进入纸单、E09 进入 SQL。样板的 `world` 和 `desk` 是模块级单例，班级与课次切换须隔离，练习库不可代替课堂实算与教师确认。新旧规则冲突随获批方案再同步。
+
 ## 2026-12-13 18:15 · AG03 阶段收口交接 · 待复核（办公室与转场小样已成型，立绘待单人出图，移交下一 Agent） · Antigravity → GPT / 课堂整合人
 
 - 目标与范围｜本会话完成美术方向重构（2D 日漫社畜剧 + 马维斯式“活办公室” + 仿 Windows/SSMS 模拟电脑 + 丝滑转场），全部产出严格隔离在 `work/antigravity/AG03.md` 与 `work/antigravity/living-office/`，**未改动**主工程 `src/`、共享 PRD、`docs/星火数科_开发前准备/00_常驻办公室视觉与角色切换规范.md` 或其他并行会话目录（`office-layers/`、`office-motion/`、`phase3/`）。

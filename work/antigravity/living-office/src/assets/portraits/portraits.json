@@ -1,0 +1,38 @@
+{
+  "chen": {
+    "portrait": "portrait-chen.jpg",
+    "avatar": "avatar-chen.jpg",
+    "w": 900,
+    "h": 1200
+  },
+  "tang": {
+    "portrait": "portrait-tang.jpg",
+    "avatar": "avatar-tang.jpg",
+    "w": 900,
+    "h": 1200
+  },
+  "su": {
+    "portrait": "portrait-su.jpg",
+    "avatar": "avatar-su.jpg",
+    "w": 900,
+    "h": 1200
+  },
+  "lu": {
+    "portrait": "portrait-lu.jpg",
+    "avatar": "avatar-lu.jpg",
+    "w": 900,
+    "h": 1200
+  },
+  "xu": {
+    "portrait": "portrait-xu.jpg",
+    "avatar": "avatar-xu.jpg",
+    "w": 900,
+    "h": 1200
+  },
+  "zhou": {
+    "portrait": "portrait-zhou.jpg",
+    "avatar": "avatar-zhou.jpg",
+    "w": 900,
+    "h": 1200
+  }
+}

@@ -1,0 +1,6 @@
+dist/
+.vite-cache/
+evidence/_*
+evidence/cuts-silent*.mp4
+*.zip
+
