@@ -1,0 +1,75 @@
+.desk-scroll {
+  position: absolute; inset: 0; overflow: auto;
+  background: #e7eef7; scrollbar-color: #98aec5 #e7eef7;
+}
+.desk-scroll .p3-desktop {
+  min-height: 100%;
+  padding: 0 0 1.5rem;
+  background: #e7eef7;
+  gap: 1rem;
+}
+.desk-scroll .p3-desktop:has(.p3-folded-gate) {
+  grid-template-rows: auto auto 1fr;
+  background: radial-gradient(ellipse at 32% 5%, #ebf6ff, #dbe8f5 75%);
+}
+.desk-scroll .p3-desktop-bar {
+  border: 0; border-radius: 0; background: #213956;
+  padding: 0.75rem var(--gutter); gap: 0.6rem;
+  position: sticky; top: 0; z-index: 3;
+  box-shadow: 0 3px 8px #13274515;
+}
+.desk-scroll .p3-desktop-identity h1 { font-size: 1.18rem; color: white; }
+.desk-scroll .p3-desktop-sub { color: #cedef0; }
+.desk-scroll .p3-desktop-sub span:not(:first-child) { display: none; }
+.desk-scroll .p3-desktop-tabs { background: #0f233d; }
+.desk-scroll .p3-tab-btn:not([aria-selected=true]) { color: #d5e1ec; }
+.desk-scroll .p3-tab-btn[aria-selected=true] { color: #192d48; }
+.desk-scroll .p3-desktop-actions .secondary { background: transparent; color: white; border-color: #ffffff3d; }
+.desk-scroll .p3-desktop-actions .secondary:hover { background: #3e5877; }
+.desk-scroll .p3-desktop-actions .primary { background: #eef6ff; color: #223e62; }
+.desk-scroll .p3-desktop > :not(.p3-desktop-bar,.p3-modal-backdrop) { margin-inline: var(--gutter); min-width: 0; }
+.desk-scroll .p3-folded-paper {
+  width: min(47rem,100%);
+  max-width: none;
+  background: linear-gradient(#fffdf6, #fffdf6 49%, #f5f0e6 50%, #fffdf8 52%);
+  border: 1px solid #d7d2c8;
+  border-radius: 3px;
+  padding: 2.3rem 2.5rem;
+  box-shadow: -4px 5px 0 #fffdf6, -5px 6px 0 #dbd8d4, 0 25px 45px #19375925;
+  gap: 1.15rem;
+}
+.desk-scroll .p3-folded-paper .p3-k-badge {
+  justify-self: start;
+  color: #815017; background: #ffedbd;
+  border-radius: 3px;
+  padding: 0.3rem 0.7rem;
+}
+.desk-scroll .p3-folded-gate { padding: 1rem 0 2rem; }
+.desk-scroll .p3-folded-paper h2 { font-size: 1.6rem; }
+.desk-scroll .p3-folded-paper p { line-height: 1.95; font-size: 1.08rem; }
+.desk-scroll .p3-folded-crease { background: linear-gradient(225deg,#dfecf8 50%,#e8d7ae 51%); border-radius: 0; }
+.desk-scroll .p3-folded-actions { margin-top: 1rem; }
+.desk-scroll .p3-slips-section { padding: 1.2rem; }
+.desk-scroll .p3-modal-backdrop { top: var(--h); }
+.view .ag04-live-desktop[style] .p3-modal-backdrop { top: 0; }
+.desk-scroll .p3-tutorial-card { width: min(52rem,95vw); }
+.desk-scroll .p3-tutorial-body { align-items: center; padding: 1.5rem; gap: 1.5rem; }
+.desk-scroll .p3-tutorial-body .real-photo {
+  width: min(18rem,32vw); height: auto; aspect-ratio: 3/4; border: none;
+  border-radius: 0.85rem;
+}
+.desk-scroll .p3-tutorial-body .p3-line-speaker strong { font-size: 1.3rem; }
+.desk-scroll .p3-tutorial-body .p3-tutorial-quote { font-size: 1.4rem; line-height: 1.7; }
+.desk-scroll .p3-tutorial-body .p3-footnote { display: none; }
+@media (max-width: 1140px) {
+  .desk-scroll .p3-desktop-bar { position: static; }
+  .desk-scroll .p3-desktop-tabs { order: 3; }
+}
+@media (max-width: 800px) {
+  .desk-scroll .p3-desktop-tabs, .desk-scroll .p3-tutorial-body { flex-wrap: wrap; }
+  .desk-scroll .p3-desktop { grid-template-columns: minmax(0,1fr); }
+  .desk-scroll .p3-folded-paper { padding-inline: 1rem; }
+  .desk-scroll .p3-folded-paper button, .desk-scroll .p3-desktop button { white-space: normal; }
+  .desk-scroll .p3-tutorial-body .real-photo { width: 6rem; }
+}
+

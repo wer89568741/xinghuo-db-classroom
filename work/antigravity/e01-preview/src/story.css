@@ -1,0 +1,130 @@
+/* AG04 保留逐句控制与定妆选角。远景展示 AG02 原场景，人物对话用对应的说话人。 */
+.view .ag04-prologue { --edge: clamp(1rem, 3.8vw, 6rem); position: relative; overflow-y: auto; }
+.view .ag04-prologue .ag04-canvas { min-height: 18rem; }
+.view > .e01-comic { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.view > .e01-comic > :is(video, img, canvas) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.view .ag04-prologue .ag04-hud { left: var(--edge); top: 1.25rem; }
+.view .ag04-hud .ag04-hud-right, .view .ag04-hud .is-muted { display: none; }
+.view .ag04-hud-left {
+  padding: 0.64rem 1rem;
+  background: #102742e8;
+  border-radius: 0.56rem;
+  gap: 0.95rem;
+}
+.view .ag04-hud-left .ag04-badge {
+  font-size: 0.95rem; padding: 0; background: none; border: none; backdrop-filter: none;
+}
+.view .ag04-hud .is-time { color: var(--gold); font-size: 1.1rem; }
+.view .ag04-prologue:not(.is-selecting) .ag04-canvas {
+  position: absolute; inset: 0; min-height: 100%;
+}
+.view .ag04-prologue:not(.is-selecting) .ag04-bg-art {
+  filter: none; transform: none; object-position: center 38%;
+}
+.view .ag04-prologue:not(.is-selecting) .ag04-bg-scrim {
+  background: linear-gradient(180deg, #0c254829, transparent 24%, transparent 49%, #0a1f3b54 62%, #0b1e38ed 80%, #0b1d36);
+}
+.view .ag04-prologue:not(.is-selecting) .ag04-cast-layer,
+.view .ag04-prologue .ag04-float-card.is-door,
+.view .ag04-prologue .ag04-float-card.is-phone { display: none; }
+.view .ag04-prologue .ag04-float-card.is-slip {
+  position: absolute; left: var(--edge); top: 5rem; right: auto; bottom: auto; border-radius: 0.5rem;
+}
+.view .ag04-float-card.is-slip small { display: none; }
+.view .ag04-prologue .ag04-tray {
+  padding: 1rem var(--edge) 1.4rem;
+  gap: 0.9rem;
+}
+.view .ag04-prologue:not(.is-selecting) .ag04-tray {
+  z-index: 1;
+  margin-top: auto;
+  background: transparent;
+  border: none;
+}
+.view .ag04-prologue .ag04-step-bar { order: 2; }
+.view .ag04-prologue .ag04-step-shortcuts { position: absolute; right: var(--edge); top: 1.25rem; z-index: 21; }
+.view .ag04-step-shortcuts button.ag04-link-btn {
+  background: #102742e0; color: white; font-size: 0.94rem; padding: 0.64rem 1rem; border: none;
+}
+.view .ag04-step-shortcuts button.ag04-link-btn:enabled:hover { background: #12477a; }
+.view .ag04-prologue .ag04-step-dots { gap: 0.45rem; }
+.view .ag04-prologue .ag04-step-pill {
+  position: relative;
+  width: clamp(1.25rem, 3.6vw, 4.5rem);
+  height: 1.85rem;
+  font-size: 0;
+  padding: 0;
+  background: none;
+  border: none;
+}
+.view .ag04-step-pill::after {
+  content: ""; position: absolute; inset: calc(50% - 2px) 0; border-radius: 5px; background: #b5c6de;
+}
+.view .ag04-step-pill.active::after { background: var(--gold); }
+.view .ag04-step-pill.done::after, .view .ag04-step-pill:enabled:hover::after { background: white; }
+.view .ag04-dialogue-panel .ag04-subtitle-box {
+  align-items: center; gap: 1.1rem; padding: 0; border: none; background: transparent;
+  min-height: 6.55rem; max-width: 80rem; width: 98%; text-shadow: 0 2px 4px #061122;
+}
+.view .ag04-subtitle-box .ag04-avatar { width: 5rem; height: 5rem; border: 2px solid #fff; }
+.view .ag04-subtitle-box .ag04-subtitle-meta strong { color: var(--gold); font-size: 1.24rem; }
+.view .ag04-subtitle-box .ag04-subtitle-meta .is-narrator-label { font-size: 1rem; }
+.view .ag04-subtitle-body .ag04-line-counter { margin-left: 0.4rem; color: #dfe6f0; font-size: 0.94rem; }
+.view .ag04-subtitle-body .ag04-subtitle-text {
+  font-size: clamp(17px, 1.5vw, 28px); font-weight: 550; line-height: 1.55; color: white;
+}
+.view .ag04-prologue .ag04-line-strip { display: none; }
+.view .ag04-prologue .ag04-story-footer {
+  position: absolute; bottom: 1.1rem; right: var(--edge); gap: 0.75rem;
+}
+.view .ag04-prologue .ag04-btn { padding: 0.6rem 1rem; font-size: 0.95rem; min-height: 2.6rem; }
+.view .ag04-prologue .ag04-btn.primary {
+  background: #253e5c; color: white; box-shadow: none;
+}
+.view .ag04-prologue .ag04-btn.primary:hover:not(:disabled) { background: #355677; }
+.view .ag04-prologue .ag04-select-actions .primary:enabled,
+.view .ag04-line-nav [data-testid=line-next]:enabled,
+.view .ag04-story-footer:not(:has([data-testid=line-next]:enabled)) .primary {
+  background: var(--gold); color: #142946; border-color: var(--gold);
+}
+.view .ag04-prologue .ag04-line-nav button:disabled { display: none; }
+.view .ag04-prologue .ag04-line-nav [data-testid=line-next]:enabled:hover,
+.view .ag04-prologue .ag04-select-actions .primary:enabled:hover { background: #ffde99; }
+.view .ag04-prologue.is-selecting .ag04-step-dots,
+.view .ag04-prologue.is-selecting .ag04-caption { display: none; }
+.view .ag04-prologue .ag04-cast-layer { align-items: center; padding-block: 0.9rem; }
+.view .ag04-cast-layer .ag04-actor { height: min(97%, 43vw); }
+.view .ag04-select-intro h1 { font-size: 1.65rem; }
+.view .ag04-prologue .ag04-select-intro, .view .ag04-prologue .ag04-preview-box {
+  background: none; border: none; padding: 0.65rem;
+}
+.view .ag04-prologue .ag04-select-panel { gap: 1.25rem; align-items: center; }
+.view .ag04-select-panel .ag04-role-card { white-space: normal; text-align: left; }
+.view .ag04-select-panel .ag04-select-actions { justify-content: flex-start; }
+.view .ag04-prologue .ag04-select-overlay { display: none; }
+.view .ag04-prologue .ag04-actor-frame { border-radius: 1rem; border-bottom: 2px solid #ffffff38; }
+.view .ag04-prologue .ag04-step-pill:focus-visible { outline: 2px solid var(--gold); }
+.view .ag04-prologue .ag04-step-pill:hover::before,
+.view .ag04-prologue .ag04-step-pill:focus-visible::before {
+  content: attr(aria-label); font-size: 0.9rem; color: white; background: #132947;
+  border-radius: 5px; padding: 0.3rem 0.65rem; bottom: 100%; position: absolute; left: 0;
+}
+.view .ag04-prologue .ag04-select-actions button.primary:hover:not(:disabled),
+.view .ag04-prologue .ag04-line-nav [data-testid=line-next]:hover:not(:disabled) { color: #142946; background: #ffe197; }
+@media (max-width: 940px), (max-height: 590px) {
+  .view .ag04-prologue .ag04-step-dots { display: none; }
+  .view .ag04-dialogue-panel .ag04-subtitle-box { margin-bottom: 2.7rem; width: 100%; }
+  .view .ag04-prologue .ag04-hud-left .ag04-badge:not(.is-time) { display:none; }
+  .view .ag04-prologue:not(.is-selecting) .ag04-tray { background: linear-gradient(transparent, #0b1e38d4 28%); padding-top: 3rem; }
+}
+@media (max-width: 690px) {
+  .view .ag04-prologue .ag04-select-panel { grid-template-columns: 1fr; gap: 0.4rem; }
+  .view .ag04-prologue .ag04-select-intro p { display: none; }
+  .view .ag04-subtitle-box .ag04-avatar, .view .ag04-prologue .ag04-hud-left { display: none; }
+  .view .ag04-prologue .ag04-btn, .view .ag04-step-shortcuts button.ag04-link-btn {
+    font-size: 0.85rem; padding: 0.5rem;
+  }
+  .view .ag04-prologue .ag04-story-footer { gap: 0.3rem; flex-wrap: wrap; }
+  .view .ag04-prologue .ag04-cast-layer { inset-inline: 0.5rem; }
+}
+

@@ -32,8 +32,8 @@ export function compose(mode: Mode, phase: Phase, t: number, w: number, h: numbe
   const base = Math.max(w / 1344, h / 756)
   const originX = Math.min(672, 486 + w / base * 0.139)
   const originY = Math.min(478, Math.max(378, 460 - h / base * 0.11))
-  const centerX = originX + (492 - originX) * zoom * 1.38
-  const centerY = originY + (476 - originY) * zoom * 1.3
+  const centerX = originX + (492 - originX) * zoom * 2.14
+  const centerY = originY + (476 - originY) * zoom * 1.66
   const k = base * (1 + zoom)
   const worldCamera = matrix(w / 2 - centerX * k, h / 2 - centerY * k, k)
 
@@ -41,11 +41,11 @@ export function compose(mode: Mode, phase: Phase, t: number, w: number, h: numbe
   // 机位沿视线推进，桌面与显示器使用同一组角点，最后一帧正好覆盖视口。
   const dolly = back ? 1 - 0.76 * ramp(t, 0, 200) ** 1.7
     : phase === 'desktop' ? 1 : ease(ramp(t, povAt[mode], lengthMs[mode]))
-  const fill = mode === 'daily' ? 0.747 : mode === 'comic' ? 0.69 : 0.649
+  const fill = mode === 'daily' ? 0.756 : mode === 'comic' ? 0.705 : 0.688
   const rw = w * (fill + (1 - fill) * dolly)
   const rh = h * ((fill - 0.035) + (1.035 - fill) * dolly)
   const x = (w - rw) / 2
-  const y = h * 0.081 * (1 - dolly)
+  const y = h * 0.1 * (1 - dolly)
   const sx = rw / 1025
   const sy = rh / 533
   const art = matrix(x - 323 * sx, y - 93 * sy, sx, sy)

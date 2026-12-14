@@ -1,0 +1,64 @@
+.panel-dialog {
+  padding: 0; outline: none; color: var(--ink); background: #fff;
+  width: min(33rem, 94vw); max-width: 96vw; max-height: 89dvh;
+  box-shadow: 0 25px 110px #1c2c3e42; border: 0; border-radius: 1.15rem; overscroll-behavior: contain;
+}
+.panel-dialog::backdrop { background: #15243266; backdrop-filter: blur(4px) }
+.panel-dialog[open] { animation: reveal .16s ease-out }
+@keyframes reveal { from { opacity: .4; transform: translateY(6px) } to { opacity: 1; transform: translateY(0) } }
+body:has(dialog[open]) { overflow: hidden }
+.panel-dialog.panel-ledger,.panel-dialog.panel-detail { width: min(43rem,94vw) }
+.panel-shell > header { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 2; padding: 1.1rem 1rem 1rem 1.65rem; background: #fff; border-bottom: 1px solid var(--line) }
+.panel-shell > header h2 { outline: none }
+.panel-block { display: grid; padding: 1.4rem 1.65rem 1.7rem; gap: 1.1rem; grid-template-columns: minmax(0,1fr); line-height: 1.6; overflow-wrap: anywhere }
+.panel-block > p { color: var(--muted) }
+.panel-block > .hint-text { font-size: 1.23rem; color: var(--ink) }
+.panel-block .choices { display: grid; grid-template-columns: 1fr 1fr }
+.panel-block .role-choice { width: 100%; max-width: none }
+.panel-block .portrait { width: 3.2rem }
+.entry { justify-content: flex-start; align-items: center; text-align: left; gap: .92rem; padding: .85rem 1rem; border: 1px solid var(--line); font-size: 1rem; line-height: 1.6; white-space: normal }
+.entry svg:first-child { color: var(--pine); font-size: 1.1rem }
+.entry svg:last-child { margin-left: auto; color: var(--muted) }
+.entry:hover, .class-grid button:hover { background: #f1f8f4; border-color: #a5c9bd }
+.entry small,.setting-row small,.history-item p { display: block; font-size: .89rem; font-weight: 450; color: var(--muted); margin-top: .1em }
+.dialog-actions { display: flex; justify-content: flex-end; gap: .7rem; flex-wrap: wrap }
+.class-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .65rem }
+.class-grid button { padding: .88rem .38rem; border: 1px solid var(--line) }
+.class-grid button[aria-pressed=true],.switch[aria-checked=true] { background: var(--pine); color: white; border-color: var(--pine) }
+.setting-row { display: flex; justify-content: space-between; align-items: center; gap: .6rem }
+.switch { width: 2.75rem; height: 1.55rem; flex: none; display: block; border-radius: 2rem; background: #9ba8af; padding: .18rem }
+.switch i { display: block; width: 1.18rem; height: 1.18rem; border-radius: 50%; background: white; transition: transform .18s }
+.switch[aria-checked=true] i { transform: translateX(1.19rem) }
+.predict-line { justify-content: space-between; gap: .6rem }
+.hint-header { display: flex; align-items: center; gap: .65rem; color: var(--pine); font-weight: 650 }
+.history-item { border-top: 1px solid var(--line); padding-top: 1rem }
+.history-item button { margin: .55rem 0 0 -.55rem; color: var(--pine) }
+.schema { background: #f2f6f5; padding: 1.1rem; border-radius: .7rem }
+.test-slip { padding: .3rem 1.3rem; border: 1px solid #ebdcc5; border-radius: .7rem; background: #fffbf2 }
+.test-slip p, .test-slip strong { display: flex; align-items: center; gap: .25em }
+.test-slip p { justify-content: space-between; padding-block: .75rem }
+.test-slip p:not(:last-child) { border-bottom: 1px dashed #deceb6 }
+.test-slip strong { color: var(--pine) }
+.test-slip span { color: #975417; font-weight: 650 }
+.test-slip p:last-child { justify-content: flex-end; font-family: KaiTi, STKaiti, serif; font-size: 1.17rem }
+.schema dt { font-weight: 650; color: var(--pine) }
+.schema dt:not(:first-child) { margin-top: .75rem }
+.schema dd { font-size: .94rem }
+.schema dt + dd { font-family: var(--mono) }
+.panel-detail pre, .work-evidence pre { background: #1d2c3d; color: white; padding: 1.15rem; line-height: 1.6; border-radius: .7rem; white-space: pre-wrap; font-family: var(--mono); margin: 0; min-width: 0 }
+.e01-receipt-pre { background: #f4f7f9; color: var(--ink); border: 1px solid var(--line); padding: 1rem; line-height: 1.6; border-radius: .7rem; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: .88rem; margin: 0; min-width: 0 }
+.panel-block > p.error-text { color: var(--warning); font-family: var(--mono); font-size: 1.04rem }
+.query-results { overflow: auto }
+.query-results table { width: 100%; border-collapse: collapse; min-width: max-content }
+.query-results :is(th,td) { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; font-family: var(--mono) }
+.query-results th { background: var(--soft) }
+@media (max-width: 570px) {
+  .panel-shell > header { padding: .78rem .75rem .78rem 1rem }
+  .panel-block { padding: 1rem; gap: .89rem }
+  .panel-block .portrait { width: 2.6rem }
+  .panel-block .choices { gap: .4rem }
+  .dialog-actions { gap: .5rem }
+  .dialog-actions button { font-size: .9rem; padding-inline: .73rem }
+  .panel-dialog .role-choice { padding: .48rem }
+  .panel-dialog .role-choice i { display: none }
+}

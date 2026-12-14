@@ -1,0 +1,209 @@
+{
+ "done": [
+  {
+   "file": "01-首屏-丢失更新-先读后改-第0步.png",
+   "before": "打开页面：场景一、先读后改、第 0 步"
+  },
+  {
+   "file": "02-丢失更新-先读后改-第3步.png",
+   "before": "下一步 ×3：A 写库存"
+  },
+  {
+   "file": "03-丢失更新-先读后改-第4步.png",
+   "before": "下一步：B 等待"
+  },
+  {
+   "file": "04-丢失更新-先读后改-最后一步-结论遮住.png",
+   "before": "下一步 ×2：B 提交，结论默认遮住"
+  },
+  {
+   "file": "05-丢失更新-先读后改-结论揭开.png",
+   "before": "点结论揭开"
+  },
+  {
+   "file": "06-丢失更新-原子更新-最后一步.png",
+   "before": "点刻度「原子更新」，回到最后一步"
+  },
+  {
+   "file": "07-丢失更新-先锁后读-最后一步.png",
+   "before": "点刻度「先锁后读」，回到最后一步"
+  },
+  {
+   "file": "08-丢失更新-拖动刻度尺后.png",
+   "before": "拖动刻度尺圆点到最左（先读后改）"
+  },
+  {
+   "file": "09-隔离级别-读已提交-第0步.png",
+   "before": "切到场景二：读已提交、第 0 步"
+  },
+  {
+   "file": "10-隔离级别-读未提交-第3步.png",
+   "before": "点刻度「读未提交」，走到第 3 步"
+  },
+  {
+   "file": "11-隔离级别-读未提交-最后一步.png",
+   "before": "读未提交 最后一步"
+  },
+  {
+   "file": "12-隔离级别-读已提交-最后一步.png",
+   "before": "读已提交 最后一步"
+  },
+  {
+   "file": "13-隔离级别-可重复读-最后一步.png",
+   "before": "可重复读 最后一步"
+  },
+  {
+   "file": "14-隔离级别-可串行化-第6步.png",
+   "before": "可串行化 第 6 步：A 一直等 B"
+  },
+  {
+   "file": "15-隔离级别-可串行化-最后一步.png",
+   "before": "可串行化 最后一步"
+  },
+  {
+   "file": "16-死锁-第4步-互相等待.png",
+   "before": "切到场景三，走到第 4 步：互相等待"
+  },
+  {
+   "file": "17-死锁-最后一步.png",
+   "before": "死锁 最后一步"
+  },
+  {
+   "file": "18-练习-第1题.png",
+   "before": "切到练习：第 1 题"
+  },
+  {
+   "file": "19-练习-第1题-选对.png",
+   "before": "第 1 题选 A"
+  },
+  {
+   "file": "20-练习-第2题-选错.png",
+   "before": "第 2 题选 A（脏读），看反馈"
+  },
+  {
+   "file": "21-4x3-首屏.png",
+   "before": "4:3 视口：场景一首屏"
+  },
+  {
+   "file": "25-4x3-丢失更新-第3步-读数带标签.png",
+   "before": "4:3：走到第 3 步，两个读数都有未提交修改（窄屏改在表头右侧标出）"
+  },
+  {
+   "file": "22-4x3-隔离级别-读未提交-最后一步.png",
+   "before": "4:3：读未提交 最后一步"
+  },
+  {
+   "file": "23-4x3-死锁-第4步.png",
+   "before": "4:3：死锁 第 4 步"
+  },
+  {
+   "file": "26-4x3-练习-第1题.png",
+   "before": "4:3：练习第 1 题"
+  },
+  {
+   "file": "27-4x3-练习-第2题.png",
+   "before": "4:3：练习第 2 题"
+  },
+  {
+   "file": "24-重置后.png",
+   "before": "点重置"
+  }
+ ],
+ "checks": [
+  {
+   "label": "场景一 第 0 步",
+   "clipped": [],
+   "overlap": [],
+   "scroll": false
+  },
+  {
+   "label": "场景一 第 3 步",
+   "clipped": [],
+   "overlap": [],
+   "scroll": false
+  },
+  {
+   "label": "场景一 原子更新 最后一步",
+   "clipped": [],
+   "overlap": [],
+   "scroll": false
+  },
+  {
+   "label": "场景二 第 0 步",
+   "clipped": [],
+   "overlap": [],
+   "scroll": false
+  },
+  {
+   "label": "场景二 读未提交 最后一步",
+   "clipped": [],
+   "overlap": [],
+   "scroll": false
+  },
+  {
+   "label": "场景二 可重复读 最后一步",
+   "clipped": [],
+   "overlap": [],
+   "scroll": false
+  },
+  {
+   "label": "场景三 第 4 步",
+   "clipped": [],
+   "overlap": [],
+   "scroll": false
+  },
+  {
+   "label": "16:9 全部步骤的标题栏",
+   "clipped": [],
+   "overlap": [],
+   "scroll": false
+  },
+  {
+   "label": "4:3 场景一 第 0 步",
+   "clipped": [],
+   "overlap": [],
+   "scroll": false
+  },
+  {
+   "label": "4:3 场景一 第 3 步",
+   "clipped": [],
+   "overlap": [],
+   "scroll": false
+  },
+  {
+   "label": "4:3 场景二 最后一步",
+   "clipped": [],
+   "overlap": [],
+   "scroll": false
+  },
+  {
+   "label": "4:3 场景三 第 4 步",
+   "clipped": [],
+   "overlap": [],
+   "scroll": false
+  },
+  {
+   "label": "4:3 全部步骤的标题栏",
+   "clipped": [],
+   "overlap": [],
+   "scroll": false
+  },
+  {
+   "label": "重置后",
+   "state": {
+    "scene": 0,
+    "mode": 0,
+    "level": 1,
+    "step": 0
+   },
+   "hint": "1 / 7先预测：两人各卖 1 箱会怎样",
+   "seg": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ]
+  }
+ ],
+ "errors": []
+}

@@ -6,6 +6,7 @@
 /ai/** text eol=lf
 /work/** text eol=lf
 /tools/*.py text eol=lf
+/启动课堂.cmd text eol=crlf
 *.png binary
 *.jpg binary
 *.webp binary

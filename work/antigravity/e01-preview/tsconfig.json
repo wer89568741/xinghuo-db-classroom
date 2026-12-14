@@ -1,0 +1,5 @@
+{
+  "extends": "../phase3/tsconfig.json",
+  "include": ["src/**/*.ts", "src/**/*.vue", "../living-office/src/env.d.ts", "vite.config.ts"]
+}
+

@@ -1,0 +1,151 @@
+.office-view {
+  --floor: #f3ede5;
+  --tray: clamp(150px, 19dvh, 196px);
+  display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  height: calc(100dvh - var(--h)); min-height: 454px;
+  background: var(--floor); overflow: hidden;
+}
+.office-stage { display: grid; place-items: center; position: relative; min-height: 0; container-type: size; padding: .45rem 0 }
+.office-set {
+  width: min(96cqw, 174cqh); aspect-ratio: 16/9; position: relative;
+  border-radius: 1.1rem; overflow: hidden; box-shadow: 0 10px 30px #182b3e1a;
+  --aim: 12%;
+  transform-origin: 36% 62%;
+}
+.hero-b .office-set { transform-origin: 62% 62%; --aim: -14% }
+.office-live-scale {
+  position: absolute; top: 0; left: 0; width: 1280px; height: 720px;
+  transform-origin: 0 0; pointer-events: none;
+}
+.office-live-canvas { position: absolute; inset: 0; width: 1280px; height: 720px }
+.office-live-canvas .desk-pin,
+.office-live-canvas .hero-hit { display: none !important }
+.hotspot { position: absolute; z-index: 400; border-radius: 10%; width: 14%; height: 28%; top: 26% }
+.hotspot:hover,.hotspot:focus-visible { z-index: 410 }
+.seat-lu { left: 35%; top: 26% }
+.seat-su { left: 50.5%; top: 26% }
+.seat-xu { left: 75%; top: 34%; width: 17%; height: 36% }
+.seat-chen, .seat-tang { top: 48%; height: 36%; width: 17% }
+.seat-chen { left: 26.5% }
+.seat-tang { left: 53.5% }
+.seat-zhou { left: auto; right: 1rem; top: 1rem; width: auto; height: auto; border-radius: 999px; z-index: 405 }
+.zhou-visitor-chip {
+  display: inline-flex; align-items: center; gap: .45rem; padding: .28rem .78rem .28rem .32rem;
+  border-radius: 999px; background: #fffdfaf0; border: 1px solid #d7c4ae; color: #2b3a4a;
+  font-size: .88rem; font-weight: 700; box-shadow: 0 4px 12px #26180a1c;
+}
+.zhou-visitor-chip .portrait { width: 1.95rem }
+.seat-zhou .seat-tag { left: 50%; top: auto; bottom: -2.4rem; transform: translate(-50%, 0) }
+.seat-zhou .seat-tag::before { top: 0; transform: translate(-50%, -45%) rotate(45deg) }
+.seat-tag {
+  position: absolute; left: 50%; top: 6%; transform: translate(-50%, -100%) translateY(.4rem);
+  display: inline-flex; align-items: center; justify-content: center; gap: .42em; padding: .53em .93em;
+  background: #fff; border: 1px solid #44332212; border-radius: .86rem;
+  color: #31414d; font-size: clamp(.88rem, 1.25cqw, 1.18rem); line-height: 1.26; font-weight: 650;
+  opacity: 0; pointer-events: none; box-shadow: 0 4px 14px #4124171a, 0 1px 3px #492b1b0a;
+  transition: transform .2s, opacity .2s;
+}
+.seat-tag::before {
+  content: ''; position: absolute; width: .74em; height: .74em; left: 50%; top: 100%;
+  transform: translate(-50%, -58%) rotate(45deg); background: inherit; border-radius: .13em;
+}
+.seat-chen .seat-tag, .seat-tang .seat-tag { top: 4.5% }
+.seat-zhou .seat-tag { left: 50%; top: 6% }
+.seat-tag.shown, .hotspot:hover .seat-tag,.hotspot:focus-visible .seat-tag { transform: translate(-50%,-100%); opacity: 1 }
+.hotspot.featured .seat-tag { background: var(--pine); color: white; box-shadow: 0 4px 14px #0b473327 }
+.hotspot:hover .seat-tag { transform: translate(-50%,-100%) translateY(-3px) }
+.seat-check { border-radius: 50%; background: #fff; color: var(--pine); padding: .14em }
+.seat-check svg.lucide { width: .81em; height: .81em; stroke-width: 3.3 }
+.speech-bits, .line-dots { display: inline-flex; gap: .24em }
+.speech-bits i { width: .24em; height: .24em; background: #e6fff9; border-radius: 50% }
+.entering .office-set { animation: approach .82s cubic-bezier(.62,.02,.34,1) both; z-index: 5; pointer-events: none }
+.entering .seat-tag { visibility: hidden }
+.entering .tray { opacity: 0 }
+.skip-camera { position: absolute; z-index: 6; right: 2rem; top: 1.2rem }
+@keyframes approach {
+  0% { transform: scale(1) }
+  65% { opacity: 1 }
+  100% { transform: translate(var(--aim), -11.8%) scale(8.8); opacity: .12 }
+}
+.tray {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  gap: 1.5rem; padding: clamp(16px,2.1dvh,28px) clamp(26px,3.1vw,64px);
+  min-height: calc(var(--tray) - 1.5rem); margin: 0 auto clamp(16px, 2.8dvh, 38px);
+  background: #fffefd; width: min(92%, 1550px); border-radius: 1.3rem; z-index: 4;
+  box-shadow: 0 10px 36px #593d2f0e, 0 2px 4px #583a2b05; transition: opacity .2s;
+}
+.tray-copy h1 { margin: .17em 0 .18em; font-size: clamp(1.43rem,1.87vw,2.05rem) }
+.tray-copy p { color: var(--muted); font-size: .98rem }
+.choices, .return-actions { display: flex; align-items: center; gap: .95rem }
+.role-choice { position: relative; justify-content: start; width: clamp(158px,14vw,258px); padding: .55rem .73rem; gap: .64rem; border: 1.5px solid #dce3e3; border-radius: .94rem; text-align: left }
+.role-choice .portrait { width: clamp(55px,4.4vw,87px) }
+.role-choice > span + span { font-size: 1.12rem; font-weight: 700 }
+.role-choice small { display: block; color: var(--muted); font-size: .79em; margin-top: .25em; font-weight: 500 }
+.role-choice i { width: 1.05rem; height: 1.05rem; display: grid; place-items: center; margin-left: auto; border-radius: 50%; border: 1px solid #becbc9; align-self: flex-start; margin-top: .16rem }
+.role-choice i svg { width: .8rem; height: .8rem; stroke-width: 3.3 }
+.role-choice:hover { background: #f8faf8; border-color: #8aa49d }
+.role-choice[aria-pressed=true] { background: #f2faf6; border-color: #0b8068; box-shadow: inset 0 0 0 1px #0b8068 }
+.role-choice[aria-pressed=true] i { color: white; background: var(--pine); border-color: var(--pine) }
+.start-choices { display: grid; gap: .36rem }
+.start-choices .large { min-width: clamp(158px,13vw,238px) }
+.start-choices .link-btn { padding: .2rem .4rem }
+.dialogue { gap: 1.35rem; padding-left: clamp(12px,1.8vw,40px) }
+.dialogue .portrait { width: clamp(102px, 9vw, 165px); margin-top: -.85rem; margin-bottom: -.6rem; background: transparent; border-radius: .8rem }
+.dialogue-content { flex: 1; min-width: 0 }
+.speaker { display: flex; align-items: center; gap: .65rem; color: var(--muted) }
+.speaker strong { font-size: 1.22rem; color: var(--pine); font-weight: 750 }
+.speaker span:not(.line-dots) { font-size: .85rem }
+.speaker small { margin-left: 1rem; font-size: .85rem; padding-left: 1.3rem; border-left: 1px solid var(--line) }
+.test-sheet { background: var(--mint); color: var(--pine); padding: .32em .7em; font-size: .9rem }
+.line-dots i { background: #dce4e2; width: .42em; height: .42em; border-radius: 1em }
+.line-dots .on { background: var(--pine); width: 1.1em }
+.dialogue-content p { margin-top: .48rem; font-weight: 500; font-size: clamp(1.15rem, 1.5vw, 1.52rem); line-height: 1.55 }
+.story-actions { display: grid; grid-template-columns: auto auto; gap: .32rem .8rem; align-items: center }
+.story-actions .link-btn { grid-column: 2 }
+.story-actions .large { min-width: 8.7rem }
+.return-tray { justify-content: start }
+.station-logo { display: grid; place-items: center; width: 5.3rem; height: 5.3rem; font-size: 2.5rem; background: var(--mint); color: var(--pine); border-radius: 1.2rem }
+.return-actions { margin-left: auto }
+@media (max-width: 1150px) {
+  .tray { width: 95%; padding-inline: 1.4rem; gap: 1rem }
+  .tray-copy p { font-size: .89rem }
+  .choices { gap: .65rem }
+  .role-choice { padding-inline: .56rem; gap: .4rem; width: 145px }
+  .role-choice > span + span { font-size: 1.02rem }
+  .role-choice .portrait { width: 48px }
+}
+@media (max-width: 880px) {
+  .choose-tray { display: grid; grid-template-columns: 1fr auto; row-gap: .65rem }
+  .choose-tray .tray-copy { grid-column: 1/-1 }
+  .tray-copy .caption { display: none }
+  .seat-tag { font-size: .8rem; padding: .4em .7em }
+  .return-tray .station-logo { display: none }
+  .return-actions { flex-wrap: wrap; justify-content: flex-end }
+  .speaker small { margin-left: 0; padding-left: .7rem }
+}
+@media (max-width: 680px) {
+  .office-view { height: auto; min-height: calc(100svh - var(--h)); display: flex; flex-direction: column; justify-content: center; gap: .4rem }
+  .office-stage { height: 60vw; max-height: 44svh; margin: 1rem 0 }
+  .office-set { width: 100vw }
+  .seat-tag { font-size: clamp(9px, 2.25vw, 13px); padding: .38em .55em }
+  .seat-chen .seat-tag,.seat-tang .seat-tag { top: 8% }
+  .tray { width: calc(100% - 26px); padding: 1.26rem; margin-bottom: 1.3rem }
+  .choose-tray, .return-tray { display: flex; flex-direction: column; align-items: stretch; gap: 1.35rem }
+  .tray-copy { text-align: center }
+  .choices { display: grid; grid-template-columns: 1fr 1fr }
+  .role-choice { width: 100%; gap: .45rem; padding: .44rem; min-width: 0 }
+  .role-choice .portrait { width: clamp(36px,10vw,53px) }
+  .role-choice > span + span { font-size: .97rem }
+  .role-choice i { position: absolute; right: .3rem; top: .12rem; width: .85rem; height: .85rem }
+  .start-choices { gap: .76rem }
+  .return-actions { display: grid; width: 100%; margin: 0; justify-content: stretch }
+  .dialogue { display: grid; grid-template-columns: auto 1fr; gap: .75rem }
+  .dialogue .portrait { width: 4.7rem; margin: 0 }
+  .dialogue-content { display: contents }
+  .dialogue-content p { grid-column: 1/-1; min-height: 4.6em; margin: 0; font-size: 1.14rem }
+  .speaker { flex-wrap: wrap; gap: .47rem }
+  .speaker small { display: none }
+  .story-actions { grid-column: 1/-1; display: flex; flex-direction: row-reverse; gap: .55rem }
+  .story-actions .link-btn { margin-right: auto }
+  .story-actions .large { min-width: 0; font-size: 1rem; padding-inline: .84em }
+}

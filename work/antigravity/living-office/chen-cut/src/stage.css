@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: #21334c; }
 button, select { font: inherit; }
-main {
+#app > main {
   --ink: #192f48;
   --paper: #fffcf4;
   --accent: #125897;
@@ -14,6 +14,7 @@ main {
 }
 .office-shot, .live-desktop, .monitor { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .office-shot { width: 1344px; height: 756px; }
+.office-shot .hit.hero .name { display: none; }
 .office-shot .hero-screen .desktop { scale: 1 1.15; }
 .pov-shot, .insert, .action, .gaze, .live-desktop, .mouse-view, .hand-cels {
   position: absolute;
@@ -33,7 +34,7 @@ main {
   filter: drop-shadow(0 2px 1px #cd7424);
 }
 .gaze { background: #321c23; }
-.gaze img { top: -18%; transform-origin: 55% 54%; height: 120%; }
+.gaze img { transform-origin: 55% 54%; height: 134%; }
 .glint {
   position: absolute;
   width: 7vw;
@@ -114,14 +115,14 @@ main {
   color: #fff;
   border: 2px solid #fffcf4;
   z-index: 301;
-  left: 525px;
-  top: 386px;
+  left: 448px;
+  top: 350px;
   translate: -50% -100%;
   font-size: 14px;
-  border-radius: 20px;
-  padding: 6px 12px;
+  border-radius: 26px;
+  padding: 3px 14px 3px 3px;
 }
-.pin svg { color: #ffcf61; }
+.pin img { width: 33px; height: 33px; border-radius: 50%; }
 .pin::after {
   content: "";
   position: absolute;
@@ -221,6 +222,25 @@ kbd {
   animation: none !important;
   caret-color: transparent;
 }
+.slate {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  padding: 0.45em 0.9em;
+  background: #152d46;
+  border: 0.1em solid #fff9e8;
+  box-shadow: 0 0.2em 0.6em #25190f45;
+  color: white;
+  border-radius: 0.55em;
+  font-size: 1.68vw;
+  font-weight: 700;
+  gap: 0.68em;
+}
+.slate strong { color: #ffce71; font: italic 800 1.2em/1 "Segoe UI", sans-serif; }
+.slate small { font-weight: 500; font-size: 0.83em; padding-left: 0.8em; border-left: 1px solid #71879a; }
 @media (max-width: 780px) {
   .strip { font-size: clamp(11px, 1.7vw, 13px); }
   .strip .choice { padding: 0 0.6em; }

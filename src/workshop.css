@@ -1,0 +1,143 @@
+.quick-lessons, .work-ask, .work-action, .work-options, .source-label, .source-cards > div > div,
+.result-title, .result-title > span, .price-read, .work-note, .work-empty, .report-math, .issue,
+.prices-list > div, .relation, .zero-list label { display: flex; align-items: center }
+.quick-lessons { gap: .2rem; padding-left: .85rem; border-left: 1px solid var(--line) }
+.quick-lessons button { font-size: .85rem; padding: .48rem .52rem; color: var(--pine) }
+.quick-lessons button:hover { background: var(--mint) }
+.studio-name { display: flex; align-items: center; gap: .88rem; font-size: 1.06rem }
+.studio-name span { color: var(--pine); font-size: .91rem }
+.studio .lab-work { grid-template-columns: minmax(0,1.13fr) minmax(0,1fr) }
+.studio.one-pane .lab-work { grid-template-columns: minmax(0,1fr) }
+.work-ask { margin-left: auto; gap: .72rem }
+.work-ask .subtle:not(.hint-button) { background: white; color: var(--pine); border: 1px solid var(--line); padding: .68em .93em; font-size: 1rem }
+.work-ask .subtle:hover { background: var(--mint) }
+.work-action { flex-direction: column; align-items: stretch; padding: 1.05rem var(--pad); gap: .8rem }
+.work-action .prediction-label button { padding-block: .12rem; color: var(--pine); font-size: .94rem }
+.work-options { gap: .7rem }
+.work-options button { flex: 1; padding: .62rem .32rem; background: #f4f7f7; border: 1px solid var(--line); font-size: .96rem }
+.work-options button:not(:disabled):hover, .work-options button[aria-pressed=true] { color: var(--pine); border-color: var(--pine); background: var(--mint); opacity: 1 }
+.work-options button:disabled:not([aria-pressed=true]) { opacity: .65 }
+.studio .editor-area { min-height: 12.5rem }
+.studio .editor-preview, .studio .editor-textarea { font-size: clamp(16px,1.4vw,25px); line-height: 1.5 }
+.work-preview { flex: 1; display: flex; flex-direction: column; gap: .85rem; padding: 1.05rem var(--pad) .9rem }
+.source-label, .work-note, .report-math { font-size: .94rem; color: var(--muted); justify-content: space-between; gap: .65rem }
+.source-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .68rem }
+.source-cards > div { padding: .9rem; background: #e8f5ee; border-radius: .8rem; color: #145847 }
+.source-cards > .is-cancel { background: #fff2df; color: #8c4b11 }
+.source-cards > div > div { justify-content: space-between; gap: .15rem; margin-bottom: .68rem }
+.source-cards b { font-size: 1.13rem }
+.source-cards span { font-size: .85rem }
+.source-cards strong { font-size: 1.42rem; font-variant-numeric: tabular-nums }
+.source-cards small { float: right; margin-top: .57rem; font-size: .84rem }
+.prices-list { display: grid; gap: .42rem }
+.prices-list > div { border-radius: .75rem; background: #f4f7f8; padding: .66rem 1rem; gap: .9rem; font-weight: 600 }
+.prices-list b { margin-left: auto; font-size: 1.38rem; color: #205548 }
+.prices-list s { margin-left: auto; font-size: .95rem; font-weight: 400; color: #8d6e62 }
+.prices-list s + b { margin-left: 0; color: var(--warning) }
+.prices-list .sku { font: 650 1.04rem var(--mono); color: #546b7a }
+.prices-list .changed { background: #fff2df }
+.result-title { justify-content: space-between; margin-top: .2rem }
+.result-title strong { font-size: 1.13rem }
+.result-title > span { font-size: .91rem; color: var(--muted); gap: .3rem }
+.result-title .matched { color: var(--pine) }
+.observations { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .8rem; min-width: 0; padding: .8rem 1.05rem; border-radius: .8rem; border: 1px solid var(--line) }
+.observations.is-stale { background: #f3f5f5; color: #74838b }
+.work-empty, .issue { gap: .7rem; color: var(--muted); line-height: 1.6; justify-content: center; overflow-wrap: anywhere }
+.work-empty svg, .issue svg { flex: none }
+.issue { color: var(--warning); justify-content: flex-start; max-height: 7.5rem; overflow: auto }
+.report-bars { display: grid; gap: .62rem }
+.report-bars > div { display: grid; align-items: center; gap: 1rem; grid-template-columns: minmax(2em,auto) minmax(30px,1fr) minmax(3.5em,auto) }
+.report-bars strong, .report-bars b { font-size: 1.15rem; max-width: 10em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.report-bars strong { text-align: right; font-variant-numeric: tabular-nums }
+.report-bars span { height: .82rem; background: #eef2f2; border-radius: .3rem; overflow: hidden }
+.report-bars i { display: block; height: 100%; background: #1b8868; border-radius: inherit }
+.is-stale .report-bars i { background: #a8b4ba }
+.report-math { padding-top: .72rem; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums }
+.report-math b, .price-read b { font-size: 1.42rem; color: var(--ink) }
+.price-read { justify-content: space-around; font-size: 1.06rem }
+.price-read b { font-size: 1.8rem; color: var(--pine) }
+.price-read.alert b { color: var(--warning) }
+.work-note { min-height: 1.85rem }
+.work-note button { color: var(--pine); padding: .18rem 0 .18rem .35rem; gap: .15rem; font-size: .94rem }
+.one-pane .work-preview { width: min(100%,1250px); margin: auto }
+.one-pane .work-preview :is(.source-label,.work-note,.report-math,.source-cards b,.source-cards span,.prices-list,.report-bars b,.report-bars strong) { font-size: clamp(1.12rem,1.6vw,1.5rem) }
+.one-pane .source-cards strong, .one-pane .report-math b, .one-pane .price-read b, .one-pane .prices-list b { font-size: 1.72rem }
+@media(min-width:960px) {
+  .one-pane .work-preview { gap: .56rem; padding-block: .68rem }
+  .one-pane .prices-list > div { padding-block: .42rem }
+}
+.panel-workProof,.panel-workResult,.panel-workRecord,.panel-workSource { width: min(39rem,94vw) }
+.work-evidence { display: grid; grid-template-columns: minmax(0,1fr); min-width: 0; gap: .46rem }
+.query-summary { max-height: 4.8rem; overflow: auto }
+.work-evidence + .work-evidence,.source-item + .source-item { border-top: 1px solid var(--line); padding-top: .8rem }
+.source-item strong { font-size: 1.04rem }
+.source-item small { color: var(--muted) }
+.relation, .signed-values { display: flex; justify-content: center; color: var(--pine); gap: .72rem; background: var(--mint); border-radius: .7rem; padding: 1rem }
+.signed-values { flex-direction: column; gap: .35rem }
+.divisors { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem }
+.divisors label { display: grid; gap: .5rem; border-radius: .6rem; font-size: .97rem; background: var(--soft); padding: .85rem }
+.divisors input { width: 100%; padding: .55rem; border: 1px solid #bbceca; border-radius: .4rem }
+.divisors span { color: var(--pine); font-weight: 650 }
+.zero-list { display: flex; gap: 1.4rem; border: 0; padding: 0; margin: 0 }
+.zero-list label { gap: .3rem; font-weight: 600; margin-top: .48rem; cursor: pointer }
+.zero-list input { width: 1.17em; height: 1.17em; accent-color: var(--pine) }
+@media(max-width:1220px) {
+  .quick-lessons { display: none }
+  .source-cards small { display: none }
+  .studio .subfile { display: none }
+}
+@media(min-width:960px) and (max-height:820px), (min-aspect-ratio:19/10) {
+  .work-action { padding-block: .76rem; gap: .6rem }
+  .work-preview { gap: .6rem; padding-block: .82rem }
+  .studio .editor-area { min-height: 11.5rem }
+  .source-cards > div { padding: .74rem }
+  .prices-list > div { padding-block: .47rem }
+  .observations { gap: .6rem; padding-block: .62rem }
+  .one-pane .work-preview { gap: .5rem }
+  .report-bars { gap: .4rem }
+}
+@media(min-width:960px) and (max-height:690px) {
+  .view-monthly,.view-price { --h:52px }
+  .work-preview { gap: .36rem; padding-block: .6rem }
+  .one-pane .work-preview { gap: .28rem; padding-block: .4rem }
+  .one-pane .prices-list > div { padding-block: .2rem }
+  .source-cards > div > div { margin-bottom: .1rem }
+  .source-cards > div { padding-block: .4rem }
+  .studio .editor-area { min-height: 164px }
+  .work-action { padding-block: .54rem; gap: .4rem }
+  .work-options button { padding-block: .44rem }
+  .report-bars > div { line-height: 1.1 }
+  .report-math { padding-top: .36rem }
+}
+@media(max-width:959px) {
+  .studio .studio-name { display: none }
+  .work-ask { gap: .24rem }
+  .work-ask .subtle { padding: .6em; font-size: .86rem }
+  .source-cards > div { padding: .62rem }
+  .work-options { gap: .35rem }
+  .work-options button { font-size: .86rem }
+  .studio .lab-footer { flex-wrap: wrap }
+  .work-preview { padding-inline: .86rem }
+}
+@media(min-width:960px) and (max-height:585px) {
+  .studio .prediction-label { display: flex }
+  .studio .editor-area { min-height: 146px }
+  .studio .work-action { padding-block: .34rem; gap: .25rem }
+  .studio .work-note { font-size: .83rem }
+  .studio .work-ask .subtle { padding-block: .42rem }
+}
+@media(max-width:800px) {
+  .quick-lessons, .work-ask svg, .work-options svg { display: none }
+  .work-ask { flex-direction: column }
+  .studio .editor-area { min-height: 210px }
+  .source-cards > div > div { flex-direction: column; align-items: flex-start; margin-bottom: .2rem }
+  .work-options button { font-size: .84rem }
+  .studio .preview-pane { min-height: 24rem }
+  .studio .question h1 { margin: .6rem 0 }
+  .report-bars { gap: .34rem }
+  .report-math { flex-wrap: wrap }
+  .work-preview,.work-action { padding-inline: .75rem }
+  .source-cards strong { font-size: 1.22rem }
+  .price-read { flex-wrap: wrap }
+  .divisors { grid-template-columns: 1fr }
+}

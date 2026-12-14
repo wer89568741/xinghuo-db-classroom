@@ -1,0 +1,543 @@
+<!doctype html>
+<!-- 互动课件草稿：事务并发与隔离级别（星火数科 · 第 23 次课 事务与并发控制）。
+     四个场景：丢失更新 / 隔离级别 / 死锁 / 练习。参数（防护方案、隔离级别）是图里可拖动的刻度尺，上一步 / 下一步推进时间步。
+     合成数据：商品表 P1 高山脐橙、P2 翠冠梨，订单表每单 1 箱。课内示例为教学模拟，不是 SQL Server 实测。
+     写完运行：python3 <skill>/scripts/inline.py 事务并发与隔离级别_草稿.html -o 事务并发与隔离级别.html -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事务并发与隔离级别</title>
+<style>/*@inline base.css*/</style>
+<style>
+/* 练习页：题干用标题级字号，选项撑高，整块在实验区垂直居中；反馈区留出固定高度，作答后版面不跳 */
+#quiz { top: 0; bottom: 72px; display: flex; flex-direction: column; justify-content: center; }
+#quiz[hidden] { display: none; }
+#quiz .bd-choice-question { font-size: var(--size-l2); line-height: 1.45; margin: 0 0 var(--space-48); text-wrap: balance; }   /* 只在标点处折行（见 draw 里的切段），行宽尽量均衡 */
+#quiz .bd-choice-option { min-height: 136px; }
+#quiz .bd-choice-feedback { font-size: var(--size-l4); line-height: 1.4; min-height: 80px; margin-top: var(--space-48); }
+#quiz .bd-choice-feedback[hidden] { display: flex; visibility: hidden; }   /* 留着位置，作答前后版面不跳 */
+</style>
+</head>
+<body>
+<!--@inline icons.svg-->
+<div class="bd-viewport" id="viewport">
+  <div class="bd-canvas" id="canvas">
+    <header class="bd-titlebar">
+      <h1 class="bd-title" id="title"></h1>
+      <span class="bd-hint" id="hint"></span>
+      <div class="bd-readings" id="readings">
+        <span class="bd-reading" id="r1">
+          <span class="bd-reading-name" id="r1-name"></span><span class="bd-reading-value" id="r1-value"></span><span class="bd-reading-unit" id="r1-unit"></span><span class="bd-state" id="r1-state" hidden></span>
+        </span>
+        <span class="bd-reading" id="r2">
+          <span class="bd-reading-name" id="r2-name"></span><span class="bd-reading-value" id="r2-value"></span><span class="bd-reading-unit" id="r2-unit"></span><span class="bd-state" id="r2-state" hidden></span>
+        </span>
+      </div>
+    </header>
+    <main class="bd-stage">
+      <svg id="figure"><g id="scene"></g></svg>
+      <div class="bd-choice" id="quiz" hidden style="position: absolute; left: 48px; right: 48px; top: 40px;"></div>
+      <p class="bd-note" id="note"></p>
+    </main>
+    <footer class="bd-controls">
+      <div class="bd-seg" role="radiogroup" id="scene-seg" aria-label="场景">
+        <button type="button" aria-checked="true">丢失更新</button>
+        <button type="button" aria-checked="false">隔离级别</button>
+        <button type="button" aria-checked="false">死锁</button>
+        <button type="button" aria-checked="false">练习</button>
+      </div>
+      <div class="bd-actions">
+        <div class="bd-step"><button class="bd-btn bd-btn-icon" type="button" id="prev"></button><button class="bd-btn" type="button" id="next"></button></div>
+        <button class="bd-btn" type="button" id="reset"></button>
+      </div>
+    </footer>
+  </div>
+</div>
+<script>/*@inline canvas.js*/</script>
+<script>/*@inline components.js*/</script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+
+/* ---------- 参数表 ----------
+   场景（4 个，控件行一组互斥切换）：0 丢失更新 / 1 隔离级别 / 2 死锁 / 3 练习
+   mode   场景一「防护方案」：0 先读后改、1 原子更新、2 先锁后读        驱动：拖图中的刻度尺（点刻度名也可以）
+   level  场景二「会话 B 的隔离级别」：0 读未提交、1 读已提交、2 可重复读、3 可串行化   驱动：同上
+   step   时间步 0…N−1                                            驱动：上一步 / 下一步
+   读数（派生，标题行右侧）：库存（箱）、订单（单）；死锁场景第二读数换成 P2 库存。
+   合成数据：商品表 P1 高山脐橙、P2 翠冠梨；订单表每单 1 箱。读数只显示已提交的值，有未提交修改时旁边加状态标签。 */
+var SCENES = ['lost', 'level', 'deadlock', 'quiz'];
+var MODE_NAMES = ['先读后改', '原子更新', '先锁后读'];
+var LEVEL_NAMES = ['读未提交', '读已提交', '可重复读', '可串行化'];
+var INIT = { scene: 0, mode: 0, level: 1, step: 0 };
+var COVER_SEQ = 0;              // 结论遮盖的 key 序号：换一次方案加一，结论重新遮住
+var state = { scene: 0, mode: 0, level: 1, step: 0 };
+
+var NOTES = {
+  lost: '教学模拟：等待按 SQL Server 行级锁规则简化，真实等待时长未画',
+  level: '教学模拟：B 的四次读在同一事务内；可串行化按范围锁简化',
+  deadlock: '教学模拟：牺牲者由 SQL Server 按回滚代价选择，此处固定为会话 B',
+  quiz: '合成数据，仅用于课堂练习'
+};
+
+// 每一步的一句话（不超过 16 个字）：学生这一步看什么
+var HINTS = {
+  lost: [
+    ['先预测：两人各卖 1 箱会怎样', '会话 A 读库存', '会话 B 也读到同一个值', 'A 按读到的值改库存', 'B 也要改，被 A 挡住', 'A 提交，B 接着写', 'B 提交，核对库存和订单'],
+    ['先预测：两人各卖 1 箱会怎样', 'A 用一条语句扣库存', 'B 的同一条语句被挡住', 'A 提交', 'B 继续：条件不成立', 'B 回滚，没有下单', '核对库存和订单'],
+    ['先预测：两人各卖 1 箱会怎样', 'A 先读，并锁住这一行', 'B 要读同一行，被挡住', 'A 改库存、插订单', 'A 提交，释放锁', 'B 读到 0，库存不足', '核对库存和订单']
+  ],
+  level: ['先预测：B 会读到什么', 'B 开始：数订单', 'A 插入一条新订单', 'B 再数一次订单', 'A 提交', 'A 改库存', 'B 第一次读库存', 'A 提交', 'A 再改库存并提交', 'B 第二次读库存'],
+  deadlock: ['先预测：两个会话谁也动不了吗', 'A 先改 P1', 'B 先改 P2', 'A 要改 P2，等 B', 'B 要改 P1，等 A', '系统回滚一个会话', 'A 提交'],
+  quiz: ['练习 1：先预测结果', '练习 2：判断现象', '练习 3：选择隔离级别']
+};
+
+var QUIZ = [
+  { question: '库存只有 1 箱。A、B 都先读到 1，各自把库存改成 0 并提交，各插 1 条订单。最后是？',
+    options: ['库存 0 箱，订单 2 单', '库存 −1 箱，订单 2 单', '库存 0 箱，订单 1 单', '库存 1 箱，订单 2 单'],
+    answer: 0,
+    right: '两次都把库存写成 0，第二单没有扣库存：卖出 2 箱，实际只有 1 箱，这就是丢失更新。',
+    wrong: '回到场景一：B 读到的是 A 提交前的 1，它也把库存写成 0。' },
+  { question: '会话 B 在同一事务里两次统计订单数，第一次 4 单，第二次 5 单。这是什么现象？',
+    options: ['脏读', '不可重复读', '幻读', '死锁'],
+    answer: 2,
+    right: '同一事务内两次范围查询，行数变了，是幻读。',
+    wrong: '脏读是读到未提交的数据；不可重复读是同一行两次读到的值不同；这里是行数变了。' },
+  { question: '要保证 B 读不到 A 未提交的修改，至少选哪个隔离级别？',
+    options: ['读未提交', '读已提交', '可重复读', '可串行化'],
+    answer: 1,
+    right: '读已提交及以上，读都要等写事务提交。',
+    wrong: '读未提交允许读到未提交的数据；读已提交已经挡住脏读。' }
+];
+
+var SQL = {
+  selStock: 'SELECT 库存 FROM 商品',
+  cntOrder: 'SELECT COUNT(*) FROM 订单',
+  insOrder: 'INSERT INTO 订单 …',
+  commit: 'COMMIT',
+  rollback: 'ROLLBACK',
+  setStock: function (n) { return 'UPDATE 商品 SET 库存 = ' + n; },
+  naive: 'UPDATE 商品 SET 库存 = 0\nINSERT INTO 订单 …',
+  atomic: 'UPDATE 商品 SET 库存 = 库存 − 1\nWHERE 库存 >= 1'
+};
+
+/* ---------- 模型：屏上每个数、每个状态标签都从这里来 ---------- */
+function cell(sql, chip, kind) { return { lines: sql.split('\n'), chip: chip, kind: kind || 'ok' }; }
+
+// 场景一：最后一箱，两个会话各卖 1 箱。三种写法，同一套数据。
+function planLost(mode) {
+  var R = [], s = { stock: 1, orders: 0, dStock: false, dOrders: false, aRead: null, bRead: null };
+  function push(o) {
+    R.push({ span: o.span || null, a: o.a || null, b: o.b || null, stock: s.stock, orders: s.orders,
+             dStock: s.dStock, dOrders: s.dOrders, aRead: s.aRead, bRead: s.bRead });
+  }
+  push({ span: '起点：库存 1 箱，订单 0 单' });
+  if (mode === 0) {            // 先读后改：都按读到的 1 算出 0 再写回去
+    s.aRead = 1; push({ a: cell(SQL.selStock, '读到 1') });
+    s.bRead = 1; push({ b: cell(SQL.selStock, '读到 1') });
+    s.dStock = true; s.dOrders = true;
+    push({ a: cell(SQL.naive, '未提交') });
+    push({ b: cell(SQL.naive, '等 A 的锁') });
+    s.stock = 0; s.orders = 1; s.dStock = false; s.dOrders = false;
+    s.dStock = true; s.dOrders = true;                       // B 接着写：库存还是 0，订单多一条
+    push({ a: cell(SQL.commit, '已提交'), b: cell(SQL.naive, '接着写，未提交') });
+    s.dStock = false; s.dOrders = false; s.orders = 2;
+    push({ b: cell(SQL.commit, '已提交') });
+  } else if (mode === 1) {     // 原子更新：扣减和条件在同一条语句里
+    s.dStock = true; s.dOrders = true;
+    push({ a: cell(SQL.atomic, '影响 1 行，未提交') });
+    push({ b: cell(SQL.atomic, '等 A 的锁') });
+    s.stock = 0; s.orders = 1; s.dStock = false; s.dOrders = false;
+    push({ a: cell(SQL.commit, '已提交') });
+    push({ b: cell(SQL.atomic, '影响 0 行') });               // 库存已是 0，WHERE 不成立
+    push({ b: cell(SQL.rollback, '未下单') });
+    push({ span: '核对：库存 0 箱，订单 1 单' });
+  } else {                     // 先锁后读：读的时候就把这一行锁住
+    s.aRead = 1; push({ a: cell(SQL.selStock, '读到 1，锁 P1') });
+    push({ b: cell(SQL.selStock, '等 A 的锁') });
+    s.dStock = true; s.dOrders = true;
+    push({ a: cell(SQL.naive, '未提交') });
+    s.stock = 0; s.orders = 1; s.dStock = false; s.dOrders = false;
+    push({ a: cell(SQL.commit, '已提交') });
+    s.bRead = 0; push({ b: cell(SQL.selStock, '读到 0，不下单') });
+    push({ span: '核对：库存 0 箱，订单 1 单' });
+  }
+  return R;
+}
+
+// 场景二：B 在同一事务里读四次（数订单两次、读库存两次），A 穿插写。四个隔离级别，同一套时序。
+function planLevel(level) {
+  var R = [], s = { stock: 5, orders: 4, dStock: false, dOrders: false };
+  var RU = level === 0, RR = level === 2, SER = level === 3;
+  var WA = '等锁', WB = '等锁', RG = '等范围锁';
+  function push(o) {
+    R.push({ span: o.span || null, a: o.a || null, b: o.b || null, stock: s.stock, orders: s.orders,
+             dStock: s.dStock, dOrders: s.dOrders, reads: o.reads || [] });
+  }
+  push({ span: '起点：库存 5 箱，订单 4 单' });
+  push({ b: cell(SQL.cntOrder, '4 单'), reads: [{ what: 'count', v: 4 }] });
+  if (SER) push({ a: cell(SQL.insOrder, RG) });              // 可串行化：B 的范围锁挡住插入
+  else { s.dOrders = true; push({ a: cell(SQL.insOrder, '未提交') }); }   // 读数只算已提交的：订单仍是 4 单
+  if (RU) push({ b: cell(SQL.cntOrder, '5 单', 'bad'), reads: [{ what: 'count', v: 5, dirty: true, exposed: true }] });
+  else if (SER) push({ b: cell(SQL.cntOrder, '4 单'), reads: [{ what: 'count', v: 4, exposed: true }] });
+  else push({ b: cell(SQL.cntOrder, WA) });
+  if (SER) push({ a: cell(SQL.insOrder, RG) });
+  else {
+    s.orders = 5; s.dOrders = false;                       // A 提交插入
+    var r4 = { a: cell(SQL.commit, '已提交') };
+    if (!RU) { r4.b = cell(SQL.cntOrder, '5 单', 'bad'); r4.reads = [{ what: 'count', v: 5, exposed: true }]; }
+    push(r4);
+  }
+  if (SER) push({ a: cell(SQL.insOrder, RG) });
+  else { s.dStock = true; push({ a: cell(SQL.setStock(4), '未提交') }); }   // 库存仍是 5 箱
+  if (RU) push({ b: cell(SQL.selStock, '读到 4', 'bad'), reads: [{ what: 'stock', v: 4, dirty: true, exposed: true }] });
+  else if (SER) push({ b: cell(SQL.selStock, '读到 5'), reads: [{ what: 'stock', v: 5, exposed: true }] });
+  else push({ b: cell(SQL.selStock, WA) });
+  if (SER) push({ a: cell(SQL.insOrder, RG) });
+  else {
+    s.stock = 4; s.dStock = false;                         // A 提交库存
+    var r7 = { a: cell(SQL.commit, '已提交') };
+    if (!RU) { r7.b = cell(SQL.selStock, '读到 4'); r7.reads = [{ what: 'stock', v: 4, exposed: true }]; }
+    push(r7);
+  }
+  if (SER) push({ a: cell(SQL.insOrder, RG) });
+  else if (RR) push({ a: cell(SQL.setStock(3), WB) });        // 可重复读：B 还持有 P1 的共享锁
+  else { s.stock = 3; push({ a: cell(SQL.setStock(3) + '\n' + SQL.commit, '已提交') }); }
+  if (RR) push({ b: cell(SQL.selStock, '读到 4'), reads: [{ what: 'stock', v: 4 }] });
+  else if (SER) push({ b: cell(SQL.selStock, '读到 5'), reads: [{ what: 'stock', v: 5 }] });
+  else push({ b: cell(SQL.selStock, '读到 3', 'bad'), reads: [{ what: 'stock', v: 3 }] });   // 第二次读到的值变了：不可重复读
+  return R;
+}
+
+// 场景三：两个会话按相反顺序给两行加锁。
+function planDeadlock() {
+  var R = [], s = { stock: 5, stock2: 5, dStock: false, dStock2: false, lockA: null, lockB: null,
+                    waitA: false, waitB: false, dead: 0, victim: null, doneA: false };
+  var U = function (row) { return SQL.setStock(4) + "\nWHERE 编号 = '" + row + "'"; };   // 写明改的是哪一行，才看得出两人顺序相反
+  function push(o) {
+    R.push({ span: o.span || null, a: o.a || null, b: o.b || null, stock: s.stock, stock2: s.stock2,
+             dStock: s.dStock, dStock2: s.dStock2, lockA: s.lockA, lockB: s.lockB, waitA: s.waitA, waitB: s.waitB,
+             dead: s.dead, victim: s.victim, doneA: s.doneA, focus: o.focus });
+  }
+  push({ span: '起点：P1 库存 5 箱，P2 库存 5 箱', focus: 1 });
+  s.dStock = true; s.lockA = 'P1';
+  push({ a: cell(U('P1'), 'P1，未提交'), focus: 1 });
+  s.dStock2 = true; s.lockB = 'P2';
+  push({ b: cell(U('P2'), 'P2，未提交'), focus: 2 });
+  s.waitA = true;
+  push({ a: cell(U('P2'), 'P2，等 B'), focus: 2 });
+  s.waitB = true; s.dead = 1;
+  push({ b: cell(U('P1'), 'P1，等 A'), focus: 1 });
+  s.waitB = false; s.lockB = null; s.victim = 'B'; s.waitA = false; s.lockA = 'P1、P2'; s.dead = 2;
+  push({ a: cell(U('P2'), 'P2，拿到锁'), b: cell(SQL.rollback, '牺牲者，已回滚', 'bad'), focus: 2 });
+  s.stock = 4; s.stock2 = 4; s.dStock = false; s.dStock2 = false; s.lockA = null; s.doneA = true;
+  push({ a: cell(SQL.commit, '已提交'), focus: 1 });
+  return R;
+}
+
+function mentions(r, word) {
+  return [r.a, r.b].some(function (c) { return c && c.lines.some(function (l) { return l.indexOf(word) >= 0; }); });
+}
+function lockText(r, who) {
+  if (r.victim === who) return '已回滚';
+  var lock = who === 'A' ? r.lockA : r.lockB, wait = who === 'A' ? r.waitA : r.waitB, other = who === 'A' ? 'B' : 'A';
+  var parts = [];
+  if (lock) parts.push('持 ' + lock + ' 锁');
+  if (wait) parts.push('等 ' + other + ' 的锁');
+  if (parts.length) return parts.join('，');
+  return who === 'A' && r.doneA ? '已提交' : '空闲';
+}
+
+function model(s) {
+  var id = SCENES[s.scene], rows, k, r, prev, m;
+  if (id === 'lost') rows = planLost(s.mode);
+  else if (id === 'level') rows = planLevel(s.level);
+  else if (id === 'deadlock') rows = planDeadlock();
+  else rows = QUIZ.map(function () { return { span: '' }; });
+  k = Math.max(0, Math.min(rows.length - 1, s.step));
+  r = rows[k]; prev = rows[Math.max(0, k - 1)];
+  m = { id: id, rows: rows, cur: k, last: rows.length - 1, r: r, r1: null, r2: null, focus: 1,
+        chips: [], param: null, caption: '', note: NOTES[id] };
+  if (id === 'quiz') return m;
+
+  if (id === 'deadlock') {
+    m.r1 = { name: 'P1 库存', value: fmt(r.stock, 0), unit: '箱', dirty: r.dStock };
+    m.r2 = { name: 'P2 库存', value: fmt(r.stock2, 0), unit: '箱', dirty: r.dStock2 };
+  } else {
+    m.r1 = { name: '库存', value: fmt(r.stock, 0), unit: '箱', dirty: r.dStock };
+    m.r2 = { name: '订单', value: fmt(r.orders, 0), unit: '单', dirty: r.dOrders };
+  }
+  var v2 = id === 'deadlock' ? r.stock2 : r.orders, p2 = id === 'deadlock' ? prev.stock2 : prev.orders;
+  m.focus = r.focus || (r.stock !== prev.stock ? 1 : v2 !== p2 ? 2 : mentions(r, '库存') ? 1 : 2);
+  if (k === 0) m.focus = 0;       // 起点只是初始状态，不指定该看哪个读数
+
+  if (id === 'lost') {
+    m.param = { title: '防护方案', stops: MODE_NAMES, index: s.mode };
+    var sold = r.orders, over = Math.max(0, sold - 1);          // 起始只有 1 箱
+    m.chips = [
+      { name: 'A 读到', value: r.aRead == null ? '—' : r.aRead + ' 箱' },
+      { name: 'B 读到', value: r.bRead == null ? '—' : r.bRead + ' 箱' },
+      { name: '卖出', value: sold + ' 箱' }
+    ];
+    if (k === m.last) m.chips.push({ name: '结论', value: over > 0 ? '超卖 ' + over + ' 箱' : '未超卖', verdict: true, bad: over > 0 });
+  } else if (id === 'level') {
+    m.param = { title: '会话 B 的隔离级别', stops: LEVEL_NAMES, index: s.level };
+    var reads = [], i;
+    for (i = 0; i <= k; i++) (rows[i].reads || []).forEach(function (x) { reads.push(x); });
+    var st = reads.filter(function (x) { return x.what === 'stock'; });
+    var ct = reads.filter(function (x) { return x.what === 'count'; });
+    var exposed = reads.filter(function (x) { return x.exposed; });
+    var dirty = exposed.filter(function (x) { return x.dirty; });
+    var last = dirty[dirty.length - 1];
+    var two = function (a, b, unit) { return a !== b ? '两次读 ' + a + ' 和 ' + b + ' ' + unit : '两次都是 ' + a + ' ' + unit; };
+    m.chips = [
+      { name: '脏读', status: !exposed.length ? 'idle' : last ? 'bad' : 'ok',
+        value: !exposed.length ? '待观察' : last ? '读到未提交的 ' + last.v + (last.what === 'count' ? ' 单' : ' 箱') : '未出现' },
+      { name: '不可重复读', status: st.length < 2 ? 'idle' : st[0].v !== st[st.length - 1].v ? 'bad' : 'ok',
+        value: st.length < 2 ? '待观察' : two(st[0].v, st[st.length - 1].v, '箱') },
+      { name: '幻读', status: ct.length < 2 ? 'idle' : ct[0].v !== ct[ct.length - 1].v ? 'bad' : 'ok',
+        value: ct.length < 2 ? '待观察' : two(ct[0].v, ct[ct.length - 1].v, '单') }
+    ];
+  } else {
+    m.caption = '两个会话按相反顺序给两行加锁';
+    m.chips = [
+      { name: '会话 A', value: lockText(r, 'A') },
+      { name: '会话 B', value: lockText(r, 'B') },
+      { name: '死锁', status: r.dead === 1 ? 'bad' : 'ok', value: r.dead === 0 ? '未发生' : r.dead === 1 ? '互相等待' : '已解除' }
+    ];
+    if (r.victim) m.chips.push({ name: '牺牲者', status: 'bad', value: '会话 ' + r.victim });
+  }
+  return m;
+}
+
+function hints() {
+  var id = SCENES[state.scene];
+  var h = id === 'lost' ? HINTS.lost[state.mode] : HINTS[id];
+  return h.map(function (t) { return { hint: t }; });
+}
+
+/* ---------- 画面 ---------- */
+var svg = $('figure'), scene = $('scene'), G = null, STOPX = [], STOPY = 0;
+var LINE = 44;                   // 同一格里两条语句的行距（设计像素）
+var LAST = { step: -1, scene: -1, quiz: -1 }, QUIET = false, NARROW = false;
+
+// 参数刻度尺：图里能拖的量直接拖。约束依赖每次重绘的 STOPX，所以在 draw() 里设。
+var paramHandle = handle(svg, 'observe', function (x) {
+  var i = nearestStop(x);
+  if (i !== paramIndex()) setParam(i);
+}, null, { axis: 'x' });
+
+function nearestStop(x) {
+  var best = 0;
+  STOPX.forEach(function (sx, i) { if (Math.abs(sx - x) < Math.abs(STOPX[best] - x)) best = i; });
+  return best;
+}
+function paramIndex() { return SCENES[state.scene] === 'level' ? state.level : state.mode; }
+function setParam(i) {
+  if (SCENES[state.scene] === 'level') state.level = i; else state.mode = i;
+  COVER_SEQ++;                   // 换方案就是一道新题：结论重新遮住，等老师点开
+  var want = state.step;
+  QUIET = true;                  // 拖动中逐帧重绘，不加淡入动画
+  steps.set(hints());            // 换一套提示，回到第 1 步
+  if (want > 0) steps.go(want);  // 再回到原来的时间步：同一位置比较不同方案
+  QUIET = false;
+}
+
+function setReading(id, r, on) {
+  $(id + '-name').textContent = r.name;
+  $(id + '-value').textContent = r.value;
+  $(id + '-unit').textContent = r.unit;
+  var st = $(id + '-state');
+  st.hidden = !r.dirty || NARROW;      // 窄屏放不下，状态改在图里的表头右侧标出
+  st.textContent = r.dirty ? '另有未提交修改' : '';
+  $(id).classList.toggle('bd-reading-emphasis', !!on);
+}
+
+// 语句右端的结果标签：底色 + 状态字，bad 用临界底色
+function tag(parent, xr, baseline, text, kind) {
+  var g = svgEl(parent, 'g', {}, kind === 'bad' ? 'bd-state-alert' : '');
+  var t = svgEl(g, 'text', { x: G.X(xr - 16), y: G.Y(baseline - 11), 'text-anchor': 'end' }, 'bd-state', text);
+  if (kind === 'idle') t.style.fill = 'var(--text-2)';   // 还没执行到的问号：字淡一点
+  var tw = textWidth(t, 28 * text.length) + 32;
+  // 底色块高 40：时序表行高只有 43，48 的块会让上下相邻两行的标签互相压住
+  var box = svgEl(g, 'rect', { x: G.X(xr - tw), y: G.Y(baseline - 31), width: tw, height: 40, rx: 8 }, 'bd-state-box');
+  g.insertBefore(box, t);
+}
+
+// 量文字宽度，按字符串缓存（字号不随图形缩放，量一次就够）
+var WIDTHS = {}, PROBE = null;
+function tw(str, cls) {
+  var key = cls + '|' + str;
+  if (key in WIDTHS) return WIDTHS[key];
+  if (!PROBE) {
+    PROBE = svgEl(svg, 'g', { style: 'visibility: hidden' });
+    var hd = svg.querySelector('.bd-handle');
+    if (hd) svg.insertBefore(PROBE, hd); else svg.appendChild(PROBE);
+  }
+  var t = svgEl(PROBE, 'text', { x: 0, y: 0 }, cls, str);
+  return (WIDTHS[key] = textWidth(t, 0));
+}
+
+// 一个单元格要占几行：结果标签跟在最后一行语句右边，放得下就同行，放不下另起一行
+function cellLines(c, avail, noWrap) {
+  if (!c) return 1;
+  var last = c.lines.length - 1;
+  return c.lines.length + (!noWrap && tw(c.lines[last], 'bd-text') + tw(c.chip, 'bd-state') + 56 > avail ? 1 : 0);   // 56 = 标签左右各 16 + 留白 24
+}
+
+function drawCell(parent, c, x, y, by, h, who, now, animate, future) {
+  if (!c) return;
+  var g = svgEl(parent, 'g', {}, now && animate ? 'bd-focus-in' : '');
+  svgEl(g, 'line', { x1: G.X(x + 4), y1: G.Y(y + 10), x2: G.X(x + 4), y2: G.Y(y + h - 10) }, 'bd-key-cat-' + who);
+  c.lines.forEach(function (ln, k) { svgEl(g, 'text', { x: G.X(x + 24), y: G.Y(by + k * LINE) }, 'bd-text', ln); });
+  var last = c.lines.length - 1;
+  if (future) { tag(g, x + G.colW - 8, by + last * LINE, '?', 'idle'); return; }   // 还没执行到：留个问号，先让学生预测
+  var wrap = !G.noWrap && tw(c.lines[last], 'bd-text') + tw(c.chip, 'bd-state') + 56 > G.avail;   // 窄屏放不下：标签另起一行
+  tag(g, x + G.colW - 8, by + (wrap ? last + 1 : last) * LINE, c.chip, c.kind);
+}
+
+// 现象记录条的一个格子：名称 + 数值，结论默认遮住
+function chip(x, y, c, h) {
+  var bad = c.status === 'bad' || c.bad;
+  var g = svgEl(scene, 'g', {}, bad ? 'bd-state-alert' : '');
+  var t1 = svgText(g, G.X(x + 20), G.Y(y + 36), [{ role: 'name', text: c.name }]);
+  var t2 = svgEl(g, 'text', { x: G.X(x + 20), y: G.Y(y + (c.verdict ? 88 : 74)) }, 'bd-text');
+  svgEl(t2, 'tspan', {}, c.verdict ? 'bd-value' : 'bd-label', c.value);
+  var w = Math.max(textWidth(t1, 32 * c.name.length), textWidth(t2, (c.verdict ? 44 : 32) * c.value.length)) + 40;
+  var box = svgEl(g, 'rect', { x: G.X(x), y: G.Y(y), width: w, height: h, rx: 12,
+    style: 'fill: var(--' + (c.verdict ? 'emphasis-fill' : 'surface') + '); stroke: var(--' + (bad ? 'alert-line' : 'line') + '); stroke-width: ' + (bad ? 4 : 2) + 'px' });
+  g.insertBefore(box, g.firstChild);
+  if (c.status === 'idle') t2.style.fill = 'var(--text-2)';
+  if (c.verdict) {
+    var cv = svgEl(g, 'g', {}, 'bd-cover');
+    svgEl(cv, 'rect', { x: G.X(x + 12), y: G.Y(y + 48), width: w - 24, height: 48, rx: 8 });
+    svgEl(cv, 'text', { x: G.X(x + w / 2), y: G.Y(y + 86), 'text-anchor': 'middle' }, 'bd-value', '?');
+    coverable(g, 'verdict-' + COVER_SEQ, true);
+  }
+  return w;
+}
+
+function draw() {
+  var m = model(state), quiz = m.id === 'quiz';
+  $('note').textContent = m.note;
+  svg.style.display = quiz ? 'none' : '';
+  $('quiz').hidden = !quiz;
+  $('readings').style.visibility = quiz ? 'hidden' : '';   // 练习场景不显示读数，但留着位置，全屏按钮仍在最右
+  if (quiz) {
+    if (LAST.quiz !== m.cur) {
+      LAST.quiz = m.cur;
+      choice($('quiz'), QUIZ[m.cur]);
+      // 题干只在标点处折行：按标点切成小段，每段不拆开，段与段之间放零宽空格当折行点
+      var q = $('quiz').querySelector('.bd-choice-question');
+      q.innerHTML = (QUIZ[m.cur].question.match(/[^，。？；]+[，。？；]?/g) || []).map(function (seg) {
+        return '<span style="white-space:nowrap">' + tex(seg) + '</span>';
+      }).join('\u200B');
+    }
+    return;
+  }
+  LAST.quiz = -1;
+  // 先探一次可用区域，再让 1 个模型单位 = 1 px：版面按这一屏的实际宽高算，图形撑满实验区
+  var probe = fit(svg, [0, 0, 20, 8], { pad: 0, yUp: false });
+  var aw = probe.area.w, ah = probe.area.h, narrow = aw < 1600;
+  NARROW = narrow;                 // 窄屏（4:3）标题栏放不下读数后面的状态标签，改在图里的表头右侧标出
+  setReading('r1', m.r1, m.focus === 1);
+  setReading('r2', m.r2, m.focus === 2);
+  var animate = !QUIET && (state.step !== LAST.step || state.scene !== LAST.scene);
+  LAST.step = state.step; LAST.scene = state.scene;
+
+  var L = fit(svg, [0, 0, aw, ah], { pad: 0, yUp: false });
+  scene.textContent = '';
+
+  var TOP = 16, HEAD = 52, PARAM = 96, NOTE = 64, GAP = 8, CHIP = m.id === 'lost' ? 104 : 88;
+  var PADX = narrow ? 24 : 40, GUT = narrow ? 40 : 48, COLGAP = narrow ? 16 : 24;
+  var x0 = PADX, x1 = aw - PADX, w = x1 - x0;
+  var yParam = TOP, yHead = yParam + PARAM, yRows = yHead + HEAD;
+  var yChips = ah - NOTE - GAP - CHIP, rowsH = yChips - GAP - yRows;
+  var colW = (w - GUT - COLGAP) / 2, xa = x0 + GUT, xb = xa + colW + COLGAP;
+  var avail = colW - 32;                 // 一格里语句和结果标签共用的宽度（左边留 24，右边留 8）
+  G = { X: L.X, Y: L.Y, x0: x0, x1: x1, w: w, colW: colW, xa: xa, xb: xb, avail: avail };
+
+  // 参数刻度尺：一条能拖的轨道 + 刻度名（点名字也能切换）
+  if (m.param) {
+    var p = m.param, tt = svgText(scene, G.X(x0), G.Y(yParam + 62), [{ role: 'label', text: p.title }]);
+    var sx0 = x0 + textWidth(tt, 32 * p.title.length) + 88;
+    var span = Math.min(220 * (p.stops.length - 1), x1 - 140 - sx0), sy = yParam + 14, n = p.stops.length;
+    STOPX = p.stops.map(function (_, i) { return G.X(sx0 + span * i / (n - 1)); });
+    STOPY = G.Y(sy);
+    p.stops.forEach(function (name, i) {
+      pin(scene, STOPX[i], STOPY, name, { below: true, current: i === p.index })
+        .addEventListener('click', function () { if (i !== p.index) setParam(i); });
+    });
+    paramHandle.el.style.display = '';
+    var trk = svg.querySelector('.bd-handle-track');
+    if (trk) trk.style.display = '';
+    paramHandle.at(STOPX[p.index], STOPY);
+    paramHandle.track([STOPX[0], STOPY], [STOPX[n - 1], STOPY]);
+    paramHandle.constrain(function (x) { return [STOPX[nearestStop(x)], STOPY]; });
+  } else {
+    paramHandle.el.style.display = 'none';
+    var trk2 = svg.querySelector('.bd-handle-track');
+    if (trk2) trk2.style.display = 'none';
+    svgText(scene, G.X(x0), G.Y(yParam + 62), [{ role: 'name', text: m.caption }]);
+  }
+
+  // 表头：两列会话
+  [[xa, '会话 A', 1], [xb, '会话 B', 2]].forEach(function (c) {
+    svgEl(scene, 'line', { x1: G.X(c[0]), y1: G.Y(yHead + 30), x2: G.X(c[0] + 56), y2: G.Y(yHead + 30) }, 'bd-key-cat-' + c[2]);
+    svgText(scene, G.X(c[0] + 72), G.Y(yHead + 44), [{ role: 'heading', text: c[1] }]);
+  });
+  // 窄屏：读数后面的状态标签放不进标题栏，改在表头右侧标出哪些读数另有未提交修改
+  if (narrow && (m.r1.dirty || m.r2.dirty)) {
+    var dirtyNames = [m.r1.dirty ? m.r1.name : null, m.r2.dirty ? m.r2.name : null].filter(Boolean).join('、');
+    tag(scene, x1, yHead + 44, '未提交修改：' + dirtyNames);
+  }
+
+  // 时序表：行 = 时间步。每行占几行按「该场景所有参数下最宽的一套」预留，拖动参数时行高不跳；
+  // 结果标签跟在最后一行语句右边，放不下就另起一行（窄屏自动生效）。
+  var plans = m.id === 'lost' ? [0, 1, 2].map(planLost) : m.id === 'level' ? [0, 1, 2, 3].map(planLevel) : [planDeadlock()];
+  var N = m.rows.length;
+  var reserve = function (noWrap) {
+    var L = [], extra = 0;
+    plans.forEach(function (rows) {
+      rows.forEach(function (r, i) {
+        var n = r.span ? 1 : Math.max(cellLines(r.a, avail, noWrap), cellLines(r.b, avail, noWrap));
+        if (n > (L[i] || 1)) L[i] = n;
+      });
+    });
+    for (var j = 0; j < N; j++) extra += ((L[j] || 1) - 1) * LINE;
+    return { lines: L, extra: extra, noWrap: noWrap };
+  };
+  var rs = reserve(false);
+  if (rowsH - rs.extra < 40 * N) rs = reserve(true);   // 实在放不下：标签不再另起一行，宁可压住语句也不出界
+  var lines = rs.lines, extra = rs.extra;
+  G.noWrap = rs.noWrap;
+  var base = Math.max(40, Math.floor((rowsH - extra) / N)), y = yRows;
+  m.rows.forEach(function (r, i) {
+    var n = lines[i] || 1, h = base + (n - 1) * LINE, now = i === m.cur;
+    var g = svgEl(scene, 'g');        // 时序表的每一行都是证据：只有当前行加荧光底，不把已执行的行淡出
+    if (now) svgEl(g, 'rect', { x: G.X(x0), y: G.Y(y + 2), width: w, height: h - 4, rx: 8, style: 'fill: var(--emphasis-fill)' });
+    if (i) svgEl(g, 'line', { x1: G.X(x0), y1: G.Y(y), x2: G.X(x1), y2: G.Y(y) }, 'bd-grid');
+    svgEl(g, 'text', { x: G.X(x0 + 12), y: G.Y(y + h / 2 + 10) }, 'bd-label bd-tick', String(i + 1));   // 行号 = 步进器上的第几步
+    var by = y + (h - (n - 1) * LINE) / 2 + 11;      // 第一行语句的基线
+    if (r.span) svgEl(g, 'text', { x: G.X(xa + 24), y: G.Y(by) }, 'bd-text', i > m.cur ? r.span.replace(/：.*$/, '：……') : r.span);
+    else {
+      drawCell(g, r.a, xa, y, by, h, 1, now, animate, i > m.cur);
+      drawCell(g, r.b, xb, y, by, h, 2, now, animate, i > m.cur);
+    }
+    y += h;
+  });
+
+  // 现象记录条
+  var cx = x0;
+  m.chips.forEach(function (c) { cx += chip(cx, yChips, c, CHIP) + 24; });
+}
+
+$('title').textContent = '事务并发与隔离级别';
+var steps = stepper($('prev'), $('next'), $('hint'), hints(), function (i) { state.step = i; draw(); });
+toggles($('scene-seg'), function (i) { state.scene = i; steps.set(hints()); });
+zoomable(document.querySelector('.bd-stage'));
+resetButton($('reset'), function () { Object.assign(state, INIT); steps.set(hints()); });
+fitCanvas($('viewport'), $('canvas'), draw);
+</script>
+</body>
+</html>

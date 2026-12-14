@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import { ArrowLeft, ArrowRight, ChevronsRight, Monitor, Play, Volume2, VolumeX } from '@lucide/vue'
+import { ArrowLeft, ArrowRight, ChevronsRight, Play, Volume2, VolumeX } from '@lucide/vue'
+import chen from '../../src/assets/portraits/avatar-chen.jpg'
 import OfficeWorld from '../../src/components/OfficeWorld.vue'
 import Desktop from '../../src/desktop/Desktop.vue'
-import { DESK_W, bootDesktop, desk, focusWin } from '../../src/desktop/store'
+import { DEFAULT_SQL, DESK_W, bootDesktop, desk, focusWin } from '../../src/desktop/store'
 import { world, seatAll, tick } from '../../src/scene/engine'
 import { preloadAll } from '../../src/scene/assets'
 import { compose, backMs, lengthMs, type Mode, type Phase } from './sequence'
@@ -37,6 +38,7 @@ const pending = computed(() => phase.value === 'entering' || phase.value === 're
 let raf = 0
 let last = 0
 let start = 0
+let finishTimer = 0
 let audio: AudioContext | undefined
 let source: AudioBufferSourceNode | undefined
 const buffers = new Map<string, AudioBuffer>()
@@ -75,6 +77,7 @@ function play(what: Mode | 'back') {
 }
 
 function finish() {
+  clearTimeout(finishTimer)
   if (!pending.value) return
   const landing = phase.value === 'entering'
   phase.value = landing ? 'desktop' : 'office'
@@ -95,6 +98,10 @@ function go() {
   elapsed.value = 0
   phase.value = entering ? 'entering' : 'returning'
   if (instant.value) finish()
+  else {
+    // 离开前台时浏览器可能暂停逐帧回调。完成或跳过后取消同一计时器。
+    finishTimer = window.setTimeout(finish, (entering ? lengthMs[mode.value] : backMs) / (slow.value ? 0.4 : 1))
+  }
 }
 
 function skip() {
@@ -143,10 +150,14 @@ async function frame(id: Mode, ms: number) {
 onMounted(async () => {
   fit()
   world.hero = 'chen'
+  // 只给本预览的初始练习断行，保持 SQL 原义，完整显示筛选条件。
+  desk.sql = DEFAULT_SQL.replaceAll(' FROM dbo.Product', '\nFROM dbo.Product')
+    .replace('网页拦住了负数。绕过网页直接写入，数据库会接受吗？', '网页拦住了负数，数据库也会拦住吗？')
+    .replace('。教学模拟：T-SQL 子集，底层为 SQLite。', '。教学模拟，底层为 SQLite。')
   seatAll()
   world.paused = film || instant.value
   try {
-    await Promise.all([bootDesktop(), preloadAll(), ...[pov, reach, press, eye].map(url => {
+    await Promise.all([bootDesktop(), preloadAll(), ...[chen, pov, reach, press, eye].map(url => {
       const img = new Image()
       img.src = url
       return img.decode()
@@ -165,6 +176,7 @@ onMounted(async () => {
 })
 onBeforeUnmount(() => {
   cancelAnimationFrame(raf)
+  clearTimeout(finishTimer)
   window.removeEventListener('resize', fit)
   window.removeEventListener('keydown', onKey)
   media.removeEventListener('change', reduce)
@@ -177,7 +189,7 @@ onBeforeUnmount(() => {
     <div class="office-shot" :inert="phase !== 'office' || undefined" :style="{ transform: scene.worldCamera }">
       <OfficeWorld :show-names="false" :zooming="false" :in-computer="false" transition-mode="pop" @enter="go" />
       <button v-if="phase === 'office'" class="pin" title="进入陈一航的电脑" @click="go">
-        <Monitor :size="16"/>陈一航
+        <img :src="chen" alt="">陈一航
       </button>
     </div>
 
@@ -190,7 +202,7 @@ onBeforeUnmount(() => {
 
     <div v-show="scene.hand || scene.panel" class="insert" :class="{ comic: scene.panel }">
       <div v-if="scene.panel" class="gaze" :style="{ transform: 'translateX(' + scene.eyeX + '%)' }">
-        <img :src="eye" alt="" :style="{ transform: 'scale(' + scene.eyeZoom + ')' }">
+        <img :src="eye" alt="" :style="{ transform: 'scale(' + scene.eyeZoom + ')', top: (-21 - 13 * scene.splitIn) + '%' }">
         <b class="glint" :style="{ opacity: Math.sin(Math.PI * Math.min(1, elapsed / 300)) }"></b>
       </div>
       <div class="action" :style="{ transform: scene.panel ? 'translateX(' + scene.handX + '%)' : '' }">
@@ -215,7 +227,11 @@ onBeforeUnmount(() => {
           <component :is="sound ? Volume2 : VolumeX" :size="19"/>
         </button>
       </div>
-      <div class="strip bar" aria-label="陈一航的转场试映">
+      <div v-if="film" class="slate">
+        <strong>0{{ options.findIndex(o => o.id === mode) + 1 }}</strong>
+        {{ options.find(o => o.id === mode)?.title }} <small>{{ lengthMs[mode] / 1000 }} 秒</small>
+      </div>
+      <div v-else class="strip bar" aria-label="陈一航的转场试映">
         <button v-for="(opt, i) in options" :key="opt.id" class="choice"
           :data-testid="'mode-' + opt.id" :aria-pressed="mode === opt.id" @click="mode = opt.id"
           :title="'数字键 ' + (i + 1)">

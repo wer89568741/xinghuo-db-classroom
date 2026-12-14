@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AG01 · 星火数科常驻办公室图层离线预览</title>
+  <style>
+    :root {
+      --floor: #f8f1ef;
+      --surface: #fffefd;
+      --line: #e4dad6;
+      --ink: #24323c;
+      --muted: #60707b;
+      --pine: #0b6b56;
+      --pine-soft: #e9f6f2;
+      --pine-border: #8bc2b5;
+      --amber: #c76b18;
+      --amber-soft: #fff4e8;
+      --shadow: 0 8px 28px rgba(68, 43, 31, 0.08), 0 1px 3px rgba(68, 43, 31, 0.05);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--floor);
+      color: var(--ink);
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app {
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 8px;
+      padding: 10px 16px 12px;
+      overflow: hidden;
+    }
+
+    /* Top header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px 14px;
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .brand .meta {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f4eeec;
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill.ok { background: var(--pine-soft); color: var(--pine); }
+    .pill.warn { background: var(--amber-soft); color: var(--amber); }
+
+    /* Main stage */
+    .stage-wrap {
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      position: relative;
+      container-type: size;
+    }
+    .office-set {
+      position: relative;
+      width: min(98cqw, calc(99cqh * 1860 / 845));
+      aspect-ratio: 1860 / 845;
+      background: var(--floor);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(68, 43, 31, 0.10);
+      user-select: none;
+    }
+    .layer-img {
+      position: absolute;
+      display: block;
+      pointer-events: none;
+      image-rendering: auto;
+    }
+    .layer-img.hidden {
+      display: none;
+    }
+    .bg-layer {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* Reference compare layer */
+    .ref-compare {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      display: none;
+    }
+    .ref-compare.active {
+      display: block;
+    }
+    .ref-compare img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .ref-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--pine);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+      z-index: 42;
+      display: none;
+      pointer-events: none;
+    }
+    .ref-divider.active { display: block; }
+    .ref-badge {
+      position: absolute;
+      top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(36, 50, 60, 0.84);
+      color: #fff;
+      z-index: 43;
+      pointer-events: none;
+      display: none;
+    }
+    .ref-badge.left { left: 12px; }
+    .ref-badge.right { right: 12px; background: rgba(11, 107, 86, 0.88); }
+    .ref-badge.active { display: inline-block; }
+
+    /* Interactive desk hotspots */
+    .hotspot {
+      position: absolute;
+      z-index: 30;
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.16s, background-color 0.16s;
+    }
+    .hotspot:hover, .hotspot:focus-visible {
+      outline: none;
+      border-color: rgba(11, 107, 86, 0.45);
+      background: rgba(11, 107, 86, 0.04);
+    }
+    .hotspot-tag {
+      position: absolute;
+      left: 66%;
+      top: 0;
+      transform: translate(-50%, -35%);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 254, 253, 0.94);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(40, 26, 18, 0.12);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.12s;
+    }
+    .hotspot:hover .hotspot-tag,
+    .hotspot:focus-visible .hotspot-tag,
+    .hotspot.hero-seat .hotspot-tag {
+      opacity: 1;
+    }
+    .hotspot.hero-seat .hotspot-tag {
+      background: var(--pine);
+      color: #fff;
+      border-color: var(--pine);
+    }
+
+    /* Visitor independent slot (Lao Zhou) */
+    .visitor-slot {
+      position: absolute;
+      z-index: 22;
+      pointer-events: none;
+      display: none;
+      isolation: isolate;
+    }
+    .visitor-slot.active { display: block; }
+    .visitor-slot.outline {
+      border: 1.5px dashed rgba(199, 107, 24, 0.72);
+      border-radius: 10px;
+      background: rgba(255, 244, 232, 0.18);
+    }
+    .visitor-slot img {
+      height: 100%;
+      width: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .visitor-slot::after {
+      content: "";
+      position: absolute;
+      background: #6b453e46;
+      z-index: -1;
+      left: 24%;
+      width: 78%;
+      height: 10%;
+      bottom: 2%;
+      transform: rotate(7deg);
+      filter: blur(7px);
+      border-radius: 100%;
+    }
+    .visitor-label {
+      position: absolute;
+      left: 50%;
+      top: -22px;
+      transform: translateX(-50%);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber);
+      background: rgba(255, 244, 232, 0.95);
+      border: 1px solid rgba(199, 107, 24, 0.35);
+      border-radius: 999px;
+      padding: 1px 8px;
+      white-space: nowrap;
+    }
+
+    /* Diagnostic markers overlay */
+    .markers-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+    }
+    .screen-marker {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+    .screen-marker.active { display: block; }
+    .crosshair {
+      width: 24px;
+      height: 24px;
+      position: relative;
+    }
+    .crosshair::before, .crosshair::after {
+      content: "";
+      position: absolute;
+      background: #0b6b56;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
+    }
+    .crosshair::before { left: 11px; top: 0; width: 2px; height: 24px; }
+    .crosshair::after  { top: 11px; left: 0; height: 2px; width: 24px; }
+    .crosshair-dot {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: #e23d28;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+    }
+    .marker-caption {
+      position: absolute;
+      left: 16px;
+      top: -10px;
+      background: rgba(24, 38, 48, 0.88);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .foot-marker {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+    .foot-marker.active { display: block; }
+    .foot-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #e23d28;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px rgba(226, 61, 40, 0.45);
+    }
+    .foot-caption {
+      position: absolute;
+      left: 14px;
+      top: -12px;
+      background: rgba(199, 107, 24, 0.94);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* Bottom control tray */
+    .tray {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 8px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+    button {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid #d7ceca;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.14s, border-color 0.14s, color 0.14s;
+      white-space: nowrap;
+    }
+    button:hover { background: #f6f1ef; border-color: #b7aba5; }
+    button.active, button[aria-pressed="true"] {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #fff;
+    }
+    button.accent {
+      background: var(--pine-soft);
+      border-color: var(--pine-border);
+      color: var(--pine);
+    }
+    button.accent:hover { background: #daf0e9; }
+    button.accent.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #fff;
+    }
+    button.warn-btn {
+      background: var(--amber-soft);
+      border-color: #e4b689;
+      color: var(--amber);
+    }
+    button.warn-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fff;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .slider-wrap {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slider-wrap.active { display: inline-flex; }
+    .slider-wrap input[type="range"] { width: 120px; accent-color: var(--pine); }
+
+    /* Manifest inspector drawer */
+    .manifest-drawer {
+      position: fixed;
+      right: 16px;
+      bottom: 124px;
+      width: min(560px, calc(100vw - 32px));
+      max-height: 55vh;
+      overflow: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(36, 50, 60, 0.18);
+      padding: 12px 14px;
+      z-index: 80;
+      display: none;
+      font-size: 12px;
+    }
+    .manifest-drawer.open { display: block; }
+    .manifest-drawer h2 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .manifest-drawer table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    .manifest-drawer th, .manifest-drawer td {
+      border-bottom: 1px solid #ece4e1;
+      padding: 5px 6px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .manifest-drawer th { color: var(--muted); font-weight: 700; }
+    .manifest-drawer code {
+      background: #f5efed;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-family: Consolas, ui-monospace, monospace;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>AG01 · 研发一组办公室独立图层离线预览</h1>
+        <span class="meta">基准 1860 × 845 · 正常视图完全由独立 PNG 图层合成（数据源：layers.js / layers.json）</span>
+      </div>
+      <div class="status-strip">
+        <span class="pill ok" id="pill-mode">合成图层</span>
+        <span class="pill" id="pill-hero">主角：陈一航（A 桌）</span>
+        <span class="pill ok" id="pill-chen-count">陈一航实景数：1</span>
+        <span class="pill" id="pill-viewport">视口：-- × --</span>
+      </div>
+    </header>
+
+    <section class="stage-wrap" aria-label="办公室图层合成预览区">
+      <div class="office-set" id="office-set">
+        <img id="layer-bg" class="layer-img bg-layer" draggable="false" alt="无人办公室底图" />
+        <div id="dynamic-layers"></div>
+
+        <!-- Lao Zhou independent visitor slot -->
+        <div id="visitor-slot" class="visitor-slot" aria-label="老周独立来访位">
+          <span class="visitor-label">老周独立来访位 (79.5%, 52%)</span>
+          <img id="visitor-img" draggable="false" alt="老周来访" />
+        </div>
+
+        <!-- Original image reference overlay (only for comparison) -->
+        <div id="ref-compare" class="ref-compare">
+          <img id="ref-img" draggable="false" alt="原图对照 office.png" />
+        </div>
+        <div id="ref-divider" class="ref-divider"></div>
+        <span id="ref-badge-left" class="ref-badge left">原图 office.png</span>
+        <span id="ref-badge-right" class="ref-badge right">当前独立图层合成</span>
+
+        <!-- Clickable workstation hotspots -->
+        <div id="hotspots"></div>
+
+        <!-- Diagnostic markers -->
+        <div class="markers-layer">
+          <div id="marker-a" class="screen-marker">
+            <div class="crosshair"><div class="crosshair-dot"></div></div>
+            <div class="marker-caption">A 桌电脑中心 (41.5%, 61.8%)</div>
+          </div>
+          <div id="marker-b" class="screen-marker">
+            <div class="crosshair"><div class="crosshair-dot"></div></div>
+            <div class="marker-caption">B 桌电脑中心 (67.2%, 61.8%)</div>
+          </div>
+          <div id="marker-foot" class="foot-marker">
+            <div class="foot-dot"></div>
+            <div class="foot-caption" id="marker-foot-text">陈一航脚底锚点 (432, 812)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tray" aria-label="图层交互与核对控制面板">
+      <div class="row">
+        <div class="group">
+          <span class="group-label">主角切换</span>
+          <button id="btn-hero-chen" data-action="hero-chen" aria-pressed="true">陈一航（A 桌）</button>
+          <button id="btn-hero-tang" data-action="hero-tang" aria-pressed="false">唐悦（B 桌）</button>
+          <button id="btn-demo-leave" class="accent" data-action="demo-leave">选唐悦示范陈一航离座</button>
+        </div>
+
+        <div class="group">
+          <span class="group-label">A 桌陈一航</span>
+          <button id="btn-chen-seat" data-action="chen-seated">在座</button>
+          <button id="btn-chen-empty" data-action="chen-empty">空椅</button>
+          <button id="btn-chen-aisle" data-action="chen-aisle">站过道</button>
+          <button id="btn-chen-return" class="accent" data-action="chen-return">回座</button>
+        </div>
+
+        <div class="group">
+          <span class="group-label">全局场景</span>
+          <button id="btn-all-seated" data-action="all-seated">全员在座</button>
+          <button id="btn-all-empty" data-action="all-empty">全空</button>
+          <button id="btn-reset" class="warn-btn" data-action="reset">一键复位</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="group" id="person-toggles">
+          <span class="group-label">逐人显隐</span>
+          <!-- Populated from OFFICE_LAYERS.seatedLayers -->
+        </div>
+
+        <div class="group">
+          <span class="group-label">核对辅助</span>
+          <button id="btn-compare-off" data-compare="off" aria-pressed="true">合成视图</button>
+          <button id="btn-compare-full" data-compare="full" aria-pressed="false">原图对照</button>
+          <button id="btn-compare-split" data-compare="split" aria-pressed="false">卷帘对比</button>
+          <label id="split-slider-wrap" class="slider-wrap">
+            <span>原图占比</span>
+            <input id="split-slider" type="range" min="0" max="100" value="50" />
+          </label>
+          <button id="btn-markers" aria-pressed="false">屏幕中心标记</button>
+          <button id="btn-visitor" aria-pressed="false">老周来访位</button>
+          <button id="btn-foot-marker" aria-pressed="false">脚底锚点</button>
+          <button id="btn-manifest" aria-pressed="false">图层清单</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="manifest-drawer" class="manifest-drawer" aria-label="复用图层定位清单">
+    <h2>
+      <span>复用图层清单（来源：<code>layers.json</code> / <code>layers.js</code>）</span>
+      <button id="btn-close-manifest" type="button">关闭</button>
+    </h2>
+    <div id="manifest-table-wrap"></div>
+  </aside>
+
+  <script src="./layers.js"></script>
+  <script>
+    (function () {
+      const data = window.OFFICE_LAYERS;
+      if (!data) {
+        document.body.innerHTML = '<p style="padding:24px;color:#a00">未加载到 layers.js，请确认 layers.js 与 index.html 位于同一目录。</p>';
+        return;
+      }
+
+      const CW = data.canvas.width;
+      const CH = data.canvas.height;
+
+      const state = {
+        hero: 'chen', // 'chen' | 'tang'
+        seated: { lu: true, su: true, xu: true, chen: true, tang: true },
+        chenStanding: false,
+        compareMode: 'off', // 'off' | 'full' | 'split'
+        splitPct: 50,
+        showScreenMarkers: false,
+        showVisitor: false,
+        showFootMarker: false,
+        showManifest: false,
+      };
+
+      const elBg = document.getElementById('layer-bg');
+      const elDyn = document.getElementById('dynamic-layers');
+      const elHotspots = document.getElementById('hotspots');
+      const elPersonToggles = document.getElementById('person-toggles');
+      const elRefCompare = document.getElementById('ref-compare');
+      const elRefImg = document.getElementById('ref-img');
+      const elRefDivider = document.getElementById('ref-divider');
+      const elRefBadgeLeft = document.getElementById('ref-badge-left');
+      const elRefBadgeRight = document.getElementById('ref-badge-right');
+      const elSplitWrap = document.getElementById('split-slider-wrap');
+      const elSplitSlider = document.getElementById('split-slider');
+      const elVisitorSlot = document.getElementById('visitor-slot');
+      const elVisitorImg = document.getElementById('visitor-img');
+
+      // Set base & reference images from single manifest
+      elBg.src = data.baseLayer.file;
+      elRefImg.src = data.baseline.sourceOffice;
+      elVisitorImg.src = data.visitorSlot.file;
+      elVisitorSlot.style.left = data.visitorSlot.leftPct + '%';
+      elVisitorSlot.style.top = data.visitorSlot.topPct + '%';
+      elVisitorSlot.style.width = data.visitorSlot.widthPct + '%';
+      elVisitorSlot.style.height = data.visitorSlot.heightPct + '%';
+      elVisitorSlot.style.zIndex = String(data.visitorSlot.zIndex);
+
+      // Position screen center markers directly from manifest
+      const markerA = document.getElementById('marker-a');
+      const markerB = document.getElementById('marker-b');
+      markerA.style.left = data.screens.chen.centerPct.x + '%';
+      markerA.style.top = data.screens.chen.centerPct.y + '%';
+      markerB.style.left = data.screens.tang.centerPct.x + '%';
+      markerB.style.top = data.screens.tang.centerPct.y + '%';
+
+      // Build seated layers, standing layers, hotspots, and toggle buttons from manifest
+      const layerEls = {};
+      const toggleBtns = {};
+      const hotspotEls = {};
+
+      data.seatedLayers.forEach((layer) => {
+        const img = document.createElement('img');
+        img.id = 'img-' + layer.id;
+        img.className = 'layer-img';
+        img.src = layer.file;
+        img.alt = layer.label + '坐姿图层';
+        img.draggable = false;
+        img.style.left = (layer.x / CW * 100) + '%';
+        img.style.top = (layer.y / CH * 100) + '%';
+        img.style.width = (layer.width / CW * 100) + '%';
+        img.style.height = (layer.height / CH * 100) + '%';
+        img.style.zIndex = String(layer.zIndex);
+        elDyn.appendChild(img);
+        layerEls[layer.id] = img;
+
+        // Workstation hotspot
+        const hs = document.createElement('button');
+        hs.type = 'button';
+        hs.className = 'hotspot';
+        hs.dataset.person = layer.person;
+        hs.setAttribute('aria-label', layer.label + '（' + layer.seat + '），点击切换在座与离座');
+        hs.style.left = layer.hotspot.leftPct + '%';
+        hs.style.top = layer.hotspot.topPct + '%';
+        hs.style.width = layer.hotspot.widthPct + '%';
+        hs.style.height = layer.hotspot.heightPct + '%';
+        const tag = document.createElement('span');
+        tag.className = 'hotspot-tag';
+        tag.textContent = layer.label + ' · ' + layer.seat;
+        hs.appendChild(tag);
+        hs.addEventListener('click', () => togglePerson(layer.person));
+        elHotspots.appendChild(hs);
+        hotspotEls[layer.person] = hs;
+
+        // Per-person toggle button
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'toggle-' + layer.person;
+        btn.dataset.person = layer.person;
+        btn.addEventListener('click', () => togglePerson(layer.person));
+        elPersonToggles.appendChild(btn);
+        toggleBtns[layer.person] = btn;
+      });
+
+      // Standing layers positioned strictly by footAnchor + sceneFoot
+      data.standingLayers.forEach((layer) => {
+        const img = document.createElement('img');
+        img.id = 'img-' + layer.id;
+        img.className = 'layer-img hidden';
+        img.src = layer.file;
+        img.alt = layer.label;
+        img.draggable = false;
+        const leftPx = layer.sceneFoot.x - layer.footAnchor.xPct * layer.width;
+        const topPx = layer.sceneFoot.y - layer.footAnchor.yPct * layer.height;
+        img.style.left = (leftPx / CW * 100) + '%';
+        img.style.top = (topPx / CH * 100) + '%';
+        img.style.width = (layer.width / CW * 100) + '%';
+        img.style.height = (layer.height / CH * 100) + '%';
+        img.style.zIndex = String(layer.zIndex);
+        elDyn.appendChild(img);
+        layerEls[layer.id] = img;
+      });
+
+      // Standing foot anchor marker
+      const standChen = data.standingLayers.find((l) => l.id === 'stand-chen');
+      const markerFoot = document.getElementById('marker-foot');
+      if (standChen) {
+        markerFoot.style.left = (standChen.sceneFoot.x / CW * 100) + '%';
+        markerFoot.style.top = (standChen.sceneFoot.y / CH * 100) + '%';
+        document.getElementById('marker-foot-text').textContent =
+          `陈一航脚底锚点 (${standChen.sceneFoot.x}, ${standChen.sceneFoot.y}) · 源锚点 (${standChen.footAnchor.x}, ${standChen.footAnchor.y})`;
+      }
+
+      // Build manifest inspector table
+      function buildManifestTable() {
+        const rows = [data.baseLayer, ...data.seatedLayers, ...data.standingLayers, data.visitorSlot];
+        const html = [
+          '<table><thead><tr><th>图层</th><th>文件</th><th>原图坐标 (x,y)</th><th>渲染尺寸</th><th>z</th><th>脚底定位</th></tr></thead><tbody>',
+          ...rows.map((r) => {
+            const foot = r.sceneFoot
+              ? `画布 (${r.sceneFoot.x},${r.sceneFoot.y}) / 图内 (${r.footAnchor.x},${r.footAnchor.y})`
+              : '—';
+            return `<tr>
+              <td><strong>${r.label}</strong></td>
+              <td><code>${r.file}</code></td>
+              <td>(${r.x}, ${r.y})</td>
+              <td>${r.width} × ${r.height}</td>
+              <td>${r.zIndex}</td>
+              <td>${foot}</td>
+            </tr>`;
+          }),
+          '</tbody></table>',
+        ].join('');
+        document.getElementById('manifest-table-wrap').innerHTML = html;
+      }
+      buildManifestTable();
+
+      // Core invariant: Chen Yihang can NEVER appear both seated and standing at the same time!
+      function setChenMode(mode) {
+        if (mode === 'seated') {
+          state.seated.chen = true;
+          state.chenStanding = false;
+        } else if (mode === 'empty') {
+          state.seated.chen = false;
+          state.chenStanding = false;
+        } else if (mode === 'aisle') {
+          state.seated.chen = false;
+          state.chenStanding = true;
+        }
+        render();
+      }
+
+      function togglePerson(person) {
+        if (person === 'chen') {
+          if (state.seated.chen) {
+            setChenMode('empty');
+          } else {
+            setChenMode('seated');
+          }
+          return;
+        }
+        state.seated[person] = !state.seated[person];
+        render();
+      }
+
+      function setHero(hero) {
+        state.hero = hero;
+        if (hero === 'chen') {
+          // Rule: switching back to Chen immediately returns Chen to A desk!
+          state.seated.chen = true;
+          state.chenStanding = false;
+        } else if (hero === 'tang') {
+          // Tang is protagonist at B desk -> ensure Tang is seated
+          state.seated.tang = true;
+        }
+        render();
+      }
+
+      function demoChenLeaveWithTangHero() {
+        state.hero = 'tang';
+        state.seated.tang = true;
+        state.seated.chen = false;
+        state.chenStanding = true;
+        render();
+      }
+
+      function resetAll() {
+        state.hero = 'chen';
+        state.seated = { lu: true, su: true, xu: true, chen: true, tang: true };
+        state.chenStanding = false;
+        state.compareMode = 'off';
+        state.splitPct = 50;
+        elSplitSlider.value = '50';
+        render();
+      }
+
+      function render() {
+        // Strict safety guard: never allow both seated Chen and standing Chen simultaneously
+        if (state.seated.chen && state.chenStanding) {
+          state.chenStanding = false;
+        }
+
+        // Apply seated visibility
+        data.seatedLayers.forEach((layer) => {
+          const visible = Boolean(state.seated[layer.person]);
+          layerEls[layer.id].classList.toggle('hidden', !visible);
+
+          const btn = toggleBtns[layer.person];
+          btn.setAttribute('aria-pressed', String(visible));
+          const status = layer.person === 'chen'
+            ? (state.seated.chen ? '在座' : state.chenStanding ? '在过道' : '空椅')
+            : (visible ? '在座' : '空椅');
+          btn.textContent = `${layer.label}·${status}`;
+
+          const hs = hotspotEls[layer.person];
+          hs.classList.toggle('hero-seat', state.hero === layer.person);
+        });
+
+        // Apply standing Chen + shadow visibility
+        data.standingLayers.forEach((layer) => {
+          layerEls[layer.id].classList.toggle('hidden', !state.chenStanding);
+        });
+
+        // Hero & Chen state buttons
+        document.getElementById('btn-hero-chen').setAttribute('aria-pressed', String(state.hero === 'chen'));
+        document.getElementById('btn-hero-tang').setAttribute('aria-pressed', String(state.hero === 'tang'));
+        document.getElementById('btn-demo-leave').classList.toggle('active', state.hero === 'tang' && state.chenStanding);
+
+        document.getElementById('btn-chen-seat').setAttribute('aria-pressed', String(state.seated.chen && !state.chenStanding));
+        document.getElementById('btn-chen-empty').setAttribute('aria-pressed', String(!state.seated.chen && !state.chenStanding));
+        document.getElementById('btn-chen-aisle').setAttribute('aria-pressed', String(!state.seated.chen && state.chenStanding));
+
+        const allSeated = Object.values(state.seated).every(Boolean) && !state.chenStanding;
+        const allEmpty = Object.values(state.seated).every((v) => !v) && !state.chenStanding;
+        document.getElementById('btn-all-seated').setAttribute('aria-pressed', String(allSeated));
+        document.getElementById('btn-all-empty').setAttribute('aria-pressed', String(allEmpty));
+
+        // Compare overlay
+        document.getElementById('btn-compare-off').setAttribute('aria-pressed', String(state.compareMode === 'off'));
+        document.getElementById('btn-compare-full').setAttribute('aria-pressed', String(state.compareMode === 'full'));
+        document.getElementById('btn-compare-split').setAttribute('aria-pressed', String(state.compareMode === 'split'));
+        elSplitWrap.classList.toggle('active', state.compareMode === 'split');
+
+        if (state.compareMode === 'off') {
+          elRefCompare.classList.remove('active');
+          elRefDivider.classList.remove('active');
+          elRefBadgeLeft.classList.remove('active');
+          elRefBadgeRight.classList.remove('active');
+        } else if (state.compareMode === 'full') {
+          elRefCompare.classList.add('active');
+          elRefCompare.style.clipPath = 'inset(0 0 0 0)';
+          elRefDivider.classList.remove('active');
+          elRefBadgeLeft.classList.add('active');
+          elRefBadgeRight.classList.remove('active');
+        } else {
+          elRefCompare.classList.add('active');
+          const rightClip = 100 - state.splitPct;
+          elRefCompare.style.clipPath = `inset(0 ${rightClip}% 0 0)`;
+          elRefDivider.classList.add('active');
+          elRefDivider.style.left = state.splitPct + '%';
+          elRefBadgeLeft.classList.add('active');
+          elRefBadgeRight.classList.add('active');
+        }
+
+        // Markers & visitor
+        markerA.classList.toggle('active', state.showScreenMarkers);
+        markerB.classList.toggle('active', state.showScreenMarkers);
+        document.getElementById('btn-markers').setAttribute('aria-pressed', String(state.showScreenMarkers));
+
+        elVisitorSlot.classList.toggle('active', state.showVisitor);
+        elVisitorSlot.classList.toggle('outline', state.showVisitor);
+        document.getElementById('btn-visitor').setAttribute('aria-pressed', String(state.showVisitor));
+
+        markerFoot.classList.toggle('active', state.showFootMarker);
+        document.getElementById('btn-foot-marker').setAttribute('aria-pressed', String(state.showFootMarker));
+
+        document.getElementById('manifest-drawer').classList.toggle('open', state.showManifest);
+        document.getElementById('btn-manifest').setAttribute('aria-pressed', String(state.showManifest));
+
+        // Status pills
+        const pillMode = document.getElementById('pill-mode');
+        if (state.compareMode === 'full') {
+          pillMode.textContent = '原图对照中（office.png）';
+          pillMode.className = 'pill warn';
+        } else if (state.compareMode === 'split') {
+          pillMode.textContent = `卷帘对比（原图 ${state.splitPct}%）`;
+          pillMode.className = 'pill warn';
+        } else {
+          const activeCount = Object.values(state.seated).filter(Boolean).length + (state.chenStanding ? 1 : 0);
+          pillMode.textContent = `独立图层合成 · 在场 ${activeCount} / 5 人`;
+          pillMode.className = 'pill ok';
+        }
+
+        document.getElementById('pill-hero').textContent =
+          state.hero === 'chen' ? '主角：陈一航（A 桌）' : '主角：唐悦（B 桌）';
+
+        const chenCount = (state.seated.chen ? 1 : 0) + (state.chenStanding ? 1 : 0);
+        const pillChen = document.getElementById('pill-chen-count');
+        pillChen.textContent = `陈一航实景数：${chenCount}（${state.seated.chen ? 'A 桌在座' : state.chenStanding ? '过道站立' : '已离场'}）`;
+        pillChen.className = chenCount <= 1 ? 'pill ok' : 'pill warn';
+
+        updateViewportPill();
+      }
+
+      function updateViewportPill() {
+        document.getElementById('pill-viewport').textContent = `视口：${window.innerWidth} × ${window.innerHeight}`;
+      }
+
+      // Wire controls
+      document.getElementById('btn-hero-chen').addEventListener('click', () => setHero('chen'));
+      document.getElementById('btn-hero-tang').addEventListener('click', () => setHero('tang'));
+      document.getElementById('btn-demo-leave').addEventListener('click', demoChenLeaveWithTangHero);
+
+      document.getElementById('btn-chen-seat').addEventListener('click', () => setChenMode('seated'));
+      document.getElementById('btn-chen-empty').addEventListener('click', () => setChenMode('empty'));
+      document.getElementById('btn-chen-aisle').addEventListener('click', () => setChenMode('aisle'));
+      document.getElementById('btn-chen-return').addEventListener('click', () => setChenMode('seated'));
+
+      document.getElementById('btn-all-seated').addEventListener('click', () => {
+        state.seated = { lu: true, su: true, xu: true, chen: true, tang: true };
+        state.chenStanding = false;
+        render();
+      });
+      document.getElementById('btn-all-empty').addEventListener('click', () => {
+        state.seated = { lu: false, su: false, xu: false, chen: false, tang: false };
+        state.chenStanding = false;
+        render();
+      });
+      document.getElementById('btn-reset').addEventListener('click', resetAll);
+
+      document.querySelectorAll('[data-compare]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.compareMode = btn.dataset.compare;
+          render();
+        });
+      });
+      elSplitSlider.addEventListener('input', () => {
+        state.splitPct = Number(elSplitSlider.value);
+        render();
+      });
+
+      document.getElementById('btn-markers').addEventListener('click', () => {
+        state.showScreenMarkers = !state.showScreenMarkers;
+        render();
+      });
+      document.getElementById('btn-visitor').addEventListener('click', () => {
+        state.showVisitor = !state.showVisitor;
+        render();
+      });
+      document.getElementById('btn-foot-marker').addEventListener('click', () => {
+        state.showFootMarker = !state.showFootMarker;
+        render();
+      });
+      document.getElementById('btn-manifest').addEventListener('click', () => {
+        state.showManifest = !state.showManifest;
+        render();
+      });
+      document.getElementById('btn-close-manifest').addEventListener('click', () => {
+        state.showManifest = false;
+        render();
+      });
+
+      window.addEventListener('resize', updateViewportPill);
+
+      // Expose read-only test hook for automated verification
+      window.__OFFICE_PREVIEW__ = {
+        getState: () => JSON.parse(JSON.stringify(state)),
+        getManifest: () => data,
+      };
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>星火数科 · E01 代码动态漫画分镜小样（Motion Comic）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #0b111d; color: #f8fafc;
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+    user-select: none;
+  }
+  .shell {
+    display: flex; flex-direction: column; width: 100vw; height: 100vh;
+  }
+  /* 16:9 居中电影漫剧舞台 */
+  .stage-wrap {
+    flex: 1 1 auto; min-height: 0;
+    display: grid; place-items: center; padding: 14px;
+    background: radial-gradient(circle at 50% 40%, #172338 0%, #090e18 100%);
+  }
+  .stage {
+    position: relative;
+    width: min(100%, calc((100vh - 96px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: #101827;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(255, 255, 255, 0.12);
+    isolation: isolate;
+  }
+  .camera {
+    position: absolute; inset: 0;
+    transform-origin: center center;
+    will-change: transform;
+  }
+  /* 漫画网点底纹 */
+  .halftone-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(rgba(255, 255, 255, 0.08) 1.2px, transparent 1.2px) 0 0 / 12px 12px,
+      linear-gradient(135deg, #132238 0%, #1c314f 48%, #0f1b2d 100%);
+  }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+
+  /* ===== SHOT 1: 手机震动特写 ===== */
+  .phone-scene { display: grid; place-items: center; }
+  .phone-rays {
+    position: absolute; inset: -20%;
+    background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.07) 0deg 6deg, transparent 6deg 14deg);
+  }
+  .phone-wrap {
+    position: relative;
+    width: 34%; aspect-ratio: 9 / 15.5;
+    transform-origin: center center;
+  }
+  .phone-body {
+    width: 100%; height: 100%;
+    border-radius: 26px;
+    background: linear-gradient(160deg, #1e293b, #0f172a);
+    border: 4px solid #090d16;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+    padding: 14px 12px;
+    display: flex; flex-direction: column;
+  }
+  .phone-screen {
+    flex: 1; border-radius: 16px;
+    background: linear-gradient(170deg, #e0f2fe 0%, #fffbeb 60%, #fef3c7 100%);
+    color: #0f172a; padding: 14% 8% 10%;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+    border: 2px solid #1e293b;
+  }
+  .phone-time {
+    text-align: center;
+  }
+  .phone-time strong {
+    display: block; font-size: clamp(28px, 4.2vw, 60px); font-weight: 900;
+    letter-spacing: -0.03em; color: #b91c1c; line-height: 1;
+  }
+  .phone-time span {
+    font-size: clamp(10px, 0.95vw, 14px); font-weight: 700; color: #475569;
+  }
+  .phone-notif {
+    background: #ffffff;
+    border: 2.5px solid #0f172a;
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: 4px 4px 0 #0f172a;
+  }
+  .phone-notif .eyebrow {
+    font-size: clamp(9px, 0.85vw, 12px); font-weight: 800; color: #2563eb; margin-bottom: 3px;
+  }
+  .phone-notif h2 {
+    font-size: clamp(13px, 1.35vw, 20px); font-weight: 900; color: #0f172a;
+  }
+  .phone-notif p {
+    font-size: clamp(10px, 0.95vw, 14px); color: #334155; margin-top: 3px; font-weight: 600;
+  }
+  .buzz-arcs {
+    position: absolute; inset: -16%; width: 132%; height: 132%;
+  }
+
+  /* ===== SHOT 2: 撞怀速度线 + 纸单飞散 ===== */
+  .impact-scene {
+    background: radial-gradient(circle at 50% 50%, #fffbeb 0%, #fde68a 22%, #1d4ed8 65%, #0f172a 100%);
+  }
+  .speedlines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fly-paper {
+    position: absolute; left: 50%; top: 50%;
+    width: 19%; aspect-ratio: 3 / 4;
+    background: #fffcf4;
+    border: 3px solid #16253a;
+    border-radius: 4px;
+    box-shadow: 6px 8px 0 rgba(15, 23, 42, 0.45);
+    padding: 1.2%;
+    color: #16253a;
+  }
+  .fly-paper h4 { font-size: clamp(9px, 0.9vw, 13px); font-weight: 900; border-bottom: 2px solid #16253a; padding-bottom: 3px; }
+  .fly-paper div { height: 5px; background: #cbd5e1; margin-top: 6px; border-radius: 2px; }
+  .fly-paper .stamp {
+    position: absolute; right: 8%; bottom: 8%;
+    border: 2px solid #dc2626; color: #dc2626; font-weight: 900;
+    font-size: clamp(8px, 0.8vw, 11px); padding: 1px 4px; transform: rotate(-14deg);
+  }
+
+  /* ===== 漫画拟声词 ===== */
+  .sfx {
+    position: absolute; font-weight: 900; line-height: 1;
+    color: #fffde7;
+    -webkit-text-stroke: 0.55vw #111827;
+    paint-order: stroke fill;
+    filter: drop-shadow(0.35vw 0.4vw 0 #dc2626);
+    white-space: nowrap;
+  }
+
+  /* ===== SHOT 3 & 4: 漫画斜分格双人对白（直接使用原定妆图，不抠图！）===== */
+  .comic-page {
+    background: #0f172a;
+  }
+  .panel-left {
+    position: absolute; inset: 0;
+    clip-path: polygon(0 0, 58% 0, 46% 100%, 0 100%);
+    background: #0b1320;
+    overflow: hidden;
+  }
+  .panel-left::after {
+    content: ""; position: absolute; inset: 0;
+    border: 4px solid #fffcf4;
+    pointer-events: none;
+  }
+  .panel-right {
+    position: absolute; inset: 0;
+    clip-path: polygon(59.5% 0, 100% 0, 100% 100%, 47.5% 100%);
+    background: #0b1320;
+    overflow: hidden;
+  }
+  .panel-gutter {
+    position: absolute; inset: 0;
+    background: #fffcf4;
+    clip-path: polygon(57.8% 0, 59.7% 0, 47.7% 100%, 45.8% 100%);
+    z-index: 5;
+  }
+  .panel-img {
+    position: absolute; width: 64%; height: 112%;
+    object-fit: cover; object-position: 50% 16%;
+    top: -2%;
+    will-change: transform, filter;
+  }
+  .panel-left .panel-img { left: -2%; }
+  .panel-right .panel-img { right: -2%; transform-origin: center 30%; }
+
+  /* 漫画气泡 */
+  .bubble {
+    position: absolute; z-index: 8;
+    background: #fffcf4; color: #0f172a;
+    border: 3px solid #0f172a;
+    border-radius: 16px;
+    padding: 1.1% 1.6%;
+    max-width: 34%;
+    box-shadow: 5px 6px 0 #0f172a;
+    font-weight: 800;
+    font-size: clamp(13px, 1.35vw, 21px);
+    line-height: 1.45;
+  }
+  .bubble .who {
+    display: inline-block; font-size: 0.72em; font-weight: 900;
+    padding: 2px 8px; border-radius: 999px; margin-bottom: 4px;
+    color: #fff;
+  }
+  .bubble.is-chen { left: 4%; bottom: 16%; }
+  .bubble.is-chen .who { background: #2c5a8f; }
+  .bubble.is-tang { right: 4%; bottom: 16%; }
+  .bubble.is-tang .who { background: #c2543a; }
+
+  .wrong-arrow {
+    position: absolute; left: 37%; top: 15%; z-index: 9;
+    background: #fef08a; color: #0f172a;
+    border: 2.5px solid #0f172a; border-radius: 8px;
+    padding: 4px 10px; font-weight: 900; font-size: clamp(11px, 1.1vw, 16px);
+    box-shadow: 3px 3px 0 #0f172a; transform: rotate(-6deg);
+  }
+
+  /* ===== 章节卡 ===== */
+  .title-card {
+    display: grid; place-items: center;
+    background: #0b111d; color: #fffcf4;
+  }
+  .title-card-inner {
+    text-align: center;
+    border-top: 3px solid #fde68a; border-bottom: 3px solid #fde68a;
+    padding: 2.2% 6%;
+  }
+  .title-card-inner small {
+    display: block; font-size: clamp(12px, 1.2vw, 18px);
+    letter-spacing: 0.25em; color: #fde68a; font-weight: 800; margin-bottom: 6px;
+  }
+  .title-card-inner h1 {
+    font-size: clamp(22px, 3vw, 44px); font-weight: 900; letter-spacing: 0.06em;
+  }
+
+  /* ===== ACT 2: 玻璃门「推」喜剧分镜（纯代码矢量大门 + 猛推镜头 + 右下斜格吐槽） ===== */
+  .door-scene {
+    background: linear-gradient(180deg, #dbeafe 0%, #f0f9ff 48%, #e2e8f0 100%);
+  }
+  .door-svg { width: 100%; height: 100%; display: block; }
+  .door-vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 48%, transparent 18%, rgba(7, 13, 24, 0.84) 54%);
+  }
+  .outro-panel {
+    position: absolute; inset: 0; z-index: 10;
+    clip-path: polygon(56% 52%, 100% 34%, 100% 100%, 42% 100%);
+    background: #141f31;
+    overflow: hidden;
+  }
+  .outro-border {
+    position: absolute; inset: 0; z-index: 9;
+    clip-path: polygon(55.4% 51%, 100% 32.8%, 100% 100%, 41.2% 100%);
+    background: #fffcf4;
+  }
+  .outro-panel img {
+    position: absolute; right: 0; bottom: -4%;
+    width: 48%; height: 76%; object-fit: cover; object-position: 50% 18%;
+    transform: scaleX(-1);
+  }
+  .outro-bubble {
+    position: absolute; left: 4%; bottom: 10%; z-index: 12;
+    max-width: 42%;
+    background: #fffcf4; color: #0f172a;
+    border: 3px solid #0f172a; border-radius: 16px;
+    padding: 1.2% 1.8%;
+    box-shadow: 5px 6px 0 #0f172a;
+    font-size: clamp(14px, 1.4vw, 22px); font-weight: 800; line-height: 1.45;
+  }
+  .outro-bubble span {
+    display: inline-block; background: #c2543a; color: #fff;
+    font-size: 0.72em; padding: 2px 8px; border-radius: 999px; margin-bottom: 5px;
+  }
+
+  /* 顶部角标与底部高可读字幕条 */
+  .hud-tag {
+    position: absolute; left: 16px; top: 14px; z-index: 20;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(11, 17, 29, 0.82); color: #fde68a;
+    border: 1px solid rgba(253, 230, 138, 0.35);
+    font-size: 12px; font-weight: 800;
+  }
+  .flash {
+    position: absolute; inset: 0; background: #ffffff; z-index: 25; pointer-events: none;
+  }
+
+  /* 底部播控条 */
+  .controls {
+    flex: 0 0 64px;
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 20px;
+    background: #0d1524; border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .btn {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc; border-radius: 8px;
+    padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn.primary { background: #c2543a; border-color: #fda4af; }
+  .btn[aria-pressed="true"] { background: #2563eb; border-color: #93c5fd; }
+  .scrubber {
+    flex: 1; display: flex; align-items: center; gap: 10px;
+  }
+  .scrubber input[type="range"] { flex: 1; accent-color: #f59e0b; cursor: pointer; }
+  .timecode {
+    font-variant-numeric: tabular-nums; font-size: 13px; color: #cbd5e1; min-width: 96px; text-align: right;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <div class="camera" id="camera">
+        <div class="halftone-bg"></div>
+
+        <!-- SHOT 1: 手机震动 -->
+        <div class="layer phone-scene" id="shotPhone">
+          <div class="phone-rays" id="phoneRays"></div>
+          <div class="phone-wrap" id="phoneWrap">
+            <svg class="buzz-arcs" id="buzzArcs" viewBox="0 0 200 300" fill="none">
+              <path d="M22 85 Q6 125 22 165" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
+              <path d="M10 70 Q-10 125 10 180" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/>
+              <path d="M178 85 Q194 125 178 165" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
+              <path d="M190 70 Q210 125 190 180" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div class="phone-body">
+              <div class="phone-screen">
+                <div class="phone-time">
+                  <strong>08:56</strong>
+                  <span>9月 · 长沙 · 星火数科园区</span>
+                </div>
+                <div class="phone-notif">
+                  <div class="eyebrow">日程提醒 · 还有 4 分钟</div>
+                  <h2>星火数科 · 实习报到</h2>
+                  <p>请于 09:00 前到前台登记领取工牌</p>
+                </div>
+                <div style="text-align:center;font-size:11px;color:#64748b;font-weight:700;">向上滑动解锁</div>
+              </div>
+            </div>
+          </div>
+          <div class="sfx" id="sfxBuzz" style="right:15%;top:22%;font-size:5.2vw;transform:rotate(-8deg);">嗡——!</div>
+        </div>
+
+        <!-- SHOT 2: 撞怀冲击 + 报到单飞散 -->
+        <div class="layer impact-scene" id="shotImpact">
+          <svg class="speedlines" viewBox="0 0 1600 900" preserveAspectRatio="none">
+            <g stroke="#fffbeb" stroke-opacity="0.72" stroke-width="5">
+              <line x1="800" y1="450" x2="0" y2="0"/><line x1="800" y1="450" x2="320" y2="0"/>
+              <line x1="800" y1="450" x2="640" y2="0"/><line x1="800" y1="450" x2="980" y2="0"/>
+              <line x1="800" y1="450" x2="1320" y2="0"/><line x1="800" y1="450" x2="1600" y2="0"/>
+              <line x1="800" y1="450" x2="1600" y2="300"/><line x1="800" y1="450" x2="1600" y2="620"/>
+              <line x1="800" y1="450" x2="1600" y2="900"/><line x1="800" y1="450" x2="1220" y2="900"/>
+              <line x1="800" y1="450" x2="820" y2="900"/><line x1="800" y1="450" x2="400" y2="900"/>
+              <line x1="800" y1="450" x2="0" y2="900"/><line x1="800" y1="450" x2="0" y2="560"/>
+              <line x1="800" y1="450" x2="0" y2="260"/>
+            </g>
+          </svg>
+          <div class="fly-paper" id="paperA">
+            <h4>星火数科 · 报到通知</h4>
+            <div></div><div></div><div style="width:70%"></div>
+            <span class="stamp">研发一组</span>
+          </div>
+          <div class="fly-paper" id="paperB">
+            <h4>星火数科 · 报到通知</h4>
+            <div></div><div></div><div style="width:65%"></div>
+            <span class="stamp">研发一组</span>
+          </div>
+          <div class="sfx" id="sfxBang" style="left:50%;top:48%;transform:translate(-50%,-50%) rotate(-10deg);font-size:11vw;">砰!!</div>
+        </div>
+
+        <!-- SHOT 3 & 4: 斜切漫画双人分格（原定妆图直出，零抠图！） -->
+        <div class="layer comic-page" id="shotPanels">
+          <div class="panel-left" id="panelLeft">
+            <img class="panel-img" id="imgChen" src="../../living-office/src/assets/portraits/portrait-chen.jpg" alt="陈一航" />
+          </div>
+          <div class="panel-gutter" id="panelGutter"></div>
+          <div class="panel-right" id="panelRight">
+            <img class="panel-img" id="imgTang" src="../../living-office/src/assets/portraits/portrait-tang.jpg" alt="唐悦" />
+          </div>
+
+          <div class="wrong-arrow" id="wrongArrow">前台顺着这边走 →</div>
+          <div class="bubble is-chen" id="bubbleChen">
+            <div class="who">陈一航 · A 桌</div>
+            <div>对不起！你也是来报到的？前台……顺着这边走就行。</div>
+          </div>
+          <div class="bubble is-tang" id="bubbleTang">
+            <div class="who">唐悦 · B 桌</div>
+            <div>我刚从那边过来。那是停车场。</div>
+          </div>
+          <div class="sfx" id="sfxStare" style="right:7%;top:12%;font-size:4.2vw;filter:drop-shadow(0.25vw 0.3vw 0 #1e293b);transform:rotate(6deg);">盯…</div>
+        </div>
+
+        <!-- 过场时间卡 -->
+        <div class="layer title-card" id="shotCutCard">
+          <div class="title-card-inner">
+            <small>08:59 · 星火数科大楼门前</small>
+            <h1>门上印着一个「推」字</h1>
+          </div>
+        </div>
+
+        <!-- ACT 2: 玻璃门「推」 -->
+        <div class="layer door-scene" id="shotDoor">
+          <svg class="door-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.9"/>
+                <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.92"/>
+              </linearGradient>
+            </defs>
+            <!-- 门框背景与玻璃斜反光 -->
+            <rect x="0" y="0" width="1600" height="900" fill="#cbd5e1"/>
+            <rect x="90" y="55" width="705" height="845" fill="url(#glass)" stroke="#1e293b" stroke-width="10"/>
+            <rect x="805" y="55" width="705" height="845" fill="url(#glass)" stroke="#1e293b" stroke-width="10"/>
+            <polygon points="140,60 320,60 110,890 95,890" fill="#ffffff" opacity="0.45"/>
+            <polygon points="940,60 1180,60 880,890 810,890" fill="#ffffff" opacity="0.38"/>
+            <!-- 左右不锈钢长拉手 -->
+            <rect x="650" y="310" width="32" height="270" rx="16" fill="#475569" stroke="#0f172a" stroke-width="6"/>
+            <rect x="918" y="310" width="32" height="270" rx="16" fill="#475569" stroke="#0f172a" stroke-width="6"/>
+            <!-- 居中大字贴纸：推 -->
+            <g id="pushSign">
+              <rect x="734" y="366" width="132" height="148" rx="14" fill="#fffcf4" stroke="#17344d" stroke-width="8"/>
+              <text x="800" y="458" text-anchor="middle" font-size="88" font-weight="900" fill="#17344d" font-family="Microsoft YaHei">推</text>
+              <text x="800" y="498" text-anchor="middle" font-size="22" font-weight="800" fill="#64748b" font-family="Segoe UI">PUSH</text>
+            </g>
+            <!-- 两人拉门紧绷发力线 -->
+            <g id="pullLines" stroke="#ef4444" stroke-width="7" stroke-linecap="round">
+              <line x1="600" y1="360" x2="540" y2="330"/><line x1="595" y1="440" x2="525" y2="440"/>
+              <line x1="600" y1="520" x2="540" y2="550"/>
+              <line x1="1000" y1="360" x2="1060" y2="330"/><line x1="1005" y1="440" x2="1075" y2="440"/>
+              <line x1="1000" y1="520" x2="1060" y2="550"/>
+            </g>
+          </svg>
+          <div class="door-vignette" id="doorVignette"></div>
+          <div class="sfx" id="sfxPull" style="left:50%;top:18%;transform:translateX(-50%);font-size:4.4vw;">嘎吱…纹丝不动!</div>
+        </div>
+      </div>
+
+      <!-- 尾声：右下斜格探头吐槽（放在 camera 外层，不受推镜缩放影响） -->
+      <div class="layer" id="shotOutro">
+        <div class="outro-border" id="outroBorder"></div>
+        <div class="outro-panel" id="outroPanel">
+          <img src="../../living-office/src/assets/portraits/portrait-tang.jpg" alt="唐悦" />
+        </div>
+        <div class="outro-bubble" id="outroBubble">
+          <span>唐悦 · 邻座</span>
+          <div>这事儿，咱俩谁也别写进周报啊。</div>
+        </div>
+      </div>
+
+      <div class="hud-tag" id="hudTag">08:56 · E01 代码动态漫画分镜小样</div>
+      <div class="flash" id="flash"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn primary" id="btnPlay">暂停</button>
+    <button class="btn" id="btnReplay">重播</button>
+    <button class="btn" id="btnSlow" aria-pressed="false">0.5× 慢放</button>
+    <button class="btn" id="btnMute" aria-pressed="false">有声</button>
+    <div class="scrubber">
+      <input type="range" id="seek" min="0" max="11200" step="10" value="0" />
+      <span class="timecode" id="timecode">0.0s / 11.2s</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const DURATION = 11200
+const $ = (id) => document.getElementById(id)
+const clamp01 = (v) => Math.max(0, Math.min(1, v))
+const ramp = (t, a, b) => clamp01((t - a) / (b - a))
+const easeOut = (x) => 1 - (1 - x) ** 3
+const easeInOut = (x) => x * x * (3 - 2 * x)
+
+let playing = true
+let slow = false
+let muted = false
+let t = 0
+let lastTs = performance.now()
+let audioCtx = null
+const firedCues = new Set()
+
+// ---- 确定性程序音效（Web Audio）----
+function playTone(type) {
+  if (muted || !window.AudioContext) return
+  try {
+    audioCtx ??= new AudioContext()
+    if (audioCtx.state === 'suspended') audioCtx.resume()
+    const now = audioCtx.currentTime
+    const osc = audioCtx.createOscillator()
+    const gain = audioCtx.createGain()
+    osc.connect(gain); gain.connect(audioCtx.destination)
+
+    if (type === 'buzz') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(118, now)
+      gain.gain.setValueAtTime(0.001, now)
+      gain.gain.linearRampToValueAtTime(0.09, now + 0.03)
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24)
+      osc.start(now); osc.stop(now + 0.25)
+    } else if (type === 'bang') {
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(190, now)
+      osc.frequency.exponentialRampToValueAtTime(38, now + 0.22)
+      gain.gain.setValueAtTime(0.28, now)
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25)
+      osc.start(now); osc.stop(now + 0.26)
+    } else if (type === 'whoosh') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(280, now)
+      osc.frequency.exponentialRampToValueAtTime(760, now + 0.14)
+      gain.gain.setValueAtTime(0.08, now)
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16)
+      osc.start(now); osc.stop(now + 0.17)
+    } else if (type === 'dong') {
+      // 喜剧「推」字定音鼓冲击
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(140, now)
+      osc.frequency.exponentialRampToValueAtTime(62, now + 0.45)
+      gain.gain.setValueAtTime(0.32, now)
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55)
+      osc.start(now); osc.stop(now + 0.56)
+    }
+  } catch {}
+}
+
+const AUDIO_CUES = [
+  [250, 'buzz'], [920, 'buzz'], [1700, 'bang'],
+  [2550, 'whoosh'], [4350, 'whoosh'],
+  [6800, 'buzz'], [8220, 'dong'], [9650, 'whoosh'],
+]
+
+function render(ms) {
+  const show = (id, cond) => { $(id).style.display = cond ? '' : 'none' }
+
+  // 镜头震动与推拉
+  let camX = 0, camY = 0, camScale = 1
+  let flashOp = 0
+
+  // 1) 手机震动 (0 - 1700)
+  const inPhone = ms < 1700
+  show('shotPhone', inPhone)
+  if (inPhone) {
+    const pIn = easeOut(ramp(ms, 0, 320))
+    const buzz1 = (ms >= 250 && ms <= 540) || (ms >= 920 && ms <= 1220)
+    const jitter = buzz1 ? Math.sin(ms * 0.13) * 9 : 0
+    const rot = -6 + 3 * pIn + (buzz1 ? Math.sin(ms * 0.11) * 3.5 : 0)
+    $('phoneWrap').style.transform = `translate(${jitter}px, ${(1 - pIn) * 60}px) rotate(${rot}deg) scale(${0.86 + 0.18 * pIn + 0.04 * ramp(ms, 320, 1700)})`
+    $('buzzArcs').style.opacity = buzz1 ? 1 : 0.18
+    $('sfxBuzz').style.opacity = buzz1 ? 1 : 0
+    $('phoneRays').style.transform = `rotate(${ms * 0.015}deg)`
+    $('hudTag').textContent = '08:56 · 第 1 幕 · 报到提醒（纯代码矢量演出）'
+  }
+
+  // 2) 撞怀冲击 (1700 - 2550)
+  const inImpact = ms >= 1700 && ms < 2550
+  show('shotImpact', inImpact)
+  if (inImpact) {
+    const p = ramp(ms, 1700, 2550)
+    const shake = (1 - ramp(ms, 1700, 2020)) * 18
+    camX = Math.sin(ms * 0.19) * shake
+    camY = Math.cos(ms * 0.23) * shake
+    flashOp = 1 - ramp(ms, 1700, 1920)
+    $('paperA').style.transform = `translate(${-110 - p * 210}%, ${-70 - p * 90}%) rotate(${-18 - p * 42}deg) scale(${0.85 + p * 0.35})`
+    $('paperB').style.transform = `translate(${20 + p * 200}%, ${-20 + p * 120}%) rotate(${22 + p * 54}deg) scale(${0.8 + p * 0.4})`
+    $('sfxBang').style.transform = `translate(-50%,-50%) rotate(-10deg) scale(${0.7 + easeOut(ramp(ms, 1700, 1960)) * 0.45})`
+    $('hudTag').textContent = '08:56 · 转角撞怀 · 漫画速度线冲击'
+  }
+
+  // 3) 斜切漫画双人分格 (2550 - 6200)
+  const inPanels = ms >= 2550 && ms < 6200
+  show('shotPanels', inPanels)
+  if (inPanels) {
+    const leftIn = easeOut(ramp(ms, 2550, 2900))
+    const rightIn = easeOut(ramp(ms, 4300, 4650))
+    const chenBubble = easeOut(ramp(ms, 2850, 3100))
+    const tangBubble = easeOut(ramp(ms, 4600, 4850))
+    const tangActive = ms >= 4300
+
+    $('panelLeft').style.transform = `translateX(${(leftIn - 1) * 65}%)`
+    $('imgChen').style.transform = `scale(${1.02 + 0.07 * ramp(ms, 2550, 4300)})`
+    $('imgChen').style.filter = tangActive ? 'brightness(0.55) saturate(0.75)' : 'brightness(1.04)'
+
+    $('panelGutter').style.opacity = tangActive ? 1 : 0
+    $('panelRight').style.opacity = tangActive ? 1 : 0
+    $('panelRight').style.transform = `translateX(${(1 - rightIn) * 65}%)`
+    $('imgTang').style.transform = `scaleX(-1) scale(${1.02 + 0.08 * ramp(ms, 4300, 6200)})`
+
+    $('bubbleChen').style.opacity = tangActive ? 0.55 : chenBubble
+    $('bubbleChen').style.transform = `translateY(${(1 - chenBubble) * 24}px)`
+    $('wrongArrow').style.opacity = tangActive ? 0.35 : easeOut(ramp(ms, 3300, 3600))
+
+    $('bubbleTang').style.opacity = tangBubble
+    $('bubbleTang').style.transform = `translateY(${(1 - tangBubble) * 24}px)`
+    $('sfxStare').style.opacity = tangActive ? easeOut(ramp(ms, 4550, 4850)) : 0
+    $('hudTag').textContent = tangActive ? '08:56 · 斜切反怼（原定妆图直出，零抠图）' : '08:56 · 斜切特写（原定妆图直出，零抠图）'
+  }
+
+  // 4) 黑底时间卡 (6200 - 6700)
+  const inCut = ms >= 6200 && ms < 6700
+  show('shotCutCard', inCut)
+  if (inCut) {
+    $('hudTag').textContent = '08:59 · 场景切换'
+  }
+
+  // 5) 玻璃门「推」 + 右下斜格吐槽 (6700 - 11200)
+  const inDoor = ms >= 6700
+  show('shotDoor', inDoor)
+  show('shotOutro', ms >= 9600)
+  if (inDoor) {
+    const pulling = ms >= 6750 && ms < 8200
+    const zoomP = easeInOut(ramp(ms, 8200, 8620))
+    const outroP = easeOut(ramp(ms, 9600, 10050))
+
+    if (pulling) {
+      camX = Math.sin(ms * 0.22) * 7
+      camY = Math.cos(ms * 0.27) * 5
+    }
+    camScale = 1 + zoomP * 1.55 - outroP * 0.45
+    if (ms >= 8200 && ms < 8420) {
+      flashOp = (1 - ramp(ms, 8200, 8420)) * 0.65
+    }
+    $('pullLines').style.opacity = pulling ? 1 : 0
+    $('sfxPull').style.opacity = pulling ? 1 : 0
+    $('doorVignette').style.opacity = zoomP * 0.92
+
+    if (ms >= 9600) {
+      $('outroBorder').style.transform = `translate(${(1 - outroP) * 45}%, ${(1 - outroP) * 35}%)`
+      $('outroPanel').style.transform = `translate(${(1 - outroP) * 45}%, ${(1 - outroP) * 35}%)`
+      $('outroBubble').style.opacity = outroP
+      $('outroBubble').style.transform = `translateY(${(1 - outroP) * 20}px)`
+      $('hudTag').textContent = '08:59 · 喜剧定格（纯代码分镜 + 原定妆图）'
+    } else {
+      $('hudTag').textContent = zoomP > 0.1 ? '08:59 · 镜头猛推贴纸「推」' : '08:59 · 两人同时外拉玻璃门'
+    }
+  }
+
+  $('camera').style.transform = `translate3d(${camX}px, ${camY}px, 0) scale(${camScale})`
+  $('flash').style.opacity = flashOp
+  $('seek').value = Math.round(ms)
+  $('timecode').textContent = `${(ms / 1000).toFixed(1)}s / ${(DURATION / 1000).toFixed(1)}s`
+}
+
+function tick(now) {
+  const dt = Math.min(50, now - lastTs)
+  lastTs = now
+  if (playing) {
+    const prev = t
+    t = Math.min(DURATION, t + dt * (slow ? 0.5 : 1))
+    for (const [cueMs, sound] of AUDIO_CUES) {
+      if (prev < cueMs && t >= cueMs && !firedCues.has(cueMs)) {
+        firedCues.add(cueMs)
+        playTone(sound)
+      }
+    }
+    if (t >= DURATION) {
+      playing = false
+      $('btnPlay').textContent = '播放'
+    }
+  }
+  render(t)
+  requestAnimationFrame(tick)
+}
+
+$('btnPlay').onclick = () => {
+  if (t >= DURATION) { t = 0; firedCues.clear() }
+  playing = !playing
+  $('btnPlay').textContent = playing ? '暂停' : '播放'
+}
+$('btnReplay').onclick = () => {
+  t = 0; firedCues.clear(); playing = true
+  $('btnPlay').textContent = '暂停'
+}
+$('btnSlow').onclick = (e) => {
+  slow = !slow
+  e.currentTarget.setAttribute('aria-pressed', String(slow))
+}
+$('btnMute').onclick = (e) => {
+  muted = !muted
+  e.currentTarget.setAttribute('aria-pressed', String(muted))
+  e.currentTarget.textContent = muted ? '静音' : '有声'
+}
+$('seek').oninput = (e) => {
+  t = Number(e.target.value)
+  firedCues.clear()
+  for (const [cueMs] of AUDIO_CUES) { if (cueMs <= t) firedCues.add(cueMs) }
+  render(t)
+}
+
+window.comicDemo = {
+  seek(ms) { playing = false; $('btnPlay').textContent = '播放'; t = ms; render(ms) }
+}
+render(0)
+requestAnimationFrame(tick)
+</script>
+</body>
+</html>

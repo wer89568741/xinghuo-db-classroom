@@ -1,0 +1,41 @@
+.assignment .personal-intro, #personal-kit {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+.personal-intro .handoff { flex: 1 }
+#personal-kit {
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding: 1.1rem 1.4rem;
+  background: white;
+  border-left: .26rem solid var(--pine);
+  border-radius: 0 .7rem .7rem 0;
+}
+#personal-kit h2 { margin: 0 0 .4rem }
+#personal-kit p + p { color: var(--muted); font-size: .92rem }
+#personal-kit > div:last-child { display: grid; gap: .55rem }
+@media screen and (min-width:960px) and (max-height:690px) {
+  .view-assignment { --h: 50px }
+  .assignment .plan li { grid-template-columns: 6rem 4.6rem auto; gap: .65rem }
+  .assignment .paper { padding-inline: 1.1rem }
+}
+@media screen and (min-width:960px) and (max-height:590px) {
+  .assignment { padding-block: .25rem }
+  .assignment .paper { padding-block: .48rem }
+  .assignment .paper .caption { float: right; margin-block: .58rem }
+  .assignment .paper :is(p,li) { line-height: 1.4 }
+  .assignment .plan { margin-block: .42rem }
+  .assignment .plan li { padding-block: .21rem }
+  .assignment .personal-intro .handoff { margin-block: .24rem }
+  .assignment h2 { margin-block: .44rem .2rem }
+}
+@media (max-width: 720px) {
+  .assignment .paper-nav { flex-wrap: wrap }
+  .assignment .personal-intro { gap: .6rem; flex-wrap: wrap; margin-block: .8rem }
+  .personal-intro .handoff { margin: 0; min-width: min(22rem,100%) }
+  #personal-kit { align-items: stretch; flex-direction: column }
+}
+@media print {
+  .assignment .personal-intro, #personal-kit { display: none !important }
+}

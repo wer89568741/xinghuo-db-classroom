@@ -1,0 +1,5 @@
+dist/
+.vite-cache/
+_artifacts/
+*.zip
+
