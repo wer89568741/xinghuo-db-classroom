@@ -1,5 +1,7 @@
 # 星火数科 · 任务板与阶段交接
 
+**当前紧急任务　2026-12-16 机房试讲**　Google Antigravity 先接 [AG06 · 第 24 课备份恢复与安全管理](../work/antigravity/AG06.md)。90 分钟，SSMS 可用，备份还原权限待确认。需求核对完成，尚待开发。E02 后排。
+
 **2026-12-14 · 主线 0.3.0 协作入口**　[参与开发](../CONTRIBUTING.md) · [协调交接](../work/coordination/HANDOFF.md) · [两课实习体验与 24 次课设计](../work/lesson-demo/HANDOFF.md) · [第 23 课独立课件](../work/courseware/HANDOFF.md)
 
 主线包含教师主程序、E01/E10 实习体验、第一幕媒体、动态办公室和学期设计。[GitHub 私有仓库](https://github.com/wer89568741/xinghuo-db-classroom) 已启用，协作以 `main` 为基线。请先按 [README](../README.md) 验证本机入口。下方历史阶段的“未提交”、版本号和课包路径只描述对应时点。公开发布范围和机房实测仍待确认。
