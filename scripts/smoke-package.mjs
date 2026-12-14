@@ -20,6 +20,7 @@ const runtime = join(cwd, 'runtime', 'node.exe')
 const env = { ...process.env, CLASSROOM_NO_OPEN: '1', CLASSROOM_PORT: '0', NODE_OPTIONS: '' }
 delete env.CLASSROOM_DB
 delete env.NODE_PATH
+delete env.DEEPSEEK_API_KEY
 // Do not let the package fall back to the workstation's Node install.
 for (const key of Object.keys(env)) if (key.toLowerCase() === 'path') env[key] = join(process.env.SystemRoot, 'System32')
 let child
@@ -70,16 +71,37 @@ try {
   const [code] = await once(launcher, 'exit')
   assert.equal(code, 0, message)
   assert.ok(message.includes('本目录的课堂已经启动'), message)
-  browser = await chromium.launch({ channel: process.env.CLASSROOM_BROWSER ?? 'msedge', headless: true })
+  browser = await chromium.launch({ channel: process.env.CLASSROOM_BROWSER ?? 'msedge', headless: true,
+    args: ['--disable-background-networking'] })
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, locale: 'zh-CN' })
   page.setDefaultTimeout(8_000)
   const bad = []
   page.on('pageerror', e => bad.push(e.message))
-  page.on('request', req => {
-    if (req.url().startsWith('http') && new URL(req.url()).origin !== url) bad.push(req.url())
+  await page.route('**/*', route => {
+    const target = new URL(route.request().url())
+    if (target.origin === url || ['file:', 'blob:', 'data:'].includes(target.protocol)) return route.continue()
+    bad.push(target.origin)
+    return route.abort()
   })
+  const click = name => page.getByRole('button', { name, exact: true }).click()
+  const openLesson = async label => {
+    await page.getByTestId('lessons').click()
+    await page.locator('dialog .entry').filter({ hasText: label }).click()
+  }
+  const saved = () => expect(page.locator('.history-btn')).toHaveAttribute('title', /已保存/)
   await page.goto(url)
-  await expect(page.locator('.scene-art')).toHaveJSProperty('naturalWidth', 1860)
+  // 新班先报到，再通过课次菜单到 E09。办公室现在用分层底图。
+  await expect(page.locator('.topbar')).toContainText('第 01 次课')
+  await openLesson('第 02 次课')
+  await expect(page.getByTestId('e02-lesson')).toHaveAttribute('data-step', '0')
+  await page.getByTestId('e02-step-next').click()
+  await expect(page.getByTestId('e02-step-summary')).toContainText('09:18')
+  await saved()
+  await openLesson('第 09 次课')
+  const room = page.getByTestId('live-office')
+  await expect(room).toHaveAttribute('data-ready', 'true')
+  await expect.poll(() => room.locator('img.bg').evaluate(img => img.naturalWidth)).toBeGreaterThan(0)
+  await saved()
   await page.getByText('直达 SQL 工位').click()
   await expect(page.getByRole('textbox', { name: '课堂 SQL 编辑器' })).toBeFocused()
   for (const item of cases) {
@@ -91,7 +113,6 @@ try {
   await page.getByText('向许岚汇报').click()
   await page.getByText('教师确认并存档').click()
   await expect(page.locator('.receipt h2')).toHaveText('仅限演示')
-  const click = name => page.getByRole('button', { name, exact: true }).click()
   await click('第 10 次课 · 个人任务')
   await click('机房材料')
   await expect(page.getByText('下载环境核对脚本')).toBeVisible()
@@ -103,8 +124,7 @@ try {
   await page.locator('#e01-q1').fill('离线课包核对问题')
   await page.getByTestId('confirm-handoff-btn').click()
   await expect(page.getByTestId('latest-receipt-card')).toContainText('#1')
-  await page.getByTestId('lessons').click()
-  await page.locator('dialog .entry').filter({ hasText: '第 09 次课 · 研发一组' }).click()
+  await openLesson('第 09 次课 · 研发一组')
   await click('12 改价')
   await click('三款都改')
   await click('运行并回查')
@@ -117,7 +137,30 @@ try {
   await click('会出现 C 社')
   await click('运行月报')
   await expect(page.locator('.report-math b')).toHaveText(['300', '150'])
-  await expect(page.locator('.history-btn')).toHaveAttribute('title', /已保存/)
+  await saved()
+
+  // 从同一份解压后的服务打开学期设计与两课，验证异步分块、漫剧、转场及邮件素材。
+  await page.goto(url + '/?semester=1')
+  await expect(page.getByRole('navigation', { name: '学期课次' }).getByRole('button')).toHaveCount(24)
+  await expect(page.locator('.cast-row a')).toHaveAttribute('href', '/?demo=1')
+  await expect(page.locator('.term-paper article')).toHaveCount(24)
+  for (const lesson of [1, 10]) {
+    await page.goto(url + '/?demo=' + lesson)
+    await expect(page.locator('.cover')).toBeVisible()
+    await page.keyboard.press('ArrowRight')
+    await expect(page.locator('.objectives')).toContainText('本课学习目标')
+    await page.keyboard.press('ArrowRight')
+    if (lesson === 1) {
+      const film = page.getByTestId('arrival-film')
+      await expect(film).toHaveAttribute('src', '/media/e01-act1.mp4')
+      await expect.poll(() => film.evaluate(v => v.currentTime)).toBeGreaterThan(.08)
+      await page.keyboard.press('Escape')
+      await click('去工位')
+    }
+    await page.getByTestId('computer').click()
+    await page.locator('.mail-toast').click()
+    await expect(page.locator('.attachment')).toBeVisible()
+  }
   await page.goto(pathToFileURL(join(personal, offline)).href)
   await page.locator('#firstVersion').fill('合成试验版')
   const [file] = await Promise.all([page.waitForEvent('download'), click('导出记录')])
@@ -143,7 +186,7 @@ try {
   assert.deepEqual(other.workspace.e01.circledEvidenceIds, [])
   assert.equal(other.workspace.workshop.price.preserved, null)
   assert.equal(other.workspace.workshop.monthly.run, null)
-  console.log('课包中文路径、随包 Node、重复启动、E01 首课、E09 归档、E10 离线导出、E12 复位、E17 实算、重启及班级隔离均通过。')
+  console.log('课包中文路径、随包 Node、重复启动、E01 首课、E02 时间线、E09 归档、E10 离线导出、E12 复位、E17 实算、24 次课设计、两课实习入口、重启及班级隔离均通过。')
 } finally {
   await browser?.close()
   await stop()
