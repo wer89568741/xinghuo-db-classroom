@@ -6,6 +6,7 @@ import { decisionSchema, runSchema, workspaceSchema } from '../src/lesson/state.
 import { GROUPS, VERSION } from '../src/lesson/course.ts'
 import { PACKAGE_VERSION, workDecisionSchema, workRunSchema, workshopIds, workshopInfo } from '../src/lesson/workshop.ts'
 import { openArchive } from './storage.ts'
+import { registerDemoAI } from './demo-ai.ts'
 
 const saveRequest = z.strictObject({
   revision: z.number().int().nonnegative(),
@@ -43,6 +44,7 @@ export async function makeApp(file: string, root?: string, dev = false) {
     res.code(code).send({ error: code >= 500 ? '本地存档不可用，请检查教师机。' : '请求不完整，请重试。' })
   })
   app.get('/api/ready', async () => ({ version: VERSION, application: PACKAGE_VERSION, instance: root ? instanceId(root, file) : undefined }))
+  registerDemoAI(app)
   app.get('/api/classes/:group', async (req, res) => {
     const p = params.safeParse(req.params)
     if (!p.success) return res.code(404).send()

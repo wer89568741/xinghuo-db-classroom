@@ -84,7 +84,7 @@ function textFile(to, body) {
   writeFileSync(file, '\ufeff' + body.replace(/\r?\n/g, '\r\n'))
 }
 try {
-  for (const file of ['server/app.ts', 'server/index.ts', 'server/storage.ts',
+  for (const file of ['server/app.ts', 'server/index.ts', 'server/storage.ts', 'server/demo-ai.ts',
     'src/lesson/state.ts', 'src/lesson/course.ts', 'src/lesson/e01.ts', 'src/lesson/e02.ts', 'src/lesson/workshop.ts']) copy(file)
   copy(process.execPath, 'runtime/node.exe')
   writeFileSync(join(dir, 'runtime/LICENSE'), license)
@@ -120,7 +120,7 @@ import sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as archive:
     names = set(archive.namelist())
     prefix = sys.argv[2] + '/'
-    for file in ('启动课堂.cmd', '先读我.txt', 'dist/index.html', 'server/index.ts', 'runtime/node.exe',
+    for file in ('启动课堂.cmd', '先读我.txt', 'dist/index.html', 'server/index.ts', 'server/demo-ai.ts', 'runtime/node.exe',
                  'runtime/LICENSE', 'node_modules/fastify/package.json', 'src/lesson/e01.ts', 'src/lesson/e02.ts', 'src/lesson/workshop.ts',
                  '第01次课-投屏题面.txt', '第01次课-教师走查.txt',
                  '个人实验/第10次课-个人任务单.txt', '个人实验/第10次课-空白记录表.txt',

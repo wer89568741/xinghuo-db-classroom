@@ -1,7 +1,7 @@
 import { mkdir, readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { expect, type Page } from '@playwright/test'
-import { test, click, entry, persisted, saved } from './classroom-fixture.ts'
+import { test, click, entry, persisted, saved, openOffice } from './classroom-fixture.ts'
 
 async function openLesson(page: Page, label: string) {
   await page.getByTestId('lessons').click()
@@ -16,7 +16,8 @@ async function switchClass(page: Page, group: string) {
 test('E02 时间线重放、投影对照、三类问题与 DBMS 归档、彩蛋解锁、跨课恢复与 H 班隔离', async ({ page }) => {
   const id = (name: string) => page.getByTestId(name)
 
-  // 从首页快速切课按钮进入第 02 次课
+  // 从 E09 办公室的快速切课按钮进入第 02 次课
+  await openOffice(page)
   await click(page, '02 Excel')
   await expect(page.locator('.topbar')).toContainText('第 02 次课')
   await expect(page.locator('.topbar')).toContainText('到底听谁的 Excel')

@@ -7,7 +7,7 @@ import { expect, type Page } from '@playwright/test'
 import { makeApp } from '../server/app.ts'
 import { blankTrial, newWorkspace } from '../src/lesson/state.ts'
 import { cases } from '../src/lesson/course.ts'
-import { test, click, entry, persisted, saved } from './classroom-fixture.ts'
+import { test, click, entry, persisted, saved, openOffice } from './classroom-fixture.ts'
 
 async function openLesson(page: Page, label: string) {
   await page.getByTestId('lessons').click()
@@ -123,6 +123,7 @@ test('A 班选陈一航圈选写草稿切 E09 刷新回 E01，H 班选唐悦无�
 
   // H 班选唐悦，独立记录与交接，切回 A 班无串档
   await switchClass(page, 'H')
+  await openOffice(page)
   await expect(page.locator('.choose-tray')).toBeVisible()
   await openLesson(page, '第 01 次课')
   await finishPrologueWithHero(page, 'tang')
@@ -199,6 +200,7 @@ test('已有主角可直接接单、无主角跳过剧情选角、疑似凭据�
 
   // C 班先在 E09 选好主角，再进 E01 可直接接单
   await switchClass(page, 'C')
+  await openOffice(page)
   await page.locator('.role-choice').filter({ hasText: '唐悦' }).click()
   await click(page, '开始上课')
   await openLesson(page, '第 01 次课')
@@ -257,6 +259,7 @@ test('已有主角可直接接单、无主角跳过剧情选角、疑似凭据�
   await expect(id('lesson')).toHaveAttribute('data-phase', 'entering')
   await switchClass(page, 'D')
   await expect(page.locator('.pause-overlay')).toHaveCount(0)
+  await openOffice(page)
   await expect(page.locator('.choose-tray')).toBeVisible()
 
   // 减少动态、静音与双击防重入，并检查常用投影与窄屏无横向溢出

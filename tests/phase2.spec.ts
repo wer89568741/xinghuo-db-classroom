@@ -1,9 +1,10 @@
 import { expect, type Page } from '@playwright/test'
-import { test, click, button, enter, entry, editBox, setSQL, runPair, persisted, download } from './classroom-fixture.ts'
+import { test, click, button, enter, entry, editBox, setSQL, runPair, persisted, download, openOffice } from './classroom-fixture.ts'
 import { workshopInfo } from '../src/lesson/workshop.ts'
 import { materialVersion } from '../src/lesson/materials.ts'
 import { personalPage } from '../src/lesson/personal.ts'
 
+test.beforeEach(async ({ page }) => openOffice(page))
 const monthly = workshopInfo.monthly.initial
 const moveFilter = monthly.replace('WHERE', 'AND')
 async function switchLesson(page: Page, title: string, keep = true) {
@@ -210,7 +211,8 @@ test('E09 → E17 → 换班 → E12 复位，原班草稿、选角和决定互�
   await page.getByTestId('classes').click()
   await click(page, 'B 班')
   await click(page, '保留草稿并切换')
-  await expect(page.locator('.scene-art')).toBeVisible()
+  await openOffice(page)
+  await expect(page.getByRole('region', { name: '研发一组办公室' }).locator('.office-live-canvas')).toBeVisible()
   await click(page, '12 改价')
   await click(page, '三款都改')
   await click(page, '运行并回查')
@@ -282,6 +284,7 @@ test('E17 材料按课次和班级显示，K090 的先修需确认且可撤回',
   await click(page,'回到课堂')
   await page.getByTestId('classes').click()
   await click(page,'B 班')
+  await openOffice(page)
   await click(page,'17 三社月报')
   await click(page,'看依据')
   await expect(modal).toContainText('尚未确认先修关系')

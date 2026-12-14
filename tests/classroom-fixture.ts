@@ -36,6 +36,13 @@ export function button(page: Page, name: string) {
 }
 export function click(page: Page, name: string) { return button(page, name).click() }
 export function entry(page: Page, text: string) { return page.locator('dialog .entry').filter({ hasText: text }).click() }
+// 空班从 E01 开始。依赖 E09 办公室或快捷切课栏的旧用例显式选择课次。
+export async function openOffice(page: Page) {
+  await page.getByTestId('lessons').click()
+  await entry(page, '第 09 次课')
+  await expect(page.locator('.view-office')).toBeVisible()
+  await saved(page)
+}
 export function editBox(page: Page) { return page.getByRole('textbox', { name: '课堂 SQL 编辑器' }) }
 export async function enter(page: Page) {
   await click(page, '直达 SQL 工位')

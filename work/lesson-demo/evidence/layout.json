@@ -1,0 +1,226 @@
+[
+  {
+    "width": 1280,
+    "height": 720,
+    "states": 38,
+    "overflow": [],
+    "lessons": [
+      {
+        "lesson": 1,
+        "steps": [
+          "cover",
+          "goals",
+          "encounter",
+          "office",
+          "lu",
+          "mail",
+          "slips",
+          "predicted",
+          "verified",
+          "questions",
+          "excel",
+          "dbms",
+          "map",
+          "criteria",
+          "connect",
+          "homework",
+          "review"
+        ]
+      },
+      {
+        "lesson": 10,
+        "steps": [
+          "cover",
+          "goals",
+          "office",
+          "lu",
+          "mail",
+          "brief",
+          "connect",
+          "schema",
+          "sample",
+          "build",
+          "build-run",
+          "alter",
+          "alter-run",
+          "negative",
+          "negative-run",
+          "owner",
+          "owner-run",
+          "peer",
+          "peer-run",
+          "delivery",
+          "review"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "states": 38,
+    "overflow": [],
+    "lessons": [
+      {
+        "lesson": 1,
+        "steps": [
+          "cover",
+          "goals",
+          "encounter",
+          "office",
+          "lu",
+          "mail",
+          "slips",
+          "predicted",
+          "verified",
+          "questions",
+          "excel",
+          "dbms",
+          "map",
+          "criteria",
+          "connect",
+          "homework",
+          "review"
+        ]
+      },
+      {
+        "lesson": 10,
+        "steps": [
+          "cover",
+          "goals",
+          "office",
+          "lu",
+          "mail",
+          "brief",
+          "connect",
+          "schema",
+          "sample",
+          "build",
+          "build-run",
+          "alter",
+          "alter-run",
+          "negative",
+          "negative-run",
+          "owner",
+          "owner-run",
+          "peer",
+          "peer-run",
+          "delivery",
+          "review"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "states": 38,
+    "overflow": [],
+    "lessons": [
+      {
+        "lesson": 1,
+        "steps": [
+          "cover",
+          "goals",
+          "encounter",
+          "office",
+          "lu",
+          "mail",
+          "slips",
+          "predicted",
+          "verified",
+          "questions",
+          "excel",
+          "dbms",
+          "map",
+          "criteria",
+          "connect",
+          "homework",
+          "review"
+        ]
+      },
+      {
+        "lesson": 10,
+        "steps": [
+          "cover",
+          "goals",
+          "office",
+          "lu",
+          "mail",
+          "brief",
+          "connect",
+          "schema",
+          "sample",
+          "build",
+          "build-run",
+          "alter",
+          "alter-run",
+          "negative",
+          "negative-run",
+          "owner",
+          "owner-run",
+          "peer",
+          "peer-run",
+          "delivery",
+          "review"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "states": 38,
+    "overflow": [],
+    "lessons": [
+      {
+        "lesson": 1,
+        "steps": [
+          "cover",
+          "goals",
+          "encounter",
+          "office",
+          "lu",
+          "mail",
+          "slips",
+          "predicted",
+          "verified",
+          "questions",
+          "excel",
+          "dbms",
+          "map",
+          "criteria",
+          "connect",
+          "homework",
+          "review"
+        ]
+      },
+      {
+        "lesson": 10,
+        "steps": [
+          "cover",
+          "goals",
+          "office",
+          "lu",
+          "mail",
+          "brief",
+          "connect",
+          "schema",
+          "sample",
+          "build",
+          "build-run",
+          "alter",
+          "alter-run",
+          "negative",
+          "negative-run",
+          "owner",
+          "owner-run",
+          "peer",
+          "peer-run",
+          "delivery",
+          "review"
+        ]
+      }
+    ]
+  }
+]

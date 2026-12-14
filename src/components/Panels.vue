@@ -110,6 +110,7 @@ onBeforeUnmount(() => el.value?.close())
       </header>
       <section v-if="c.panel === 'lessons'" class="panel-block">
         <p>数据库原理与应用　/　{{ c.activeGroup }}</p>
+          <p>顺序投影　<a href="/?demo=1">第一课 · 课程导论</a>　<a href="/?demo=10">第十课 · 建库与建表</a></p>
         <button class="entry" @click="c.requestSwitch({ scene: 'e01' })">
           <FileText /><span>第 01 次课 · 入职第一天<small>序章选角、纸单核对与交接</small></span><ChevronRight />
         </button>

@@ -1,0 +1,30 @@
+[
+  {
+    "lesson": 1,
+    "role": "lu",
+    "channel": "星火 IM",
+    "mode": "live",
+    "ms": 826
+  },
+  {
+    "lesson": 1,
+    "role": "lu",
+    "channel": "星火 IM",
+    "mode": "live",
+    "ms": 816
+  },
+  {
+    "lesson": 10,
+    "role": "lu",
+    "channel": "星火 IM",
+    "mode": "live",
+    "ms": 822
+  },
+  {
+    "lesson": 10,
+    "role": "lu",
+    "channel": "星火 IM",
+    "mode": "live",
+    "ms": 808
+  }
+]

@@ -10,4 +10,14 @@ import './workshop.css'
 import './e01.css'
 import './e02.css'
 
-createApp(App).use(createPinia()).mount('#app')
+const params = new URLSearchParams(location.search)
+const demo = params.get('demo')
+if (params.has('semester')) {
+  const { default: Semester } = await import('./demo/SemesterView.vue')
+  createApp(Semester).mount('#app')
+} else if (demo === '1' || demo === '10') {
+  const { default: Projection } = await import('./demo/Projection.vue')
+  createApp(Projection, { initial: Number(demo) as 1 | 10 }).use(createPinia()).mount('#app')
+} else {
+  createApp(App).use(createPinia()).mount('#app')
+}

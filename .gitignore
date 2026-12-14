@@ -11,15 +11,23 @@
 *.sqlite
 *.sqlite3
 *.db
-*.db-wal
-*.db-shm
-*.sqlite-wal
-*.sqlite-shm
+*.db-*
+*.sqlite-*
 *.sqlite3-*
+*.sqlitedb
 *.log
 *.bak
 *.tmp
 *.zip
+.npmrc
+*.tsbuildinfo
+test-results/
+playwright-report/
+.playwright-output/
+/交付/
+# 网页使用 public/media/ 中的发行素材，剪辑源视频和临时下载仅本地留存。
+/work/antigravity/sucai/
+/下载 (4).mp4
 __pycache__/
 *.py[cod]
 .venv/

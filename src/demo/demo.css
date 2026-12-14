@@ -1,0 +1,179 @@
+/* 投影的比例以可见高度为限，所有示例和题面留在页内。 */
+.deck {
+  --ink:#132f46; --pine:#006658; --line:#d2dedc; --paper:#fffdf7; --orange:#f5803e;
+  --size:clamp(16px,min(1.95vw,3.26dvh),47px);
+  --bar:clamp(15px,min(1.35vw,2.31dvh),32px);
+  position:relative; height:100dvh; overflow:clip; isolation:isolate;
+  color:var(--ink); font-size:var(--bar); background:var(--paper); line-height:1.5;
+  font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;
+}
+.deck :is(h1,h2,p) { margin:0; color:inherit; letter-spacing:0; line-height:1.43 }
+.deck button { border-radius:.5em; font-weight:600; padding:.48em .7em }
+.deck button:not(:disabled):hover { color:var(--pine); background-color:#e4f0ed }
+.deck .deck-tools,.deck .deck-controls {
+  display:flex; position:absolute; inset-inline:0; align-items:center; padding-inline:3.4vw;
+  background:#fffffff7; gap:.7em; z-index:2; box-shadow:0 0 1em #102e4320;
+  opacity:0; pointer-events:none; transition:transform .16s ease-out,opacity .16s ease-out;
+}
+.deck .deck-tools { top:0; height:3.25em; transform:translateY(-100%) }
+.deck .deck-controls { bottom:0; height:3.5em; transform:translateY(100%) }
+.deck[data-bar=top] .deck-tools,.deck[data-bar=bottom] .deck-controls {
+  transform:translateY(0); opacity:1; pointer-events:auto;
+}
+.deck-alert { position:absolute; top:3.8em; left:50%; transform:translateX(-50%); padding:.5em 1em; background:#fff2dc; color:#8d391c; z-index:3 }
+@media (any-pointer:coarse) {
+  .deck:not([data-bar])::before,.deck:not([data-bar])::after {
+    content:""; position:absolute; left:50%; transform:translateX(-50%); width:42px; height:4px;
+    border-radius:4px; background:#20374652; box-shadow:0 0 0 1px #ffffff65; pointer-events:none; z-index:1;
+  }
+  .deck::before { top:5px }
+  .deck::after { bottom:5px }
+}
+.deck .wordmark { display:flex; align-items:center; font-weight:800; gap:.28em; font-size:1.25em }
+.deck .wordmark img { width:1.47em }
+.course-label { padding-left:1.4em; margin-left:.72em; border-left:1px solid var(--line); color:#586878; font-size:.94em }
+.deck .lesson-picker { margin-left:auto }
+.deck .lesson-picker svg { width:1em }
+.deck .track { background:var(--orange); position:absolute; top:0; left:0; height:3px; transition:width .28s }
+.deck .project-name,.deck .room-tip { display:flex; align-items:center; gap:.9em; font-weight:600; color:#536577 }
+.deck .project-name i { width:1.8em; height:1px; background:#97a6ac }
+.deck .paging,.deck .actions { display:flex; align-items:center; gap:.7em }
+.deck .paging { margin-left:auto }
+.deck .jump { font-variant-numeric:tabular-nums; color:#44596a }
+.deck .key-action,.deck .pick,.deck .return-to { padding:.5em 1em; border:1px solid transparent; min-height:2.45em; line-height:1.35 }
+.deck .key-action { background:var(--pine); color:white }
+.deck .key-action:not(:disabled):hover,.deck .pick[aria-pressed=true]:hover { background:#114352; color:white }
+.deck .pick,.deck .return-to { background:white; border-color:#b9cdcc; color:#164559 }
+.deck .pick[aria-pressed=true] { background:var(--pine); color:white; border-color:var(--pine) }
+.deck main.deck-stage { position:relative; height:100%; min-height:0; overflow:auto; font-size:var(--size); background:var(--paper); isolation:isolate }
+.deck main.room-open { overflow:hidden }
+.deck-page { width:100%; height:100% }
+.deck-page>section { min-height:100%; position:relative }
+.deck .objectives h1 { font-size:1.87em; line-height:1.26; font-weight:700; letter-spacing:-.035em }
+.deck .lead { color:#445d6b; font-size:1.05em }
+.deck .actions,.deck .note-line { font-size:.93em; min-height:2.4em }
+.deck .note-line,.deck .feedback { display:flex; align-items:center; gap:.7em; color:var(--pine); font-weight:600 }
+.deck .small-note { color:#556a7a; font-size:.82em }
+.deck .cover { display:flex; align-items:center; background:#fffdf5; overflow:hidden; isolation:isolate }
+.cover-art { position:absolute; right:-4%; top:0; height:100%; width:75%; object-fit:cover; object-position:50% 40%; z-index:-1;
+  mask-image:linear-gradient(94deg,transparent 6%,#0003 13%,black 26%) }
+.cover-copy { padding-left:7.6%; margin-top:-.6em }
+.deck .cover h1 { font-family:"Source Han Serif SC Heavy","Source Han Serif SC","STZhongsong","Microsoft YaHei UI",sans-serif;
+  font-size:3.72em; line-height:1.18; letter-spacing:.015em; font-weight:900; margin:.32em 0 .46em }
+.deck[data-lesson="10"] .cover h1 { font-size:3.16em; letter-spacing:0 }
+.deck[data-lesson="10"] .cover-art { right:-4%; width:75%; mask-image:linear-gradient(93deg,transparent 11%,#0003 16%,black 29%) }
+.deck .cover p { font-size:1.03em; color:#304e5c; font-weight:500 }
+.deck .edition { display:flex; align-items:center; gap:.7em; color:var(--pine); font-weight:700; font-size:.92em }
+.deck .edition:before { content:""; height:.18em; width:2.2em; background:#f48139 }
+.deck .objectives { display:flex; align-items:center; overflow:hidden; padding:1em 0 1em 7.6%; isolation:isolate }
+.objectives>img { position:absolute; right:0; top:0; height:100%; width:39%; object-fit:cover; object-position:50% 15%; mask-image:linear-gradient(90deg,transparent,#000 25%); z-index:-1 }
+.deck .objectives>div { width:63% }
+.deck .objectives h1 { margin-bottom:1em }
+.objective { display:flex; gap:1.1em; align-items:flex-start }
+.objective+.objective { margin-top:1.05em }
+.objective b { color:var(--pine); font-size:1.36em; line-height:1.1; font-family:Georgia,serif; border-bottom:.12em solid var(--orange); padding:0 .1em .15em }
+.deck .objective h2 { font-size:1.08em; font-weight:700 }
+.deck .objective p { color:#385164; margin-top:.22em }
+.deck .sender,.deck .attachment strong { display:flex; align-items:center; gap:.65em }
+.sender { font-size:.89em; font-weight:700; color:var(--pine) }
+.sender small { font-weight:400; color:#677583 }
+.sender .portrait { width:2.45em }
+.deck .letter p { margin-block:.95em; line-height:1.75 }
+.deck .attachment { background:#f0f7f4; width:100%; padding:.88em 1.1em; justify-content:flex-start; font-size:.9em; color:#194f4c; border:1px solid #c8ded6 }
+.attachment strong { margin-left:auto }
+.deck .slips { gap:.54em; padding-block:.68em }
+.deck .receipt-pair { display:grid; grid-template-columns:1fr 1fr; gap:1.35em; margin-block:.24em }
+.receipt-pair article { background:white; padding:.7em 1.2em; border-top:.19em solid #087461; box-shadow:0 .3em 1.1em #293d4910 }
+.receipt-pair article+article { border-color:#dd8233 }
+.deck .receipt-pair h2 { font-size:1.04em; padding-bottom:.46em; margin-bottom:.2em; border-bottom:2px dashed #d7ddda }
+.deck .receipt-pair button { display:flex; justify-content:space-between; font-size:.92em; width:100%; font-weight:400; color:#586979; padding:.32em .3em }
+.receipt-pair strong { color:var(--ink) }
+.deck .receipt-pair [aria-pressed=true] { background:#ffefc8; box-shadow:0 0 0 2px #e6a642 }
+.deck .checks { display:grid; grid-template-columns:1fr 1fr; gap:1em; margin:.5em 0 }
+.deck .checks button { justify-content:flex-start; background:white; padding:1.1em .8em; border:2px solid #d3e2dd; font-size:.96em }
+.deck .checks [aria-pressed=true] { color:var(--pine); border-color:var(--pine); background:#eef8f2 }
+.deck .sheet { background:white; border:1px solid var(--line); overflow:hidden; margin:.4em 0 }
+.deck .sheet h2 { display:flex; gap:.6em; align-items:center; font-size:.9em; padding:.7em 1em; background:var(--pine); color:white }
+.sheet h2 span { margin-left:auto; font-weight:400 }
+.deck table { border-collapse:collapse; width:100%; background:white; font-variant-numeric:tabular-nums }
+.deck th,.deck td { border:1px solid #c6d7d5; text-align:left; padding:.63em .92em; font-size:.96em }
+.deck th { background:#e4efeb; color:#20554e; font-size:.89em }
+.deck .edit { background:#ffe9b8; font-weight:700 }
+.deck .lesson-list { margin:.35em 0; font-size:1.04em }
+.deck .lesson-list>div { display:flex; gap:1.5em; border-bottom:1px solid var(--line); padding:.84em 0 }
+.deck .lesson-list dt { flex:0 0 7em; color:var(--pine); font-weight:700 }
+.syllabus { display:grid; gap:.6em; padding-top:.4em }
+.syllabus>div { display:grid; grid-template-columns:11em 1fr 5em; align-items:center; gap:1em }
+.syllabus i { height:.8em; background:#15806d; border-radius:.1em }
+.syllabus>div:nth-child(3) i { background:var(--orange) }
+.deck .code { margin:.15em 0; padding:.8em 1.3em; background:#17364c; color:#fffdf7; border-radius:.5em; font:1.15em/1.47 var(--mono); overflow:auto }
+.deck .code span { color:#93e9ce }
+.deck .fields { font-size:.94em; margin:.5em 0 }
+.deck .lab-slide { gap:.53em; padding-block:.55em }
+.deck .lab-slide .note-line,.deck .lab-output .actions { min-height:1.55em }
+.deck .lab-slide .lead { font-size:1em }
+.lab-label { display:flex; align-items:center; justify-content:space-between; color:var(--pine) }
+.lab-label span { font-size:.78em; display:flex; gap:.45em; align-items:center }
+.lab-output { display:grid; gap:.6em; color:#20475b }
+.lab-output .actions { color:var(--pine) }
+.lab-output .issue { color:#993708 }
+.deck .lab-output td,.deck .lab-output th { padding:.34em .9em; text-align:center }
+.deck .lab-output td { font-size:1.09em; font-weight:600 }
+.deck dialog { color:var(--ink); border:0; border-radius:1em; padding:0; max-height:94dvh; max-width:94vw; font-size:var(--bar); box-shadow:0 1em 6em #09223b4a }
+.deck dialog::backdrop { background:#102b3b70 }
+.deck .menu-inner,.deck .deck-pause { padding:1.4em 1.8em }
+.menu-head,.preferences { display:flex; align-items:center; gap:1em }
+.menu-head { justify-content:space-between; margin-bottom:.8em }
+.deck .outline { display:grid; grid-template-columns:1fr 1fr; margin:1em 0; gap:.15em }
+.deck .outline button { justify-content:flex-start; font-size:1em; font-weight:500 }
+.outline b { width:1.6em; color:#62727c; font-variant-numeric:tabular-nums }
+.outline [aria-current=page] { background:#e3f1ec; color:var(--pine) }
+.preferences { border-top:1px solid var(--line); padding:.7em 0 }
+.preferences select { border:1px solid var(--line); padding:.15em .35em; border-radius:.35em }
+.preferences a { margin-left:auto; color:var(--pine) }
+.deck .deck-pause h2 { display:flex; align-items:center; gap:.55em; margin-bottom:1em }
+.deck .deck-pause button+button { margin-left:1em }
+.deck .deck-tools button,.deck .deck-controls button:not(.key-action,.return-to) { padding:.5em }
+.deck .deck-stage .room .chat-target { padding:0 }
+.deck .deck-stage .room button.chat-target:hover,.deck .deck-stage .room button.monitor-target:hover { background:none; color:inherit }
+.deck .deck-stage .room button.visitor { padding:.2cqw .7cqw .2cqw .22cqw }
+@media(max-aspect-ratio: 3/2) {
+  .deck .cover-art { width:90%; right:-17% }
+  .deck .objectives>div { width:65% }
+}
+@media(max-width:800px) {
+  .course-label,.project-name i { display:none }
+  .deck .deck-tools,.deck .deck-controls { gap:.25em; padding-inline:2vw }
+  .deck .actions { flex-wrap:wrap }
+  .deck .project-name,.deck .room-tip { font-size:.82em }
+  .deck .receipt-pair { gap:.5em }
+  .deck .receipt-pair article { padding:.5em }
+  .deck .objectives h1 { font-size:1.6em }
+  .deck .file-content th,.deck .file-content td { padding:.4em; overflow-wrap:anywhere }
+  .deck .lesson-list>div { gap:.5em }
+  .deck .lesson-list dt { flex-basis:5em }
+}
+@media(max-width:600px) {
+  .deck .wordmark { font-size:1em }
+  .deck .paging { gap:0 }
+  .deck .project-name { display:none }
+  .deck .deck-controls .return-to,.deck .deck-controls .key-action { padding:.4em }
+  .deck .cover { align-items:flex-end; padding-bottom:3em }
+  .deck .cover-art,.deck[data-lesson="10"] .cover-art { top:0; width:100%; height:62%; right:0; object-position:50% 50%; mask-image:linear-gradient(black 65%,transparent) }
+  .deck .cover h1,.deck[data-lesson="10"] .cover h1 { font-size:2.6em }
+  .deck .objectives>div { width:94% }
+  .deck .objectives>img { width:23%; height:auto; top:0; right:0; mask-image:linear-gradient(black 60%,transparent) }
+  .deck .checks,.deck .outline { grid-template-columns:1fr }
+  .deck .checks button { padding:.55em; white-space:normal; text-align:left }
+  .deck .letter { width:100%; padding:1em }
+  .deck .letter .attachment { flex-wrap:wrap }
+  .deck .receipt-pair button { font-size:.78em; flex-wrap:wrap }
+  .deck .actions .pick small { display:none }
+  .deck .syllabus>div { grid-template-columns:9em 1fr 4em; gap:.45em }
+  .deck .preferences { flex-wrap:wrap }
+  .deck .menu-inner { padding:1em }
+  .deck .code { font-size:.84em; padding:.8em }
+}
+@media(prefers-reduced-motion:reduce) {
+  .deck * { animation:none!important; transition:none!important }
+}

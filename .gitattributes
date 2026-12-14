@@ -4,11 +4,27 @@
 /README.md text eol=lf
 /AGENTS.md text eol=lf
 /ai/** text eol=lf
-/work/** text eol=lf
+/work/** text=auto eol=lf
+/src/** text=auto eol=lf
+/server/** text=auto eol=lf
+/tests/** text=auto eol=lf
+/scripts/** text=auto eol=lf
 /tools/*.py text eol=lf
-/启动课堂.cmd text eol=crlf
+*.cmd text eol=crlf
 *.png binary
 *.jpg binary
+*.jpeg binary
 *.webp binary
+*.gif binary
+*.mp4 binary
+*.webm binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
 *.wasm binary
 /archive/spark-studio/vendor/sql-wasm-inline.js -diff

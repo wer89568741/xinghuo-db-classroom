@@ -14,6 +14,7 @@ const dist = resolve(root, 'dist')
 const openBrowser = !dev && process.argv.includes('--open')
 function showBrowser(address: string) {
   if (!openBrowser || process.env.CLASSROOM_NO_OPEN === '1' || process.platform !== 'win32') return
+  if (process.argv.includes('--demo')) address += '/?demo=1'
   const child = spawn('explorer.exe', [address], { windowsHide: true, detached: true, stdio: 'ignore' })
   child.on('error', () => console.log('请用浏览器打开 ' + address))
   child.unref()

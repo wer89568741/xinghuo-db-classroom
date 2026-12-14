@@ -1,0 +1,117 @@
+{
+  "browser": "157.0.8103.79",
+  "checks": [
+    {
+      "lesson": 1,
+      "role": "chen",
+      "kind": "问答",
+      "mode": "live",
+      "length": 43
+    },
+    {
+      "lesson": 1,
+      "role": "tang",
+      "kind": "问答",
+      "mode": "live",
+      "length": 49
+    },
+    {
+      "lesson": 1,
+      "role": "su",
+      "kind": "问答",
+      "mode": "live",
+      "length": 55
+    },
+    {
+      "lesson": 1,
+      "role": "zhou",
+      "kind": "问答",
+      "mode": "live",
+      "length": 63
+    },
+    {
+      "lesson": 1,
+      "role": "xu",
+      "kind": "问答",
+      "mode": "live",
+      "length": 73
+    },
+    {
+      "lesson": 1,
+      "role": "lu",
+      "kind": "问答",
+      "mode": "live",
+      "length": 55
+    },
+    {
+      "lesson": 1,
+      "role": "lu",
+      "kind": "追问",
+      "mode": "live",
+      "length": 58
+    },
+    {
+      "lesson": 1,
+      "role": "tang",
+      "kind": "接话",
+      "mode": "live",
+      "length": 51
+    },
+    {
+      "lesson": 10,
+      "role": "chen",
+      "kind": "问答",
+      "mode": "live",
+      "length": 67
+    },
+    {
+      "lesson": 10,
+      "role": "tang",
+      "kind": "问答",
+      "mode": "live",
+      "length": 65
+    },
+    {
+      "lesson": 10,
+      "role": "su",
+      "kind": "问答",
+      "mode": "live",
+      "length": 45
+    },
+    {
+      "lesson": 10,
+      "role": "zhou",
+      "kind": "问答",
+      "mode": "live",
+      "length": 42
+    },
+    {
+      "lesson": 10,
+      "role": "xu",
+      "kind": "问答",
+      "mode": "live",
+      "length": 44
+    },
+    {
+      "lesson": 10,
+      "role": "lu",
+      "kind": "问答",
+      "mode": "live",
+      "length": 68
+    },
+    {
+      "lesson": 10,
+      "role": "lu",
+      "kind": "追问",
+      "mode": "live",
+      "length": 63
+    },
+    {
+      "lesson": 10,
+      "role": "su",
+      "kind": "接话",
+      "mode": "live",
+      "length": 75
+    }
+  ]
+}

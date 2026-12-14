@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test'
 import { cases, sides } from '../src/lesson/course.ts'
-import { test, button, click, entry, editBox, enter, setSQL, runPair, saved, persisted, download } from './classroom-fixture.ts'
+import { test, button, click, entry, editBox, enter, setSQL, runPair, saved, persisted, download, openOffice } from './classroom-fixture.ts'
+test.beforeEach(async ({ page }) => openOffice(page))
 async function allFive(page: Page) {
   await enter(page)
   const cells = [['−5 箱', '5 箱'], ['0 箱', '0 箱'], ['8 箱', '8 箱'], ['5 单', '4 单'], ['5 单', '5 单']]
@@ -126,6 +127,7 @@ test('B 桌直达、键盘编辑、光标、上一步、切班取消和刷新恢
   await page.getByTestId('classes').click()
   await click(page, 'B 班')
   await click(page, '保留草稿并切换')
+  await openOffice(page)
   await enter(page)
   await expect(page.locator('.editor-pane h2')).toContainText('陈一航')
   await expect(page.locator('.read-row.blank')).toHaveCount(2)
@@ -423,6 +425,7 @@ test('浏览器禁用本地偏好存储时，教师机存档和切班仍可用',
   await page.getByTestId('classes').click()
   await click(page, 'B 班')
   await click(page, '保留草稿并切换')
+  await openOffice(page)
   await expect(page.locator('.choose-tray')).toBeVisible()
   await page.getByTestId('classes').click()
   await click(page, 'A 班')
