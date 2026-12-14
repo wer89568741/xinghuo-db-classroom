@@ -12,7 +12,7 @@
 - **工作现场**｜同下（`main`，基线 `c190810` 加本机未提交成果）。
 - **已完成**｜将预览壳状态提示移入顶部导航栏 `.ag04-brand` 内联显示（并增加 3.5 秒自动收起），彻底消除与舞台右下角按钮或 HUD 的任何重叠。
 - **验证**｜`vue-tsc` 0 错误、`vite build` 通过（576ms）、Chrome 与 Edge 双分辨率（`1366×768`、`1920×1080`）`file://` 离线 `e2e.mjs` 4/4 全通过，人工读图核验 [07-prologue-handoff-1920.jpg](evidence/07-prologue-handoff-1920.jpg) 与 [08-dialogue-tutorial-1366.jpg](evidence/08-dialogue-tutorial-1366.jpg) 右下角完全无遮挡。
-- **下一步**｜请刷新/重开 [dist/index.html](dist/index.html) 复核。
+- **下一步**｜请刷新/重开 按 [独立预览说明](README.md) 生成的 `dist/index.html` 复核。
 
 ## 2026-12-13 19:01 +08:00 · AG04 唐悦 B 桌三种转场与六人定妆序章/选角/对话 · 已完成（待复核与后续整合） · Antigravity → 用户与课堂整合人
 

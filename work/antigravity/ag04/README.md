@@ -1,8 +1,10 @@
 # AG04 · 唐悦 B 桌转场与六人定妆序章独立模块
 
-本目录为独立开发与验收模块，**未接入主工程**，不修改仓库其他路径。
+本目录保留独立开发与验收入口。主程序和两课 Demo 会引用这里的人物素材、唐悦转场等源码。
 
 ## 离线预览入口
+
+全新检出后先按 [根目录说明](../../../README.md) 安装依赖，再从仓库根目录运行 `npx --no-install vite build --config work/antigravity/ag04/vite.config.ts` 生成此模块的 `dist/`。主应用的构建不会生成这个目录。
 
 1. **直接双击离线打开**：`work/antigravity/ag04/dist/index.html`（已通过 `offlineFilePlugin` 转为 classic deferred IIFE，支持 `file://` 双击离线运行，需保留同级 `dist/assets/` 目录）。
 2. **本地静态预览服务器**：

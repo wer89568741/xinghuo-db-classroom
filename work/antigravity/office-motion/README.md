@@ -10,7 +10,8 @@
 
 ### 方式 A：直接双击离线打开（推荐，无需启服务）
 
-- 双击打开 [dist/index.html](dist/index.html)（通过定制 IIFE 构建与 HTML 插件去掉 `type="module"` 与 `crossorigin`，可在 `file://` 下直接运行且断外网零报错）。
+1. 按 [根目录说明](../../../README.md) 安装依赖，在仓库根目录运行 `npx --no-install vite build --config work/antigravity/office-motion/vite.config.ts`。
+2. 双击打开本模块生成的 `dist/index.html`。离线预览采用 IIFE 构建，可在 `file://` 下直接运行。
 
 ### 方式 B：使用仓库已有本机依赖启动开发 / 预览服务（无需安装依赖）
 
