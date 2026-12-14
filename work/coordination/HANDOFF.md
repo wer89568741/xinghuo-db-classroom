@@ -1,5 +1,12 @@
 # 项目协调交接
 
+## 2026-12-14 19:32 +08:00 · GitHub 私有仓库与主线上传 · 已完成首次推送 · Codex → 项目维护者、协作者
+
+- 目标与范围｜用户明确授权在 GitHub 新建项目并上传本地整合成果。按前次建议采用私有仓库，以项目包名命名。承接下方 0.3.0 整合记录，课程内容、依赖和素材范围不变。
+- 工作现场｜主目录 `main` 与 d6fd 均从 `7f60b5c` 开始，原来未配置远端。GitHub 命令行登录失效，经已登录的网页确认账号并新建 [wer89568741/xinghuo-db-classroom](https://github.com/wer89568741/xinghuo-db-classroom)，本机 Git 通过已有凭据管理器连接。未修改全局身份或登录配置。
+- 交付与验证｜建库后确认网页显示 Private，远端无引用。设置 `origin`，仅推送本地 `main`。GitHub 返回新分支创建成功，`git ls-remote --symref origin` 显示默认分支为 `main`，首推哈希与本地 `7f60b5cb2408d67463cc93d4216dab82f4d64785` 相同，共 18 个提交，当前版本 677 个文件。随后在 [README](../../README.md)、[任务板](../../ai/BOARD.md) 与本条记录补充克隆和交接入口。未上传本地标签、其他分支、内部检查点和忽略目录。
+- 下一步｜项目维护者可从 [成员管理](https://github.com/wer89568741/xinghuo-db-classroom/settings/access) 邀请指定协作者。尚未邀请成员、公开项目或运行云端工作流。接手时先看 [贡献指南](../../CONTRIBUTING.md)，按 README 完整克隆。分支状态以 `git status -sb` 和 `git ls-remote --symref origin` 为准。
+
 ## 2026-12-14 19:26 +08:00 · 0.3.0 主线整合与 GitHub 协作准备 · 本机已完成，未发布 · Codex → 项目维护者、协作者
 
 - 目标与范围｜按用户要求把当前项目成果整合到本地 `main`，准备邀请同事参与。入口为 [README](../../README.md)、[贡献指南](../../CONTRIBUTING.md) 和 [任务板](../../ai/BOARD.md)。对应 [PRD v1.3](../../docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md) P2、P3、P5–P7 及 [E01–E24 映射](../../docs/星火数科_启动评审/课程与工单映射.json)。未配置 GitHub 远端，未建库、推送、邀请成员或发布课件。

@@ -8,9 +8,11 @@
 
 ## 第一次运行
 
-准备 Node.js 24 和 npm。完整克隆仓库后，在根目录运行下面两条命令。首次安装需要访问 npm 仓库或已缓存的依赖。课堂体验无需账号或模型密钥。
+准备 Node.js 24 和 npm。首次加入的协作者请先接受 [私有仓库](https://github.com/wer89568741/xinghuo-db-classroom) 邀请，用获授权的 GitHub 账号克隆项目。已经有本地副本的同事可以跳过前两行，在项目根目录安装依赖并启动。首次安装需要访问 npm 仓库或已缓存的依赖。课堂体验无需账号或模型密钥。
 
 ```sh
+git clone https://github.com/wer89568741/xinghuo-db-classroom.git
+cd xinghuo-db-classroom
 npm ci --ignore-scripts --no-fund --no-audit
 npm run dev
 ```
