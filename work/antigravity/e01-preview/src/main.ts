@@ -6,4 +6,3 @@ import './story.css'
 import './paper.css'
 
 createApp(Lesson).mount('#app')
-

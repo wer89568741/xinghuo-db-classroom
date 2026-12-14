@@ -119,4 +119,3 @@ const scene = computed(() => compose(props.mode, props.phase, props.elapsed, pro
 .snap span { color: #ffca51; font-size: 1.35em; margin-left: 0.08em; }
 
 </style>
-

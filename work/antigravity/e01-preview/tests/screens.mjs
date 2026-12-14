@@ -51,4 +51,3 @@ try {
   await expect(id('dm-sender')).toHaveText('陈一航')
   await snap('11-tangdesk')
 } finally { await browser.close() }
-

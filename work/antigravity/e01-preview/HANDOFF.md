@@ -25,4 +25,3 @@
 - 关键决定｜首次完整推镜，重复进入快切，剧情分镜可单独点。远景采用 AG02 画面，AG04 负责选角、逐句控制和唐悦镜头。演示班在当前浏览器本地保存，切班恢复台词，刷新恢复到幕次。无真实登录、语音或课堂存档。
 - 验证｜在本目录用已有依赖跑 vue-tsc、vite build、`node --test src/session/session.test.ts`（5 项）、`node tests/controls.mjs`、`node tests/screens.mjs`。Chrome `node tests/journey.mjs` 1366×768 与 1920×1080 通过，首次并发运行 1080p 唐悦返回曾超时，单独重跑通过。Edge 最后一次复验启动时管道关闭，该轮未完成。未实测真实课堂、机房、正式合入。参见[回归说明](tests/HANDOFF.md)。
 - 下一步｜先按用户最新要求独立对比 E01 动态漫画，未经授权不替换本版、不改主工程。后续复核 Edge 两种分辨率和课堂读屏。
-

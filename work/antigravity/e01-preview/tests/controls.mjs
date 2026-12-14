@@ -70,4 +70,3 @@ try {
   expect(errors).toEqual([])
   console.log('1280×720 离线通过，按句切班、双击屏幕、B 桌分镜、带教暂停、核对栏、附件同步、收课导出和重置')
 } finally { await browser.close() }
-

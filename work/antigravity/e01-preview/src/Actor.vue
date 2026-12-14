@@ -11,4 +11,3 @@ withDefaults(defineProps<{ who: Actor; size?: 'sm' | 'md' | 'lg' }>(), { size: '
 <style scoped>
 .p3-avatar.real-photo { object-fit: cover; object-position: 50% 20%; }
 </style>
-

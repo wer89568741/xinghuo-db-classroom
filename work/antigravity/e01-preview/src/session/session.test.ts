@@ -211,4 +211,3 @@ test('疑似凭据不进入存档或交接，清除后可保存', () => {
   assert.equal(session.blocked.value, false)
   assert.equal(session.saved.value, true)
 })
-

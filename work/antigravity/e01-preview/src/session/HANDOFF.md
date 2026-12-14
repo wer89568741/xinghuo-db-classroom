@@ -16,4 +16,3 @@
 - 关键决定｜调用方法更新状态，避免直接改引用。宿主负责推进剧情、教师二次确认后重置当前班。未选角或 `blocked` 为真时，宿主应拦截交接，提醒清除疑似凭据。有效交接返回 `partial`、`complete` 或 `duplicate`。检测到疑似凭据不会覆盖上次安全快照。禁用存储、容量不足或数据损坏会令 `saved` 为假，内存进度仍可用。损坏数据只影响对应班，下一次有效修改才会覆盖。
 - 验证｜在根目录运行 `node --test work/antigravity/e01-preview/src/session/session.test.ts`，5 项通过。单独执行 `tsc --noEmit`（ES2023、Bundler、strict、allowImportingTsExtensions）通过。未实测真实教室、跨浏览器共享或同班多窗口并发。本地进度依赖同一浏览器、同一预览地址及存储权限，演示字段只用合成数据。
 - 下一步｜宿主复核从纸单返回、切班和页面刷新后的恢复、交接、复位。正式合入另行安排。
-

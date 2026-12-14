@@ -218,7 +218,7 @@ function atPhone(t){
  tr('city',pose(-40+28*r(t,0,1500),-255,1.12));
  const alert=pop(t,210,205);
  tr('push',pose(0,63+25*(1-alert),.91+.09*alert+.045*knock(t,253,146)));
- 
+
  tr('buzzL',pose(194+jitter*.9,371+Math.sin(t*.032)*6,.98+.1*Math.sin(t*.033),-16));
  tr('buzzR',pose(1382-jitter,531+Math.sin(t*.035)*6,.9+.11*Math.cos(t*.036),16));
  alpha('buzzL',1-ease(t,800,1030));alpha('buzzR',r(t,180,340)*(1-r(t,960,1140)));

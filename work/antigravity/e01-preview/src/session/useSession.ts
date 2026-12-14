@@ -172,4 +172,3 @@ export function useSession(store: Store | null = browserStore()) {
 
   return { classId, current, saved, blocked, choose, selectHero, setLine, update, reset, confirm }
 }
-

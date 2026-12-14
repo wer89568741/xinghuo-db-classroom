@@ -168,4 +168,3 @@
   .teacher:has(.project) .studio, .teacher .project svg { display: none; }
   .teacher .project { margin-right: auto; }
 }
-

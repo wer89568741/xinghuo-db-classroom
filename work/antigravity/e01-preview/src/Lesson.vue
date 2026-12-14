@@ -327,4 +327,3 @@ onBeforeUnmount(() => {
     <div class="notice" v-if="toast && !frozen" role="status">{{ toast }}</div>
   </main>
 </template>
-

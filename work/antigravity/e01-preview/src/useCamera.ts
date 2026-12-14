@@ -112,4 +112,3 @@ export function useCamera(
   })
   return { phase, mode, elapsed, moving, align, start, finish }
 }
-

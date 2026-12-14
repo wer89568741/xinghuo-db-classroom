@@ -43,4 +43,3 @@ export default defineConfig({
     rollupOptions: { output: { format: 'iife' } },
   },
 })
-
