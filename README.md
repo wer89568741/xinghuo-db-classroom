@@ -1,85 +1,122 @@
-# 星火数科 · 实习生的一学期
+<h1 align="center">星火数科 · 实习生的一学期</h1>
 
-## 2026-12-16 · 课程大厅与第 24 课《陆工休假的一天》
+<p align="center">
+  <strong>《数据库原理与应用》沉浸式课堂</strong><br>
+  在虚拟的公司电脑上，解决真实的数据库问题。
+</p>
 
-[下载 AG13 教师整合包、学生实验包和讲台速查表](https://github.com/wer89568741/xinghuo-db-classroom/releases/tag/2026.12.16-ag13) · [整合交接](work/antigravity/ag06/integration/platform/HANDOFF.md)
+<p align="center">
+  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.16-ag13/Xinghuo-AG13-Teacher-20261216.zip"><strong>下载教师整合包</strong></a>　·　
+  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.16-ag13/Xinghuo-E24-Student-SQL-20261216.zip">学生 SQL 实验包</a>　·　
+  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.16-ag13/Xinghuo-E24-Quick-Reference-20261216.pdf">讲台速查表 PDF</a>
+</p>
 
-教师在 Windows 解压整合包，双击根目录的“双击启动课程大厅.cmd”。已检出源码的协作者使用 Node.js 24，在仓库根目录运行 `node public/platform/server/serve.mjs --port 4326`，打开 [本机课程大厅](http://127.0.0.1:4326/)。第 24 课的“教学准备”里有教师讲稿、讲台速查表、学生资料和环境检测。
+![第 24 课运行截图。研发一组的办公室里，唐悦提醒陈一航查看主管刚发的邮件](work/antigravity/ag13-classroom-polish/evidence/screenshots/02-office-chen.png)
 
-大厅收录 24 次课的内容。第 24 课已接入双主角办公室、虚拟电脑、九幕教学模拟和教师机 SQL Server 实训。其余 23 次课在大厅提供内容预览。正式授课默认使用模拟，实库演示需手动检测并选择环境。学生只接收学生包。F7 安静，F8 暂停课堂并阻止新提交，已提交的 SQL 继续执行。
+> 陆工今天休假，你们接班。如果现在这块硬盘坏了，昨天的订单还找得回来吗？
 
-## 原有课堂体验与开发入口
+这是星火数科研发一组发给实习生的第一道值班题。全班选择陈一航或唐悦的视角，点亮工位上的显示器，收邮件、问同事、查订单。下班前，要拿出能让下一位同事复核的查询结果。
 
-**《数据库原理与应用》｜课堂试讲版 0.3.0**
+一学期里，大家跟着同一个生鲜电商项目 **「湘农鲜达」**，从两张对不上的纸单开始，学习建模、写 SQL、核对库存，最后接手数据库的备份、恢复和权限管理。
 
-在星火数科研发一组实习一个学期。全班选定陈一航或唐悦，接手「湘农鲜达」的电脑，把第一天的纸单做成同事能够复跑、核验和接手的数据库项目。课堂由教师主持，学生在机房独立交付。
+## 第 24 课 · 陆工休假的一天
 
-![实习生在工位查看自己的电脑，同事从过道走向咖啡台](work/lesson-demo/evidence/immersion/walk.jpg)
+**90 分钟，九幕剧情。** 老师主持一条全班共享的故事，学生在各自的练习库里独立操作。下面是课堂软件实际运行时的画面，点击图片可查看大图。
 
-## 第一次运行
+| 从课程大厅选课 | 点亮工位上的显示器 |
+| :---: | :---: |
+| [![课程大厅显示 24 次课与第 24 课推荐入口](work/antigravity/ag11-platform/evidence/multires/hall-1366x768-100.png)](work/antigravity/ag11-platform/evidence/multires/hall-1366x768-100.png) | [![虚拟桌面上的此电脑、SSMS、星火邮箱、工作群、值班手册和商城后台](work/antigravity/ag06/integration/platform/tang-desktop.png)](work/antigravity/ag06/integration/platform/tang-desktop.png) |
 
-准备 Node.js 24 和 npm。首次加入的协作者请先接受 [私有仓库](https://github.com/wer89568741/xinghuo-db-classroom) 邀请，用获授权的 GitHub 账号克隆项目。已经有本地副本的同事可以跳过前两行，在项目根目录安装依赖并启动。首次安装需要访问 npm 仓库或已缓存的依赖。课堂体验无需账号或模型密钥。
+**上午，先做一次完整备份。** 此时库里有 3 笔订单。李四下单后，大家再做差异备份，在「此电脑」里找到两份文件。老师可以先停在这里，问全班只用第一份备份能不能找回李四的订单。
+
+**随后，工作群里传来消息。** 王五刚下完一笔 185 元的订单，商城里所有商品的标价突然变成了 1 元。要保住这笔新单，又要让价格回到误改之前，应该把数据库恢复到哪一秒？
+
+| 在网页版 SSMS 中选择还原时间 | 执行 SQL，对照原库与三个还原副本 |
+| :---: | :---: |
+| [![教学模拟中完整、差异和事务日志备份在时间线上的位置](work/antigravity/ag13-classroom-polish/evidence/screenshots/10-timeline.png)](work/antigravity/ag13-classroom-polish/evidence/screenshots/10-timeline.png) | [![教学模拟中四个库的订单、库存、标价与王五订单明细](work/antigravity/ag13-classroom-polish/evidence/screenshots/11-compare4-expanded.png)](work/antigravity/ag13-classroom-polish/evidence/screenshots/11-compare4-expanded.png) |
+
+**交班时，有两份库都显示 5 笔订单、8 条明细、库存 148。** 把它们并排一看，才会发现其中一份的商品仍然全是 1 元。学生要用 [四库对比查询](public/e24/lab/07-四库对比.sql) 解释哪份可以交班，再讨论客服查单时应该能看到哪些信息。
+
+## 第一次上课
+
+[当前发行版 AG13](https://github.com/wer89568741/xinghuo-db-classroom/releases/tag/2026.12.16-ag13) 的课程大厅收录 **24 次课**。第 24 课已接入完整办公室、虚拟电脑和数据库实训，其余 23 次课在大厅提供内容预览。可先翻阅 [全学期课程设计 PDF](work/lesson-demo/湘农鲜达-24次课设计.pdf)。
+
+1. **教师机**　使用 Windows x64，完整解压教师整合包，双击根目录的 `双击启动课程大厅.cmd`。包内自带 Node.js。
+2. **备课**　选择第 24 课，进入「教学准备」。可先读 [90 分钟讲稿](work/antigravity/ag13-classroom-polish/docs/AG13-第24课-90分钟修订教师讲稿.md)，再按 [应急手册](work/antigravity/ag13-classroom-polish/docs/AG13-操作路径变化对照表与应急手册.md) 检查机房环境。
+3. **学生机**　只分发学生 SQL 实验包，内含 14 页图解手册、`00–07` 脚本和实验记录页。学生用自己的 SQL Server 练习实例和 SSMS 跟做。
+
+| 教师演示方式 | 适合的场景 | 数据与文件 |
+| --- | --- | --- |
+| **教学模拟**（默认） | 第一次体验、离线预演、机房临时切换 | 使用模拟数据与虚拟备份文件，无需安装 SQL Server 或填写 API Key |
+| **教师机 SQL Server** | 在「教学准备」完成检测后手动选择 | 在获准的独立练习环境执行 SQL，生成真实备份文件。遇到同名库请保留原库 |
+
+课堂中按 <kbd>Esc</kbd> 逐层关闭弹窗，回到主画面后再按可打开控场菜单。<kbd>F7</kbd> 让同事安静下来，教师仍可操作。<kbd>F8</kbd> 暂停画面和计时并阻止新的 SQL 提交，**已提交的 SQL 会继续执行**。
+
+## 从源码启动课程大厅
+
+安装 Node.js 24，在终端运行以下命令。
 
 ```sh
 git clone https://github.com/wer89568741/xinghuo-db-classroom.git
 cd xinghuo-db-classroom
+node public/platform/server/serve.mjs --port 4326
+```
+
+在本机浏览器打开 [课程大厅](http://127.0.0.1:4326/)。保留终端窗口，结束时按 <kbd>Ctrl</kbd> + <kbd>C</kbd> 停止服务。
+
+[课程大厅源码](public/platform/) · [第 24 课源码](public/e24/) · [各课内容包](work/antigravity/ag10-swarm/courses/) · [整合与验证记录](work/antigravity/ag06/integration/platform/HANDOFF.md)
+
+<details>
+<summary><strong>其他课堂样例 · 第 1、10、23 课与早期教师主程序</strong></summary>
+
+第 23 课 [事务并发与隔离级别](work/courseware/事务并发与隔离级别.html) 可在克隆后用浏览器直接打开，观察两个会话争抢最后一箱商品。
+
+第 1、10 课的独立样例使用另一套开发服务。在仓库根目录运行以下命令，Windows PowerShell 如限制执行脚本，可用 `npm.cmd`。
+
+```sh
 npm ci --ignore-scripts --no-fund --no-audit
 npm run dev
 ```
 
-Windows PowerShell 如果限制运行脚本，可将命令里的 `npm` 写成 `npm.cmd`。保留终端，在**本机**浏览器打开下列入口。按 Ctrl+C 停止服务。
-
-| 入口 | 可以体验的内容 |
+| 本机入口 | 体验内容 |
 | --- | --- |
-| [第 1 课 · 入职](http://127.0.0.1:5173/?demo=1) | 从课题、学习目标到门口漫剧。选主角，点工位上亮着的屏幕，查邮件和单据，问同事，回信后下班 |
-| [第 10 课 · SQL Server 建库建表](http://127.0.0.1:5173/?demo=10) | 在仿 SSMS 的窗口完成三关，核对库存和订单归属，再交换脚本复跑 |
-| [24 次课设计](http://127.0.0.1:5173/?semester=1) | 按场地、角色、课题或工单查课。第 1、10 课提供完整实习流程，其余 22 次在此展示设计。可直接读 [打印版 PDF](work/lesson-demo/湘农鲜达-24次课设计.pdf) |
-| [教师主程序](http://127.0.0.1:5173/) | 选择班级，使用 E01、E02、E09、E10、E12、E17 的课堂模块与实验材料 |
-| [第 23 课 · 事务并发与隔离级别](work/courseware/事务并发与隔离级别.html) | 克隆后直接用浏览器打开这个独立 HTML，比较两个会话争抢最后一箱的结果 |
+| [第 1 课 · 入职](http://127.0.0.1:5173/?demo=1) | 选主角，查邮件和单据，向同事核实信息并回信 |
+| [第 10 课 · 建库建表](http://127.0.0.1:5173/?demo=10) | 核对库存和订单归属，交换脚本复跑 |
+| [学期设计](http://127.0.0.1:5173/?semester=1) | 按场地、角色、课题或工单查课 |
+| [早期教师主程序](http://127.0.0.1:5173/) | 第 1、2、9、10、12、17 课的课堂模块和实验材料 |
 
-开场用 → 翻页，鼠标移到顶边可切课，F8 暂停，Esc 可从电脑回办公室。两课 Demo 的草稿、对话和练习库只保留在当前页面，刷新会丢失。邮件是教学模拟。表操作由 SQLite 内存沙盒实算，SSMS 外观、建库和部分语法为模拟，真实机房需另用 SQL Server 验证。
+两课样例用方向键 → 翻页，按 Esc 从电脑回办公室。草稿、对话和练习库在刷新后丢失。表操作使用 SQLite 内存沙盒，邮件、建库和部分语法为教学模拟。
 
-## 参与开发
+构建时先执行 `npm run build`，再运行 `npm start` 或双击 [启动课堂.cmd](启动课堂.cmd)，默认端口为 4179。[启动两课.cmd](work/lesson-demo/启动两课.cmd) 使用端口 4261。Windows x64 可用 `npm run pack:classroom` 打包早期教师主程序和第 10 课个人材料。教师主程序的本机存档在 `.local/`，请停服后单独备份。
 
-请从 [贡献指南](CONTRIBUTING.md) 了解模块边界、分支协作、测试命令、素材和隐私约定。角色对话可离线使用预设提示。在线功能仅由服务端读取可选配置。请只使用合成课堂数据。
+[两课交接](work/lesson-demo/HANDOFF.md) · [第二阶段试讲指南](docs/课堂样板/第二阶段交接.md) · [教师走查表](docs/课堂样板/第二阶段-教师走查.txt) · [材料核对](docs/课堂样板/第二阶段材料核对.md) · [第一阶段指南](docs/课堂样板/第一阶段交接.md)
 
-## 试讲与打包
+</details>
 
-先运行 `npm run build`，再运行 `npm start` 或在 Windows 双击 [启动课堂.cmd](启动课堂.cmd)。生产版默认访问 `http://127.0.0.1:4179/`，可沿用上表查询参数。[启动两课.cmd](work/lesson-demo/启动两课.cmd) 单独使用 4261 端口，默认打开第一课。若修改源码后使用启动脚本，请先重新构建。
+<details>
+<summary><strong>课程设计、协作与资料检索</strong></summary>
 
-Windows x64 可运行 `npm run pack:classroom` 生成教师课包和第十课个人材料，详见 [贡献指南](CONTRIBUTING.md)。教师主程序的本机存档在 `.local/`，请停服后单独备份。课堂试讲和学生独立复跑的边界见 [两课交接](work/lesson-demo/HANDOFF.md)。
-
-[第二阶段交接与试讲指南](docs/课堂样板/第二阶段交接.md) · [教师走查表](docs/课堂样板/第二阶段-教师走查.txt) · [材料核对](docs/课堂样板/第二阶段材料核对.md) · [第一阶段指南](docs/课堂样板/第一阶段交接.md)
-
-## 从这里开始
-
-| 你要做的事 | 先打开 |
+| 想了解什么 | 推荐入口 |
 | --- | --- |
-| 掌握用户已经拍板的需求 | [当前 PRD v1.3](docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md) 的 2.1、2.4、6、7、8、10 节 |
-| 开一个新的 Agent 会话 | [AGENTS.md](AGENTS.md) → [一页交接](ai/BRIEF.md) → [任务板](ai/BOARD.md) 中指派的那一行 |
-| 调度多个 Agent 或合并结果 | [分工、分支与交接模板](ai/BOARD.md) |
-| 找某集、工单、知识点或验收项 | [索引说明](ai/INDEX.md) · [课次](ai/index/episodes.jsonl) · [工单](ai/index/tickets.jsonl) · [知识点](ai/index/knowledge.jsonl) · [验收](ai/index/reviews.jsonl) |
-| 准备一次试讲 | [工单 04 双课脚本](docs/星火数科_开发前准备/02_工单04双课脚本与验收.md) · [备课对照表](docs/星火数科_启动评审/课程与工单对照.md) · [评审清单](docs/星火数科_开发前准备/03_开发前准备与评审清单.md) |
-| 核对人物与画面 | [办公室规范](docs/星火数科_开发前准备/00_常驻办公室视觉与角色切换规范.md) · [序章](docs/星火数科_开发前准备/01_序章分镜与双主角脚本.md) · [轻量素材计划](docs/星火数科_开发前准备/04_轻量Demo关键图提示词与短视频镜头表.md) |
+| 课程目标与教学安排 | [产品需求](docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md) · [课程与工单对照](docs/星火数科_启动评审/课程与工单对照.md) · [双课脚本](docs/星火数科_开发前准备/02_工单04双课脚本与验收.md) |
+| 人物与镜头 | [办公室规范](docs/星火数科_开发前准备/00_常驻办公室视觉与角色切换规范.md) · [双主角分镜](docs/星火数科_开发前准备/01_序章分镜与双主角脚本.md) · [素材计划](docs/星火数科_开发前准备/04_轻量Demo关键图提示词与短视频镜头表.md) |
+| 开发协作 | [协作入口](AGENTS.md) · [一页交接](ai/BRIEF.md) · [任务板](ai/BOARD.md) · [开发清单](ai/DEVELOPMENT.md) |
+| 索引与评审 | [检索说明](ai/INDEX.md) · [课次](ai/index/episodes.jsonl) · [工单](ai/index/tickets.jsonl) · [知识点](ai/index/knowledge.jsonl) · [验收](ai/index/reviews.jsonl) · [评审清单](docs/星火数科_开发前准备/03_开发前准备与评审清单.md) · [交叉验收](work/qa/review.md) |
+| 历史与恢复 | [迁移记录](ai/MIGRATION.md) · [早期归档](archive/README.md) |
 
-## 首轮纸面评审
+在仓库根目录用 Python 标准库即可检索资料或检查链接。
 
-围绕第 9 次课的 12 分钟片段，五份岗位稿分别核对课程、数据、故事、交互和 AI。第 10 次课检验个人复跑，第 17 次课用于复核统计口径。具体差异、失败条件和待实测项见[交叉验收表](work/qa/review.md)。24 集、10 张工单的规划与已实施内容分开记录在[开发清单](ai/DEVELOPMENT.md)。
-
-## 快速检索
-
-普通文本编辑器即可查阅全部资料。以下命令在仓库根目录运行，仅用 Python 标准库，无需安装依赖。依次查看 D1 的任务卡与验收问题、第 9 集及对应资料、PRD 的课堂走查，最后核对资料一致性。
-
-```powershell
+```sh
 python -X utf8 tools/context.py D1
 python -X utf8 tools/context.py E09 T04 K160 K158 R4
 python -X utf8 tools/context.py P6.6
 python -X utf8 tools/context.py check
 ```
 
-## 资料与恢复
+</details>
 
-- `docs/` 包含现行 PRD、教学日历、课程映射、办公室规范、序章、试讲与素材计划。教师的 Obsidian 原稿和其他课程保持独立。
-- `ai/` 提供协作规则和检索索引，`work/` 按岗位隔离各自的文档。索引由 [本地资料工具](tools/context.py) 生成，不参与课堂运行。
-- [archive/](archive/README.md) 收藏旧稿和早期原型。原型缺少入口源码，不能视作当前应用。
-- 原始 25 份文件对应维护者本地的 Git 标签 `migration-original`。迁移记录及恢复办法见 [MIGRATION.md](ai/MIGRATION.md)。
+## 参与项目
+
+欢迎通过 [Issues](https://github.com/wer89568741/xinghuo-db-classroom/issues) 反馈课堂体验。请注明课次、运行模式和复现步骤，截图请隐去个人信息与密钥。开发前请阅读 [贡献指南](CONTRIBUTING.md)，课堂示例使用合成数据。
+
+本仓库已公开，暂未指定项目级开源许可证。第三方组件的许可见各自声明。
