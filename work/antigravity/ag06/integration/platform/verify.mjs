@@ -1,0 +1,178 @@
+// AG11 + AG12 integration regression. The SQL adapter is always a local test double.
+import {chromium} from 'playwright'
+import {pathToFileURL,fileURLToPath} from 'node:url'
+import fs from 'node:fs'
+import path from 'node:path'
+import assert from 'node:assert/strict'
+const root=path.resolve(process.argv[2] || '.')
+const {createAg11Server}=await import(pathToFileURL(path.join(root,'public/platform/server/serve.mjs')))
+const log=[],errors=[]
+const sql={
+  async envStatus(){return {sqlConnected:true,protectedLegacyDetected:true,overallStatus:'warning',statusBannerText:'测试替身：已有库只读',honestNotice:'测试替身，无实际连接。',checks:[]}},
+  async connect(){throw Error('测试替身：实例连接中断')},
+  async listSpaces(){return {spaces:[]}}
+}
+const server=createAg11Server({sql})
+server.prependListener('request',req=>{if(req.url.includes('/api/'))log.push(req.url)})
+await new Promise(r=>server.listen(0,'127.0.0.1',r))
+const url='http://127.0.0.1:'+server.address().port
+let browser,p
+const out=path.dirname(fileURLToPath(import.meta.url))
+try{
+ browser=await chromium.launch({channel:'msedge',headless:true})
+ p=await browser.newPage({viewport:{width:1366,height:768}})
+ p.setDefaultTimeout(5000)
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('response',r=>{if(r.status()>=400 && !r.url().endsWith('/api/connect')) errors.push(r.status()+': '+r.url())})
+ await p.route('**/*',r=>r.request().url().startsWith(url+'/')?r.continue():r.abort())
+ const click=async s=>p.locator(s).first().click()
+ const launch=async()=>{
+  await p.goto(url)
+  await p.waitForSelector('[data-episode-card="E24"]')
+  assert.equal(await p.locator('[data-episode-card]').count(),24)
+  await click('[data-episode-card="E24"]')
+  await p.waitForSelector('button:has-text("开始授课")')
+ }
+ const begin=async()=>{
+  await click('button:has-text("开始授课")')
+  const f=p.frameLocator('iframe.ag11-e24-frame')
+  await f.locator('.slide-cover').waitFor()
+  await p.waitForSelector('.ag11-e24-veil',{state:'detached'})
+  return f
+ }
+ const frame=()=>p.frames().find(f=>f.url().includes('/runtime/e24/'))
+ const info=()=>frame().evaluate(()=>({path:UI24.S.path,sid:UI24.S.sid,root:UI24.S.meta.root}))
+ await launch()
+ const bundleUrl=url+'/api/courses/db-principles/episodes/E24/bundle?view=student'
+ const bundle=await fetch(bundleUrl).then(r=>r.json())
+ const files=bundle.files
+ assert.equal(files.filter(f=>f.ext==='.sql').length,8)
+ for(const [ext,magic] of [['.pdf','%PDF'],['.zip','PK']]){
+  const doc=files.find(f=>f.ext===ext)
+  const reply=await fetch(url+doc.downloadUrl)
+  assert.equal(reply.status,200)
+  assert.equal(Buffer.from(await reply.arrayBuffer()).subarray(0,magic.length).toString(),magic)
+ }
+ console.log('PASS E24 student materials: eight SQL scripts, PDF and ZIP')
+ const teacher=await fetch(bundleUrl.replace('view=student','view=teacher')).then(r=>r.json())
+ const guides=teacher.files.filter(f=>f.path.startsWith('teacher-ag13/'))
+ assert.equal(guides.length,4)
+ assert(!files.some(f=>f.path.startsWith('teacher-ag13/')||/\/(08|99)-/.test(f.path)))
+ for(const guide of guides){
+  const reply=await fetch(url+guide.previewUrl)
+  assert.equal(reply.status,200)
+  const data=Buffer.from(await reply.arrayBuffer())
+  if(guide.ext==='.pdf')assert.equal(data.subarray(0,4).toString(),'%PDF')
+  if(guide.path.endsWith('速查表.md'))assert(data.toString().includes('已提交的 SQL 继续执行'))
+  assert.equal((await fetch(url+guide.previewUrl.replace('view=teacher','view=student'))).status,403)
+ }
+ console.log('PASS AG13 teacher guide, F8 note, PDF and student separation')
+ assert(!log.some(x=>x.includes('api/env/status') || x.includes('api/connect')))
+ await click('button:has-text("教学准备")')
+ await click('[data-tab="materials"]')
+ await click('button[data-select-teacher$="速查表.md"]')
+ await p.getByText('已提交的 SQL 继续执行',{exact:false}).first().waitFor({state:'attached'})
+ await click('button:has-text("展开全部小节")')
+ await p.getByText('已提交的 SQL 继续执行',{exact:false}).first().waitFor()
+ await click('[data-tab="env"]')
+ const probe=p.locator('[data-action="recheck-env"]')
+ await probe.waitFor()
+ assert(await probe.isVisible())
+ assert(!log.some(x=>x.includes('api/env/status')))
+ await probe.click()
+ await p.waitForSelector('[data-action="use-real"]')
+ await click('[data-action="use-real"]')
+ await p.keyboard.press('Escape')
+ await begin()
+ assert(log.some(x=>x.endsWith('/api/connect')),'未触达 AG12 connect')
+ assert((await info()).path==='C')
+ console.log('PASS explicit check and connect, failure returns to simulation')
+ await launch()
+ const f=await begin()
+ const first=await info()
+ assert.equal(first.path,'C')
+ await f.locator('.open-settings').click()
+ await p.waitForSelector('#overlay-console.is-open')
+ await p.screenshot({path:path.join(out,'console.png')})
+ await click('#overlay-console button:has-text("实验环境")')
+ await p.waitForSelector('[data-mode-id="real"]')
+ await p.screenshot({path:path.join(out,'env.png')})
+ await click('[data-action="lesson-tools"]')
+ await frame().waitForSelector('.esc-quickbar')
+ assert.equal(await frame().locator('#path').isVisible(),false)
+ await frame().locator('body').press('Escape')
+ await frame().waitForSelector('.esc-quickbar',{state:'hidden'})
+ await p.waitForTimeout(400)
+ await frame().locator('body').press('Escape')
+ await p.waitForSelector('#overlay-console.is-open')
+ await p.waitForTimeout(400)
+ await p.keyboard.press('Escape')
+ await p.waitForSelector('#overlay-console.is-open',{state:'hidden'})
+ await frame().locator('body').press('F7')
+ await frame().waitForFunction(()=>UI24.R.quiet)
+ await frame().locator('body').press('F8')
+ await frame().waitForFunction(()=>UI24.R.paused)
+ await p.waitForTimeout(450)
+ await p.keyboard.press('F8')
+ await frame().waitForFunction(()=>!UI24.R.paused)
+ console.log('PASS Esc console, F7 and F8')
+ await launch()
+ await click('button:has-text("继续授课")')
+ await p.waitForSelector('iframe.ag11-e24-frame')
+ await p.waitForSelector('.ag11-e24-veil',{state:'detached'})
+ assert.equal((await info()).sid,first.sid)
+ console.log('PASS restore same classroom')
+ await frame().waitForSelector('#film[data-opening=ready]',{timeout:15000})
+ await frame().click('[data-act=skip-film]')
+ await frame().click('[data-testid="advance"]')
+ await frame().waitForSelector('.slide-goals')
+ await frame().locator('body').press('s')
+ await frame().click('[data-testid="advance"]')
+ await frame().waitForSelector('.room',{timeout:15000})
+ await frame().waitForSelector('#living[data-living=ready] canvas',{timeout:15000})
+ assert(await frame().evaluate(()=>UI24.R.quiet),'续讲应保留 F7 安静模式')
+ assert.equal(await frame().locator('.conversation').count(),0)
+ if(process.argv.includes('--tang')){
+  await frame().locator('body').press('Escape')
+  await p.waitForSelector('#overlay-console.is-open')
+  await click('#overlay-console button:has-text("角色与互动")')
+  await click('[data-action="switch-hero"][data-hero-id="tang"]')
+  await frame().waitForFunction(()=>UI24.S.hero==='tang')
+  await p.waitForTimeout(450)
+  await p.keyboard.press('Escape')
+  await p.waitForSelector('#overlay-console.is-open',{state:'hidden'})
+ }
+ const hero=await frame().evaluate(()=>UI24.S.hero)
+ assert.equal(hero,process.argv.includes('--tang')?'tang':'chen')
+ await p.screenshot({path:path.join(out,hero+'-office.png')})
+ await frame().click('[data-testid="computer"]')
+ await frame().waitForSelector('#stage.desk .work-desktop',{timeout:15000})
+ await p.screenshot({path:path.join(out,hero+'-desktop.png')})
+ console.log('PASS integrated opening, living office, monitor to desktop')
+ const attempts=()=>log.filter(url=>url.endsWith('/api/connect')).length
+ const before=attempts()
+ await launch()
+ await click('button:has-text("教学准备")')
+ await click('[data-tab="rehearsal"]')
+ await click('[data-action="start-rehearsal"]')
+ await p.waitForSelector('iframe.ag11-e24-frame',{timeout:12000})
+ await p.waitForSelector('.ag11-e24-veil',{state:'detached',timeout:15000})
+ const rehearsal=await info()
+ assert.equal(rehearsal.path,'C')
+ assert.notEqual(rehearsal.sid,first.sid)
+ assert.equal(attempts(),before)
+ await launch()
+ await click('button:has-text("继续授课")')
+ await p.waitForSelector('iframe.ag11-e24-frame')
+ await p.waitForSelector('.ag11-e24-veil',{state:'detached',timeout:15000})
+ assert.equal((await info()).sid,first.sid)
+ console.log('PASS rehearsal leaves the official session intact')
+ assert.deepEqual(errors,[])
+} catch(err){
+ console.error(err.message,log.slice(-10),errors.slice(0,6))
+ if(p&&!p.isClosed()){
+ console.error((await p.locator('body').innerText()).slice(-430))
+ await p.screenshot({path:path.join(out,'diagnostic.png')})
+ }
+ process.exitCode=1
+}finally{await browser?.close();server.close()}

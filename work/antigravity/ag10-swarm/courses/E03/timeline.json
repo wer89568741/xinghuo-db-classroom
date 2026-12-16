@@ -1,0 +1,261 @@
+{
+  "episodeId": "E03",
+  "totalMinutes": 90,
+  "bufferMinutes": 5,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第 1 节：双纸单实体拆解、涨价算账与数据模型三层抽象",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E03_01",
+          "title": "两页动态开场与双陈纸单争议入题",
+          "startMin": 0,
+          "endMin": 5,
+          "durationMinutes": 5,
+          "teachingStep": "opening",
+          "owner": "教师大屏领衔",
+          "classroomAction": "展示开场第 1 页（两位陈老师双纸单并排与陈一航补发 2 箱便签）及第 2 页学习目标；跳课班同步展示 1 分钟纸单前情卡。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "老周刚回电证实同一天有两位陈老师买过冰糖橙——小陈手里这张‘补发 2 箱’便签还能发出去吗？"
+          ],
+          "fallbackNote": "断网时直接展示本地静态开场卡片与 lab/paper-slips-raw.json 双纸单摘要。"
+        },
+        {
+          "id": "SEG_E03_02",
+          "title": "双连预测：同名能对账吗？涨价改昨单吗？",
+          "startMin": 5,
+          "endMin": 12,
+          "durationMinutes": 7,
+          "teachingStep": "prediction",
+          "owner": "全班预测 + 教师记录分歧",
+          "classroomAction": "冻结剧情，抛出姓名唯一性与商品涨价（55→59 元）两道核心预测题；若全班提前识破，平滑切入提前识破分支直接进入精准字段拆解。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果只剩‘陈老师’和商品今日现价，昨天哪两件事就彻底说不清？",
+            "同一款橙子今天涨到 59 元，昨天订单上的单价应该跟着变吗？"
+          ],
+          "fallbackNote": "在黑板记录全班投票统计，无需联网。"
+        },
+        {
+          "id": "SEG_E03_03",
+          "title": "操作验证：纸单字段拆入四实体（entity_field_classifier）",
+          "startMin": 12,
+          "endMin": 24,
+          "durationMinutes": 12,
+          "teachingStep": "operation",
+          "owner": "师生共操字段归类工作台",
+          "classroomAction": "在 entity_field_classifier 组件中将 12 个业务字段逐一归入顾客、商品、订单、订单明细，给两位陈老师贴上 C1/C2 与订单号 O0301/O0302，辨析 1:N 与 M:N 联系及 E-R 图基本图元。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "购买数量和成交单价为什么不能放在商品表，也不能只放在订单头里？"
+          ],
+          "fallbackNote": "断网或投影受限时在黑板画四列方框由学生口头报字段归位。"
+        },
+        {
+          "id": "SEG_E03_04",
+          "title": "观察结果：涨价算账复核与收起补发纸条",
+          "startMin": 24,
+          "endMin": 34,
+          "durationMinutes": 10,
+          "teachingStep": "observation",
+          "owner": "离线算术复核 + 物流证据核对",
+          "classroomAction": "核对冻结历史成交价总额 440 元（275+165）与误按今日现价 472 元（295+177）的 32 元偏差；核验“本车已发完”无法单独证明 3 箱归属哪单，陈一航当场收起补发便签。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "标清 O0301 和 O0302 以后，仓库那句‘本车已发完’还缺哪三项物流证据？"
+          ],
+          "fallbackNote": "学生利用 student/practice-log.md 第三部分手算复核 472 - 440 = 32。"
+        },
+        {
+          "id": "SEG_E03_05",
+          "title": "原因分析（模型层）：三要素、三层抽象与关系模型（K010–K013/K017–K018）",
+          "startMin": 34,
+          "endMin": 42,
+          "durationMinutes": 8,
+          "teachingStep": "root_cause",
+          "owner": "教师精讲 + 陆工短句提炼",
+          "classroomAction": "回扣刚拆出的四张表，凝练数据模型三要素（数据结构/操作/完整性约束），厘清概念→逻辑→物理三层分工，并对比层次树形与网状指针说明为何选用二维关系模型。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "如果强行用层次树形画‘一单装两种水果’，这箱橙子应该挂在订单下面还是商品下面？"
+          ],
+          "fallbackNote": "直接使用 handbook.md 第 1、3 节结构图讲解。"
+        },
+        {
+          "id": "SEG_E03_06",
+          "title": "上半场小结与 3 分钟弹性缓冲",
+          "startMin": 42,
+          "endMin": 45,
+          "durationMinutes": 3,
+          "teachingStep": "buffer",
+          "owner": "教师控场缓冲",
+          "classroomAction": "板书定格四实体名称与 1:N / M:N 联系，吸收上半场讨论延误。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [],
+          "fallbackNote": "若上半场超时，本 3 分钟直接缓冲吸收。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第 2 节：关系术语、主外码、三类完整性攻防与回执交接",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E03_07",
+          "title": "原因分析（关系层）：术语、候选码/主码与外码（K019–K021）",
+          "startMin": 45,
+          "endMin": 56,
+          "durationMinutes": 11,
+          "teachingStep": "root_cause",
+          "owner": "教师指图精讲 + 学生标注草图",
+          "classroomAction": "紧扣四张候选表认清关系、元组、属性、域、分量与关系模式，论证为何姓名不是候选码而须设独立主码，并标出 Orders.CustomerID 与 OrderItem 复合主码/外码箭头。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "在 OrderItem 订单明细表里，只拿 OrderID 当主码够不够？为什么必须用 (OrderID, ProductID)？"
+          ],
+          "fallbackNote": "对照 handbook.md 第 3–4 节对照表逐项标色。"
+        },
+        {
+          "id": "SEG_E03_08",
+          "title": "对照反例：三类完整性守门员实战（K022–K024）",
+          "startMin": 56,
+          "endMin": 68,
+          "durationMinutes": 12,
+          "teachingStep": "counterexample",
+          "owner": "全班逐条判定违规记录",
+          "classroomAction": "依次投放 4 条非法数据（NULL 主码、重复主码 O0301、引用不存在客户 C999、负数量 Quantity=-2），全班判定拦截理由并归类至实体完整性、参照完整性与用户定义完整性。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "同样是被系统挡在门外，‘客户 C999 找不到’和‘数量填成 -2’分别违背了哪一类完整性？"
+          ],
+          "fallbackNote": "进度偏紧时合并重复主码与 NULL 主码为一组快答。"
+        },
+        {
+          "id": "SEG_E03_09",
+          "title": "业务解释：回复老周与许岚（交草图 + 追问仓库）",
+          "startMin": 68,
+          "endMin": 79,
+          "durationMinutes": 11,
+          "teachingStep": "business_explanation",
+          "owner": "全班协作拟信 + 业务边界复盘",
+          "classroomAction": "在星火邮箱起草回复，交付四表字段归属草图（PK/FK）、历史价冻结算账依据、暂缓补发说明及待追问仓库的三项物流事实，复盘“合并同名记录会伤害谁”。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "合错一次同名记录或改掉一次昨日成交价，最终受影响的是哪几位真实的人？"
+          ],
+          "fallbackNote": "断网时星火邮箱离线模拟提交并弹出本地预设回执。"
+        },
+        {
+          "id": "SEG_E03_10",
+          "title": "迁移快验与 E04 混合订单钩子",
+          "startMin": 79,
+          "endMin": 84,
+          "durationMinutes": 5,
+          "teachingStep": "handover_summary",
+          "owner": "学生口头迁移 + 尾声剧情演示",
+          "classroomAction": "用“学生选课成绩该放哪张表”做 2 分钟口头迁移验学；随后播放唐悦递出含两种水果的混合订单草稿，抛出 E04 悬念：“一张单能有几种水果？一件商品又能出现在多少张单里？”",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "下节课进机房，如果一张订单同时装进冰糖橙和猕猴桃，E-R 图该怎么画、外码该怎么落？"
+          ],
+          "fallbackNote": "进度落后时可将选课迁移题留作课后思考，保留 E04 钩子。"
+        },
+        {
+          "id": "SEG_E03_11",
+          "title": "值班手册增补建模守则",
+          "startMin": 84,
+          "endMin": 88,
+          "durationMinutes": 4,
+          "teachingStep": "handover_summary",
+          "owner": "全班归档手册",
+          "classroomAction": "把“姓名不做主码、历史成交价单独冻结、主外码与三类完整性自查表”补写进研发一组值班手册。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [],
+          "fallbackNote": "以本地手册预览确认条目完整。"
+        },
+        {
+          "id": "SEG_E03_12",
+          "title": "下半场收课与 2 分钟弹性缓冲",
+          "startMin": 88,
+          "endMin": 90,
+          "durationMinutes": 2,
+          "teachingStep": "buffer",
+          "owner": "教师确认班级存档",
+          "classroomAction": "确认写入本班跨课记忆，布置课后完善四表字段归属草图与仓库追问清单。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [],
+          "fallbackNote": "用于吸收提问余量，确保准点下课。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "当第 1 节讲授超过 48 分钟或第 2 节至 65 分钟仍未进入邮箱回执环节时立即启用精简路径。",
+    "cuttableSegments": [
+      "SEG_E03_05 压缩层次/网状模型历史展开，聚焦‘树形画不下多对多’一句话对比（省 3 分钟）",
+      "SEG_E03_08 将 NULL 主码与重复主码合为一条实体完整性反例快答（省 3 分钟）",
+      "SEG_E03_10 中学生选课迁移题转为课后记录表选做题，仅保留 E04 混合订单钩子（省 3 分钟）"
+    ],
+    "minimumCorePath": "必保主线：双纸单预测 → entity_field_classifier 四实体拆解与 440 vs 472 算账 → 三层模型与主外码标定 → 三类完整性各 1 例拦截 → 暂缓补发回信与 E04 混合订单预告。",
+    "timeSavedMinutes": 9
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "云端大模型自由追问点评",
+      "阿里云百炼云端实时语音合成"
+    ],
+    "localSubstitutes": [
+      "本地离线 entity_field_classifier 拖拽/点选互动工作台",
+      "lab/paper-slips-raw.json 与 lab/verify-entities-and-price.mjs 离线算术复核",
+      "本地预写角色短句字幕、三级提示卡与星火邮箱模拟回执",
+      "打印版 student/task-sheet.md 与黑板四表框架图"
+    ],
+    "continuitySteps": "断网时切至“离线预设+仅字幕”授课，严禁启动本地 TTS 推理；所有交互判定、涨价算账与班级存档均在本地闭环完成。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E03_02",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "step_back"
+      ],
+      "promptForClass": "请全班先判断：商品今天涨价到 59 元，昨天两位陈老师订单上的单价要不要跟着改？"
+    },
+    {
+      "segmentId": "SEG_E03_03",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "reset_lab",
+        "step_back"
+      ],
+      "promptForClass": "请把纸单里的 12 个字段分别送进顾客、商品、订单、订单明细四个框，并说出为什么数量和成交价放一起。"
+    },
+    {
+      "segmentId": "SEG_E03_08",
+      "allowedActions": [
+        "pause_F8",
+        "trigger_ai",
+        "ask_class",
+        "skip_to_next"
+      ],
+      "promptForClass": "四条违规记录依次进来，你是数据库守门员——逐条说出拦不拦、违背了三类完整性里的哪一类？"
+    },
+    {
+      "segmentId": "SEG_E03_09",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "trigger_ai",
+        "ask_class"
+      ],
+      "promptForClass": "发送给老周和许岚前核对：四表主外码、440 vs 472 算账、暂缓补发与三项待查物流事实是否齐备？"
+    }
+  ]
+}

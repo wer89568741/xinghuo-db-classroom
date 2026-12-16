@@ -1,0 +1,209 @@
+{
+  "episodeId": "E08",
+  "totalMinutes": 90,
+  "bufferMinutes": 6,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节：连错库悬念、SQL Server 核心架构与配置管理器",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E08_S1_01",
+          "title": "日常剧情开场与陆工第八年往事",
+          "startMin": 0,
+          "endMin": 7,
+          "durationMinutes": 7,
+          "teachingStep": "business_problem",
+          "owner": "教师主持 + 陈一航/唐悦/陆工/苏瑾",
+          "classroomAction": "展示两页开场：陈一航喊出商品表建好，唐悦刷新三次一片空白；陆工刚端起保温杯想笑，苏瑾补刀其工作第八年把表建进 master 的旧事。教师定格画面追问全班库同名为何查不到同一张表；若学生当场识破则转入提前识破承接路线。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "两个 SSMS 查询窗口的数据库名字都叫 XiangNong_Try，就一定指向同一张表吗？",
+            "除了刷新延迟之外，还有哪几种结构性原因会让唐悦刷新三次仍然一片空白？"
+          ],
+          "fallbackNote": "跳过 E07 的班级先播 45 秒前情摘要卡，不提押咖啡赌约。"
+        },
+        {
+          "id": "E08_S1_02",
+          "title": "脱敏双窗口快照直觉预测",
+          "startMin": 7,
+          "endMin": 14,
+          "durationMinutes": 7,
+          "teachingStep": "prediction",
+          "owner": "全班书面预测 + 举手统计",
+          "classroomAction": "投影 windowA 与 windowB 脱敏窗口首屏摘要（暂隐底层归因），让学生在记录单写下最可能的两个原因，统计班级猜测分布，埋下取证动机。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "在你看来，是陈一航压根没建成功，还是两个人的窗口连到了不同地方？"
+          ],
+          "fallbackNote": "允许学生自由提出合理假设，不提前揭晓实例名差异。"
+        },
+        {
+          "id": "E08_S1_03",
+          "title": "SQL Server 版本、服务、实例与身份验证精讲（K060–K063）",
+          "startMin": 14,
+          "endMin": 31,
+          "durationMinutes": 17,
+          "teachingStep": "opening",
+          "owner": "教师精讲 + 陆工类比注释",
+          "classroomAction": "系统串讲四大版本（重点区分 Developer 与 Express 10GB 边界）、后台服务与客户端分工、默认实例 vs 命名实例隔离模型，以及 Windows 认证 vs 混合模式与 sa 安全红线。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么说同一台机房电脑上的默认实例和命名实例，就像同一栋写字楼里两家互相独立的公司？",
+            "既然 Developer 版免费且功能全，可以直接拿来部署正式生产商城吗？为什么？"
+          ],
+          "fallbackNote": "BI 扩展组件（SSIS/SSAS/SSRS）作概览点拨，把核心时长留给实例与认证。"
+        },
+        {
+          "id": "E08_S1_04",
+          "title": "SQL Server 配置管理器服务与协议排查（K064）",
+          "startMin": 31,
+          "endMin": 45,
+          "durationMinutes": 14,
+          "teachingStep": "operation",
+          "owner": "教师演示卡片 + 学生接力排错",
+          "classroomAction": "以“打开 SSMS 提示无法连接到服务器”为案例，逐项拆解配置管理器中服务运行状态（Database Engine / Browser）、网络协议（Shared Memory / TCP/IP）与监听端口（1433 与动态端口）的检查顺序。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "连接命名实例 LAB-HOST\\XN_DEV_01 失败时，除了看数据库引擎本身，配置管理器里哪个辅助服务也常是关键？"
+          ],
+          "fallbackNote": "全程使用教学模拟截图与步骤卡，不改动机房真实服务配置。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节：SSMS 四项取证、五组排错实战与值班手册补页",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E08_S2_01",
+          "title": "SSMS 对象资源管理器与查询编辑器四项核对（K065–K066）",
+          "startMin": 45,
+          "endMin": 60,
+          "durationMinutes": 15,
+          "teachingStep": "observation",
+          "owner": "教师放大状态栏示范 + 学生对照核验",
+          "classroomAction": "放大拆解 SSMS 左侧对象资源管理器树结构（突出 master/model/msdb/tempdb 四大系统库红线）与查询编辑器底部状态栏，逐列解读 lab/01-环境身份四项核对.sql 的只读元数据查询，并划清浏览器离线沙盒与机房 SSMS 的边界。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么左边对象资源管理器展开了 XiangNong_Try，右边新建查询窗口却仍然可能把表建进了 master？",
+            "课堂浏览器预览沙盒里能查到的表，打开机房 SSMS 刷新能看见吗？"
+          ],
+          "fallbackNote": "只执行只读查询或对照脱敏快照，严禁修改系统库与共享库。"
+        },
+        {
+          "id": "E08_S2_02",
+          "title": "五组连错库反例实战排查与 DTA 边界辨析（K062 / K065–K067）",
+          "startMin": 60,
+          "endMin": 74,
+          "durationMinutes": 14,
+          "teachingStep": "counterexample",
+          "owner": "师生驱动 seven_step_card_flow 交互卡片 + 苏瑾点评",
+          "classroomAction": "依次推演 connection-snapshots.json 中的 5 组双窗口案例（不同实例、误落 master、staging vs dbo 跨架构、沙盒与 SSMS 混用、对齐成功），结合 lab/02 脚本明确排错动作；顺势破除“用 DTA 优化顾问修连错库”的误区，预告 DTA 留待 E18 性能优化阶段使用。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "案例 3 里实例和库名都一模一样，为什么查询 Product 还是报错对象名无效？",
+            "数据库引擎优化顾问（DTA）真正解决的是什么问题？它能替我们发现连错库吗？"
+          ],
+          "fallbackNote": "可离线运行 lab/env-diagnostic-sim.mjs 演示自动五级归因核对。"
+        },
+        {
+          "id": "E08_S2_03",
+          "title": "提交脱敏连接核对单并补写值班手册插页",
+          "startMin": 74,
+          "endMin": 84,
+          "durationMinutes": 10,
+          "teachingStep": "business_explanation",
+          "owner": "学生独立填报 + 同伴脱敏互查",
+          "classroomAction": "学生独立填写 E08-脱敏连接核对记录单.md 与 E08-值班手册动手前核对页模板.md，固化“一辨工具→二看实例→三核库名→四明架构”四步核对清单，并互查是否存在明文密码或真实个人敏感信息。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果要把你的连接核对单发到项目群里请同事复现，哪两类敏感信息必须先打码或删掉？"
+          ],
+          "fallbackNote": "抽选 1 份匿名优秀手册插页投屏展示。"
+        },
+        {
+          "id": "E08_S2_04",
+          "title": "弹性缓冲、全课收束与 E09 剧情衔接",
+          "startMin": 84,
+          "endMin": 90,
+          "durationMinutes": 6,
+          "teachingStep": "buffer",
+          "owner": "教师收尾 + 陈一航/唐悦衔接彩蛋",
+          "classroomAction": "利用 6 分钟缓冲池消化学生遗留环境疑问；展示两位实习生对齐实例与库名后终于同时看到 dbo.Product 商品表、并在网页端双双勾选“库存校验通过”的收尾镜头，无缝衔接下集 E09《仓库欠我们五箱橙子》。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "两人都连对库、在网页端也测过负数填不进去了，下节课苏师姐会从哪一条意想不到的路发起测试？"
+          ],
+          "fallbackNote": "教师根据本班实况决定是否确认写入本班记忆 EVT_E08_WRONG_DATABASE_CHECK。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "机房电脑启动或账号登录耗时超预期，或课堂导入讨论超时导致预计总时长逼近 90 分钟上限时触发。",
+    "cuttableSegments": [
+      "E08_S1_03 中 BI 扩展组件（SSIS/SSAS/SSRS）与商业许可细节（节省 6 分钟，转入课后自读 handbook.md）",
+      "E08_S1_04 中 Named Pipes 与远程防火墙高级配置（节省 4 分钟，保留核心服务与 TCP/IP 1433/Browser 检查）",
+      "E08_S2_02 中案例 3（跨架构）与案例 4（沙盒混用）合并为同屏快速对比卡（节省 5 分钟）"
+    ],
+    "minimumCorePath": "保底 75 分钟必达闭环：连错库冲突与直觉预测（10分）→ 版本/服务/实例/认证核心与配置管理器要点（21分）→ SSMS 状态栏与四大系统库红线（15分）→ 五组双窗口排错实战与 DTA 边界（13分）→ 脱敏核对单与值班手册补页（10分）→ 收束衔接 E09（6分）。",
+    "timeSavedMinutes": 15
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "阿里云百炼云端 TTS 实时语音合成",
+      "在线文本大模型角色临场追问"
+    ],
+    "localSubstitutes": [
+      "本地离线预览器内置的 seven_step_card_flow 五组双窗口排错互动卡片",
+      "lab/connection-snapshots.json 脱敏连接快照与 lab/env-diagnostic-sim.mjs 离线诊断脚本",
+      "dialogue.json 中完整预写固定对白、口语字幕与三级渐进提示"
+    ],
+    "continuitySteps": "断网状态下自动切换至“纯字幕 + 预写三级提示 + 本地离线快照排错卡”授课，不启动任何本地语音推理进程；即使机房未开启本地 SQL Server 服务，仍可完整走完五组双窗口对照教学模拟与值班手册编写，并将机房实机运行项清晰标注为“尚待机房验证”衔接至 E10 补验。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "E08_S1_01",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "skip_to_next"
+      ],
+      "promptForClass": "别急着怪软件卡顿。陈一航和唐悦看到的数据库名字完全相同，你们先猜一猜问题可能出在哪一层？"
+    },
+    {
+      "segmentId": "E08_S2_01",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "step_back"
+      ],
+      "promptForClass": "把目光盯住查询窗口最底部那条状态栏：从左到右数出决定落点的四项身份信息。"
+    },
+    {
+      "segmentId": "E08_S2_02",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "reset_lab"
+      ],
+      "promptForClass": "对照这组脱敏双窗口快照，用 15 秒指出到底是哪一个字段暴露了冲突，以及第一步该怎么纠偏。"
+    },
+    {
+      "segmentId": "E08_S2_03",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "skip_to_next"
+      ],
+      "promptForClass": "把今天排查的四步核对动作写进值班手册前，先检查一眼：你有没有不小心把真实主机敏感信息或密码写进去？"
+    }
+  ]
+}

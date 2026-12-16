@@ -1,0 +1,64 @@
+{
+  "episodeId": "E14",
+  "summary": "掌握关系模式分解的两大质量准绳——无损连接性（K057）与保持函数依赖性（K058），熟练执行 3NF 分解算法（K059），在机房以真实混合订单样本 O1401（149 元闭环）与虚假元组反例完成新旧设计回连举证，正式定稿并签署湘农鲜达七表核心架构。",
+  "objectives": [
+    {
+      "id": "OBJ_E14_01",
+      "title": "用交集定理与 Chase 表法判定无损连接并复现虚假元组反例",
+      "description": "针对二元分解（公共属性集须函数决定任一子模式）与多元分解（Chase 表格推演法），准确判定给定拆表方案是否具备无损连接性，并能用自然连接实例复现错误拆表将 2 行原始记录膨胀为 4 行（含 2 条虚假元组）的故障。",
+      "measurableAction": "在离线回连验算台与实验单上完成 R(OrderID, CoopID, CategoryName) 有损分解自然连接复现（2→4 行）与交集判定证明，明确写出公共属性为何不是任一子模式的超码。",
+      "knowledgeIds": [
+        "K057"
+      ],
+      "bloomLevel": "分析",
+      "verificationMethod": "对照 lab/lossless-join-verifier.mjs 的自然连接输出行数与 Chase 推演判定结论（沙盒实算 + 教学模拟）。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "有损拆表自然连接输出 4 行（标注 2 条虚假跨社元组）与无损拆表严格还原原始行数的对照结果。"
+        }
+      ],
+      "ideologicalFocus": "用可重复验证的数学证明和样本实算检验架构改造，杜绝“拍脑袋拆完看着整齐、拼回去却凭空造出假账”的浮躁作风。"
+    },
+    {
+      "id": "OBJ_E14_02",
+      "title": "检验分解方案的依赖保持性并守住历史成交价函数依赖",
+      "description": "检验拆表后原函数依赖集 F 在各子模式上的投影并集是否逻辑等价于 F，识别拆散关键依赖（如 (OrderID, ProductID)→UnitPrice 被删或跨表割裂）引发的业务对账失效。",
+      "measurableAction": "列出完整七表的 6 组核心函数依赖在各子表内的落地归属，并用 O1401 复算证明保留 UnitPrice 时回连为 149.00 元、误用今日商品现价 Product.Price 回连则篡改为 157.00 元（偏差 8.00 元）。",
+      "knowledgeIds": [
+        "K058"
+      ],
+      "bloomLevel": "分析",
+      "verificationMethod": "核对实验记录表中的函数依赖投影清单及 O1401 149.00 元 vs 157.00 元对账证据（沙盒实算）。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "business_explanation",
+          "description": "基于 O1401（P1 2箱×55元 + P2 1箱×39元 = 149元）与 SettlementLog（COOP_A 110元 + COOP_B 39元 = 149元）的依赖保持与历史价不可替代说明。"
+        }
+      ],
+      "ideologicalFocus": "坚守数据账实相符底线，确保昨天按优惠价下单的消费者与合作社不会因系统重构和次日调价而吃亏。"
+    },
+    {
+      "id": "OBJ_E14_03",
+      "title": "运用 3NF 分解算法从宽表推导并定稿完整七表结构",
+      "description": "按 3NF 既无损又保持依赖的合成算法步骤（求最小函数依赖集→按相同左部合并构成子关系→校验并按需补充含候选码的子关系），将湘农鲜达原始宽表稳妥分解，并结合分社结算需求定稿完整七表结构。",
+      "measurableAction": "完成“最小依赖集→子模式合并→候选码补全”三步推演，产出旧版（三表/宽表）与新版七表结构映射对照表，签署七表定稿确认单。",
+      "knowledgeIds": [
+        "K059"
+      ],
+      "bloomLevel": "综合",
+      "verificationMethod": "校验个人提交的 3NF 分解步骤记录、七表字段映射清单及 lab/01-七表定稿与回连校验.sql 静态语法核对结果。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "完整七表（Cooperative、Category、Product、Customer、Orders、OrderItem、SettlementLog）模式定义及旧版↔新版迁移对照表。"
+        },
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "联合署名回信草稿：明确标出七表已核验范围、多批发货仍属七表之外扩展以及 SQL Server 机房实测待办项。"
+        }
+      ],
+      "ideologicalFocus": "从“各自争执工期与洁癖”走向“以客观证据达成共识并共同署名担责”，体会研发团队工程协作的成熟担当。"
+    }
+  ]
+}

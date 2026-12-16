@@ -1,0 +1,62 @@
+{
+  "episodeId": "E18",
+  "summary": "学生能在七表体系上区分视图与实体基表，规范创建只读聚合运营视图、合作社脱敏视图与带 WITH CHECK OPTION 的受控单表视图，准确判断视图不可更新的限制条件；能区分聚集索引、非聚集索引、唯一索引与覆盖索引，在相同返回结果下对比建索引前后的查询路径与写入维护代价，并识别列上套函数、前导通配符等索引失效反例。",
+  "objectives": [
+    {
+      "id": "OBJ_E18_01",
+      "title": "理解视图本质与作用，编写运营汇总视图与合作社脱敏视图",
+      "description": "明确视图是基于 SELECT 定义的虚表（本身不独立冗余存储业务数据，仅存定义），能用视图简化高频多表统计并向老周及合作社隐藏顾客完整手机号等敏感列。",
+      "measurableAction": "编写并核对运营月报视图 vw_CoopMonthlySales（返回三社 100/200/0 元）与脱敏对账视图 vw_CoopOrderMasked，说明视图在简化查询、逻辑数据独立性与权限隔离中的作用。",
+      "knowledgeIds": ["K100", "K101", "K103"],
+      "bloomLevel": "应用",
+      "verificationMethod": "离线沙盒复算视图返回行与基表同步一致性，静态核对 T-SQL CREATE OR ALTER VIEW 语法",
+      "acceptanceEvidence": [
+        { "evidenceType": "db_query_result", "description": "vw_CoopMonthlySales 精确返回 COOP_A=100、COOP_B=200、COOP_C=0 共 3 行，且基表新增有效订单后视图查询即时反映变化" },
+        { "evidenceType": "business_explanation", "description": "说明视图与物理快照表的区别，以及为何合作社对账只能通过脱敏视图查看订单而不能直接读 Customer 表" }
+      ],
+      "ideologicalFocus": "既让运营和合作社查得清、看得懂，又用视图边界守住客户手机号等隐私底线。"
+    },
+    {
+      "id": "OBJ_E18_02",
+      "title": "辨析视图更新限制与 WITH CHECK OPTION 边界",
+      "description": "准确判断哪些视图允许通过视图修改基表、哪些视图（含 GROUP BY、聚合函数、DISTINCT、多表连接跨基表列、派生计算列）严禁直接 UPDATE/INSERT，并掌握 WITH CHECK OPTION 防止“改完记录从视图消失”。",
+      "measurableAction": "分析尝试 UPDATE vw_CoopMonthlySales（报 4406）、多表视图同时改两基表（报 4405）及带 WITH CHECK OPTION 的 vw_ActiveProduct 拦截 Price=1 写入的三类案例，给出合规修改路径。",
+      "knowledgeIds": ["K102"],
+      "bloomLevel": "分析",
+      "verificationMethod": "三类视图更新反例判定与 T-SQL 语法核查",
+      "acceptanceEvidence": [
+        { "evidenceType": "db_error_message", "description": "准确对应聚合/计算列不可更新（4406）、多基表同时修改不可更新（4405）与 WITH CHECK OPTION 约束拦截" },
+        { "evidenceType": "business_explanation", "description": "说明报表统计视图应保持只读，业务金额更正必须通过基表订单明细或规范结算单据完成" }
+      ],
+      "ideologicalFocus": "不图省事强行改汇总报表数字，坚持从源头单据与基表保障账实一致。"
+    },
+    {
+      "id": "OBJ_E18_03",
+      "title": "区分聚集、非聚集、唯一与覆盖索引，规范创建与删除索引",
+      "description": "理解 B+ 树索引如何加速查找，清晰区分聚集索引（每表至多 1 个、决定数据页物理顺序）与非聚集索引（可建多个、含键值指针与 INCLUDE 覆盖列）及唯一索引，能规范编写 CREATE/DROP INDEX。",
+      "measurableAction": "针对运营高频筛选（Orders.Status + OrderTime）与商品反查（OrderItem.ProductID），设计并编写 IX_Orders_Status_OrderTime（含 INCLUDE）与 IX_OrderItem_ProductID，明确说明不改变任何查询返回行。",
+      "knowledgeIds": ["K104", "K105", "K106"],
+      "bloomLevel": "应用",
+      "verificationMethod": "沙盒结果集等价复核 + SQL Server 索引 DDL 静态语法核对 + 执行计划对照",
+      "acceptanceEvidence": [
+        { "evidenceType": "schema_artifact", "description": "提交结构规范的 CREATE NONCLUSTERED INDEX / DROP INDEX 脚本，区分聚集与非聚集定位" },
+        { "evidenceType": "execution_plan", "description": "分开标注“沙盒等价性实算”“教学示意逻辑读”与“待机房 SET STATISTICS IO ON 实测”" }
+      ],
+      "ideologicalFocus": "用同一数据、同一条件的前后对照证据说话，绝不把示意毫秒数冒充真实性能实测。"
+    },
+    {
+      "id": "OBJ_E18_04",
+      "title": "识别索引失效反例并权衡读取收益与写入代价",
+      "description": "识别列上套函数（YEAR/MONTH）、前导通配符（LIKE '%橙'）与隐式类型转换导致的索引失效（退化为全表/全索引扫描），并结合录单写入成本给出保留或精简索引的工程建议。",
+      "measurableAction": "将三类非 SARGable 慢查询改写为可走 Index Seek 的等价语句，评估过度建索引对仓库与顾客高频 INSERT/UPDATE 造成的锁竞争和 B+ 树维护代价，向老周与陆工交付索引保留建议。",
+      "knowledgeIds": ["K104", "K105", "K106"],
+      "bloomLevel": "评价",
+      "verificationMethod": "慢查询改写核对 + 读写权衡建议书评审",
+      "acceptanceEvidence": [
+        { "evidenceType": "execution_plan", "description": "将 YEAR(OrderTime)=2026 AND MONTH(OrderTime)=10 改写为半开区间范围条件，并核对两写法返回行完全一致" },
+        { "evidenceType": "risk_and_handover", "description": "给出“保留哪 2 个高频复合/外键索引、拒绝在全部列盲目建索引”的读写平衡依据" }
+      ],
+      "ideologicalFocus": "优化不能只让后台看报表的人快、却把前面下单的顾客和仓库录单同事拖慢，工程师要照顾整条链路里真正等待的人。"
+    }
+  ]
+}

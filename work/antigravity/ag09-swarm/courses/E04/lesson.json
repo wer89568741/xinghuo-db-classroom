@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E04",
+  "lessonNo": 4,
+  "week": 2,
+  "title": "实验一 · E-R 图转关系模型",
+  "storyTitle": "你画的是组织架构图吗",
+  "subtitle": "从一张装着两种水果的混合订单出发，破解多对多联系并转换主外键关系模式",
+  "tickets": [
+    "T01"
+  ],
+  "stageId": "stage1",
+  "act": 1,
+  "room": "机房",
+  "calendarFormat": "实验",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K171"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E03"
+    ],
+    "knowledge": [
+      "K014",
+      "K015",
+      "K016",
+      "K021"
+    ],
+    "skipEntryNotice": "跳过E01–E03直接进入实验一时，系统自动注入两位同名陈老师（C1/C2）的顾客区分结论与O0401混合水果订单原始单据，不引用前课未经历对话。"
+  },
+  "roles": [
+    "tang",
+    "chen",
+    "lu",
+    "zhou"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "机房绘图实操与概念转关系模型训练型",
+  "environment": {
+    "primaryEngine": "classroom_workshop",
+    "databaseName": "XiangNong_Stage1_Conceptual",
+    "schemaStage": "stage1",
+    "verificationLabels": [
+      "静态语法核对",
+      "教学模拟"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "团队已确认两位同名“陈老师”必须以顾客编号 C1、C2 区分，商品昨日成交价不能随今日标价覆盖；现需在机房针对“一单装两种水果、横跨两家合作社”的混合订单独立画出 E-R 图并转换为带主外键的关系模式。",
+    "injectedArtifacts": [
+      "混合订单业务样例单据（O0401、O0402）与三家签约合作社清单",
+      "陈一航初稿错图：合作社→商品→订单层级组织架构草图",
+      "两位同名陈老师实体区分备忘（C1 陈明远、C2 陈志强）"
+    ],
+    "defaultPriorState": {
+      "homonymCustomersResolved": true,
+      "mixedOrderId": "O0401",
+      "mixedOrderItemCount": 2,
+      "coopCount": 3,
+      "multiBatchShipmentInCoreScope": false
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "episodeId": "E21",
+  "schemaVersion": "1.0.0",
+  "pathConvention": "全部使用相对路径与正斜杠，严格复用仓库已存在资产，严禁引用尚未生成的缺失文件。",
+  "reusedAssets": [
+    {
+      "assetId": "AST_E21_BG_OFFICE",
+      "category": "background",
+      "usage": "开场 Page 1 与第一/五幕常驻白色微缩办公室背景",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_PORTRAIT_SU",
+      "category": "portrait",
+      "usage": "第一幕交付脚本挑战与第三幕摘耳机高光节点（苏瑾）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_PORTRAIT_XU",
+      "category": "portrait",
+      "usage": "第一幕需求微调与第五幕补测报告验收（许岚）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_PORTRAIT_LU",
+      "category": "portrait",
+      "usage": "第四幕自定义函数选型与 WHILE 集合对照指导（陆沉）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_PORTRAIT_CHEN",
+      "category": "portrait",
+      "usage": "双主角视角立绘（陈一航）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_PORTRAIT_TANG",
+      "category": "portrait",
+      "usage": "双主角视角立绘（唐悦）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_AVATAR_SU",
+      "category": "avatar",
+      "usage": "星火邮箱与 IM 消息列表头像（苏瑾）",
+      "relativePath": "../../../../../../public/e24/assets/avatar-su.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_AVATAR_XU",
+      "category": "avatar",
+      "usage": "星火邮箱与 IM 消息列表头像（许岚）",
+      "relativePath": "../../../../../../public/e24/assets/avatar-xu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_AVATAR_LU",
+      "category": "avatar",
+      "usage": "星火 IM 提示头像（陆沉）",
+      "relativePath": "../../../../../../public/e24/assets/avatar-lu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_AVATAR_CHEN",
+      "category": "avatar",
+      "usage": "选角工位牌与邻座私信头像（陈一航）",
+      "relativePath": "../../../../../../public/e24/assets/avatar-chen.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_AVATAR_TANG",
+      "category": "avatar",
+      "usage": "选角工位牌与邻座私信头像（唐悦）",
+      "relativePath": "../../../../../../public/e24/assets/avatar-tang.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_SEAT_SU",
+      "category": "chibi_seat",
+      "usage": "办公室 Q 版手办席位（苏瑾）",
+      "relativePath": "../../../../../../public/e24/assets/seat-su.png",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_SEAT_XU",
+      "category": "chibi_seat",
+      "usage": "办公室 Q 版手办席位（许岚）",
+      "relativePath": "../../../../../../public/e24/assets/seat-xu.png",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_SEAT_CHEN",
+      "category": "chibi_seat",
+      "usage": "办公室 Q 版手办席位（陈一航）",
+      "relativePath": "../../../../../../public/e24/assets/seat-chen.png",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_SEAT_TANG",
+      "category": "chibi_seat",
+      "usage": "办公室 Q 版手办席位（唐悦）",
+      "relativePath": "../../../../../../public/e24/assets/seat-tang.png",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E21_LOGO_SPARK",
+      "category": "ui_icon",
+      "usage": "星火数科内网顶部标识",
+      "relativePath": "../../../../../../public/e24/assets/spark.svg",
+      "status": "reused_verified"
+    }
+  ],
+  "plannedArtProposals": [
+    {
+      "proposalId": "PLAN_E21_KEYFRAME_SU_HEADSET",
+      "title": "苏瑾摘下耳机承认“这关算你们赢”",
+      "targetSpec": "现代都市国漫风，16:9 横屏 1920x1080",
+      "fallbackAssetId": "AST_E21_PORTRAIT_SU",
+      "sceneNote": "前景为双屏显示 100.00 元整单退款对照表，苏瑾双手将颈间白色头戴耳机取下置于桌沿，嘴角带笑看向两名实习生。当前预览期由 AST_E21_PORTRAIT_SU 安全承载。"
+    }
+  ],
+  "audioPolicy": {
+    "ttsProvider": "aliyun_bailian_only",
+    "localTtsAllowed": false,
+    "prebakedAudioFiles": [],
+    "offlineBehavior": "纯字幕展示，不发起外部请求，按 F7 可随时静音"
+  }
+}

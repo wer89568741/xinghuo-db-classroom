@@ -1,0 +1,237 @@
+{
+  "episodeId": "E22",
+  "totalMinutes": 90,
+  "bufferMinutes": 10,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节 · 双扣库存排错、存储过程封装与 OUTPUT 参数",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E22_01",
+          "title": "两页动态开场与“一次下单扣两次库存”异常定格",
+          "startMin": 0,
+          "endMin": 5,
+          "durationMinutes": 5,
+          "teachingStep": "opening",
+          "owner": "教师主导，展示两页开场与苏瑾测试异常截图",
+          "classroomAction": "展示 E22 两页开场：试算函数对上了，但苏瑾刚下一笔测试单（买 P1 两箱、P2 三箱），初始 40/60 的库存却跌到了 36/54！定格发问：多扣掉的那份库存是谁动的？",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "代码里没人写 Stock - 2 * Qty，为什么买 2 箱最终扣了 4 箱？",
+            "如果存储过程和触发器都写了扣库存，应当保留哪一处、删掉哪一处？"
+          ],
+          "fallbackNote": "跳课进入时直接出示 40/60 跌至 36/54 的异常记录卡片，不提及 E21 边界函数旧梗。"
+        },
+        {
+          "id": "SEG_E22_02",
+          "title": "职责划界：存储过程 vs 触发器概念对比（K130、K134）",
+          "startMin": 5,
+          "endMin": 12,
+          "durationMinutes": 7,
+          "teachingStep": "business_problem",
+          "owner": "师生共议职责边界，陆工引导单一职责原则",
+          "classroomAction": "拆解下单流程三件事（扣库存、插订单明细、写分社结算日志）：对比存储过程（显式 EXEC 调用、带参数、执行核心业务动作）与触发器（隐式响应 DML 事件、用于审计与派生联动），确立“只由一处扣库存”原则。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "既然触发器自动执行这么方便，为什么不把全部业务逻辑都塞进触发器里？"
+          ],
+          "fallbackNote": "结合 handbook.md 的职责对照表快速收拢。"
+        },
+        {
+          "id": "SEG_E22_03",
+          "title": "先预测再实操：封装带 OUTPUT 参数的下单存储过程（K131、K132、K133）",
+          "startMin": 12,
+          "endMin": 26,
+          "durationMinutes": 14,
+          "teachingStep": "operation",
+          "owner": "学生在机房演练 usp_PlaceOrder 创建、OUTPUT 调用与 ALTER 管理",
+          "classroomAction": "学生先预测缺货与有货两类调用的返回值差异，随后基于 lab/01 与 lab/03 完成下单存储过程封装，重点掌握输入参数、默认值、OUTPUT 参数双向声明（定义与 EXEC 均须写 OUTPUT）以及 CREATE OR ALTER / DROP PROCEDURE 管理。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么定义过程时写了 @ResultCode INT OUTPUT，调用 EXEC 时漏写 OUTPUT 会拿不到回传值？"
+          ],
+          "fallbackNote": "无真实 SQL Server 实例时采用预览器七步卡片流与 lab/verify-e22-math.mjs 对照核验并标注“静态语法核对/沙盒实算”。"
+        },
+        {
+          "id": "SEG_E22_04",
+          "title": "单行验证与双扣消除回查（K131、K132）",
+          "startMin": 26,
+          "endMin": 40,
+          "durationMinutes": 14,
+          "teachingStep": "observation",
+          "owner": "学生对比反例脚本 lab/02 与修复后单行结果，教师巡视点拨",
+          "classroomAction": "对比移除触发器重复扣库存前后的库存差额，验证单笔单品下单严格只扣一次，同时检查 TRY/CATCH 与状态码返回是否清晰。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "单品单行订单测完只扣了一次，能现在就在苏瑾的测试单上签“全部通过”了吗？"
+          ],
+          "fallbackNote": "提醒学生留好单行回查数字，为第二节多行订单反例做铺垫。"
+        },
+        {
+          "id": "SEG_E22_05",
+          "title": "第一节机动缓冲与半场检查",
+          "startMin": 40,
+          "endMin": 45,
+          "durationMinutes": 5,
+          "teachingStep": "buffer",
+          "owner": "教师巡查并收拢前半节产出",
+          "classroomAction": "核对学生存储过程参数与职责划分记录，吸收机房实操延时，为第二节 inserted 多行反例蓄势。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "一条 INSERT 语句同时插两行订单明细时，SQL Server 的 AFTER INSERT 触发器会跑几次？"
+          ],
+          "fallbackNote": "若前半节耗时紧张，此 5 分钟直接用于补齐存储过程封装核对。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节 · inserted 集合触发器、DDL 防护与百箱边界伏笔",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E22_06",
+          "title": "反例冲击：一条语句插入多行明细 O2201 的标量触发器陷阱（K135、K137）",
+          "startMin": 45,
+          "endMin": 57,
+          "durationMinutes": 12,
+          "teachingStep": "counterexample",
+          "owner": "先预测再揭晓 AP-11 反例，强调 SQL Server 与 SQLite 触发器语义差异",
+          "classroomAction": "投入多行订单 O2201（一条 INSERT 同时写入 P1×2@59元 与 P2×3@39元，初态 40/60）：先预测单行标量赋值 SELECT @pid = ProductID FROM inserted 会触发几次、扣哪几行；再揭示只处理 1 行（38/60 或 40/57）的隐蔽漏洞，明确 SQL Server 语句级（inserted/deleted）与 SQLite 行级（NEW/OLD）的核心差异。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "单行测试 100% 通过，为什么一遇多行批量 INSERT 就漏掉了一家合作社的结算流水？",
+            "为什么不能拿 SQLite 的 FOR EACH ROW 触发器结果来证明 SQL Server 触发器写法正确？"
+          ],
+          "fallbackNote": "重点用表格展示 inserted 逻辑表的 2 行数据如何被 GROUP BY 按 (OrderID, CoopID) 正确聚合为 COOP_A=118.00 与 COOP_B=117.00。"
+        },
+        {
+          "id": "SEG_E22_07",
+          "title": "集合触发器改造与 O2201 三方对账（K135、K137、K138）",
+          "startMin": 57,
+          "endMin": 69,
+          "durationMinutes": 12,
+          "teachingStep": "operation",
+          "owner": "学生按集合方式改写 trg_OrderItem_AuditSettlement 并三方对账",
+          "classroomAction": "基于 lab/03 改写 AFTER INSERT 触发器，利用 inserted JOIN Product 按 (OrderID, CoopID) 聚合写入 SettlementLog；核对三方数字闭合：P1=38、P2=57，OrderItem 共 2 行合计 235.00 元，SettlementLog 两行 118.00 + 117.00 = 235.00 元。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果同一订单里包含同一家合作社的两款不同商品，GROUP BY (OrderID, CoopID) 会如何汇总结算日志？"
+          ],
+          "fallbackNote": "运行 node lab/verify-e22-math.mjs 离线复核全部四组数值（38/57、36/54、38/60、40/57 与 235.00）。"
+        },
+        {
+          "id": "SEG_E22_08",
+          "title": "DDL 触发器：直播封板窗口防止误删核心表（K136）",
+          "startMin": 69,
+          "endMin": 76,
+          "durationMinutes": 7,
+          "teachingStep": "root_cause",
+          "owner": "教师演示 lab/04 数据库级 DDL 触发器与安全卸载",
+          "classroomAction": "对比 DML 触发器（表级，响应增删改）与 DDL 触发器（库级/服务器级，响应 DROP_TABLE / ALTER_TABLE），演示直播封板期拦截误删表的 DDL 触发器及 EVENTDATA() 日志记录，并示范演练后如何用 DROP TRIGGER ... ON DATABASE 清理。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "卸载 DDL 触发器时，为什么只写 DROP TRIGGER 名称会报错，必须加上 ON DATABASE？"
+          ],
+          "fallbackNote": "明确标注该段为“静态语法核对 / 尚待机房验证”。"
+        },
+        {
+          "id": "SEG_E22_09",
+          "title": "苏瑾的 100 箱测试单与 R22 前瞻边界伏笔（K138）",
+          "startMin": 76,
+          "endMin": 85,
+          "durationMinutes": 9,
+          "teachingStep": "business_explanation",
+          "owner": "全班审视“起始库存 100 箱”测试单，填写测试覆盖边界声明",
+          "classroomAction": "苏瑾把两个窗口并排放好：在起始库存 100 箱条件下两人同时下单都成功了。停住让全班审视测试单右上角“起始库存 100 箱”——如果学生此刻敏锐质疑“只剩 1 箱时同时下单会怎样”，立刻记录本班彩排提前拦截事件供 E23 彩排路线承接；否则如实记录“已验证 100 箱下单，未验证极低库存并发边界”。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "起始库存 100 箱时两人同时各买 1 箱都成功了，这能证明只剩 1 箱时也不会卖超吗？",
+            "在提交给许岚的测试说明里，已测路径和未测路径应该怎样分栏写清？"
+          ],
+          "fallbackNote": "严格遵守 R22：不强行压制学生提出 1 箱边界，若提出则直接登记彩排拦截标记衔接 E23。"
+        },
+        {
+          "id": "SEG_E22_10",
+          "title": "收尾总结、第四项成果归档与机动缓冲",
+          "startMin": 85,
+          "endMin": 90,
+          "durationMinutes": 5,
+          "teachingStep": "handover_summary",
+          "owner": "学生提交记录单与边界声明，教师归档工单 T08B",
+          "classroomAction": "汇总 T08B（视图、索引、过程与触发器第四项学期成果）交付物，核对验证口径标注，预告下节课 E23 直播夜高并发大考。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "下节课直播夜如果真遇到只剩最后一箱，我们今晚留下的这份边界声明会起到什么作用？"
+          ],
+          "fallbackNote": "若前面实操略超时，此 5 分钟直接作为收口缓冲。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "第一节结束时 usp_PlaceOrder 尚未核对完毕，或第二节第 68 分钟多行触发器对账尚未完成。",
+    "cuttableSegments": [
+      "SEG_E22_05（第一节 5 分钟机动缓冲直接吸收延误）",
+      "SEG_E22_08 的 DDL 触发器改为教师口述对照 DML 触发器要点 + 课后阅读 lab/04（省 4 分钟）",
+      "SEG_E22_10 的收尾口头复盘压缩至 2 分钟（省 3 分钟）"
+    ],
+    "minimumCorePath": "确保完成“双扣库存排错（40/60→36/54）→ usp_PlaceOrder 与 OUTPUT 参数封装 → 多行 inserted 标量反例（38/60）与集合修复（38/57、235元）→ DDL 触发器概念 → 100 箱测试边界声明（含 E23 R22 衔接）”。",
+    "timeSavedMinutes": 12
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "云端文本模型临场角色追问",
+      "阿里云百炼实时流式语音合成"
+    ],
+    "localSubstitutes": [
+      "courses/E22/dialogue.json 内置离线固定台词与三级提示语",
+      "preview/ 离线七步交互卡片流（seven_step_card_flow）",
+      "lab/verify-e22-math.mjs 离线算术校验脚本与本地 lab/*.sql 脚本包"
+    ],
+    "continuitySteps": "断网时立即切换为“仅字幕 + 离线预写提示”，绝不启动本地语音推理；教师使用离线预览器卡片流与白板推进 40/60 多行算术对照，学生在本地 SSMS 或纸质记录单完成封装与对账记录。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E22_01",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class"
+      ],
+      "promptForClass": "初始库存 P1=40、P2=60，买 2 箱 P1 和 3 箱 P2 后怎么变成了 36 和 54？先别改代码，找出两处都在扣库存的元凶。"
+    },
+    {
+      "segmentId": "SEG_E22_03",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "reset_lab"
+      ],
+      "promptForClass": "调用 usp_PlaceOrder 时，怎么让调用方拿到存储过程里算出的状态码和订单总额？OUTPUT 关键字要写几处？"
+    },
+    {
+      "segmentId": "SEG_E22_06",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "step_back"
+      ],
+      "promptForClass": "先预测再揭晓：一条 INSERT 同时写入 O2201 的两行明细，SQL Server 触发器跑几次？用标量变量接 inserted 会漏掉谁？"
+    },
+    {
+      "segmentId": "SEG_E22_09",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "skip_to_next"
+      ],
+      "promptForClass": "苏瑾测试单右上角写着“起始库存 100 箱”，两人同时下单都过了。你们敢拍胸脯说只剩 1 箱时也一定安全吗？"
+    }
+  ]
+}

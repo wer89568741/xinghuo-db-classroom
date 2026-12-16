@@ -1,0 +1,105 @@
+{
+  "episodeId": "E21",
+  "criteria": [
+    {
+      "id": "ACC_E21_01",
+      "category": "db_result",
+      "description": "准确复现并解释跨 GO 引用局部变量 @discountRate/@paidAmount 触发 SQL Server 错误 137 的原因，并给出合并批次后的修复验证结论。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对 tsql_batch_scope_sim 批次切分结果与 lab/01 静态语法核对记录，同时标明原生 137 截图尚待机房验证"
+    },
+    {
+      "id": "ACC_E21_02",
+      "category": "business_evidence",
+      "description": "使用实付 100.00 元配合 0.00、30.00、100.00、100.01（及 NULL）五组用例完成退款分支验证，证明 100.00 准确归入“整单退款”且 30.00 不再因缺 BEGIN...END 误插异常日志。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "对照学生填写的 E21-边界预测与SSMS复核记录表 与修复前后分支对照输出"
+    },
+    {
+      "id": "ACC_E21_03",
+      "category": "db_result",
+      "description": "按 SQL Server 官方 T-SQL 规范写出内置函数清洗示例以及标量函数（fn_CalcRefundStatus）、内联表值函数（tvf_CoopPeriodSummary）与多语句表值函数（mstvf_RefundAuditDetail），并说明 WHILE 循环防死循环护栏与集合写法对比。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "逐条核对三类自定义函数 RETURNS 声明、dbo. 调用规范、LEFT JOIN 保留 COOP_C 与 WHILE 退出条件"
+    },
+    {
+      "id": "ACC_E21_04",
+      "category": "risk_statement",
+      "description": "在给许岚和苏瑾的排查报告与回复邮件中，诚实区分“教学模拟/静态语法核对已完成”与“真实 SSMS Msg 137 报错及执行计划对比尚待机房验证”，严禁将模拟或 SQLite 结果冒充 SQL Server 实测。",
+      "verificationLabel": "尚待机房验证",
+      "mustPass": true,
+      "checkMethod": "审查 E21-苏瑾脚本漏测排查报告模板 填报内容与未完成待验清单"
+    },
+    {
+      "id": "ACC_E21_05",
+      "category": "handover_artifact",
+      "description": "形成可写入值班手册的四条 T-SQL 批处理与控制流审查守则，确保新同事接手结算脚本时可直接按清单自检。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "对照 handbook.md 与学生交付报告中的四条编码守则完整性"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E21_01",
+      "name": "E21 学生独立实验单",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E21-学生独立实验单.md"
+    },
+    {
+      "id": "DEL_E21_02",
+      "name": "苏瑾脚本漏测排查报告模板",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student/E21-苏瑾脚本漏测排查报告模板.md"
+    },
+    {
+      "id": "DEL_E21_03",
+      "name": "边界预测与 SSMS 复核记录表",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E21-边界预测与SSMS复核记录表.md"
+    },
+    {
+      "id": "DEL_E21_04",
+      "name": "E21 教师专用走课单",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./handbook.md",
+      "./student/E21-学生独立实验单.md",
+      "./student/E21-苏瑾脚本漏测排查报告模板.md",
+      "./student/E21-边界预测与SSMS复核记录表.md",
+      "./student/E21-苏瑾初版退款脚本v1-待排查.sql"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-runbook.md",
+      "./lab/01-批处理GO与变量作用域反例与修复.sql",
+      "./lab/02-控制流漏BEGIN_END与CASE边界反例.sql",
+      "./lab/03-内置函数与三类自定义函数核对.sql",
+      "./lab/04-WHILE循环边界与集合写法对照.sql"
+    ],
+    "forbiddenInStudent": [
+      "teacher-runbook",
+      "教师走课单",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "标准答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

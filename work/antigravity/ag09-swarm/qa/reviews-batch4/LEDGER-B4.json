@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewer": "b-course-e09 (Verifier-4)",
+  "ledgerScope": "qa/reviews-batch4/（独立审核非自写课次，严守不审自写课铁律）",
+  "updatedAt": "2026-12-15",
+  "summary": {
+    "totalReviewed": 1,
+    "passed": 1,
+    "rework": 0
+  },
+  "reviews": [
+    {
+      "episodeId": "E10",
+      "title": "实验二 · 创建和管理数据库与表",
+      "author": "a-db-architect",
+      "round": 1,
+      "verdict": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 2
+      },
+      "reportPath": "./E10-review.md",
+      "commandsVerified": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E10 --no-report --run-lesson-tests -> PASS [P0=0, P1=0, 时长=90分]",
+        "node work/antigravity/ag09-swarm/courses/E10/tests/verify-e10.mjs -> 8/8 PASS",
+        "independent python sqlite3 sandbox recomputation -> 100% matched (1/2/4 rows, Origin NULL->黔阳, idempotent rerun, 5 boundaries, OrderItem 3 cases)"
+      ],
+      "reviewedAt": "2026-12-15"
+    }
+  ]
+}

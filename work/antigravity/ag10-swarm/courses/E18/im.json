@@ -1,0 +1,89 @@
+{
+  "episodeId": "E18",
+  "channels": [
+    {
+      "channelId": "CH_E18_GROUP",
+      "type": "work_group",
+      "name": "研发一组直播备战群",
+      "members": ["zhou", "lu", "su", "xu", "chen", "tang"]
+    },
+    {
+      "channelId": "CH_E18_PEER",
+      "type": "dm",
+      "name": "邻座私聊",
+      "members": ["chen", "tang"]
+    },
+    {
+      "channelId": "CH_E18_LU",
+      "type": "dm",
+      "name": "陆工（技术导师）",
+      "members": ["lu", "chen", "tang"]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E18_01",
+      "channelId": "CH_E18_GROUP",
+      "sender": "zhou",
+      "order": 1,
+      "triggerCondition": "第 1 幕开场后触发",
+      "text": "山南社刚回消息确认参加直播了！运营在后台刷新三社报表一直转圈，出来了吗？顺便能不能让三家社直接查表对账？",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_01" }
+    },
+    {
+      "msgId": "IM_E18_02",
+      "channelId": "CH_E18_LU",
+      "sender": "lu",
+      "order": 2,
+      "triggerCondition": "第 1 幕学生提出建视图后触发",
+      "text": "视图可以解决隐藏客户手机号和复用查询，但它不是结果缓存。建完先验证两件事：能不能乱改，以及扫表的行数减没减。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_01" }
+    },
+    {
+      "msgId": "IM_E18_03",
+      "channelId": "CH_E18_GROUP",
+      "sender": "su",
+      "order": 3,
+      "triggerCondition": "第 2 幕视图创建完成后触发",
+      "text": "我刚对着 vw_CoopMonthlySales 试了条 UPDATE，直接被拦（4406）。你们再测测单表视图不加 WITH CHECK OPTION 会出什么怪事。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_02" }
+    },
+    {
+      "msgId": "IM_E18_04",
+      "channelId": "CH_E18_PEER",
+      "sender": "tang",
+      "order": 4,
+      "triggerCondition": "第 4 幕讨论索引数量时触发",
+      "text": "别真给每列都建索引啊！直播抢购每秒一堆 INSERT，仓库录单同事到时候就该在群里问“为什么提交转圈”了。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "别真给每列都建索引啊！直播抢购每秒一堆 INSERT，仓库录单同事到时候就该在群里问“为什么提交转圈”了。",
+        "tang": "小陈刚提议给每列都加上索引省事——绝对不行！直播抢购每秒一堆 INSERT，仓库录单同事到时候就该在群里问“为什么提交转圈”了。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_04" }
+    },
+    {
+      "msgId": "IM_E18_05",
+      "channelId": "CH_E18_GROUP",
+      "sender": "zhou",
+      "order": 5,
+      "triggerCondition": "第 4 幕提交索引建议后收尾触发（衔接 E19）",
+      "text": "好消息，新视图和索引方案运营看懂了！下个活儿刚到：一笔跨两家合作社的订单退了一件货，明天得把每分钱归属算清楚。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_04" }
+    }
+  ]
+}

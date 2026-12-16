@@ -1,0 +1,256 @@
+{
+  "episodeId": "E20",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E20_01",
+      "actId": "ACT_E20_01",
+      "speaker": "lu",
+      "emotion": "steady_mentor",
+      "text": "把这两张刚跑出来的结算单叠在灯下看看：10 元满减券平分三份，每份 3.33，加起来怎么只有 9.99？少掉那一分钱跑哪去了？",
+      "spokenText": "把这两张刚跑出来的结算单叠在灯下看看：十元满减券平分三份，每份三点三三，加起来怎么只有九点九九？少掉那一分钱跑哪去了？",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E20_02",
+      "actId": "ACT_E20_01",
+      "speaker": "chen",
+      "emotion": "surprised",
+      "text": "陆工，等等！旁边这张实付比例表更离谱——实付 60 元除以原价 100 元，算出来的比例怎么直接变成了 0？",
+      "spokenText": "陆工，等等！旁边这张实付比例表更离谱，实付六十元除以原价一百元，算出来的比例怎么直接变成了零？",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "陆工，等等！旁边这张实付比例表更离谱——实付 60 元除以原价 100 元，算出来的比例怎么直接变成了 0？",
+        "tang": "陆工，唐悦你快看！旁边这张实付比例表更离谱——实付 60 元除以原价 100 元，算出来的比例怎么直接变成了 0？"
+      }
+    },
+    {
+      "id": "DLG_E20_03",
+      "actId": "ACT_E20_01",
+      "speaker": "tang",
+      "emotion": "analytical",
+      "text": "先别混成一件事。60 除以 100 变成 0，多半是两个整数直接相除把小数全截掉了；可 10 元分三份得 9.99，就算换成小数，三点三三乘三也还是九点九九吧？",
+      "spokenText": "先别混成一件事。六十除以一百变成零，多半是两个整数直接相除把小数全截掉了；可十元分三份得九点九九，就算换成小数，三点三三乘三也还是九点九九吧？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "一航先别混成一件事。60 除以 100 变 0 像是整数除法截断；可 10 元分三份得 9.99，就算换小数，3.33 乘 3 也还是 9.99。",
+        "tang": "先别混成一件事。60 除以 100 变 0 像是整数除法截断；可 10 元分三份得 9.99，就算换小数，3.33 乘 3 也还是 9.99。"
+      }
+    },
+    {
+      "id": "DLG_E20_04",
+      "actId": "ACT_E20_02",
+      "speaker": "lu",
+      "emotion": "approving",
+      "text": "思路对了。动手改代码之前，先把 INT、FLOAT 和 DECIMAL 的中间结果都打出来对照一遍，顺手把 VARCHAR 截断中文的问题也查了，钱和字都不能糊弄。",
+      "spokenText": "思路对了。动手改代码之前，先把整型、浮点型和定点小数的中间结果都打出来对照一遍，顺手把非统一码字符截断中文的问题也查了，钱和字都不能糊弄。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E20_05",
+      "actId": "ACT_E20_03",
+      "speaker": "lu",
+      "emotion": "wry_smile",
+      "text": "顺便给你们看三个我早年值夜班踩过的坑：用 SELECT 给局部变量赋值遇到 0 行会残留上一单金额；NULL 参与减法或拼接会把整项吞成 NULL；还有逻辑条件里不加括号，AND 会抢在 OR 前面执行。",
+      "spokenText": "顺便给你们看三个我早年值夜班踩过的坑：用查询赋值遇到零行会残留上一单金额；空值参与减法或拼接会把整项吞成空值；还有逻辑条件里不加括号，与运算会抢在或运算前面执行。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E20_06",
+      "actId": "ACT_E20_03",
+      "speaker": "chen",
+      "emotion": "focused",
+      "text": "原来 DECLARE 出来的变量默认是 NULL 不是 0！以后涉及查单赋值，要么用 SET，要么查前先显式清零，再紧跟着抓一下 @@ROWCOUNT 确认查到了几行。",
+      "spokenText": "原来声明出来的局部变量默认是空值不是零！以后涉及查单赋值，要么用标准赋值语句，要么查前先显式清零，再紧跟着抓一下受影响行数全局变量确认查到了几行。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E20_07",
+      "actId": "ACT_E20_03",
+      "speaker": "tang",
+      "emotion": "focused",
+      "text": "优惠券金额可能为空，算净额前全套上 COALESCE 补零；筛选已支付或已完成且满 100 的订单时，把两个 OR 状态用括号括牢，这样两条技术坑就彻底堵死了。",
+      "spokenText": "优惠券金额可能为空，算净额前全套上空值替换函数补零；筛选已支付或已完成且满一百元的订单时，把两个或条件用括号括牢，这样两条技术坑就彻底堵死了。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E20_08",
+      "actId": "ACT_E20_04",
+      "speaker": "xu",
+      "emotion": "calm_smile",
+      "text": "这份请示函写得像个正式研发了：整数截断和空值防护你们直接修掉，10 元分三份差的那 0.01 元列出了归首项、归末项和平台补贴三个选项，没替合作社私自做主。口径我来找业务方敲定。",
+      "spokenText": "这份请示函写得像个正式研发了：整数截断和空值防护你们直接修掉，十元分三份差的那零点零一元列出了归首项、归末项和平台补贴三个选项，没替合作社私自做主。口径我来找业务方敲定。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E20_09",
+      "actId": "ACT_E20_04",
+      "speaker": "xu",
+      "emotion": "playful_tease",
+      "text": "对了，业务方刚刚补充说，退款结算这边需求只改一点点——整单退、部分退、刚好退完，下一次课麻烦都试一下。",
+      "spokenText": "对了，业务方刚刚补充说，退款结算这边需求只改一点点，整单退、部分退、刚好退完，下一次课麻烦都试一下。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": true
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E20_LU_INT_VS_DEC",
+      "label": "请陆工追问整数除法与浮点误差",
+      "targetRole": "lu",
+      "promptTemplate": "结合 60/100=0 与 0.1+0.2 浮点误差样例，用技术导师口吻引导学生说明为什么货币与结算比例必须使用 DECIMAL 而不是 INT 或 FLOAT，不直接给出完整参考代码。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "interactions.primaryWidget.config.cards[1]",
+      "offlineFallbackText": "陆工敲了敲白板：“INT 相除直接把小数切掉，FLOAT 在二进制里连 0.1 都存不准。算合作社的钱，你们打算选哪种精确小数类型？”"
+    },
+    {
+      "triggerId": "TRG_E20_LU_SET_SELECT",
+      "label": "请陆工追问 SET 与 SELECT 赋值差异",
+      "targetRole": "lu",
+      "promptTemplate": "针对 0 行查询与多行查询场景，引导全班对比 SET @x = (SELECT ...) 与 SELECT @x = Col FROM ... 的行为差异，并提醒 @@ROWCOUNT 的读取时机。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "lab/03-变量赋值差异与全局变量核对.sql",
+      "offlineFallbackText": "陆工拧开保温杯：“如果查订单查出 0 行，SET 会把变量清成 NULL，那 SELECT 赋值呢？上一单留下的 200 块会不会顺手串到这一单？”"
+    },
+    {
+      "triggerId": "TRG_E20_LU_NULL_PRIO",
+      "label": "请陆工追问 NULL 传染与运算符优先级",
+      "targetRole": "lu",
+      "promptTemplate": "引导学生预测 100.00 - NULL 与无括号 OR...AND 条件的实际结果，不直接泄底完整语句。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "lab/04-运算符优先级与NULL防护对照.sql",
+      "offlineFallbackText": "陆工指着条件表达式：“优惠券字段没填就是 NULL，100 减 NULL 会剩下 100 吗？再看看 AND 和 OR 谁先算，没括号会把哪些不该进来的订单放进来？”"
+    },
+    {
+      "triggerId": "TRG_E20_XU_PENNY",
+      "label": "请许岚评审 0.01 元尾差请示函",
+      "targetRole": "xu",
+      "promptTemplate": "以研发主管许岚口吻审阅学生的 0.01 元尾差请示函，追问是否附带原始比例、逐行舍入合计、差额以及可供业务方选择的明确方案，且未混淆模拟与实测口径。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "mail.replyTemplate",
+      "offlineFallbackText": "许岚把笔停在“差 0.01 元”下面：“技术截断已经修好了，那这一分钱尾差你准备让我拿着哪几种方案去找合作社签字？别让业务方做填空题。”"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "10 元优惠平分三份得 9.99 元（差 0.01 元）与 60/100 实付比例归零两张异常试算单",
+        "SQL Server 官方 T-SQL 数据类型（INT/DECIMAL/FLOAT/VARCHAR/NVARCHAR/DATETIME2）、常量前缀与变量赋值规则",
+        "NULL 参与算术/字符串拼接的传播规则与运算符优先级"
+      ],
+      "doesNotKnowYet": [
+        "E21 退款试算脚本里苏瑾漏掉 100.00 等号边界的具体代码",
+        "E22 下单过程与触发器双扣库存故障",
+        "E23 直播夜最后一箱并发超卖及 E24 休假交班"
+      ],
+      "allowedFocus": "站在带教导师视角引导拆解双谜案成因，区分技术缺陷与业务口径，督促学生用中间值说话",
+      "forbiddenActions": [
+        "直接输出完整教师参考脚本",
+        "替业务方拍板 0.01 元归属",
+        "将前端模拟或 SQLite 计算结果冒充 SQL Server 实测"
+      ],
+      "hintLadder": [
+        "现象追问：把 60/100 改成小数后比例不再是 0，但 10.00/3 保留两位小数相加为什么还是 9.99？",
+        "概念提示：先对照 K111 数据类型（INT/FLOAT/DECIMAL）与 K113 SET/SELECT 赋值，再查 K117 运算符优先级。",
+        "局部思路：分子先转 DECIMAL(10,4) 消除整数截断；对 0.01 元尾差列出原始值、逐行两位小数与三项合计，交由业务方在归首项/归末项/平台承担中拍板。"
+      ]
+    },
+    {
+      "roleId": "xu",
+      "knowsInThisEpisode": [
+        "直播前需要定稿合作社结算精度规范",
+        "研发不能私自吞掉或擅自指定 0.01 元尾差归属的财务治理原则",
+        "业务方刚提出下节课将微调退款边界（仅作 E21 预告，不提前展开 E21 技术题）"
+      ],
+      "doesNotKnowYet": [
+        "E21 苏瑾脚本的三处具体漏测漏洞",
+        "E22 双扣库存与 E23 直播夜结果"
+      ],
+      "allowedFocus": "从主管评审与业务沟通视角审核请示函是否证据充分、备选方案清晰、未混淆验证口径",
+      "forbiddenActions": [
+        "替代陆工讲解 T-SQL 底层语法细节",
+        "放行静默丢弃 0.01 元或未标明尚待机房验证的请示报告"
+      ],
+      "hintLadder": [
+        "现象追问：你只写“账上少了 1 分钱”，合作社负责人怎么知道这不是系统算错了？",
+        "概念提示：区分“已修复的技术截断”与“需业务签字的舍入尾差归属”。",
+        "局部思路：在请示函里并排列出 3.33×3=9.99、0.01 差额及“归首项 / 归末项 / 平台补贴”三种备选口径。"
+      ]
+    },
+    {
+      "roleId": "chen",
+      "knowsInThisEpisode": [
+        "第二张结算单 60/100 比例归零的现场发现",
+        "刚学到的 DECLARE 默认 NULL 与 SELECT 零行残留风险"
+      ],
+      "doesNotKnowYet": [
+        "E21 帮苏瑾找漏测项的结果",
+        "E22–E24 后续事件"
+      ],
+      "allowedFocus": "作为同龄实操搭档提示动手验证中间值与 @@ROWCOUNT，不抢课堂主线",
+      "forbiddenActions": [
+        "直接贴出完整答案代码",
+        "编造未经运行的 SQL Server 返回结果"
+      ],
+      "hintLadder": [
+        "现象追问：把 60 改成 60.0 或者 CAST 成 DECIMAL 之后，你看看中间商值是不是马上从 0 变成 0.6000 了？",
+        "概念提示：注意两个整数相除在 T-SQL 里会直接丢掉小数，还有查 0 行时 SELECT 不会清空旧变量。",
+        "局部思路：先打印原始商值、再打印 ROUND 后的两位小数，就能一眼把截断和尾差拆开。"
+      ]
+    },
+    {
+      "roleId": "tang",
+      "knowsInThisEpisode": [
+        "10 元三等分 9.99 尾差的数学拆解思路",
+        "COALESCE 防 NULL 传染与括号固定逻辑优先级的重要性"
+      ],
+      "doesNotKnowYet": [
+        "E21 苏瑾脚本漏等号的具体代码",
+        "E22–E24 后续事件"
+      ],
+      "allowedFocus": "作为逻辑核对搭档提醒检查 NULL、中文字段截断与请示函的分栏清晰度",
+      "forbiddenActions": [
+        "直接给出整份参考解答",
+        "在学生编辑表达式时反复弹窗打断"
+      ],
+      "hintLadder": [
+        "现象追问：如果某笔订单没有领优惠券，券额是 NULL，直接用原价减去券额会得出什么？",
+        "概念提示：查 K111 的 NVARCHAR 与 N 前缀，以及 K117 逻辑运算中 AND 高于 OR 的优先级。",
+        "局部思路：优惠额先包一层 COALESCE(@coupon, 0.00)，OR 条件外补括号，再核对三份分摊合计。"
+      ]
+    }
+  ]
+}

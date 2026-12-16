@@ -1,0 +1,63 @@
+{
+  "episodeId": "E15",
+  "events": [
+    {
+      "eventId": "EVT_E15_TWO_REPORTS_ONE_NUMBER",
+      "title": "运营与县里双需求：许岚圈出“全部”二字与双口径分母确立",
+      "storyline": "value",
+      "firstAppearsIn": "E15",
+      "prerequisiteEvents": [
+        "EVT_E14_SEVEN_TABLES_SIGNED",
+        "EVT_E06_MISSING_COOP_DIFF"
+      ],
+      "triggerCondition": "在 E15 对比运营部门与县助农办两封来信，通过单表分组、多表内外连接与 NOT EXISTS 子查询分别核算 150.00 元（分母=2）与 100.00 元（分母=3）并输出零成交社 COOP_C 名单。",
+      "involvedRoles": [
+        "zhou",
+        "xu",
+        "tang",
+        "chen",
+        "lu"
+      ],
+      "businessImpact": "确立“统计口径先定分母与遗漏对象”的报表规范：运营效率看已成交 2 社均值 150 元，县助农办帮扶覆盖看全部签约 3 社均值 100 元并单列零成交社 COOP_C，避免一数两用导致未开单合作社在帮扶视野中隐身。",
+      "knowledgeIds": [
+        "K081",
+        "K082",
+        "K083",
+        "K084",
+        "K085",
+        "K086",
+        "K087",
+        "K088",
+        "K089",
+        "K090",
+        "K091",
+        "K092",
+        "K093",
+        "K094",
+        "K095",
+        "K096",
+        "K097",
+        "K098",
+        "K099"
+      ],
+      "followUpEpisodes": [
+        "E16",
+        "E17"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E15 拆清了运营（150元，分母2）与县里（100元，分母3 + 零成交名单）两套统计口径，并识破了 NULL 三值逻辑、WHERE/HAVING 顺序与 LEFT JOIN 退化陷阱。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "教师跳过 E05/E06/E14 直接进入 E15 时触发",
+        "injectedContext": "自动载入已定稿的七表 2026-10 试运行样本、三社签约清单与运营/县里两封来信，无需依赖前序课次记忆。",
+        "suppressJokesOrCallbacks": [
+          "跳过 E05 时不提“陆工抽屉里的三社签约名单”，统称为“现有三社签约清单”",
+          "跳过 E07 时绝不提及“押咖啡的等价性赌约”"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "episodeId": "E22",
+  "primaryWidget": {
+    "widgetId": "WDG_E22_PROC_TRIGGER_FLOW",
+    "widgetType": "seven_step_card_flow",
+    "title": "下单封装七步联调台：防双扣、OUTPUT 参数与多行 inserted 对账",
+    "description": "面向 E22《存储过程与触发器》（工单 T08B）的七步互动卡片流：循序推演双扣库存缺陷（40/60→36/54）、职责划界、usp_PlaceOrder OUTPUT 参数、多行订单 O2201 标量触发器漏扣反例（38/60 或 40/57）、inserted 集合修复三方对账（38/57 与 118+117=235 元）、DDL 封板触发器及 100 箱并发边界声明。",
+    "verificationLabel": "教学模拟",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "datasetSnapshot": {
+        "initialStock": {
+          "P1": 40,
+          "P2": 60
+        },
+        "orderId": "O2201",
+        "customerId": "C1",
+        "items": [
+          {
+            "productId": "P1",
+            "productName": "黔阳冰糖橙",
+            "coopId": "COOP_A",
+            "qty": 2,
+            "unitPrice": 59.0,
+            "lineTotal": 118.0
+          },
+          {
+            "productId": "P2",
+            "productName": "麻阳冰糖橙礼盒",
+            "coopId": "COOP_B",
+            "qty": 3,
+            "unitPrice": 39.0,
+            "lineTotal": 117.0
+          }
+        ],
+        "expectedOrderTotal": 235.0,
+        "expectedAfterStock": {
+          "P1": 38,
+          "P2": 57
+        },
+        "doubleDeductionStock": {
+          "P1": 36,
+          "P2": 54
+        }
+      },
+      "cards": [
+        {
+          "id": "CARD_E22_01",
+          "step": "① 业务问题 · 双扣告警",
+          "title": "买 2 箱 P1 和 3 箱 P2，为什么库存掉成了 36 和 54？",
+          "prompt": "初始库存 P1=40、P2=60。订单 O2201 仅购买 P1×2、P2×3，回查却显示 P1=36、P2=54。请先定位多扣的那一半库存来自哪里，并划清存储过程与触发器的职责边界。",
+          "optionsOrAction": [
+            "仅存储过程负责库存扣减，触发器负责结算审计流水（单一职责）",
+            "存储过程和触发器各扣一半库存",
+            "把所有下单校验与扣减全写进触发器，取消存储过程"
+          ],
+          "revealEvidence": "【证据对照】过程扣一次 + 触发器再扣一次 → P1: 40-2-2=36，P2: 60-3-3=54。确立单一职责后，库存扣减唯一归属 usp_PlaceOrder，触发器严禁再改 Product.Stock。",
+          "counterexample": "反例：存储过程与触发器同时执行 UPDATE dbo.Product SET Stock = Stock - Qty，导致账面库存虚减一倍。",
+          "businessTakeaway": "K130 / K134：存储过程擅长显式参数化业务封装，触发器擅长隐式事件审计联动，职责重叠必出双扣事故。"
+        },
+        {
+          "id": "CARD_E22_02",
+          "step": "② 学生预测 · OUTPUT 参数",
+          "title": "调用 usp_PlaceOrder 时，OUTPUT 关键字必须写在哪里？",
+          "prompt": "下单过程定义了 @ResultCode INT OUTPUT 与 @OrderAmount DECIMAL(10,2) OUTPUT。若调用时仅写 EXEC dbo.usp_PlaceOrder 'O2202','C1','P1',2,@Code,@Amt（漏写 OUTPUT），外部变量 @Code 会读到什么？",
+          "optionsOrAction": [
+            "仍为 NULL（未传回），必须定义与 EXEC 调用两处均标明 OUTPUT",
+            "自动拿到过程内赋的值，EXEC 里可省略 OUTPUT",
+            "SQL Server 会直接报编译语法错误"
+          ],
+          "revealEvidence": "【T-SQL 语法规则】在 SQL Server 中，调用带输出参数的存储过程若省略 OUTPUT 关键字，语句不会报语法错，但参数退化为单向输入传值，调用方变量保持原值（通常为 NULL）。",
+          "counterexample": "反例：漏写 EXEC ... @Code OUTPUT 导致上层业务误判下单失败或拿到空金额。",
+          "businessTakeaway": "K131 / K132 / K133：双向标明 OUTPUT 并搭配 CREATE OR ALTER PROCEDURE 维护脚本可重复部署。"
+        },
+        {
+          "id": "CARD_E22_03",
+          "step": "③ 操作验证 · 单行与多行对比",
+          "title": "预测 AP-11：一条 INSERT 写入两行明细，SQL Server 触发器跑几次？",
+          "prompt": "针对订单 O2201 用单条语句 INSERT INTO dbo.OrderItem VALUES ('O2201','P1',2,59.00),('O2201','P2',3,39.00)。若触发器误写成 SELECT @pid = ProductID, @qty = Quantity FROM inserted，运行结果会怎样？",
+          "optionsOrAction": [
+            "触发器仅执行 1 次，标量变量被覆盖只处理其中 1 行（38/60 或 40/57），漏掉另一件商品与合作社",
+            "触发器自动循环执行 2 次，两行都能正确扣完成 38/57",
+            "数据库拒绝执行多行 INSERT 语句"
+          ],
+          "revealEvidence": "【核心机理】SQL Server 的 DML 触发器是语句级（FOR EACH STATEMENT），一次批量 INSERT 只触发 1 次，inserted 表同时包含 2 行记录；标量赋值会丢失另一行，造成库存 38/60 或 40/57 及 SettlementLog 漏社！",
+          "counterexample": "严禁用 SQLite 的 FOR EACH ROW（NEW/OLD）行为冒充 SQL Server 语句级触发器语义。",
+          "businessTakeaway": "K135 / K137：编写 SQL Server 触发器必须时刻假设 inserted/deleted 含 0 行、1 行或 N 行，永远用集合思维编写。"
+        },
+        {
+          "id": "CARD_E22_04",
+          "step": "④ 观察结果 · 三方对账闭合",
+          "title": "基于 inserted 集合聚合重构触发器并核对 O2201 三本账",
+          "prompt": "使用 FROM inserted i JOIN dbo.Product p ON p.ProductID = i.ProductID GROUP BY i.OrderID, p.CoopID 写入 SettlementLog，核对三张表数字是否严丝合缝。",
+          "optionsOrAction": "点击核对 O2201 三方对账数值（库存、订单明细、结算日志）",
+          "revealEvidence": "【沙盒实算核验闭合】Product：P1=40-2=38、P2=60-3=57；OrderItem：2×59.00=118.00 + 3×39.00=117.00 = 235.00 元；SettlementLog：COOP_A=118.00、COOP_B=117.00，合计 235.00 元，零双扣、零漏社！",
+          "counterexample": "若未按 (OrderID, CoopID) 分组，同一合作社两款商品插入同订单时会触碰 SettlementLog 唯一约束 UQ_SettlementLog_OrderCoopType。",
+          "businessTakeaway": "K137 / K138：集合聚合同时解决了多行漏处理与同社多品汇总两大工程隐患。"
+        },
+        {
+          "id": "CARD_E22_05",
+          "step": "⑤ 对照反例 · 封板 DDL 防护",
+          "title": "直播封板窗口如何用 DDL 触发器挡住误删表？",
+          "prompt": "研发封板期间防止误执行 DROP TABLE dbo.Orders，应创建哪种作用域的触发器？演练结束后如何正确卸载？",
+          "optionsOrAction": [
+            "CREATE TRIGGER ... ON DATABASE FOR DROP_TABLE, ALTER_TABLE；卸载必须写 DROP TRIGGER 名称 ON DATABASE",
+            "CREATE TRIGGER ... ON dbo.Orders AFTER DELETE；卸载写 DROP TRIGGER 名称",
+            "给表加一个 CHECK 约束即可拦截 DROP TABLE"
+          ],
+          "revealEvidence": "【DDL 触发器核验】DML 触发器仅管表内数据行增删改；防止删表/改结构需使用库级 DDL 触发器（ON DATABASE），在触发体内通过 EVENTDATA() 记录并执行 ROLLBACK 拦截；清理时必须显式带 ON DATABASE。",
+          "counterexample": "反例：卸载 DDL 触发器时遗漏 ON DATABASE，SQL Server 报错找不到对象，导致后续建表实验持续被拦截。",
+          "businessTakeaway": "K136：分清表级 DML 触发器与库级 DDL 触发器的作用域及生命周期管理。"
+        },
+        {
+          "id": "CARD_E22_06",
+          "step": "⑥ 原因分析 · 审视 100 箱测试单",
+          "title": "苏瑾测试单右上角“起始库存 100 箱”掩盖了什么风险？",
+          "prompt": "双窗口在起始库存 100 箱条件下同时各买 1 箱，最终库存 98 箱、两单全过。请问这份绿色测试单能否证明“只剩最后 1 箱时双窗口同时下单也不会超卖”？",
+          "optionsOrAction": [
+            "不能！100 箱充足时两单都合法，完全没有触碰到“1 箱争抢”的并发边界，必须单独列为未测风险或提前在彩排测 1 箱",
+            "可以，既然双窗口同时跑过一次没报错，任何库存下都一定安全",
+            "只要加上 CHECK (Stock >= 0)，不需要再测并发"
+          ],
+          "revealEvidence": "【边界剖析】100 箱减 1 再减 1 得 98 箱，无法暴露“先读后改丢失修改”导致最后 1 箱卖出 2 单的竞态窗口。若本班此刻即主动提出 1 箱并发隐患，登记 E22_EARLY_CONCURRENCY_FOUND 供 E23 彩排路线承接！",
+          "counterexample": "反例：拿宽松测试数据（起始 100 箱）代替极端边界数据（起始 1 箱）签发上线通行证。",
+          "businessTakeaway": "K138 / R22：测试结论的适用范围永远受限于测试样本的边界条件。"
+        },
+        {
+          "id": "CARD_E22_07",
+          "step": "⑦ 业务解释 · 边界声明与交接",
+          "title": "向许岚分栏提交 T08B 验收报告与下课交接清单",
+          "prompt": "整理交付物：明确标出已验证路径（单行、多行 O2201、防双扣、DDL 防护）、尚未实测的机房 SQL Server 项以及待验证的低库存并发边界。",
+          "optionsOrAction": "确认已区分“静态语法核对 / 沙盒实算 / 教学模拟 / 尚待机房验证”四类口径并提交交接单",
+          "revealEvidence": "【T08B 交付闭环】存储过程 usp_PlaceOrder、集合触发器 trg_OrderItem_AuditSettlement、多行对账 38/57 与 235.00 元以及并发待测边界清单均已齐备，无缝衔接 E23 直播夜高并发大考。",
+          "counterexample": "避免只写“全部通过”而不注明测试起点与未测路径。",
+          "businessTakeaway": "专业研发的价值不仅在于把代码写通，更在于清楚说清“我们证明了什么”和“还有什么没证明”。"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "stepId": "STEP_E22_01",
+        "title": "定位双扣缺陷并划清职责",
+        "prompt": "对比 40/60 误扣至 36/54 的异常现场，确定库存扣减唯一归属存储过程。",
+        "expectedOutcome": "消除触发器中的重复扣减语句"
+      },
+      {
+        "stepId": "STEP_E22_02",
+        "title": "封装带 OUTPUT 参数的 usp_PlaceOrder",
+        "prompt": "核对定义与 EXEC 调用双向 OUTPUT 声明与缺货返回码。",
+        "expectedOutcome": "过程可正确返回状态码且支持 CREATE OR ALTER 维护"
+      },
+      {
+        "stepId": "STEP_E22_03",
+        "title": "用 O2201 多行订单攻破标量触发器并三方对账",
+        "prompt": "对比标量漏扣（38/60 或 40/57）与集合聚合（38/57、COOP_A=118、COOP_B=117、合计 235）。",
+        "expectedOutcome": "掌握 SQL Server 语句级 inserted 集合处理"
+      },
+      {
+        "stepId": "STEP_E22_04",
+        "title": "部署封板 DDL 触发器并填报 100 箱并发边界声明",
+        "prompt": "核对 ON DATABASE 语法与清理命令，诚实登记 1 箱并发待测边界（或提前拦截移交 E23）。",
+        "expectedOutcome": "完成 T08B 交付并衔接 E23 R22 路线"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VR_E22_01",
+        "description": "多行订单 O2201 正确单次扣减结果：P1=38、P2=57、订单总额=235.00",
+        "checkType": "arithmetic_assert",
+        "expected": {
+          "P1": 38,
+          "P2": 57,
+          "orderTotal": 235.0
+        }
+      },
+      {
+        "ruleId": "VR_E22_02",
+        "description": "双扣反例数值闭合：P1=36、P2=54",
+        "checkType": "arithmetic_assert",
+        "expected": {
+          "P1": 36,
+          "P2": 54
+        }
+      },
+      {
+        "ruleId": "VR_E22_03",
+        "description": "分社结算日志汇总严格闭合：COOP_A=118.00、COOP_B=117.00、sum=235.00",
+        "checkType": "arithmetic_assert",
+        "expected": {
+          "COOP_A": 118.0,
+          "COOP_B": 117.0,
+          "sum": 235.0
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E22_01",
+        "title": "存储过程与触发器双重扣减库存",
+        "wrongAssumption": "过程里扣库存保业务，触发器里再扣一次做“双保险”。",
+        "observedFailure": "订单 O2201 仅买 P1×2、P2×3，库存却从 40/60 跌至 36/54，虚减一倍。",
+        "rootCause": "违反单一职责原则，显式过程与隐式触发器对同一列 Stock 重复做减法。"
+      },
+      {
+        "id": "CE_E22_02",
+        "title": "触发器假设 inserted 只有一行（标量变量漏行）",
+        "wrongAssumption": "每插入一条订单明细，触发器就会自动循环执行一次，直接用标量变量接 inserted 就行。",
+        "observedFailure": "一条语句插入 O2201 两行明细后，库存变成 38/60 或 40/57，另一家合作社的结算流水彻底丢失。",
+        "rootCause": "SQL Server 的 DML 触发器是语句级而非行级，单次触发中 inserted 表包含多行，标量赋值只保留其中一行。"
+      },
+      {
+        "id": "CE_E22_03",
+        "title": "用 100 箱测试通过外推 1 箱高并发安全",
+        "wrongAssumption": "起始库存 100 箱时两窗口同时下单均成功，说明下单封装已具备完整高并发抗超卖能力。",
+        "observedFailure": "100 箱减 2 余 98 箱根本未触发库存争抢边界，把真正的并发竞态隐患遗留到了直播抢购最后一箱。",
+        "rootCause": "测试用例未覆盖临界库存边界（Stock = 1），测试结论超出了测试输入所能证明的范围。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "在独立练习库 XiangNong_Stage5_E22Lab 中卸载冲突触发器（含 DDL 触发器需带 ON DATABASE），重新执行 lab/01-初始化七表下单起点.sql 将库存复位为 P1=40、P2=60。",
+      "verificationAfterRecovery": "重跑多行订单 O2201 验证：确认 P1=38、P2=57、OrderItem 共 2 行、SettlementLog 共 2 行（COOP_A=118.00、COOP_B=117.00，合计 235.00 元）。"
+    }
+  },
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

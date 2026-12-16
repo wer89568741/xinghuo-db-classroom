@@ -1,0 +1,605 @@
+{
+  "meta": {
+    "datasetVersion": "1.0.0",
+    "updatedAt": "2026-12-15",
+    "owner": "a-db-architect",
+    "privacyDeclaration": "全部数据均为课程合成教学样例。手机号统一使用 00000000001–00000000009 占位号，座机号统一使用 0745-0000001 等虚拟号，姓名使用虚构化名，不含任何真实学生、客户、成绩、密钥或真实订单。",
+    "relatedSchema": "schema-evolution.json"
+  },
+  "stage1_e01_e05": {
+    "e01_paper_slips": {
+      "description": "第 1 次课桥头合作社接单纸条与仓库发货登记对照，证明纸面数量差异不能直接作为补发依据。",
+      "coopSlip": {
+        "source": "桥头合作社手写接单条",
+        "customerText": "陈老师",
+        "productName": "黔阳冰糖橙",
+        "recordedBoxes": 5,
+        "missingFields": ["订单编号", "顾客唯一编号", "收货地址", "成交单价", "预计发货批次数"]
+      },
+      "warehouseSlip": {
+        "source": "仓库发货登记本",
+        "customerText": "陈老师",
+        "productName": "黔阳冰糖橙",
+        "shippedBoxes": 3,
+        "remark": "本车已发完",
+        "missingFields": ["对应订单编号", "顾客唯一编号", "是否还有第二批待发", "收货人签收凭证"]
+      },
+      "expectedAnalysis": {
+        "apparentGapBoxes": 2,
+        "canReshipImmediately": false,
+        "threeQuestionsForXu": [
+          "这 5 箱是否归属同一位陈老师、同一张订单编号？",
+          "仓库备注“本车已发完”是指整单发完还是仅首车发出 3 箱、另有 2 箱在下一批？",
+          "收货人实际签收了几箱，是否存在未回传的签收单或拆单记录？"
+        ]
+      }
+    },
+    "e02_excel_conflicts": {
+      "description": "第 2 次课老周发来的三份“最终版”Excel 台账，演示多人同时编辑同一文件引发的丢失更新与同名歧义。",
+      "baseVersion": {
+        "file": "湘农台账_最终版_v1_0900.xlsx",
+        "rows": [
+          { "rowNo": 1, "customerName": "陈老师", "address": "麓山路 10 号", "productName": "黔阳冰糖橙", "boxes": 5, "unitPrice": 59, "status": "待发货" },
+          { "rowNo": 2, "customerName": "陈老师", "address": "芙蓉路 28 号", "productName": "黔阳冰糖橙", "boxes": 3, "unitPrice": 59, "status": "已发货" }
+        ]
+      },
+      "coopEditedVersion": {
+        "file": "湘农台账_最终版_合作社改地址_0920.xlsx",
+        "editor": "合作社文员",
+        "change": "将第 1 行地址由“麓山路 10 号”改为“麓山路 18 号”（仍保留旧数量 5 箱）",
+        "rows": [
+          { "rowNo": 1, "customerName": "陈老师", "address": "麓山路 18 号", "productName": "黔阳冰糖橙", "boxes": 5, "unitPrice": 59, "status": "待发货" },
+          { "rowNo": 2, "customerName": "陈老师", "address": "芙蓉路 28 号", "productName": "黔阳冰糖橙", "boxes": 3, "unitPrice": 59, "status": "已发货" }
+        ]
+      },
+      "warehouseEditedVersion": {
+        "file": "湘农台账_最终版_仓库改数量_0935.xlsx",
+        "editor": "仓库管理员",
+        "change": "基于 09:00 旧副本将第 1 行数量改为 4 箱并标“待复核”，覆盖保存后直接丢失合作社 09:20 的地址修改",
+        "rows": [
+          { "rowNo": 1, "customerName": "陈老师", "address": "麓山路 10 号", "productName": "黔阳冰糖橙", "boxes": 4, "unitPrice": 59, "status": "待复核" },
+          { "rowNo": 2, "customerName": "陈老师", "address": "芙蓉路 28 号", "productName": "黔阳冰糖橙", "boxes": 3, "unitPrice": 59, "status": "已发货" }
+        ]
+      },
+      "expectedFindings": {
+        "versionCount": 3,
+        "lostUpdateField": "address",
+        "lostUpdateValue": "麓山路 18 号",
+        "overwrittenByField": "boxes",
+        "homonymCustomerName": "陈老师",
+        "distinctCustomersCount": 2,
+        "totalBoxesInBase": 8
+      }
+    },
+    "e03_e04_entities_and_mixed_order": {
+      "description": "第 3–4 次课实体拆分与混合订单样例：区分两位同名陈老师、冻结历史成交单价、展示一单多品与多批发货扩展边界。",
+      "customers": [
+        { "CustomerID": "C101", "Name": "陈老师", "Address": "麓山路 18 号", "Phone": "00000000001" },
+        { "CustomerID": "C102", "Name": "陈老师", "Address": "芙蓉路 28 号", "Phone": "00000000002" }
+      ],
+      "products": [
+        { "ProductID": "P1", "ProductName": "黔阳冰糖橙", "CoopID": "COOP_A", "CurrentPrice": 59 },
+        { "ProductID": "P2", "ProductName": "湘西猕猴桃", "CoopID": "COOP_B", "CurrentPrice": 39 }
+      ],
+      "mixedOrderExample": {
+        "OrderID": "O0401",
+        "CustomerID": "C101",
+        "OrderTime": "2026-09-10T14:00:00",
+        "items": [
+          { "ProductID": "P1", "Quantity": 5, "UnitPrice": 55, "note": "昨日活动价 55 元，今日商品现价已调至 59 元" },
+          { "ProductID": "P2", "Quantity": 2, "UnitPrice": 39, "note": "同单包含两家合作社商品" }
+        ],
+        "expectedHistoricalAmount": 353,
+        "wrongCurrentPriceAmount": 373
+      },
+      "multiBatchShipmentExtension": {
+        "OrderID": "O0401",
+        "ProductID": "P1",
+        "orderedBoxes": 5,
+        "batches": [
+          { "ShipmentID": "SH01", "BatchNo": 1, "ShippedQty": 3, "Status": "已签收" },
+          { "ShipmentID": "SH02", "BatchNo": 2, "ShippedQty": 2, "Status": "待发运" }
+        ],
+        "note": "多批发货属于核心七表之外的扩展记录，用于解释仓库“本车已发完”不等于整单发完。"
+      }
+    },
+    "e05_signed_coops_vs_legacy_report": {
+      "description": "第 5 次课抽屉里的三家签约合作社名单与旧运营表仅两家的伏笔对比。",
+      "signedCooperatives": [
+        { "CoopID": "COOP_A", "CoopName": "黔阳柑橘合作社", "County": "洪江市" },
+        { "CoopID": "COOP_B", "CoopName": "湘西农品合作社", "County": "永顺县" },
+        { "CoopID": "COOP_C", "CoopName": "安化茶业合作社", "County": "安化县" }
+      ],
+      "legacyReportCoopIds": ["COOP_A", "COOP_B"],
+      "missingCoopIds": ["COOP_C"]
+    }
+  },
+  "stage2_e06_e07": {
+    "description": "第 6–7 次课关系代数与关系演算教学样本集，含 3 家合作社、在售/下架商品与含取消单的订单。",
+    "cooperatives": [
+      { "CoopID": "COOP_A", "CoopName": "黔阳柑橘合作社", "County": "洪江市" },
+      { "CoopID": "COOP_B", "CoopName": "湘西农品合作社", "County": "永顺县" },
+      { "CoopID": "COOP_C", "CoopName": "安化茶业合作社", "County": "安化县" }
+    ],
+    "products": [
+      { "ProductID": "P1", "ProductName": "黔阳冰糖橙", "CoopID": "COOP_A", "OnSale": 1, "Price": 59 },
+      { "ProductID": "P5", "ProductName": "黔阳晚熟脐橙", "CoopID": "COOP_A", "OnSale": 0, "Price": 62 },
+      { "ProductID": "P2", "ProductName": "湘西猕猴桃", "CoopID": "COOP_B", "OnSale": 1, "Price": 39 },
+      { "ProductID": "P3", "ProductName": "安化黑茶", "CoopID": "COOP_C", "OnSale": 1, "Price": 88 }
+    ],
+    "sampleOrders": [
+      { "OrderID": "S01", "CoopID": "COOP_A", "Amount": 100, "Status": "已支付" },
+      { "OrderID": "S02", "CoopID": "COOP_B", "Amount": 200, "Status": "已支付" },
+      { "OrderID": "S03", "CoopID": "COOP_C", "Amount": 60, "Status": "已取消" }
+    ],
+    "expectedAlgebraResults": {
+      "hongjiangOnSaleProducts": ["P1"],
+      "allSignedCoopIds": ["COOP_A", "COOP_B", "COOP_C"],
+      "paidCoopIds": ["COOP_A", "COOP_B"],
+      "zeroPaidCoopIds": ["COOP_C"],
+      "neverOrderedCoopIds": [],
+      "equivalenceDisproved": true
+    }
+  },
+  "stage3_e08_e10": {
+    "e08_env_checklist": {
+      "systemDatabases": ["master", "model", "msdb", "tempdb"],
+      "checkItems": ["服务器/实例名", "SQL Server 版本", "当前活动数据库名", "对象默认架构 dbo", "沙盒与机房环境区分"]
+    },
+    "e09_e10_three_table_pilot": {
+      "version": "db-e09.1",
+      "description": "第 9–10 次课严格三表试运行基线，与 src/lesson/engine.ts 及 src/demo/lab.ts 完全一致。",
+      "initialTables": {
+        "Product": [
+          { "ProductID": "P1", "ProductName": "黔阳冰糖橙", "Stock": 5 }
+        ],
+        "Customer": [
+          { "CustomerID": "C1" },
+          { "CustomerID": "C2" }
+        ],
+        "Orders": [
+          { "OrderID": 1, "CustomerID": "C1" },
+          { "OrderID": 2, "CustomerID": "C2" },
+          { "OrderID": 3, "CustomerID": "C1" },
+          { "OrderID": 4, "CustomerID": "C2" }
+        ]
+      },
+      "e09Trials": [
+        {
+          "trialId": "negative",
+          "kind": "stock",
+          "input": -5,
+          "sql": "UPDATE Product SET Stock = -5 WHERE ProductID = 'P1';",
+          "plainExpected": { "status": "ok", "affected": 1, "p1Stock": -5, "mallAbnormal": true },
+          "guardedExpected": { "status": "error", "errorContains": "CHECK", "p1Stock": 5, "mallAbnormal": false }
+        },
+        {
+          "trialId": "zero",
+          "kind": "stock",
+          "input": 0,
+          "sql": "UPDATE Product SET Stock = 0 WHERE ProductID = 'P1';",
+          "plainExpected": { "status": "ok", "affected": 1, "p1Stock": 0 },
+          "guardedExpected": { "status": "ok", "affected": 1, "p1Stock": 0 }
+        },
+        {
+          "trialId": "restock",
+          "kind": "stock",
+          "input": 8,
+          "sql": "UPDATE Product SET Stock = 8 WHERE ProductID = 'P1';",
+          "plainExpected": { "status": "ok", "affected": 1, "p1Stock": 8 },
+          "guardedExpected": { "status": "ok", "affected": 1, "p1Stock": 8 }
+        },
+        {
+          "trialId": "unknown",
+          "kind": "order",
+          "input": "C999",
+          "sql": "INSERT INTO Orders (OrderID, CustomerID) VALUES (5, 'C999');",
+          "plainExpected": { "status": "ok", "affected": 1, "ordersCount": 5, "order5Customer": "C999", "orphanCount": 1 },
+          "guardedExpected": { "status": "error", "errorContains": "FOREIGN KEY", "ordersCount": 4, "order5Customer": null, "orphanCount": 0 }
+        },
+        {
+          "trialId": "known",
+          "kind": "order",
+          "input": "C1",
+          "sql": "INSERT INTO Orders (OrderID, CustomerID) VALUES (5, 'C1');",
+          "plainExpected": { "status": "ok", "affected": 1, "ordersCount": 5, "order5Customer": "C1", "orphanCount": 0 },
+          "guardedExpected": { "status": "ok", "affected": 1, "ordersCount": 5, "order5Customer": "C1", "orphanCount": 0 }
+        }
+      ],
+      "e10AlterAndReplay": {
+        "addedColumn": "Origin",
+        "filledValue": "黔阳",
+        "expectedRowCountsAfterFirstRun": { "Product": 1, "Customer": 2, "Orders": 4 },
+        "expectedRowCountsAfterIdempotentRerun": { "Product": 1, "Customer": 2, "Orders": 4 },
+        "expectedP1Stock": 5,
+        "expectedP1Origin": "黔阳",
+        "personalOrderItemMigrationTests": [
+          { "case": "valid", "OrderID": 1, "ProductID": "P1", "Quantity": 2, "expectedStatus": "ok" },
+          { "case": "zero_qty", "OrderID": 2, "ProductID": "P1", "Quantity": 0, "expectedStatus": "error", "reason": "CHECK (Quantity > 0)" },
+          { "case": "missing_product", "OrderID": 2, "ProductID": "P999", "Quantity": 1, "expectedStatus": "error", "reason": "FOREIGN KEY ProductID" }
+        ]
+      }
+    }
+  },
+  "stage4_e11_e14": {
+    "e11_raw_wide_table": {
+      "description": "第 11 次课原始宽表 RawOrderSheet：COOP_A 出现 8 行且含 3 个冲突电话号码，精确复现更新/插入/删除异常。",
+      "rows": [
+        { "OrderID": "O1101", "ProductID": "P1", "OrderTime": "2026-10-01", "CustomerID": "C1", "CustomerName": "张三", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "黔阳柑橘合作社", "CoopPhone": "0745-0000001", "Quantity": 2, "UnitPrice": 59 },
+        { "OrderID": "O1102", "ProductID": "P1", "OrderTime": "2026-10-02", "CustomerID": "C2", "CustomerName": "李四", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "黔阳柑橘合作社", "CoopPhone": "0745-0000001", "Quantity": 1, "UnitPrice": 59 },
+        { "OrderID": "O1103", "ProductID": "P1", "OrderTime": "2026-10-03", "CustomerID": "C3", "CustomerName": "王五", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "黔阳柑橘合作社", "CoopPhone": "0745-0000002", "Quantity": 3, "UnitPrice": 59 },
+        { "OrderID": "O1104", "ProductID": "P1", "OrderTime": "2026-10-04", "CustomerID": "C1", "CustomerName": "张三", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "黔阳柑橘合作社", "CoopPhone": "0745-0000002", "Quantity": 1, "UnitPrice": 59 },
+        { "OrderID": "O1105", "ProductID": "P1", "OrderTime": "2026-10-05", "CustomerID": "C2", "CustomerName": "李四", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "黔阳柑橘合作社", "CoopPhone": "0745-0000003", "Quantity": 2, "UnitPrice": 59 },
+        { "OrderID": "O1106", "ProductID": "P1", "OrderTime": "2026-10-06", "CustomerID": "C3", "CustomerName": "王五", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "黔阳柑橘合作社", "CoopPhone": "0745-0000003", "Quantity": 1, "UnitPrice": 59 },
+        { "OrderID": "O1107", "ProductID": "P1", "OrderTime": "2026-10-07", "CustomerID": "C1", "CustomerName": "张三", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "黔阳柑橘合作社", "CoopPhone": "0745-0000001", "Quantity": 4, "UnitPrice": 55 },
+        { "OrderID": "O1108", "ProductID": "P1", "OrderTime": "2026-10-08", "CustomerID": "C2", "CustomerName": "李四", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "黔阳柑橘合作社", "CoopPhone": "0745-0000002", "Quantity": 2, "UnitPrice": 55 },
+        { "OrderID": "O1109", "ProductID": "P2", "OrderTime": "2026-10-09", "CustomerID": "C3", "CustomerName": "王五", "ProductName": "湘西猕猴桃", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_B", "CoopName": "湘西农品合作社", "CoopPhone": "0743-0000001", "Quantity": 2, "UnitPrice": 39 },
+        { "OrderID": "O1110", "ProductID": "P3", "OrderTime": "2026-10-10", "CustomerID": "C1", "CustomerName": "张三", "ProductName": "安化黑茶", "CategoryID": "TE", "CategoryName": "茶叶", "CoopID": "COOP_C", "CoopName": "安化茶业合作社", "CoopPhone": "0737-0000001", "Quantity": 1, "UnitPrice": 88 }
+      ],
+      "expectedAnomalyMetrics": {
+        "totalRows": 10,
+        "coopARowCount": 8,
+        "coopADistinctPhones": 3,
+        "coopCRowCount": 1
+      }
+    },
+    "e12_isolated_price_sandbox": {
+      "version": "db-e12.1",
+      "description": "第 12 次课独立改价副本，与 src/lesson/workshop.ts 完全一致。",
+      "initialProducts": [
+        { "ProductID": "P1", "ProductName": "黔阳冰糖橙", "Price": 2 },
+        { "ProductID": "P2", "ProductName": "湘西猕猴桃", "Price": 3 },
+        { "ProductID": "P3", "ProductName": "炎陵黄桃", "Price": 4 }
+      ],
+      "mistakeRun": {
+        "sql": "UPDATE Product SET Price = 1;",
+        "affected": 3,
+        "beforePrices": [2, 3, 4],
+        "afterPrices": [1, 1, 1]
+      },
+      "previewRun": {
+        "sql": "SELECT ProductID, Price FROM Product WHERE ProductID = 'P1';",
+        "rows": [["P1", 2]]
+      },
+      "fixedRun": {
+        "sql": "UPDATE Product SET Price = 1 WHERE ProductID = 'P1';",
+        "affected": 1,
+        "beforePrices": [2, 3, 4],
+        "afterPrices": [1, 3, 4]
+      }
+    },
+    "e13_e14_seven_table_normalization": {
+      "description": "第 13–14 次课规范化定稿七表初始化样例与无损回连校验基准。",
+      "Cooperative": [
+        { "CoopID": "COOP_A", "CoopName": "黔阳柑橘合作社", "County": "洪江市", "ContactPhone": "0745-0000003" },
+        { "CoopID": "COOP_B", "CoopName": "湘西农品合作社", "County": "永顺县", "ContactPhone": "0743-0000001" },
+        { "CoopID": "COOP_C", "CoopName": "安化茶业合作社", "County": "安化县", "ContactPhone": "0737-0000001" }
+      ],
+      "Category": [
+        { "CategoryID": "FR", "CategoryName": "鲜果" },
+        { "CategoryID": "TE", "CategoryName": "茶叶" },
+        { "CategoryID": "ME", "CategoryName": "生鲜肉品" }
+      ],
+      "Product": [
+        { "ProductID": "P1", "ProductName": "黔阳冰糖橙", "CoopID": "COOP_A", "CategoryID": "FR", "Origin": "黔阳", "Price": 59.0, "Stock": 40 },
+        { "ProductID": "P2", "ProductName": "湘西猕猴桃", "CoopID": "COOP_B", "CategoryID": "FR", "Origin": "永顺", "Price": 39.0, "Stock": 60 },
+        { "ProductID": "P3", "ProductName": "安化黑茶", "CoopID": "COOP_C", "CategoryID": "TE", "Origin": "安化", "Price": 88.0, "Stock": 20 },
+        { "ProductID": "P4", "ProductName": "宁乡花猪肉", "CoopID": "COOP_B", "CategoryID": "ME", "Origin": "宁乡", "Price": 68.0, "Stock": 35 }
+      ],
+      "Customer": [
+        { "CustomerID": "C1", "Name": "张三", "Phone": "00000000001", "Address": "样例路 1 号", "City": "长沙市" },
+        { "CustomerID": "C2", "Name": "李四", "Phone": "00000000002", "Address": "样例路 2 号", "City": "株洲市" },
+        { "CustomerID": "C3", "Name": "王五", "Phone": "00000000003", "Address": "样例路 3 号", "City": "湘潭市" }
+      ],
+      "Orders": [
+        { "OrderID": "O1401", "CustomerID": "C1", "OrderTime": "2026-10-08T10:00:00", "Status": "已支付" },
+        { "OrderID": "O1402", "CustomerID": "C2", "OrderTime": "2026-10-09T11:30:00", "Status": "已支付" }
+      ],
+      "OrderItem": [
+        { "OrderID": "O1401", "ProductID": "P1", "Quantity": 2, "UnitPrice": 55.0 },
+        { "OrderID": "O1401", "ProductID": "P2", "Quantity": 1, "UnitPrice": 39.0 },
+        { "OrderID": "O1402", "ProductID": "P3", "Quantity": 1, "UnitPrice": 88.0 }
+      ],
+      "SettlementLog": [
+        { "LogID": 1, "OrderID": "O1401", "CoopID": "COOP_A", "LogType": "成交", "Amount": 110.0, "LoggedAt": "2026-10-08T10:00:00" },
+        { "LogID": 2, "OrderID": "O1401", "CoopID": "COOP_B", "LogType": "成交", "Amount": 39.0, "LoggedAt": "2026-10-08T10:00:00" },
+        { "LogID": 3, "OrderID": "O1402", "CoopID": "COOP_C", "LogType": "成交", "Amount": 88.0, "LoggedAt": "2026-10-09T11:30:00" }
+      ],
+      "losslessJoinCheck": {
+        "orderId": "O1401",
+        "expectedItemRows": 2,
+        "expectedHistoricalOrderTotal": 149.0,
+        "wrongCurrentPriceTotal": 157.0,
+        "settlementLogSumForO1401": 149.0
+      }
+    }
+  },
+  "stage5_e15_e23": {
+    "e15_e17_monthly_report": {
+      "version": "db-e17.1",
+      "reportMonth": "2026-10",
+      "periodBoundary": "[2026-10-01, 2026-11-01)",
+      "description": "第 15–17 次课合作社月报与口径闭环数据集，与 src/lesson/workshop.ts 与 src/lesson/work-engine.ts 完全对齐。",
+      "primaryDataset": {
+        "coops": ["A", "B", "C"],
+        "coopCanonicalMap": { "A": "COOP_A", "B": "COOP_B", "C": "COOP_C" },
+        "orders": [
+          { "OrderID": 1, "CoopID": "A", "OrderDate": "2026-10-05", "Amount": 100, "Status": "已支付" },
+          { "OrderID": 2, "CoopID": "B", "OrderDate": "2026-10-12", "Amount": 200, "Status": "已支付" },
+          { "OrderID": 3, "CoopID": "C", "OrderDate": "2026-10-19", "Amount": 60, "Status": "已取消" }
+        ],
+        "expectedBuggyWhereResult": [
+          { "CoopID": "A", "Total": 100 },
+          { "CoopID": "B", "Total": 200 }
+        ],
+        "expectedFixedResult": [
+          { "CoopID": "A", "Total": 100 },
+          { "CoopID": "B", "Total": 200 },
+          { "CoopID": "C", "Total": 0 }
+        ],
+        "expectedMetrics": {
+          "totalPaidAmount": 300,
+          "soldCoopCount": 2,
+          "allSignedCoopCount": 3,
+          "soldCoopAverage": 150,
+          "allSignedCoopAverage": 100,
+          "zeroPaidCoops": ["C"],
+          "zeroPaidCoopCount": 1
+        }
+      },
+      "alternateCrossCheckDataset": {
+        "purpose": "防硬编码交叉核对样本：同一报告月内改变成交方（A 有两笔等额成交与一笔取消，B 连取消单都没有，C 成交 207）。",
+        "orders": [
+          { "OrderID": 1, "CoopID": "A", "OrderDate": "2026-10-01", "Amount": 61, "Status": "已支付" },
+          { "OrderID": 2, "CoopID": "A", "OrderDate": "2026-10-08", "Amount": 61, "Status": "已支付" },
+          { "OrderID": 3, "CoopID": "A", "OrderDate": "2026-10-15", "Amount": 40, "Status": "已取消" },
+          { "OrderID": 4, "CoopID": "C", "OrderDate": "2026-10-31", "Amount": 207, "Status": "已支付" }
+        ],
+        "expectedFixedResult": [
+          { "CoopID": "A", "Total": 122 },
+          { "CoopID": "B", "Total": 0 },
+          { "CoopID": "C", "Total": 207 }
+        ],
+        "expectedMetrics": {
+          "totalPaidAmount": 329,
+          "soldCoopCount": 2,
+          "allSignedCoopCount": 3,
+          "soldCoopAverage": 164.5,
+          "zeroPaidCoops": ["B"]
+        }
+      }
+    },
+    "e18_views_and_indexes": {
+      "description": "第 18 次课运营月报视图与索引对比口径基准。",
+      "viewName": "vw_CoopMonthlySales",
+      "expectedRowCount": 3,
+      "indexComparisonNote": "小样本仅用于验证建索引前后返回结果集完全一致；真实逻辑读（SET STATISTICS IO ON）与执行计划收益须在机房 SQL Server 大样本下实测，禁止用 SQLite 冒充。"
+    },
+    "e19_cross_coop_refund": {
+      "description": "第 19 次课跨两家合作社的订单与单品退货样本，供游标与集合查询逐社对账。",
+      "order": {
+        "OrderID": "O1901",
+        "CustomerID": "C2",
+        "OrderTime": "2026-11-05T15:00:00",
+        "items": [
+          { "ProductID": "P1", "CoopID": "COOP_A", "Quantity": 2, "UnitPrice": 59.0, "LineAmount": 118.0 },
+          { "ProductID": "P2", "CoopID": "COOP_B", "Quantity": 1, "UnitPrice": 39.0, "LineAmount": 39.0 }
+        ],
+        "refundEvent": {
+          "RefundID": "RF1901",
+          "OrderID": "O1901",
+          "ProductID": "P2",
+          "CoopID": "COOP_B",
+          "RefundQty": 1,
+          "RefundAmount": 39.0
+        },
+        "expectedSettlement": {
+          "grossTotal": 157.0,
+          "grossByCoop": { "COOP_A": 118.0, "COOP_B": 39.0 },
+          "refundByCoop": { "COOP_A": 0.0, "COOP_B": 39.0 },
+          "netByCoop": { "COOP_A": 118.0, "COOP_B": 0.0 },
+          "netTotal": 118.0
+        }
+      }
+    },
+    "e20_tsql_precision_and_rounding": {
+      "description": "第 20 次课 T-SQL 数值精度、整数除法截断与 10 元三等分一分钱尾差样例。",
+      "integerDivisionTrap": {
+        "numerator": 60,
+        "denominator": 100,
+        "intDivResult": 0,
+        "decimalDivResult": "0.6000",
+        "secondCase": { "numerator": 1, "denominator": 3, "intDivResult": 0 }
+      },
+      "couponSplitTrap": {
+        "couponTotal": "10.00",
+        "shares": 3,
+        "roundedShareEach": "3.33",
+        "sumOfRoundedShares": "9.99",
+        "pennyRemainder": "0.01",
+        "businessDecisionRequired": "差额 0.01 元归属首项、末项或平台补贴须由业务方书面确认，严禁静默丢弃。"
+      }
+    },
+    "e21_batch_go_and_refund_branches": {
+      "description": "第 21 次课退款分支边界与 GO 批次作用域验证样本。",
+      "orderPaidAmount": "100.00",
+      "refundBoundaryCases": [
+        { "caseId": "R0", "refundAmount": "0.00", "expectedBranch": "无效退款" },
+        { "caseId": "R1", "refundAmount": "30.00", "expectedBranch": "部分退款" },
+        { "caseId": "R2", "refundAmount": "100.00", "expectedBranch": "整单退款", "note": "苏瑾清单原漏掉的等号边界（恰好退完）" },
+        { "caseId": "R3", "refundAmount": "100.01", "expectedBranch": "超额拒绝" }
+      ],
+      "goBatchTrap": {
+        "errorNumberSqlServer": 137,
+        "expectedMessageKeyword": "Must declare the scalar variable",
+        "verificationLabel": "静态语法核对 + 尚待机房验证"
+      }
+    },
+    "e22_proc_trigger_multi_row": {
+      "description": "第 22 次课存储过程与触发器职责划分、防双扣与多行批量插入样例。",
+      "initialStock": { "P1": 40, "P2": 60 },
+      "multiRowOrder": {
+        "OrderID": "O2201",
+        "CustomerID": "C1",
+        "items": [
+          { "ProductID": "P1", "Quantity": 2, "UnitPrice": 59.0 },
+          { "ProductID": "P2", "Quantity": 3, "UnitPrice": 39.0 }
+        ]
+      },
+      "expectedResults": {
+        "correctSingleDeduction": { "P1": 38, "P2": 57, "orderTotal": 235.0 },
+        "doubleDeductionBug": { "P1": 36, "P2": 54 },
+        "scalarTriggerBugOnlyFirstRow": { "P1": 38, "P2": 60 },
+        "scalarTriggerBugOnlyLastRow": { "P1": 40, "P2": 57 }
+      }
+    },
+    "e23_last_box_concurrency": {
+      "description": "第 23 次课直播夜双事件（C 社新期首单 + 最后一箱并发抢购）与独立死锁实验样本。",
+      "coopCFirstValidOrderInLivePeriod": {
+        "OrderID": "O2301",
+        "OrderDate": "2026-12-10",
+        "CoopID": "COOP_C",
+        "ProductID": "P3",
+        "ProductName": "安化黑茶",
+        "Quantity": 1,
+        "UnitPrice": 88.0,
+        "Amount": 88.0,
+        "Status": "已支付",
+        "periodNote": "属于 2026-12 直播期新订单，不回写 E17 的 2026-10 历史月报。"
+      },
+      "lastBoxRace": {
+        "ProductID": "P1",
+        "ProductName": "黔阳冰糖橙",
+        "initialStock": 1,
+        "requests": [
+          { "session": "SessionA", "CustomerID": "C1", "buyQty": 1 },
+          { "session": "SessionB", "CustomerID": "C2", "buyQty": 1 }
+        ],
+        "buggyCheckThenUpdate": {
+          "bothReadStock": 1,
+          "successOrders": 2,
+          "successNotifications": 2,
+          "stockWithoutCheckConstraint": -1,
+          "stockWithCheckButMissingRowcountCheck": 0,
+          "oversoldBoxes": 1
+        },
+        "fixedAtomicConditionalUpdate": {
+          "sqlPattern": "UPDATE dbo.Product SET Stock = Stock - 1 WHERE ProductID = 'P1' AND Stock >= 1;",
+          "winnerRowCount": 1,
+          "loserRowCount": 0,
+          "successOrders": 1,
+          "successNotifications": 1,
+          "soldOutNotifications": 1,
+          "finalStock": 0
+        },
+        "storyBranches": {
+          "rehearsalEarlyDiscovery": "学生在 E22/E23 彩排阶段即用 Stock=1 提前发现并修复，许岚暂缓开放抢购，无线上正式受害者，不捏造补偿事件。",
+          "liveDiscovery": "正式抢购出现双成功通知，保留原订单与两条通知，许岚暂停抢购入口，老周联系两位顾客，苏瑾复测通过且核清账目后再评估恢复。"
+        }
+      },
+      "deadlockIndependentLab": {
+        "sessionAOrder": ["P1", "P2"],
+        "sessionBOrder": ["P2", "P1"],
+        "expectedSqlServerError": 1205,
+        "fixedCanonicalLockOrder": ["P1", "P2"]
+      }
+    }
+  },
+  "stage6_e24_xiangnong_lab": {
+    "description": "第 24 次课 XiangNong_Lab 四表手册版全流程精确快照，逐字节对齐 public/e24/lab/01–08 脚本。",
+    "databaseName": "XiangNong_Lab",
+    "tables": ["dbo.Product", "dbo.Customer", "dbo.Orders", "dbo.OrderItem"],
+    "initialProducts": [
+      { "ProductID": "P1", "ProductName": "黔阳冰糖橙", "Price": 59.0, "Stock": 40 },
+      { "ProductID": "P2", "ProductName": "湘西猕猴桃", "Price": 39.0, "Stock": 60 },
+      { "ProductID": "P3", "ProductName": "安化黑茶", "Price": 88.0, "Stock": 20 },
+      { "ProductID": "P4", "ProductName": "宁乡花猪肉", "Price": 68.0, "Stock": 35 }
+    ],
+    "customers": [
+      { "CustomerID": "C1", "Name": "张三", "Phone": "00000000001", "City": "长沙市" },
+      { "CustomerID": "C2", "Name": "李四", "Phone": "00000000002", "City": "株洲市" },
+      { "CustomerID": "C3", "Name": "王五", "Phone": "00000000003", "City": "湘潭市" }
+    ],
+    "initialOrders": [
+      { "OrderID": "O24048", "CustomerID": "C1", "OrderTime": "2026-12-14T09:00:00", "Status": "已完成" },
+      { "OrderID": "O24049", "CustomerID": "C2", "OrderTime": "2026-12-14T10:30:00", "Status": "已完成" },
+      { "OrderID": "O24050", "CustomerID": "C3", "OrderTime": "2026-12-14T15:20:00", "Status": "已发货" }
+    ],
+    "initialOrderItems": [
+      { "OrderID": "O24048", "ProductID": "P1", "Quantity": 2, "UnitPrice": 59.0 },
+      { "OrderID": "O24048", "ProductID": "P2", "Quantity": 1, "UnitPrice": 39.0 },
+      { "OrderID": "O24049", "ProductID": "P3", "Quantity": 1, "UnitPrice": 88.0 },
+      { "OrderID": "O24050", "ProductID": "P4", "Quantity": 2, "UnitPrice": 68.0 }
+    ],
+    "step02_lisiOrder": {
+      "OrderID": "O24051",
+      "CustomerID": "C2",
+      "Status": "待发货",
+      "items": [
+        { "ProductID": "P1", "Quantity": 2, "UnitPrice": 59.0 },
+        { "ProductID": "P3", "Quantity": 1, "UnitPrice": 88.0 }
+      ],
+      "expectedOrderAmount": 206.0
+    },
+    "step05_wangwuOrder": {
+      "OrderID": "O24052",
+      "CustomerID": "C3",
+      "Status": "待发货",
+      "items": [
+        { "ProductID": "P2", "Quantity": 3, "UnitPrice": 39.0 },
+        { "ProductID": "P4", "Quantity": 1, "UnitPrice": 68.0 }
+      ],
+      "expectedOrderAmount": 185.0
+    },
+    "step06_priceAccident": {
+      "affectedRows": 4,
+      "newPriceForAllProducts": 1.0
+    },
+    "fourDatabaseComparison": {
+      "XiangNong_Lab_Full": {
+        "ordersCount": 3,
+        "itemsCount": 4,
+        "totalStock": 155,
+        "hasLisiOrder": 0,
+        "hasWangwuOrder": 0,
+        "prices": { "P1": 59.0, "P2": 39.0, "P3": 88.0, "P4": 68.0 },
+        "stocks": { "P1": 40, "P2": 60, "P3": 20, "P4": 35 }
+      },
+      "XiangNong_Lab_Diff": {
+        "ordersCount": 4,
+        "itemsCount": 6,
+        "totalStock": 152,
+        "hasLisiOrder": 1,
+        "hasWangwuOrder": 0,
+        "prices": { "P1": 59.0, "P2": 39.0, "P3": 88.0, "P4": 68.0 },
+        "stocks": { "P1": 38, "P2": 60, "P3": 19, "P4": 35 }
+      },
+      "XiangNong_Lab_Time": {
+        "ordersCount": 5,
+        "itemsCount": 8,
+        "totalStock": 148,
+        "hasLisiOrder": 1,
+        "hasWangwuOrder": 1,
+        "prices": { "P1": 59.0, "P2": 39.0, "P3": 88.0, "P4": 68.0 },
+        "stocks": { "P1": 38, "P2": 57, "P3": 19, "P4": 34 }
+      },
+      "XiangNong_Lab_AfterAccident": {
+        "ordersCount": 5,
+        "itemsCount": 8,
+        "totalStock": 148,
+        "hasLisiOrder": 1,
+        "hasWangwuOrder": 1,
+        "prices": { "P1": 1.0, "P2": 1.0, "P3": 1.0, "P4": 1.0 },
+        "stocks": { "P1": 38, "P2": 57, "P3": 19, "P4": 34 }
+      }
+    },
+    "step08_permissionMatrix": [
+      { "step": 1, "principal": "xn_kefu", "action": "SELECT dbo.vw_DeliveryLookup", "expectedError": 0, "maskedPhone": "000****0002" },
+      { "step": 2, "principal": "xn_kefu", "action": "SELECT TOP (1) * FROM dbo.Customer", "expectedError": 229 },
+      { "step": 3, "principal": "xn_kefu", "action": "UPDATE dbo.Orders SET Status=N'测试修改' (in rolled-back txn)", "expectedError": 229 },
+      { "step": 4, "principal": "xn_audit", "action": "SELECT * FROM dbo.Customer", "expectedError": 0 },
+      { "step": 5, "principal": "xn_audit", "action": "DELETE FROM dbo.OrderItem (in rolled-back txn)", "expectedError": 229 },
+      { "step": 6, "principal": "xn_kefu", "action": "REVOKE 后复查 dbo.vw_DeliveryLookup", "expectedError": 229 }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "episodeId": "E11",
+  "channels": [
+    {
+      "channelId": "CH_E11_DM_PARTNER",
+      "type": "dm",
+      "name": "邻座私信（工位 A ↔ 工位 B）",
+      "members": ["chen", "tang"]
+    },
+    {
+      "channelId": "CH_E11_TEAM_GROUP",
+      "type": "project_group",
+      "name": "湘农鲜达 · 工单 T03 宽表改造群",
+      "members": ["zhou", "tang", "chen", "lu"]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E11_01",
+      "channelId": "CH_E11_TEAM_GROUP",
+      "sender": "zhou",
+      "order": 1,
+      "triggerCondition": "进入 E11 桌面后 3 秒静默入队",
+      "text": "邮件发好了！桥头社等着确认装车呢，顺便帮我看看新签的 COOP_D 能不能先填进这张表里。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E11_01"
+      }
+    },
+    {
+      "msgId": "IM_E11_02",
+      "channelId": "CH_E11_DM_PARTNER",
+      "sender": "tang",
+      "order": 2,
+      "triggerCondition": "学生在宽表诊断中触及删除 O1110 测试时静默弹出",
+      "text": "看见没？刚把 O1110 从宽表删掉，山南合作社的名字和 0745-0000301 瞬间蒸发了，这可不是员工粗心能兜住的！",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "一航你删完 O1110 再查查山南社电话——直接蒸发了！这就是典型的删除异常，光靠人细心根本防不住。",
+        "tang": "刚把 O1110 从宽表试删了一遍，山南合作社的名字和 0745-0000301 直接没了，我先记到咱俩的异常清单里。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E11_03"
+      }
+    },
+    {
+      "msgId": "IM_E11_03",
+      "channelId": "CH_E11_DM_PARTNER",
+      "sender": "chen",
+      "order": 3,
+      "triggerCondition": "学生在函数依赖判别中讨论 UnitPrice 时静默弹出",
+      "text": "差点顺手写了个 ProductID → UnitPrice，回头一看 O1107 冰糖橙降到 55 元了，成交价必须由 OrderID 和 ProductID 一起决定！",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "差点顺手写了个 ProductID → UnitPrice，回头核对 O1107 发现 P1 降到 55 元了，得写成完全依赖 (OrderID, ProductID) → UnitPrice。",
+        "tang": "唐悦你看 O1101 和 O1107：同一个 P1 冰糖橙从 59 元降到 55 元了，历史成交价 UnitPrice 确实不能只挂在 ProductID 头上！"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E11_03"
+      }
+    },
+    {
+      "msgId": "IM_E11_04",
+      "channelId": "CH_E11_TEAM_GROUP",
+      "sender": "lu",
+      "order": 4,
+      "triggerCondition": "学生完成 11 条最小覆盖与候选码求解后静默入队",
+      "text": "11 条最小依赖集和唯一候选码 (OrderID, ProductID) 都核对清楚了，记得把这份真源留进值班手册，过两节课拆表直接照着它干。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E11_04"
+      }
+    },
+    {
+      "msgId": "IM_E11_05",
+      "channelId": "CH_E11_TEAM_GROUP",
+      "sender": "zhou",
+      "order": 5,
+      "triggerCondition": "课尾交付回执后静默入队，衔接 E12",
+      "text": "诊断单收到，这回我彻底服气了！拆表排到后头详议；不过下节上机能不能先帮我把测试商城一款商品的试卖价调一下？",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E11_05"
+      }
+    }
+  ]
+}

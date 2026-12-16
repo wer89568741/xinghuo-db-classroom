@@ -1,0 +1,506 @@
+{
+  "generatedAt": "2026-12-15T11:06:46.007Z",
+  "verificationScope": "静态安全规则核对 + 离线 SQLite :memory: 沙盒复算（未连接真实 SQL Server）",
+  "summary": {
+    "totalChecks": 64,
+    "passed": 64,
+    "failed": 0
+  },
+  "staticAudit": {
+    "totalSqlFiles": 50,
+    "files": [
+      {
+        "file": "E01/lab/04-first-connection-check.sql",
+        "mode": "readonly",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E08/lab/01-环境身份四项核对.sql",
+        "mode": "readonly",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E08/lab/02-连错库与跨架构反例诊断.sql",
+        "mode": "readonly",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E09/lab/01-无约束反例.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E09/lab/02-加约束建表.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E09/lab/03-五组边界验证.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E09/lab/04-错误反例与恢复.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E10/lab/00-机房环境与空库核对.sql",
+        "mode": "readonly",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E10/lab/01-从空库建三表与合法基线.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E10/lab/02-保留数据增产地列与边界验算.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E10/lab/03-交换脚本反例与同库幂等复跑.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E10/lab/04-订单明细个人迁移参考与反例.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E12/lab/01-起点初始化与先查核验.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E12/lab/02-无WHERE误改反例与回滚恢复.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E12/lab/03-增删改定向实操与回查验证.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E13/lab/03-1NF-2NF-3NF逐步分解与反例对照.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E14/lab/01-七表定稿与回连校验.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E15/lab/01-七表2026-10试运行起点.sql",
+        "mode": "sqlite",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E15/lab/02-简单查询连接子查询与反例实算.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E15/lab/03-TSQL专属语法TOP与SELECT_INTO对照.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E16/lab/01-初始化七表与E16单表样本.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E16/lab/02-单表查询标准参考与反例对照.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E17/lab/01-初始化数据.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E17/lab/02-内连接150元对比.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E17/lab/03-外连接WHERE过滤陷阱反例.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E17/lab/04-正确外连接与子查询100元口径.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E17/lab/05-核对脚本.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E18/lab/01-七表样本与运营视图.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E18/lab/02-索引创建与失效改写.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E19/lab/01-跨社退货样例与集合对账.sql",
+        "mode": "sqlite",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E19/lab/02-SQLServer游标五步逐社结算模板.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E19/lab/03-游标三大反例与集合改写对照.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E20/lab/01-整数除法与货币浮点精度对照.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E20/lab/02-字符截断与日期时间类型核对.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E20/lab/03-变量赋值差异与全局变量核对.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E20/lab/04-运算符优先级与NULL防护对照.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E21/lab/01-批处理GO与变量作用域反例与修复.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E21/lab/02-控制流漏BEGIN_END与CASE边界反例.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E21/lab/03-内置函数与三类自定义函数核对.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E21/lab/04-WHILE循环边界与集合写法对照.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E22/lab/01-初始化七表下单起点.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E22/lab/02-反例-双扣库存与单行触发器.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E22/lab/03-修复-下单存储过程与集合触发器.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E22/lab/04-DDL触发器防直播前误删表.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E22/lab/05-百箱双窗测试与边界记录.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E23/lab/01-初始化七表并发起点.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E23/lab/02-双会话丢失修改复现.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E23/lab/03-条件扣减与事务修复.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E23/lab/04-隔离级别对照演练.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      },
+      {
+        "file": "E23/lab/05-死锁双会话复现与修复.sql",
+        "mode": "tsql-guarded",
+        "hasHeader": true,
+        "activeDrops": [],
+        "guardOk": true,
+        "passed": true
+      }
+    ],
+    "violations": []
+  },
+  "guardNegativeTests": [
+    {
+      "name": "反例1：误选系统库 master",
+      "expected": "拦截-01",
+      "actual": "拦截-01",
+      "passed": true
+    },
+    {
+      "name": "反例2：误选受保护五库 XiangNong_Lab",
+      "expected": "拦截-01",
+      "actual": "拦截-01",
+      "passed": true
+    },
+    {
+      "name": "反例3：误选受保护五库 XN24_01（虽以 XN 开头但仍在黑名单）",
+      "expected": "拦截-01",
+      "actual": "拦截-01",
+      "passed": true
+    },
+    {
+      "name": "反例4：存在未提交事务",
+      "expected": "拦截-02",
+      "actual": "拦截-02",
+      "passed": true
+    },
+    {
+      "name": "反例5：归属不明的普通数据库名 MyCompanyDB",
+      "expected": "拦截-03",
+      "actual": "拦截-03",
+      "passed": true
+    },
+    {
+      "name": "反例6：白名单库名但已含无关业务表且无归属标记",
+      "expected": "拦截-04",
+      "actual": "拦截-04",
+      "passed": true
+    },
+    {
+      "name": "反例7：跨课次复用（已标记为 E18 的库误跑 E17 初始化）",
+      "expected": "拦截-04",
+      "actual": "拦截-04",
+      "passed": true
+    },
+    {
+      "name": "反例8：同课次重复初始化（默认禁止 DROP TABLE 暴力覆写）",
+      "expected": "提示-05",
+      "actual": "提示-05",
+      "passed": true
+    },
+    {
+      "name": "正例9：新建空白个人练习库 XN_E17_0001",
+      "expected": "PASS",
+      "actual": "PASS",
+      "passed": true
+    }
+  ],
+  "e23Recalculation": {
+    "initStock": 5,
+    "initOrders": 4,
+    "afterInsertOrders": 5,
+    "resetStock": 5,
+    "resetOrders": 4,
+    "sqlMatches": true,
+    "passed": true
+  },
+  "e17e18Recalculation": {
+    "COOP_A": 100,
+    "COOP_B": 200,
+    "COOP_C": 0,
+    "avgAll3": 100,
+    "passed": true
+  },
+  "e19SandboxCheck": {
+    "passed": true,
+    "error": null
+  },
+  "e24FourTableCheck": {
+    "scriptCount": 10,
+    "sevenTableHits": [],
+    "initStock": 155,
+    "lisiAmount": 206,
+    "afterLisiStock": 152,
+    "wangwuAmount": 185,
+    "afterWangwuStock": 148,
+    "passed": true
+  },
+  "stage5SchemaCheck": {
+    "checkedFiles": 5,
+    "mismatches": [],
+    "passed": true
+  }
+}

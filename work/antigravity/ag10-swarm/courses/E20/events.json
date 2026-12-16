@@ -1,0 +1,91 @@
+{
+  "episodeId": "E20",
+  "events": [
+    {
+      "eventId": "EVT_E20_MISSING_ONE_CENT",
+      "title": "一分钱尾差与实付比例归零双谜案",
+      "storyline": "career",
+      "firstAppearsIn": "E20",
+      "prerequisiteEvents": [
+        "EVT_E19_CROSS_COOP_CURSOR"
+      ],
+      "triggerCondition": "在 E20 中，学生通过预测与中间值对照，拆清 60/100=0（INT 整数除法截断）与 10.00/3→3.33×3=9.99（逐行两位小数舍入尾差 0.01 元）两类不同成因，确立 DECIMAL 精确货币规范并将尾差归属提请许岚交业务方确认。",
+      "involvedRoles": [
+        "lu",
+        "chen",
+        "tang",
+        "xu"
+      ],
+      "businessImpact": "消除了合作社结算比例静默归零与 FLOAT 浮点漂移、NULL 传染及变量串单隐患，同时建立“研发不擅自拍板财务尾差归属”的治理边界，为 E21 退款函数封装奠定精度基线。",
+      "knowledgeIds": [
+        "K109",
+        "K110",
+        "K111",
+        "K112",
+        "K113",
+        "K114",
+        "K115",
+        "K116",
+        "K117",
+        "K118"
+      ],
+      "followUpEpisodes": [
+        "E21",
+        "E22",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E20 拆清了整数除法比例截断与 10 元分三份 0.01 元舍入尾差，确立 DECIMAL(10,2) 与空值/优先级编码规范，并将尾差归属方案提交许岚确认。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若本班跳过 E19 游标结算课次直接进入 E20",
+        "injectedContext": "直接加载两张预置异常结算试算单（10 元平分三份合计 9.99 元；60/100 实付比例为 0）与 Stage 5 结算样本，无需回顾 E19 游标逐社遍历过程。",
+        "suppressJokesOrCallbacks": [
+          "不回忆 E19 游标逐行取数与跨社单品退货游标代码",
+          "不引用未上过的 E18 索引转圈圈桥段"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E20_PENNY_POLICY_ESCALATION",
+      "title": "0.01 元尾差归属请示与“需求只改一点点”下集衔接",
+      "storyline": "growth",
+      "firstAppearsIn": "E20",
+      "prerequisiteEvents": [
+        "EVT_E20_MISSING_ONE_CENT"
+      ],
+      "triggerCondition": "E20 第四幕向许岚提交含三种备选方案的尾差确认请示函并获认可，随后收到许岚关于 E21 退款规则微调的通知。",
+      "involvedRoles": [
+        "xu",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "明确了合作社账目每一分钱均需可解释、可追溯，顺滑引出 E21 退款控制流边界与批处理作用域核验任务。",
+      "knowledgeIds": [
+        "K111",
+        "K115",
+        "K118"
+      ],
+      "followUpEpisodes": [
+        "E21"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": false,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "许岚已签收 0.01 元尾差请示函，并预告下集 E21 退款结算口径微调。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "教师单独试讲 E20 且暂不连讲 E21 时",
+        "injectedContext": "收尾展示请示函分栏评分要点即可，下集退款微调仅作 15 秒业务延伸预告。",
+        "suppressJokesOrCallbacks": [
+          "不提前剧透 E21 苏瑾脚本漏等号与 GO 137 报错细节"
+        ]
+      }
+    }
+  ]
+}

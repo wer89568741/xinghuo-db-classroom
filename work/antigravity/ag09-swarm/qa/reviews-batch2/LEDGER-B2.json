@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "1.0.0",
+  "ledgerId": "AG09-QA-LEDGER-BATCH2",
+  "verifier": "qa-verifier-2",
+  "rolesCovered": [
+    "E-QA01",
+    "E-QA02",
+    "E-QA03",
+    "E-QA04",
+    "E-QA05",
+    "E-QA06"
+  ],
+  "updatedAt": "2026-12-15T17:25:00+08:00",
+  "standardsBaseline": {
+    "courseSchema": "../../standards/course-schema.json",
+    "commonIds": "../../standards/COMMON_IDS.json",
+    "schemaGuide": "../../standards/SCHEMA_GUIDE.md",
+    "acceptanceCriteria": "../automation/ACCEPTANCE_CRITERIA.md",
+    "reviewTemplate": "../reviews/REVIEW_TEMPLATE.md",
+    "courseMapping": "../../../../../docs/星火数科_启动评审/课程与工单映射.json",
+    "prd": "../../../../../docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md"
+  },
+  "isolationDeclaration": {
+    "exclusiveWriteDir": "work/antigravity/ag09-swarm/qa/reviews-batch2/",
+    "independentVerifier": true,
+    "neverModifiesCoursesOrCode": true,
+    "neverTouchesQaReviewsBatch1": true,
+    "noRealSqlServerConnection": true,
+    "noGitOperations": true
+  },
+  "reassignedOut": [
+    { "episodeId": "E04", "reassignedTo": "qa-verifier-3", "boardRef": "#56" },
+    { "episodeId": "E21", "reassignedTo": "qa-verifier-3", "boardRef": "#58/#63" },
+    { "episodeId": "E10", "reassignedTo": "b-course-e09 (qa/reviews-batch4/)", "boardRef": "#69" },
+    { "episodeId": "E08", "reassignedTo": "a-curriculum (qa/reviews-batch5/)", "boardRef": "#74" },
+    { "episodeId": "E05", "reassignedTo": "b-course-e02 (qa/reviews-batch6/)", "boardRef": "#80" },
+    { "episodeId": "E07", "reassignedTo": "a-story-cast (qa/reviews-batch7/)", "boardRef": "#80" }
+  ],
+  "summary": {
+    "totalAssignedActive": 8,
+    "pendingSubmission": 0,
+    "inReview": 0,
+    "rework": 0,
+    "passed": 8
+  },
+  "lessons": {
+    "E01": {
+      "episodeId": "E01",
+      "title": "入职与工具准备",
+      "storyTitle": "差一分钟",
+      "author": "b-course-e01",
+      "tickets": ["T01"],
+      "knowledgeIds": ["K001", "K002"],
+      "stageId": "stage1",
+      "suggestedRoom": "教室",
+      "expectedWidgetType": "seven_step_card_flow",
+      "status": "已通过内容审核",
+      "currentRound": 1,
+      "latestVerdict": "PASS",
+      "defectCounts": { "P0": 0, "P1": 0, "P2": 3 },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E01 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分, K覆盖=2/175]"
+      ],
+      "reviewReportPath": "./E01-review.md",
+      "history": [
+        { "round": 1, "date": "2026-12-15", "submissionRef": "#44", "verdict": "PASS", "reportRef": "#61", "p0": 0, "p1": 0, "p2": 3 }
+      ]
+    },
+    "E06": {
+      "episodeId": "E06",
+      "title": "关系代数基本与组合运算",
+      "storyTitle": "名单上少了一个人",
+      "author": "b-course-e06",
+      "tickets": ["T02"],
+      "knowledgeIds": ["K026", "K027", "K028", "K029", "K030", "K031", "K032", "K033", "K034", "K035"],
+      "stageId": "stage2",
+      "suggestedRoom": "教室",
+      "expectedWidgetType": "relational_algebra_stepper",
+      "status": "已通过内容审核",
+      "currentRound": 1,
+      "latestVerdict": "PASS",
+      "defectCounts": { "P0": 0, "P1": 0, "P2": 1 },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E06 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分, K覆盖=10/175]",
+        "node work/antigravity/ag09-swarm/courses/E06/lab/relational-algebra-engine.mjs => exit 0",
+        "node work/antigravity/ag09-swarm/courses/E06/tests/verify-e06.mjs => 9/9 PASS"
+      ],
+      "reviewReportPath": "./E06-review.md",
+      "history": [
+        { "round": 1, "date": "2026-12-15", "submissionRef": "#48/#51", "verdict": "PASS", "reportRef": "#64", "p0": 0, "p1": 0, "p2": 1 }
+      ]
+    },
+    "E11": {
+      "episodeId": "E11",
+      "title": "设计异常与函数依赖",
+      "storyTitle": "为什么一个电话要改八遍",
+      "author": "b-course-e06",
+      "tickets": ["T03"],
+      "knowledgeIds": [
+        "K040", "K041", "K042", "K043", "K044", "K045",
+        "K046", "K047", "K048", "K049", "K050", "K051"
+      ],
+      "stageId": "stage4",
+      "suggestedRoom": "教室",
+      "expectedWidgetType": "normalization_workbench",
+      "status": "已通过内容审核",
+      "currentRound": 1,
+      "latestVerdict": "PASS",
+      "defectCounts": { "P0": 0, "P1": 0, "P2": 2 },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E11 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分, K覆盖=12/175]",
+        "node work/antigravity/ag09-swarm/courses/E11/lab/fd-analyzer.mjs => exit 0",
+        "node work/antigravity/ag09-swarm/courses/E11/tests/verify-e11.mjs => 9/9 PASS",
+        "Independent Python FD & CSV verification => CSV===JSON 1:1 (10x13), COOP_A=8 rows/3 phones, P1=55/59, del O1110->0 COOP_C, Fm=11, closures=7/4/13, L/R/LR/N & candidate keys closed"
+      ],
+      "reviewReportPath": "./E11-review.md",
+      "history": [
+        { "round": 1, "date": "2026-12-15", "submissionRef": "#98", "verdict": "PASS", "reportRef": "#113", "p0": 0, "p1": 0, "p2": 2 }
+      ]
+    },
+    "E12": {
+      "episodeId": "E12",
+      "title": "实验三 · 表的数据操作",
+      "storyTitle": "全场一元，老板知道吗",
+      "author": "dev-preview",
+      "tickets": ["T05"],
+      "knowledgeIds": ["K173", "K078", "K079", "K080"],
+      "stageId": "stage4",
+      "suggestedRoom": "机房",
+      "expectedWidgetType": "seven_step_card_flow",
+      "status": "已通过内容审核",
+      "currentRound": 1,
+      "latestVerdict": "PASS",
+      "defectCounts": { "P0": 0, "P1": 0, "P2": 3 },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E12 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分, K覆盖=4/175] (含 #92 跨文件师生隔离红线)",
+        "node work/antigravity/ag09-swarm/courses/E12/tests/verify-e12.mjs => passed=48, failed=0",
+        "Python sqlite3 in-memory sandbox execution => (2,3,4)->(1,1,1)->ROLLBACK(2,3,4)->(1,3,4)->INSERT/DELETE P4->PK/CHECK reject->unsafe DELETE ROLLBACK->migration(1,4,5)"
+      ],
+      "reviewReportPath": "./E12-review.md",
+      "history": [
+        { "round": 1, "date": "2026-12-15", "submissionRef": "#79/#81", "verdict": "PASS", "reportRef": "#102", "p0": 0, "p1": 0, "p2": 3 }
+      ]
+    },
+    "E13": {
+      "episodeId": "E13",
+      "title": "范式与候选码",
+      "storyTitle": "我们真的要推倒重来吗",
+      "author": "b-course-e13",
+      "tickets": ["T03"],
+      "knowledgeIds": ["K052", "K053", "K054", "K055", "K056"],
+      "stageId": "stage4",
+      "suggestedRoom": "教室",
+      "expectedWidgetType": "normalization_workbench",
+      "status": "已通过内容审核",
+      "currentRound": 1,
+      "latestVerdict": "PASS",
+      "defectCounts": { "P0": 0, "P1": 0, "P2": 1 },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E13 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分, K覆盖=5/175]",
+        "node work/antigravity/ag09-swarm/courses/E13/tests/verify-e13.mjs => PASS",
+        "Python sqlite3 in-memory sandbox execution of lab/03-1NF-2NF-3NF逐步分解与反例对照.sql => COOP_A=(8,3), C1=6/4/1, COOP_C preserved, COOP_D inserted, O1301=(149,157,8)"
+      ],
+      "reviewReportPath": "./E13-review.md",
+      "history": [
+        { "round": 1, "date": "2026-12-15", "submissionRef": "#53", "verdict": "PASS", "reportRef": "#71", "p0": 0, "p1": 0, "p2": 1 }
+      ]
+    },
+    "E15": {
+      "episodeId": "E15",
+      "title": "简单查询、连接、子查询与统计",
+      "storyTitle": "老周又来要数据了",
+      "author": "b-course-e13",
+      "tickets": ["T05", "T06"],
+      "knowledgeIds": [
+        "K081", "K082", "K083", "K084", "K085", "K086", "K087", "K088", "K089", "K090",
+        "K091", "K092", "K093", "K094", "K095", "K096", "K097", "K098", "K099"
+      ],
+      "stageId": "stage5",
+      "suggestedRoom": "机房",
+      "expectedWidgetType": "seven_step_card_flow",
+      "status": "已通过内容审核",
+      "currentRound": 1,
+      "latestVerdict": "PASS",
+      "defectCounts": { "P0": 0, "P1": 0, "P2": 2 },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E15 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分, K覆盖=19/175]",
+        "Python sqlite3 3.49.1 in-memory execution of lab/01 + all 19 queries in lab/02 => 100% closed (150 vs 100, 120 vs 200, IS NULL=1 vs =NULL=0, 6 self-join pairs, NOT EXISTS=COOP_C, scalar=O1502, UNION=3)"
+      ],
+      "reviewReportPath": "./E15-review.md",
+      "history": [
+        { "round": 1, "date": "2026-12-15", "submissionRef": "#94", "verdict": "PASS", "reportRef": "#108", "p0": 0, "p1": 0, "p2": 2 }
+      ]
+    },
+    "E16": {
+      "episodeId": "E16",
+      "title": "实验四 · 简单查询",
+      "storyTitle": "这份报表看起来很完美",
+      "author": "d-art-anim",
+      "tickets": ["T05"],
+      "knowledgeIds": ["K174"],
+      "reviewKnowledgeIds": ["K081", "K082", "K083", "K084", "K085", "K086", "K087", "K088"],
+      "stageId": "stage5",
+      "suggestedRoom": "机房",
+      "expectedWidgetType": "seven_step_card_flow",
+      "status": "已通过内容审核",
+      "currentRound": 1,
+      "latestVerdict": "PASS",
+      "defectCounts": { "P0": 0, "P1": 0, "P2": 2 },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E16 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分, K覆盖=1/175]",
+        "node work/antigravity/ag09-swarm/courses/E16/tests/verify-e16.mjs => 202/202 PASS",
+        "Python sqlite3 in-memory execution of lab/01 + all 18 queries in lab/02 => 100% closed (300 vs 390, 3 abnormal, BETWEEN 4 vs open 2, TOP 3, =NULL 0 vs IS NULL 2, LIKE 4 vs 2, COUNT 6/4 & 8/6, WHERE 120 vs HAVING 100/200, Product migration COOP_A/B)"
+      ],
+      "reviewReportPath": "./E16-review.md",
+      "history": [
+        { "round": 1, "date": "2026-12-15", "submissionRef": "#109/#121", "verdict": "PASS", "reportRef": "pending", "p0": 0, "p1": 0, "p2": 2 }
+      ]
+    },
+    "E24": {
+      "episodeId": "E24",
+      "title": "数据库维护与安全管理",
+      "storyTitle": "陆工今天休假",
+      "author": "a-arch",
+      "tickets": ["T10"],
+      "knowledgeIds": [
+        "K163", "K164", "K165", "K166", "K167", "K168", "K169", "K170",
+        "K144", "K145", "K146", "K147", "K148", "K149", "K150", "K151",
+        "K152", "K153", "K154", "K155", "K156"
+      ],
+      "stageId": "stage6",
+      "suggestedRoom": "机房",
+      "expectedWidgetType": "seven_step_card_flow",
+      "specialConstraints": "严格对齐四表 XiangNong_Lab（Product/Customer/Orders/OrderItem），不覆写 AG06，陆工休假仅电话，student/ 严禁 08 教师演示与 99 清理脚本",
+      "status": "已通过内容审核",
+      "currentRound": 1,
+      "latestVerdict": "PASS",
+      "defectCounts": { "P0": 0, "P1": 0, "P2": 1 },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E24 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分, K覆盖=21/175]",
+        "node work/antigravity/ag09-swarm/courses/E24/tests/verify-e24.mjs => PASS",
+        "Read-only cross-check against public/e24/lab/01,02,05,08 => 100% consistent (3/4/155 -> 4/6/152(206) -> 5/8/148(185), 6-step 229/REVOKE/REVERT)"
+      ],
+      "reviewReportPath": "./E24-review.md",
+      "history": [
+        { "round": 1, "date": "2026-12-15", "submissionRef": "#60", "verdict": "PASS", "reportRef": "#83", "p0": 0, "p1": 0, "p2": 1 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "episodeId": "E03",
+  "events": [
+    {
+      "eventId": "EVT_E03_TWO_CHENS_ENTITY_SPLIT",
+      "title": "两位同名陈老师订单拆解与历史成交价冻结",
+      "storyline": "career",
+      "firstAppearsIn": "E03",
+      "prerequisiteEvents": [
+        "EVT_E02_TWO_TEACHER_CENS_HOOK"
+      ],
+      "triggerCondition": "全班在 entity_field_classifier 中将 12 个业务字段拆入 Customer / Product / Orders / OrderItem，补齐 C1/C2 与 O0301/O0302 主码并复核 440 元 vs 472 元（差 32 元）涨价对照。",
+      "involvedRoles": [
+        "chen",
+        "tang",
+        "zhou",
+        "lu",
+        "xu"
+      ],
+      "businessImpact": "阻止了合并同名顾客、涨价篡改昨日账单及无依据补发 2 箱的三重风险，陈一航正式收起补发便签，按唯一单号发起仓库物流核查。",
+      "knowledgeIds": [
+        "K010",
+        "K011",
+        "K012",
+        "K013",
+        "K014",
+        "K015",
+        "K016",
+        "K017",
+        "K018",
+        "K019",
+        "K020",
+        "K021",
+        "K022",
+        "K023",
+        "K024"
+      ],
+      "followUpEpisodes": [
+        "E04",
+        "E05",
+        "E09",
+        "E14"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E03 用 C1/C2 与 O0301/O0302 区分了两位同名陈老师，确立顾客/商品/订单/订单明细四表归属与历史成交价冻结（440 vs 472 差 32 元），暂缓无依据补发并单列三项待查物流事实。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当班级跳过 E02 直接进入 E03 时，不引用 E02 三份 Excel 课堂讨论记忆。",
+        "injectedContext": "开场自动提供 1 分钟双纸单速览卡，直接展示 9 月 8 日两张同名“陈老师”纸单与今早 55→59 元调价事实。",
+        "suppressJokesOrCallbacks": [
+          "E01 门口拉错门玩笑",
+          "E02 某组同学曾提议改文件名 v4_绝不改 的即兴发言"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E03_MIXED_ORDER_TEASER",
+      "title": "混合订单双水果悬念（衔接 E04 实验一）",
+      "storyline": "growth",
+      "firstAppearsIn": "E03",
+      "prerequisiteEvents": [
+        "EVT_E03_TWO_CHENS_ENTITY_SPLIT"
+      ],
+      "triggerCondition": "完成 E03 字段归属回信与值班手册归档后，唐悦递出一张同时含两种水果的新订单草稿。",
+      "involvedRoles": [
+        "tang",
+        "chen"
+      ],
+      "businessImpact": "自然引出订单与商品之间多对多（M:N）联系的 E-R 图绘制与桥接表转换，为 E04 机房实验一做好前置铺垫。",
+      "knowledgeIds": [
+        "K015",
+        "K016",
+        "K020",
+        "K021"
+      ],
+      "followUpEpisodes": [
+        "E04"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "E03 尾声已引入一单两品混合订单悬念，下一课 E04 进机房绘制 E-R 图并转换为关系模式。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若后续班级跳过 E03 直接进 E04，由 E04 开场直接给出混合订单样例，不强依赖本事件存档。",
+        "injectedContext": "展示包含黔阳冰糖橙与麻阳冰糖橙礼盒的一单多品样例。",
+        "suppressJokesOrCallbacks": [
+          "E03 课堂中陈一航收起便签的具体即兴互动"
+        ]
+      }
+    }
+  ]
+}

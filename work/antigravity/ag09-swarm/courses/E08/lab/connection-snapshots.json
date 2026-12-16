@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E08",
+  "verificationLabel": "教学模拟",
+  "description": "脱敏合成的 SSMS 连接窗口快照与 4 组“同事建好表但我刷新一片空白”排错场景数据集，用于离线课堂对照与 lab/env-diagnostic-sim.mjs 自动诊断核对。",
+  "systemDatabases": [
+    {
+      "name": "master",
+      "purpose": "记录 SQL Server 实例全部系统级配置、登录名与数据库目录元数据",
+      "allowUserTables": false
+    },
+    {
+      "name": "model",
+      "purpose": "所有新建用户数据库的模板库，对 model 的改动会影响后续全部新库",
+      "allowUserTables": false
+    },
+    {
+      "name": "msdb",
+      "purpose": "供 SQL Server Agent 存储定时作业、警报、维护计划与备份还原历史",
+      "allowUserTables": false
+    },
+    {
+      "name": "tempdb",
+      "purpose": "全局临时表、排序中间结果与行版本存储工作区，每次重启实例自动重建清空",
+      "allowUserTables": false
+    }
+  ],
+  "diagnosticCases": [
+    {
+      "caseId": "DIAG_E08_01_DIFF_INSTANCE",
+      "title": "案例 1：同名数据库，却连到了不同实例（主线冲突）",
+      "storyTieIn": "陈一航说已经在 XiangNong_Try 建好了 dbo.Product，唐悦也在 XiangNong_Try 下刷新三次却一片空白。",
+      "windowA": {
+        "owner": "chen",
+        "tool": "SSMS",
+        "serverInstance": "LAB-HOST\\XN_DEV_01",
+        "edition": "Developer Edition (64-bit)",
+        "authMode": "Windows Authentication",
+        "loginMasked": "LAB-HOST\\intern_a",
+        "currentDatabase": "XiangNong_Try",
+        "defaultSchema": "dbo",
+        "spid": 54,
+        "tablesVisible": [
+          "dbo.Product"
+        ]
+      },
+      "windowB": {
+        "owner": "tang",
+        "tool": "SSMS",
+        "serverInstance": "LAB-HOST\\SQLEXPRESS",
+        "edition": "Express Edition (64-bit)",
+        "authMode": "Windows Authentication",
+        "loginMasked": "LAB-HOST\\intern_b",
+        "currentDatabase": "XiangNong_Try",
+        "defaultSchema": "dbo",
+        "spid": 61,
+        "tablesVisible": []
+      },
+      "expectedRootCauseCode": "DIFFERENT_INSTANCE",
+      "expectedFix": "统一连接至约定的同一个实例（LAB-HOST\\XN_DEV_01），再核对库名与架构。"
+    },
+    {
+      "caseId": "DIAG_E08_02_SYSTEM_DB_MASTER",
+      "title": "案例 2：未切数据库，把表误建进了系统库 master（陆工第八年往事）",
+      "storyTieIn": "新建查询默认停在 master，直接执行建表后去用户练习库 XiangNong_Try 刷新，表当然不在里面。",
+      "windowA": {
+        "owner": "chen",
+        "tool": "SSMS",
+        "serverInstance": "LAB-HOST\\XN_DEV_01",
+        "edition": "Developer Edition (64-bit)",
+        "authMode": "Windows Authentication",
+        "loginMasked": "LAB-HOST\\intern_a",
+        "currentDatabase": "master",
+        "defaultSchema": "dbo",
+        "spid": 55,
+        "tablesVisible": [
+          "dbo.Product"
+        ]
+      },
+      "windowB": {
+        "owner": "tang",
+        "tool": "SSMS",
+        "serverInstance": "LAB-HOST\\XN_DEV_01",
+        "edition": "Developer Edition (64-bit)",
+        "authMode": "Windows Authentication",
+        "loginMasked": "LAB-HOST\\intern_b",
+        "currentDatabase": "XiangNong_Try",
+        "defaultSchema": "dbo",
+        "spid": 62,
+        "tablesVisible": []
+      },
+      "expectedRootCauseCode": "SYSTEM_DATABASE_POLLUTION",
+      "expectedFix": "先只读核对 master 中误建的个人练习表并按规范清理，再执行 USE XiangNong_Try; 于用户练习库重建。"
+    },
+    {
+      "caseId": "DIAG_E08_03_SCHEMA_MISMATCH",
+      "title": "案例 3：同实例同库，但架构名不是 dbo",
+      "storyTieIn": "同一台实例、同一个库 XiangNong_Try，表建在 staging 架构下，默认按 dbo.Product 查找报对象不存在。",
+      "windowA": {
+        "owner": "chen",
+        "tool": "SSMS",
+        "serverInstance": "LAB-HOST\\XN_DEV_01",
+        "edition": "Developer Edition (64-bit)",
+        "authMode": "SQL Server Authentication",
+        "loginMasked": "xn_intern_dev",
+        "currentDatabase": "XiangNong_Try",
+        "defaultSchema": "staging",
+        "spid": 58,
+        "tablesVisible": [
+          "staging.Product"
+        ]
+      },
+      "windowB": {
+        "owner": "tang",
+        "tool": "SSMS",
+        "serverInstance": "LAB-HOST\\XN_DEV_01",
+        "edition": "Developer Edition (64-bit)",
+        "authMode": "Windows Authentication",
+        "loginMasked": "LAB-HOST\\intern_b",
+        "currentDatabase": "XiangNong_Try",
+        "defaultSchema": "dbo",
+        "spid": 63,
+        "tablesVisible": []
+      },
+      "expectedRootCauseCode": "SCHEMA_MISMATCH",
+      "expectedFix": "通过 sys.tables 与 sys.schemas 查清实际架构名，查询时显式写两段式名称（如 staging.Product）或统一建在 dbo 架构。"
+    },
+    {
+      "caseId": "DIAG_E08_04_SANDBOX_VS_SSMS",
+      "title": "案例 4：在浏览器课堂沙盒操作，却去机房 SSMS 刷新找表",
+      "storyTieIn": "新手在课堂预览网页的内存沙盒里建了表，随后打开机房 SSMS 刷新本地实例却完全找不到。",
+      "windowA": {
+        "owner": "chen",
+        "tool": "BROWSER_SQLITE_SANDBOX",
+        "serverInstance": "IN-MEMORY-SQLJS",
+        "edition": "SQLite WebAssembly Sandbox",
+        "authMode": "None (Offline Local Memory)",
+        "loginMasked": "sandbox_local",
+        "currentDatabase": "memory",
+        "defaultSchema": "main",
+        "spid": 0,
+        "tablesVisible": [
+          "main.Product"
+        ]
+      },
+      "windowB": {
+        "owner": "tang",
+        "tool": "SSMS",
+        "serverInstance": "LAB-HOST\\XN_DEV_01",
+        "edition": "Developer Edition (64-bit)",
+        "authMode": "Windows Authentication",
+        "loginMasked": "LAB-HOST\\intern_b",
+        "currentDatabase": "XiangNong_Try",
+        "defaultSchema": "dbo",
+        "spid": 64,
+        "tablesVisible": []
+      },
+      "expectedRootCauseCode": "SANDBOX_VS_REAL_ENGINE_CONFUSION",
+      "expectedFix": "明确课堂浏览器沙盒与机房 SQL Server 实例完全隔离；机房实操脚本必须在 SSMS 连接到目标练习库后独立运行。"
+    },
+    {
+      "caseId": "DIAG_E08_05_ALIGNED_OK",
+      "title": "案例 5：对齐四项连接信息后的正确状态",
+      "storyTieIn": "两位实习生核对实例、库名、登录身份与 dbo 架构后，终于在同一个练习库看见同一张 dbo.Product 商品表。",
+      "windowA": {
+        "owner": "chen",
+        "tool": "SSMS",
+        "serverInstance": "LAB-HOST\\XN_DEV_01",
+        "edition": "Developer Edition (64-bit)",
+        "authMode": "Windows Authentication",
+        "loginMasked": "LAB-HOST\\intern_a",
+        "currentDatabase": "XiangNong_Try",
+        "defaultSchema": "dbo",
+        "spid": 71,
+        "tablesVisible": [
+          "dbo.Product"
+        ]
+      },
+      "windowB": {
+        "owner": "tang",
+        "tool": "SSMS",
+        "serverInstance": "LAB-HOST\\XN_DEV_01",
+        "edition": "Developer Edition (64-bit)",
+        "authMode": "Windows Authentication",
+        "loginMasked": "LAB-HOST\\intern_b",
+        "currentDatabase": "XiangNong_Try",
+        "defaultSchema": "dbo",
+        "spid": 72,
+        "tablesVisible": [
+          "dbo.Product"
+        ]
+      },
+      "expectedRootCauseCode": "ALIGNED_OK",
+      "expectedFix": "环境四项完全对齐，可安全进入下一步试运行表与约束验证。"
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "courseCode": "D7310260",
+  "projectName": "星火数科 · 湘农鲜达（研发一组工单体系 T01–T10）",
+  "sourceOfTruth": {
+    "courseMapping": "../../../../docs/星火数科_启动评审/课程与工单映射.json",
+    "courseCrosswalk": "../../../../docs/星火数科_启动评审/课程与工单对照.md",
+    "prd": "../../../../docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md",
+    "semesterPlan": "../curriculum/semester-plan.json",
+    "documentsCatalog": "./documents-catalog.json"
+  },
+  "designPrinciples": [
+    "保留 10 张核心工单编号（T01–T10），按教学日历 24 次课灵活开启对应子任务；严禁用工单号锁定或阻止教师任意跳课。",
+    "允许单次课跨越两张工单（E09 跨 T04/T05；E15 跨 T05/T06），也允许单张工单按业务演进拆分讲授（T08 细分为 T08A 结算试算与 T08B 下单封装）。",
+    "先试建、再优化：E08–E10 先开展 T04 三表试运行，E11/E13/E14 再由对账与改电话异常触发 T03 七表规范化重构；E12 使用独立改价副本。",
+    "所有工单均采用合成业务数据，严格标注五类验证口径（静态语法核对 / 沙盒实算 / 教学模拟 / SQL Server正式实测 / 尚待机房验证）。"
+  ],
+  "tickets": [
+    {
+      "id": "T01",
+      "title": "入职与建模",
+      "businessTitle": "需求分析、台账冲突治理与概念建模",
+      "subTickets": [],
+      "initiator": "xu",
+      "businessSponsor": "zhou",
+      "episodes": ["E01", "E02", "E03", "E04", "E05"],
+      "sections": ["1.1", "1.2", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "8.1"],
+      "knowledgeCount": 26,
+      "knowledgeRange": "K001–K025、K171",
+      "stageId": "stage1",
+      "prdVersion": "V1.0 接到第一单",
+      "portfolioId": "PORTFOLIO_01",
+      "rolesInvolved": ["xu", "lu", "su", "zhou", "chen", "tang", "warehouse", "coop_a_rep"],
+      "businessBackground": "距离县里年度助农直播还有 100 天，星火数科研发一组承接「湘农鲜达」助农生鲜直供项目。目前合作社接单纸条、仓库发货登记与多份 Excel 进销存台账各自为政，首日便出现“接单 5 箱 vs 发货 3 箱”、三份“最终版”Excel 互相覆盖以及同日两位“陈老师”混单问题，亟需建立统一数据模型与变更规范。",
+      "documentIds": ["DOC_01", "DOC_02", "DOC_03", "DOC_04", "DOC_05", "DOC_06", "DOC_07", "DOC_08", "DOC_09"],
+      "acceptanceCriteria": [
+        "区分原始纸单中的已证实事实、未证实假设与证据缺口，向许岚交出三个具体待核实问题，不作无依据补发。",
+        "还原 09:10/09:15/09:18 三份“最终版”Excel 覆盖过程，定位被覆盖单元格并说明合作社/仓库/运营权限边界及 DBMS 价值。",
+        "拆分顾客、商品、订单、订单明细实体，将数量与历史成交单价归属至订单明细，用编号还原两位陈老师订单。",
+        "实验一独立交付个人 E-R 图、关系模式（标注 PK/FK）及多批发货扩展说明，并通过同伴反向读图检验。",
+        "为值班手册补写逻辑设计与物理设计变更影响说明页，明确哪些调整需重新向合作社确认。"
+      ],
+      "keyRisks": [
+        "将商品表当前售价直接充当订单成交价，导致涨价后历史对账失真。",
+        "仅用客户姓名区分订单，在同名客户出现时发生张冠李戴。",
+        "将实验一大屏示范图冒充个人独立成果，或将多批发货物流事实误当成数据库已证实信息。"
+      ],
+      "handoffToNextTickets": [
+        {"targetTicket": "T02", "handoffSummary": "E05 陆工抽屉露出的三家签约合作社清单（COOP_A/B/C）与老周仅含两家的旧报表差异，直接触发 T02 关系代数名单核查。"},
+        {"targetTicket": "T04", "handoffSummary": "T01 梳理的顾客、商品、订单实体与三类完整性规则，为 E08–E10 三表试运行建库提供逻辑起点。"}
+      ]
+    },
+    {
+      "id": "T02",
+      "title": "关系运算",
+      "businessTitle": "签约合作社名单核查与筛选规则等价性验证",
+      "subTickets": [],
+      "initiator": "zhou",
+      "businessSponsor": "county_officer",
+      "episodes": ["E06", "E07"],
+      "sections": ["3.1", "3.2", "3.3", "3.4", "3.5"],
+      "knowledgeCount": 14,
+      "knowledgeRange": "K026–K039",
+      "stageId": "stage2",
+      "prdVersion": "V1.0 接到第一单",
+      "portfolioId": "PORTFOLIO_03",
+      "rolesInvolved": ["zhou", "su", "chen", "tang", "county_officer"],
+      "businessBackground": "县助农办要求回访尚未产生有效成交的签约合作社以便安排帮扶与直播资源。签约名单登记了 COOP_A（桥头）、COOP_B（青溪）、COOP_C（山南）三家，老周从订单侧拉出的运营名单却只有两家；同时两位新人就“从未下单”与“没有成交”两条回访规则能否互换打赌，需要用关系代数与关系演算给出严谨证明或反例。",
+      "documentIds": ["DOC_09", "DOC_10", "DOC_11", "DOC_12"],
+      "acceptanceCriteria": [
+        "运用选择、投影、连接列出指定县在售商品与有成交合作社集合，再用“签约社全集 − 有成交社集合”差运算准确找回 COOP_C。",
+        "逐步骤标注输入输出元组数，明确指出自然连接环节导致 COOP_C 消失的原因及外连接/差运算的补救机制。",
+        "写出限定取值范围的安全关系演算表达式，并构造“仅有取消订单”的合成反例推翻两条筛选规则的等价性。",
+        "将取消单反例录入值班手册，严谨声明暂不凭该逻辑反例提前断言 COOP_C 当月真实交易状态。"
+      ],
+      "keyRisks": [
+        "从订单子集而非签约全集出发查询，导致零成交合作社永远被遗漏。",
+        "漏写连接条件误成笛卡尔积，或写出未限定取值域的不安全关系演算表达式。",
+        "混淆逻辑反例与真实业务核查结论，在 E07 提前剧透或臆断 COOP_C 的真实状态。"
+      ],
+      "handoffToNextTickets": [
+        {"targetTicket": "T06", "handoffSummary": "E06 的签约全集差集思路与 E07 收入值班手册的“仅有取消单”反例，在 E15–E17 三社月报左连接排错中正式落地验证。"},
+        {"targetTicket": "T04", "handoffSummary": "完成理论集合推演后，老周约定试运行演示，团队进入 E08 SQL Server 实机与试运行建表阶段。"}
+      ]
+    },
+    {
+      "id": "T03",
+      "title": "规范化与分解",
+      "businessTitle": "宽表设计异常治理与湘农鲜达正式七表重构",
+      "subTickets": [],
+      "initiator": "lu",
+      "businessSponsor": "zhou",
+      "episodes": ["E11", "E13", "E14"],
+      "sections": ["4.1", "4.2", "4.3", "4.4"],
+      "knowledgeCount": 20,
+      "knowledgeRange": "K040–K059",
+      "stageId": "stage4",
+      "prdVersion": "V2.0 试运行",
+      "portfolioId": "PORTFOLIO_01",
+      "rolesInvolved": ["lu", "zhou", "chen", "tang", "coop_a_rep"],
+      "businessBackground": "试运行期间合作社更改联系电话，老周以为只需两分钟，却发现原始进销存宽表中同一合作社出现 8 处冗余记录并已产生 3 个冲突号码，新签约未上架商品的合作社也无法录入。团队在“怕耽误交付”与“杜绝反复改八遍”之间展开设计论证，最终通过范式分析与无损分解将试运行三表/宽表重构为正式七表。",
+      "documentIds": ["DOC_17", "DOC_18", "DOC_19", "DOC_20"],
+      "acceptanceCriteria": [
+        "在合作社原始宽表上完整复现插入、删除、更新三类异常，提取函数依赖并用 Armstrong 公理/属性闭包求出候选码。",
+        "按 1NF→2NF→3NF→BCNF 流程识别部分依赖与传递依赖，对比两份拆表草图改造范围，明确订单明细中的历史成交单价不可作为冗余删除。",
+        "对拆分后的关系执行自然连接回拼检验与无损连接/保持依赖定理核验，检出错误拆表的虚假元组反例。",
+        "定稿正式七表（合作社、分类、商品、顾客、订单、订单明细、结算日志）并归档旧三表/宽表到七表的字段映射对照表。"
+      ],
+      "keyRisks": [
+        "误把交易时点快照字段（历史成交单价）当成静态冗余删去，导致回拼后旧账随今日涨价失真。",
+        "仅凭一笔样本回连碰巧一致就断言分解无损，忽视无损连接充要条件。",
+        "三表升级七表时拿今日商品现价倒推缺失历史单据，未按合成原单核对。"
+      ],
+      "handoffToNextTickets": [
+        {"targetTicket": "T05", "handoffSummary": "七表正式定稿后为 E15/E16 订单单表查询提供标准化字段口径（E12 提前使用独立副本，不等待 T03 完成）。"},
+        {"targetTicket": "T06", "handoffSummary": "拆出独立合作社表与订单明细表，使 E15/E17 得以从合作社全集出发左连接核查三社月报。"}
+      ]
+    },
+    {
+      "id": "T04",
+      "title": "建库、建表与约束",
+      "businessTitle": "SQL Server 环境就绪、试运行三表建库与库层完整性防线",
+      "subTickets": [],
+      "initiator": "xu",
+      "businessSponsor": "zhou",
+      "episodes": ["E08", "E09", "E10"],
+      "sections": ["5.1", "5.2", "5.3", "7.2", "8.2"],
+      "knowledgeCount": 25,
+      "knowledgeRange": "K060–K077、K157–K162、K172",
+      "stageId": "stage3",
+      "prdVersion": "V2.0 试运行",
+      "portfolioId": "PORTFOLIO_02",
+      "rolesInvolved": ["xu", "lu", "su", "zhou", "chen", "tang", "warehouse"],
+      "businessBackground": "周五试运行演示临近，研发一组首次切入 SQL Server 建库建表。先是出现“建好表同事刷新仍空白”的连错实例/连错库插曲；接着两位新人仅测试了网页输入框便勾选“库存校验通过”，苏瑾提出改走仓库批量导入入口，老周又要求给客户表不存在的 C999 补单；最后陆工要求互换脚本在空电脑上从零复跑交付。",
+      "documentIds": ["DOC_13", "DOC_14", "DOC_15", "DOC_16"],
+      "acceptanceCriteria": [
+        "在 SSMS 中准确辨认实例、版本、当前库与架构名，提交脱敏连接记录并在值班手册补充操作前四查。",
+        "E09 干净起点（P1 库存 5 箱；客户 C1/C2；订单 1–4）下完成五组双副本对照：CHECK(stock>=0) 拒绝 -5 且回查仍为 5，允许 0 与 8；FK 拒绝 C999 仍为 4 单，允许 C1 增至 5 单且有归属。",
+        "向许岚分栏汇报“可以演示”与“可以上线”，明确区分模拟写入与真实仓库文件导入，未测入口单列风险。",
+        "E10 实验二独立从空库创建商品、客户、订单三表（1/2/4行），保留旧数据用 ALTER TABLE 补产地“黔阳”，完成同伴空库首跑、本人同库再跑与末段15分钟订单明细迁移设计（区分购买量 >0 与库存 >=0）。"
+      ],
+      "keyRisks": [
+        "把 CHECK 错写成 `stock > 0`，导致卖完最后一箱库存归零时报错。",
+        "未清空前轮测试污染或仅看“订单数=5”不核对客户归属，造成假通过。",
+        "把模拟 UPDATE 写入或 SQLite 沙盒实算冒充“真实仓库文件导入通过”或“SQL Server 正式实测”。"
+      ],
+      "handoffToNextTickets": [
+        {"targetTicket": "T05", "handoffSummary": "E09 在约束演示中嵌入 T05 的 UPDATE/INSERT 语句阅读，为 E12 实验三完整 DML 实操热身。"},
+        {"targetTicket": "T03", "handoffSummary": "三表试运行上线后暴露的合作社电话重复修改与宽表异常，在 E11 触发 T03 规范化重构。"}
+      ]
+    },
+    {
+      "id": "T05",
+      "title": "增删改与单表查询",
+      "businessTitle": "数据修改安全规范、误改恢复与单表订单核准",
+      "subTickets": [],
+      "initiator": "zhou",
+      "businessSponsor": "xu",
+      "episodes": ["E09", "E12", "E15", "E16"],
+      "sections": ["5.4", "5.5", "8.3", "8.4"],
+      "knowledgeCount": 13,
+      "knowledgeRange": "K078–K088、K173、K174",
+      "stageId": "stage4",
+      "prdVersion": "V2.0 试运行",
+      "portfolioId": "PORTFOLIO_03",
+      "rolesInvolved": ["chen", "tang", "xu", "zhou"],
+      "businessBackground": "试运行期间业务频繁要求调整商品试卖价与拉取订单状态汇总。E09 先读懂更新与插入语句范围；E12 陈一航漏写 WHERE 条件酿成测试商城“全场一元”事故，需保留现场、独立副本复位并定向修复；E15–E16 则需独立核准已支付订单明细与分组汇总，同时认清单表查询无法覆盖全体签约合作社的局限。",
+      "documentIds": ["DOC_14", "DOC_21", "DOC_22", "DOC_23"],
+      "acceptanceCriteria": [
+        "E09 准确读出更新与插入语句的目标表、条件范围与写入值。",
+        "E12 实验三在独立副本（起价 2/3/4 元）中保留误改 3 行证据，复位还原后通过“先查后改 + 精准 WHERE”完成定向改价（影响 1 行，回查 1/3/4 元），验证复位不清空班级档案。",
+        "E15–E16 独立编写含 WHERE、DISTINCT、ORDER BY、聚合、GROUP BY、HAVING 的单表查询，用明细行反向核对分组合计。",
+        "准确解释 WHERE（分组前行过滤）与 HAVING（分组后组过滤）的执行时机差异，并说明仅查订单表为何漏掉零成交签约社。"
+      ],
+      "keyRisks": [
+        "执行 UPDATE/DELETE 前未先 SELECT 核对影响范围且未留存修改前快照。",
+        "将聚合条件写进 WHERE 或在测试副本复位时误操作平台班级档案。",
+        "误把单表已支付订单汇总当成全体签约合作社报表直接对外发送。"
+      ],
+      "handoffToNextTickets": [
+        {"targetTicket": "T06", "handoffSummary": "E15 跨工单衔接与 E16 发现单表查询盲区后，自然进入 T06 多表外连接与子查询三社月报核查。"}
+      ]
+    },
+    {
+      "id": "T06",
+      "title": "多表查询与统计",
+      "businessTitle": "三家签约合作社月报口径对账与零成交社找回",
+      "subTickets": [],
+      "initiator": "xu",
+      "businessSponsor": "county_officer",
+      "episodes": ["E15", "E17"],
+      "sections": ["5.6", "8.5"],
+      "knowledgeCount": 12,
+      "knowledgeRange": "K089–K099、K175",
+      "stageId": "stage5",
+      "prdVersion": "V2.0 试运行",
+      "portfolioId": "PORTFOLIO_03",
+      "rolesInvolved": ["xu", "zhou", "tang", "chen", "lu", "su", "coop_c_rep", "county_officer"],
+      "businessBackground": "月末汇总时，运营部要看“已成交合作社平均销售额”，县助农办要看“全部签约合作社销售情况”。老周打算用同一个平均数回复两封信；唐悦做出社均 150 元月报，每笔已支付订单都能对上，却漏掉了当月仅有取消单的 COOP_C（山南合作社）。即便改用 LEFT JOIN，若在 WHERE 筛右表状态仍会让 COOP_C 再次消失。",
+      "documentIds": ["DOC_22", "DOC_24", "DOC_25", "DOC_26"],
+      "acceptanceCriteria": [
+        "完整掌握内连接、左/右外连接、自连接、IN/EXISTS/比较/相关子查询、UNION、TOP 与 SELECT INTO。",
+        "定位 LEFT JOIN 后在 WHERE 过滤右表支付状态导致退化为内连接的根因，改用 ON 条件过滤或先筛选聚合再左连接 + COALESCE/ISNULL 补零。",
+        "精确复算三社当月有效金额（COOP_A=100元、COOP_B=200元、COOP_C=0元，总额300元），清晰区分成交社均值 150 元（÷2）与全部签约社均值 100 元（÷3）。",
+        "输出更正月报、两套口径适用场景说明与零成交回访名单（COOP_C），支持跳过 E07 时以附带测试单独立核验。"
+      ],
+      "keyRisks": [
+        "把 150 元（2社分母）上报给县里冒充全体签约社均值，导致最需要帮扶的 COOP_C 被遗漏。",
+        "仅交一个 100 元数字而不附逐社明细和零成交名单，县里仍不知该回访哪一家。",
+        "在知识图谱或教学设计中将 E17 同课回顾的 K089/K090 误推为 K175 的先修关系。"
+      ],
+      "handoffToNextTickets": [
+        {"targetTicket": "T07", "handoffSummary": "更正名单后老周联系 COOP_C 确认加入直播，运营频繁刷新三社多表报表变慢，直接触发 T07 视图与索引优化。"},
+        {"targetTicket": "T09", "handoffSummary": "COOP_C 本期零成交被找回并加入直播，为 E23 新一期迎来首笔有效订单埋下价值线闭环。"}
+      ]
+    },
+    {
+      "id": "T07",
+      "title": "视图、索引与游标",
+      "businessTitle": "直播前报表加速、视图封装与跨社退货明细核算",
+      "subTickets": [],
+      "initiator": "zhou",
+      "businessSponsor": "lu",
+      "episodes": ["E18", "E19"],
+      "sections": ["5.7", "5.8", "5.9"],
+      "knowledgeCount": 9,
+      "knowledgeRange": "K100–K108",
+      "stageId": "stage5",
+      "prdVersion": "V3.0 直播前夜",
+      "portfolioId": "PORTFOLIO_04",
+      "rolesInvolved": ["zhou", "lu", "su", "chen", "tang"],
+      "businessBackground": "COOP_C 加入直播筹备后，运营高频刷新复杂多表月报频繁转圈，老周连环催促提速；紧接着老周又带来一笔跨越两家合作社且其中一件发生退货的混合订单，苏瑾要求每一分钱都能精确追到原订单明细行与对应合作社，避免按整单结算串账。",
+      "documentIds": ["DOC_27", "DOC_28", "DOC_29"],
+      "acceptanceCriteria": [
+        "创建规范的运营汇总视图并清晰说明聚合/多表视图的更新限制与权限隔离价值。",
+        "在相同数据、条件和一致返回结果下对比建索引前后的查询计划与读写成本，严格分列实测读数与教学示意，提出索引保留或裁剪建议。",
+        "规范跟踪游标 DECLARE/OPEN/FETCH/CLOSE/DEALLOCATE 五步逐社核算流程，并用集合 GROUP BY 查询复核金额一致性，杜绝未释放游标隐患。",
+        "交付跨社明细归属试算样本与退款待确认边界清单，作为 T08A 结算试算输入。"
+      ],
+      "keyRisks": [
+        "用教学模拟毫秒数冒充真实 SQL Server 性能实测，或盲目滥建索引拖垮前台下单写入。",
+        "游标未配对执行 CLOSE 与 DEALLOCATE 导致会话资源泄漏。",
+        "按订单头而非订单明细行归属货款与退款，导致两家合作社串账。"
+      ],
+      "handoffToNextTickets": [
+        {"targetTicket": "T08", "handoffSummary": "E19 输出的跨社明细试算样本与退款待确认边界，直接作为 E20–E21 工单 T08A 结算试算的基准输入。"}
+      ]
+    },
+    {
+      "id": "T08",
+      "title": "T-SQL、存储过程与触发器",
+      "businessTitle": "合作社结算试算（08A）与下单核心逻辑封装（08B）",
+      "subTickets": [
+        {
+          "id": "T08A",
+          "title": "给合作社试算结算金额（上/下）",
+          "episodes": ["E20", "E21"],
+          "sections": ["6.1", "6.2", "6.3", "6.4"],
+          "knowledgeRange": "K109–K129（21点）",
+          "summary": "E20 攻克金额数据类型、整数除法截断（比例变0）与 10 元分三份 9.99 元尾差归属；E21 攻克退款边界值（整单/部分/恰好退完等号漏项）、自定义函数与 GO 批处理变量作用域。"
+        },
+        {
+          "id": "T08B",
+          "title": "下单流程封装与多行明细校验",
+          "episodes": ["E22"],
+          "sections": ["6.5", "6.6"],
+          "knowledgeRange": "K130–K138（9点）",
+          "summary": "E22 攻克带 OUTPUT 参数的下单存储过程、DML/DDL 触发器与 inserted/deleted 逻辑表，根治过程与触发器双重扣库存及多行明细漏算。"
+        }
+      ],
+      "initiator": "lu",
+      "businessSponsor": "xu",
+      "episodes": ["E20", "E21", "E22"],
+      "sections": ["6.1", "6.2", "6.3", "6.4", "6.5", "6.6"],
+      "knowledgeCount": 30,
+      "knowledgeRange": "K109–K138",
+      "stageId": "stage5",
+      "prdVersion": "V3.0 直播前夜",
+      "portfolioId": "PORTFOLIO_04",
+      "rolesInvolved": ["lu", "su", "xu", "chen", "tang"],
+      "businessBackground": "直播前夕进入核心数据库编程冲刺：先是在分社结算试算中出现 10 元优惠分三份仅合计 9.99 元少一分钱、实付比例因整数除法算成 0；随后许岚微调退款需求，两位新人用“恰好退完”边界帮苏瑾揪出漏等号缺陷并验证 GO 批次作用域；最后在下单封装阶段暴露出存储过程与触发器双重扣库存及多行明细处理漏洞。",
+      "documentIds": ["DOC_29", "DOC_30", "DOC_31", "DOC_32", "DOC_33"],
+      "acceptanceCriteria": [
+        "T08A（上·E20）：用 DECIMAL 修正整数除法截断，通过中间值明确区分截断错与 0.01 元舍入尾差，将尾差归属提请许岚业务确认。",
+        "T08A（下·E21）：编写规范标量/表值结算函数，用整单退/部分退/恰好退完/超额退验证 CASE 与 IF...ELSE/BEGIN...END 边界，在 SSMS 语义下验证 GO 前后局部变量作用域。",
+        "T08B（E22）：明确库存扣减单一职责（过程扣减、触发器专司审计/流水），用单行与多行明细订单验证 inserted 集合汇总无双重扣减、无漏行。",
+        "明确记录当前测试仅覆盖起始库存 100 箱等路径，将低库存高并发（最后一箱）标注为待测边界。"
+      ],
+      "keyRisks": [
+        "用 FLOAT 存金额造成精度误差，或研发擅自决定 0.01 元尾差归属。",
+        "误把 GO 当成 T-SQL 控制流关键字，或在 SQLite 中伪造 GO/存储过程/触发器的 SQL Server 实测结论。",
+        "在 SQL Server 语句级触发器中用标量赋值 `SELECT @x = col FROM inserted` 导致多行写入静默丢行。"
+      ],
+      "handoffToNextTickets": [
+        {"targetTicket": "T09", "handoffSummary": "E22 苏瑾测试单右上角“起始库存 100 箱”引出最后一箱并发边界；若学生在 E22 主动识破该风险，则 T09 平滑转入彩排副本拦截路线。"}
+      ]
+    },
+    {
+      "id": "T09",
+      "title": "事务与并发",
+      "businessTitle": "直播抢购“最后一箱冰糖橙”并发控制、锁与死锁治理",
+      "subTickets": [],
+      "initiator": "xu",
+      "businessSponsor": "zhou",
+      "episodes": ["E23"],
+      "sections": ["6.7"],
+      "knowledgeCount": 5,
+      "knowledgeRange": "K139–K143",
+      "stageId": "stage5",
+      "prdVersion": "V3.0 直播前夜",
+      "portfolioId": "PORTFOLIO_05",
+      "rolesInvolved": ["xu", "lu", "su", "zhou", "chen", "tang", "coop_c_rep"],
+      "businessBackground": "直播正式开启，COOP_C 迎来新一期首笔有效订单，四条主线正式汇合。紧接着另一轮抢购只剩最后一箱冰糖橙，两名顾客同时抢购却都收到成功通知（若班级在 E22 提前识破风险，则在彩排副本复现并暂缓开放，不捏造线上受害者）。许岚暂停受影响抢购入口，陆工在岗拧开保温杯协助全班排查、复测并演练死锁。",
+      "documentIds": ["DOC_34", "DOC_35", "DOC_36"],
+      "acceptanceCriteria": [
+        "完整保留现场原始订单、库存与两条通知证据，准确解释事务 ACID、并发三类问题、封锁协议与 SQL Server 四种隔离级别。",
+        "在双会话中复现先读后扣超卖，改用事务内原子条件扣减（`WHERE stock >= @qty`）+ `@@ROWCOUNT` 检验 + COMMIT 后发通知，复测确认仅成交 1 单、余库 0、通知一致。",
+        "另设独立实验组双会话反序加锁复现死锁（1205），并通过统一资源加锁顺序验证消除方案。",
+        "向许岚提交恢复建议与分工清单，严格区分彩排拦截（无正式受害者）与正式事故（保留原单、老周逐一跟进顾客）；陆工在岗协查并于交班时宣布次日正式休假。"
+      ],
+      "keyRisks": [
+        "强迫已提前发现问题的班级再次经历线上超卖事故（违反 R22）。",
+        "错将陆工休假提前写到 E23（陆工在 E23 在岗协助，E24 才正式休假）。",
+        "只查余库等于 0 而不核对成功订单数和发送通知数，或把单线程沙盒结果外推为 SQL Server 双会话锁实测。"
+      ],
+      "handoffToNextTickets": [
+        {"targetTicket": "T10", "handoffSummary": "直播抢购平稳过关后陆工将 E01 纸单夹进值班手册宣布次日休假，全班进入 E24 独立接班、恢复校验与最小权限评审。"}
+      ]
+    },
+    {
+      "id": "T10",
+      "title": "维护与安全",
+      "businessTitle": "陆工休假独立接班：备份还原链验证、最小权限管控与项目归档",
+      "subTickets": [],
+      "initiator": "xu",
+      "businessSponsor": "su",
+      "episodes": ["E24"],
+      "sections": ["7.3", "7.1"],
+      "knowledgeCount": 21,
+      "knowledgeRange": "K163–K170、K144–K156",
+      "stageId": "stage6",
+      "prdVersion": "V4.0 把系统交给下一位",
+      "portfolioId": "PORTFOLIO_06",
+      "rolesInvolved": ["xu", "su", "chen", "tang", "kefu", "lu"],
+      "businessBackground": "陆工正式休假不在办公室（仅在通话栏接听电话），许岚拿出第一天折过的纸单展开最终交接评审，客服小林恰好来索要整张顾客表核对配送。苏瑾把值班手册翻回第一页，要求两位新人旁观，由接手同事仅凭手册独立完成练习库还原、业务账目核对与多岗位最小权限检验，完成全学期六项工程成果归档。",
+      "documentIds": ["DOC_01", "DOC_37", "DOC_38", "DOC_39", "DOC_40"],
+      "acceptanceCriteria": [
+        "准确编制并演练恢复模式、备份设备与“完整备份(NORECOVERY)→差异备份(NORECOVERY)→日志备份(RECOVERY)”还原顺序，掌握分离/附加与数据导入导出，并以订单/库存/结算回查结果而非仅凭系统提示确认恢复完整。",
+        "落实四级安全模型、Windows/混合身份验证、登录名与数据库用户映射、GRANT/REVOKE/DENY（DENY 优先）、固定/自定义角色与严控 sa 最小权限原则，验证客服小林仅可见脱敏配送必要列。",
+        "由同事仅按手册在独立练习环境完成接手验证，原作者记录首个卡点并补全手册；对照首课纸单说明数据库可证事实与仍需另向仓库核实的分批物流边界。",
+        "严格遵循 E24 四表手册版本 XiangNong_Lab（Product、Customer、Orders、OrderItem）与前序七表版本衔接说明，只签收已核验部分并明示未决项责任人，归档全学期六项成果。"
+      ],
+      "keyRisks": [
+        "还原链中间步骤漏写 NORECOVERY 导致后续差异/日志备份无法继续还原。",
+        "把整张含敏感信息的顾客表或高权限账户（sa/db_owner）直接交给客服违背最小权限原则。",
+        "在 AG09 阶段擅自连接本机真实 SQL Server 五库或覆写 AG06 已有四表手册方案。"
+      ],
+      "handoffToNextTickets": [
+        {"targetTicket": "PORTFOLIO_ARCHIVE", "handoffSummary": "全学期 10 张工单闭环，归档六项工程成果与研发一组独立值班手册；完整期末答辩按教学日历另行安排。"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "episodeId": "E08",
+  "inbox": [
+    {
+      "mailId": "MAIL_E08_01",
+      "from": "lu",
+      "to": [
+        "chen",
+        "tang"
+      ],
+      "cc": [
+        "su"
+      ],
+      "subject": "【试运行环境派发】两组名称相近的练习连接快照与动手前四项核对脚本",
+      "timestamp": "2026-10-05 09:00",
+      "priority": "high",
+      "triggerCondition": "进入 E08 主角电脑邮箱时自动送达",
+      "body": "两位同学：\n\n老周已经约好试运行演示时间，今天我们正式从概念图迈进 SQL Server 环境。附件发去一份只读的四项环境身份核对脚本，以及研发一组整理好的 5 组脱敏双窗口排错快照。\n\n动手建任何业务表之前，务必先把你们各自窗口的实例名、版本、认证方式、当前数据库和默认架构逐项对清楚，千万别像我工作第八年那样把表不小心塞进 master 系统库。\n\n排查完成后，请把脱敏连接核对记录和补写好的《动手前环境核对清单》回发给我归档入值班手册。\n—— 陆沉",
+      "attachments": [
+        {
+          "id": "ATT_E08_01",
+          "name": "01-环境身份四项核对.sql",
+          "fileType": "sql",
+          "relativePath": "./lab/01-环境身份四项核对.sql",
+          "summary": "100% 只读的 SQL Server 四项连接身份与系统库/用户表核对脚本（静态语法核对/尚待机房验证）"
+        },
+        {
+          "id": "ATT_E08_02",
+          "name": "connection-snapshots.json",
+          "fileType": "json",
+          "relativePath": "./lab/connection-snapshots.json",
+          "summary": "5 组脱敏双窗口 SSMS/沙盒连接快照数据集（教学模拟）"
+        },
+        {
+          "id": "ATT_E08_03",
+          "name": "E08-学生任务书.md",
+          "fileType": "markdown",
+          "relativePath": "./student/E08-学生任务书.md",
+          "summary": "E08 课堂四项排查任务与提交物说明"
+        }
+      ]
+    },
+    {
+      "mailId": "MAIL_E08_02",
+      "from": "su",
+      "to": [
+        "chen",
+        "tang"
+      ],
+      "cc": [
+        "lu"
+      ],
+      "subject": "提醒：提交连接记录前务必脱敏，且分清沙盒与机房 SSMS 口径",
+      "timestamp": "2026-10-05 09:40",
+      "priority": "normal",
+      "triggerCondition": "完成第二节五组排错实战准备提交记录单前触发",
+      "body": "两位新人：\n\n回发连接核对记录前顺手做两项检查：\n1. 严禁出现真实登录密码、sa 超级管理员账号或真实个人隐私信息，主机名统一用脱敏代号；\n2. 明确标出你的记录来自“课堂教学模拟快照”还是“机房 SSMS 实机只读核验”，不能拿浏览器内存沙盒冒充真实 SQL Server 实例。\n\n把《动手前环境核对清单》补进陆工值班手册后，下节课咱们就可以正式验表和测约束了。\n—— 苏瑾",
+      "attachments": [
+        {
+          "id": "ATT_E08_04",
+          "name": "E08-脱敏连接核对记录单.md",
+          "fileType": "markdown",
+          "relativePath": "./student/E08-脱敏连接核对记录单.md",
+          "summary": "学生脱敏连接核对与 5 组快照归因填报单"
+        },
+        {
+          "id": "ATT_E08_05",
+          "name": "E08-值班手册动手前核对页模板.md",
+          "fileType": "markdown",
+          "relativePath": "./student/E08-值班手册动手前核对页模板.md",
+          "summary": "研发一组值班手册动手前四步检查插页模板"
+        }
+      ]
+    }
+  ],
+  "replyTemplate": {
+    "to": [
+      "lu"
+    ],
+    "cc": [
+      "su"
+    ],
+    "subjectTemplate": "Re: 【E08 环境核对归档】脱敏连接核对记录与值班手册动手前检查页",
+    "requiredSections": [
+      "5 组双窗口脱敏快照的冲突字段与纠偏方案汇总",
+      "本人连接环境脱敏核对表（标明教学模拟或机房实机口径，零密码/零隐私）",
+      "四大系统库禁区说明与配置管理器排错两要素",
+      "可交接的值班手册《动手前四步环境核对清单》"
+    ],
+    "samplePrompts": [
+      "逐一列出不同实例、误落 master、跨架构与沙盒混用四类排错结论",
+      "明确说明未使用 sa 账号且已对主机与登录名做脱敏处理",
+      "清晰标注当前记录是课堂教学模拟还是机房 SSMS 实机只读核验"
+    ],
+    "acceptanceChecks": [
+      "5 组双窗口差异归因与 lab/env-diagnostic-sim.mjs 推演完全一致",
+      "准确写出 master/model/msdb/tempdb 四大系统库禁建业务表原因",
+      "记录单中零真实密码、零真实个人隐私且环境口径标注真实准确"
+    ]
+  },
+  "openItemsTracking": [
+    {
+      "itemId": "OPEN_E08_01",
+      "description": "在机房真实 SSMS 环境中独立执行只读四项核对脚本并留存个人脱敏实机记录",
+      "owner": "全体实习生",
+      "status": "待复测",
+      "nextStep": "待机房实机上机时运行 lab/01-环境身份四项核对.sql 核验实例名、版本号与练习库权限（尚待机房验证）"
+    },
+    {
+      "itemId": "OPEN_E08_02",
+      "description": "对齐同一练习库看见 dbo.Product 后，验证商品库存与订单归属底层完整性约束",
+      "owner": "chen / tang（苏瑾测试验收）",
+      "status": "后续课次处理",
+      "nextStep": "进入 E09《仓库欠我们五箱橙子》开展 CHECK 与外键五组边界对照实验"
+    }
+  ]
+}

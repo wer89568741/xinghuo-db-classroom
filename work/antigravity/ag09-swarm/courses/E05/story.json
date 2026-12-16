@@ -1,0 +1,190 @@
+{
+  "episodeId": "E05",
+  "storyTitle": "陆工的抽屉里有什么",
+  "storylines": ["career", "growth", "value"],
+  "pacingArchetype": "抽屉伏笔推演型",
+  "opening": {
+    "page1": {
+      "title": "第 05 集 · 陆工的抽屉里有什么",
+      "episodeBadge": "第一幕 · 工单 T01 · 第 5 次课（教室 90 分钟）",
+      "sceneSummary": "整理工位找参考资料时，两位实习生意外看见陆工抽屉里叠着几张日期涂改了三次的休假单。苏瑾摘下一边耳机淡淡说：“上回陆工休假，第二天就被叫回来查库了。”另一边，老周捧着手机急冲冲走来，听说研发要调整存储位置，生怕把刚画好的订单给改乱了。",
+      "hookQuestion": "同样叫“调整数据库”，改订单字段和换存储位置、加索引，哪一项必须重新向合作社确认？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": ["lu", "su", "zhou", "chen", "tang"],
+      "animationBeats": [
+        "16:9 极简白色微缩办公室全景，焦点推至后排左侧陆工工位的半开抽屉与深蓝保温杯。",
+        "特写卡片：三张被划掉重写的休假申请单，叠在《研发一组值班手册》“打我电话”那一页旁。",
+        "右下方入口过道老周拿着手机快步出现，弹出星火邮箱提示：《换个存储位置，会改掉订单吗？》。"
+      ]
+    },
+    "page2": {
+      "title": "本课作战目标与交付物",
+      "coreBusinessProblem": "老周把 6 条性质截然不同的数据库调整需求混在一封邮件里发给研发一组。两位新人需要帮陆工补写值班手册第一页《数据设计变更说明》，划清逻辑设计与物理设计的独立性边界，并在整理抽屉资料时核对出签约合作社名单的异常缺口。",
+      "objectiveBullets": [
+        "掌握数据库设计六大步骤，能把 6 条变更申请精准划分为“逻辑设计变更”与“物理设计变更”（K025，回顾 K012–K013）。",
+        "以历史订单 ORD-1001（5 箱 × 48 元 = 240 元）为证，说明物理存储与存取方法调整不改变业务语义，识破删减历史成交单价的伪优化反例。",
+        "为《研发一组值班手册》补写一页变更影响与业务确认清单，客观登记“签约 3 家合作社、旧报表仅见 2 家”的待查线索（钩住 E06）。"
+      ],
+      "keyKPoints": ["K025"],
+      "previewArtifacts": [
+        "六条数据库变更申请清单（CHG-01 至 CHG-06）",
+        "历史订单基准样本 ORD-1001（240 元 vs 反例 275 元）",
+        "三家签约合作社名单与旧运营报表对比样本"
+      ],
+      "readyCta": "打开主角电脑，帮陆工补写值班手册第一页"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E05_01",
+      "title": "第一幕 · 改过三次日期的休假单",
+      "sceneType": "office_chibi",
+      "location": "研发一组白色微缩办公室 · 陆工后排左桌",
+      "sevenStepStage": "business_problem",
+      "summary": "新人找旧设计草图时发现陆工抽屉里改过日期的休假单，从苏瑾口中得知陆工休假总被叫回救火，决定把值班手册从“打我电话”一步步写成真正能交接的规范；此时老周发来对调整存储位置的担忧邮件。",
+      "cast": ["lu", "su", "chen", "tang", "zhou"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E05_01_A",
+          "visual": "办公室后排左桌微缩视角切入，陆工的深蓝保温杯旁露出一沓旧休假单边角。",
+          "action": "苏瑾转过椅子透露上回陆工休假第二天就回来了，两位新人小声约定这学期替陆工把手写的经验补进值班手册。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E05_01_B",
+          "visual": "星火邮箱气泡亮起，发件人周明，主题《换个存储位置，会改掉订单吗？》。",
+          "action": "老周在邮件里把加订单备注字段、删旧单价列、拆分外键、迁移数据盘、加索引、分盘存储六件事混在一起，焦急问是不是全都要通知合作社重新签字。",
+          "teacherStopHere": true,
+          "classQuestion": "先不翻教材，你觉得老周担心的“换个存储位置”会不会改掉桥头合作社昨天的订单？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E05_02",
+      "title": "第二幕 · 图书馆搬家与改合同：两层独立性预测",
+      "sceneType": "comic_portrait",
+      "location": "研发一组讨论区 · 陆工立绘带教",
+      "sevenStepStage": "prediction",
+      "summary": "全班对“只调索引或迁移存储位置是否需要重发订单业务说明”进行公开预测；陆工用贴近生活的类比引导区分逻辑模式与物理内模式，不抢先公布全部答案。",
+      "cast": ["lu", "chen", "tang", "zhou"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E05_02_A",
+          "visual": "陆工半身立绘出现，手拿保温杯；右侧并列两张卡片：“改订单字段”与“换数据盘并建索引”。",
+          "action": "陈一航脱口想“反正都在数据库里改，干脆打包发通知最省事”，唐悦反问“要是每次加索引都找合作社签字，老周电话不得打爆？”全班冻结预测。",
+          "teacherStopHere": true,
+          "classQuestion": "如果今天只调整索引和文件存储路径，老周应该收到一份新的订单业务说明吗？为什么？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E05_PROACTIVE_SPLIT",
+          "label": "学生主动识破物理独立性边界",
+          "condition": "全班在预测阶段即明确指出“换存储路径与建索引只影响物理读写速度，不改业务字段和历史订单含义，无需业务方重签；而增删改业务字段属逻辑设计必须确认”。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆工直接点赞肯定判断，不再重复低阶铺垫，立刻把六条混合变更申请交由全班做实战分层检验，并拔高追问“存取方法选索引还是顺序扫描有哪些代价”。",
+          "reconvergeTo": "ACT_E05_03"
+        },
+        {
+          "branchId": "BR_E05_BUNDLE_ALL",
+          "label": "学生认为只要动数据库就要通知业务方",
+          "condition": "部分学生出于谨慎认为所有变更都该发业务确认函，或者混淆建索引与改字段。",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "保留学生原判断进入下幕，用图书馆“搬书架+编目录”与“改合同条款”的对照以及 ORD-1001 实际推演来验证两层独立性边界。",
+          "reconvergeTo": "ACT_E05_03"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E05_03",
+      "title": "第三幕 · 六条变更分层实战与存取方法选型",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 · 变更影响评估台",
+      "sevenStepStage": "operation",
+      "summary": "师生切入主角电脑，对照首版五表关系模式（合作社/商品/顾客/订单/订单明细）与旧订单 ORD-1001，逐条将 CHG-01 至 CHG-06 归入逻辑设计或物理设计，并评估索引、顺序、哈希、聚簇等存取方法。",
+      "cast": ["lu", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E05_03_A",
+          "visual": "主角电脑展开六卡交互流，左侧为初始关系模式与 ORD-1001 样本，右侧为 6 条变更申请。",
+          "action": "学生依次检查 CHG-01（新增配送备注列）、CHG-02（删明细成交单价列）、CHG-03（拆分多对多联系键）、CHG-04（数据文件迁至独立高速盘）、CHG-05（OrderTime 建非聚集索引）、CHG-06（订单与日志分盘存储），标注受影响位置与是否需业务方确认。",
+          "teacherStopHere": true,
+          "classQuestion": "老周经常按“下单日期”查当月订单，在顺序扫描和日期索引之间怎么选？加了索引后录入新订单会有什么额外代价？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E05_04",
+      "title": "第四幕 · 苏瑾的双反例拷问：240 元变 275 元",
+      "sceneType": "split_comparison",
+      "location": "主角电脑 · 反例对照视图",
+      "sevenStepStage": "counterexample",
+      "summary": "苏瑾抛出两个极易踩坑的反例：一是伪装成“省空间优化”的逻辑删列（删 UnitPrice 致旧单 240 元变 275 元），二是把纯物理迁移渲染成业务改版造成合作社恐慌；强化分层治理铁律。",
+      "cast": ["su", "lu", "chen", "tang", "zhou"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E05_04_A",
+          "visual": "分屏对照：左侧显示 ORD-1001 原账 5 箱 × 48 元 = 240 元；右侧演示误删 UnitPrice 后次日商品涨价至 55 元，系统重算成 275 元。",
+          "action": "苏瑾追问“有人说删掉成交单价能省硬盘空间，这算物理优化还是逻辑破坏？”引导学生用 35 元差额证明它彻底破坏了历史业务语义。",
+          "teacherStopHere": true,
+          "classQuestion": "同样声称“为了省空间/提速度”，如何一眼识破披着物理优化外衣的逻辑破坏？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E05_PROACTIVE_PRICE_GUARD",
+          "label": "学生提前识别 CHG-02 不可删成交单价",
+          "condition": "学生在第三幕分类时已主动指出 CHG-02 会导致历史订单金额随商品现价漂移、坚决否决该变更。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "苏瑾挑眉肯定“警惕性涨得挺快”，请学生用 ORD-1001 的 240 元 vs 275 元算式把理由写入手册禁区条款，不强行回退让他们犯错。",
+          "reconvergeTo": "ACT_E05_05"
+        },
+        {
+          "branchId": "BR_E05_PRICE_MISCLASSIFIED",
+          "label": "学生曾将 CHG-02 误归为省空间的物理优化",
+          "condition": "学生误以为删重复单价列只是节省存储空间的物理操作。",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "通过分屏重算 5×48=240 与 5×55=275 的真实对账事故，让学生亲眼看见业务语义已被篡改，自主修订为高危逻辑变更并标注必须拦截。",
+          "reconvergeTo": "ACT_E05_05"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E05_05",
+      "title": "第五幕 · 补写手册第一页与抽屉底的三社清单",
+      "sceneType": "office_chibi",
+      "location": "研发一组办公室 + 主角电脑星火邮箱",
+      "sevenStepStage": "business_explanation",
+      "summary": "两位新人完成值班手册第一页《数据设计变更影响与业务确认说明》并回复老周；收拾抽屉底时，发现一份三家合作社签约清单，却与老周发来的两家旧报表对不上数，留下 E06 悬念。",
+      "cast": ["chen", "tang", "lu", "zhou"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E05_05_A",
+          "visual": "主角电脑值班手册新增第 1 页并归档，老周回复“这下我心里有底了，不用再拿磁盘的事去吓合作社”。",
+          "action": "学生提交手册变更说明页与给老周的回信，明确列出 CHG-01/02/03 需业务确认（其中 CHG-02 建议否决）、CHG-04/05/06 由研发评估留档执行。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E05_05_B",
+          "visual": "桌面并排弹出两张只读卡片：左侧《签约合作社清单》列着 COOP_A 桥头、COOP_B 青溪、COOP_C 山南（共 3 家）；右侧《老周旧运营报表》只列着 COOP_A、COOP_B（共 2 家）。",
+          "action": "唐悦数了两遍纸上的名字停住笔：“等等，抽屉里签了三家，老周这张旧表里怎么少了一家？”陆工提醒先登记待查，下节课拿关系代数把名单彻底查清楚（绝不提前推断第三家原因）。",
+          "teacherStopHere": true,
+          "classQuestion": "签约 3 家、旧报表只见 2 家——在没看到完整订单记录前，我们只记录什么客观事实，把什么留到下节课查？"
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "主角陈一航（A 桌）起初图省事想把 6 条变更打包发通知，被邻座唐悦提醒“老周电话会被打爆”，随后在电脑上完成分层说明页与手册补录。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "主角唐悦（B 桌）先质疑邻座陈一航“打包全通知”的做法，在电脑上主导整理六条变更的分层判据与业务确认清单，课尾最先数出签约 3 家与旧表 2 家的缺口。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E05",
+  "title": "E05《陆工的抽屉里有什么》视觉、数据与学生材料清单",
+  "notes": "所有路径均为相对本文件（courses/E05/assets/asset-manifest.json）的有效相对路径；完全复用仓库定稿视觉资产，零占位图、零本机绝对路径。",
+  "visualAssets": [
+    {
+      "assetId": "AST_E05_OFFICE_BG",
+      "usage": "常驻 16:9 极简白色微缩办公室背景（开场页 1 与 SHOT-E05-01）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg"
+    },
+    {
+      "assetId": "AST_E05_PORTRAIT_LU",
+      "usage": "陆工正常比例立绘（图书馆类比、分层指导与课尾定调不提前猜测）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg"
+    },
+    {
+      "assetId": "AST_E05_PORTRAIT_SU",
+      "usage": "苏瑾正常比例立绘（透露休假单往事与 CHG-02 删单价反例拷问）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg"
+    },
+    {
+      "assetId": "AST_E05_PORTRAIT_ZHOU",
+      "usage": "老周正常比例立绘（担心换存储位置改乱订单与业务确认回复）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg"
+    },
+    {
+      "assetId": "AST_E05_PORTRAIT_CHEN",
+      "usage": "陈一航正常比例立绘（A 桌主角或邻座）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg"
+    },
+    {
+      "assetId": "AST_E05_PORTRAIT_TANG",
+      "usage": "唐悦正常比例立绘（B 桌主角或邻座，课尾数出三社与两家旧表缺口）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg"
+    },
+    {
+      "assetId": "AST_E05_AVATARS_IM",
+      "usage": "主角电脑星火 IM 与邮箱小头像（操作期不弹立绘）",
+      "sourceType": "existing_reused",
+      "files": [
+        "../../../../../../public/e24/assets/avatar-lu.jpg",
+        "../../../../../../public/e24/assets/avatar-su.jpg",
+        "../../../../../../public/e24/assets/avatar-zhou.jpg",
+        "../../../../../../public/e24/assets/avatar-chen.jpg",
+        "../../../../../../public/e24/assets/avatar-tang.jpg",
+        "../../../../../../public/e24/assets/avatar-xu.jpg"
+      ]
+    },
+    {
+      "assetId": "AST_E05_SEATS_Q",
+      "usage": "常驻办公室工位 Q 版角色",
+      "sourceType": "existing_reused",
+      "files": [
+        "../../../../../../public/e24/assets/seat-chen.png",
+        "../../../../../../public/e24/assets/seat-tang.png",
+        "../../../../../../public/e24/assets/seat-su.png",
+        "../../../../../../public/e24/assets/seat-xu.png"
+      ]
+    }
+  ],
+  "labArtifacts": [
+    {
+      "id": "LAB_E05_00",
+      "name": "change-requests-brief-e05.json",
+      "relativePath": "../lab/change-requests-brief-e05.json",
+      "verificationLabel": "教学模拟"
+    },
+    {
+      "id": "LAB_E05_01",
+      "name": "change-requests-e05.json",
+      "relativePath": "../lab/change-requests-e05.json",
+      "verificationLabel": "教学模拟"
+    },
+    {
+      "id": "LAB_E05_02",
+      "name": "coop-signing-vs-report-e05.json",
+      "relativePath": "../lab/coop-signing-vs-report-e05.json",
+      "verificationLabel": "教学模拟"
+    },
+    {
+      "id": "LAB_E05_03",
+      "name": "evaluate-changes.mjs",
+      "relativePath": "../lab/evaluate-changes.mjs",
+      "verificationLabel": "教学模拟"
+    }
+  ],
+  "studentMaterials": [
+    {
+      "id": "STU_E05_01",
+      "name": "E05-学生任务书.md",
+      "relativePath": "../student/E05-学生任务书.md"
+    },
+    {
+      "id": "STU_E05_02",
+      "name": "E05-逻辑与物理变更分类记录单.md",
+      "relativePath": "../student/E05-逻辑与物理变更分类记录单.md"
+    },
+    {
+      "id": "STU_E05_03",
+      "name": "E05-值班手册变更说明页模板.md",
+      "relativePath": "../student/E05-值班手册变更说明页模板.md"
+    }
+  ],
+  "audioPolicy": {
+    "ttsProvider": "aliyun_bailian_cloud_only",
+    "localTtsForbidden": true,
+    "offlineBehavior": "教室断网时仅使用大字号预写字幕、L1–L3 离线提示与本地交互卡片流"
+  }
+}

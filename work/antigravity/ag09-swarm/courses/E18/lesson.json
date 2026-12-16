@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E18",
+  "lessonNo": 18,
+  "week": 10,
+  "title": "视图与索引",
+  "storyTitle": "客户还在等那个转圈圈",
+  "subtitle": "运营专用视图、更新限制与索引读写权衡（七表体系 · 直播前夜调优）",
+  "tickets": ["T07"],
+  "stageId": "stage5",
+  "act": 3,
+  "room": "机房",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": ["K100", "K101", "K102", "K103", "K104", "K105", "K106"],
+  "prerequisites": {
+    "episodes": ["E14", "E15", "E17"],
+    "knowledge": ["K081", "K089", "K090", "K175"],
+    "skipEntryNotice": "直接跳入第18课时，自带定稿七表数据副本、三社已纳入直播备战的背景说明与高频运营慢查询模板，不依赖前序 E17 漏社纠偏的班级过程记忆。"
+  },
+  "roles": ["zhou", "lu", "chen", "tang", "su", "xu", "coop_c_rep"],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "性能权衡与读写对比型",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_Stage5_V3",
+    "schemaStage": "stage5",
+    "verificationLabels": ["静态语法核对", "沙盒实算", "教学模拟", "尚待机房验证"],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "三家签约合作社（桥头社、青溪社、山南社）均已确认参加助农直播筹备。运营与老周频繁刷新三社月报与订单查询导致页面转圈等待，本课封装运营脱敏/聚合视图，并在相同数据与筛选条件下对照建索引前后的查询计划与写入代价。",
+    "injectedArtifacts": [
+      "七表合成数据快照（Cooperative/Category/Product/Customer/Orders/OrderItem/SettlementLog）",
+      "运营高频慢查询脚本（含按状态+时间段筛选与三社月报汇总）",
+      "实测读数与教学示意分栏记录表"
+    ],
+    "defaultPriorState": {
+      "coopCConfirmedLive": true,
+      "schemaStage": "stage5_seven_tables",
+      "baseMonthlyTotals": { "COOP_A": 100, "COOP_B": 200, "COOP_C": 0 }
+    }
+  }
+}

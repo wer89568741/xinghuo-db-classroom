@@ -1,0 +1,288 @@
+{
+  "at": "2026-12-14T14:41:43.812Z",
+  "root": "D:\\DATA_BASE\\public\\e24",
+  "total": 56,
+  "failed": 0,
+  "results": [
+    {
+      "name": "本机桥接服务启动",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "参考顺序 SIMPLE/T1",
+      "pass": true,
+      "info": "1020/1020"
+    },
+    {
+      "name": "参考顺序 SIMPLE/T1/日志盘坏",
+      "pass": true,
+      "info": "1020/1020"
+    },
+    {
+      "name": "参考顺序 SIMPLE/T2",
+      "pass": true,
+      "info": "1020/1020"
+    },
+    {
+      "name": "参考顺序 SIMPLE/T3",
+      "pass": true,
+      "info": "750/750"
+    },
+    {
+      "name": "参考顺序 FULL/T1",
+      "pass": true,
+      "info": "1210/1210"
+    },
+    {
+      "name": "参考顺序 FULL/T1/日志盘坏",
+      "pass": true,
+      "info": "1080/1080"
+    },
+    {
+      "name": "参考顺序 FULL/T2",
+      "pass": true,
+      "info": "1194/1194"
+    },
+    {
+      "name": "参考顺序 FULL/T3",
+      "pass": true,
+      "info": "919/919"
+    },
+    {
+      "name": "参考顺序 BULK_LOGGED/T1",
+      "pass": true,
+      "info": "1210/1210"
+    },
+    {
+      "name": "参考顺序 BULK_LOGGED/T1/日志盘坏",
+      "pass": true,
+      "info": "1080/1080"
+    },
+    {
+      "name": "参考顺序 BULK_LOGGED/T2",
+      "pass": true,
+      "info": "1194/1194"
+    },
+    {
+      "name": "参考顺序 BULK_LOGGED/T3",
+      "pass": true,
+      "info": "840/840"
+    },
+    {
+      "name": "只还原差异 → 报基线与 3118/3117",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "提前 RECOVERY → 失败",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "没有 RECOVERY → 库未联机",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "跳过日志 → 日志链断 4305",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "过早日志 → 4326 警告可继续",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "逐份累加差异 → 提示不必",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "大容量日志 STOPAT 落入批量段 → 拒绝",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "误删恢复过头 → 误操作回来",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "简单模式禁止日志",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "开场 1：封面无常驻 8 步顶栏",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "开场 2：目标页显示“去工位”",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "办公室：陆工空椅子便利贴可见",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "办公室：点击便利贴看到陆工留言",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "桌面：右下角弹出岚姐新邮件通知",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "星火邮箱：岚姐任务邮件 + 预测记录",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "值班手册·时间轴：只还原差异报错",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "值班手册·时间轴：排对恢复到 20:10",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "星火 IM：已回复客服最小权限方案",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "桌面 SSMS：已实连本机 SQL Server 2019",
+      "pass": true,
+      "info": "DESKTOP-ESDJ0SF / 15.0.2000.5"
+    },
+    {
+      "name": "桌面 SSMS：检测到桌面版 Ssms.exe",
+      "pass": true,
+      "info": "C:\\Program Files (x86)\\Microsoft SQL Server Management Studio 20\\Common7\\IDE\\Ssms.exe"
+    },
+    {
+      "name": "SQL Server 实测 00：返回真实 15.0.2000.5",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "SQL Server 实测 01：建库 XN24_88 且对象树列出七表",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "SQL Server 实测 02 第 4 段：对象树显示 XN24_88_R 正在还原",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "SQL Server 实测 02 第 5 段：XN24_88_R 变为 ONLINE",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "SQL Server 实测 04：结算对账 5 行一致",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "SQL Server 实测 03 第 2 段：xn_kefu 查视图电话脱敏",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "SQL Server 实测 03 第 3 段：xn_kefu 查顾客表被消息 229 拒绝",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "SQL Server 实测 03 第 6 段：REVOKE 后视图也被 229 拒绝",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "湘农鲜达后台：实连同步显示 O24051 与库存 38 / 19",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "安全防护：拒绝删除非 XN24_* 系统库",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "SQL Server 实测 99：已清理测试库 XN24_88",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "交班回信：自动带入 r1 为 SQL Server 实测",
+      "pass": true,
+      "info": "real"
+    },
+    {
+      "name": "交班回信：r2 自动带入 O24051 合作社与金额（无 undefined）",
+      "pass": true,
+      "info": "O24051 追到 黔阳柑橘合作社 118.00、炎陵黄桃合作社 88.00"
+    },
+    {
+      "name": "交班回信：齐备后可合上蓝文件夹",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "导出记录完整含实测与回信",
+      "pass": true,
+      "info": "第24课跟做记录_XN24_88.txt"
+    },
+    {
+      "name": "F8 课堂暂停可用",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "1920 实测全程无脚本报错",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "1366 断网 file:// 自动降级教学模拟并可执行建库",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "1366 按 Esc 退回办公室",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "1366 断网无外部请求与脚本报错",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "1024 断网 file:// 自动降级教学模拟并可执行建库",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "1024 按 Esc 退回办公室",
+      "pass": true,
+      "info": ""
+    },
+    {
+      "name": "1024 断网无外部请求与脚本报错",
+      "pass": true,
+      "info": ""
+    }
+  ]
+}

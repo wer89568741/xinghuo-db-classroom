@@ -1,0 +1,159 @@
+{
+  "episodeId": "E17",
+  "schemaVersion": "1.0.0",
+  "note": "本清单统一使用相对本文件（courses/E17/assets/asset-manifest.json）的正斜杠相对路径，严格复用仓库既有定稿视觉资产，不新增重复底图，不含任何本地盘符路径。",
+  "generatedAssets": [
+    {
+      "assetId": "KEY_ART_E17_MISSING_COOP",
+      "category": "key_art",
+      "usage": "E17 专属 16:9 现代都市国漫关键原画《消失的第三家合作社》（两页开场第 1 页与全学期原画画廊）",
+      "relativePath": "../../../art/generated/e17_missing_third_coop.png",
+      "sourceType": "AG09新增原画"
+    }
+  ],
+  "reusedAssets": [
+    {
+      "assetId": "BG_OFFICE_MAIN",
+      "category": "scene",
+      "usage": "两页开场与常驻极简白色微缩办公室主背景（Marvis 风格）",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "PORTRAIT_TANG",
+      "category": "portrait",
+      "usage": "唐悦正式立绘（第一幕展示 150 元报表、第二幕面对左连接仍出两行）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "PORTRAIT_CHEN",
+      "category": "portrait",
+      "usage": "陈一航正式立绘（拖出签约三社名单、查出 O1703 取消单）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "PORTRAIT_XU",
+      "category": "portrait",
+      "usage": "许岚正式立绘（蓝文件夹笔停在“全部”下方、双口径业务追问）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "PORTRAIT_LU",
+      "category": "portrait",
+      "usage": "陆沉正式立绘（引导排查 WHERE 与 ON 执行顺序）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "PORTRAIT_SU",
+      "category": "portrait",
+      "usage": "苏瑾正式立绘（追问 NULL 补零与交叉订单集反例验证）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "PORTRAIT_ZHOU",
+      "category": "portrait",
+      "usage": "周明正式立绘（转发两份催报邮件、联系山南合作社商讨直播）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "AVATAR_TANG",
+      "category": "avatar",
+      "usage": "星火邮箱与 IM 唐悦小头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-tang.jpg",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "AVATAR_CHEN",
+      "category": "avatar",
+      "usage": "星火邮箱与 IM 陈一航小头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-chen.jpg",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "AVATAR_XU",
+      "category": "avatar",
+      "usage": "星火邮箱与 IM 许岚小头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-xu.jpg",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "AVATAR_LU",
+      "category": "avatar",
+      "usage": "星火邮箱与 IM 陆沉小头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-lu.jpg",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "AVATAR_SU",
+      "category": "avatar",
+      "usage": "星火邮箱与 IM 苏瑾小头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-su.jpg",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "AVATAR_ZHOU",
+      "category": "avatar",
+      "usage": "星火邮箱与 IM 老周小头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-zhou.jpg",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "SEAT_CHEN",
+      "category": "chibi_seat",
+      "usage": "常驻办公室 A 桌陈一航 2.5 头身工位图",
+      "relativePath": "../../../../../../public/e24/assets/seat-chen.png",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "SEAT_TANG",
+      "category": "chibi_seat",
+      "usage": "常驻办公室 B 桌唐悦 2.5 头身工位图",
+      "relativePath": "../../../../../../public/e24/assets/seat-tang.png",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "SEAT_SU",
+      "category": "chibi_seat",
+      "usage": "常驻办公室后排中苏瑾 2.5 头身工位图",
+      "relativePath": "../../../../../../public/e24/assets/seat-su.png",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "SEAT_XU",
+      "category": "chibi_seat",
+      "usage": "常驻办公室后排右许岚 2.5 头身工位图",
+      "relativePath": "../../../../../../public/e24/assets/seat-xu.png",
+      "sourceType": "已有复用"
+    },
+    {
+      "assetId": "BRAND_SPARK_SVG",
+      "category": "ui_icon",
+      "usage": "星火数科桌面/邮箱/月报抬头图标",
+      "relativePath": "../../../../../../public/e24/assets/spark.svg",
+      "sourceType": "已有复用"
+    }
+  ],
+  "audioPolicy": {
+    "provider": "阿里云百炼云端 TTS（本轮离线交付不调用付费接口，dialogue.json 中 audioFile 统一为 null）",
+    "offlineFallback": "纯字幕 + 预设分级文字提示",
+    "localVoiceInferenceForbidden": true
+  },
+  "localCourseFiles": [
+    "../lab/synthetic-dataset.json",
+    "../lab/01-初始化数据.sql",
+    "../lab/02-内连接150元对比.sql",
+    "../lab/03-外连接WHERE过滤陷阱反例.sql",
+    "../lab/04-正确外连接与子查询100元口径.sql",
+    "../lab/05-核对脚本.sql",
+    "../student/实验五-学生独立实验指导书.md",
+    "../student/口径对比记录表.md",
+    "../student/县里月报说明模板.md",
+    "../student/2026-10-签约名单与合成订单快照.json"
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "episodeId": "E21",
+  "storyTitle": "岚姐说需求只改一点点",
+  "storylines": [
+    "career",
+    "growth",
+    "bond"
+  ],
+  "pacingArchetype": "反客为主查漏与边界攻防型",
+  "opening": {
+    "page1": {
+      "title": "第 21 集 · 岚姐说需求只改一点点",
+      "episodeBadge": "E21 · T08A（下）· 第四幕",
+      "sceneSummary": "离助农直播越来越近。许岚刚确认完 E20 的尾差口径，顺手发来一句“退款规则只改一点点：整单退、部分退、刚好退完都测一下”。向来爱给新人挑刺的苏瑾，破天荒把自己的脚本和测试清单推到实习生桌前：“这回换你们找我的漏洞。”",
+      "hookQuestion": "当退款金额恰好等于实付 100.00 元，而脚本里又夹着一行 GO 和一段缩进整齐的 IF 语句时，究竟有几个雷等着炸？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": [
+        "xu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "animationBeats": [
+        "微缩白色办公室定场，许岚工位弹出邮件图标，标题闪烁《关于退款结算口径的微调确认》",
+        "苏瑾转椅滑到 A/B 工位旁，摘下一侧耳机把一份带批注的 T-SQL 测试清单推到屏幕中央",
+        "视角推入主角电脑，左侧呈现苏瑾脚本，右侧亮起 100.00 元退款边界试算面板"
+      ]
+    },
+    "page2": {
+      "title": "本课目标与业务边界",
+      "coreBusinessProblem": "湘农鲜达需要在直播前定稿退款结算试算规则与分社汇总函数。但测试组初版脚本存在跨 GO 批次变量失效、IF 缺 BEGIN...END 误写日志以及 CASE 遗漏“恰好退完”等号边界三大隐患，必须逐一复现、修复并封装为可复用函数。",
+      "objectiveBullets": [
+        "分清客户端批处理分隔符 GO 与局部变量作用域边界，定位并修复 137 未声明变量报错（K125）",
+        "排查 IF 缺 BEGIN...END 缩进陷阱与 CASE 漏等号边界，用 0.00/30.00/100.00/100.01 四组用例补全逻辑（K126–K128）",
+        "综合运用内置函数与标量、内联表值、多语句表值三类自定义函数封装结算规则，并规范 WHILE 循环防死循环边界（K119–K124、K129）"
+      ],
+      "keyKPoints": [
+        "K119",
+        "K120",
+        "K121",
+        "K122",
+        "K123",
+        "K124",
+        "K125",
+        "K126",
+        "K127",
+        "K128",
+        "K129"
+      ],
+      "previewArtifacts": [
+        "T-SQL GO 批次作用域与退款边界模拟器（教学模拟）",
+        "四份 T-SQL 核对脚本（静态语法核对 / 尚待机房验证）",
+        "苏瑾脚本漏测排查报告与给许岚的复核回信"
+      ],
+      "readyCta": "接过苏瑾的测试清单，开始排雷"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E21_01",
+      "title": "第一幕 · “只改一点点”与反客为主的测试单",
+      "sceneType": "office_chibi",
+      "location": "研发一组白色微缩办公室 · 实习生 A/B 工位",
+      "sevenStepStage": "business_problem",
+      "summary": "许岚发来退款口径微调邮件，苏瑾把自己的初版试算脚本和测试清单直接交给陈一航与唐悦复核，成长线迎来第一次角色互换——由实习生来审测试师姐的代码。",
+      "cast": [
+        "xu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E21_01_01",
+          "visual": "办公室俯视镜头，许岚工位发出一封高优先级邮件，陆沉在后排淡定拧开保温杯。",
+          "action": "许岚确认 E20 的定点小数结算规范，同时补充一句：合作社要求退款支持整单退、部分退，尤其“刚好退完”和“超额退款”要拦准。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E21_01_02",
+          "visual": "切至测试师姐苏瑾半身立绘（耳机挂颈），将一份标注着 3 组用例的清单发到项目群。",
+          "action": "苏瑾表示自己赶着测下单流程，先写了一版退款校验脚本和清单，请陈一航和唐悦帮忙挑毛病，看看能不能找出她漏掉的边界。",
+          "teacherStopHere": true,
+          "classQuestion": "平时都是苏瑾挑新人毛病，今天换你们审她的脚本，拿到一份别人的 SQL 脚本，第一步应该先查什么？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E21_02",
+      "title": "第二幕 · 先预测再开机：GO、缩进与消失的等号",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 · T-SQL 审查面板与批次作用域模拟器",
+      "sevenStepStage": "prediction",
+      "summary": "两位实习生并排读脚本，在运行前定格预测三处可疑点：中间的 GO 会不会清掉 @discountRate、缩进的两行 IF 会不会全被控制、实付 100.00 退款 100.00 会进哪条 CASE 分支。",
+      "cast": [
+        "chen",
+        "tang",
+        "su"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E21_02_01",
+          "visual": "主角电脑展开《苏瑾退款试算脚本v1.sql》，高亮第 1 批次的 DECLARE @discountRate 与分隔符 GO。",
+          "action": "陈一航以为同一个脚本文件里声明的变量整页通用，唐悦却盯住了中间那行 GO 和下面少了等号的 WHEN 条件。",
+          "teacherStopHere": true,
+          "classQuestion": "先写预测再运行：如果点击执行，第 2 批次能读到 @discountRate = 0.10 吗？实付 100.00 退 100.00 会显示什么状态？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E21_PROACTIVE_CATCH",
+          "label": "全班提前识破三处漏洞",
+          "condition": "学生在运行模拟器前即准确指出：GO 切分批次会销毁局部变量、CASE 漏掉了 Refund = Paid 等号边界、IF 未加 BEGIN...END 导致第二句无条件执行。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "苏瑾立刻收起考校表情，摘下耳机认可全班的静态代码审查眼力，随即要求学生不要停留在口头结论，而是用模拟器和 4 组边界数据跑出可归档的复现与修复证据。",
+          "reconvergeTo": "ACT_E21_03"
+        },
+        {
+          "branchId": "BR_E21_EMPIRICAL_DISCOVERY",
+          "label": "按直觉预测后通过运行证据揭示漏洞",
+          "condition": "部分学生认为同一文件内变量可跨 GO 使用，或认为缩进语句都在 IF 管辖内，进入模拟器运行后对照报错与分支结果发现偏差。",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "模拟器在 Batch 2 清晰报出 SQL Server 137 作用域错误，并在 100.00 边界落入 ELSE，学生在真实反馈对比中定位根因并启动修复。",
+          "reconvergeTo": "ACT_E21_03"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E21_03",
+      "title": "第三幕 · 精准排雷：“这关算你们赢”",
+      "sceneType": "split_comparison",
+      "location": "主角电脑 · 左侧原脚本 / 右侧修复与四组边界对照",
+      "sevenStepStage": "operation",
+      "summary": "学生逐一修复 GO 跨批次声明、补齐 IF 的 BEGIN...END 代码块并补全 WHEN @RefundAmount = @PaidAmount 等号分支；用 100.00 元恰好退完的边界明细击中苏瑾清单盲区。",
+      "cast": [
+        "chen",
+        "tang",
+        "su"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E21_03_01",
+          "visual": "分屏左侧显示 Batch 2 红色 137 报错与 30.00 元误插异常日志记录，右侧切换修复版全部绿标通过。",
+          "action": "学生合并批处理作用域，为 IF 分支加上 BEGIN...END，并用 0.00、30.00、100.00、100.01 四组用例完整验证退款状态。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E21_03_02",
+          "visual": "正常比例立绘特写：苏瑾摘下颈间耳机放在桌上，看着 100.00 元恰好退完的对照行微微一笑。",
+          "action": "苏瑾核对完四组边界与补测记录，干脆认输：“清单里确实少了等号那一边，还有那行偷懒没包 BEGIN...END 的语句。这关算你们赢。”",
+          "teacherStopHere": true,
+          "classQuestion": "为什么我们不仅要测 30.00 和 100.01，还必须把 0.00 和 100.00 这两个刚好踩在线上的值写进验收表？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E21_IF_BLOCK_EARLY_FIX",
+          "label": "学生同步提前补全 NULL 边界防护",
+          "condition": "学生在修复等号分支时主动想到退款金额或实付金额为 NULL 时 CASE 会穿透至 ELSE，提前增加 IS NULL 判定分支。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "苏瑾在补测清单上额外加注“空值防御已覆盖”，提醒写入标量函数时同样保留 NULL 拦截。",
+          "reconvergeTo": "ACT_E21_04"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E21_04",
+      "title": "第四幕 · 函数封装与 WHILE 循环的取舍",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 · 函数封装与集合对照工作区",
+      "sevenStepStage": "counterexample",
+      "summary": "陆沉加入技术复核：指导实习生用字符串、日期和类型转换函数清洗输入，再将试算逻辑分别沉淀为标量函数、内联表值函数和多语句表值函数，并用 WHILE 死循环反例强调集合查询优先原则。",
+      "cast": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E21_04_01",
+          "visual": "屏幕分栏展示三类自定义函数结构卡片：fn_CalcRefundStatus、tvf_CoopPeriodSummary、mstvf_RefundAuditDetail。",
+          "action": "陆沉提醒：把单条规则写成标量函数方便复核，但查三家合作社整月汇总时，要优先用内联表值函数保留 COOP_C 的零成交行并让优化器直接展开。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E21_04_02",
+          "visual": "弹出 WHILE 循环漏写 SET @idx = @idx + 1 的死循环模拟告警条与集合查询对比。",
+          "action": "陈一航试写 WHILE 逐行扫描退款申请，发现漏写步进就卡死；陆沉借机强调防死循环护栏，以及“能用集合算的，别用循环一行行磨”。",
+          "teacherStopHere": true,
+          "classQuestion": "内联表值函数和多语句表值函数在写法上差在哪几行？为什么统计报表更偏爱内联表值函数？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E21_05",
+      "title": "第五幕 · 试算对上了，下单怎么扣了两次库存？",
+      "sceneType": "office_chibi",
+      "location": "研发一组办公室 · 收尾交接与下集钩子",
+      "sevenStepStage": "business_explanation",
+      "summary": "两位实习生向许岚和苏瑾提交试算脚本、边界补测表与机房待验清单，圆满收官工单 T08A。就在松一口气时，苏瑾在测试下单链路里发现一笔订单竟留下两条扣库存记录，直接引出 E22。",
+      "cast": [
+        "xu",
+        "su",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E21_05_01",
+          "visual": "星火邮箱显示回信已归档，值班手册新增《T-SQL 批处理与边界审查四条守则》。",
+          "action": "许岚审阅回信，肯定两人如实标注了“已完成静态语法核对与教学模拟，SSMS 实测与执行计划待机房复核”，没有夸大验收结论。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E21_05_02",
+          "visual": "苏瑾工位弹出后台流水截图：单笔订单 O2201 对应两条相邻的库存扣减记录。",
+          "action": "苏瑾皱眉把截图甩进项目群：“试算函数是对上了，可我刚测了一笔下单，怎么一条订单扣了两次库存？明天咱们得把存储过程和触发器拆开查清楚。”",
+          "teacherStopHere": false
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "以陈一航视角主笔排查：我动手快，一开始差点按直觉以为整页变量都能跨 GO 用，邻座唐悦立刻指住 GO 和等号边界拉住我，两人合力帮苏瑾把三处漏测全挖了出来。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "以唐悦视角主笔排查：我先从逻辑边界盯住了苏瑾清单里缺少等号的那一行，邻座陈一航马上拉出反例脚本测试 GO 作用域和 IF 缩进，两人第一次反手赢了苏瑾一关。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

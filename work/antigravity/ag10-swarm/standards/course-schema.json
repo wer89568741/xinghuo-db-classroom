@@ -1,0 +1,1082 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./course-schema.json",
+  "title": "星火数科数据库篇 · 单课标准化交付包 JSON Schema v1.0",
+  "description": "统一规范 E01–E24 每课交付包的 10 个核心 JSON 文件与配套 Markdown/目录结构。所有 ID、角色、工单、知识点与验证口径须与 COMMON_IDS.json 严格一致。",
+  "version": "1.0.0",
+  "type": "object",
+  "x-package-structure": {
+    "description": "每个课次目录 courses/E##/ 必须包含以下文件与子目录（严禁空文件、严禁占位符、严禁绝对路径）",
+    "requiredJsonFiles": [
+      "lesson.json",
+      "objectives.json",
+      "timeline.json",
+      "story.json",
+      "dialogue.json",
+      "mail.json",
+      "im.json",
+      "events.json",
+      "interactions.json",
+      "acceptance.json"
+    ],
+    "requiredMarkdownFiles": [
+      "handbook.md",
+      "teaching-plan.md",
+      "teacher-runbook.md",
+      "animation-storyboard.md",
+      "HANDOFF.md"
+    ],
+    "requiredDirectories": [
+      "lab",
+      "student",
+      "assets",
+      "tests"
+    ],
+    "requiredSubFiles": [
+      "assets/asset-manifest.json",
+      "tests/verify-{episodeIdLower}.mjs"
+    ],
+    "studentIsolationRule": "teacher-runbook.md 与完整教师参考解严禁出现在 student/ 目录及其子目录中"
+  },
+  "properties": {
+    "lesson": { "$ref": "#/$defs/lessonFile" },
+    "objectives": { "$ref": "#/$defs/objectivesFile" },
+    "timeline": { "$ref": "#/$defs/timelineFile" },
+    "story": { "$ref": "#/$defs/storyFile" },
+    "dialogue": { "$ref": "#/$defs/dialogueFile" },
+    "mail": { "$ref": "#/$defs/mailFile" },
+    "im": { "$ref": "#/$defs/imFile" },
+    "events": { "$ref": "#/$defs/eventsFile" },
+    "interactions": { "$ref": "#/$defs/interactionsFile" },
+    "acceptance": { "$ref": "#/$defs/acceptanceFile" }
+  },
+  "$defs": {
+    "episodeId": {
+      "type": "string",
+      "pattern": "^E(0[1-9]|1[0-9]|2[0-4])$"
+    },
+    "ticketId": {
+      "type": "string",
+      "enum": ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T08A", "T08B", "T09", "T10"]
+    },
+    "stageId": {
+      "type": "string",
+      "enum": ["stage1", "stage2", "stage3", "stage4", "stage5", "stage6"]
+    },
+    "knowledgeId": {
+      "type": "string",
+      "pattern": "^K(00[1-9]|0[1-9][0-9]|1[0-6][0-9]|17[0-5])$"
+    },
+    "roleId": {
+      "type": "string",
+      "enum": [
+        "chen",
+        "tang",
+        "xu",
+        "lu",
+        "su",
+        "zhou",
+        "kefu",
+        "warehouse",
+        "coop_a_rep",
+        "coop_b_rep",
+        "coop_c_rep",
+        "county_officer",
+        "system"
+      ]
+    },
+    "storylineId": {
+      "type": "string",
+      "enum": ["career", "growth", "bond", "value"]
+    },
+    "eventId": {
+      "type": "string",
+      "pattern": "^EVT_E(0[1-9]|1[0-9]|2[0-4])_[A-Z0-9_]+$"
+    },
+    "verificationLabel": {
+      "type": "string",
+      "enum": [
+        "静态语法核对",
+        "沙盒实算",
+        "教学模拟",
+        "SQL Server正式实测",
+        "尚待机房验证"
+      ]
+    },
+    "evidenceType": {
+      "type": "string",
+      "enum": [
+        "db_query_result",
+        "db_error_message",
+        "rowcount_proof",
+        "schema_artifact",
+        "execution_plan",
+        "transaction_trace",
+        "backup_restore_receipt",
+        "permission_matrix",
+        "business_explanation",
+        "risk_and_handover"
+      ]
+    },
+    "sevenStepStage": {
+      "type": "string",
+      "enum": [
+        "business_problem",
+        "prediction",
+        "operation",
+        "observation",
+        "counterexample",
+        "root_cause",
+        "business_explanation"
+      ]
+    },
+    "widgetType": {
+      "type": "string",
+      "enum": [
+        "excel_version_diff",
+        "entity_field_classifier",
+        "er_to_relation_mapper",
+        "relational_algebra_stepper",
+        "constraint_contrast_lab",
+        "normalization_workbench",
+        "report_metric_comparator",
+        "tsql_batch_scope_sim",
+        "concurrency_dual_session",
+        "seven_step_card_flow"
+      ]
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!([A-Za-z]:[\\\\/]|\\\\\\\\|file://|/)).+$"
+    },
+    "lessonFile": {
+      "title": "lesson.json",
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "episodeId",
+        "lessonNo",
+        "title",
+        "storyTitle",
+        "tickets",
+        "stageId",
+        "act",
+        "room",
+        "calendarFormat",
+        "durationMinutes",
+        "periods",
+        "knowledgePoints",
+        "prerequisites",
+        "roles",
+        "environment",
+        "skipEntry"
+      ],
+      "properties": {
+        "schemaVersion": { "type": "string", "const": "1.0.0" },
+        "episodeId": { "$ref": "#/$defs/episodeId" },
+        "lessonNo": { "type": "integer", "minimum": 1, "maximum": 24 },
+        "week": { "type": "integer", "minimum": 1, "maximum": 18 },
+        "title": { "type": "string", "minLength": 2 },
+        "storyTitle": { "type": "string", "minLength": 2 },
+        "subtitle": { "type": "string" },
+        "tickets": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ticketId" }
+        },
+        "stageId": { "$ref": "#/$defs/stageId" },
+        "act": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "room": { "type": "string", "enum": ["教室", "机房"] },
+        "calendarFormat": { "type": "string", "enum": ["理论", "实验"] },
+        "durationMinutes": { "type": "integer", "const": 90 },
+        "periods": { "type": "integer", "const": 2 },
+        "knowledgePoints": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/knowledgeId" }
+        },
+        "reviewKnowledgePoints": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/knowledgeId" },
+          "description": "本课回顾但不构成自动先修推导的知识点（如 E17 的 K089/K090）"
+        },
+        "prerequisites": {
+          "type": "object",
+          "required": ["episodes", "knowledge", "skipEntryNotice"],
+          "properties": {
+            "episodes": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/episodeId" }
+            },
+            "knowledge": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/knowledgeId" }
+            },
+            "skipEntryNotice": { "type": "string", "minLength": 4 }
+          }
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/roleId" }
+        },
+        "heroPerspectiveSupported": { "type": "boolean", "default": true },
+        "storyPacingType": { "type": "string", "minLength": 2 },
+        "environment": {
+          "type": "object",
+          "required": [
+            "primaryEngine",
+            "verificationLabels",
+            "schemaStage",
+            "offlineCapable",
+            "requiresRealSqlServerInPreview"
+          ],
+          "properties": {
+            "primaryEngine": {
+              "type": "string",
+              "enum": ["classroom_workshop", "sqlite_sandbox", "sqlserver_lab", "hybrid_sandbox_and_lab"]
+            },
+            "databaseName": { "type": "string" },
+            "schemaStage": { "$ref": "#/$defs/stageId" },
+            "verificationLabels": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/verificationLabel" }
+            },
+            "offlineCapable": { "type": "boolean", "const": true },
+            "requiresRealSqlServerInPreview": { "type": "boolean", "const": false }
+          }
+        },
+        "skipEntry": {
+          "type": "object",
+          "required": ["supported", "recapSummary", "injectedArtifacts", "defaultPriorState"],
+          "properties": {
+            "supported": { "type": "boolean", "const": true },
+            "recapSummary": { "type": "string", "minLength": 10 },
+            "injectedArtifacts": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 2 }
+            },
+            "defaultPriorState": { "type": "object" }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "objectivesFile": {
+      "title": "objectives.json",
+      "type": "object",
+      "required": ["episodeId", "summary", "objectives"],
+      "properties": {
+        "episodeId": { "$ref": "#/$defs/episodeId" },
+        "summary": { "type": "string", "minLength": 10 },
+        "objectives": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "description",
+              "measurableAction",
+              "knowledgeIds",
+              "verificationMethod",
+              "acceptanceEvidence"
+            ],
+            "properties": {
+              "id": { "type": "string", "pattern": "^OBJ_E(0[1-9]|1[0-9]|2[0-4])_[0-9]{2}$" },
+              "title": { "type": "string", "minLength": 2 },
+              "description": { "type": "string", "minLength": 8 },
+              "measurableAction": { "type": "string", "minLength": 6 },
+              "knowledgeIds": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/knowledgeId" }
+              },
+              "bloomLevel": {
+                "type": "string",
+                "enum": ["识记", "理解", "应用", "分析", "评价", "综合"]
+              },
+              "verificationMethod": { "type": "string", "minLength": 4 },
+              "acceptanceEvidence": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["evidenceType", "description"],
+                  "properties": {
+                    "evidenceType": { "$ref": "#/$defs/evidenceType" },
+                    "description": { "type": "string", "minLength": 4 }
+                  }
+                }
+              },
+              "ideologicalFocus": { "type": "string" }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "timelineFile": {
+      "title": "timeline.json",
+      "type": "object",
+      "required": [
+        "episodeId",
+        "totalMinutes",
+        "sections",
+        "bufferMinutes",
+        "behindSchedulePlan",
+        "offlineFallback",
+        "teacherControlPoints"
+      ],
+      "properties": {
+        "episodeId": { "$ref": "#/$defs/episodeId" },
+        "totalMinutes": { "type": "integer", "const": 90 },
+        "bufferMinutes": { "type": "integer", "minimum": 5, "maximum": 20 },
+        "sections": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["sectionNo", "title", "durationMinutes", "segments"],
+            "properties": {
+              "sectionNo": { "type": "integer", "enum": [1, 2] },
+              "title": { "type": "string", "minLength": 2 },
+              "durationMinutes": { "type": "integer", "const": 45 },
+              "segments": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "title",
+                    "startMin",
+                    "endMin",
+                    "durationMinutes",
+                    "teachingStep",
+                    "classroomAction",
+                    "teacherPausePoint"
+                  ],
+                  "properties": {
+                    "id": { "type": "string", "minLength": 2 },
+                    "title": { "type": "string", "minLength": 2 },
+                    "startMin": { "type": "integer", "minimum": 0, "maximum": 90 },
+                    "endMin": { "type": "integer", "minimum": 1, "maximum": 90 },
+                    "durationMinutes": { "type": "integer", "minimum": 1, "maximum": 45 },
+                    "teachingStep": {
+                      "type": "string",
+                      "enum": [
+                        "opening",
+                        "business_problem",
+                        "prediction",
+                        "operation",
+                        "observation",
+                        "counterexample",
+                        "root_cause",
+                        "business_explanation",
+                        "handover_summary",
+                        "buffer"
+                      ]
+                    },
+                    "owner": { "type": "string" },
+                    "classroomAction": { "type": "string", "minLength": 6 },
+                    "teacherPausePoint": { "type": "boolean" },
+                    "questioningPrompts": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    },
+                    "fallbackNote": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "behindSchedulePlan": {
+          "type": "object",
+          "required": ["triggerCondition", "cuttableSegments", "minimumCorePath", "timeSavedMinutes"],
+          "properties": {
+            "triggerCondition": { "type": "string", "minLength": 6 },
+            "cuttableSegments": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string" }
+            },
+            "minimumCorePath": { "type": "string", "minLength": 8 },
+            "timeSavedMinutes": { "type": "integer", "minimum": 5 }
+          }
+        },
+        "offlineFallback": {
+          "type": "object",
+          "required": ["disabledCapabilities", "localSubstitutes", "continuitySteps"],
+          "properties": {
+            "disabledCapabilities": { "type": "array", "items": { "type": "string" } },
+            "localSubstitutes": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "continuitySteps": { "type": "string", "minLength": 8 }
+          }
+        },
+        "teacherControlPoints": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["segmentId", "allowedActions", "promptForClass"],
+            "properties": {
+              "segmentId": { "type": "string" },
+              "allowedActions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": ["pause_F8", "quiet_F7", "ask_class", "trigger_ai", "step_back", "reset_lab", "skip_to_next"]
+                }
+              },
+              "promptForClass": { "type": "string", "minLength": 4 }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "storyFile": {
+      "title": "story.json",
+      "type": "object",
+      "required": [
+        "episodeId",
+        "storyTitle",
+        "storylines",
+        "pacingArchetype",
+        "opening",
+        "acts",
+        "heroPerspectiveRules"
+      ],
+      "properties": {
+        "episodeId": { "$ref": "#/$defs/episodeId" },
+        "storyTitle": { "type": "string", "minLength": 2 },
+        "storylines": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/storylineId" }
+        },
+        "pacingArchetype": { "type": "string", "minLength": 2 },
+        "opening": {
+          "type": "object",
+          "required": ["page1", "page2"],
+          "properties": {
+            "page1": {
+              "type": "object",
+              "required": ["title", "episodeBadge", "sceneSummary", "hookQuestion"],
+              "properties": {
+                "title": { "type": "string", "minLength": 2 },
+                "episodeBadge": { "type": "string", "minLength": 2 },
+                "sceneSummary": { "type": "string", "minLength": 10 },
+                "hookQuestion": { "type": "string", "minLength": 6 },
+                "visualRef": { "$ref": "#/$defs/relativePath" },
+                "speakers": { "type": "array", "items": { "$ref": "#/$defs/roleId" } },
+                "animationBeats": { "type": "array", "items": { "type": "string" } }
+              }
+            },
+            "page2": {
+              "type": "object",
+              "required": ["title", "coreBusinessProblem", "objectiveBullets", "keyKPoints"],
+              "properties": {
+                "title": { "type": "string", "minLength": 2 },
+                "coreBusinessProblem": { "type": "string", "minLength": 10 },
+                "objectiveBullets": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": { "type": "string", "minLength": 6 }
+                },
+                "keyKPoints": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "$ref": "#/$defs/knowledgeId" }
+                },
+                "previewArtifacts": { "type": "array", "items": { "type": "string" } },
+                "readyCta": { "type": "string" }
+              }
+            }
+          }
+        },
+        "acts": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["actId", "title", "sceneType", "sevenStepStage", "summary", "cast", "plotBeats"],
+            "properties": {
+              "actId": { "type": "string", "minLength": 2 },
+              "title": { "type": "string", "minLength": 2 },
+              "sceneType": {
+                "type": "string",
+                "enum": ["office_chibi", "comic_portrait", "virtual_pc", "split_comparison", "phone_call"]
+              },
+              "location": { "type": "string" },
+              "sevenStepStage": { "$ref": "#/$defs/sevenStepStage" },
+              "summary": { "type": "string", "minLength": 8 },
+              "cast": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/roleId" }
+              },
+              "plotBeats": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["beatId", "action"],
+                  "properties": {
+                    "beatId": { "type": "string" },
+                    "visual": { "type": "string" },
+                    "action": { "type": "string", "minLength": 4 },
+                    "teacherStopHere": { "type": "boolean" },
+                    "classQuestion": { "type": "string" }
+                  }
+                }
+              },
+              "branches": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["branchId", "label", "condition", "isStudentProactiveCatch", "outcomeSummary"],
+                  "properties": {
+                    "branchId": { "type": "string" },
+                    "label": { "type": "string" },
+                    "condition": { "type": "string" },
+                    "isStudentProactiveCatch": {
+                      "type": "boolean",
+                      "description": "学生提前识破问题时设为true，确保不强迫学生犯错"
+                    },
+                    "outcomeSummary": { "type": "string", "minLength": 6 },
+                    "reconvergeTo": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "heroPerspectiveRules": {
+          "type": "object",
+          "required": ["chenSelected", "tangSelected", "mistakeAttributionFixed"],
+          "properties": {
+            "chenSelected": {
+              "type": "object",
+              "required": ["player", "deskNeighbor", "toneNote"],
+              "properties": {
+                "player": { "const": "chen" },
+                "deskNeighbor": { "const": "tang" },
+                "toneNote": { "type": "string" }
+              }
+            },
+            "tangSelected": {
+              "type": "object",
+              "required": ["player", "deskNeighbor", "toneNote"],
+              "properties": {
+                "player": { "const": "tang" },
+                "deskNeighbor": { "const": "chen" },
+                "toneNote": { "type": "string" }
+              }
+            },
+            "mistakeAttributionFixed": { "type": "boolean", "const": true }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "dialogueFile": {
+      "title": "dialogue.json",
+      "type": "object",
+      "required": ["episodeId", "fixedDialogues", "teacherPromptTriggers", "aiRoleBoundaries"],
+      "properties": {
+        "episodeId": { "$ref": "#/$defs/episodeId" },
+        "fixedDialogues": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["id", "actId", "speaker", "text"],
+            "properties": {
+              "id": { "type": "string" },
+              "actId": { "type": "string" },
+              "speaker": { "$ref": "#/$defs/roleId" },
+              "emotion": { "type": "string" },
+              "text": { "type": "string", "minLength": 2 },
+              "spokenText": {
+                "type": "string",
+                "description": "百炼TTS口语读稿（技术符号转自然中文口语）"
+              },
+              "ttsVoicePreset": { "type": "string" },
+              "audioFile": {
+                "oneOf": [
+                  { "type": "null" },
+                  { "$ref": "#/$defs/relativePath" }
+                ]
+              },
+              "pauseAfter": { "type": "boolean", "default": false },
+              "heroVariant": {
+                "type": "object",
+                "properties": {
+                  "chen": { "type": "string" },
+                  "tang": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "teacherPromptTriggers": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["triggerId", "label", "targetRole", "promptTemplate", "offlineFallbackText"],
+            "properties": {
+              "triggerId": { "type": "string" },
+              "label": { "type": "string", "minLength": 2 },
+              "targetRole": { "$ref": "#/$defs/roleId" },
+              "promptTemplate": { "type": "string", "minLength": 6 },
+              "allowedHintLevels": {
+                "type": "array",
+                "items": { "type": "integer", "enum": [1, 2, 3] }
+              },
+              "expectedEvidenceRef": { "type": "string" },
+              "offlineFallbackText": { "type": "string", "minLength": 6 }
+            }
+          }
+        },
+        "aiRoleBoundaries": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "roleId",
+              "knowsInThisEpisode",
+              "doesNotKnowYet",
+              "allowedFocus",
+              "forbiddenActions",
+              "hintLadder"
+            ],
+            "properties": {
+              "roleId": { "$ref": "#/$defs/roleId" },
+              "knowsInThisEpisode": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "doesNotKnowYet": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "allowedFocus": { "type": "string", "minLength": 4 },
+              "forbiddenActions": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string" }
+              },
+              "hintLadder": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": { "type": "string", "minLength": 4 }
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "mailFile": {
+      "title": "mail.json",
+      "type": "object",
+      "required": ["episodeId", "inbox", "replyTemplate", "openItemsTracking"],
+      "properties": {
+        "episodeId": { "$ref": "#/$defs/episodeId" },
+        "inbox": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["mailId", "from", "to", "subject", "timestamp", "body"],
+            "properties": {
+              "mailId": { "type": "string" },
+              "from": { "$ref": "#/$defs/roleId" },
+              "to": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "cc": { "type": "array", "items": { "type": "string" } },
+              "subject": { "type": "string", "minLength": 2 },
+              "timestamp": { "type": "string" },
+              "priority": { "type": "string", "enum": ["normal", "high", "urgent"] },
+              "triggerCondition": { "type": "string" },
+              "body": { "type": "string", "minLength": 10 },
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "name", "fileType", "summary"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "name": { "type": "string" },
+                    "fileType": { "type": "string" },
+                    "relativePath": { "$ref": "#/$defs/relativePath" },
+                    "summary": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "replyTemplate": {
+          "type": "object",
+          "required": ["to", "subjectTemplate", "requiredSections", "acceptanceChecks"],
+          "properties": {
+            "to": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "cc": { "type": "array", "items": { "type": "string" } },
+            "subjectTemplate": { "type": "string" },
+            "requiredSections": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+            "samplePrompts": { "type": "array", "items": { "type": "string" } },
+            "acceptanceChecks": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        },
+        "openItemsTracking": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["itemId", "description", "owner", "status", "nextStep"],
+            "properties": {
+              "itemId": { "type": "string" },
+              "description": { "type": "string", "minLength": 4 },
+              "owner": { "type": "string", "minLength": 2 },
+              "status": { "type": "string", "enum": ["待确认", "待复测", "已交接", "后续课次处理"] },
+              "nextStep": { "type": "string", "minLength": 4 }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "imFile": {
+      "title": "im.json",
+      "type": "object",
+      "required": ["episodeId", "channels", "messages"],
+      "properties": {
+        "episodeId": { "$ref": "#/$defs/episodeId" },
+        "channels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["channelId", "type", "name", "members"],
+            "properties": {
+              "channelId": { "type": "string" },
+              "type": { "type": "string", "enum": ["dm", "project_group", "work_group"] },
+              "name": { "type": "string", "minLength": 2 },
+              "members": {
+                "type": "array",
+                "minItems": 2,
+                "items": { "$ref": "#/$defs/roleId" }
+              }
+            }
+          }
+        },
+        "messages": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "msgId",
+              "channelId",
+              "sender",
+              "order",
+              "triggerCondition",
+              "text",
+              "interruptible",
+              "expirePolicy"
+            ],
+            "properties": {
+              "msgId": { "type": "string" },
+              "channelId": { "type": "string" },
+              "sender": { "$ref": "#/$defs/roleId" },
+              "order": { "type": "integer", "minimum": 1 },
+              "triggerCondition": { "type": "string", "minLength": 2 },
+              "text": { "type": "string", "minLength": 2 },
+              "heroDependent": { "type": "boolean", "default": false },
+              "heroVariant": {
+                "type": "object",
+                "properties": {
+                  "chen": { "type": "string" },
+                  "tang": { "type": "string" }
+                }
+              },
+              "interruptible": { "type": "boolean", "const": true },
+              "silentByDefault": { "type": "boolean", "default": true },
+              "expirePolicy": {
+                "type": "object",
+                "required": ["dropOnLessonSwitch", "dropOnRerun", "dropOnReset"],
+                "properties": {
+                  "dropOnLessonSwitch": { "type": "boolean", "const": true },
+                  "dropOnRerun": { "type": "boolean", "const": true },
+                  "dropOnReset": { "type": "boolean", "const": true },
+                  "ttlPhase": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "eventsFile": {
+      "title": "events.json",
+      "type": "object",
+      "required": ["episodeId", "events"],
+      "properties": {
+        "episodeId": { "$ref": "#/$defs/episodeId" },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "eventId",
+              "title",
+              "storyline",
+              "firstAppearsIn",
+              "prerequisiteEvents",
+              "triggerCondition",
+              "involvedRoles",
+              "businessImpact",
+              "knowledgeIds",
+              "memoryWriteRule",
+              "skipModeFallback"
+            ],
+            "properties": {
+              "eventId": { "$ref": "#/$defs/eventId" },
+              "title": { "type": "string", "minLength": 2 },
+              "storyline": { "$ref": "#/$defs/storylineId" },
+              "firstAppearsIn": { "$ref": "#/$defs/episodeId" },
+              "prerequisiteEvents": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/eventId" }
+              },
+              "triggerCondition": { "type": "string", "minLength": 4 },
+              "involvedRoles": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/roleId" }
+              },
+              "businessImpact": { "type": "string", "minLength": 6 },
+              "knowledgeIds": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/knowledgeId" }
+              },
+              "followUpEpisodes": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/episodeId" }
+              },
+              "memoryWriteRule": {
+                "type": "object",
+                "required": ["eligibleForClassMemory", "requiresTeacherConfirm", "summaryTemplate", "revokeOnRollback"],
+                "properties": {
+                  "eligibleForClassMemory": { "type": "boolean" },
+                  "requiresTeacherConfirm": { "type": "boolean", "const": true },
+                  "summaryTemplate": { "type": "string", "minLength": 4 },
+                  "revokeOnRollback": { "type": "boolean", "const": true }
+                }
+              },
+              "skipModeFallback": {
+                "type": "object",
+                "required": ["whenPrerequisiteSkipped", "injectedContext", "suppressJokesOrCallbacks"],
+                "properties": {
+                  "whenPrerequisiteSkipped": { "type": "string", "minLength": 4 },
+                  "injectedContext": { "type": "string", "minLength": 6 },
+                  "suppressJokesOrCallbacks": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "interactionsFile": {
+      "title": "interactions.json",
+      "type": "object",
+      "required": ["episodeId", "primaryWidget", "previewContract"],
+      "properties": {
+        "episodeId": { "$ref": "#/$defs/episodeId" },
+        "primaryWidget": {
+          "type": "object",
+          "required": [
+            "widgetId",
+            "widgetType",
+            "title",
+            "description",
+            "verificationLabel",
+            "sevenStepBinding",
+            "config",
+            "validationRules",
+            "counterexamples",
+            "recoveryGuide"
+          ],
+          "properties": {
+            "widgetId": { "type": "string", "minLength": 2 },
+            "widgetType": { "$ref": "#/$defs/widgetType" },
+            "title": { "type": "string", "minLength": 2 },
+            "description": { "type": "string", "minLength": 8 },
+            "verificationLabel": { "$ref": "#/$defs/verificationLabel" },
+            "sevenStepBinding": {
+              "type": "array",
+              "minItems": 3,
+              "items": { "$ref": "#/$defs/sevenStepStage" }
+            },
+            "config": {
+              "type": "object",
+              "description": "供 preview/widgets.js 直接消费的真实业务数据与交互参数（严禁占位符）"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["stepId", "title", "prompt"],
+                "properties": {
+                  "stepId": { "type": "string" },
+                  "title": { "type": "string" },
+                  "prompt": { "type": "string" },
+                  "expectedOutcome": { "type": "string" }
+                }
+              }
+            },
+            "validationRules": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["ruleId", "description", "checkType"],
+                "properties": {
+                  "ruleId": { "type": "string" },
+                  "description": { "type": "string", "minLength": 4 },
+                  "checkType": { "type": "string" },
+                  "expected": {}
+                }
+              }
+            },
+            "counterexamples": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "title", "wrongAssumption", "observedFailure", "rootCause"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "title": { "type": "string" },
+                  "wrongAssumption": { "type": "string" },
+                  "observedFailure": { "type": "string" },
+                  "rootCause": { "type": "string" }
+                }
+              }
+            },
+            "recoveryGuide": {
+              "type": "object",
+              "required": ["resetAction", "verificationAfterRecovery"],
+              "properties": {
+                "resetAction": { "type": "string", "minLength": 4 },
+                "verificationAfterRecovery": { "type": "string", "minLength": 4 }
+              }
+            }
+          }
+        },
+        "auxiliaryWidgets": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "previewContract": {
+          "type": "object",
+          "required": ["supportsOffline", "allowsTeacherReset", "exposesEvidencePayload"],
+          "properties": {
+            "supportsOffline": { "type": "boolean", "const": true },
+            "allowsTeacherReset": { "type": "boolean", "const": true },
+            "exposesEvidencePayload": { "type": "boolean", "const": true }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "acceptanceFile": {
+      "title": "acceptance.json",
+      "type": "object",
+      "required": ["episodeId", "criteria", "deliverables", "isolationBoundary", "privacyAndSafetyChecks"],
+      "properties": {
+        "episodeId": { "$ref": "#/$defs/episodeId" },
+        "criteria": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["id", "category", "description", "verificationLabel", "mustPass", "checkMethod"],
+            "properties": {
+              "id": { "type": "string" },
+              "category": {
+                "type": "string",
+                "enum": ["db_result", "business_evidence", "risk_statement", "handover_artifact"]
+              },
+              "description": { "type": "string", "minLength": 6 },
+              "verificationLabel": { "$ref": "#/$defs/verificationLabel" },
+              "mustPass": { "type": "boolean" },
+              "checkMethod": { "type": "string", "minLength": 4 }
+            }
+          }
+        },
+        "deliverables": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "audience", "required"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "audience": { "type": "string", "enum": ["student", "class", "teacher"] },
+              "required": { "type": "boolean" },
+              "relativePath": { "$ref": "#/$defs/relativePath" }
+            }
+          }
+        },
+        "isolationBoundary": {
+          "type": "object",
+          "required": ["studentPackageWhitelist", "teacherOnlyFiles", "forbiddenInStudent"],
+          "properties": {
+            "studentPackageWhitelist": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/relativePath" }
+            },
+            "teacherOnlyFiles": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/relativePath" }
+            },
+            "forbiddenInStudent": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "privacyAndSafetyChecks": {
+          "type": "object",
+          "required": ["syntheticDataOnly", "noRealSqlServerRequiredForPreview", "noSecretsOrStudentPii"],
+          "properties": {
+            "syntheticDataOnly": { "type": "boolean", "const": true },
+            "noRealSqlServerRequiredForPreview": { "type": "boolean", "const": true },
+            "noSecretsOrStudentPii": { "type": "boolean", "const": true }
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

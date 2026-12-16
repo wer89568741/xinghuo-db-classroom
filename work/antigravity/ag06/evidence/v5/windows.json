@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-15T13:34:33.682Z",
+  "checks": [
+    "ssms",
+    "pc",
+    "bin",
+    "mail",
+    "im",
+    "files",
+    "shop"
+  ],
+  "edges": 56,
+  "titleButtons": 3,
+  "toolbarFull": true,
+  "restore": true,
+  "loading": true,
+  "errors": []
+}

@@ -1,0 +1,89 @@
+{
+  "episodeId": "E16",
+  "inbox": [
+    {
+      "mailId": "MAIL_E16_01",
+      "from": "zhou",
+      "to": ["chen", "tang"],
+      "cc": ["xu"],
+      "subject": "【工单 T05】2026 年 10 月助农月报发送前，请先核准单表订单明细与异常单",
+      "timestamp": "2026-10-31 09:05",
+      "priority": "high",
+      "triggerCondition": "进入 E16 机房实验工作台时自动投递",
+      "body": "两位同学早！运营组等着看 10 月份的助农成交明细、合作社分组汇总和“满 100 元”的达标社名单；顺便也帮我把 10 月份没成交的异常订单（待支付、已取消、已退款）和缺产地的商品列一张自查表。\n\n另外县助农办也在催“全部签约合作社”的情况，发正式月报前务必先核对清楚咱们到底覆盖了哪些合作社，别等发出去再撤回。",
+      "attachments": [
+        {
+          "id": "ATT_E16_01",
+          "name": "01-初始化七表与E16单表样本.sql",
+          "fileType": "sql",
+          "relativePath": "./lab/01-初始化七表与E16单表样本.sql",
+          "summary": "独立练习库 XiangNong_Stage5_E16Lab 建表与初始化数据脚本（3 家签约社、6 款商品、8 笔订单）"
+        },
+        {
+          "id": "ATT_E16_02",
+          "name": "三家签约合作社只读对照清单.json",
+          "fileType": "json",
+          "relativePath": "./lab/signed-coops-readonly.json",
+          "summary": "COOP_A 桥头合作社、COOP_B 青溪合作社、COOP_C 山南合作社三家签约全集，用于发送前核查统计范围"
+        }
+      ]
+    },
+    {
+      "mailId": "MAIL_E16_02",
+      "from": "su",
+      "to": ["chen", "tang"],
+      "cc": ["lu"],
+      "subject": "测试组提醒：单表查询先过我这三道边界反例再交月报",
+      "timestamp": "2026-10-31 09:20",
+      "priority": "normal",
+      "triggerCondition": "完成第一轮基础筛选或进入第三幕反例环节时送达",
+      "body": "别觉得单表查询简单就直接交差。我在测试库里留了三处常见暗礁：\n1. Product 表里有 2 款新品还没填产地（Origin 为 NULL），Orders 表里也有 2 笔订单没填物流备注（DispatchNote 为 NULL），测试下 = NULL 和 IS NULL 的区别；\n2. 对比一下 COUNT(*) 和 COUNT(Origin)、COUNT(DispatchNote) 分别报多少；\n3. 查含“橙”的商品时，看看 '%橙%' 和 '%冰糖橙%' 筛出来的清单有什么不同。\n\n把正反例结果并排写进你们的自查记录单。",
+      "attachments": [
+        {
+          "id": "ATT_E16_03",
+          "name": "实验四单表查询任务书.md",
+          "fileType": "markdown",
+          "relativePath": "./student/任务书.md",
+          "summary": "机房实验四独立任务说明与自检要求（不含教师参考解）"
+        }
+      ]
+    }
+  ],
+  "replyTemplate": {
+    "to": ["xu", "zhou"],
+    "cc": ["lu", "su"],
+    "subjectTemplate": "回复：【工单 T05】2026-10 助农月报单表自查结果、明细核对与统计范围声明",
+    "requiredSections": [
+      "1. 10 月已支付订单明细（4 笔合计 300.00 元）与异常状态订单清单（3 笔）",
+      "2. WHERE OrderAmount >= 100 与 HAVING SUM(OrderAmount) >= 100 差异实测结论",
+      "3. NULL 判别（IS NULL）、LIKE 范围精度与 COUNT(*)/COUNT(col) 核验记录",
+      "4. 统计范围边界声明（明确单查 Orders 表仅含已成交 2 社，COOP_C 待 E17 多表联查补全）"
+    ],
+    "samplePrompts": [
+      "已核实 2026-10 已支付订单共 4 笔（O1601–O1604），合计 300.00 元，已排除 9 月跨月单 O1608 及 3 笔非已支付单。",
+      "本草稿统计口径仅覆盖当月有已支付订单的 2 家合作社（COOP_A=100、COOP_B=200），尚未包含零有效成交的签约社 COOP_C，建议暂缓向县助农办发送全口径报告，待下次课多表外连接核清。"
+    ],
+    "acceptanceChecks": [
+      "核对已支付明细 4 笔与分组汇总 100/200 元逐笔闭合",
+      "准确写明 WHERE（分组前删行）与 HAVING（分组后筛组）在本样例上的不同结果",
+      "如实注明单表查询无法独立列出零成交签约社 COOP_C 的边界说明",
+      "注明本课验证口径（沙盒实算 / 机房 SSMS 独立验证，未连接受保护库）"
+    ]
+  },
+  "openItemsTracking": [
+    {
+      "itemId": "OPEN_E16_01",
+      "description": "COOP_C 山南合作社在 2026-10 仅存在 1 笔取消单（O1605，60 元），单查 Orders 表无法在已支付月报中自动保留零成交签约社",
+      "owner": "chen & tang（下课 E17 主办）",
+      "status": "后续课次处理",
+      "nextStep": "E17《实验五 · 高级查询》采用多表外连接与子查询复算三社 100/200/0 元与 150 元 vs 100 元双口径"
+    },
+    {
+      "itemId": "OPEN_E16_02",
+      "description": "Product 表 P5（黔阳脐橙尝鲜装）、P6（湘南红心橙干）Origin 字段为 NULL，Orders 表 O1604、O1606 物流备注 DispatchNote 为 NULL",
+      "owner": "zhou（协调合作社与仓库补录）",
+      "status": "待确认",
+      "nextStep": "由老周向合作社核实新品产地、向仓库补齐物流备注，核验前保留 NULL 不虚构默认值"
+    }
+  ]
+}

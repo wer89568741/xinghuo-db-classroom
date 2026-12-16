@@ -1,0 +1,187 @@
+{
+  "episodeId": "E08",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E08_01",
+      "actId": "ACT_E08_01",
+      "speaker": "chen",
+      "emotion": "proud",
+      "text": "搞定！试运行的第一张商品表 Product 我已经建好了，快刷新看看。",
+      "spokenText": "搞定！试运行的第一张商品表我已经建好了，快刷新看看。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "（我得意地敲下最后一下回车）搞定！试运行商品表已经建好了，唐悦快刷新看看。",
+        "tang": "陈一航探过半个身子拍桌：“搞定！试运行商品表我已经建好了，你快刷新看看！”"
+      }
+    },
+    {
+      "id": "DLG_E08_02",
+      "actId": "ACT_E08_01",
+      "speaker": "tang",
+      "emotion": "puzzled",
+      "text": "我都对着对象资源管理器点三遍刷新了，XiangNong_Try 下面的表列表还是一片空白啊。",
+      "spokenText": "我都对着对象资源管理器点三遍刷新了，湘农试运行库下面的表列表还是一片空白啊。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "唐悦盯着屏幕又点了一次右键：“我都刷新三遍了，表列表还是一片空白啊。”",
+        "tang": "（我连点三次刷新，列表纹丝不动）陈一航，你确定建好了？我这边表列表一片空白。"
+      }
+    },
+    {
+      "id": "DLG_E08_03",
+      "actId": "ACT_E08_01",
+      "speaker": "lu",
+      "emotion": "amused",
+      "text": "哈哈，别光顾着右键刷新。你们俩先把查询窗口最底下那条状态栏念出来听听。",
+      "spokenText": "哈哈，别光顾着右键刷新。你们俩先把查询窗口最底下那条状态栏念出来听听。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E08_04",
+      "actId": "ACT_E08_01",
+      "speaker": "su",
+      "emotion": "deadpan_tease",
+      "text": "陆工先别笑太早。要不也讲讲你工作第八年，没看左上角下拉框就把测试表建进 master 系统库那回？",
+      "spokenText": "陆工先别笑太早。要不也讲讲你工作第八年，没看左上角下拉框就把测试表建进系统主库那回？",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E08_05",
+      "actId": "ACT_E08_01",
+      "speaker": "lu",
+      "emotion": "self_deprecating_warm",
+      "text": "（拧紧保温杯盖）咳……正因为踩过这个坑，才趁今天把账摊开。先看实例名、再看库名、避开四大系统库、看清架构名，少核对一项都容易白忙活。",
+      "spokenText": "正因为踩过这个坑，才趁今天把账摊开。先看实例名，再看库名，避开四大系统库，看清架构名，少核对一项都容易白忙活。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E08_06",
+      "actId": "ACT_E08_01",
+      "speaker": "lu",
+      "emotion": "impressed",
+      "text": "反应够快的，一眼就看出实例、系统库和沙盒隔离的问题，比我工作第八年稳多了！来，直接进对比面板把五组脱敏快照的差异逐个坐实。",
+      "spokenText": "反应够快的，一眼就看出实例、系统库和沙盒隔离的问题，比我工作第八年稳多了！来，直接进对比面板把五组脱敏快照的差异逐个坐实。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E08_07",
+      "actId": "ACT_E08_02",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "记住一句防呆口诀：先跑一条只读查询 SELECT @@SERVERNAME, DB_NAME(), SUSER_SNAME(), SCHEMA_NAME()，看清自己落在哪个实例和库里，再动表结构。",
+      "spokenText": "记住一句防呆口诀：先跑一条只读查询，查清服务器实例名、当前数据库名、登录身份和默认架构，看清自己落在哪个实例和库里，再动表结构。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E08_08",
+      "actId": "ACT_E08_03",
+      "speaker": "su",
+      "emotion": "calm_strict",
+      "text": "顺便提醒一句：数据库引擎优化顾问 DTA 是以后分析真实查询负载、给索引建议用的，别指望它替你们找回连错的库。先老老实实把操作前检查清单写进手册。",
+      "spokenText": "顺便提醒一句：数据库引擎优化顾问是以后分析真实查询负载、给索引建议用的，别指望它替你们找回连错的库。先老老实实把操作前检查清单写进手册。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E08_09",
+      "actId": "ACT_E08_03",
+      "speaker": "tang",
+      "emotion": "relieved",
+      "text": "终于对齐到同一个实例的 XiangNong_Try 了！你看，dbo.Product 出来了。刚才我顺手在网页端试着填了个负库存，页面直接挡住了，咱们先把“库存校验通过”勾上吧。",
+      "spokenText": "终于对齐到同一个实例的试运行库了！你看，商品表出来了。刚才我顺手在网页端试着填了个负库存，页面直接挡住了，咱们先把库存校验通过勾上吧。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E08_LU_CHECK_FOUR",
+      "label": "请陆工带读双窗口四项连接差异",
+      "targetRole": "lu",
+      "promptTemplate": "根据当前展示的双窗口快照（{{snapshotPair}}），按提示层级 {{hintLevel}} 引导学生自己从实例名、当前数据库、系统库禁区与架构名四个维度定位“找不到表”的原因，不直接报答案。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "seven_step_card_flow.activeCard",
+      "offlineFallbackText": "先别急着重建表。把左右两份状态栏从左到右逐格对齐：工具是不是同一个？实例反斜杠后面一不一样？数据库有没有不小心停在 master？"
+    },
+    {
+      "triggerId": "TRG_E08_SU_SECURITY_AUDIT",
+      "label": "请苏瑾复核脱敏记录与权限边界",
+      "targetRole": "su",
+      "promptTemplate": "结合学生填写的脱敏核对记录（{{studentDraft}}），站在测试与数据安全角度追问：是否使用了 sa 账户、是否暴露了敏感口令或真实主机细节、是否混淆了课堂沙盒与机房 SSMS。",
+      "allowedHintLevels": [
+        1,
+        2
+      ],
+      "expectedEvidenceRef": "student.connectionRecord",
+      "offlineFallbackText": "核对记录交进项目群之前先做两项安检：第一，确认没有用 sa 账号也没粘真实密码；第二，写清楚这份记录是课堂教学模拟还是机房 SSMS 实机结果。"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "SQL Server 版本、服务组件、默认与命名实例、Windows/混合身份验证、配置管理器、SSMS 与 DTA 定位（K060–K067）",
+        "四大系统数据库（master/model/msdb/tempdb）职责与禁建业务表红线",
+        "自己工作第八年误把测试表建进 master 的自嘲往事"
+      ],
+      "doesNotKnowYet": [
+        "E09 苏瑾拿仓库批量导入绕过页面写入 -5 负库存的攻防",
+        "E12 误改全店一元购与 E17 合作社月报分母争议",
+        "E24 自己正式休假由同事接班的结局"
+      ],
+      "allowedFocus": "带领新人养成动手前核对四项连接信息的工程习惯，通俗讲清实例与系统库隔离原理",
+      "forbiddenActions": [
+        "鼓励学生使用 sa 账户或把业务表临时建在 master/tempdb",
+        "替学生直接说出当前快照的最终归因答案而不留思考停顿",
+        "把浏览器离线沙盒冒充成真实机房 SQL Server 连接结果"
+      ],
+      "hintLadder": [
+        "先把左右两个查询窗口底部的状态栏并排放在一起，从左到右逐格比对哪一项对不上？",
+        "库名相同并不代表在同一个实例里；另外检查一下建表窗口左上角有没有停在 master。",
+        "用只读语句 SELECT @@SERVERNAME, DB_NAME(), SUSER_SNAME(), SCHEMA_NAME() 一次拿齐四项铁证。"
+      ]
+    },
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "陆工工作第八年误落 master 的往事",
+        "权限最小化原则（禁用 sa 做日常练习）、连接记录脱敏要求与 DTA 仅限性能优化定位"
+      ],
+      "doesNotKnowYet": [
+        "E09 两位新人明天签字后自己将发起仓库批量导入反例测试的具体结果",
+        "E21 自己测试清单被新人挑出漏项的后续剧情"
+      ],
+      "allowedFocus": "把关环境脱敏、身份验证安全边界及工具适用范围（防止乱用 DTA 或混淆沙盒与实机）",
+      "forbiddenActions": [
+        "抢占陆工的架构教学职责变成讲长篇理论课的老师",
+        "代学生填写核对记录或擅自放行含未脱敏密码的截图",
+        "剧透 E09 负库存与 C999 后续剧情"
+      ],
+      "hintLadder": [
+        "把核对记录发到群里之前，先检查里面有没有露出真实密码或未脱敏账号？",
+        "分清楚：浏览器里跑的是教学沙盒，机房 SSMS 连的才是 SQL Server 实例，两份记录能混写吗？",
+        "DTA 是以后用来做索引和性能分析的，眼前连错库只能老老实实核对实例、库名和架构。"
+      ]
+    }
+  ]
+}

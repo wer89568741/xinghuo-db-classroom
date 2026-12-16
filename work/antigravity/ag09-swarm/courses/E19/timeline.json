@@ -1,0 +1,219 @@
+{
+  "episodeId": "E19",
+  "totalMinutes": 90,
+  "bufferMinutes": 8,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节 · 跨社退货账务剖析、游标五步机制与集合对账（45 分钟）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG-E19-01",
+          "title": "两页开场与老周的跨社退货难题",
+          "startMin": 0,
+          "endMin": 5,
+          "durationMinutes": 5,
+          "teachingStep": "opening",
+          "owner": "教师主持",
+          "classroomAction": "播放 E19 两页开场：老周拿来一笔同时买了 COOP_A 冰糖橙和 COOP_B 猕猴桃的订单 O1901，顾客退掉了其中一件猕猴桃；苏瑾转过椅子发问“钱退给谁，从谁的账上扣？”。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "一笔总价 157 元的订单装了两家合作社的水果，退掉 39 元后，如果图省事按整单算给一家社，哪家合作社会吃闷亏？"
+          ],
+          "fallbackNote": "跳课进入时直接展示 O1901 明细卡片，不回溯 E18 索引查询计划对话。"
+        },
+        {
+          "id": "SEG-E19-02",
+          "title": "拆解跨社明细归属与游标概念引入（K107）",
+          "startMin": 5,
+          "endMin": 13,
+          "durationMinutes": 8,
+          "teachingStep": "business_problem",
+          "owner": "教师讲解 + 全班核数",
+          "classroomAction": "展示七表中 OrderItem → Product → Cooperative 的明细归社链路，手算确认 O1901（A: 2×59=118，B: 1×39=39，毛额 157；退 P2 39 元仅冲回 B 得净额 A=118, B=0）及对照单 O1902（A: 59, C: 88）；引出“合作社要逐家打印结算回执”为何催生游标逐行处理机制。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "普通 SELECT 是一次把整张结果表交给你，如果想逐家合作社按序执行校验并写日志，数据库提供了什么逐行定位机制？"
+          ],
+          "fallbackNote": "同步提醒：SQLite 沙盒只支持集合 SQL，T-SQL 游标语法将在本节静态核对并在机房 SQL Server 验证。"
+        },
+        {
+          "id": "SEG-E19-03",
+          "title": "先预测：整单混算与游标漏尾 FETCH 的后果",
+          "startMin": 13,
+          "endMin": 20,
+          "durationMinutes": 7,
+          "teachingStep": "prediction",
+          "owner": "全班举手预测",
+          "classroomAction": "锁定大屏交互预测卡两题：① 把 O1901 总额 157 整单归 COOP_A、退货 39 扣 COOP_B 会算出什么离谱账目；② 游标 WHILE @@FETCH_STATUS = 0 循环末尾忘了再写一句 FETCH NEXT 会发生什么。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "整单归 A 社、退货扣 B 社，两社账面合计虽然也是 118 元，各自账上会变成多少？",
+            "只读了第一行就进 WHILE @@FETCH_STATUS = 0，循环里不推进指针，@@FETCH_STATUS 什么时候会变非零？"
+          ],
+          "fallbackNote": "教师用 F7 控场，待全班充分表达预测后再揭晓步进推演。"
+        },
+        {
+          "id": "SEG-E19-04",
+          "title": "SQL Server 游标五步生命周期与四类游标精讲（K108）",
+          "startMin": 20,
+          "endMin": 35,
+          "durationMinutes": 15,
+          "teachingStep": "operation",
+          "owner": "教师精讲 + 逐行步进追踪",
+          "classroomAction": "逐行拆解 DECLARE CURSOR LOCAL FAST_FORWARD → OPEN → 首次 FETCH NEXT → WHILE @@FETCH_STATUS = 0（处理+尾部再次 FETCH NEXT）→ CLOSE → DEALLOCATE 五步模板；演示 COOP_A → COOP_B → COOP_C 三次循环与第 4 次返回 -1 退出轨迹；对比 FAST_FORWARD / STATIC / KEYSET / DYNAMIC 四类游标适用边界。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "CLOSE 和 DEALLOCATE 看起来都像“关闭游标”，它们分别释放了什么？为什么只写 CLOSE 不够？"
+          ],
+          "fallbackNote": "大屏用高亮行指针逐步演示每次 FETCH 后变量值与 @@FETCH_STATUS 的跳变。"
+        },
+        {
+          "id": "SEG-E19-05",
+          "title": "集合 GROUP BY 对账实算：逐社核对 157→118 与 304→265",
+          "startMin": 35,
+          "endMin": 45,
+          "durationMinutes": 10,
+          "teachingStep": "observation",
+          "owner": "学生独立查询核验",
+          "classroomAction": "学生运行集合查询脚本（离线沙盒或机房 SQL Server 均可），对 O1901 核验 COOP_A=118 / COOP_B=0 / 净额=118，并对 O1901+O1902 两单三社核验 COOP_A=177 / COOP_B=0 / COOP_C=88 / 净额=265，证明集合查询与游标逐社遍历的账目分毫不差。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "集合查询只需 10 行 SQL 就能一次算出三家社的净额，结果跟 30 行游标完全一样，那为什么刚才还要学游标？"
+          ],
+          "fallbackNote": "标明本次集合对账在沙盒中属“沙盒实算”，游标执行属“静态语法核对/教学模拟/尚待机房验证”。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节 · 三大反例排错、集合替代架构判断与工单 08 输入沉淀（45 分钟）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG-E19-06",
+          "title": "游标三大经典反例深挖与修复（死循环 / 16915 / RBAR 滥用）",
+          "startMin": 45,
+          "endMin": 60,
+          "durationMinutes": 15,
+          "teachingStep": "counterexample",
+          "owner": "师生共审反例代码",
+          "classroomAction": "逐一剖析 lab/03-游标三大反例与集合改写对照.sql：① 漏尾 FETCH 致无限死循环；② 全局游标未 CLOSE/DEALLOCATE 致二次执行报 16915 命名冲突与锁残留；③ 给全表 10 万条订单写游标逐行 UPDATE 替代单条集合 UPDATE（RBAR 性能灾难）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果游标执行到一半中途报错跳出，怎样保证 CLOSE 和 DEALLOCATE 依然能被执行（或避免污染全局命名空间）？"
+          ],
+          "fallbackNote": "引导学生重点记住 LOCAL 关键字使游标随批处理结束自动作用域隔离，配合 TRY/CATCH 与 CURSOR_STATUS() 检查释放。"
+        },
+        {
+          "id": "SEG-E19-07",
+          "title": "架构判断实战：何时用集合 SQL、何时才用游标",
+          "startMin": 60,
+          "endMin": 72,
+          "durationMinutes": 12,
+          "teachingStep": "root_cause",
+          "owner": "小组讨论 + 交互判别",
+          "classroomAction": "围绕 4 个湘农鲜达真实需求（① 批量把所有已结算订单状态改完结；② 按社汇总当月毛额与退货净额；③ 逐社按顺序调用外部系统对账存储过程并逐笔捕获失败继续跑下一家；④ 逐行检查每笔特殊大额退货并按阶梯规则写人工审核队列）完成“集合优先 vs 游标兜底”判别。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "前两个需求为什么坚决不能用游标？后两个需求里，游标究竟帮我们解决了什么集合语句不好表达的流程？"
+          ],
+          "fallbackNote": "若学生已提前主动指出“汇总和批量更新一律用集合”，教师直接给予肯定，深化讨论游标仅作流程编排兜底的边界。"
+        },
+        {
+          "id": "SEG-E19-08",
+          "title": "沉淀工单 08 结算试算样本与 E20“差一分钱”钩子",
+          "startMin": 72,
+          "endMin": 82,
+          "durationMinutes": 10,
+          "teachingStep": "business_explanation",
+          "owner": "全班汇总 + 交接回信",
+          "classroomAction": "学生填写工单 08 输入清单（固定 O1901 分社样本、单列退款归属与优惠分摊/跨月退货待业务确认项）并向老周、苏瑾回复对账说明；结尾播放陆工将两张试算单叠在台灯下的画面——“10 元优惠分三份，最后一行差了一分钱”，无缝衔接 E20。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "今天单品原价退货 39 元算清了，如果这笔订单还用了一张 10 元跨社满减券，退其中一件时这 10 元该怎么拆？"
+          ],
+          "fallbackNote": "提醒学生不要在今天提前写 E20 的 DECIMAL/尾差代码，仅作为待确认业务边界登记在交接单中。"
+        },
+        {
+          "id": "SEG-E19-09",
+          "title": "机房收尾缓冲与个体排错答疑",
+          "startMin": 82,
+          "endMin": 90,
+          "durationMinutes": 8,
+          "teachingStep": "buffer",
+          "owner": "教师巡场兜底",
+          "classroomAction": "提供 8 分钟机动缓冲：答疑学生对 LOCAL FAST_FORWARD、CURSOR_STATUS() 与集合改写的疑问，检查学生记录单中验证口径标注（绝不将沙盒或纸面推演写成 SQL Server 正式实测）并收齐作业。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "提交前再核对一遍：你的对账单里，O1901 净额、三社净额合计以及“集合 vs 游标”判断理由都写清楚了吗？"
+          ],
+          "fallbackNote": "若提前完成，可请学生将自己的游标步进表与邻座交叉互查 @@FETCH_STATUS 退出时机。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "若第一节对跨社退货归属或五步语法拆解超时超过 10 分钟，或机房环境登录耗时较长。",
+    "cuttableSegments": [
+      "将 SEG-E19-04 中四种游标类型（STATIC/KEYSET/DYNAMIC）的细节对比压缩为表格速览，聚焦 FAST_FORWARD 五步主链（省 5 分钟）",
+      "将 SEG-E19-07 架构判断从 4 个场景精简为 2 个核心对比场景（批量汇总用集合 vs 逐社调过程用游标，省 5 分钟）"
+    ],
+    "minimumCorePath": "保底必须完整讲透并核清：O1901 跨社退货 157→118 归社原理 → 游标五步生命周期与 @@FETCH_STATUS 步进 → 漏尾 FETCH 死循环与漏释放 16915 反例 → 集合 GROUP BY 对账实算与“集合优先、游标兜底”原则。",
+    "timeSavedMinutes": 10
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "在线 AI 角色点评（DeepSeek/OpenAI）",
+      "阿里云百炼实时云端语音合成"
+    ],
+    "localSubstitutes": [
+      "本地离线预览器（seven_step_card_flow 步进追踪与跨社退货 157→118 / 304→265 核对卡片）",
+      "本地 SQLite 内存沙盒集合对账脚本（verify-e19.mjs）与预写三级提示字幕",
+      "离线发放的 T-SQL 游标五步对照模板与学生对账记录单"
+    ],
+    "continuitySteps": "断外网时无缝切换本地字幕与离线沙盒集合实算；若机房 SQL Server 暂不可用，游标五步运行与 16915 报错展示通过静态代码审查与前端步进教学模拟完成，并在记录单显式标注“静态语法核对/教学模拟/尚待机房验证”。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG-E19-01",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "skip_to_next"
+      ],
+      "promptForClass": "一张订单装了 A 社 118 元和 B 社 39 元，退了 B 社那件，钱该从谁的账上扣？"
+    },
+    {
+      "segmentId": "SEG-E19-03",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "请全班先预测：循环里忘了写第二句 FETCH NEXT，查询窗口会发生什么？"
+    },
+    {
+      "segmentId": "SEG-E19-06",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "step_back",
+        "reset_lab"
+      ],
+      "promptForClass": "这段逐行给十万条订单改状态的游标代码，为什么苏瑾一看就打了回票？"
+    },
+    {
+      "segmentId": "SEG-E19-08",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "交接给工单 08 前，还有哪些跨社退货与优惠分摊规则需要业务方先拍板？"
+    }
+  ]
+}

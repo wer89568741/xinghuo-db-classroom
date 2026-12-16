@@ -1,0 +1,122 @@
+{
+  "episodeId": "E01",
+  "channels": [
+    {
+      "channelId": "CH_E01_DM_NEIGHBOR",
+      "type": "dm",
+      "name": "邻座私信",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "CH_E01_WORK_GROUP",
+      "type": "work_group",
+      "name": "研发一组 · 湘农鲜达工单群",
+      "members": [
+        "xu",
+        "lu",
+        "su",
+        "zhou",
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E01_01",
+      "channelId": "CH_E01_DM_NEIGHBOR",
+      "sender": "tang",
+      "order": 1,
+      "triggerCondition": "首次打开主角工位电脑进入桌面时安静到达",
+      "text": "门的事儿，说好了啊。顺手发你一张向前箭头便签，下回推门前先看字。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦发来私信：“门的事儿，说好了啊。顺手发你一张向前箭头便签，下回推门前先看字。”",
+        "tang": "陈一航发来私信：“门的事儿，说好了啊。刚才指路算我欠你一回，这回咱俩一起把单子看明白。”"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E01_02"
+      }
+    },
+    {
+      "msgId": "IM_E01_02",
+      "channelId": "CH_E01_WORK_GROUP",
+      "sender": "zhou",
+      "order": 2,
+      "triggerCondition": "展开纸单附件并进入初步预测前在工作群安静提示",
+      "text": "桥头合作社负责人刚又发来语音催问陈老师那两箱冰糖橙怎么处理，仓库老赵坚持说本车已经装完发走了。辛苦两位新人先看下附件纸单，给我三个能打回去核实的问题。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E01_02"
+      }
+    },
+    {
+      "msgId": "IM_E01_03",
+      "channelId": "CH_E01_DM_NEIGHBOR",
+      "sender": "tang",
+      "order": 3,
+      "triggerCondition": "学生初次尝试选择“立即补发两箱”或“按已发完结单”时触发一次轻量提醒",
+      "text": "先别急着点确认——你再盯一眼仓库那张单子，上面写的是“本车已发完”，而且两张纸连个共同订单号都没有。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦轻敲私信：“先别急着点确认——你再盯一眼仓库那张单子，上面写的是‘本车已发完’，而且两张纸连个共同订单号都没有。”",
+        "tang": "陈一航敲来私信：“刚差点被 5 减 3 带偏了，幸好你提醒看单号。仓库只写了‘本车已发完’，是不是还有第二车？”"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E01_02"
+      }
+    },
+    {
+      "msgId": "IM_E01_04",
+      "channelId": "CH_E01_WORK_GROUP",
+      "sender": "su",
+      "order": 4,
+      "triggerCondition": "进入第 2 节 SSMS 首次连接反例辨认环节时安静提示",
+      "text": "提醒一句：以后交环境连接证据截图，一定先挡住真实账号密码，再确认 DB_NAME() 不是 master。陆工当年上班第八年的反例可别再复刻一遍。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E01_04"
+      }
+    },
+    {
+      "msgId": "IM_E01_05",
+      "channelId": "CH_E01_WORK_GROUP",
+      "sender": "lu",
+      "order": 5,
+      "triggerCondition": "收尾递出值班手册时推送",
+      "text": "值班手册放你们桌角了，最后一页的“打我电话”先留着。下次课咱们看老周发来的台账，别忘了把预习 1.1 和 150 字短文记上。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E01_04"
+      }
+    }
+  ]
+}

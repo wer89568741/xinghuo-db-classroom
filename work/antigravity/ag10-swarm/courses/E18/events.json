@@ -1,0 +1,28 @@
+{
+  "episodeId": "E18",
+  "events": [
+    {
+      "eventId": "EVT_E18_VIEW_AND_INDEX_TUNING",
+      "title": "运营报表转圈：视图封装与索引读写权衡",
+      "storyline": "career",
+      "firstAppearsIn": "E18",
+      "prerequisiteEvents": ["EVT_E17_COOP_C_CONTACTED"],
+      "triggerCondition": "完成运营汇总视图与脱敏视图定义，在相同数据上验证索引前后结果集一致，并提交含 SARGable 改写与写入代价权衡的索引建议",
+      "involvedRoles": ["zhou", "lu", "su", "chen", "tang"],
+      "businessImpact": "在直播筹备期用视图隔绝顾客明文手机号并复用复杂月报逻辑，用精准的 2 个非聚集索引改善高频运营查询，同时避免盲目全列建索引拖慢直播下单写入。",
+      "knowledgeIds": ["K100", "K101", "K102", "K103", "K104", "K105", "K106"],
+      "followUpEpisodes": ["E19", "E23", "E24"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E18 封装了运营汇总与合作社脱敏视图，核验了视图更新限制与三类索引失效改写，并确立仅保留 2 个高频索引的读写平衡策略（机房大样本逻辑读待实测）。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "班级未上过 E17 直接进入 E18 时",
+        "injectedContext": "直接说明三家签约合作社均已进入直播筹备期，提供完整七表合成数据快照与运营高频慢查询模板。",
+        "suppressJokesOrCallbacks": ["不提 E17 唐悦漏掉 C 社月报纠偏过程", "不提 E07 咖啡赌约"]
+      }
+    }
+  ]
+}

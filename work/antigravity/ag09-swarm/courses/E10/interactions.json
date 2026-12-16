@@ -1,0 +1,439 @@
+{
+  "episodeId": "E10",
+  "primaryWidget": {
+    "widgetId": "WGT_E10_LAB_REPLAY_FLOW",
+    "widgetType": "seven_step_card_flow",
+    "title": "实验二 · 空库建表、无损增列、互换复跑与明细迁移七步演练台",
+    "description": "离线可运行的七步卡片流与六组对照实验（严格对齐 src/demo/lab.ts 的 build / alter / negative / zero / owner / peer + OrderItem 迁移），覆盖顺序依赖、无损加列、同库幂等与个人迁移边界。",
+    "verificationLabel": "沙盒实算",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "baseline": {
+        "schemaStage": "stage3",
+        "tables": [
+          "Product",
+          "Customer",
+          "Orders"
+        ],
+        "expectedCounts": {
+          "Product": 1,
+          "Customer": 2,
+          "Orders": 4
+        },
+        "p1": {
+          "ProductID": "P1",
+          "ProductName": "黔阳冰糖橙",
+          "Stock": 5,
+          "OriginAfterAlter": "黔阳"
+        }
+      },
+      "trials": [
+        {
+          "trialId": "build",
+          "title": "建表与写入顺序（先客户 vs 先订单）",
+          "wrongAction": "Customer 表为空时直接向 Orders 插入 4 笔订单",
+          "wrongResult": {
+            "columns": [
+              "商品",
+              "客户",
+              "订单"
+            ],
+            "rows": [
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "ok": false,
+            "message": "客户还没写入，外键拒绝了这批订单。"
+          },
+          "correctAction": "先插入 Customer(C1, C2)，再插入 Orders(1..4)",
+          "correctResult": {
+            "columns": [
+              "商品",
+              "客户",
+              "订单"
+            ],
+            "rows": [
+              [
+                1,
+                2,
+                4
+              ]
+            ],
+            "ok": true,
+            "message": "四张订单都能找到客户。"
+          }
+        },
+        {
+          "trialId": "alter",
+          "title": "保留旧数据增补产地列（仅加列 vs 加列并回填）",
+          "wrongAction": "仅执行 ALTER TABLE Product ADD Origin NVARCHAR(20) NULL，未回填历史行",
+          "wrongResult": {
+            "columns": [
+              "步骤",
+              "商品 / 客户 / 订单",
+              "P1 库存",
+              "产地"
+            ],
+            "rows": [
+              [
+                "改前",
+                "1 / 2 / 4",
+                5,
+                "缺列"
+              ],
+              [
+                "改后",
+                "1 / 2 / 4",
+                5,
+                null
+              ]
+            ],
+            "ok": false,
+            "message": "列已加好，原记录的产地仍是 NULL。"
+          },
+          "correctAction": "ALTER TABLE ADD Origin 后定向 UPDATE Product SET Origin = N'黔阳' WHERE ProductID = 'P1' AND Origin IS NULL",
+          "correctResult": {
+            "columns": [
+              "步骤",
+              "商品 / 客户 / 订单",
+              "P1 库存",
+              "产地"
+            ],
+            "rows": [
+              [
+                "改前",
+                "1 / 2 / 4",
+                5,
+                "缺列"
+              ],
+              [
+                "改后",
+                "1 / 2 / 4",
+                5,
+                "黔阳"
+              ]
+            ],
+            "ok": true,
+            "message": "产地已填，原有库存和行数不变。"
+          }
+        },
+        {
+          "trialId": "peer",
+          "title": "同桌异库首跑 + 本人同库幂等再跑",
+          "wrongAction": "交换脚本遗漏了 ALTER TABLE 补产地步骤（或同库重跑无存在性守卫）",
+          "wrongResult": {
+            "columns": [
+              "步骤",
+              "商品 / 客户 / 订单",
+              "P1 库存",
+              "产地"
+            ],
+            "rows": [
+              [
+                "异库首跑",
+                "1 / 2 / 4",
+                5,
+                "缺列"
+              ],
+              [
+                "同库再跑",
+                "1 / 2 / 4",
+                5,
+                "缺列"
+              ]
+            ],
+            "ok": false,
+            "message": "两次行数都对，却缺了产地列。请补回改表步骤。"
+          },
+          "correctAction": "将建表、数据初始化、ALTER TABLE 与回填统一纳入带存在性守卫的幂等脚本，连续执行异库首跑与同库再跑",
+          "correctResult": {
+            "columns": [
+              "步骤",
+              "商品 / 客户 / 订单",
+              "P1 库存",
+              "产地"
+            ],
+            "rows": [
+              [
+                "异库首跑",
+                "1 / 2 / 4",
+                5,
+                "黔阳"
+              ],
+              [
+                "同库再跑",
+                "1 / 2 / 4",
+                5,
+                "黔阳"
+              ]
+            ],
+            "ok": true,
+            "message": "两次都查到黔阳，记录没有重复。"
+          }
+        },
+        {
+          "trialId": "boundaries",
+          "title": "三表约束边界复验（-5 / 0 / 8 与 C999 / C1）",
+          "cases": [
+            {
+              "input": -5,
+              "kind": "stock",
+              "guardedStatus": "error",
+              "p1StockAfter": 5
+            },
+            {
+              "input": 0,
+              "kind": "stock",
+              "guardedStatus": "ok",
+              "p1StockAfter": 0
+            },
+            {
+              "input": 8,
+              "kind": "stock",
+              "guardedStatus": "ok",
+              "p1StockAfter": 8
+            },
+            {
+              "input": "C999",
+              "kind": "order",
+              "guardedStatus": "error",
+              "ordersAfter": 4,
+              "orphanCount": 0
+            },
+            {
+              "input": "C1",
+              "kind": "order",
+              "guardedStatus": "ok",
+              "ordersAfter": 5,
+              "orphanCount": 0
+            }
+          ]
+        },
+        {
+          "trialId": "orderitem_migration",
+          "title": "末尾 15 分钟个人迁移：OrderItem 订单明细三组测试",
+          "cases": [
+            {
+              "case": "valid",
+              "OrderID": 1,
+              "ProductID": "P1",
+              "Quantity": 2,
+              "expectedStatus": "ok",
+              "reason": "有效订单与商品且购买数量 > 0"
+            },
+            {
+              "case": "zero_qty",
+              "OrderID": 2,
+              "ProductID": "P1",
+              "Quantity": 0,
+              "expectedStatus": "error",
+              "reason": "违反 CHECK (Quantity > 0)"
+            },
+            {
+              "case": "missing_product",
+              "OrderID": 2,
+              "ProductID": "P999",
+              "Quantity": 1,
+              "expectedStatus": "error",
+              "reason": "违反 FOREIGN KEY ProductID"
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "step": "business_problem",
+          "title": "1. 环境核对与三表依赖顺序",
+          "prompt": "打开 SSMS 准备建表，先查什么才能避免误把表建到 master 或覆盖他人练习库？三张表该先建谁？",
+          "optionsOrAction": [
+            "运行 00-机房环境与空库核对.sql，确认 DB_ID() > 4 与建表权限",
+            "先建 Product 与 Customer，再建引用 Customer 的 Orders"
+          ],
+          "revealEvidence": "系统库（master/model/msdb/tempdb）DB_ID <= 4；Orders 外键引用 Customer，必须先建/先写父表 Customer。",
+          "counterexample": "客户表为空时直接写入 4 条订单，外键当场拒绝，Orders 行数为 0。",
+          "businessTakeaway": "建库前先看“连在哪”，建表前先画“谁引用谁”。"
+        },
+        {
+          "step": "prediction",
+          "title": "2. 预测：先写订单与新增产地列",
+          "prompt": "① 客户表还是空的，先写订单能成功吗？② 用 ALTER TABLE 给 Product 加上 Origin 列后，老记录 P1 的产地是什么？",
+          "optionsOrAction": [
+            "预测：外键拒绝订单写入；新增可空列后原记录 Origin 为 NULL",
+            "预测：先写订单也能成功；新增列会自动填上黔阳"
+          ],
+          "revealEvidence": "外键会拦截无父记录的订单（SQL Server 547 / SQLite FOREIGN KEY failed）；新增可空列后已有行默认是 NULL，必须显式定向 UPDATE 回填。",
+          "counterexample": "只改结构不回填，结果 1/2/4 行没错但 P1 产地显示 NULL。",
+          "businessTakeaway": "结构变更（DDL）与存量数据回填（DML）是两步，缺一不可。"
+        },
+        {
+          "step": "operation",
+          "title": "3. 实操：空库建三表 + 保留数据加产地列",
+          "prompt": "按依赖顺序建表、写入 1/2/4 行基线，复验 -5/0/8 与 C999/C1 边界后复位，再执行 ALTER TABLE 增列并回填 N'黔阳'。",
+          "optionsOrAction": [
+            "校验 Product=1、Customer=2、Orders=4 且 P1 Stock=5",
+            "执行 ALTER TABLE ADD Origin 并定向回填 P1='黔阳'"
+          ],
+          "revealEvidence": "改前（1/2/4, Stock=5, 缺列）→ 改后（1/2/4, Stock=5, Origin='黔阳'），历史库存与订单零丢失。",
+          "counterexample": "删表重建会清掉既有订单与库存记录，违背生产演进原则。",
+          "businessTakeaway": "线上已有数据时优先使用非破坏性 ALTER TABLE，并前后对照行数。"
+        },
+        {
+          "step": "observation",
+          "title": "4. 观察：把脚本交给同桌在另一空库盲跑",
+          "prompt": "原作者全程闭嘴！接手同学在全新空库运行脚本后，核查三表行数、P1 库存和 Origin 列。",
+          "optionsOrAction": [
+            "记录首个失败位置或缺失字段",
+            "区分“代码顺序错误”与“漏把手工改表步写进脚本”"
+          ],
+          "revealEvidence": "常见隐蔽失误：三表行数 1/2/4 与 P1=5 全对，但产地列根本不存在，因为原作者只在自己窗口手工跑过 ALTER TABLE。",
+          "counterexample": "同桌空库跑完缺 Origin 列，导致交接脚本与实际运行库不一致。",
+          "businessTakeaway": "一切线上生效的结构与数据变更都必须沉淀进同一份可复跑脚本。"
+        },
+        {
+          "step": "counterexample",
+          "title": "5. 反例：同库直接再按一次 F5",
+          "prompt": "异库首跑通过后，直接在本人已执行过的库再按一次 F5，脚本还能保持 1/2/4 行且零报错吗？",
+          "optionsOrAction": [
+            "观察无守卫脚本报对象已存在（2714）或主键冲突（2627）",
+            "观察补齐 IF OBJECT_ID / IF COL_LENGTH / IF NOT EXISTS 后的幂等执行"
+          ],
+          "revealEvidence": "加入存在性守卫后，异库首跑与同库再跑双双返回 1/2/4 行、P1 库存 5、产地“黔阳”，零报错且零重复行。",
+          "counterexample": "用 DROP DATABASE / DROP TABLE 粗暴重建虽不报错，但会误删同事已写入的数据。",
+          "businessTakeaway": "可交接脚本必须同时过两关：异库可移植 + 同库可重跑（幂等）。"
+        },
+        {
+          "step": "root_cause",
+          "title": "6. 迁移归因：个人独立设计 OrderItem",
+          "prompt": "末尾 15 分钟在个人独立副本建立 OrderItem(OrderID, ProductID, Quantity)，先写合法样例，再测试 Quantity=0 与 ProductID='P999'。",
+          "optionsOrAction": [
+            "合法写入 (1, 'P1', 2) 应成功",
+            "Quantity=0 被 CHECK (Quantity > 0) 拒绝；ProductID='P999' 被商品外键拒绝"
+          ],
+          "revealEvidence": "商品库存允许 0（售罄状态合法），但订单明细购买量不能为 0（无业务意义），因此分别选用 Stock >= 0 与 Quantity > 0。",
+          "counterexample": "机械照抄 Stock >= 0 写成 Quantity >= 0，会放进 0 箱幽灵明细行。",
+          "businessTakeaway": "约束条件源于业务语义，而非死记硬背。"
+        },
+        {
+          "step": "business_explanation",
+          "title": "7. 业务交接与验证口径分离",
+          "prompt": "整理交给陆工和苏瑾的实验交接记录，怎样诚实汇报本轮已验证与未验证的边界？",
+          "optionsOrAction": [
+            "分别填写“沙盒实算”记录与“机房 SQL Server 验证”记录",
+            "未在真实机房复跑的项如实标注“尚待机房验证”"
+          ],
+          "revealEvidence": "完整交接含 v2.0 脚本、异库首跑与同库再跑回查（1/2/4, Stock=5, Origin='黔阳'）及 OrderItem 个人迁移报告。",
+          "counterexample": "拿课堂大屏演示记录替代个人机房报告，或把 SQLite 沙盒标成 SQL Server 实测。",
+          "businessTakeaway": "如实标清验证环境与待验风险，是数据库工程师的底线信用。"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "stepId": "STEP_E10_01",
+        "title": "核对环境与依赖顺序",
+        "prompt": "先运行 00 只读核查，确认非系统库并画出三表父子依赖。",
+        "expectedOutcome": "DB_ID > 4，明确 Customer -> Orders 与 Product 建表次序。"
+      },
+      {
+        "stepId": "STEP_E10_02",
+        "title": "空库建三表并增补产地列",
+        "prompt": "建三表写 1/2/4 行基线，复验边界后保留数据 ALTER TABLE 加 Origin='黔阳'。",
+        "expectedOutcome": "三表 1/2/4 行，P1 库存 5 且产地为“黔阳”。"
+      },
+      {
+        "stepId": "STEP_E10_03",
+        "title": "异库首跑与同库幂等再跑",
+        "prompt": "与同桌盲跑互测并修补存在性守卫，验证同库再跑不丢不重。",
+        "expectedOutcome": "两次运行结果完全一致：1/2/4 行、Stock=5、Origin='黔阳'。"
+      },
+      {
+        "stepId": "STEP_E10_04",
+        "title": "个人迁移 OrderItem 与双反例",
+        "prompt": "独立在个人副本建 OrderItem，验证合法写入、(Qty=0) 与 (P999) 双反例。",
+        "expectedOutcome": "合法行成功，两反例分别触发 CHECK 与 FOREIGN KEY 拦截。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "RULE_E10_COUNTS",
+        "description": "空库首跑、改表后、异库首跑与同库再跑四个节点，三表行数均须严格保持 Product=1、Customer=2、Orders=4",
+        "checkType": "row_counts",
+        "expected": {
+          "Product": 1,
+          "Customer": 2,
+          "Orders": 4
+        }
+      },
+      {
+        "ruleId": "RULE_E10_P1_INTACT",
+        "description": "改表增列与同库再跑后，P1 黔阳冰糖橙库存仍为 5 且 Origin 为“黔阳”（不可为缺列或 NULL）",
+        "checkType": "record_snapshot",
+        "expected": {
+          "ProductID": "P1",
+          "Stock": 5,
+          "Origin": "黔阳"
+        }
+      },
+      {
+        "ruleId": "RULE_E10_ORDERITEM_BOUNDARY",
+        "description": "OrderItem 迁移测试中，(1,'P1',2) 成功，Quantity=0 被 CHECK 拦截，ProductID='P999' 被 FK 拦截",
+        "checkType": "constraint_matrix",
+        "expected": {
+          "valid": "ok",
+          "zero_qty": "error",
+          "missing_product": "error"
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E10_01",
+        "title": "客户表为空时先写入订单",
+        "wrongAssumption": "只要三张表都建好了，先插哪张表的数据都一样",
+        "observedFailure": "外键拒绝插入 Orders，订单数为 0",
+        "rootCause": "Orders.CustomerID 引用 Customer.CustomerID，子表写入前父表必须已存在对应主键记录"
+      },
+      {
+        "id": "CE_E10_02",
+        "title": "仅 ALTER TABLE 加列未回填，或交换脚本漏写改表步骤",
+        "wrongAssumption": "在我自己窗口里跑过一次 ALTER TABLE 就算改完了",
+        "observedFailure": "原记录 Origin 为 NULL，或同桌在空库跑完后压根没有 Origin 列",
+        "rootCause": "DDL 增可空列不会自动推导业务值，且手工零散命令未沉淀进交付脚本导致环境漂移"
+      },
+      {
+        "id": "CE_E10_03",
+        "title": "脚本缺少存在性守卫导致同库再跑报错，或粗暴 DROP 删库清数据",
+        "wrongAssumption": "新库跑通就够了，或者开头加一句 DROP DATABASE 最省事",
+        "observedFailure": "无守卫时二次 F5 报对象已存在（2714）/主键冲突（2627）；DROP 方案则会抹掉已有业务数据",
+        "rootCause": "缺少幂等设计（IF OBJECT_ID / IF COL_LENGTH / IF NOT EXISTS）"
+      },
+      {
+        "id": "CE_E10_04",
+        "title": "OrderItem 机械照抄 Stock >= 0 写成 Quantity >= 0",
+        "wrongAssumption": "数量非负统一写 >= 0 就行",
+        "observedFailure": "Quantity = 0 的无效明细成功写入数据库",
+        "rootCause": "混淆“仓库库存可售罄为 0”与“订单明细购买量必须严格大于 0”的业务语义"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "个人练习中测试非法或破坏性步骤前，使用独立个人副本并在测完后重置至 1/2/4 基线；同库重跑仅在本人练习库进行，严禁清空他人库或改动保护库。",
+      "verificationAfterRecovery": "运行回查语句确认 Product=1(P1, Stock=5, Origin='黔阳')、Customer=2(C1, C2)、Orders=4(1..4) 且无主订单为 0。"
+    }
+  },
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

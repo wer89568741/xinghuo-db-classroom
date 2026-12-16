@@ -1,0 +1,206 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "updatedAt": "2026-12-15",
+    "owner": "a-db-architect",
+    "relatedDocs": ["SQL_LAB_STANDARDS.md", "schema-evolution.json", "synthetic-datasets.json"],
+    "verificationLabelDefinitions": [
+      {
+        "code": "static_syntax_check",
+        "label": "静态语法核对",
+        "meaning": "依据 SQL Server 官方文档与标准 SQL 规范完成词法、语法、约束与语义纸面核查，尚未在引擎中执行。"
+      },
+      {
+        "code": "sandbox_computed",
+        "label": "沙盒实算",
+        "meaning": "在离线 SQLite / sql.js 内存引擎中真实执行并完成回查验证。仅适用于 ANSI SQL 与 SQLite 支持的子集，严禁冒充 SQL Server 实测。"
+      },
+      {
+        "code": "teaching_simulation",
+        "label": "教学模拟",
+        "meaning": "通过脚本或前端推演模拟真实业务入口（如以 UPDATE 语句模拟仓库批量导入、顺序重放双会话、前端备份时间线推演）。"
+      },
+      {
+        "code": "sqlserver_verified",
+        "label": "SQL Server正式实测",
+        "meaning": "在真实 SQL Server 实例上运行并留存实例版本、完整脚本、会话与原始输出结果证据（如 AG06 在 SQL Server 2019 15.0.2000.5 上对 E24 的隔离实测）。"
+      },
+      {
+        "code": "pending_lab_verification",
+        "label": "尚待机房验证",
+        "meaning": "尚未在目标机房学生机/真实授课环境实测的条目（如机房 SSMS 版本、索引真实 IO 与执行计划、双会话并发与 1205 死锁等）。"
+      }
+    ]
+  },
+  "antiPatterns": [
+    {
+      "id": "AP-01",
+      "category": "完整性约束（PK / NOT NULL / CHECK 边界）",
+      "lessons": ["E03", "E04", "E09", "E10", "E11", "E13", "E14"],
+      "knowledgePoints": ["K020", "K022", "K024", "K157", "K159", "K160", "K161", "K162"],
+      "storyTrigger": "E09 陈一航与唐悦只在网页表单测试过负库存，苏瑾切换仓库批量导入入口直接写入 Stock = -5；随后修改约束时误写成 Stock > 0，导致卖完最后一箱无法写入 0。",
+      "antiPatternSql": "-- 反例 A：缺 CHECK 约束允许写入负库存\nCREATE TABLE dbo.Product (\n    ProductID VARCHAR(10) PRIMARY KEY,\n    ProductName NVARCHAR(50) NOT NULL,\n    Stock INT NOT NULL\n);\nUPDATE dbo.Product SET Stock = -5 WHERE ProductID = 'P1';\n\n-- 反例 B：边界误写为严格大于零，拦截合法售罄 0\nALTER TABLE dbo.Product ADD CONSTRAINT CK_BadStock CHECK (Stock > 0);\nUPDATE dbo.Product SET Stock = 0 WHERE ProductID = 'P1';",
+      "symptomAndRisk": "反例 A 语句执行成功（1 row affected），商城显示 -5 箱，库存失真；反例 B 导致商品售罄时无法将库存更新为 0。",
+      "correctSql": "CREATE TABLE dbo.Product (\n    ProductID VARCHAR(10) NOT NULL PRIMARY KEY,\n    ProductName NVARCHAR(50) NOT NULL,\n    Stock INT NOT NULL CONSTRAINT CK_Product_Stock_NonNegative CHECK (Stock >= 0)\n);\n-- 三值对照测试：-5 被拒绝（回查仍为 5），0 与 8 均成功写入",
+      "recoveryPlan": "每轮试验从干净测试副本开始；先保留 -5 写入成功证据并回查，再切换至含 CHECK (Stock >= 0) 的对照副本重跑 -5/0/8，验证回查值依次为 5、0、8。",
+      "sqlServerVsSqliteDiff": "SQL Server 与 SQLite（开启默认 check 检查）均严格执行 CHECK (Stock >= 0)；SQL Server 错误号为 547（The UPDATE statement conflicted with the CHECK constraint），SQLite 报 CHECK constraint failed: Stock_nonnegative。另：SQLite 建表建议加 STRICT 防止弱类型写入字符串。",
+      "verificationLabels": ["沙盒实算", "教学模拟", "尚待机房验证"]
+    },
+    {
+      "id": "AP-02",
+      "category": "参照完整性（FOREIGN KEY 与孤立子记录）",
+      "lessons": ["E04", "E09", "E10"],
+      "knowledgePoints": ["K021", "K023", "K158", "K172"],
+      "storyTrigger": "E09 老周发来补单请求，客户表只有 C1、C2，新订单第 5 单写了不存在的 C999；E10 同伴复跑脚本时先建/先插子表 Orders 再插父表 Customer 导致失败。",
+      "antiPatternSql": "-- 反例 A：Orders 缺少外键，C999 补单执行成功但成为无主孤立单\nINSERT INTO dbo.Orders (OrderID, CustomerID) VALUES (5, 'C999');\n\n-- 反例 B：建表或写入顺序颠倒，父表尚无记录即插入子表",
+      "symptomAndRisk": "反例 A 最隐蔽：SQL 语句没有报错、订单总数从 4 增至 5，但 LEFT JOIN Customer 时出现 1 条无主订单，仓库无收货人可发。",
+      "correctSql": "CREATE TABLE dbo.Orders (\n    OrderID INT NOT NULL PRIMARY KEY,\n    CustomerID VARCHAR(10) NOT NULL\n        CONSTRAINT FK_Orders_Customer FOREIGN KEY REFERENCES dbo.Customer(CustomerID)\n);\n-- 先建/先写入父表 Customer，再建/再写入子表 Orders；补单后同时回查总数与无主订单数\nSELECT COUNT(*) AS TotalOrders,\n       SUM(CASE WHEN c.CustomerID IS NULL THEN 1 ELSE 0 END) AS OrphanOrders\nFROM dbo.Orders o\nLEFT JOIN dbo.Customer c ON o.CustomerID = c.CustomerID;",
+      "recoveryPlan": "绝不可复用 C999 已成功写入的脏副本继续测 C1（否则会因主码 OrderID=5 冲突而误判）；必须复位到 4 单基线后，分别在无外键与有外键副本上验证 C999 与 C1。",
+      "sqlServerVsSqliteDiff": "SQL Server 默认强制启用外键（违例报 547）；SQLite 每个新连接默认关闭外键检查，沙盒实算前必须显式执行 PRAGMA foreign_keys = ON 并断言查询返回 1，否则外键约束形同虚设！",
+      "verificationLabels": ["沙盒实算", "尚待机房验证"]
+    },
+    {
+      "id": "AP-03",
+      "category": "NULL 三值逻辑（TRUE / FALSE / UNKNOWN）",
+      "lessons": ["E07", "E15", "E16", "E17"],
+      "knowledgePoints": ["K038", "K083", "K086", "K093", "K094"],
+      "storyTrigger": "查询缺失产地商品时写 Origin = NULL 返回空集；用 NOT IN 子查询排查未成交合作社时因结果含 NULL 整集变空；E17 左连接后直接对 SUM(Amount) 做 AVG 而不补零导致 NULL 被忽略。",
+      "antiPatternSql": "-- 反例 A：用 = 或 <> 比较 NULL，结果为 UNKNOWN 而非 TRUE\nSELECT * FROM dbo.Product WHERE Origin = NULL;\n\n-- 反例 B：NOT IN 子查询结果集包含 NULL 时，整个条件恒不成立返回 0 行\nSELECT CoopID FROM dbo.Cooperative\nWHERE CoopID NOT IN (SELECT CoopID FROM dbo.TempOrders); -- 若 TempOrders.CoopID 存在 NULL\n\n-- 反例 C：左连接未对聚合空值 COALESCE/ISNULL 补零，AVG 忽略 NULL 误算分母为 2\nSELECT AVG(t.Total) FROM (\n  SELECT c.ID, SUM(o.Amount) AS Total\n  FROM Coop c LEFT JOIN MonthOrders o ON c.ID = o.CoopID AND o.Status = N'已支付'\n  GROUP BY c.ID\n) t;",
+      "symptomAndRisk": "查询静默返回错误行数或错误平均值（如把全签约社均值 100 错算成 150），无任何语法报错，极具误导性。",
+      "correctSql": "-- 正确判空\nSELECT * FROM dbo.Product WHERE Origin IS NULL;\n-- 用 NOT EXISTS 替代 NOT IN，规避 NULL 污染\nSELECT c.CoopID FROM dbo.Cooperative c\nWHERE NOT EXISTS (SELECT 1 FROM dbo.MonthOrders o WHERE o.CoopID = c.CoopID AND o.Status = N'已支付');\n-- 左连接后显式补零\nSELECT c.ID, COALESCE(SUM(o.Amount), 0) AS Total\nFROM Coop c LEFT JOIN MonthOrders o ON c.ID = o.CoopID AND o.Status = N'已支付'\nGROUP BY c.ID;",
+      "recoveryPlan": "构造显式含 NULL 的测试行，对比 IS NULL / NOT EXISTS / COALESCE 前后的行数与均值差异，向学生直观呈现三值逻辑真值表。",
+      "sqlServerVsSqliteDiff": "ANSI SQL 标准下两者对 IS NULL、NOT IN 含 NULL、AVG/COUNT(col) 忽略 NULL、COALESCE 行为完全一致。注意 SQL Server 专有 ISNULL(expr, 0) 在 SQLite 中语义不同（SQLite 中 ISNULL 是一元运算符，应统一使用跨引擎标准的 COALESCE(expr, 0) 或在 SQL Server 课堂明确说明差异）。",
+      "verificationLabels": ["沙盒实算", "静态语法核对"]
+    },
+    {
+      "id": "AP-04",
+      "category": "UPDATE / DELETE 缺 WHERE 条件（全场一元购事故）",
+      "lessons": ["E12", "E24"],
+      "knowledgePoints": ["K079", "K080", "K173"],
+      "storyTrigger": "E12 陈一航想把一款冰糖橙试卖价改为 1 元却漏写 WHERE，三款商品全变 1 元；E24 模拟改价事故 06 四款商品全变 1.00 元，需靠日志时间点恢复。",
+      "antiPatternSql": "UPDATE dbo.Product SET Price = 1;",
+      "symptomAndRisk": "语句无报错，但影响行数从预期 1 行变为全表 3 行（E12）或 4 行（E24），造成全局资损。",
+      "correctSql": "-- 标准防线：先查后改 + 显式事务 + 核对 @@ROWCOUNT\nSELECT ProductID, ProductName, Price FROM dbo.Product WHERE ProductID = 'P1';\nBEGIN TRANSACTION;\nUPDATE dbo.Product SET Price = 1 WHERE ProductID = 'P1';\n-- 核对受影响行数严格为 1 且回查三款价格为 (1, 3, 4) 后再 COMMIT，否则 ROLLBACK\nSELECT ProductID, ProductName, Price FROM dbo.Product ORDER BY ProductID;\nCOMMIT TRANSACTION;",
+      "recoveryPlan": "E12 阶段保留误改三行的现场证据（before=(2,3,4), after=(1,1,1), affected=3），复位独立实验副本（严禁清空班级档案），再按“先 SELECT 预览 1 行 → 再带 WHERE 更新 1 行 → 回查三价 (1,3,4)”完成闭环；若已提交且在生产/E24 场景，则只能依赖 FULL+DIFF+LOG+STOPAT 时间点另库恢复。",
+      "sqlServerVsSqliteDiff": "SQL Server 支持在 BEGIN TRAN 下检查 @@ROWCOUNT 后决定 COMMIT 或 ROLLBACK；SQLite 同样支持 BEGIN/ROLLBACK，但无 @@ROWCOUNT 变量（使用 API changes()/rowcount）。",
+      "verificationLabels": ["沙盒实算", "SQL Server正式实测", "尚待机房验证"]
+    },
+    {
+      "id": "AP-05",
+      "category": "INNER JOIN vs LEFT JOIN 与 WHERE 过滤右表导致左连接退化",
+      "lessons": ["E06", "E07", "E14", "E15", "E17"],
+      "knowledgePoints": ["K035", "K089", "K090", "K175"],
+      "storyTrigger": "E17 唐悦明明写了 LEFT JOIN MonthOrders，却因为 WHERE o.Status = '已支付' 把 C 社（仅有一笔取消单）过滤掉，报表只剩 A(100)、B(200)，社均误报 150 元，县里漏掉应回访的 C 社。",
+      "antiPatternSql": "-- 反例：在 WHERE 子句对右表非空列筛选，左外连接隐式退化为内连接\nSELECT c.ID, SUM(o.Amount) AS Total\nFROM Coop c\nLEFT JOIN MonthOrders o ON c.ID = o.CoopID\nWHERE o.Status = N'已支付'\nGROUP BY c.ID;",
+      "symptomAndRisk": "左连接产生的右表 NULL 行在 WHERE o.Status = '已支付' 阶段被 UNKNOWN 淘汰，C 社彻底从结果集消失；只交 150 元平均数掩盖了帮扶盲区。",
+      "correctSql": "-- 修正方式 1：将右表过滤条件下推至 ON 子句并 COALESCE 补零\nSELECT c.ID, COALESCE(SUM(o.Amount), 0) AS Total\nFROM Coop c\nLEFT JOIN MonthOrders o\n  ON c.ID = o.CoopID AND o.Status = N'已支付'\nGROUP BY c.ID\nORDER BY c.ID;\n\n-- 修正方式 2：先子查询聚合当月已支付订单，再左连接签约社全集\nSELECT c.ID, COALESCE(p.Total, 0) AS Total\nFROM Coop c\nLEFT JOIN (\n  SELECT CoopID, SUM(Amount) AS Total\n  FROM MonthOrders\n  WHERE Status = N'已支付'\n  GROUP BY CoopID\n) p ON c.ID = p.CoopID\nORDER BY c.ID;",
+      "recoveryPlan": "保留“2 行漏 C 社”的错误运行证据，再运行修正查询对比 3 行输出（A=100, B=200, C=0）；同时用 alternateOrders 交叉集验证不可硬编码；汇报时并列写出运营已成交社均值 300/2=150 元、县里全签约社均值 300/3=100 元及零成交回访名单 C 社。",
+      "sqlServerVsSqliteDiff": "JOIN / ON / WHERE 逻辑执行顺序与 COALESCE 语义在 SQL Server 与 SQLite 中完全一致。",
+      "verificationLabels": ["沙盒实算", "尚待机房验证"]
+    },
+    {
+      "id": "AP-06",
+      "category": "GROUP BY 漏列与 WHERE / HAVING 职责混淆",
+      "lessons": ["E15", "E16", "E17"],
+      "knowledgePoints": ["K086", "K087", "K088", "K174"],
+      "storyTrigger": "E16 学生试图在 WHERE 中直接写 SUM(Amount) > 100 筛选整月合计过百的合作社，或在 SELECT 中列出未放入 GROUP BY 的非聚合列。",
+      "antiPatternSql": "-- 反例 A：在 WHERE 中使用聚合函数\nSELECT CoopID, SUM(Amount) AS Total\nFROM MonthOrders\nWHERE SUM(Amount) > 100\nGROUP BY CoopID;\n\n-- 反例 B：SELECT 出现未包含在 GROUP BY 或聚合函数中的列\nSELECT CoopID, OrderDate, SUM(Amount) AS Total\nFROM MonthOrders\nGROUP BY CoopID;",
+      "symptomAndRisk": "反例 A 直接语法报错（聚合不应出现在 WHERE 子句中）；反例 B 在 SQL Server 直接报错（8120），但在 SQLite 默认宽松模式下竟然能跑出一条不确定的 OrderDate 值，极易造成学生误以为语法合法！",
+      "correctSql": "-- 行级筛选放 WHERE，分组后聚合筛选放 HAVING\nSELECT CoopID, SUM(Amount) AS Total\nFROM MonthOrders\nWHERE Status = N'已支付'\nGROUP BY CoopID\nHAVING SUM(Amount) > 100;",
+      "recoveryPlan": "明确 SQL 逻辑执行顺序：FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY；强调“单笔订单超百元放 WHERE，整月分组合计超百元放 HAVING”。",
+      "sqlServerVsSqliteDiff": "【关键引擎差异】SQL Server 严格遵守 SQL 标准，反例 B 必报错误 8120；SQLite 允许 SELECT 出现非 GROUP BY 列（任选组内一行）。教学时严禁用 SQLite 允许反例 B 来否定 SQL Server 规则，必须以 SQL Server 官方语义为准。",
+      "verificationLabels": ["沙盒实算", "静态语法核对", "尚待机房验证"]
+    },
+    {
+      "id": "AP-07",
+      "category": "视图更新限制与 WITH CHECK OPTION 边界",
+      "lessons": ["E18", "E24"],
+      "knowledgePoints": ["K100", "K101", "K102", "K103"],
+      "storyTrigger": "E18 运营希望直接通过月报汇总视图 vw_CoopMonthlySales 修改成交额，或通过多表连接视图同时更新两张基表；或通过带 WHERE Price >= 10 的视图写入 Price = 1 导致行从视图“消失”。",
+      "antiPatternSql": "-- 反例 A：尝试直接更新含 GROUP BY / SUM 的聚合视图\nUPDATE dbo.vw_CoopMonthlySales SET TotalAmount = 200 WHERE CoopID = 'COOP_C';\n\n-- 反例 B：视图未加 WITH CHECK OPTION，通过视图修改后数据违反视图自身 WHERE 条件",
+      "symptomAndRisk": "反例 A 在 SQL Server 报 4406（派生列或常量列不可更新）；多表连接视图一次 UPDATE 修改多个基表列报 4405；反例 B 造成“通过视图刚改完记录却查不到了”的诡异现象。",
+      "correctSql": "-- 1. 报表类聚合视图明确只读，数据修正必须经由基表/业务单据流程\n-- 2. 单表管理视图使用 WITH CHECK OPTION 守住过滤边界\nCREATE OR ALTER VIEW dbo.vw_ActiveOrange AS\nSELECT ProductID, ProductName, Price, Stock\nFROM dbo.Product\nWHERE Price >= 10\nWITH CHECK OPTION;",
+      "recoveryPlan": "向学生拆解可更新视图的核心条件（单基表、无 DISTINCT/GROUP BY/HAVING/聚合/集合运算、包含所有无默认值的 NOT NULL 列），并区分“视图作为权限隔离层（E24 vw_DeliveryLookup）”与“可写视图”。",
+      "sqlServerVsSqliteDiff": "SQLite 的普通 VIEW 默认完全只读（除非定义 INSTEAD OF 触发器），无法直接演示 SQL Server 单表可更新视图与 WITH CHECK OPTION；该部分须标注静态语法核对并在机房 SQL Server 实测。",
+      "verificationLabels": ["静态语法核对", "尚待机房验证"]
+    },
+    {
+      "id": "AP-08",
+      "category": "索引失效（非 SARGable 写法）与盲目建索引代价",
+      "lessons": ["E05", "E18"],
+      "knowledgePoints": ["K025", "K104", "K105", "K106"],
+      "storyTrigger": "E18 运营报表查询慢，建了 OrderTime 索引后仍写 YEAR(OrderTime) = 2026 或 LIKE N'%橙'，执行计划依然全表/全索引扫描；另有人在每列都建索引拖慢下单写入。",
+      "antiPatternSql": "-- 反例 A：对索引列套函数，破坏 SARGable 无法走 Index Seek\nSELECT OrderID, OrderTime FROM dbo.Orders WHERE YEAR(OrderTime) = 2026 AND MONTH(OrderTime) = 10;\n\n-- 反例 B：前导通配符模糊匹配导致无法使用 B-Tree 前缀查找\nSELECT ProductID, ProductName FROM dbo.Product WHERE ProductName LIKE N'%冰糖橙';\n\n-- 反例 C：隐式类型转换（varchar 列用 nvarchar 常量或整数比较）\nSELECT * FROM dbo.Orders WHERE OrderID = 24048;",
+      "symptomAndRisk": "查询优化器被迫退化为 Clustered Index Scan / Table Scan，逻辑读飙升；过度建索引则导致 INSERT/UPDATE/DELETE 时维护多棵 B+ 树，显著增加写入锁竞争与日志量。",
+      "correctSql": "-- 范围改写保持索引列裸露（SARGable，遵循月初含、下月初不含）\nSELECT OrderID, OrderTime\nFROM dbo.Orders\nWHERE OrderTime >= '2026-10-01' AND OrderTime < '2026-11-01';\n-- 类型匹配字符串常量\nSELECT * FROM dbo.Orders WHERE OrderID = 'O24048';",
+      "recoveryPlan": "在机房 SSMS 中开启 SET STATISTICS IO ON 与实际执行计划（Ctrl+M），在同一数据集上对比 Index Scan 与 Index Seek 的逻辑读，并说明“小样本表优化器可能主动选全表扫描”，严禁拿示意箭头冒充实测 IO。",
+      "sqlServerVsSqliteDiff": "SQLite 仅支持 EXPLAIN QUERY PLAN 的轻量提示，缺乏 SQL Server 的聚集/非聚集索引体系、键查找（Key Lookup）、INCLUDE 覆盖列与 SET STATISTICS IO；执行计划实验必须归属机房 SQL Server 实测或明确标注教学模拟。",
+      "verificationLabels": ["静态语法核对", "教学模拟", "尚待机房验证"]
+    },
+    {
+      "id": "AP-09",
+      "category": "游标未释放（CLOSE / DEALLOCATE）与滥用游标替代集合操作",
+      "lessons": ["E19"],
+      "knowledgePoints": ["K107", "K108"],
+      "storyTrigger": "E19 用游标逐社跟踪跨社退货结算时，中途异常退出或忘记 CLOSE/DEALLOCATE，再次运行报游标已存在错误（16915）；或把本可用一条 GROUP BY 完成的汇总写成低效逐行游标。",
+      "antiPatternSql": "-- 反例：未声明 LOCAL、未在结束或异常后 CLOSE/DEALLOCATE，且逐行执行 N 次汇总查询\nDECLARE cur_coop CURSOR FOR SELECT CoopID FROM dbo.Cooperative;\nOPEN cur_coop;\nFETCH NEXT FROM cur_coop INTO @cid;\nWHILE @@FETCH_STATUS = 0\nBEGIN\n    -- 忘记在循环末尾再次 FETCH NEXT 将导致死循环！\n    PRINT @cid;\nEND;\n-- 忘记 CLOSE cur_coop; DEALLOCATE cur_coop;",
+      "symptomAndRisk": "1) 漏掉循环末尾 FETCH NEXT 引发无限死循环；2) 未 CLOSE/DEALLOCATE 导致会话级游标残留锁与内存，二次执行报错 16915；3) 大表逐行操作性能远逊于集合查询。",
+      "correctSql": "-- 规范游标模板（LOCAL FAST_FORWARD + 循环内外双 FETCH + 必释放）\nDECLARE @cid VARCHAR(10);\nDECLARE cur_coop CURSOR LOCAL FAST_FORWARD FOR\n    SELECT CoopID FROM dbo.Cooperative ORDER BY CoopID;\nOPEN cur_coop;\nFETCH NEXT FROM cur_coop INTO @cid;\nWHILE @@FETCH_STATUS = 0\nBEGIN\n    -- 按社对账输出\n    FETCH NEXT FROM cur_coop INTO @cid;\nEND;\nCLOSE cur_coop;\nDEALLOCATE cur_coop;\n\n-- 更优集合写法（主推荐对比）\nSELECT p.CoopID, SUM(i.Quantity * i.UnitPrice) AS GrossAmount\nFROM dbo.OrderItem i\nJOIN dbo.Product p ON p.ProductID = i.ProductID\nWHERE i.OrderID = 'O1901'\nGROUP BY p.CoopID;",
+      "recoveryPlan": "教学时先演示集合查询与游标逐行取数的结果一致，再明确“能用集合操作绝不用游标；确需游标时必加 LOCAL FAST_FORWARD 并成对写 CLOSE 与 DEALLOCATE”。",
+      "sqlServerVsSqliteDiff": "SQLite 不支持 T-SQL 服务端游标语法（DECLARE CURSOR / @@FETCH_STATUS）；游标语法本身属 SQL Server 专有，仅集合对账查询可在沙盒实算。",
+      "verificationLabels": ["静态语法核对", "沙盒实算", "尚待机房验证"]
+    },
+    {
+      "id": "AP-10",
+      "category": "T-SQL 整数除法/尾差精度与 GO 批处理变量作用域",
+      "lessons": ["E20", "E21"],
+      "knowledgePoints": ["K111", "K113", "K115", "K121", "K125", "K128"],
+      "storyTrigger": "E20 结算试算时 60/100 实付比例算成 0，且 10 元优惠分三份逐行舍入只剩 9.99 元差一分钱；E21 退款分支漏了等号边界（100.00 恰好退完），且在 DECLARE 变量后插入 GO 导致下一批次报错未声明变量。",
+      "antiPatternSql": "-- 反例 A：整数除法截断\nSELECT 60 / 100 AS PayRatio, 1 / 3 AS ShareRatio; -- 均返回 0\n\n-- 反例 B：10 元均分 3 份直接每份 ROUND(..., 2) 丢失 0.01 元\nSELECT ROUND(CAST(10.00 AS DECIMAL(10,2)) / 3, 2) * 3 AS SumOfThree; -- 9.99\n\n-- 反例 C：GO 切断批处理，局部变量作用域失效（错误 137）\nDECLARE @Paid DECIMAL(10,2) = 100.00;\nGO\nSELECT @Paid; -- Msg 137: Must declare the scalar variable \"@Paid\".\n\n-- 反例 D：退款 CASE 漏等号边界（Refund = Paid 误落 ELSE）\nSELECT CASE\n    WHEN @Refund <= 0 THEN N'无效退款'\n    WHEN @Refund < @Paid THEN N'部分退款'\n    WHEN @Refund > @Paid THEN N'超额拒绝'\nEND; -- 当 @Refund = @Paid 时返回 NULL！",
+      "symptomAndRisk": "比例归零、账目平不了（差一分钱）、恰好退完返回 NULL 导致财务流程中断、跨 GO 脚本整批执行失败。",
+      "correctSql": "-- 显式转 DECIMAL 避免整数截断\nSELECT CAST(60 AS DECIMAL(10,4)) / 100 AS PayRatio;\n-- 尾差显式计算并留业务确认口径（例如末项吸收尾差）\nDECLARE @Total DECIMAL(10,2) = 10.00, @Each DECIMAL(10,2);\nSET @Each = ROUND(@Total / 3.0, 2);\nSELECT @Each AS Share1, @Each AS Share2, @Total - 2 * @Each AS Share3_WithRemainder;\n-- 退款分支完整覆盖等号边界，且不跨越 GO 引用局部变量\nDECLARE @Paid DECIMAL(10,2) = 100.00, @Refund DECIMAL(10,2) = 100.00;\nSELECT CASE\n    WHEN @Refund <= 0 THEN N'无效退款'\n    WHEN @Refund < @Paid THEN N'部分退款'\n    WHEN @Refund = @Paid THEN N'整单退款'\n    ELSE N'超额拒绝'\nEND AS RefundBranch;",
+      "recoveryPlan": "金额字段严禁用 FLOAT/REAL（二进制浮点误差），统一使用 DECIMAL(10,2)；对所有分支做 4 组边界测试（0.00 / 30.00 / 100.00 / 100.01）；向学生说明 GO 不是 T-SQL 语句而是 SSMS/sqlcmd 的批处理分隔指令。",
+      "sqlServerVsSqliteDiff": "SQLite 同样存在整数除法（60/100 = 0），但 SQLite 无定点数 DECIMAL 存储类（内部为 REAL 浮点），精确分钱算术建议用整数分或 Python Decimal 复算；GO、DECLARE @var 属 SQL Server 专有，须在机房 SSMS 实测。",
+      "verificationLabels": ["静态语法核对", "沙盒实算", "尚待机房验证"]
+    },
+    {
+      "id": "AP-11",
+      "category": "存储过程与触发器双重扣减 + 触发器按单行编写（多行漏处理）",
+      "lessons": ["E22"],
+      "knowledgePoints": ["K131", "K132", "K135", "K137", "K138"],
+      "storyTrigger": "E22 存储过程扣了一次库存，OrderItem 上的 AFTER INSERT 触发器又“好心”扣了一次库存；更隐蔽的是触发器写了 SELECT @pid = ProductID, @qty = Quantity FROM inserted，一次插入两行明细时只扣了其中一行。",
+      "antiPatternSql": "-- 反例：触发器假设 inserted 只有一行（标量赋值），且与存储过程重复扣库存\nCREATE TRIGGER dbo.trg_BadDeduct ON dbo.OrderItem AFTER INSERT\nAS\nBEGIN\n    DECLARE @pid VARCHAR(10), @qty INT;\n    SELECT @pid = ProductID, @qty = Quantity FROM inserted; -- 多行插入只取其中一行！\n    UPDATE dbo.Product SET Stock = Stock - @qty WHERE ProductID = @pid;\nEND;",
+      "symptomAndRisk": "1) 单行下单因过程+触发器重复扣减导致库存双倍减少（如买 2 扣 4）；2) 一次 INSERT 多行明细（P1×2, P2×3）时，SQL Server 仅触发一次语句级触发器，标量变量覆盖导致另一商品完全未扣减或结算流水漏记。",
+      "correctSql": "-- 职责单一：库存原子扣减仅由存储过程 usp_PlaceOrder 执行；触发器按集合聚合 inserted 仅写结算/审计流水\nCREATE OR ALTER TRIGGER dbo.trg_OrderItem_AuditSettlement\nON dbo.OrderItem AFTER INSERT\nAS\nBEGIN\n    SET NOCOUNT ON;\n    INSERT INTO dbo.SettlementLog (OrderID, CoopID, LogType, Amount, LoggedAt)\n    SELECT i.OrderID, p.CoopID, N'成交', SUM(i.Quantity * i.UnitPrice), SYSDATETIME()\n    FROM inserted i\n    JOIN dbo.Product p ON p.ProductID = i.ProductID\n    GROUP BY i.OrderID, p.CoopID;\nEND;",
+      "recoveryPlan": "测试必须包含“单条 INSERT 同时写入两行明细（不同商品/不同合作社）”用例，核对库存差额严格等于购买量且仅扣一次、SettlementLog 金额之和严格等于订单总额。",
+      "sqlServerVsSqliteDiff": "【核心语义差异】SQL Server 的 DML 触发器严格为语句级（FOR EACH STATEMENT），提供逻辑表 inserted/deleted（可含 0、1 或 N 行）；SQLite 的触发器是行级（FOR EACH ROW），使用 NEW/OLD。严禁用 SQLite 的行级触发器行为冒充 SQL Server 触发器语义！",
+      "verificationLabels": ["静态语法核对", "沙盒实算", "尚待机房验证"]
+    },
+    {
+      "id": "AP-12",
+      "category": "事务并发超卖（先查后改竞态）与交叉加锁死锁（1205）",
+      "lessons": ["E02", "E23"],
+      "knowledgePoints": ["K139", "K140", "K141", "K142", "K143"],
+      "storyTrigger": "E23 直播抢购只剩最后一箱冰糖橙（Stock=1），两个会话同时 SELECT Stock 都读到 1，随后各自扣减并给两位顾客都发了“抢购成功”通知；另一组双会话交叉更新 P1/P2 触发 1205 死锁。",
+      "antiPatternSql": "-- 反例 A：先查后改（Check-Then-Act），高并发下两会话同时通过 IF 判断\nBEGIN TRANSACTION;\nDECLARE @s INT;\nSELECT @s = Stock FROM dbo.Product WHERE ProductID = 'P1';\nIF @s >= 1\nBEGIN\n    WAITFOR DELAY '00:00:05'; -- 模拟并发窗口\n    UPDATE dbo.Product SET Stock = Stock - 1 WHERE ProductID = 'P1';\n    INSERT INTO dbo.Orders ...;\nEND\nCOMMIT TRANSACTION;\n\n-- 反例 B：交叉顺序加锁引发死锁\n-- 会话 A：先 UPDATE P1，等待后 UPDATE P2\n-- 会话 B：先 UPDATE P2，等待后 UPDATE P1  --> SQL Server 报 1205 选一方回滚",
+      "symptomAndRisk": "反例 A 在无 CHECK 时库存变为 -1 且成交两单；即便有 CHECK 拦住第二单，若业务层未校验 @@ROWCOUNT 与事务提交状态仍可能误发双成功通知。反例 B 造成事务被死锁检测器强杀（Error 1205）。",
+      "correctSql": "-- 并发安全修复：事务内条件原子扣减 + 校验 @@ROWCOUNT\nSET XACT_ABORT ON;\nBEGIN TRY\n    BEGIN TRANSACTION;\n    UPDATE dbo.Product\n    SET Stock = Stock - 1\n    WHERE ProductID = 'P1' AND Stock >= 1;\n    IF @@ROWCOUNT <> 1\n    BEGIN\n        ROLLBACK TRANSACTION;\n        -- 返回售罄提示，严禁生成订单或成功通知\n        RETURN;\n    END\n    -- 仅 @@ROWCOUNT = 1 的唯一胜出会话写入订单与明细并 COMMIT\n    COMMIT TRANSACTION;\nEND TRY\nBEGIN CATCH\n    IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;\n    THROW;\nEND CATCH;\n\n-- 死锁消除规范：所有多商品事务统一按 ProductID 升序加锁（先 P1 后 P2）",
+      "recoveryPlan": "先保留现场（原订单、库存、两条通知），不可抹除证据；在独立测试副本将起始库存设为 1 复现并修复，核查“成功订单=1、最终库存=0、成功通知=1、售罄提示=1”；死锁另设独立实验并固定加锁顺序复测。",
+      "sqlServerVsSqliteDiff": "SQLite 采用库级写锁而非行级锁与锁管理器，无法真实复现 SQL Server 的 READ COMMITTED / REPEATABLE READ / SERIALIZABLE 差异与 1205 死锁；沙盒仅可验证原子条件 UPDATE 的逻辑正确性，双会话真并发与死锁必须标注“教学模拟”或“尚待机房验证”（在真实 SQL Server 双查询窗口实测）。",
+      "verificationLabels": ["静态语法核对", "沙盒实算", "教学模拟", "尚待机房验证"]
+    },
+    {
+      "id": "AP-13",
+      "category": "备份链断裂、漏 NORECOVERY / 错 STOPAT 与权限越界未 REVERT",
+      "lessons": ["E08", "E24"],
+      "knowledgePoints": ["K144", "K150", "K151", "K152", "K156", "K163", "K164", "K165", "K166"],
+      "storyTrigger": "E24 陆工休假时发生误改价事故，实习生若在 SIMPLE 恢复模式下试图备份日志会报错；还原完整备份时漏选 NORECOVERY 导致后续差异/日志无法继续还原（报 3117/4326）；或漏掉 Log1 直接还原 Log2 导致 LSN 断链（报 4305）；或图省事直接给客服开 sa / 整张 Customer 表权限。",
+      "antiPatternSql": "-- 反例 A：完整备份还原时默认 RECOVERY，数据库直接联机，后续差异/日志还原失败\nRESTORE DATABASE XiangNong_Lab_Time FROM DISK = N'...\\XiangNong_Lab.bak' WITH RECOVERY, MOVE ...;\nRESTORE DATABASE XiangNong_Lab_Time FROM DISK = N'...\\XiangNong_Lab_diff.bak' WITH NORECOVERY; -- 报错 3117\n\n-- 反例 B：直接覆盖原库或误选 master 执行业务脚本\n-- 反例 C：给客服直接 GRANT SELECT ON dbo.Customer（泄露全量手机号），或 EXECUTE AS 后忘写 REVERT",
+      "symptomAndRisk": "覆盖原库会毁掉事故现场与未备份尾日志；漏 NORECOVERY 或跳日志导致无法恢复到精确时间点（丢王五订单 O24052）；超范围授权导致顾客隐私泄露；未 REVERT 污染当前会话身份。",
+      "correctSql": "-- 规范时间点另库恢复链（仅示意官方语法，课堂由 SSMS GUI 逐层按设备选择，绝不覆盖原库）\n-- 1) 完整备份 WITH NORECOVERY, MOVE ...\n-- 2) 差异备份 WITH NORECOVERY\n-- 3) 日志备份 1 WITH NORECOVERY\n-- 4) 日志备份 2 WITH STOPAT = '<05脚本记录的王五下单后正常时间>', RECOVERY\n\n-- 规范最小权限（对齐 public/e24/lab/08-教师权限管理演示.sql）\n-- 仅授予 kefu_role 对脱敏视图 dbo.vw_DeliveryLookup 的 SELECT 权限；\n-- 验证 xn_kefu 查基表 Customer/改 Orders 均报 229；REVOKE 后复查报 229；每次 EXECUTE AS 必配同连接 REVERT。",
+      "recoveryPlan": "若 4326 失败，数据库保持 RESTORING 状态，可确认准确时间后重新应用对应日志；若误用 RECOVERY 提前联机，须从完整备份起用 NORECOVERY 重建还原副本；权限操作须验证 USER_NAME() 还原且 @@TRANCOUNT = 0。",
+      "sqlServerVsSqliteDiff": "恢复模式（FULL/SIMPLE/BULK_LOGGED）、LSN 备份链、NORECOVERY、STOPAT、四级安全模型、EXECUTE AS / REVERT 与错误 229/3117/4305/4326 全为 SQL Server 专有特性，SQLite 无法运行；AG06 已在本地 SQL Server 2019 隔离库完成实测，机房学生机实操仍需课前核验。",
+      "verificationLabels": ["静态语法核对", "教学模拟", "SQL Server正式实测", "尚待机房验证"]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "episodeId": "E17",
+  "primaryWidget": {
+    "widgetId": "WGT_E17_REPORT_COMPARATOR",
+    "widgetType": "report_metric_comparator",
+    "title": "三家签约合作社月报统计口径实时对比器（150 元 vs 100 元）",
+    "description": "在离线预览器中实时切换 INNER JOIN、LEFT JOIN + WHERE 陷阱与 LEFT JOIN + ON/先聚合 + COALESCE 三种写法，动态观察返回行数、计算分母、社均成交额（150 元 vs 100 元）及山南合作社（COOP_C）是否漏报，并支持调数模拟交叉订单与全零行返还（分母=0，绝不替 1）边界验证。",
+    "executionMode": "sandbox_realtime_compute",
+    "executionModeLabel": "[沙盒实时计算]",
+    "verificationLabel": "沙盒实算",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "reportingPeriod": "2026-10",
+      "cooperatives": [
+        {
+          "id": "COOP_A",
+          "name": "桥头合作社",
+          "county": "黔阳县",
+          "paidAmount": 100,
+          "cancelledAmount": 0,
+          "hasCancelledOnly": false
+        },
+        {
+          "id": "COOP_B",
+          "name": "青溪合作社",
+          "county": "麻阳县",
+          "paidAmount": 200,
+          "cancelledAmount": 0,
+          "hasCancelledOnly": false
+        },
+        {
+          "id": "COOP_C",
+          "name": "山南合作社",
+          "county": "通道县",
+          "paidAmount": 0,
+          "cancelledAmount": 60,
+          "hasCancelledOnly": true
+        }
+      ],
+      "modes": [
+        {
+          "id": "inner_join",
+          "label": "① INNER JOIN（仅算已成交社：150 元）",
+          "sql": "SELECT c.CoopID, c.CoopName, SUM(oi.Quantity * oi.UnitPrice) AS PaidAmount\nFROM dbo.Cooperative AS c\nINNER JOIN dbo.Product   AS p  ON c.CoopID    = p.CoopID\nINNER JOIN dbo.OrderItem AS oi ON p.ProductID = oi.ProductID\nINNER JOIN dbo.Orders    AS o  ON oi.OrderID  = o.OrderID\nWHERE o.Status = N'已支付'\n  AND o.OrderTime >= '2026-10-01' AND o.OrderTime < '2026-11-01'\nGROUP BY c.CoopID, c.CoopName;",
+          "returnedRows": [
+            { "coopId": "COOP_A", "coopName": "桥头合作社", "paidAmount": 100 },
+            { "coopId": "COOP_B", "coopName": "青溪合作社", "paidAmount": 200 }
+          ],
+          "denominator": 2,
+          "average": 150,
+          "missingCoops": ["COOP_C"],
+          "businessMeaning": "仅统计本月产生有效成交的 2 家合作社，社均 150 元适用于运营内部评估活跃社产出，但会遗漏零成交的山南合作社，不可直接作为县助农办全量签约社月报。"
+        },
+        {
+          "id": "left_join_where_trap",
+          "label": "② LEFT JOIN + WHERE 陷阱（静默退化：仍为 150 元）",
+          "sql": "SELECT c.CoopID, c.CoopName, SUM(oi.Quantity * oi.UnitPrice) AS PaidAmount\nFROM dbo.Cooperative AS c\nLEFT JOIN dbo.Product   AS p  ON c.CoopID    = p.CoopID\nLEFT JOIN dbo.OrderItem AS oi ON p.ProductID = oi.ProductID\nLEFT JOIN dbo.Orders    AS o  ON oi.OrderID  = o.OrderID\nWHERE o.Status = N'已支付'   -- 陷阱：WHERE 在外连接之后执行，把取消单/NULL行全部滤掉！\n  AND o.OrderTime >= '2026-10-01' AND o.OrderTime < '2026-11-01'\nGROUP BY c.CoopID, c.CoopName;",
+          "returnedRows": [
+            { "coopId": "COOP_A", "coopName": "桥头合作社", "paidAmount": 100 },
+            { "coopId": "COOP_B", "coopName": "青溪合作社", "paidAmount": 200 }
+          ],
+          "denominator": 2,
+          "average": 150,
+          "missingCoops": ["COOP_C"],
+          "businessMeaning": "虽然表面改成了 LEFT JOIN，但 WHERE 子句针对右表列过滤非空值，将左外连接静默退化为内连接，COOP_C 的 60 元已取消单（及无单 NULL 情形）仍被全部淘汰。"
+        },
+        {
+          "id": "left_join_on_coalesce",
+          "label": "③ CTE 先筛已支付 / ON 过滤 + LEFT JOIN + COALESCE 补零（全量 100 元）",
+          "sql": "WITH MonthlyPaid AS (\n  SELECT p.CoopID, SUM(oi.Quantity * oi.UnitPrice) AS PaidAmount\n  FROM dbo.Orders AS o\n  INNER JOIN dbo.OrderItem AS oi ON o.OrderID = oi.OrderID\n  INNER JOIN dbo.Product   AS p  ON oi.ProductID = p.ProductID\n  WHERE o.Status = N'已支付'\n    AND o.OrderTime >= '2026-10-01' AND o.OrderTime < '2026-11-01'\n  GROUP BY p.CoopID\n)\nSELECT c.CoopID, c.CoopName, COALESCE(m.PaidAmount, 0.00) AS PaidAmount\nFROM dbo.Cooperative AS c\nLEFT JOIN MonthlyPaid AS m ON c.CoopID = m.CoopID\nORDER BY c.CoopID;",
+          "returnedRows": [
+            { "coopId": "COOP_A", "coopName": "桥头合作社", "paidAmount": 100 },
+            { "coopId": "COOP_B", "coopName": "青溪合作社", "paidAmount": 200 },
+            { "coopId": "COOP_C", "coopName": "山南合作社", "paidAmount": 0 }
+          ],
+          "denominator": 3,
+          "average": 100,
+          "missingCoops": [],
+          "zeroSalesCoops": ["COOP_C"],
+          "businessMeaning": "以全部 3 家签约合作社为左表，先筛当月已支付明细再左连并用 COALESCE 补零：社均 100 元真实反映全量签约覆盖水平，同时显式标出 COOP_C 进入县里助农回访名单。"
+        }
+      ],
+      "crossCheckSample": {
+        "label": "交叉迁移测试集（验证无硬编码）",
+        "cooperatives": [
+          { "id": "COOP_A", "name": "桥头合作社", "paidAmount": 122, "cancelledAmount": 40 },
+          { "id": "COOP_B", "name": "青溪合作社", "paidAmount": 0, "cancelledAmount": 0 },
+          { "id": "COOP_C", "name": "山南合作社", "paidAmount": 207, "cancelledAmount": 0 }
+        ],
+        "expectedSoldAvg": 164.5,
+        "expectedAllSignedAvg": 109.67,
+        "expectedZeroCoops": ["COOP_B"]
+      },
+      "zeroRowBoundary": {
+        "label": "零行返还极限边界（三社有效成交全为 0，验证分母=0 严禁替 1）",
+        "cooperatives": [
+          { "id": "COOP_A", "name": "桥头合作社", "paidAmount": 0, "cancelledAmount": 0 },
+          { "id": "COOP_B", "name": "青溪合作社", "paidAmount": 0, "cancelledAmount": 0 },
+          { "id": "COOP_C", "name": "山南合作社", "paidAmount": 0, "cancelledAmount": 60 }
+        ],
+        "innerJoinExpected": {
+          "returnedRowCount": 0,
+          "denominator": 0,
+          "average": null,
+          "averageDisplay": "无符合条件记录（0/0，无法计算均值）",
+          "stateCode": "no_matching_rows",
+          "teachingNote": "当三家合作社均无有效已支付订单时，INNER JOIN 返回 0 行，分母必须严格为 0 家（严禁为防除零而人为替换为 1！），均值显示为“无符合条件记录（0/0，无法计算均值）”。"
+        },
+        "leftJoinWhereTrapExpected": {
+          "returnedRowCount": 0,
+          "denominator": 0,
+          "average": null,
+          "averageDisplay": "无符合条件记录（0/0，无法计算均值）",
+          "stateCode": "no_matching_rows"
+        },
+        "leftJoinOnCoalesceExpected": {
+          "returnedRowCount": 3,
+          "denominator": 3,
+          "average": 0,
+          "averageDisplay": "0.00 元（3 家签约社均有效成交为 0）",
+          "stateCode": "rows_all_zero",
+          "zeroSalesCoops": ["COOP_A", "COOP_B", "COOP_C"]
+        }
+      },
+      "fourStateDefinitions": [
+        {
+          "stateCode": "no_matching_rows",
+          "label": "① 无符合条件记录",
+          "rule": "返回行数 = 0，分母 = 0（严禁替换为 1），均值为 null，界面显示“无符合条件记录（0/0，无法计算均值）”。"
+        },
+        {
+          "stateCode": "rows_all_zero",
+          "label": "② 有记录但金额全为 0",
+          "rule": "返回行数 = 3（全量 LEFT JOIN + COALESCE 补零），分母 = 3，总金额 = 0，均值为 0.00 元，全部签约社均进入零成交回访名单。"
+        },
+        {
+          "stateCode": "partial_paid",
+          "label": "③ 部分成交",
+          "rule": "部分合作社有有效成交（如标准样例 A=100、B=200、C=0，取消单 O1703=60 元不计入），已成交口径分母=2 均值 150 元，全量口径分母=3 均值 100 元。"
+        },
+        {
+          "stateCode": "all_paid",
+          "label": "④ 全部参与成交",
+          "rule": "全部 3 家签约合作社当月均有有效已支付成交，已成交口径与全量签约社口径分母均为 3，社均一致，零成交名单为空。"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "stepId": "STEP_E17_01",
+        "title": "核对初版 150 元（INNER JOIN）",
+        "prompt": "先切换到 ① INNER JOIN，确认返回行数、两社金额与 150 元均值，找出哪家签约社被遗漏。",
+        "expectedOutcome": "返回 2 行（COOP_A=100、COOP_B=200），分母=2，均值=150，遗漏 COOP_C。"
+      },
+      {
+        "stepId": "STEP_E17_02",
+        "title": "预测并验证 LEFT JOIN + WHERE 陷阱",
+        "prompt": "先口头预测再切到 ② LEFT JOIN + WHERE 陷阱，解释为什么加了 LEFT JOIN 结果仍然只有两行。",
+        "expectedOutcome": "仍返回 2 行、均值 150，明确 WHERE 在连接之后执行并淘汰了 COOP_C 的取消单行。"
+      },
+      {
+        "stepId": "STEP_E17_03",
+        "title": "切换至全量补零口径（100 元）并做业务解释",
+        "prompt": "切换到 ③ 正确外连接 + COALESCE 补零，核对三社 100/200/0 与 100 元均值，并动态修改三社金额验证分母随口径实时变化。",
+        "expectedOutcome": "返回 3 行（COOP_A=100、COOP_B=200、COOP_C=0），分母=3，均值=100，零成交回访名单=COOP_C。"
+      },
+      {
+        "stepId": "STEP_E17_04",
+        "title": "验证零行返还极限边界（分母=0 严禁替 1）",
+        "prompt": "将三家合作社有效成交额全部调为 0（保留 COOP_C 的 60 元取消单），分别切至 ① INNER JOIN 与 ③ 全量补零口径，对比“无符合条件记录（0/0，无法计算均值）”与“有 3 条记录但金额全为 0（均值 0.00 元）”的本质差异。",
+        "expectedOutcome": "INNER JOIN 返回 0 行、分母=0（绝不替 1）、均值显示“无符合条件记录（0/0，无法计算均值）”；全量补零返回 3 行、分母=3、均值=0.00 元。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VAL_E17_ROW_COMPLETE",
+        "description": "全量签约社口径返回行数必须等于 Cooperative 签约全集（3 行），无漏社无重复社",
+        "checkType": "rowcount_equals",
+        "expected": 3
+      },
+      {
+        "ruleId": "VAL_E17_COOP_AMOUNTS",
+        "description": "主数据集逐社有效金额必须严格为 COOP_A=100、COOP_B=200、COOP_C=0（不可为 NULL 或 60）",
+        "checkType": "exact_map_match",
+        "expected": { "COOP_A": 100, "COOP_B": 200, "COOP_C": 0 }
+      },
+      {
+        "ruleId": "VAL_E17_DUAL_AVG",
+        "description": "双口径社均严格闭合：已成交社均值=150（分母=2），全部签约社均值=100（分母=3）",
+        "checkType": "metric_pair_match",
+        "expected": { "soldDenominator": 2, "soldAvg": 150, "allDenominator": 3, "allAvg": 100 }
+      },
+      {
+        "ruleId": "VAL_E17_ZERO_LIST",
+        "description": "零成交回访名单（NOT EXISTS 已支付单）唯一命中 COOP_C",
+        "checkType": "set_equals",
+        "expected": ["COOP_C"]
+      },
+      {
+        "ruleId": "VAL_E17_ZERO_ROW_GUARD",
+        "description": "三社有效成交全为 0 时，INNER JOIN / LEFT JOIN+WHERE 返回 0 行且分母必须为 0（严禁替 1），均值为 null 并提示无符合条件记录（0/0，无法计算均值）",
+        "checkType": "zero_row_denominator_guard",
+        "expected": { "innerDenominator": 0, "innerAverage": null, "allDenominator": 3, "allAverage": 0 }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E17_01_WHERE_TRAP",
+        "title": "反例 1：LEFT JOIN 后仍把右表状态条件留在 WHERE",
+        "wrongAssumption": "只要把 INNER JOIN 改写成 LEFT JOIN，左表所有合作社就一定会被保留。",
+        "observedFailure": "查询依然只返回 COOP_A 和 COOP_B 两行，社均仍为 150 元，COOP_C 继续消失。",
+        "rootCause": "SQL 先执行 FROM/LEFT JOIN，再执行 WHERE；WHERE o.Status = N'已支付' 将右表为 '已取消' 或 NULL 的行全部筛除，使 LEFT JOIN 静默退化为 INNER JOIN。"
+      },
+      {
+        "id": "CE_E17_02_CHAIN_SUM_CANCELLED",
+        "title": "反例 2：四表链式 LEFT JOIN 仅移最后一层 ON 却直接 SUM(oi.*)",
+        "wrongAssumption": "在 Cooperative -> Product -> OrderItem -> Orders 四表连接中，只需把 o.Status = N'已支付' 放进最后一个 ON 就能算出正确金额。",
+        "observedFailure": "COOP_C 出现且金额被错误算成 60.00 元（把已取消单 O1703 的两箱蜜柚计入了有效成交），社均变成 120 元。",
+        "rootCause": "OrderItem 在关联 Orders 之前已完成匹配；虽然 o 被置为 NULL，但 oi.Quantity * oi.UnitPrice 依然非空。必须先用 CTE/派生表内连接筛完已支付订单，或使用 CASE WHEN o.OrderID IS NOT NULL 保护聚合。"
+      },
+      {
+        "id": "CE_E17_03_NULL_AVG_TRAP",
+        "title": "反例 3：找回了 COOP_C 这一行，但忘记用 COALESCE/ISNULL 补零",
+        "wrongAssumption": "只要三家合作社都出现在结果集里，外层直接写 AVG(PaidAmount) 就会自动除以 3。",
+        "observedFailure": "结果表确实有 3 行，但 COOP_C 的金额为 NULL；AVG(PaidAmount) 自动忽略 NULL，社均依然输出 150.00 元！",
+        "rootCause": "SQL 聚合函数 AVG/COUNT(列) 均忽略 NULL 值，实际分母仍为 2。必须先用 COALESCE(PaidAmount, 0.00) 显式补零后再求均值。"
+      },
+      {
+        "id": "CE_E17_04_ZERO_ROW_DENOMINATOR_ONE",
+        "title": "反例 4：零行返还时为防除零把分母人为替换为 1（AG10-P1-003 教学边界）",
+        "wrongAssumption": "当 INNER JOIN 返回 0 行时，代码里写 Math.max(rows.length, 1) 或除以 1 输出 0 元就行，省得报错。",
+        "observedFailure": "把“无符合条件记录（0 行，0/0 无法计算均值）”伪装成“1 家合作社成交 0 元”，混淆了“① 无符合条件记录”与“② 有记录但金额为 0”两类业务事实。",
+        "rootCause": "SQL 中对空结果集求 AVG() 返回 NULL（表示无法计算均值），分母真实为 0 而非 1。正确做法是保留分母=0 并明确提示“无符合条件记录（0/0，无法计算均值）”，与全量左连接补零后的“3 行均 0 元（分母=3，均值 0.00 元）”严格区分。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "点击对比器“恢复标准样例 (100 / 200 / 0)”按钮，或在机房 SSMS 重新运行只读核对脚本 lab/05-核对脚本.sql 确认基线未受改动。",
+      "verificationAfterRecovery": "确认三家合作社金额回到 COOP_A=100、COOP_B=200、COOP_C=0（取消单 60 元），且切至口径 ③ 时分母=3、社均=100.00 元、零成交名单为 COOP_C。"
+    }
+  },
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

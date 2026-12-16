@@ -1,0 +1,100 @@
+{
+  "episodeId": "E03",
+  "summary": "依托「湘农鲜达」两位同名“陈老师”双纸单争议，掌握数据模型三要素与三层抽象，能独立拆出顾客、商品、订单与订单明细并冻结历史成交价，熟练运用关系模型术语、主外码及三类完整性约束拦截异常记录，同时守住物流取证边界。",
+  "objectives": [
+    {
+      "id": "OBJ_E03_01",
+      "title": "辨析数据模型三要素、三层抽象与关系模型优势",
+      "description": "结合本课拆单流程，准确说明数据模型三要素（K010），区分概念模型（K011）、逻辑模型（K012）与物理模型（K013）的受众与关注点，并对比层次/网状模型（K017）说明为何采用二维表关系模型（K018）。",
+      "measurableAction": "在实操记录表第四部分写出三层模型的一句辨析，并能举例说明层次树形结构为何难以直接表达一单多品。",
+      "knowledgeIds": [
+        "K010",
+        "K011",
+        "K012",
+        "K013",
+        "K017",
+        "K018"
+      ],
+      "bloomLevel": "理解",
+      "verificationMethod": "课堂三层模型辨析问答 + 实操记录表第四部分检查",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "准确区分概念设计（E-R 业务一致）、逻辑设计（关系模式与主外码）与物理存储（索引与磁盘文件）的职责边界。"
+        }
+      ],
+      "ideologicalFocus": "养成先对齐业务事实再做技术建模的工程习惯，避免拍脑袋画结构让基层合作社埋单。"
+    },
+    {
+      "id": "OBJ_E03_02",
+      "title": "拆分纸单四实体并论证历史成交价归属",
+      "description": "识别实体与属性（K014）、1:N 与 M:N 联系类型（K015）及 E-R 图基本图元（K016），将双纸单字段拆入顾客、商品、订单、订单明细，并用 55 元 vs 59 元涨价对照证明购买数量与历史成交价须独立归属订单明细。",
+      "measurableAction": "在 entity_field_classifier 互动工作台中正确归类全部字段，并独立复算历史总额 440 元与错用现价 472 元的 32 元偏差。",
+      "knowledgeIds": [
+        "K014",
+        "K015",
+        "K016"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "entity_field_classifier 全部字段核验 + 离线算术复核",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "完整产出 Customer、Product、Orders、OrderItem 四张候选表的字段归属清单。"
+        },
+        {
+          "evidenceType": "business_explanation",
+          "description": "用 275+165=440 元对比 295+177=472 元（多算 32 元）说明商品现价与历史成交单价的业务差异。"
+        }
+      ],
+      "ideologicalFocus": "恪守账目诚信：商品涨价绝不能溯及既往篡改老顾客的已成交账单，保护消费者与助农平台信誉。"
+    },
+    {
+      "id": "OBJ_E03_03",
+      "title": "标注主外码并运用三类完整性约束拦截异常数据",
+      "description": "熟练使用关系、元组、属性、域、分量与关系模式等基本术语（K019），为四张表选定候选码/主码（K020）和外码（K021），并分别识别违背实体完整性（K022）、参照完整性（K023）与用户定义完整性（K024）的非法写入。",
+      "measurableAction": "准确标出四张表 PK/FK（含 OrderItem 复合主码），并在 4 组守门员反例中 100% 准确判定拦截理由与完整性类型。",
+      "knowledgeIds": [
+        "K019",
+        "K020",
+        "K021",
+        "K022",
+        "K023",
+        "K024"
+      ],
+      "bloomLevel": "分析",
+      "verificationMethod": "四表 PK/FK 标注核查 + 4 组完整性反例课堂检验",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "标明 Customer(CustomerID)、Product(ProductID)、Orders(OrderID, FK CustomerID)、OrderItem((OrderID,ProductID), FK OrderID/ProductID)。"
+        },
+        {
+          "evidenceType": "business_explanation",
+          "description": "准确指出 NULL 主码/重复主码（实体）、C999 无主订单（参照）与 Quantity=-2（用户定义）各自触发的拦截依据。"
+        }
+      ],
+      "ideologicalFocus": "用刚性数据规则守住业务底线，不把“防止重名发错货、拦截孤儿单”的责任推给人工记忆。"
+    },
+    {
+      "id": "OBJ_E03_04",
+      "title": "按唯一单号追查物流并坚守未证不补发边界",
+      "description": "在为两笔陈老师订单赋予唯一编号 O0301 与 O0302 后，辨明“本车已发完”无法独立证明整单已签收，暂缓无依据补发并单列需向仓库核实的物流证据。",
+      "measurableAction": "在给老周与许岚的回复中附上字段归属草图、暂缓补发依据以及对应单号、车次批次、签收凭据三项待查物流事实。",
+      "knowledgeIds": [
+        "K014",
+        "K020",
+        "K023"
+      ],
+      "bloomLevel": "评价",
+      "verificationMethod": "星火邮箱模拟回信与 student/submission-template.md 检查",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "清晰写出暂缓补发 2 箱的判断依据，并列出三项必须找仓库核实的物流事实，绝不凭猜测拍板。"
+        }
+      ],
+      "ideologicalFocus": "尊重现实证据边界：知道数据库能回答什么、不能替代仓库证明什么，避免盲目补发造成合作社货损或客户漏收。"
+    }
+  ]
+}

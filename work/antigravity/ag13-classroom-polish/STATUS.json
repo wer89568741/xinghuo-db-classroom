@@ -1,0 +1,87 @@
+{
+  "project": "AG13-classroom-polish",
+  "title": "第24课《陆工休假的一天》沉浸式课堂体验全面升级",
+  "updatedAt": "2026-12-16T00:43:00+08:00",
+  "wave": "Completed (Wave 1-4 All Passed)",
+  "gitBaseline": {
+    "branch": "main",
+    "head": "68dc696",
+    "rollbackSnapshot": "work/antigravity/ag13-classroom-polish/rollback/pre-ag13-e24/",
+    "protectedDatabases": [
+      "XiangNong_Lab",
+      "XiangNong_Lab_Full",
+      "XiangNong_Lab_Diff",
+      "XiangNong_Lab_Time",
+      "XN24_01"
+    ]
+  },
+  "verification": {
+    "contextCheck": "PASS (4740 links, exit 0)",
+    "shoulderCheck": "PASS (file 1366x768 & http 1024x768, 6 routes)",
+    "ag06Read": "PASS (39/39 checks, exit 0)",
+    "ag06Live": "PASS (50/50 checks, SQL Server 15.0.2000.5, isolated XH24_TB402CE1B807A cleaned, 5 protected DBs unchanged & ONLINE)",
+    "ag13BrowserE2E": "PASS (59/59 checks, 5 resolutions 2560-1024 0px overflow, 14 screenshots visually verified)",
+    "securityPedagogyAudit": "PASS (0 P0, 0 open P1)",
+    "packageAg13": "PASS (teacher 364 files / 137122093B, student 10 files / 810342B, 3 teacher docs, 6 legacy artifacts zero-diff)"
+  },
+  "deliverables": {
+    "teacherZip": {
+      "path": "交付/第24课-陆工休假的一天-AG13沉浸升级版-教师离线课包-20261216.zip",
+      "bytes": 137122093,
+      "files": 364,
+      "sha256": "7E0B7B46875F12DCC1EA087BA1FE42C46C8EA37C86CB0975B4D9EC4294AF00E8"
+    },
+    "studentZip": {
+      "path": "交付/第24课-备份恢复与安全管理-AG13版-学生SQL实验包-20261216.zip",
+      "bytes": 810342,
+      "files": 10,
+      "sha256": "C9B7F4A851EB98107D22F7FEB8C4550CB90E80D5EEDDA581D97761E86B4A1960"
+    },
+    "teacherDocsDir": "交付/AG13-第24课-教师资料-20261216/",
+    "packageReport": "work/antigravity/ag13-classroom-polish/qa/package-report.json"
+  },
+  "members": {
+    "coordinator": { "role": "总协调与门禁", "status": "completed" },
+    "coord": { "role": "协调与讲稿专员", "status": "completed" },
+    "visual-audit": { "role": "251张走课截图视觉审计员", "status": "completed" },
+    "base-integrator": { "role": "底座整合、Esc控场与独立打包", "status": "completed" },
+    "events-story": { "role": "P0业务事件引擎与剧情接线", "status": "completed" },
+    "ssms-ux": { "role": "P0 SSMS布局与权限分步接线", "status": "completed" },
+    "audio-office": { "role": "P1动态办公室、音效与角色智能接线", "status": "completed" },
+    "qa-security": { "role": "SQL安全与教学专业性独立审查", "status": "completed" },
+    "qa-browser": { "role": "浏览器多分辨率与全流程E2E回归", "status": "completed" },
+    "monitor": { "role": "停滞监控", "status": "standing_by" }
+  },
+  "tasks": [
+    { "id": "S00", "wave": "All", "owner": "coordinator", "title": "蜂群启动、回滚快照与波次门禁管理", "status": "completed" },
+    { "id": "S01", "wave": "Wave 1", "owner": "coord", "title": "五份台账建档（BOARD/STATUS/DECISIONS/ISSUES/HANDOFF）", "status": "completed" },
+    { "id": "S02", "wave": "Wave 1", "owner": "coord", "title": "提炼《AG13 教学节奏与台词对标表》", "status": "completed" },
+    { "id": "S03", "wave": "Wave 1", "owner": "visual-audit", "title": "251张走课截图视觉审计（实看40张）", "status": "completed" },
+    { "id": "S04", "wave": "Wave 1", "owner": "base-integrator", "title": "合入 AG08-R2 双主角过肩镜头精修", "status": "completed" },
+    { "id": "S05", "wave": "Wave 1", "owner": "base-integrator", "title": "合入 AG12 底座兼容能力并保留 21:37 改动", "status": "completed" },
+    { "id": "S06", "wave": "Wave 1", "owner": "base-integrator", "title": "底座 --read（39/39）与过肩自检全绿", "status": "completed" },
+    { "id": "S07", "wave": "Wave 1", "owner": "events-story", "title": "平台级业务事件引擎 Events24", "status": "completed" },
+    { "id": "S08", "wave": "Wave 1", "owner": "events-story", "title": "第24课19事件/13规则沉浸式剧情 StoryAG13", "status": "completed" },
+    { "id": "S09", "wave": "Wave 1", "owner": "events-story", "title": "开场预测三分支、回顾实证卡与陆工诚实动态电话", "status": "completed" },
+    { "id": "S10", "wave": "Wave 1", "owner": "ssms-ux", "title": "SSMS 可拖分隔线、列宽、字号与布局持久化", "status": "completed" },
+    { "id": "S11", "wave": "Wave 1", "owner": "ssms-ux", "title": "SSMS 视觉精修与唯一环境徽章", "status": "completed" },
+    { "id": "S12", "wave": "Wave 1", "owner": "ssms-ux", "title": "08 权限管理六步预测与验证交互面板", "status": "completed" },
+    { "id": "S13", "wave": "Wave 1", "owner": "audio-office", "title": "纯离线 WebAudio 克制课堂音效引擎 SFX24", "status": "completed" },
+    { "id": "S14", "wave": "Wave 1", "owner": "audio-office", "title": "动态办公室四阶段环境与人物联动 OfficeMood24", "status": "completed" },
+    { "id": "S15", "wave": "Wave 1", "owner": "audio-office", "title": "百炼语音配置、23句WAV与人物美术资产只读排查", "status": "completed" },
+    { "id": "S16", "wave": "Wave 2", "owner": "ssms-ux,events-story,audio-office,base-integrator", "title": "Wave 2 统一接线、角色智能升级与 AG11 Esc 控场融合", "status": "completed" },
+    { "id": "S17", "wave": "Wave 2", "owner": "ssms-ux,events-story,audio-office,base-integrator,qa-security", "title": "视觉审计18项缺陷清零 + 独立安全/教学审查（0 P0 / 0 P1 签收通过）", "status": "completed" },
+    { "id": "S18", "wave": "Wave 3", "owner": "qa-browser", "title": "多分辨率（2560-1024）与课堂快捷键回归", "status": "completed" },
+    { "id": "S19", "wave": "Wave 3", "owner": "qa-browser", "title": "九幕全流程端到端自动化测试与14张截图目视核验（59/59 PASS）", "status": "completed" },
+    { "id": "S20", "wave": "Wave 3", "owner": "coord", "title": "AG13 修订版教师讲稿、对照表与一页纸速查表", "status": "completed" },
+    { "id": "S21", "wave": "Wave 4", "owner": "base-integrator", "title": "独立 AG13 离线交付包与 SHA256 打包 + --live 实库隔离验收", "status": "completed" },
+    { "id": "S22", "wave": "Wave 4", "owner": "coord", "title": "最终 HANDOFF 与蜂群收口汇总", "status": "completed" }
+  ],
+  "summary": {
+    "total": 23,
+    "completed": 23,
+    "in_progress": 0,
+    "pending": 0,
+    "blocked": 0
+  }
+}

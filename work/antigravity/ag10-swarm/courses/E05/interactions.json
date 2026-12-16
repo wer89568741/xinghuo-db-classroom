@@ -1,0 +1,183 @@
+{
+  "episodeId": "E05",
+  "primaryWidget": {
+    "widgetId": "WGT_E05_DESIGN_BOUNDARY_FLOW",
+    "widgetType": "seven_step_card_flow",
+    "title": "逻辑设计 vs 物理设计变更影响评估卡片流",
+    "description": "围绕老周提交的 6 条数据库调整申请（CHG-01 至 CHG-06）与历史订单 ORD-1001（240 元），按预测→分层→存取选型→双反例→手册交付的闭环检视逻辑模式与物理内模式的独立性边界。",
+    "executionCategory": "教学模拟与预设推演",
+    "executionMode": "[教学模拟与预设推演]",
+    "verificationLabel": "教学模拟",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "cards": [
+        {
+          "id": "e05-card-1",
+          "step": "① 预测",
+          "title": "换磁盘、建索引，需要给合作社重发订单说明吗？",
+          "prompt": "老周听说下周要把数据库文件从旧盘迁移到新盘，并给下单日期建索引，紧张地问要不要立刻通知桥头合作社重签昨天 ORD-1001（5箱×48元=240元）的订单确认单。全班先预测再展开。",
+          "optionsOrAction": [
+            "不需要重签业务说明：迁移存储位置与建索引只影响物理存取，不改订单业务语义",
+            "必须全部重签：只要动了数据库就可能改变订单金额与内容"
+          ],
+          "revealEvidence": "【教学模拟验证】迁移数据文件（CHG-04）和给 OrderTime 建索引（CHG-05）属于物理设计（内模式）调整。依据物理数据独立性，操作完成后 ORD-1001 仍为 5 箱、48 元/箱、总额 240 元，业务语义一字未改，只需研发留档自验，无需惊动合作社重签。",
+          "counterexample": "若把纯物理调优当成业务改版群发合作社，只会制造不必要的沟通恐慌与业务停顿。",
+          "businessTakeaway": "分清“存放与查找方式变了（物理）”和“业务数据口径变了（逻辑）”，是团队专业沟通的第一道防线。"
+        },
+        {
+          "id": "e05-card-2",
+          "step": "② 分类",
+          "title": "六条变更申请（CHG-01～CHG-06）分层归位",
+          "prompt": "请逐一核对老周邮件中的 6 条申请，将它们准确拆分为“逻辑设计变更（须业务方确认）”与“物理设计变更（研发评估留档执行）”。",
+          "optionsOrAction": "展开 6 条变更分层对照与受影响组件",
+          "revealEvidence": "【逻辑设计变更 · 3 条（改表/列/键/业务语义，须业务确认）】CHG-01 在 Orders 新增配送时段备注列；CHG-02 删除 OrderItem 历史成交单价 UnitPrice（高危，应建议否决）；CHG-03 将订单-商品多对多联系规范拆出独立明细键。【物理设计变更 · 3 条（改文件/存储/索引，不改业务语义，研发留档）】CHG-04 数据文件从旧盘迁至独立高速卷；CHG-05 在 Orders(OrderTime) 建非聚集索引；CHG-06 将高频订单表与历史日志表分盘存放以减少 I/O 争用。",
+          "counterexample": "最常见错判：把 CHG-02 当作“省存储空间的物理优化”，或把 CHG-05 建索引误判为“改了订单表逻辑字段”。",
+          "businessTakeaway": "判断金标准：问自己“改完后，用户查出的业务字段、键约束或业务含义有没有变化？”有变化就是逻辑设计，只有快慢与存放变了就是物理设计。"
+        },
+        {
+          "id": "e05-card-3",
+          "step": "③ 存取选型",
+          "title": "物理设计核心：四种存取方法与索引权衡（K025）",
+          "prompt": "运营每天要按“下单日期（OrderTime）”筛选某一天或某一月的订单，而合作社偶尔按主编号精准查一笔订单。在顺序扫描、索引存取、哈希存取、聚簇存储之间应该怎么选？",
+          "optionsOrAction": [
+            "对范围日期查询建索引（B+树索引），同时记录写入维护代价",
+            "给表上每一列都建满索引，认为索引越多一定越好"
+          ],
+          "revealEvidence": "【教学模拟对比】按日期范围查询适合 B+ 树索引存取（支持范围扫描与排序），优于全表顺序扫描，也优于仅支持等值匹配的哈希存取；高频一起连接的关联数据可考虑聚簇。但每增建一个索引都会在 INSERT/UPDATE/DELETE 时带来额外的索引页维护开销与磁盘空间占用（将在 E18 用真实查询计划量化实测）。",
+          "counterexample": "盲目给全表所有列建满索引，会导致大促下单写入变慢、存储膨胀，得不偿失。",
+          "businessTakeaway": "物理设计不是堆技术名词，而是基于真实读写负载在“查询收益”与“写入维护成本”间做理性权衡。"
+        },
+        {
+          "id": "e05-card-4",
+          "step": "④ 反例检验",
+          "title": "苏瑾反例：披着“省空间”外衣的 CHG-02 逻辑破坏",
+          "prompt": "有人提议执行 CHG-02：删掉 OrderItem.UnitPrice（成交单价）节省磁盘空间，查总价时直接去乘 Product.CurrentPrice（商品现价）。拿昨天 ORD-1001（5箱×48元=240元）测试一下，如果今天冰糖橙涨价到 55 元，会发生什么？",
+          "optionsOrAction": "运行 ORD-1001 涨价重算反例（240 元 vs 275 元）",
+          "revealEvidence": "【反例实算】保留历史成交单价时：5 箱 × 48 元 = 240.00 元（昨日实付账目分毫不差）。误删 UnitPrice 改拼今日现价 55 元时：5 箱 × 55 元 = 275.00 元，凭空多出 35.00 元假账！这证明 CHG-02 绝非物理省空间优化，而是破坏历史交易语义的高危逻辑变更。",
+          "counterexample": "反例 B 对照：把 CHG-04/CHG-05 物理优化误报成“订单系统大改版”发给合作社，导致桥头社误以为昨日单据失效而暂停报单。",
+          "businessTakeaway": "所有涉及“删字段、改含义、改计算口径”的提议都必须经过逻辑设计评审与业务方书面确认；历史成交价是财务事实，绝不可为省字节而删。"
+        },
+        {
+          "id": "e05-card-5",
+          "step": "⑤ 手册交付",
+          "title": "补写值班手册第一页：变更红绿灯规则",
+          "prompt": "为了让下一位值班同事不再遇到什么事都只能翻到最后一页“打我电话”，请核对《值班手册·逻辑与物理变更说明页》必须包含的三项核心内容。",
+          "optionsOrAction": "核验值班手册说明页与回信老周清单",
+          "revealEvidence": "合格的手册说明页包含：① 分层判据（改字段/键/业务口径=逻辑设计；改文件位置/索引/存取方法=物理设计）；② 沟通红绿灯（逻辑变更必须业务方确认并核旧单影响，物理变更由研发在测试副本验证后留档，大促窗口前需错峰执行）；③ 变更留档项（变更编号、层次、旧订单回归核对结论、回退步骤）。",
+          "counterexample": "只在手册写“请谨慎操作数据库”却无分层判据和确认清单，换人接手依然无从下手。",
+          "businessTakeaway": "写给未来同事看的清晰边界规则，才是让陆工真正能放心休假的工程底气。"
+        },
+        {
+          "id": "e05-card-6",
+          "step": "⑥ 悬念归档",
+          "title": "抽屉底的三家签约合作社清单（钩住 E06）",
+          "prompt": "收拾抽屉时翻出三家签约合作社清单（COOP_A 桥头、COOP_B 青溪、COOP_C 山南），但老周发来的旧运营报表里只有 COOP_A 和 COOP_B。此刻在没有订单明细的前提下，应该怎么记录？",
+          "optionsOrAction": [
+            "客观登记“签约 3 家、旧报表 2 家，COOP_C 缺失原因待查”，留待 E06 用关系代数核实",
+            "直接写进报告断定“山南合作社从来没卖过一箱货”"
+          ],
+          "revealEvidence": "【证据边界】本课仅掌握签约名单（3 家）与旧报表（2 家），尚未看到完整订单表与状态字段。严禁无证据推断 COOP_C 是否下过单或为何没出现，只需客观登记数量缺口，在 E06 用集合运算逐步追踪 COOP_C 在哪一步消失。",
+          "counterexample": "没有数据支撑就提前给 COOP_C 贴标签，违背了工单 T01 第一天立下的“分清事实与假设”原则。",
+          "businessTakeaway": "诚实标注“已知差异 3 vs 2”和“未知原因待下课查证”，是合格数据工程师的职业操守。"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "stepId": "STEP_E05_01",
+        "title": "预测两类变更的业务影响",
+        "prompt": "只调索引或迁数据文件，是否要通知合作社重签订单说明？",
+        "expectedOutcome": "区分物理存取调整与逻辑语义变化，提出初步判断并保留分歧。"
+      },
+      {
+        "stepId": "STEP_E05_02",
+        "title": "完成 6 条变更分层判定与存取选型",
+        "prompt": "将 CHG-01～CHG-06 分为 3 条逻辑变更与 3 条物理变更，选定按日期查询的存取方式。",
+        "expectedOutcome": "逻辑={CHG-01, CHG-02, CHG-03}，物理={CHG-04, CHG-05, CHG-06}；识别索引的读收益与写代价。"
+      },
+      {
+        "stepId": "STEP_E05_03",
+        "title": "用 ORD-1001 拆穿双反例并落盘手册",
+        "prompt": "核算删 UnitPrice 致 240 元变 275 元的 35 元偏差，撰写值班手册第一页并客观登记 3 vs 2 名单缺口。",
+        "expectedOutcome": "交付值班手册说明页、老周回信草稿与待查清单（不剧透 C 社原因）。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VAL_E05_SPLIT_COUNT",
+        "description": "6 条变更必须精确划分为 3 条逻辑设计变更与 3 条物理设计变更",
+        "checkType": "set_equality",
+        "expected": {
+          "logical": ["CHG-01", "CHG-02", "CHG-03"],
+          "physical": ["CHG-04", "CHG-05", "CHG-06"]
+        }
+      },
+      {
+        "ruleId": "VAL_E05_ORD1001_MATH",
+        "description": "ORD-1001 历史成交总额恒为 240 元，误删单价改拼 55 元现价后失真为 275 元（差额 +35 元）",
+        "checkType": "numeric_equality",
+        "expected": {
+          "originalTotal": 240,
+          "distortedTotal": 275,
+          "delta": 35
+        }
+      },
+      {
+        "ruleId": "VAL_E05_COOP_GAP_ONLY",
+        "description": "签约合作社 3 家 vs 旧报表 2 家，仅登记客观差异（缺 COOP_C），严禁提前下结论称仅有取消单",
+        "checkType": "boundary_check",
+        "expected": {
+          "signedCount": 3,
+          "oldReportCount": 2,
+          "missingCoopId": "COOP_C",
+          "reasonKnownInE05": false
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E05_01",
+        "title": "伪装成“省空间物理优化”的逻辑破坏（CHG-02）",
+        "wrongAssumption": "以为订单明细中的成交单价与商品表价格重复，删掉可以节省硬盘空间且不影响业务。",
+        "observedFailure": "次日商品表冰糖橙从 48 元涨价至 55 元，历史订单 ORD-1001 重算总额由 240 元异常跳变为 275 元，与客户已付金额相差 35 元。",
+        "rootCause": "混淆了商品当前售价（易变）与历史成交单价（不可变业务事实），把改变关系模式与业务语义的逻辑变更误当物理存储优化。"
+      },
+      {
+        "id": "CE_E05_02",
+        "title": "把纯物理存储迁移误当业务改版引发合作社恐慌（CHG-04/05）",
+        "wrongAssumption": "认为只要调整数据库（哪怕只是换数据盘或建索引）就会改动订单，因此向合作社发“订单系统重大变更暂停报单”通知。",
+        "observedFailure": "合作社误以为原有订单失效或规则变动，暂停录入生鲜订单导致错失发货窗口，而实际数据表结构和历史订单一字未改。",
+        "rootCause": "忽视了数据库三级模式架构赋予的物理数据独立性，未把内部存储优化与外部业务口径变更隔离沟通。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "若演练中将 CHG-02 误判为物理优化或误删历史单价列，点击重置恢复 ORD-1001 初始快照（5 箱 × 48 元 = 240 元）与原始 6 条待分类变更卡。",
+      "verificationAfterRecovery": "复核 ORD-1001 总额恢复为 240 元，确认 CHG-01/02/03 标为逻辑设计（CHG-02 标“建议否决”）、CHG-04/05/06 标为物理设计。"
+    }
+  },
+  "auxiliaryWidgets": [
+    {
+      "widgetId": "AUX_E05_COOP_CONTRAST",
+      "title": "三社签约清单 vs 两家旧报表只读对照卡",
+      "executionCategory": "教学模拟与预设推演",
+      "executionMode": "[教学模拟与预设推演]",
+      "verificationLabel": "教学模拟",
+      "purpose": "课尾直观呈现 COOP_A/COOP_B/COOP_C 三社签约全集与旧运营报表仅列 2 家的事实差异，自然钩住 E06。"
+    }
+  ],
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true,
+    "executionModeLabel": "[教学模拟与预设推演]",
+    "offlineFallbackNote": "断网时直接通过本地卡片流与纸质记录单完成 6 条变更分层及 ORD-1001 涨价重算对照，零外网依赖。"
+  }
+}

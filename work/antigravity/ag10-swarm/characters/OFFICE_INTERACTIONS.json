@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "2.0.0",
+  "docId": "AG10-CHAR-OFFICE-INTERACTIONS",
+  "updatedAt": "2026-12-15",
+  "owner": "story-audio",
+  "toneGuidelines": {
+    "style": "现代长沙本土中小科技公司研发一组真实办公氛围",
+    "forbidden": [
+      "低幼化卖萌或动画片式夸张语气",
+      "过度短视频网络梗（如绝绝子、栓Q、家人们谁懂啊）",
+      "人物站桩背诵数据库教科书定义",
+      "恋爱任务、好感度数值或强制表白",
+      "E24 签收前出现陆工在场指导或 IM 回复"
+    ]
+  },
+  "interactionCategories": [
+    {
+      "categoryId": "URGENT_IM_AND_DEADLINE",
+      "name": "临时紧急消息与下班前压力",
+      "description": "模拟真实职场中下班前 40 分钟、演示前夜、直播前突发的业务催促与消息插队，激发工程严谨性而不制造无意义焦虑。",
+      "items": [
+        {
+          "id": "INT_URG_01",
+          "episodes": ["E01", "E02"],
+          "timeTag": "周五 17:15",
+          "sender": "zhou",
+          "receivers": ["chen", "tang", "xu"],
+          "channel": "office_im",
+          "message": "合作社那边催着看第一版演示了，刚又发来一版改过地址的表格，文件名还是“最终版”。你们下班前能理出头绪吗？",
+          "responsePattern": "许岚稳住节奏：先别盲目合并，把三份表冲突的地方列出来，下班前带三个没弄明白的问题找我。"
+        },
+        {
+          "id": "INT_URG_02",
+          "episodes": ["E09"],
+          "timeTag": "周四 16:40",
+          "sender": "su",
+          "receivers": ["chen", "tang"],
+          "channel": "office_walkup",
+          "message": "你们在评审单上都签“已测通过”了？正好，仓库老赵刚发来一份批量导入样例，我直接从后台灌进去试试。",
+          "responsePattern": "陈一航愣住，唐悦立刻切回后台查表；若全班提前加好约束，苏瑾改为赞许“不错，正门侧门都守住了”。"
+        },
+        {
+          "id": "INT_URG_03",
+          "episodes": ["E11"],
+          "timeTag": "周三 17:20",
+          "sender": "zhou",
+          "receivers": ["chen", "tang"],
+          "channel": "office_im",
+          "message": "桥头合作社刚换了联系电话，就改一个手机号，两分钟够了吧？我答应老李下班前同步完。",
+          "responsePattern": "唐悦打开旧宽表一搜，跳出八处重复且已有三个互相矛盾的号码——两分钟的小活瞬间变成规范化改造契机。"
+        },
+        {
+          "id": "INT_URG_04",
+          "episodes": ["E15"],
+          "timeTag": "周五 16:50",
+          "sender": "ops_colleague",
+          "receivers": ["zhou", "xu", "chen", "tang"],
+          "channel": "email",
+          "message": "运营部急要本月合作社场均销售额，越漂亮越好；同时县助农办发来邮件要求统计“全部签约合作社”覆盖情况，下班前一起报。",
+          "responsePattern": "许岚拿红笔圈出“全部”二字，指出两封邮件分母不同，绝不能一数两用。"
+        },
+        {
+          "id": "INT_URG_05",
+          "episodes": ["E18"],
+          "timeTag": "直播前一周 17:05",
+          "sender": "zhou",
+          "receivers": ["chen", "tang", "lu"],
+          "channel": "office_im",
+          "message": "山南合作社确认参播后运营一直在刷汇总表，页面转圈转了五遍还没出来，今晚能提速吗？",
+          "responsePattern": "陆工提醒先建运营视图、同条件对比索引前后读取代价，同时别忘了请录单同事测写入影响。"
+        },
+        {
+          "id": "INT_URG_06",
+          "episodes": ["E21"],
+          "timeTag": "周四 17:10",
+          "sender": "xu",
+          "receivers": ["chen", "tang", "su"],
+          "channel": "office_im",
+          "message": "合作社反馈整单退和部分退的结算规则微调一下——老周说“需求只改一点点”，但你们按完整边界重跑一遍再下班。",
+          "responsePattern": "两位实习生反而审出苏瑾测试清单里漏掉的“刚好退完”等号边界。"
+        },
+        {
+          "id": "INT_URG_07",
+          "episodes": ["E23"],
+          "timeTag": "直播夜 20:18",
+          "sender": "zhou",
+          "receivers": ["xu", "lu", "su", "chen", "tang"],
+          "channel": "office_im",
+          "message": "好消息，山南社本期第一笔有效订单到账了！等等——刚才另一轮抢购最后一箱冰糖橙，怎么给两位顾客都发了抢购成功？",
+          "responsePattern": "若全班未在 E22 提前测 1 箱拦截，则进入现场事故处置（先保现场、暂停入口、双会话复测）；若已提前发现，则走彩排拦截分支。"
+        },
+        {
+          "id": "INT_URG_08",
+          "episodes": ["E24"],
+          "timeTag": "交接日 14:15",
+          "sender": "kefu",
+          "receivers": ["chen", "tang", "xu"],
+          "channel": "office_im",
+          "message": "刚有客户催查李四那单（O24051）配送，还有人截屏问冰糖橙怎么标成一元了！方便直接把整张顾客表和商品管理权限开给我吗？",
+          "responsePattern": "陆工休假不在场；主角独立分线处置：保留现场做时间点恢复救回王五订单，并用最小权限视图回应客服，绝不给整表与改价权。"
+        }
+      ]
+    },
+    {
+      "categoryId": "TECH_DEBATE_AND_PARTNERSHIP",
+      "name": "陈一航与唐悦的合作补位与技术分歧",
+      "description": "体现两人从性格反差到专业互补的真实成长，既有正面技术争论，也有危急时刻毫不犹豫的托底。",
+      "items": [
+        {
+          "id": "INT_PAIR_01",
+          "episodes": ["E04"],
+          "type": "design_critique",
+          "summary": "E-R 图草图互审：陈一航先按“合作社→商品→订单”画成组织架构树，唐悦拿一单同时买冰糖橙和麻阳蜜桔的混合订单一针见血拆穿，两人协同补出订单明细实体。"
+        },
+        {
+          "id": "INT_PAIR_02",
+          "episodes": ["E07"],
+          "type": "logic_wager",
+          "summary": "一杯咖啡的等价性对赌：陈一航觉得“没出现在有效订单里”和“从没下过单”写出来一样，唐悦坚持不等价，最终用合成“只有取消单”的测试记录分出胜负（严禁剧透 C 社真相）。"
+        },
+        {
+          "id": "INT_PAIR_03",
+          "episodes": ["E12"],
+          "type": "crisis_backup",
+          "summary": "一元购救场：陈一航漏写 WHERE 改崩三款价格瞬间慌神；唐悦没有指责，一句“恭喜，你给全店办了个一元购”卸掉紧绷，立刻截屏保留现场、拉椅子陪他在独立副本恢复并共写止损清单。"
+        },
+        {
+          "id": "INT_PAIR_04",
+          "episodes": ["E13", "E14"],
+          "type": "tech_disagreement_to_cosign",
+          "summary": "工期派 vs 拆表派正面交锋：E13 陈一航担心拆成七表赶不上直播排期，唐悦坚持不拆表改一次电话要改八遍；两人拿同一笔订单打擂算清改动代价，E14 验完无损回连与历史成交价保护后首次并肩署名。"
+        },
+        {
+          "id": "INT_PAIR_05",
+          "episodes": ["E16", "E17"],
+          "type": "reverse_rescue",
+          "summary": "角色互换托底：唐悦做出对账无误却漏掉 C 社的月报，陈一航在发送前默默把三社签约名单拖到她屏幕旁；E17 唐悦改 LEFT JOIN 仍剩两行时，陈一航翻出旧取消单反例帮她定位 WHERE 陷阱。"
+        },
+        {
+          "id": "INT_PAIR_06",
+          "episodes": ["E21"],
+          "type": "joint_qa_win",
+          "summary": "默契反杀测试清单：两人按各自长项分工，陈一航查批处理 GO 作用域，唐悦抠退款边界等号，合力找出苏瑾清单里的漏测点。"
+        },
+        {
+          "id": "INT_PAIR_07",
+          "episodes": ["E24"],
+          "type": "mature_handoff",
+          "summary": "独立值班默契：面对陆工空椅不再慌张，自动分工核对差异备份、时间点窗口与客服最小权限；签收后交换虚构私页《这事儿，别写进周报》，一起出门看清“拉”字一次推开/拉开玻璃门。"
+        }
+      ]
+    },
+    {
+      "categoryId": "DEPARTMENT_FRICTION",
+      "name": "跨部门真实摩擦与数据化解",
+      "description": "研发、产品/运营、仓库、客服与县助农办五方诉求碰撞，教会学生用客观数据口径和职责边界化解扯皮。",
+      "items": [
+        {
+          "id": "INT_DEPT_01",
+          "parties": ["研发一组", "产品/业务(老周)"],
+          "episodes": ["E09", "E11", "E18"],
+          "conflict": "老周把“前端能点开演示”等同于“能直接上线”，把“改个电话”估算成两分钟，把“报表慢”当成加个索引就完事。",
+          "resolution": "许岚用“可演示/可上线”两栏拆解预期，研发用宽表八处矛盾号码与索引写入代价对比数据，让老周心服口服并成为后续并肩沟通的伙伴。"
+        },
+        {
+          "id": "INT_DEPT_02",
+          "parties": ["运营部", "县助农办", "研发一组"],
+          "episodes": ["E15", "E16", "E17"],
+          "conflict": "运营想报已成交社均 150 元显成绩，县里要看全部三社均值 100 元找未开张合作社。",
+          "resolution": "不站队、不造假，一张报表双口径并列说明分母含义，直接促成山南社受邀参加直播。"
+        },
+        {
+          "id": "INT_DEPT_03",
+          "parties": ["客服组(小林)", "研发与安全(苏瑾/许岚)"],
+          "episodes": ["E24"],
+          "conflict": "客服为了查单省事直接申请整张顾客表和商品管理权限。",
+          "resolution": "通过最小权限视图仅开放订单号、状态、城市与手机尾号，并用同一客服账号回收前后复测证明“既能查配送，又不能改价和看敏感隐私”。"
+        },
+        {
+          "id": "INT_DEPT_04",
+          "parties": ["数据库系统", "发货仓库(老赵)"],
+          "episodes": ["E01", "E03", "E09", "E24"],
+          "conflict": "业务容易误以为数据库里记了订单就等同于货物已分车发出。",
+          "resolution": "全学期坚持把“数据库已证事实”放左边，“需找仓库核实的物理发车单”放右边，绝不越界编造库外证据。"
+        }
+      ]
+    },
+    {
+      "categoryId": "OFFICE_HUMOR_AND_MILESTONES",
+      "name": "合理办公室玩笑与阶段性成就",
+      "description": "克制、耐回味的职场人情味，调节高强度数据库实操的课堂气氛。",
+      "items": [
+        {
+          "id": "INT_HUM_01",
+          "episodes": ["E01", "E24"],
+          "type": "running_gag",
+          "label": "推/拉玻璃门与别写进周报",
+          "detail": "E01 两人并肩外拉写着“推”字的玻璃门约定别写进周报；E24 终幕楼内出门看清“拉”字一次拉开，并把成长正式写进周报（跳课班自动屏蔽 E01 回忆）。"
+        },
+        {
+          "id": "INT_HUM_02",
+          "episodes": ["E01", "E05", "E09", "E23", "E24"],
+          "type": "character_gag",
+          "label": "岚姐一说“呀”，陆工拧紧保温杯",
+          "detail": "研发一组内部流传的默契观察：许岚微笑说出“呀，都测过了呀？”时，陆工总默默先把深蓝保温杯拧紧。E24 电话结尾陆工一句“……保温杯里还有”完成全季情感收束。"
+        },
+        {
+          "id": "INT_HUM_03",
+          "episodes": ["E08"],
+          "type": "mentor_self_deprecation",
+          "label": "陆工工作第八年连错库旧账",
+          "detail": "新人连错库慌神时，陆工淡定掏出自己工作第八年在测试机连错库的糗事，把羞耻感转化为“每次先读标题栏库名”的团队习惯。"
+        },
+        {
+          "id": "INT_MIL_01",
+          "episodes": ["E14"],
+          "type": "milestone",
+          "label": "七表定稿首次并肩署名",
+          "detail": "经历 E13 激烈分歧后，旧测试单在七表结构下无损回连、历史成交价分毫不差，陈一航与唐悦第一次在同一份设计文档签下两人名字。"
+        },
+        {
+          "id": "INT_MIL_02",
+          "episodes": ["E17"],
+          "type": "milestone",
+          "label": "山南合作社回电问要备多少箱",
+          "detail": "查清 150 元 vs 100 元双口径后，老周发来山南合作社确认参播的消息，全组第一次直观感受到 SQL 背后真实帮到了助农果农。"
+        },
+        {
+          "id": "INT_MIL_03",
+          "episodes": ["E21"],
+          "type": "milestone",
+          "label": "新人反赢苏师姐",
+          "detail": "苏瑾爽快承认清单漏掉等号边界，给出“这关算你们赢”，标志着实习生真正从“被测试抓错”跨入“具备工程防线思维”。"
+        },
+        {
+          "id": "INT_MIL_04",
+          "episodes": ["E24"],
+          "type": "milestone",
+          "label": "蓝文件夹合上与通关签收",
+          "detail": "苏瑾照手册盲跑通过说出“行吧，这次算你们通关了”，许岚全季首次笑着合上蓝文件夹不加追问，接通陆工休假电话。"
+        }
+      ]
+    }
+  ]
+}

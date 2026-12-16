@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星火数科 · 24课电影感两页动态开场试映画廊 (AG10)</title>
+  <link rel="stylesheet" href="../preview/openings-player.css">
+  <style>
+    :root {
+      --gal-bg: #070d19;
+      --gal-surface: #0f172a;
+      --gal-border: rgba(255, 255, 255, 0.14);
+      --gal-text: #f8fafc;
+      --gal-muted: #94a3b8;
+      --gal-accent: #ffb24d;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gal-bg);
+      color: var(--gal-text);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .gal-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+    .gal-sidebar {
+      background: var(--gal-surface);
+      border-right: 1px solid var(--gal-border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 14px;
+      gap: 10px;
+    }
+    .gal-head h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .gal-head p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--gal-muted);
+      line-height: 1.4;
+    }
+    .gal-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .gal-filter-btn {
+      appearance: none;
+      border: 1px solid var(--gal-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gal-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .gal-filter-btn.is-active {
+      background: var(--gal-accent);
+      color: #0b1424;
+      border-color: var(--gal-accent);
+    }
+    .gal-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+    .gal-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--gal-text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .gal-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 178, 77, 0.55);
+    }
+    .gal-item.is-selected {
+      background: rgba(255, 178, 77, 0.16);
+      border-color: var(--gal-accent);
+    }
+    .gal-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gal-accent);
+    }
+    .gal-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .gal-item-sub {
+      font-size: 11px;
+      color: var(--gal-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gal-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      padding: 12px 16px;
+      gap: 10px;
+    }
+    .gal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--gal-muted);
+      flex-shrink: 0;
+    }
+    .gal-topbar strong { color: #ffffff; }
+    .gal-player-host {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+    }
+    .gal-toast {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #d1fae5;
+    }
+    @media (max-width: 1080px) {
+      .gal-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+      .gal-main {
+        padding: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="gal-layout">
+    <aside class="gal-sidebar" aria-label="24课开场目录">
+      <div class="gal-head">
+        <h1>24 课电影感开场试映画廊</h1>
+        <p>E01–E24 · 8 套镜头语法 · 100% 离线可播<br>E24 严守 AG06 陆工缺席规范</p>
+      </div>
+      <div class="gal-filters" id="filters">
+        <button type="button" class="gal-filter-btn is-active" data-filter="all">全部 (24)</button>
+        <button type="button" class="gal-filter-btn" data-filter="理论">理论 (19)</button>
+        <button type="button" class="gal-filter-btn" data-filter="实验">实验 (5)</button>
+      </div>
+      <div class="gal-list" id="episodeList"></div>
+    </aside>
+    <main class="gal-main">
+      <div class="gal-topbar">
+        <div>
+          当前试映：<strong id="curLabel">E01</strong>
+          <span id="curGrammar"></span>
+        </div>
+        <div id="eventLog" class="gal-toast">就绪 · 支持 F8 暂停定格 / F7 安静模式</div>
+      </div>
+      <div class="gal-player-host" id="openingHost"></div>
+    </main>
+  </div>
+
+  <script src="./openings-data.js"></script>
+  <script src="../preview/openings.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const data = window.AG10_OPENINGS_DATA;
+      const listEl = document.getElementById('episodeList');
+      const hostEl = document.getElementById('openingHost');
+      const curLabelEl = document.getElementById('curLabel');
+      const curGrammarEl = document.getElementById('curGrammar');
+      const eventLogEl = document.getElementById('eventLog');
+      const filtersEl = document.getElementById('filters');
+
+      let currentId = (new URLSearchParams(location.search).get('ep') || 'E01').toUpperCase();
+      if (!data.episodes.some(e => e.id === currentId)) currentId = 'E01';
+      let activeFilter = 'all';
+
+      function renderList() {
+        const eps = data.episodes.filter(e => activeFilter === 'all' || e.format === activeFilter);
+        listEl.innerHTML = eps.map(ep => {
+          const theme = data.themes[ep.themeId];
+          return `
+            <button type="button" class="gal-item ${ep.id === currentId ? 'is-selected' : ''}" data-ep="${ep.id}">
+              <div class="gal-item-top">
+                <span>${ep.id} · ${ep.ticket}</span>
+                <span>${ep.format}</span>
+              </div>
+              <div class="gal-item-title">${ep.page1.title}</div>
+              <div class="gal-item-sub">${ep.courseTitle} · ${theme ? theme.name : ep.themeId}</div>
+            </button>`;
+        }).join('');
+      }
+
+      async function selectEpisode(epId) {
+        currentId = epId;
+        const ep = data.episodes.find(e => e.id === epId) || data.episodes[0];
+        const theme = data.themes[ep.themeId];
+        curLabelEl.textContent = ep.id + ' 《' + ep.page1.title + '》';
+        curGrammarEl.textContent = ' · 视觉语法：' + (theme ? theme.name : ep.themeId);
+        renderList();
+        await window.AG10Openings.mount(hostEl, ep.id, {
+          data,
+          onStateChange(st) {
+            eventLogEl.textContent = `${st.episodeId} · 第 ${st.page}/2 页 · ${st.paused ? '已暂停(F8)' : st.quiet ? '安静模式(F7)' : st.holding ? '停留待翻页' : '播放中'}`;
+          },
+          onComplete(st) {
+            eventLogEl.textContent = `${st.episodeId} 开场播放完成（已触发 onComplete 进入课堂事件）`;
+          },
+          onSkip(st) {
+            eventLogEl.textContent = `${st.episodeId} 已跳过至第 ${st.page} 页稳态（已触发 onSkip 事件）`;
+          }
+        });
+      }
+
+      listEl.addEventListener('click', e => {
+        const btn = e.target.closest('[data-ep]');
+        if (btn) selectEpisode(btn.dataset.ep);
+      });
+
+      filtersEl.addEventListener('click', e => {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        filtersEl.querySelectorAll('.gal-filter-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+        renderList();
+      });
+
+      selectEpisode(currentId);
+    })();
+  </script>
+</body>
+</html>

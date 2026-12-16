@@ -1,0 +1,237 @@
+{
+  "episodeId": "E20",
+  "primaryWidget": {
+    "widgetId": "WIDGET_E20_PRECISION_SEVEN_STEP",
+    "widgetType": "seven_step_card_flow",
+    "title": "T-SQL 数据类型、整数截断与 0.01 元尾差七步试算流",
+    "description": "按“业务谜案→先预测→类型与浮点对比→变量赋值排雷→NULL与优先级反例→双谜案拆因→业务请示”七步卡片流，离线推演 E20 全部 10 个核心知识点（K109–K118）。",
+    "executionMode": "teaching_simulation",
+    "executionModeLabel": "[教学模拟与预设推演]",
+    "verificationLabel": "教学模拟",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "cards": [
+        {
+          "id": "E20_CARD_01",
+          "step": "① 业务问题",
+          "title": "灯下两张对不上账的结算试算单",
+          "prompt": "陆沉拿着两张结算单：单 A 把 10.00 元优惠平分 3 份，逐行保留两位小数合计只有 9.99 元（差 0.01 元）；单 B 算顾客实付 60 元占原价 100 元的比例，结果直接是 0。你认为这两类异常是同一个原因吗？",
+          "optionsOrAction": [
+            "不是同一原因：一个像类型截断，一个像小数舍入尾差",
+            "是同一原因：都是四舍五入配置出错"
+          ],
+          "revealEvidence": "两张单成因截然不同！单 B（60/100=0）源于 T-SQL 中 INT/INT 整数除法直接截断小数（纯技术缺陷）；单 A（3.33×3=9.99，差 0.01）源于 10/3=3.3333... 无限循环小数按货币两位保留必然产生 0.01 元尾差（需业务定口径）。",
+          "counterexample": "若把两者混为一谈，只改四舍五入修不好 60/100=0；只换 DECIMAL 也无法凭空消灭 10.00/3 的 0.01 元尾差。",
+          "businessTakeaway": "定位财务数据异常的第一步是打印中间值，把技术 bug 和业务分配口径彻底拆开。"
+        },
+        {
+          "id": "E20_CARD_02",
+          "step": "② 预测与类型对比",
+          "title": "INT 截断 vs FLOAT 漂移 vs DECIMAL 精确货币（K111–K112）",
+          "prompt": "在 SQL Server 中分别执行 `SELECT 60 / 100`、`SELECT CAST(0.1 AS FLOAT) + CAST(0.2 AS FLOAT)` 与 `SELECT CAST(60 AS DECIMAL(10,4)) / 100`，三者会返回什么？",
+          "optionsOrAction": [
+            "分别返回 0、约 0.30000000000000004、精确 0.6000",
+            "三者都精确返回 0.6 或 0.3"
+          ],
+          "revealEvidence": "T-SQL 中两个整数相除 `60 / 100 = 0`、`1 / 3 = 0`（向零截断，绝不自动转小数）；FLOAT 采用二进制近似存储，0.1+0.2 存在尾数误差；只有定点小数 `DECIMAL(10,4)` / `DECIMAL(10,2)` 能严格保证 `60.0000 / 100 = 0.6000`。",
+          "counterexample": "同样在字符与日期上：`VARCHAR(4)` 存 5 个汉字 `'黔阳冰糖橙'` 会触发截断或乱码，必须用 `NVARCHAR` + `N'黔阳冰糖橙'`；日期优先 `DATE` / `DATETIME2(3)`。",
+          "businessTakeaway": "助农货款、单价、优惠金额一律禁用 INT 裸除与 FLOAT，统一锁定 DECIMAL(10,2)（中间比例位用 DECIMAL(10,4)）。"
+        },
+        {
+          "id": "E20_CARD_03",
+          "step": "③ 局部变量与赋值",
+          "title": "DECLARE 默认 NULL 与 SET vs SELECT 串单陷阱（K113–K114）",
+          "prompt": "已知 `@amt` 上一轮被赋值为 200.00。现在查一个不存在的订单 `'O9999'`，分别执行 `SET @amt = (SELECT Amount FROM Orders WHERE OrderID='O9999')` 和 `SELECT @amt = Amount FROM Orders WHERE OrderID='O9999'`，两者结果有何区别？",
+          "optionsOrAction": [
+            "SET 会将 @amt 设为 NULL；SELECT 会保留旧值 200.00（极易串单！）",
+            "两者都会把 @amt 清成 0"
+          ],
+          "revealEvidence": "DECLARE 声明的局部变量默认初值为 NULL（非 0）。当查询返回 0 行时：SET 赋标量子查询会将变量置 NULL，而 SELECT 赋值会静默保留旧值 200.00！当查询返回多行时：SET 直接抛错 Msg 512，SELECT 静默覆盖为最后一行。同时须紧邻查询用只读全局变量 `@@ROWCOUNT` 核查命中行数（不可中间插入 PRINT）。",
+          "counterexample": "在批处理结算里若复用变量并用 SELECT 赋值，一旦某单查空，上一家合作社的 200 元就会被误记到下一家头上！",
+          "businessTakeaway": "单值赋值优先用 SET，若用 SELECT 批量赋多变量，查前必先显式重置为 NULL/0 并立刻捕获 @@ROWCOUNT。"
+        },
+        {
+          "id": "E20_CARD_04",
+          "step": "④ 表达式与 NULL 防护",
+          "title": "NULL 传染与 AND/OR 优先级错筛反例（K115–K118）",
+          "prompt": "订单金额 100.00、未领优惠券（`@coupon = NULL`），执行 `100.00 - @coupon` 会得多少？筛选 `Status = N'已支付' OR Status = N'已完成' AND Amount >= 100` 会漏放哪些订单？",
+          "optionsOrAction": [
+            "100.00 - NULL 变 NULL；无括号时 AND 优先于 OR，20 元已支付订单也会被放进结果",
+            "100.00 - NULL 仍得 100.00；OR 和 AND 从左到右依次算"
+          ],
+          "revealEvidence": "NULL 参与任何算术或 `+` 字符串拼接，整项都会被传染成 NULL（`100.00 - NULL = NULL`，`N'桥头社-' + NULL = NULL`），必须用 `COALESCE(@coupon, 0.00)` 或 `ISNULL` 防护。逻辑运算中 `NOT > AND > OR`，无括号等价于 `Status=N'已支付' OR (Status=N'已完成' AND Amount>=100)`，必须加括号 `(Status = N'已支付' OR Status = N'已完成') AND Amount >= 100`。",
+          "counterexample": "漏写 COALESCE 会让无券订单的实付金额整笔消失为 NULL；漏写括号会把几十元的小额已支付订单误纳入满百结算单。",
+          "businessTakeaway": "可空金额必包 COALESCE，混合 AND/OR 必加显式括号，不靠肉眼猜优先级。"
+        },
+        {
+          "id": "E20_CARD_05",
+          "step": "⑤ 观察与复算",
+          "title": "10.00 元优惠三等分 9.99 元中间值拆解",
+          "prompt": "把 10.00 元优惠平分给 3 笔订单：精确商为 3.3333...，逐行 ROUND 到两位小数得 3.33 × 3 = 9.99，总额缺 0.01 元。技术上能否靠换成 DECIMAL(18,6) 让每张发票都印出 3.333333 元来回避尾差？",
+          "optionsOrAction": [
+            "不能！人民币结算最小单位是分（0.01），落账时必然面临 0.01 元归属选择",
+            "可以，数据库多留几位小数就行，不用管发票"
+          ],
+          "revealEvidence": "原始精确值 `10.00 / 3 = 3.3333...`；按货币最小单位分落账：逐行两位小数 `3.33 + 3.33 + 3.33 = 9.99`，剩余尾差 `10.00 - 9.99 = 0.01`。必须显式采用补齐口径：如归首项（3.34 / 3.33 / 3.33，合 10.00）、归末项（3.33 / 3.33 / 3.34，合 10.00）或平台独立补贴 0.01 元。",
+          "counterexample": "静默丢弃 0.01 元会导致每日累计对账不平；研发私自把 0.01 加给第一家合作社而未通知财务，同样会在月结审计时被质疑账目擅改。",
+          "businessTakeaway": "中间计算保留高精度（如 DECIMAL(10,4)），最终落账按业务书面确认的尾差规则闭合至精确总额 10.00。"
+        },
+        {
+          "id": "E20_CARD_06",
+          "step": "⑥ 根因划界",
+          "title": "划清技术修复项与业务决策项",
+          "prompt": "面向研发主管许岚汇报前，请把今天发现的 5 个问题归入“技术立即修复”或“请示业务拍板”两栏。",
+          "optionsOrAction": "核对两栏归属清单",
+          "revealEvidence": "【技术立即修复】① 60/100=0 整数除法截断；② FLOAT 浮点误差与 VARCHAR 中文截断；③ SELECT 零行残留旧值；④ NULL 传染与无括号 AND/OR 优先级。\n【请示业务拍板】⑤ 10.00 元平分三份产生的 0.01 元舍入尾差归首项、归末项还是平台补贴。",
+          "counterexample": "既不能把 60/100=0 推给业务方，也不能替业务方悄悄决定 0.01 元归谁。",
+          "businessTakeaway": "成熟工程师的核心素养：技术漏洞零容忍立即堵死，涉及利益分配的业务口径带齐证据请示确认。"
+        },
+        {
+          "id": "E20_CARD_07",
+          "step": "⑦ 业务解释与交接",
+          "title": "提交尾差请示函并如实标注机房待验口径",
+          "prompt": "准备把请示函发给许岚：当前我们在预览器与静态脚本里完成了数字推演与语法核对，能否在邮件里写“全部已在 SQL Server 正式实测通过”？",
+          "optionsOrAction": [
+            "绝不能！须如实标明“已完成教学模拟与静态语法核对，SSMS 实测尚待机房验证”",
+            "数字算对了就可以直接写已实测通过"
+          ],
+          "revealEvidence": "SQL Server 与 SQLite/JS 在整数除法、DECIMAL 除法标度推导、SET/SELECT 赋值及 Msg 512 报错机制上存在方言细节差异。请示函必须分栏注明：当前逻辑已完成教学模拟/静态语法核对，原生 T-SQL 执行与报错截图尚待机房 SQL Server 验证。",
+          "counterexample": "将模拟推演虚报为真实 SQL Server 实测，会在机房或上线阶段因方言精度截断规则不同引发返工。",
+          "businessTakeaway": "诚实标注验证口径是工单 T08A（上）顺利收口并交棒给 E21 退款控制流验证的前提。"
+        }
+      ],
+      "keyNumbers": {
+        "couponTotal": 10.0,
+        "shares": 3,
+        "roundedShareEach": 3.33,
+        "sumOfRoundedShares": 9.99,
+        "pennyRemainder": 0.01,
+        "ratioNumerator": 60,
+        "ratioDenominator": 100,
+        "intDivResult": 0,
+        "decimalDivResult": 0.6
+      }
+    },
+    "steps": [
+      {
+        "stepId": "STEP_E20_01",
+        "title": "预测 60/100 与 10.00/3 中间结果",
+        "prompt": "在展开证据前写下 INT 除法、FLOAT 0.1+0.2 与 10 元三等分两位小数合计的预测值。",
+        "expectedOutcome": "准确区分 60/100=0 截断与 3.33×3=9.99 尾差两种不同机制。"
+      },
+      {
+        "stepId": "STEP_E20_02",
+        "title": "排查变量串单、NULL 传染与括号优先级",
+        "prompt": "对照 SET/SELECT 零行行为、COALESCE 空值防护与逻辑括号优先级反例。",
+        "expectedOutcome": "掌握变量查前清零、紧邻捕获 @@ROWCOUNT、空值补零与显式加括号四项编码护栏。"
+      },
+      {
+        "stepId": "STEP_E20_03",
+        "title": "形成给许岚的 0.01 元尾差确认请示",
+        "prompt": "分栏列出技术修复项、三种尾差备选方案及尚待机房验证声明。",
+        "expectedOutcome": "完成可审阅的请示函草稿，自然衔接 E21 退款结算边界课次。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "RULE_E20_INT_DIV",
+        "description": "准确呈现 60/100 整数除法截断为 0 与 DECIMAL(10,4) 修复为 0.6000 的对照",
+        "checkType": "numeric_precision_check",
+        "expected": {
+          "intDivResult": 0,
+          "decimalDivResult": 0.6
+        }
+      },
+      {
+        "ruleId": "RULE_E20_PENNY_SPLIT",
+        "description": "10.00 平分 3 份逐行保留两位小数合计 9.99，准确核算 0.01 元尾差且不静默丢弃",
+        "checkType": "rounding_remainder_check",
+        "expected": {
+          "each": 3.33,
+          "sum": 9.99,
+          "remainder": 0.01
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E20_01",
+        "title": "反例一：两个 INT 直接相除导致实付比例静默归零",
+        "wrongAssumption": "60 除以 100 在数据库里也会像计算器一样自动算出 0.6。",
+        "observedFailure": "SQL Server 执行 `60 / 100` 与 `1 / 3` 均静默返回 `0`，不抛任何错误，导致下游提成和分摊全部算成 0 元。",
+        "rootCause": "T-SQL 中两个整型操作数做除法时结果仍为整型并直接向零截断小数部分（K111、K115）。"
+      },
+      {
+        "id": "CE_E20_02",
+        "title": "反例二：用 FLOAT 存储或累加货币金额引发二进制尾数误差",
+        "wrongAssumption": "FLOAT 也是小数类型，比 DECIMAL 省事，拿来存金额和优惠完全没问题。",
+        "observedFailure": "执行 `CAST(0.1 AS FLOAT) + CAST(0.2 AS FLOAT) = CAST(0.3 AS FLOAT)` 判定为假（实际约为 0.30000000000000004），批量汇总对账漂移。",
+        "rootCause": "FLOAT/REAL 遵循 IEEE-754 二进制浮点近似表示，无法精确表达多数十进制小数；货币必须用精确小数 DECIMAL/NUMERIC（K111）。"
+      },
+      {
+        "id": "CE_E20_03",
+        "title": "反例三：SELECT 给局部变量赋值遇 0 行保留上一单残留值",
+        "wrongAssumption": "查不到订单记录时，SELECT @amt = Amount 会自动把 @amt 清空成 NULL 或 0。",
+        "observedFailure": "上一单赋给 @amt 的 200.00 在本单查无记录后依然原样保留，导致下一家合作社被错记 200.00 元。",
+        "rootCause": "T-SQL 中 SELECT 赋值在 0 行结果集下不修改目标变量，与 SET 标量子查询置 NULL 的语义截然不同（K113）。"
+      },
+      {
+        "id": "CE_E20_04",
+        "title": "反例四：NULL 参与算术/拼接清空整项 & 漏写括号让 AND 抢先于 OR",
+        "wrongAssumption": "优惠券没填（NULL）就相当于减 0；WHERE 里的 OR 和 AND 按从左到右顺序执行。",
+        "observedFailure": "`100.00 - NULL` 与 `N'桥头社-' + NULL` 全部变成 NULL；`Status=N'已支付' OR Status=N'已完成' AND Amount>=100` 把未满 100 元的已支付订单也全部筛入。",
+        "rootCause": "SQL 三值逻辑下 NULL 具有传染性（须用 COALESCE/ISNULL），且逻辑运算符优先级为 NOT > AND > OR（K116、K117、K118）。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "点击卡片流右上角“重置”即可清空已选预测与展开记录重新推演；机房练习库中全部试算使用局部声明与表变量，无须改写持久表，重跑即复位。",
+      "verificationAfterRecovery": "确认重新核对后能独立说出 60/100=0 与 3.33×3=9.99 各自成因，并完整给出 DECIMAL、COALESCE、显式括号与三种尾差方案。"
+    }
+  },
+  "auxiliaryWidgets": [
+    {
+      "widgetId": "AUX_E20_TYPE_DECISION_TABLE",
+      "title": "湘农鲜达 T-SQL 数据类型选型速查表（K111）",
+      "verificationLabel": "静态语法核对",
+      "rows": [
+        {
+          "scenario": "货款、单价、优惠金额",
+          "recommended": "DECIMAL(10,2)",
+          "avoid": "FLOAT / REAL / INT 裸除",
+          "reason": "严格十进制精确存储，零二进制浮点漂移"
+        },
+        {
+          "scenario": "分摊比例、折扣中间值",
+          "recommended": "DECIMAL(10,4)",
+          "avoid": "INT / INT",
+          "reason": "避免整数除法截断为 0，中间留足精度"
+        },
+        {
+          "scenario": "合作社名、商品名、地址（含中文）",
+          "recommended": "NVARCHAR(n) + N'...' 常量",
+          "avoid": "窄长度 VARCHAR 存中文",
+          "reason": "按字符数分配 Unicode 空间，杜绝中文截断乱码"
+        },
+        {
+          "scenario": "订单时刻与结算日期",
+          "recommended": "DATETIME2(3) / DATE",
+          "avoid": "旧版 DATETIME（3.33ms 舍入）或纯字符串日期",
+          "reason": "日期范围更大、毫秒精度精确且可直接做日期运算"
+        }
+      ]
+    }
+  ],
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

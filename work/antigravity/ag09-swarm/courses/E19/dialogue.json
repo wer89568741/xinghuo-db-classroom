@@ -1,0 +1,181 @@
+{
+  "episodeId": "E19",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E19_01",
+      "actId": "ACT_E19_01",
+      "speaker": "zhou",
+      "emotion": "urgent",
+      "text": "这笔 O1901 订单里既有桥头社的冰糖橙，又有青溪社的猕猴桃，顾客把猕猴桃退了。合作社那边催着要一份能逐笔核对的结算单。",
+      "spokenText": "这笔 O1901 订单里既有桥头社的冰糖橙，又有青溪社的猕猴桃，顾客把猕猴桃退了。合作社那边催着要一份能逐笔核对的结算单。",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E19_02",
+      "actId": "ACT_E19_01",
+      "speaker": "su",
+      "emotion": "sharp_question",
+      "text": "停一下。157 块退 39 块，钱退给顾客了，那这 39 块从哪家合作社的账上扣？要是按整单混着记，两家有一家准得找上门。",
+      "spokenText": "停一下。一百五十七块退三十九块，钱退给顾客了，那这三十九块从哪家合作社的账上扣？要是按整单混着记，两家有一家准得找上门。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E19_03",
+      "actId": "ACT_E19_02",
+      "speaker": "chen",
+      "emotion": "eager",
+      "text": "要按合作社一家一家核对再写日志，我写个游标把合作社表从头扫到尾不就行了？声明、打开、取值，三下五除二。",
+      "spokenText": "要按合作社一家一家核对再写日志，我写个游标把合作社表从头扫到尾不就行了？声明、打开、取值，三下五除二。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "要按合作社一家一家核对再写日志，我写个游标把合作社表从头扫到尾不就行了？声明、打开、取值，三下五除二。",
+        "tang": "要按合作社一家一家核对再写日志，我写个游标把合作社表从头扫到尾不就行了？唐悦你看，声明、打开、取值，三下五除二就能跑完。"
+      }
+    },
+    {
+      "id": "DLG_E19_04",
+      "actId": "ACT_E19_02",
+      "speaker": "lu",
+      "emotion": "steady_mentor",
+      "text": "三下五除二漏了两步——关闭和释放去哪儿了？游标是五步闭环，缺了循环尾的再次取值会死循环，漏了释放下次跑直接给你弹 16915。",
+      "spokenText": "三下五除二漏了两步，关闭和释放去哪儿了？游标是五步闭环，缺了循环尾的再次取值会死循环，漏了释放下次跑直接给你弹报错一六九一五。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E19_05",
+      "actId": "ACT_E19_02",
+      "speaker": "tang",
+      "emotion": "analytical",
+      "text": "我拿集合 GROUP BY 另算了一遍：O1901 里 A 社 118、B 社 39 退 39 剩 0，净额 118；加上 O1902 三家净额 177、0、88，一条查询就平了，干嘛非写三十行游标？",
+      "spokenText": "我拿集合分组另算了一遍：O1901 里 A 社一百一十八、B 社三十九退三十九剩零，净额一百一十八；加上 O1902 三家净额一百七十七、零、八十八，一条查询就平了，干嘛非写三十行游标？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "我拿集合 GROUP BY 另算了一遍，O1901 里 A 社 118、B 社 0，全池 265，一条查询就平了。陈一航，你干嘛非写三十行游标？",
+        "tang": "我拿集合 GROUP BY 另算了一遍：O1901 里 A 社 118、B 社 39 退 39 剩 0，净额 118；加上 O1902 三家净额 177、0、88，一条查询就平了，干嘛非写三十行游标？"
+      }
+    },
+    {
+      "id": "DLG_E19_06",
+      "actId": "ACT_E19_03",
+      "speaker": "su",
+      "emotion": "approving",
+      "text": "问到点子上了。能用集合一次算清的汇总和批量更新，绝不拿游标逐行折腾；只有必须按序逐笔调过程或隔离异常时，才请规范游标出场。",
+      "spokenText": "问到点子上了。能用集合一次算清的汇总和批量更新，绝不拿游标逐行折腾；只有必须按序逐笔调过程或隔离异常时，才请规范游标出场。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E19_07",
+      "actId": "ACT_E19_04",
+      "speaker": "lu",
+      "emotion": "thoughtful",
+      "text": "今天的原价退货算清了，样本收进工单 08。不过我刚在灯下拿十块钱优惠往三份里试分了一下——你们凑近看，最后一行差了一分钱。",
+      "spokenText": "今天的原价退货算清了，样本收进工单零八。不过我刚在灯下拿十块钱优惠往三份里试分了一下，你们凑近看，最后一行差了一分钱。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E19_CURSOR_LOOP",
+      "label": "请陆工追问：为何循环内外要写两遍 FETCH NEXT",
+      "targetRole": "lu",
+      "promptTemplate": "针对学生对 WHILE @@FETCH_STATUS = 0 退出条件的困惑，请陆工以步进追踪口吻引导学生推演只写一次 FETCH 的死循环后果。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "cursor_step_trace",
+      "offlineFallbackText": "陆工：试着当一次人肉 CPU——循环外读了 A 社，@@FETCH_STATUS 变成 0 进了循环。如果循环尾巴不往下读 B 社，下次判断 @@FETCH_STATUS 还是几？"
+    },
+    {
+      "triggerId": "TRG_E19_SET_VS_CURSOR",
+      "label": "请苏瑾挑刺：批量改状态为什么不能用游标",
+      "targetRole": "su",
+      "promptTemplate": "围绕学生试图用游标给所有已结算订单逐行 UPDATE 的写法，请苏瑾从性能与锁开销角度引导改写为集合 UPDATE。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "arch_choice_matrix",
+      "offlineFallbackText": "苏瑾：十万张订单用游标逐行 UPDATE，相当于让数据库引擎跑十万趟腿；一条带 WHERE 的集合 UPDATE 一次扫描就能搞定，先想集合写法！"
+    },
+    {
+      "triggerId": "TRG_E19_REFUND_OWNER",
+      "label": "请老周核对：跨社退货单账目怎么跟合作社交代",
+      "targetRole": "zhou",
+      "promptTemplate": "从合作社对账单可读性与公平性出发，请老周确认 O1901 退掉猕猴桃 39 元后，A 社与 B 社分别应看到的账目明细。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "cross_coop_reconciliation",
+      "offlineFallbackText": "老周：桥头社卖出的两箱冰糖橙一箱没退，118 块得原封不动结给人家；退掉的是青溪社的猕猴桃，39 块冲回挂在青溪社明细下，两家看了才服气。"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "SQL Server 游标五步生命周期（DECLARE/OPEN/FETCH/CLOSE/DEALLOCATE）与 LOCAL FAST_FORWARD 规范",
+        "四类游标（FAST_FORWARD/STATIC/KEYSET/DYNAMIC）特性对比",
+        "跨社退货单 O1901（157→118）与对照单 O1902（147）的明细归社对账",
+        "结尾留白：10 元优惠分三份差一分钱（留待 E20 正式展开）"
+      ],
+      "doesNotKnowYet": [
+        "E20 T-SQL 整数除法截断的具体课堂运行结果",
+        "E21 退款分支等号边界与 GO 批次作用域",
+        "E22 存储过程与触发器双扣库存事故",
+        "E23 最后一箱超卖与 E24 休假交接"
+      ],
+      "allowedFocus": "讲解游标五步闭环、资源释放习惯、集合优先原则与工单 08 边界梳理",
+      "forbiddenActions": [
+        "代学生执行 SQL 或直接改动数据库",
+        "提前把 E20 的 DECIMAL/ROUND 代码或 E22 触发器代码直接讲掉",
+        "把 SQLite 沙盒集合结果冒充 SQL Server 游标正式实测"
+      ],
+      "hintLadder": [
+        "先查清楚每笔金额挂在 OrderItem 还是 Orders 上，再顺着 ProductID 找到对应的 CoopID。",
+        "游标代码记住五步口诀：声明 LOCAL FAST_FORWARD → 打开 → 首读与循环尾再读 → 关闭 → 释放。",
+        "如果需求只是求和或批量修改字段，直接用 GROUP BY / UPDATE 集合语句，不要写游标。"
+      ]
+    },
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "跨社退货单 O1901 必须逐明细追回所属合作社（COOP_A=118, COOP_B=0）",
+        "游标三大反例：漏尾 FETCH 死循环、漏 CLOSE/DEALLOCATE 报 16915、RBAR 性能反例",
+        "区分沙盒实算（集合查询）与机房 SQL Server 验证（T-SQL 游标语法）"
+      ],
+      "doesNotKnowYet": [
+        "E21 自己测试清单里漏掉恰好退完等号边界的事",
+        "E22 触发器重复扣减库存与 E23/E24 未发生事件"
+      ],
+      "allowedFocus": "审校反例代码、追问资源释放与边界口径、严控验证标签真实性",
+      "forbiddenActions": [
+        "代跑 SQL 或替学生填写对账记录单",
+        "直接给出学生作业中 4 个架构场景的完整标准答案"
+      ],
+      "hintLadder": [
+        "把你的游标代码在脑子里连跑两次：第二次执行 DECLARE 同名全局游标会发生什么？",
+        "检查你用游标做的这件事，换成一条 GROUP BY 或 UPDATE 能不能一次完成？",
+        "提交工单 08 输入样本前，把“目前原价单品退货已算清”和“优惠券跨社分摊待业务确认”分开列明。"
+      ]
+    }
+  ]
+}

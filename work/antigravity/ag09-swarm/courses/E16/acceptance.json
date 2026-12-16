@@ -1,0 +1,72 @@
+{
+  "episodeId": "E16",
+  "criteria": [
+    {
+      "id": "ACC_E16_01",
+      "category": "db_result",
+      "description": "在独立练习库 XiangNong_Stage5_E16Lab 中正确输出 2026-10 已支付明细 4 笔（300.00 元）、异常订单 3 笔、价格 BETWEEN 40 AND 60 共 4 款及 TOP 3 稳定排序。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核对离线沙盒实算（tests/verify-e16.mjs）与机房 SSMS 个人执行脚本输出结果集及精确行数"
+    },
+    {
+      "id": "ACC_E16_02",
+      "category": "db_result",
+      "description": "成对实测并记录三类反例：Origin = NULL(0行) vs IS NULL(2行)、LIKE '%橙%'(4款) vs '%冰糖橙%'(2款)、COUNT(*)=6 vs COUNT(Origin)=4 及 Orders COUNT(*)=8 vs COUNT(DispatchNote)=6。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "审阅学生实操记录单中的正反例输出数值与错因解释"
+    },
+    {
+      "id": "ACC_E16_03",
+      "category": "business_evidence",
+      "description": "准确对比 WHERE OrderAmount >= 100（仅 COOP_B=120 元）与 HAVING SUM(OrderAmount) >= 100（COOP_A=100、COOP_B=200）的差异，并用 O1601–O1604 明细逐笔自证。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核查学生分组脚本、明细回溯记录及 Product 表分组迁移结果（命中 COOP_A 与 COOP_B）"
+    },
+    {
+      "id": "ACC_E16_04",
+      "category": "risk_statement",
+      "description": "在发送给许岚与老周的回信草稿中显式注明单表月报仅覆盖已成交 2 社、单查 Orders 表无法列全零成交签约社 COOP_C，明确留待 E17 多表外连接核查全口径；涉及 SQL Server TOP 语法与 SSMS 实机运行标注“尚待机房验证”。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "审阅星火邮箱回信模板四项必备内容与验证口径标注"
+    }
+  ],
+  "deliverables": [
+    { "id": "DEL_E16_01", "name": "实验四独立任务书", "audience": "student", "required": true, "relativePath": "./student/任务书.md" },
+    { "id": "DEL_E16_02", "name": "单表查询实操与反例记录单", "audience": "student", "required": true, "relativePath": "./student/单表查询实操记录单.md" },
+    { "id": "DEL_E16_03", "name": "月报发送前核对回信模板", "audience": "class", "required": true, "relativePath": "./student/月报核对回信模板.md" },
+    { "id": "DEL_E16_04", "name": "教师专用走课单（严禁下发学生）", "audience": "teacher", "required": true, "relativePath": "./teacher-runbook.md" }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student/任务书.md",
+      "./student/单表查询实操记录单.md",
+      "./student/月报核对回信模板.md",
+      "./handbook.md",
+      "./lab/01-初始化七表与E16单表样本.sql",
+      "./lab/signed-coops-readonly.json"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-runbook.md",
+      "./lab/02-单表查询标准参考与反例对照.sql"
+    ],
+    "forbiddenInStudent": [
+      "教师走课单",
+      "完整参考解",
+      "标准答案",
+      "评分细则答案",
+      "teacher-runbook",
+      "02-单表查询标准参考与反例对照.sql",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

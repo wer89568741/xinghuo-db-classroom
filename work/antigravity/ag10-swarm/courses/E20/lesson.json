@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E20",
+  "lessonNo": 20,
+  "week": 12,
+  "title": "T-SQL 基础、数据类型与表达式",
+  "storyTitle": "少了一分钱",
+  "subtitle": "工单 T08A（上）· 拆解 10 元三等分 9.99 尾差与 60/100=0 整数除法截断双谜案",
+  "tickets": [
+    "T08A"
+  ],
+  "stageId": "stage5",
+  "act": 4,
+  "room": "机房",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K109",
+    "K110",
+    "K111",
+    "K112",
+    "K113",
+    "K114",
+    "K115",
+    "K116",
+    "K117",
+    "K118"
+  ],
+  "reviewKnowledgePoints": [
+    "K074"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E19"
+    ],
+    "knowledge": [
+      "K006",
+      "K074",
+      "K107"
+    ],
+    "skipEntryNotice": "跳过 E19 直接进入 E20 时，系统自动注入两张已整理好的结算试算异常单（10 元优惠平分三份合计 9.99 元；60/100 实付比例算出 0），不依赖 E19 游标脚本。"
+  },
+  "roles": [
+    "lu",
+    "chen",
+    "tang",
+    "xu"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "双账单勘误与业务口径请示型",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_Stage5_Lab",
+    "schemaStage": "stage5",
+    "verificationLabels": [
+      "静态语法核对",
+      "沙盒实算",
+      "教学模拟",
+      "尚待机房验证"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "跨社订单明细归属已在上一阶段整理完毕。直播备战进入 T-SQL 结算试算阶段，陆沉将两张存在金额偏差的试算单摆上桌面：一张 10 元优惠分三份仅合 9.99 元，另一张 60/100 实付比例直接成了 0。",
+    "injectedArtifacts": [
+      "异常结算试算单 A：10.00 元优惠平分 3 份，逐行两位小数相加仅得 9.99 元（少 0.01 元）",
+      "异常结算试算单 B：实付 60 元 / 原价 100 元，整数除法算得实付比例 0（截断丢失小数）",
+      "七表结算日志基线（Cooperative / Product / Orders / OrderItem / SettlementLog）"
+    ],
+    "defaultPriorState": {
+      "couponTotal": 10.0,
+      "couponShares": 3,
+      "roundedSum": 9.99,
+      "pennyRemainder": 0.01,
+      "ratioNumerator": 60,
+      "ratioDenominator": 100,
+      "intDivResult": 0,
+      "decimalDivResult": 0.6
+    }
+  }
+}

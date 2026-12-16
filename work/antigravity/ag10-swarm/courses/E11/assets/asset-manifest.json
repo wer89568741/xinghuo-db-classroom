@@ -1,0 +1,91 @@
+{
+  "episodeId": "E11",
+  "manifestVersion": "1.0.0",
+  "note": "所有路径均为相对本文件（courses/E11/assets/asset-manifest.json）的正斜杠相对路径。稳定复用仓库已定稿视觉资产并登记本课专属关键帧降级计划。",
+  "reusedAssets": [
+    {
+      "assetId": "AST_E11_BG_OFFICE",
+      "role": "background",
+      "usage": "两页开场页 1 与常驻白色微缩办公室背景",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E11_AVATAR_ZHOU",
+      "role": "avatar",
+      "usage": "老周邮件发件人、催改号群聊与课尾催试卖价头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-zhou.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E11_AVATAR_TANG",
+      "role": "avatar",
+      "usage": "唐悦圈红八处宽表与邻座私信头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-tang.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E11_AVATAR_CHEN",
+      "role": "avatar",
+      "usage": "陈一航发现删除异常与历史成交价提醒头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-chen.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E11_AVATAR_LU",
+      "role": "avatar",
+      "usage": "陆工带教函数依赖、闭包与最小覆盖提示头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-lu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E11_PORTRAIT_ZHOU",
+      "role": "portrait",
+      "usage": "ACT_E11_01 老周两分钟改号请求与 ACT_E11_05 课尾催调试卖价正式剧情立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E11_PORTRAIT_TANG",
+      "role": "portrait",
+      "usage": "ACT_E11_01 唐悦圈出八处冲突电话正式剧情立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E11_PORTRAIT_CHEN",
+      "role": "portrait",
+      "usage": "ACT_E11_01/05 陈一航配合复核与交接立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E11_PORTRAIT_LU",
+      "role": "portrait",
+      "usage": "ACT_E11_04 陆工点拨最小依赖集与候选码立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E11_LOGO_SPARK",
+      "role": "ui_icon",
+      "usage": "虚拟电脑与星火邮箱徽标",
+      "relativePath": "../../../../../../public/e24/assets/spark.svg",
+      "status": "reused_verified"
+    }
+  ],
+  "plannedOriginals": [
+    {
+      "assetId": "AST_E11_KEYFRAME_PHONE_EIGHT",
+      "targetName": "e11_wide_table_eight_phones.png",
+      "usage": "开场页 1 专属关键帧：唐悦在旧宽表上用三色红圈标出桥头合作社 8 处记录与 3 个矛盾电话",
+      "fallbackRelativePath": "../../../../../../public/e24/assets/handoff.jpg",
+      "artPipelineRef": "../../../art/generated/README.md",
+      "status": "planned_fallback_active"
+    }
+  ],
+  "audioPolicy": {
+    "ttsProvider": "阿里云百炼云端合成（教师机不部署本地语音模型）",
+    "offlineFallback": "断网或音频未预生成时自动切换纯字幕与三级离线文字提示"
+  }
+}

@@ -1,0 +1,130 @@
+/* 文件资源管理器 */
+.frame:is(.frame-pc,.frame-bin){width:min(76em,85%);height:min(44em,85%)}
+.frame:is(.frame-pc,.frame-bin) .frame-title{background:#dce8f6;padding:.3em 0 0 .6em}
+.frame:is(.frame-pc,.frame-bin) .frame-title>.d-icon{height:2.35em;width:2.25em;padding:.47em 0 .47em .65em;border-radius:8px 0 0;background:#f5f8fc}
+.frame:is(.frame-pc,.frame-bin) .frame-title strong{display:flex;align-items:center;height:2.35em;min-width:min(13em,40vw);margin:0;padding:0 1.1em 0 .6em;background:#f5f8fc;border-radius:0 8px 0 0}
+.frame:is(.frame-pc,.frame-bin) .frame-title button{margin-bottom:.2em}
+.fs,.fs-popup,.fs-menu{font-family:"Segoe UI","Microsoft YaHei UI",sans-serif;font-size:var(--ui);line-height:1.45;color:#1c2330}
+.fs{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;user-select:none;background:white}
+.fs button:hover:not(:disabled),.fs-menu button:hover:not(:disabled),.fs-popup .fs-tool:hover{background:#e3edf6}
+.fs-location,.fs-command,.fs-status,.fs-popup header,.fs-popup footer{display:flex;align-items:center;gap:.35em;padding:.49em .72em;white-space:nowrap;min-width:0}
+.fs-location{background:#f5f8fc;padding-block:.64em}
+.fs-command{padding-block:.45em;border-bottom:1px solid #e6e6e6;gap:.54em}
+.fs-command>i{height:1.47em;width:1px;background:#dedede}
+.fs-tool{padding:.4em .52em;border-radius:4px;display:inline-flex;gap:.45em;align-items:center;justify-content:center;line-height:1.3;flex:none}
+.fs-tool .d-line,.fs-layout .d-line{width:1.28em;height:1.28em}
+.fs-command .d-line{color:#2264af}
+.fs-search,.fs-address{display:flex;gap:.32em;align-items:center;background:white;border:1px solid #e1e5e9;border-radius:6px;min-width:0;padding:.22em .58em;box-shadow:0 1px 2px #172d5a08}
+.fs-address{flex:1;padding-inline:.2em}
+.fs-search{width:26%;flex:none}
+.fs-search input,.fs-address-edit{background:none;border:none;min-width:0;width:100%;height:1.84em;outline:none;color:inherit}
+.fs-address-edit{padding-inline:.6em}
+.fs-search:focus-within,.fs-address:has(input:focus){border-bottom:2px solid #0067c0}
+.fs-crumbs{display:flex;gap:.18em;align-items:center;flex:1;overflow-x:auto;scrollbar-width:none}
+.fs-crumbs button{flex:none;border-radius:4px;height:1.84em;padding:0 .42em}
+.fs-crumbs>span{color:#526375}
+.fs-crumbs button.crumb-fill{min-width:1.8em;flex:1}
+.fs-crumbs button.crumb-fill:hover{background:transparent}
+.fs-layout{padding:0 .65em 0 .85em;border-left:1px solid #ddd;margin-left:.7em}
+.fs-panels{display:grid;grid-template-columns:clamp(10em,22%,17.8em) minmax(0,1fr);min-height:0}
+.fs-nav{padding:.65em .36em;overflow:auto;scrollbar-width:thin;border-right:1px solid #e4e4e4}
+.fs-nav hr,.fs-menu hr{border:none;border-top:1px solid #e3e5ea;margin:.65em}
+.fs-nav button,.fs-tree-node{display:flex;align-items:center;text-align:left;white-space:nowrap;width:100%;min-width:max-content;padding:.42em .55em .42em calc(.2em + var(--level,0)*1em);border-radius:4px;gap:.4em;line-height:1.42}
+.fs-nav>button{padding-left:1.8em}
+.fs-nav .on{background:#e9f2fb}
+.fs-tree .tree-caret{width:1.18em;color:#757f8c;text-align:center;font-family:"Segoe UI",sans-serif}
+.fs-tree-node .d-icon{height:1.28em;width:1.28em}
+.fs-content{min-height:0;min-width:0;display:flex;flex-flow:column}
+.fs-items{min-height:0;flex:1;overflow:auto;position:relative;padding:0 .4em .4em .7em}
+.fs-group{font-size:1.01em;font-weight:600;padding:.48em .25em;margin:.55em 0 .32em;color:#1d3045;display:flex;align-items:center;gap:.52em}
+.fs-group::after{content:"";height:1px;flex:1;background:#e7ebf1}
+.fs-tiles{display:flex;flex-wrap:wrap;gap:.4em;padding:0 .48em .82em}
+.fs-tiles>[data-entry]{display:flex;align-items:center;gap:.73em;min-width:min(16em,96%);padding:.57em .7em;border-radius:4px}
+.fs-tiles .d-icon{width:3.45em;height:3.45em}
+.fs-tiles small{display:block;color:#606979;margin-top:.21em}
+.fs-tiles small.danger{color:#a82424}
+.fs-table{width:100%;border-spacing:0;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fs-table th{position:sticky;top:0;background:white;font-weight:400;z-index:1;color:#364c68;border-right:1px solid #e6e8ec}
+.fs-table th button{width:100%;text-align:left;padding:.5em .7em}
+.fs-table .col-name{width:35%}
+.fs-table .col-modified,.fs-table .col-deleted{width:19%}
+.fs-table .col-type{width:17%}
+.fs-table .col-bytes{width:13%}
+.fs-table .col-attributes{width:16%}
+.fs-table .col-bytes,.fs-table .col-bytes button,.fs-table td[data-bytes]{text-align:right}
+.fs-table td{height:2.4em;padding:.26em .68em;color:#4c5462}
+.fs-table td:first-child{color:#14202c}
+.fs-table td>span:first-child{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+.fs-table td .d-icon{width:1.4em;height:1.4em;flex:none}
+.fs-table .fs-row-err td:first-child{color:#8f2424}
+.fs-table .fs-row-warn td:first-child{color:#6f4508}
+.fs-badge{display:inline-flex;align-items:center;padding:.05em .45em;border-radius:999px;font-size:.78em;line-height:1.45;font-weight:500;flex:none}
+.fs-badge-ok{background:#e6f6ec;color:#146c38;border:1px solid #b8e3c7}
+.fs-badge-warn{background:#fff4db;color:#8a4f06;border:1px solid #f0d08a}
+.fs-badge-err{background:#fdecec;color:#a51d24;border:1px solid #f3bcbc}
+.fs [data-entry]{cursor:default;outline-offset:-1px}
+.fs [data-entry]:hover{background:#eaf4ff}
+.fs [data-entry][aria-selected=true]{background:#c8e5ff;outline:1px solid #90c6f7;outline-offset:-1px}
+.fs [data-entry]:focus-visible{outline:1px dotted #153568;outline-offset:-1px}
+.fs-status{border-top:1px solid #e7e9ed;padding:.55em 1.1em;font-size:.91em;color:#40536c;gap:.85em}
+.fs-path-hint{max-width:42%;overflow:hidden;text-overflow:ellipsis;color:#5a6b80}
+.fs-empty{margin:1.6em auto;text-align:center;color:#667588}
+.fs-alerts{display:flex;flex-direction:column;gap:1px;border-bottom:1px solid #e8d9c0}
+.fs-error{padding:.45em .8em;background:#fff3df;color:#8c3e0a;overflow-wrap:anywhere;font-size:.93em}
+.fs-alert-error{background:#fdeeee;color:#991b1b}
+.fs-alert-warn{background:#fff6e0;color:#824906}
+.fs-menu{position:fixed;z-index:80;box-shadow:0 7px 18px #0d1d3330;background:#f9fbfefc;padding:.3em;width:14.5em;border-radius:8px;border:1px solid #bbc4ce}
+.fs-menu button{width:100%;text-align:left;padding:.46em .9em;border-radius:5px}
+.fs-menu button:disabled{color:#8c96a4}
+.fs-shade{position:fixed;inset:0;background:#1a2e4d16;display:grid;place-items:center;z-index:50}
+.fs-popup{width:min(34em,94vw);background:#f1f4f9;border:1px solid #b0bbc8;box-shadow:0 15px 54px #06132759;border-radius:9px;max-height:94vh;overflow:auto}
+.fs-popup header{padding:.1em 0 .3em .7em;white-space:normal;overflow-wrap:anywhere}
+.fs-popup .fs-tool{padding:.6em .8em}
+.fs-popup .fs-tool:hover{background:#ce2424;color:white}
+.fs-popup>p{padding:1em;background:white;line-height:1.8}
+.fs-popup footer{justify-content:flex-end;gap:.55em}
+.fs-popup footer button{background:#fff;border:1px solid #a8b5c5;border-radius:3px;min-width:5.1em;padding:.28em .8em}
+.fs-popup footer button:first-of-type{border-color:#006ac4}
+.fs-popup footer button:hover{background:#e0edff}
+.fs-properties{padding:.6em .8em 0}
+.fs-properties>b{background:white;padding:.32em .84em;font-weight:400;border:1px solid #cfd4dc;border-bottom:none;border-radius:5px 5px 0 0}
+.fs-properties section{background:white;border:1px solid #cfd4dc;padding:0 1.25em .9em;user-select:text}
+.fs-properties h3{display:flex;align-items:center;gap:.75em;flex-wrap:wrap;border-bottom:1px solid #e1e4e9;padding-bottom:.85em;font-weight:400;font-size:1em;overflow-wrap:anywhere}
+.fs-properties h3 .d-icon{width:2.45em;height:2.45em;flex:none}
+.fs-properties dl{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:.68em .85em}
+.fs-properties dt{color:#4e5d70}
+.fs-properties dd{margin:0;overflow-wrap:anywhere}
+.fs-readonly-note{margin:.85em 0 0;padding:.55em .75em;background:#f4f8fd;border:1px solid #cfe0f4;border-radius:5px;color:#27476e;font-size:.9em;line-height:1.55}
+@container (max-width:930px){.fs-search{width:20%}.fs-panels{grid-template-columns:10.2em minmax(0,1fr)}.fs-table td{padding-inline:.42em}.fs-layout{display:none}.fs-command{gap:.2em}.fs-path-hint{max-width:30%}}
+@container (max-width:760px){.fs-search{display:none}.fs-command{overflow-x:auto}.fs-nav .fs-tree .fs-tree-node{padding-left:.1em}.fs-panels{grid-template-columns:8.7em minmax(0,1fr)}.fs-status{overflow-x:auto}.fs-path-hint{display:none}}
+
+/* 窄窗口优先保留完整文件名和时间。长地址折起父级，Ctrl+L 仍可查看原文。 */
+.fs-content{container:filepane / inline-size}
+.fs-crumbs>*[hidden]{display:none}
+.fs-crumbs .crumb-ellipsis{font-weight:bold;letter-spacing:.08em;color:#53677c}
+.fs-nav .fs-tree-node,.loc-folders .fs-tree-node{min-width:0;padding-left:min(calc(.14em + var(--level,0)*.57em),24%)}
+.fs-nav .fs-tree-node>span:last-child,.loc-folders .fs-tree-node>span:last-child{overflow:hidden;text-overflow:ellipsis}
+.fs-tree-node .tree-caret,.fs-tree-node .d-icon{flex:none}
+.fs-nav>button{padding-left:1.2em}
+@container filepane (max-width:46em){
+ .fs-items{padding-inline:.25em}
+ .fs-table{table-layout:fixed;font-size:.93em}
+ .fs-table th,.fs-table td{white-space:normal;overflow-wrap:anywhere}
+ .fs-table th button,.fs-table td{padding:.42em .32em}
+ .fs-table td{vertical-align:top}
+ .fs-table td>span:first-child{gap:.25em;align-items:flex-start}
+ .fs-table .col-name{width:36%}
+ .fs-table .col-modified,.fs-table .col-deleted{width:22%}
+ .fs-table .col-type{width:17%}
+ .fs-table .col-bytes{width:13%}
+ .fs-table .col-attributes{width:12%}
+ .fs-table .d-icon{flex:none}
+ .fs-table tbody td{border-bottom:1px solid #edf0f4}
+}
+@container filepane (max-width:34em){
+ .fs-table .col-attributes{display:none}
+ .fs-table .col-name{width:40%}
+ .fs-table .col-modified,.fs-table .col-deleted{width:24%}
+ .fs-table .col-type{width:19%}
+ .fs-table .col-bytes{width:17%}
+}

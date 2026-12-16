@@ -1,0 +1,878 @@
+{
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "updatedAt": "2026-12-15",
+    "owner": "a-db-architect",
+    "course": "数据库原理与应用",
+    "courseCode": "D7310260",
+    "project": "星火数科研发一组 · 湘农鲜达助农生鲜直供与限时抢购项目",
+    "sources": {
+      "prd": "../../../../docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md",
+      "courseMapping": "../../../../docs/星火数科_启动评审/课程与工单映射.json",
+      "dataReview": "../../../data/review.md",
+      "t04Script": "../../../../docs/星火数科_开发前准备/02_工单04双课脚本与验收.md",
+      "e24LabDir": "../../../../public/e24/lab/",
+      "e24Handoff": "../../ag06/HANDOFF.md",
+      "archivedSevenTableRef": "../../ag06/evidence/20261215-七表脚本备份/01-建表和初始化数据.sql",
+      "commonIds": "../standards/COMMON_IDS.json"
+    },
+    "verificationLabels": [
+      "静态语法核对",
+      "沙盒实算",
+      "教学模拟",
+      "SQL Server正式实测",
+      "尚待机房验证"
+    ],
+    "protectedSqlServerDatabases": [
+      "XiangNong_Lab",
+      "XiangNong_Lab_Full",
+      "XiangNong_Lab_Diff",
+      "XiangNong_Lab_Time",
+      "XN24_01"
+    ],
+    "namingConventions": {
+      "coopIds": ["COOP_A", "COOP_B", "COOP_C"],
+      "coopShortAliases": {
+        "COOP_A": "A",
+        "COOP_B": "B",
+        "COOP_C": "C"
+      },
+      "coopDisplayAliases": {
+        "COOP_A": { "commonIdsName": "桥头合作社", "sevenTableRefName": "黔阳柑橘合作社" },
+        "COOP_B": { "commonIdsName": "青溪合作社", "sevenTableRefName": "湘西农品合作社" },
+        "COOP_C": { "commonIdsName": "山南合作社", "sevenTableRefName": "安化茶业合作社" }
+      },
+      "productIdPattern": "^P[1-9]\\d*$",
+      "customerIdPattern": "^C([1-9]\\d*|999)$",
+      "actors": ["chen", "tang", "xu", "lu", "su", "zhou"]
+    }
+  },
+  "stages": [
+    {
+      "stageId": "stage1",
+      "name": "Stage 1 · 纸质单据、冲突台账与概念/逻辑建模",
+      "lessons": ["E01", "E02", "E03", "E04", "E05"],
+      "tickets": ["T01"],
+      "storyPhase": "V1.0 接到第一单",
+      "pedagogicalGoal": "从真实业务混乱切入：暴露手工纸条与多人 Excel 覆盖冲突，建立实体-属性-联系直觉，完成 E-R 图向初始关系模式的转换，并明确逻辑设计与物理设计的职责边界。",
+      "prohibitions": [
+        "严禁在 E01–E05 提前塞入完整七表 SQL 建表脚本或物理约束代码。",
+        "严禁在未核对单号、顾客编号与批次前把纸单 5 箱与发货 3 箱的差额直接判定为漏发补发。",
+        "多批发货（分批出库与签收）仅作为七表范围之外的扩展讨论项，不强行并入核心关系模式。"
+      ],
+      "artifacts": [
+        "E01 桥头合作社接单纸条（5箱）与仓库发货登记（3箱）对照单",
+        "E02 老周三份“最终版”Excel 台账（基线版/仓库改数量版/合作社改地址版）",
+        "E03 两位同名“陈老师”实体识别与历史成交价归属草图",
+        "E04 E-R 图与初始关系模式（含主外键与联系基数）",
+        "E05 逻辑变更 vs 物理变更边界说明 + 三家签约合作社原始名单"
+      ],
+      "conceptualModel": {
+        "entities": [
+          {
+            "name": "Cooperative（合作社）",
+            "keyAttribute": "CoopID",
+            "attributes": ["CoopID", "CoopName", "County", "ContactPhone"]
+          },
+          {
+            "name": "Product（商品）",
+            "keyAttribute": "ProductID",
+            "attributes": ["ProductID", "ProductName", "CurrentPrice", "Stock", "CoopID"]
+          },
+          {
+            "name": "Customer（顾客）",
+            "keyAttribute": "CustomerID",
+            "attributes": ["CustomerID", "CustomerName", "Phone", "Address"]
+          },
+          {
+            "name": "Orders（订单）",
+            "keyAttribute": "OrderID",
+            "attributes": ["OrderID", "CustomerID", "OrderTime", "Status"]
+          }
+        ],
+        "relationships": [
+          {
+            "name": "供货",
+            "from": "Cooperative",
+            "to": "Product",
+            "cardinality": "1:N",
+            "note": "一家合作社可供应多款商品，初版约定每款商品归属一家签约合作社"
+          },
+          {
+            "name": "下单",
+            "from": "Customer",
+            "to": "Orders",
+            "cardinality": "1:N",
+            "note": "以 CustomerID 区分同名顾客（如两位陈老师）"
+          },
+          {
+            "name": "包含（转关系表 OrderItem）",
+            "from": "Orders",
+            "to": "Product",
+            "cardinality": "M:N",
+            "relationshipAttributes": ["Quantity", "UnitPrice"],
+            "note": "数量与下单瞬间成交单价属于订单-商品联系，不随商品现价变动"
+          }
+        ],
+        "outOfScopeExtension": {
+          "name": "Shipment / ShipmentItem（多批发货扩展）",
+          "reason": "仓库“本车已发完”无法证明一张 5 箱订单是否分两车发运；首期核心七表不纳入物流分批表，实务须另找仓库核对发运批次与签收单。"
+        }
+      },
+      "tables": [],
+      "transitionFromPrevious": "学期起点：以手工纸条与 Excel 文件导入问题意识。"
+    },
+    {
+      "stageId": "stage2",
+      "name": "Stage 2 · 关系代数与关系演算教学样本集",
+      "lessons": ["E06", "E07"],
+      "tickets": ["T02"],
+      "storyPhase": "V1.0 接到第一单",
+      "pedagogicalGoal": "用高度聚焦的三张小样本关系表推演选择、投影、连接、差集与外连接，构造“只有取消单”的测试反例以检验关系演算安全性与表达式等价性，为 E17 埋下方法论伏笔。",
+      "prohibitions": [
+        "严禁在 E06–E07 直接下结论称 C 社真实月报零成交——此时仅是理论构造反例，真实月报在 E17 核实。",
+        "严禁引入七表完整字段干扰手工集合推演。"
+      ],
+      "tables": [
+        {
+          "name": "Cooperative",
+          "chineseName": "签约合作社（教学样本）",
+          "columns": [
+            { "name": "CoopID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["PRIMARY KEY"] },
+            { "name": "CoopName", "sqlServerType": "NVARCHAR(30)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] },
+            { "name": "County", "sqlServerType": "NVARCHAR(20)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] }
+          ]
+        },
+        {
+          "name": "Product",
+          "chineseName": "商品（教学样本）",
+          "columns": [
+            { "name": "ProductID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["PRIMARY KEY"] },
+            { "name": "ProductName", "sqlServerType": "NVARCHAR(30)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] },
+            { "name": "CoopID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "REFERENCES Cooperative(CoopID)"] },
+            { "name": "OnSale", "sqlServerType": "BIT", "sqliteSandboxType": "INTEGER", "constraints": ["NOT NULL", "CHECK (OnSale IN (0, 1))"] },
+            { "name": "Price", "sqlServerType": "DECIMAL(10,2)", "sqliteSandboxType": "REAL", "constraints": ["NOT NULL", "CHECK (Price > 0)"] }
+          ]
+        },
+        {
+          "name": "SampleOrders",
+          "chineseName": "订单（含取消单教学样本）",
+          "columns": [
+            { "name": "OrderID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["PRIMARY KEY"] },
+            { "name": "CoopID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "REFERENCES Cooperative(CoopID)"] },
+            { "name": "Amount", "sqlServerType": "DECIMAL(10,2)", "sqliteSandboxType": "REAL", "constraints": ["NOT NULL", "CHECK (Amount > 0)"] },
+            { "name": "Status", "sqlServerType": "NVARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "CHECK (Status IN (N'已支付', N'已取消'))"] }
+          ]
+        }
+      ],
+      "keyExpressions": {
+        "onSaleInCounty": "π_{ProductID, ProductName}(σ_{County='洪江市' ∧ OnSale=1}(Cooperative ⋈ Product))",
+        "zeroPaidCoops": "π_{CoopID}(Cooperative) - π_{CoopID}(σ_{Status='已支付'}(SampleOrders))",
+        "neverOrderedCoops": "π_{CoopID}(Cooperative) - π_{CoopID}(SampleOrders)",
+        "equivalenceCounterexample": "当 COOP_C 仅存在一条 Status='已取消' 的订单时，zeroPaidCoops 返回 {COOP_C}，而 neverOrderedCoops 返回空集 ∅，证明两条筛选规则不等价。"
+      },
+      "transitionFromPrevious": "将 E05 盘出的三家签约合作社转化为可精确演算的关系实例。"
+    },
+    {
+      "stageId": "stage3",
+      "name": "Stage 3 · 三表试运行库（T04 完整性对照与从零建库）",
+      "lessons": ["E08", "E09", "E10"],
+      "tickets": ["T04", "T05"],
+      "storyPhase": "V2.0 试运行",
+      "pedagogicalGoal": "在最低认知负载下建立真实数据库操作：先识别 SQL Server 实例与目标库（E08），再用最小三表做控制变量约束对照（E09 CHECK 与 FK），最后在机房从空库独立建表、保留数据加列、交换脚本复跑并完成 OrderItem 个人迁移（E10）。",
+      "prohibitions": [
+        "严禁在 E08–E10 提前引入合作社、分类、结算日志等七表结构。",
+        "E09 每轮实验必须从全新干净副本开始，库存组与订单组仅改变唯一目标约束，不得带入上一轮脏数据。",
+        "E10 末尾 15 分钟的 OrderItem 迁移为个人独立副本练习，不覆写课堂三表基线。"
+      ],
+      "tables": [
+        {
+          "name": "Product",
+          "chineseName": "商品（试运行表）",
+          "columns": [
+            { "name": "ProductID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["PRIMARY KEY", "NOT NULL"] },
+            { "name": "ProductName", "sqlServerType": "NVARCHAR(50)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] },
+            { "name": "Stock", "sqlServerType": "INT", "sqliteSandboxType": "INTEGER", "constraints": ["NOT NULL", "CONSTRAINT CK_Product_Stock_NonNegative CHECK (Stock >= 0) [对照开关]"] },
+            { "name": "Origin", "sqlServerType": "NVARCHAR(20)", "sqliteSandboxType": "TEXT", "constraints": ["NULL", "E10 ALTER TABLE 新增列并回填 '黔阳'"] }
+          ]
+        },
+        {
+          "name": "Customer",
+          "chineseName": "客户（试运行表，对应正式版顾客）",
+          "columns": [
+            { "name": "CustomerID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["PRIMARY KEY", "NOT NULL"] }
+          ]
+        },
+        {
+          "name": "Orders",
+          "chineseName": "订单（试运行表）",
+          "columns": [
+            { "name": "OrderID", "sqlServerType": "INT", "sqliteSandboxType": "INTEGER", "constraints": ["PRIMARY KEY", "NOT NULL"] },
+            { "name": "CustomerID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "CONSTRAINT FK_Orders_Customer FOREIGN KEY REFERENCES Customer(CustomerID) [对照开关]"] }
+          ]
+        }
+      ],
+      "e10PersonalExtension": {
+        "name": "OrderItem（E10 末尾 15 分钟个人迁移表）",
+        "columns": [
+          { "name": "OrderID", "sqlServerType": "INT", "sqliteSandboxType": "INTEGER", "constraints": ["NOT NULL", "REFERENCES Orders(OrderID)"] },
+          { "name": "ProductID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "REFERENCES Product(ProductID)"] },
+          { "name": "Quantity", "sqlServerType": "INT", "sqliteSandboxType": "INTEGER", "constraints": ["NOT NULL", "CHECK (Quantity > 0)"] }
+        ],
+        "compositePrimaryKey": ["OrderID", "ProductID"],
+        "requiredTests": ["合法明细 (OrderID=1, ProductID='P1', Quantity=2)", "数量为零反例 (Quantity=0)", "不存在商品反例 (ProductID='P999')"]
+      },
+      "baselineRowCounts": {
+        "Product": 1,
+        "Customer": 2,
+        "Orders": 4
+      },
+      "ddlSqlServer": [
+        "CREATE TABLE dbo.Product (ProductID VARCHAR(10) NOT NULL PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, Stock INT NOT NULL CONSTRAINT CK_Product_Stock_NonNegative CHECK (Stock >= 0));",
+        "CREATE TABLE dbo.Customer (CustomerID VARCHAR(10) NOT NULL PRIMARY KEY);",
+        "CREATE TABLE dbo.Orders (OrderID INT NOT NULL PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL CONSTRAINT FK_Orders_Customer FOREIGN KEY REFERENCES dbo.Customer(CustomerID));",
+        "-- E10 保留原数据新增产地列：\nALTER TABLE dbo.Product ADD Origin NVARCHAR(20) NULL;\nUPDATE dbo.Product SET Origin = N'黔阳' WHERE ProductID = 'P1' AND Origin IS NULL;"
+      ],
+      "ddlSqliteSandbox": [
+        "PRAGMA foreign_keys = ON;",
+        "CREATE TABLE Product (ProductID TEXT PRIMARY KEY NOT NULL, ProductName TEXT NOT NULL, Stock INTEGER NOT NULL CONSTRAINT Stock_nonnegative CHECK (Stock >= 0)) STRICT;",
+        "CREATE TABLE Customer (CustomerID TEXT PRIMARY KEY NOT NULL) STRICT;",
+        "CREATE TABLE Orders (OrderID INTEGER PRIMARY KEY, CustomerID TEXT NOT NULL REFERENCES Customer(CustomerID)) STRICT;"
+      ],
+      "transitionFromPrevious": "从纸面关系运算进入首次真实建库建表，聚焦最核心的三表与两类约束（CHECK、FK）。"
+    },
+    {
+      "stageId": "stage4",
+      "name": "Stage 4 · 原始宽表异常复现 → E12 独立改价副本 → 规范化升级至完整七表",
+      "lessons": ["E11", "E12", "E13", "E14"],
+      "tickets": ["T03", "T05"],
+      "storyPhase": "V2.0 试运行",
+      "pedagogicalGoal": "通过历史宽表复现插入/更新/删除三大异常（E11），穿插独立改价副本完成 DML 范围控制训练（E12），再严格经候选码、1NF/2NF/3NF/BCNF 判定（E13）与无损连接/依赖保持检验（E14），正式定稿完整七表架构。",
+      "prohibitions": [
+        "E12 必须使用独立改价副本（db-e12.1），与 E11/E13/E14 规范化拆表主线解耦，复位不得清空班级进度。",
+        "E14 拆表回连严禁用商品现价 Product.Price 替代历史订单成交单价 OrderItem.UnitPrice。",
+        "多批发货仍保持为七表之外的扩展记录，不新增第八张核心业务表。"
+      ],
+      "e11RawWideTable": {
+        "name": "RawOrderSheet（原始宽表反例）",
+        "candidateKey": ["OrderID", "ProductID"],
+        "columns": [
+          "OrderID", "ProductID", "OrderTime", "CustomerID", "CustomerName", "CustomerPhone",
+          "ProductName", "CategoryID", "CategoryName", "CoopID", "CoopName", "CoopPhone",
+          "Quantity", "UnitPrice"
+        ],
+        "functionalDependencies": [
+          "(OrderID, ProductID) -> Quantity, UnitPrice",
+          "OrderID -> OrderTime, CustomerID, CustomerName, CustomerPhone",
+          "CustomerID -> CustomerName, CustomerPhone",
+          "ProductID -> ProductName, CategoryID, CategoryName, CoopID, CoopName, CoopPhone",
+          "CategoryID -> CategoryName",
+          "CoopID -> CoopName, CoopPhone"
+        ],
+        "anomalies": {
+          "updateAnomaly": "同一家合作社 COOP_A 出现在 8 行记录中，修改联系电话遗漏部分行后同时出现 3 个互相冲突的电话号码。",
+          "insertAnomaly": "新签约合作社 COOP_D 尚未上架商品或产生订单，因主键 (OrderID, ProductID) 不能为空而无法登记。",
+          "deleteAnomaly": "删除 COOP_C 的唯一测试订单行后，连带丢失 COOP_C 的名称与联系电话。"
+        }
+      },
+      "e12IsolatedPriceSandbox": {
+        "version": "db-e12.1",
+        "table": "Product(ProductID TEXT PK, ProductName TEXT NOT NULL, Price INTEGER NOT NULL CHECK (Price BETWEEN 0 AND 1000000000))",
+        "note": "仅含三款合成商品（P1 黔阳冰糖橙=2元、P2 湘西猕猴桃=3元、P3 炎陵黄桃=4元），专用于训练无 WHERE 误改价复现、复位、先 SELECT 后 UPDATE 与影响行数核对。"
+      },
+      "tables": [
+        {
+          "name": "Cooperative",
+          "chineseName": "合作社",
+          "columns": [
+            { "name": "CoopID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["PRIMARY KEY", "NOT NULL"] },
+            { "name": "CoopName", "sqlServerType": "NVARCHAR(40)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] },
+            { "name": "County", "sqlServerType": "NVARCHAR(20)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] },
+            { "name": "ContactPhone", "sqlServerType": "VARCHAR(15)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] }
+          ]
+        },
+        {
+          "name": "Category",
+          "chineseName": "商品分类",
+          "columns": [
+            { "name": "CategoryID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["PRIMARY KEY", "NOT NULL"] },
+            { "name": "CategoryName", "sqlServerType": "NVARCHAR(20)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "UNIQUE"] }
+          ]
+        },
+        {
+          "name": "Product",
+          "chineseName": "商品",
+          "columns": [
+            { "name": "ProductID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["PRIMARY KEY", "NOT NULL"] },
+            { "name": "ProductName", "sqlServerType": "NVARCHAR(50)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] },
+            { "name": "CoopID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "REFERENCES Cooperative(CoopID)"] },
+            { "name": "CategoryID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "REFERENCES Category(CategoryID)"] },
+            { "name": "Origin", "sqlServerType": "NVARCHAR(20)", "sqliteSandboxType": "TEXT", "constraints": ["NULL"] },
+            { "name": "Price", "sqlServerType": "DECIMAL(10,2)", "sqliteSandboxType": "REAL", "constraints": ["NOT NULL", "CHECK (Price > 0)"] },
+            { "name": "Stock", "sqlServerType": "INT", "sqliteSandboxType": "INTEGER", "constraints": ["NOT NULL", "CHECK (Stock >= 0)"] }
+          ]
+        },
+        {
+          "name": "Customer",
+          "chineseName": "顾客",
+          "columns": [
+            { "name": "CustomerID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["PRIMARY KEY", "NOT NULL"] },
+            { "name": "Name", "sqlServerType": "NVARCHAR(20)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] },
+            { "name": "Phone", "sqlServerType": "VARCHAR(15)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] },
+            { "name": "Address", "sqlServerType": "NVARCHAR(80)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] },
+            { "name": "City", "sqlServerType": "NVARCHAR(20)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] }
+          ]
+        },
+        {
+          "name": "Orders",
+          "chineseName": "订单",
+          "columns": [
+            { "name": "OrderID", "sqlServerType": "VARCHAR(20)", "sqliteSandboxType": "TEXT", "constraints": ["PRIMARY KEY", "NOT NULL"] },
+            { "name": "CustomerID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "REFERENCES Customer(CustomerID)"] },
+            { "name": "OrderTime", "sqlServerType": "DATETIME2(3)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] },
+            { "name": "Status", "sqlServerType": "NVARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "CHECK (Status IN (N'待支付', N'已支付', N'已发货', N'已完成', N'已取消', N'已退款'))"] }
+          ]
+        },
+        {
+          "name": "OrderItem",
+          "chineseName": "订单明细",
+          "columns": [
+            { "name": "OrderID", "sqlServerType": "VARCHAR(20)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "REFERENCES Orders(OrderID)"] },
+            { "name": "ProductID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "REFERENCES Product(ProductID)"] },
+            { "name": "Quantity", "sqlServerType": "INT", "sqliteSandboxType": "INTEGER", "constraints": ["NOT NULL", "CHECK (Quantity > 0)"] },
+            { "name": "UnitPrice", "sqlServerType": "DECIMAL(10,2)", "sqliteSandboxType": "REAL", "constraints": ["NOT NULL", "CHECK (UnitPrice > 0)"] }
+          ],
+          "compositePrimaryKey": ["OrderID", "ProductID"]
+        },
+        {
+          "name": "SettlementLog",
+          "chineseName": "结算日志",
+          "columns": [
+            { "name": "LogID", "sqlServerType": "INT IDENTITY(1,1)", "sqliteSandboxType": "INTEGER PRIMARY KEY AUTOINCREMENT", "constraints": ["PRIMARY KEY"] },
+            { "name": "OrderID", "sqlServerType": "VARCHAR(20)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "REFERENCES Orders(OrderID)"] },
+            { "name": "CoopID", "sqlServerType": "VARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "REFERENCES Cooperative(CoopID)"] },
+            { "name": "LogType", "sqlServerType": "NVARCHAR(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "DEFAULT N'成交'", "CHECK (LogType IN (N'成交', N'退款冲回'))"] },
+            { "name": "Amount", "sqlServerType": "DECIMAL(10,2)", "sqliteSandboxType": "REAL", "constraints": ["NOT NULL"] },
+            { "name": "LoggedAt", "sqlServerType": "DATETIME2(3)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] }
+          ],
+          "uniqueConstraints": [["OrderID", "CoopID", "LogType"]]
+        }
+      ],
+      "transitionFromPrevious": "由 E08–E10 三表试运行库和 E11 原始宽表经 1NF→2NF→3NF/BCNF 分解升级为完整七表；所有七张表均满足 3NF/BCNF，且无损连接、保持全部关键函数依赖。"
+    },
+    {
+      "stageId": "stage5",
+      "name": "Stage 5 · 七表业务查询、报表口径、视图索引、T-SQL 编程与并发控制",
+      "lessons": ["E15", "E16", "E17", "E18", "E19", "E20", "E21", "E22", "E23"],
+      "tickets": ["T05", "T06", "T07", "T08A", "T08B", "T09"],
+      "storyPhase": "V2.0 试运行 → V3.0 直播前夜",
+      "pedagogicalGoal": "围绕七表（以及 E17 支持直跳的两表只读月报子集）开展单表/多表查询与统计口径辨析、视图与索引调优、游标与集合对比、T-SQL 精度/批处理/函数、存储过程与触发器防双扣，以及双会话并发抢购与死锁实验。",
+      "prohibitions": [
+        "E17 月报零成交数据（2026-10）与 E23 直播期 C 社首笔有效订单（2026-12）属不同会计期间，严禁相互覆写。",
+        "E18 索引计划对比、E21 GO 批处理作用域、E22 存储过程/触发器、E23 真并发与 1205 死锁不得用 SQLite 沙盒冒充 SQL Server 实测。",
+        "E23 不强迫学生犯错：支持彩排提前发现（无正式受害者）与直播中发现（老周跟进两位顾客）双分支。"
+      ],
+      "tables": [
+        { "refStage": "stage4", "name": "Cooperative" },
+        { "refStage": "stage4", "name": "Category" },
+        { "refStage": "stage4", "name": "Product" },
+        { "refStage": "stage4", "name": "Customer" },
+        { "refStage": "stage4", "name": "Orders" },
+        { "refStage": "stage4", "name": "OrderItem" },
+        { "refStage": "stage4", "name": "SettlementLog" }
+      ],
+      "lessonSubsetsAndObjects": {
+        "E17_monthlySandbox": {
+          "version": "db-e17.1",
+          "tables": [
+            "Coop(ID TEXT PRIMARY KEY)",
+            "MonthOrders(OrderID INTEGER PRIMARY KEY, CoopID TEXT NOT NULL REFERENCES Coop(ID), OrderDate TEXT NOT NULL, Amount INTEGER NOT NULL, Status TEXT NOT NULL)"
+          ],
+          "purpose": "支持课堂沙盒与跳课直入的只读两表投影，语义等价于七表中 Cooperative 与按社聚合的当月订单视图。"
+        },
+        "E18_viewsAndIndexes": [
+          "vw_CoopMonthlySales（聚合只读视图：演示不可直接 UPDATE 限制）",
+          "vw_ProductCatalog（单表脱敏/投影视图：带 WITH CHECK OPTION 演示可更新条件）",
+          "IX_Orders_Status_OrderTime（非聚集复合索引，用于状态+时间段查询计划对比）",
+          "IX_OrderItem_ProductID（非聚集外键列索引，用于按商品反查明细）"
+        ],
+        "E19_cursorVsSet": "使用游标逐社遍历跨社订单明细并汇总应结/应退金额，再与单条 GROUP BY 集合查询逐行对账。",
+        "E20_E21_tsqlObjects": [
+          "fn_CalcRefundStatus(@PaidAmount DECIMAL(10,2), @RefundAmount DECIMAL(10,2)) 标量函数",
+          "tvf_CoopPeriodSummary(@StartDate DATE, @EndDate DATE) 内联表值函数"
+        ],
+        "E22_procsAndTriggers": [
+          "usp_PlaceOrder（负责原子校验库存并唯一执行一次库存扣减，含 @ResultCode OUTPUT）",
+          "trg_OrderItem_AuditSettlement（AFTER INSERT 触发器，按集合聚合 inserted 写入结算日志，严禁再次扣减 Product.Stock）"
+        ],
+        "E23_concurrencyObjects": [
+          "单条件原子扣减：UPDATE dbo.Product SET Stock = Stock - 1 WHERE ProductID = 'P1' AND Stock >= 1; 配合 @@ROWCOUNT = 1 判定唯一成功订单",
+          "死锁独立实验：会话 A 先锁 P1 再请求 P2，会话 B 先锁 P2 再请求 P1，观察 SQL Server 错误 1205 并以固定按 ProductID 升序加锁消除死锁"
+        ]
+      },
+      "transitionFromPrevious": "完整复用 Stage 4 定稿七表，随课次按需增加视图、索引、函数、存储过程与触发器对象。"
+    },
+    {
+      "stageId": "stage6",
+      "name": "Stage 6 · E24 特别约定：XiangNong_Lab 四表学生手册版本",
+      "lessons": ["E24"],
+      "tickets": ["T10"],
+      "storyPhase": "V4.0 把系统交给下一位",
+      "pedagogicalGoal": "严格对齐教师 2026-12-15 确认的 14 页图文学生操作手册，在精简清晰的四表 XiangNong_Lab 上完整实操 FULL 恢复模式、完整/差异/日志备份链、NORECOVERY 分步还原、STOPAT 时间点恢复误改价事故、四库对比校验，以及教师端最小权限脱敏视图与 229 越权验证。",
+      "prohibitions": [
+        "【硬红线】绝不擅自将 E24 改回七表版本！原七表 E24 脚本仅作历史参考归档于 work/antigravity/ag06/evidence/20261215-七表脚本备份/。",
+        "【硬红线】严禁连接、修改、覆盖或删除本机 5 个受保护数据库（XiangNong_Lab、XiangNong_Lab_Full、XiangNong_Lab_Diff、XiangNong_Lab_Time、XN24_01）。",
+        "学生独立实验包严格排除 08-教师权限管理演示.sql 与 99-教师专用清理.sql。"
+      ],
+      "databaseNameConvention": {
+        "manualDefaultDb": "XiangNong_Lab",
+        "restoreCopyDbs": ["XiangNong_Lab_Full", "XiangNong_Lab_Diff", "XiangNong_Lab_Time"],
+        "extendedPropertyMarker": {
+          "name": "E24FourTables",
+          "value": "StudentLab_v1"
+        },
+        "recoveryModel": "FULL"
+      },
+      "tables": [
+        {
+          "name": "dbo.Product",
+          "chineseName": "商品（E24 四表手册版）",
+          "columns": [
+            { "name": "ProductID", "sqlServerType": "varchar(10)", "sqliteSandboxType": "TEXT", "constraints": ["PRIMARY KEY"] },
+            { "name": "ProductName", "sqlServerType": "nvarchar(50)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] },
+            { "name": "Price", "sqlServerType": "decimal(10,2)", "sqliteSandboxType": "REAL", "constraints": ["NOT NULL"] },
+            { "name": "Stock", "sqlServerType": "int", "sqliteSandboxType": "INTEGER", "constraints": ["NOT NULL", "CHECK (Stock >= 0)"] }
+          ]
+        },
+        {
+          "name": "dbo.Customer",
+          "chineseName": "顾客（E24 四表手册版）",
+          "columns": [
+            { "name": "CustomerID", "sqlServerType": "varchar(10)", "sqliteSandboxType": "TEXT", "constraints": ["PRIMARY KEY"] },
+            { "name": "Name", "sqlServerType": "nvarchar(20)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] },
+            { "name": "Phone", "sqlServerType": "varchar(11)", "sqliteSandboxType": "TEXT", "constraints": ["NULL"] },
+            { "name": "City", "sqlServerType": "nvarchar(50)", "sqliteSandboxType": "TEXT", "constraints": ["NULL"] }
+          ]
+        },
+        {
+          "name": "dbo.Orders",
+          "chineseName": "订单（E24 四表手册版）",
+          "columns": [
+            { "name": "OrderID", "sqlServerType": "varchar(20)", "sqliteSandboxType": "TEXT", "constraints": ["PRIMARY KEY"] },
+            { "name": "CustomerID", "sqlServerType": "varchar(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "REFERENCES dbo.Customer(CustomerID)"] },
+            { "name": "OrderTime", "sqlServerType": "datetime", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] },
+            { "name": "Status", "sqlServerType": "nvarchar(20)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL"] }
+          ]
+        },
+        {
+          "name": "dbo.OrderItem",
+          "chineseName": "订单明细（E24 四表手册版）",
+          "columns": [
+            { "name": "OrderID", "sqlServerType": "varchar(20)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "REFERENCES dbo.Orders(OrderID)"] },
+            { "name": "ProductID", "sqlServerType": "varchar(10)", "sqliteSandboxType": "TEXT", "constraints": ["NOT NULL", "REFERENCES dbo.Product(ProductID)"] },
+            { "name": "Quantity", "sqlServerType": "int", "sqliteSandboxType": "INTEGER", "constraints": ["NOT NULL", "CHECK (Quantity > 0)"] },
+            { "name": "UnitPrice", "sqlServerType": "decimal(10,2)", "sqliteSandboxType": "REAL", "constraints": ["NOT NULL"] }
+          ],
+          "compositePrimaryKey": ["OrderID", "ProductID"]
+        }
+      ],
+      "securityDemoObjects": {
+        "scriptRef": "../../../../public/e24/lab/08-教师权限管理演示.sql",
+        "view": "dbo.vw_DeliveryLookup（仅暴露 O24051 的订单号、状态、城市与 LEFT(Phone,3)+'****'+RIGHT(Phone,4) 脱敏电话）",
+        "principals": [
+          { "name": "kefu_role", "type": "DATABASE ROLE", "grant": "SELECT ON dbo.vw_DeliveryLookup（演示完毕后 REVOKE）" },
+          { "name": "xn_kefu", "type": "USER WITHOUT LOGIN", "role": "kefu_role", "expectedErrorOnBaseTables": 229 },
+          { "name": "xn_audit", "type": "USER WITHOUT LOGIN", "role": "db_datareader", "expectedErrorOnDelete": 229 }
+        ],
+        "sessionSafety": "每次 EXECUTE AS USER 后必须同连接 REVERT，并校验 USER_NAME() 恢复原身份且 @@TRANCOUNT = 0。"
+      },
+      "transitionFromPrevious": "按教师 2026-12-15 最新教学安排，E24 备份还原与安全管理实操采用四表 XiangNong_Lab 手册版，使学生将注意力 100% 集中在备份链、NORECOVERY、STOPAT 与最小权限上；合作社/分类/结算日志的业务口径由 Stage 5 文档衔接，交接清单同时说明物流分批需另向仓库核实。"
+    }
+  ],
+  "schemaBridges": {
+    "stage3_to_stage4": {
+      "summary": "从三表试运行库（E08–E10）规范化升级至七表（E14）",
+      "tableMapping": [
+        { "stage3": "Product(ProductID, ProductName, Stock, Origin)", "stage4": "Product(ProductID, ProductName, CoopID, CategoryID, Origin, Price, Stock) + Cooperative + Category", "rule": "按 3NF 分离合作社与分类属性，并补齐正式标价 Price" },
+        { "stage3": "Customer(CustomerID)", "stage4": "Customer(CustomerID, Name, Phone, Address, City)", "rule": "保留主码 CustomerID，扩展业务联系信息（均使用合成脱敏样例）" },
+        { "stage3": "Orders(OrderID INT, CustomerID)", "stage4": "Orders(OrderID VARCHAR(20), CustomerID, OrderTime, Status) + OrderItem(OrderID, ProductID, Quantity, UnitPrice) + SettlementLog", "rule": "拆分订单头与订单明细，显式冻结历史成交单价 UnitPrice，新增分社结算日志" }
+      ],
+      "historicalDataRule": "三表缺失的历史订单单价必须来自核定的合成原单，严禁用当前 Product.Price 倒推。"
+    },
+    "stage5_to_stage6": {
+      "summary": "从完整七表（E15–E23）衔接 E24 四表手册版 XiangNong_Lab",
+      "decisionReason": "遵循教师“先按 14 页图文学生操作手册上好备份还原与权限课”的最新要求，降低 DDL 与数据维护噪音，确保 90 分钟机房实操一次跑通。",
+      "tableMapping": [
+        { "stage5SevenTables": "Product(ProductID, ProductName, CoopID, CategoryID, Origin, Price, Stock)", "stage6E24FourTables": "dbo.Product(ProductID, ProductName, Price, Stock)", "diff": "省略外键 CoopID、CategoryID 与 Origin 列，保留核心价格与库存检查约束" },
+        { "stage5SevenTables": "Customer(CustomerID, Name, Phone, Address, City)", "stage6E24FourTables": "dbo.Customer(CustomerID, Name, Phone, City)", "diff": "省略 Address 列，Phone 与 City 设为可空以匹配手册脚本" },
+        { "stage5SevenTables": "Orders(OrderID, CustomerID, OrderTime datetime2(3), Status)", "stage6E24FourTables": "dbo.Orders(OrderID, CustomerID, OrderTime datetime, Status)", "diff": "OrderTime 由 datetime2(3) 对齐为手册的 datetime，订单编号系列采用 O24048–O24052" },
+        { "stage5SevenTables": "OrderItem(OrderID, ProductID, Quantity, UnitPrice)", "stage6E24FourTables": "dbo.OrderItem(OrderID, ProductID, Quantity, UnitPrice)", "diff": "结构完全一致（注：归档七表备份中曾写作 Qty，本规范统一说明映射关系）" },
+        { "stage5SevenTables": "Cooperative / Category / SettlementLog", "stage6E24FourTables": "（本课实验库折叠省略）", "diff": "不在 XiangNong_Lab 中建表；合作社归属与分社对账规则由值班手册与 Stage 5 文档承接，不破坏全学期七表认知。" }
+      ],
+      "doNotRevertRule": "未经教师重新书面授权，任何课程包、脚本、预览器或 QA 不得把 E24 的 XiangNong_Lab 改回七表。"
+    }
+  },
+  "lessonMatrix": [
+    {
+      "lessonId": "E01",
+      "session": 1,
+      "title": "入职与工具准备",
+      "ticket": "T01",
+      "knowledgePoints": ["K001", "K002"],
+      "stageId": "stage1",
+      "databaseMode": "纸质单据与环境识别（无建表）",
+      "activeTables": [],
+      "datasetKey": "stage1_e01_e05.e01_paper_slips",
+      "verificationScope": ["教学模拟", "尚待机房验证"],
+      "sandboxRunnable": false,
+      "keyNumbers": { "coopRecordedBoxes": 5, "warehouseShippedBoxes": 3, "apparentGap": 2 },
+      "antiPatternIds": []
+    },
+    {
+      "lessonId": "E02",
+      "session": 2,
+      "title": "数据管理与数据库系统",
+      "ticket": "T01",
+      "knowledgePoints": ["K003", "K004", "K005", "K006", "K007", "K008", "K009"],
+      "stageId": "stage1",
+      "databaseMode": "三份冲突 Excel 台账对照",
+      "activeTables": [],
+      "datasetKey": "stage1_e01_e05.e02_excel_conflicts",
+      "verificationScope": ["教学模拟"],
+      "sandboxRunnable": false,
+      "keyNumbers": { "excelVersions": 3, "lostUpdates": 1, "homonymCustomers": 2 },
+      "antiPatternIds": ["AP-12"]
+    },
+    {
+      "lessonId": "E03",
+      "session": 3,
+      "title": "数据模型、实体与联系",
+      "ticket": "T01",
+      "knowledgePoints": ["K010", "K011", "K012", "K013", "K014", "K015", "K016", "K017", "K018", "K019", "K020", "K021", "K022", "K023", "K024"],
+      "stageId": "stage1",
+      "databaseMode": "概念实体与属性归属草图",
+      "activeTables": ["Customer(概念)", "Product(概念)", "Orders(概念)", "OrderItem(概念)"],
+      "datasetKey": "stage1_e01_e05.e03_e04_entities_and_mixed_order",
+      "verificationScope": ["教学模拟"],
+      "sandboxRunnable": false,
+      "keyNumbers": { "chenTeachers": 2, "oldUnitPrice": 55, "newCurrentPrice": 59 },
+      "antiPatternIds": ["AP-01"]
+    },
+    {
+      "lessonId": "E04",
+      "session": 4,
+      "title": "实验一 · E-R 图转关系模型",
+      "ticket": "T01",
+      "knowledgePoints": ["K171"],
+      "stageId": "stage1",
+      "databaseMode": "E-R 图与初始关系模式（机房绘图）",
+      "activeTables": ["Cooperative(模式)", "Product(模式)", "Customer(模式)", "Orders(模式)", "OrderItem(模式)"],
+      "datasetKey": "stage1_e01_e05.e03_e04_entities_and_mixed_order",
+      "verificationScope": ["静态语法核对", "教学模拟"],
+      "sandboxRunnable": false,
+      "keyNumbers": { "mixedOrderItems": 2, "shipmentExtensionBatches": 2 },
+      "antiPatternIds": ["AP-01", "AP-02"]
+    },
+    {
+      "lessonId": "E05",
+      "session": 5,
+      "title": "逻辑设计与物理设计",
+      "ticket": "T01",
+      "knowledgePoints": ["K025"],
+      "stageId": "stage1",
+      "databaseMode": "逻辑/物理变更边界 + 签约名单伏笔",
+      "activeTables": ["Cooperative(签约清单)"],
+      "datasetKey": "stage1_e01_e05.e05_signed_coops_vs_legacy_report",
+      "verificationScope": ["教学模拟"],
+      "sandboxRunnable": false,
+      "keyNumbers": { "signedCoops": 3, "legacyReportCoops": 2 },
+      "antiPatternIds": ["AP-08"]
+    },
+    {
+      "lessonId": "E06",
+      "session": 6,
+      "title": "关系代数基本与组合运算",
+      "ticket": "T02",
+      "knowledgePoints": ["K026", "K027", "K028", "K029", "K030", "K031", "K032", "K033", "K034", "K035"],
+      "stageId": "stage2",
+      "databaseMode": "三表关系代数教学样本集",
+      "activeTables": ["Cooperative", "Product", "SampleOrders"],
+      "datasetKey": "stage2_e06_e07",
+      "verificationScope": ["沙盒实算", "教学模拟"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "signedCoops": 3, "paidCoops": 2, "zeroPaidCoops": 1 },
+      "antiPatternIds": ["AP-05"]
+    },
+    {
+      "lessonId": "E07",
+      "session": 7,
+      "title": "关系演算、安全性与等价性",
+      "ticket": "T02",
+      "knowledgePoints": ["K036", "K037", "K038", "K039"],
+      "stageId": "stage2",
+      "databaseMode": "三表关系演算与取消单反例集",
+      "activeTables": ["Cooperative", "Product", "SampleOrders"],
+      "datasetKey": "stage2_e06_e07",
+      "verificationScope": ["沙盒实算", "教学模拟"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "neverOrderedCount": 0, "noPaidOrderCount": 1 },
+      "antiPatternIds": ["AP-03", "AP-05"]
+    },
+    {
+      "lessonId": "E08",
+      "session": 8,
+      "title": "SQL Server 概述",
+      "ticket": "T04",
+      "knowledgePoints": ["K060", "K061", "K062", "K063", "K064", "K065", "K066", "K067"],
+      "stageId": "stage3",
+      "databaseMode": "SSMS 实例/库/架构环境核对",
+      "activeTables": [],
+      "datasetKey": "stage3_e08_e10.e08_env_checklist",
+      "verificationScope": ["静态语法核对", "尚待机房验证"],
+      "sandboxRunnable": false,
+      "keyNumbers": { "systemDatabases": 4 },
+      "antiPatternIds": ["AP-13"]
+    },
+    {
+      "lessonId": "E09",
+      "session": 9,
+      "title": "建库、建表、完整性与数据操作",
+      "ticket": "T04、T05",
+      "knowledgePoints": ["K068", "K069", "K070", "K071", "K072", "K073", "K074", "K075", "K076", "K077", "K078", "K079", "K080", "K157", "K158", "K159", "K160", "K161", "K162"],
+      "stageId": "stage3",
+      "databaseMode": "三表试运行对照副本（db-e09.1）",
+      "activeTables": ["Product", "Customer", "Orders"],
+      "datasetKey": "stage3_e08_e10.e09_e10_three_table_pilot",
+      "verificationScope": ["沙盒实算", "教学模拟", "尚待机房验证"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "p1InitialStock": 5, "stockCases": [-5, 0, 8], "initialOrders": 4, "customerCases": ["C999", "C1"] },
+      "antiPatternIds": ["AP-01", "AP-02"]
+    },
+    {
+      "lessonId": "E10",
+      "session": 10,
+      "title": "实验二 · 创建和管理数据库与表",
+      "ticket": "T04",
+      "knowledgePoints": ["K172"],
+      "stageId": "stage3",
+      "databaseMode": "从空库建三表 + ALTER TABLE 补产地 + OrderItem 个人迁移",
+      "activeTables": ["Product", "Customer", "Orders", "OrderItem(个人迁移)"],
+      "datasetKey": "stage3_e08_e10.e09_e10_three_table_pilot",
+      "verificationScope": ["沙盒实算", "尚待机房验证"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "productRows": 1, "customerRows": 2, "orderRows": 4, "p1Stock": 5 },
+      "antiPatternIds": ["AP-01", "AP-02"]
+    },
+    {
+      "lessonId": "E11",
+      "session": 11,
+      "title": "设计异常与函数依赖",
+      "ticket": "T03",
+      "knowledgePoints": ["K040", "K041", "K042", "K043", "K044", "K045", "K046", "K047", "K048", "K049", "K050", "K051"],
+      "stageId": "stage4",
+      "databaseMode": "原始宽表 RawOrderSheet 异常复现",
+      "activeTables": ["RawOrderSheet"],
+      "datasetKey": "stage4_e11_e14.e11_raw_wide_table",
+      "verificationScope": ["沙盒实算", "教学模拟"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "coopARepeatedRows": 8, "conflictingPhones": 3 },
+      "antiPatternIds": ["AP-01"]
+    },
+    {
+      "lessonId": "E12",
+      "session": 12,
+      "title": "实验三 · 表的数据操作",
+      "ticket": "T05",
+      "knowledgePoints": ["K173", "K078", "K079", "K080"],
+      "stageId": "stage4",
+      "databaseMode": "独立改价副本（db-e12.1，三款商品）",
+      "activeTables": ["Product(独立副本)"],
+      "datasetKey": "stage4_e11_e14.e12_isolated_price_sandbox",
+      "verificationScope": ["沙盒实算", "尚待机房验证"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "initialPrices": [2, 3, 4], "mistakePrices": [1, 1, 1], "fixedPrices": [1, 3, 4], "mistakeAffected": 3, "fixedAffected": 1 },
+      "antiPatternIds": ["AP-04"]
+    },
+    {
+      "lessonId": "E13",
+      "session": 13,
+      "title": "范式与候选码",
+      "ticket": "T03",
+      "knowledgePoints": ["K052", "K053", "K054", "K055", "K056"],
+      "stageId": "stage4",
+      "databaseMode": "宽表候选码与 1NF→2NF→3NF/BCNF 拆分对比",
+      "activeTables": ["RawOrderSheet", "规范化中间表"],
+      "datasetKey": "stage4_e11_e14.e13_e14_seven_table_normalization",
+      "verificationScope": ["静态语法核对", "教学模拟"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "coreTablesAfter3NF": 7 },
+      "antiPatternIds": ["AP-01"]
+    },
+    {
+      "lessonId": "E14",
+      "session": 14,
+      "title": "模式分解",
+      "ticket": "T03",
+      "knowledgePoints": ["K057", "K058", "K059"],
+      "stageId": "stage4",
+      "databaseMode": "完整七表定稿与无损回连验证",
+      "activeTables": ["Cooperative", "Category", "Product", "Customer", "Orders", "OrderItem", "SettlementLog"],
+      "datasetKey": "stage4_e11_e14.e13_e14_seven_table_normalization",
+      "verificationScope": ["沙盒实算", "尚待机房验证"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "coreTableCount": 7, "rejoinedRowMatch": true },
+      "antiPatternIds": ["AP-01", "AP-05"]
+    },
+    {
+      "lessonId": "E15",
+      "session": 15,
+      "title": "简单查询、连接、子查询与统计",
+      "ticket": "T05、T06",
+      "knowledgePoints": ["K081", "K082", "K083", "K084", "K085", "K086", "K087", "K088", "K089", "K090", "K091", "K092", "K093", "K094", "K095", "K096", "K097", "K098", "K099"],
+      "stageId": "stage5",
+      "databaseMode": "七表查询与口径预演",
+      "activeTables": ["Cooperative", "Product", "Orders", "OrderItem"],
+      "datasetKey": "stage5_e15_e23.e15_e17_monthly_report",
+      "verificationScope": ["沙盒实算", "尚待机房验证"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "paidCoops": 2, "allSignedCoops": 3, "totalPaidAmount": 300 },
+      "antiPatternIds": ["AP-03", "AP-05", "AP-06"]
+    },
+    {
+      "lessonId": "E16",
+      "session": 16,
+      "title": "实验四 · 简单查询",
+      "ticket": "T05",
+      "knowledgePoints": ["K174"],
+      "stageId": "stage5",
+      "databaseMode": "七表单表筛选/排序/分组（WHERE vs HAVING）",
+      "activeTables": ["Orders", "OrderItem"],
+      "datasetKey": "stage5_e15_e23.e15_e17_monthly_report",
+      "verificationScope": ["沙盒实算", "尚待机房验证"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "paidOrdersCount": 2, "canceledOrdersCount": 1 },
+      "antiPatternIds": ["AP-03", "AP-06"]
+    },
+    {
+      "lessonId": "E17",
+      "session": 17,
+      "title": "实验五 · 高级查询",
+      "ticket": "T06",
+      "knowledgePoints": ["K175"],
+      "reviewKnowledgePoints": ["K089", "K090"],
+      "stageId": "stage5",
+      "databaseMode": "七表月报/只读两表子集（db-e17.1）",
+      "activeTables": ["Coop", "MonthOrders"],
+      "datasetKey": "stage5_e15_e23.e15_e17_monthly_report",
+      "verificationScope": ["沙盒实算", "尚待机房验证"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "coopA": 100, "coopB": 200, "coopC": 0, "total": 300, "soldAvg": 150, "allSignedAvg": 100, "zeroCoopCount": 1 },
+      "antiPatternIds": ["AP-03", "AP-05", "AP-06"]
+    },
+    {
+      "lessonId": "E18",
+      "session": 18,
+      "title": "视图与索引",
+      "ticket": "T07",
+      "knowledgePoints": ["K100", "K101", "K102", "K103", "K104", "K105", "K106"],
+      "stageId": "stage5",
+      "databaseMode": "七表 + 运营视图 + 聚集/非聚集索引",
+      "activeTables": ["Cooperative", "Product", "Orders", "OrderItem", "vw_CoopMonthlySales"],
+      "datasetKey": "stage5_e15_e23.e18_views_and_indexes",
+      "verificationScope": ["静态语法核对", "沙盒实算", "教学模拟", "尚待机房验证"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "viewResultRows": 3 },
+      "antiPatternIds": ["AP-07", "AP-08"]
+    },
+    {
+      "lessonId": "E19",
+      "session": 19,
+      "title": "游标",
+      "ticket": "T07",
+      "knowledgePoints": ["K107", "K108"],
+      "stageId": "stage5",
+      "databaseMode": "七表跨社订单与退货游标/集合对账",
+      "activeTables": ["Cooperative", "Product", "Orders", "OrderItem", "SettlementLog"],
+      "datasetKey": "stage5_e15_e23.e19_cross_coop_refund",
+      "verificationScope": ["静态语法核对", "沙盒实算", "尚待机房验证"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "grossTotal": 157, "refundCoopB": 39, "netCoopA": 118, "netCoopB": 0, "netTotal": 118 },
+      "antiPatternIds": ["AP-09"]
+    },
+    {
+      "lessonId": "E20",
+      "session": 20,
+      "title": "T-SQL 基础、数据类型与表达式",
+      "ticket": "T08A",
+      "knowledgePoints": ["K109", "K110", "K111", "K112", "K113", "K114", "K115", "K116", "K117", "K118"],
+      "stageId": "stage5",
+      "databaseMode": "七表结算试算（T-SQL 数值与表达式）",
+      "activeTables": ["OrderItem", "SettlementLog"],
+      "datasetKey": "stage5_e15_e23.e20_tsql_precision_and_rounding",
+      "verificationScope": ["静态语法核对", "沙盒实算", "尚待机房验证"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "couponTotal": 10.0, "shares": 3, "eachShareRounded": 3.33, "sumRounded": 9.99, "pennyRemainder": 0.01, "intDiv60By100": 0 },
+      "antiPatternIds": ["AP-10"]
+    },
+    {
+      "lessonId": "E21",
+      "session": 21,
+      "title": "批处理、控制流与函数",
+      "ticket": "T08A",
+      "knowledgePoints": ["K119", "K120", "K121", "K122", "K123", "K124", "K125", "K126", "K127", "K128", "K129"],
+      "stageId": "stage5",
+      "databaseMode": "T-SQL GO 批处理、CASE 退款边界与函数",
+      "activeTables": ["Orders", "OrderItem", "SettlementLog"],
+      "datasetKey": "stage5_e15_e23.e21_batch_go_and_refund_branches",
+      "verificationScope": ["静态语法核对", "教学模拟", "尚待机房验证"],
+      "sandboxRunnable": false,
+      "keyNumbers": { "paidAmount": 100.0, "boundaryCases": [0.0, 30.0, 100.0, 100.01] },
+      "antiPatternIds": ["AP-10"]
+    },
+    {
+      "lessonId": "E22",
+      "session": 22,
+      "title": "存储过程与触发器",
+      "ticket": "T08B",
+      "knowledgePoints": ["K130", "K131", "K132", "K133", "K134", "K135", "K136", "K137", "K138"],
+      "stageId": "stage5",
+      "databaseMode": "七表 + usp_PlaceOrder + trg_OrderItem_AuditSettlement",
+      "activeTables": ["Product", "Orders", "OrderItem", "SettlementLog"],
+      "datasetKey": "stage5_e15_e23.e22_proc_trigger_multi_row",
+      "verificationScope": ["静态语法核对", "沙盒实算", "尚待机房验证"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "p1Init": 40, "p2Init": 60, "buyP1": 2, "buyP2": 3, "expectedAfter": [38, 57], "doubleDeductBug": [36, 54] },
+      "antiPatternIds": ["AP-11"]
+    },
+    {
+      "lessonId": "E23",
+      "session": 23,
+      "title": "事务与并发控制",
+      "ticket": "T09",
+      "knowledgePoints": ["K139", "K140", "K141", "K142", "K143"],
+      "stageId": "stage5",
+      "databaseMode": "七表并发抢购副本（最后一箱）+ 死锁独立双会话",
+      "activeTables": ["Cooperative", "Product", "Customer", "Orders", "OrderItem", "SettlementLog"],
+      "datasetKey": "stage5_e15_e23.e23_last_box_concurrency",
+      "verificationScope": ["静态语法核对", "沙盒实算", "教学模拟", "尚待机房验证"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "coopCFirstLiveOrderAmount": 88, "lastBoxInitStock": 1, "concurrentBuyers": 2, "expectedSuccessOrders": 1, "expectedFinalStock": 0 },
+      "antiPatternIds": ["AP-12"]
+    },
+    {
+      "lessonId": "E24",
+      "session": 24,
+      "title": "数据库维护与安全管理",
+      "ticket": "T10",
+      "knowledgePoints": ["K144", "K145", "K146", "K147", "K148", "K149", "K150", "K151", "K152", "K153", "K154", "K155", "K156", "K163", "K164", "K165", "K166", "K167", "K168", "K169", "K170"],
+      "stageId": "stage6",
+      "databaseMode": "XiangNong_Lab 四表学生手册版本（严禁改回七表）",
+      "activeTables": ["dbo.Product", "dbo.Customer", "dbo.Orders", "dbo.OrderItem", "dbo.vw_DeliveryLookup(教师演示)"],
+      "datasetKey": "stage6_e24_xiangnong_lab",
+      "verificationScope": ["静态语法核对", "沙盒实算", "教学模拟", "SQL Server正式实测", "尚待机房验证"],
+      "sandboxRunnable": true,
+      "keyNumbers": { "fullSnapshot": [3, 4, 155], "diffSnapshot": [4, 6, 152], "timeSnapshot": [5, 8, 148], "lisiAmount": 206, "wangwuAmount": 185, "bugPriceAll": 1.0 },
+      "antiPatternIds": ["AP-04", "AP-07", "AP-13"]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "episodeId": "E08",
+  "events": [
+    {
+      "eventId": "EVT_E08_WRONG_DATABASE_CHECK",
+      "title": "双窗口同名库连错实例排查与四项环境身份核对",
+      "storyline": "growth",
+      "firstAppearsIn": "E08",
+      "prerequisiteEvents": [],
+      "triggerCondition": "全班完成五组脱敏双窗口连接快照排错，准确区分不同实例、误落 master、跨架构与课堂沙盒边界",
+      "involvedRoles": [
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "两位实习生统一连接至约定实例与用户练习库，终于看见同一张 dbo.Product 商品表，避免后续把试运行业务表误建入系统库或不同实例。",
+      "knowledgeIds": [
+        "K060",
+        "K061",
+        "K062",
+        "K063",
+        "K064",
+        "K065",
+        "K066",
+        "K067"
+      ],
+      "followUpEpisodes": [
+        "E09",
+        "E10",
+        "E18"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E08 完成了双窗口连错库排查（区分实例、系统库、架构与沙盒边界），已建立动手前核对四项连接信息的习惯。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当教学班跳过 E01–E07 直接从第二幕 E08 开讲时启用",
+        "injectedContext": "直接展示 V2.0 试运行启动卡片：老周已约定周五商品页演示，陆工下发两组名称相近的连接快照，立即从“陈一航建好表、唐悦刷新一片空白”切入。",
+        "suppressJokesOrCallbacks": [
+          "E07 押一杯咖啡赌约的具体输赢",
+          "E01 拉错公司门与 E02 三份 Excel 最终版未在本班经历的桥段"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E08_MASTER_GUARD_HANDBOOK",
+      "title": "《动手前四步环境核对清单》正式写入研发一组值班手册",
+      "storyline": "career",
+      "firstAppearsIn": "E08",
+      "prerequisiteEvents": [
+        "EVT_E08_WRONG_DATABASE_CHECK"
+      ],
+      "triggerCondition": "学生提交零密码、零敏感信息的脱敏连接核对记录并完成值班手册动手前核对插页",
+      "involvedRoles": [
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "研发一组值班手册新增可交接的环境防呆清单（辨工具→看实例→核库名→明架构，远离 master/model/msdb/tempdb 与 sa），为 E09/E10 建库建表及 E24 独立接班夯实起点。",
+      "knowledgeIds": [
+        "K063",
+        "K065",
+        "K066"
+      ],
+      "followUpEpisodes": [
+        "E09",
+        "E10",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班已在值班手册补充《动手前四步环境核对清单》与脱敏守则，并顺利在对齐后的练习库看见同一张商品表。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当教学班未上过 E05 抽屉休假单剧情直接进入 E08 时启用",
+        "injectedContext": "说明值班手册是研发一组供同事接班复用的操作指南，本课负责为手册补上动手前环境核对这一基础章节。",
+        "suppressJokesOrCallbacks": [
+          "E05 陆工抽屉里改过日期的休假单具体细节"
+        ]
+      }
+    }
+  ]
+}

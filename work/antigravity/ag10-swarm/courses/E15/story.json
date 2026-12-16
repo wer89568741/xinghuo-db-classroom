@@ -1,0 +1,229 @@
+{
+  "episodeId": "E15",
+  "storyTitle": "老周又来要数据了",
+  "storylines": [
+    "value",
+    "career"
+  ],
+  "pacingArchetype": "双口径需求拆解型",
+  "opening": {
+    "page1": {
+      "title": "老周又来要数据了",
+      "episodeBadge": "E15 · 跨工单 T05/T06 · 第三幕开篇",
+      "sceneSummary": "七表结构刚定稿试运行，老周就拿着两封加急邮件冲进研发一组：运营想知道“已成交合作社平均卖了多少”，县助农办想知道“全部签约合作社的销售情况”。老周打算省事，算一个社均数同时回两封信。许岚接过邮件，用红笔在县里来信的“全部”二字下重重画了一道圈。",
+      "hookQuestion": "运营和县里，能共用同一个平均数吗？从已支付订单表出发查起，没卖出货的合作社到底会变成 0，还是直接从报表里消失？",
+      "visualRef": "../../../../../public/e24/assets/handoff.jpg",
+      "speakers": [
+        "zhou",
+        "xu",
+        "tang",
+        "chen"
+      ],
+      "animationBeats": [
+        "老周挂着亮橙色工牌举着手机快步走入办公室，把运营和县里两封需求邮件并排投到大屏",
+        "许岚轻敲宝蓝文件夹，红笔精准圈出县里来信中的“全部签约合作社”",
+        "镜头切入三社签约名单与 2026-10 订单数据：A 社 100 元、B 社 200 元，第三家山南社的格子空着还是藏着什么？"
+      ]
+    },
+    "page2": {
+      "title": "今日跨工单 T05/T06 · 单表统计到多表连接与子查询",
+      "coreBusinessProblem": "以湘农鲜达七表 2026-10 试运行样本（COOP_A 已支付 100 元、COOP_B 已支付 200 元、COOP_C 仅取消单 60 元）为实操库，系统贯通单表筛选分组（K081–K088）与多表连接、子查询、集合及快照（K089–K099），厘清 150 元与 100 元两套分母口径。",
+      "objectiveBullets": [
+        "掌握 SELECT/别名计算列/WHERE/DISTINCT/ORDER BY 及 NULL 三值逻辑，分清 WHERE 与 HAVING 执行顺序（K081–K088）",
+        "对比 INNER/LEFT/RIGHT/SELF JOIN，识破 LEFT JOIN 加 WHERE 过滤右表导致退化吞掉零成交社的陷阱（K089–K092）",
+        "运用 IN/EXISTS/标量/相关子查询、UNION 合并全名单，并静态核对 SQL Server 专属 TOP (n) 与 SELECT INTO（K093–K099）"
+      ],
+      "keyKPoints": [
+        "K081",
+        "K083",
+        "K088",
+        "K089",
+        "K090",
+        "K094",
+        "K098",
+        "K099"
+      ],
+      "previewArtifacts": [
+        "运营部与县助农办两封需求原件",
+        "七表 2026-10 试运行数据快照（3社/4品/3单）",
+        "WHERE vs HAVING 与 LEFT JOIN 退化对照实验室",
+        "双口径统计说明回信模板"
+      ],
+      "readyCta": "打开两封来信，开始口径拆解"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E15_01",
+      "title": "第一幕：两封来信撞出“一数两用”陷阱",
+      "sceneType": "comic_portrait",
+      "location": "研发一组办公区",
+      "sevenStepStage": "business_problem",
+      "summary": "老周把运营邮件与县助农办邮件同时发来，希望上午给出一个统一的合作社月均销售额。许岚圈出“全部”二字提醒两位新人：运营看的是成交效率，县里看的是助农覆盖面，先查订单状态，再定统计对象与分母。",
+      "cast": [
+        "zhou",
+        "xu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E15_01_01",
+          "visual": "老周头像弹出两封并排邮件；许岚在右侧高光圈出“全部签约合作社”",
+          "action": "老周说两边都要“社均销售额”，算一个数发出去最省事；许岚反问“咱们一共签了几家合作社，县里想看的是已经卖出去的，还是还没卖出去的？”",
+          "teacherStopHere": true,
+          "classQuestion": "同样问“平均销售额”，运营和县里各自真正关心哪一群合作社？"
+        },
+        {
+          "beatId": "BEAT_E15_01_02",
+          "visual": "切入主角电脑查询窗口，展示 Orders 与 OrderItem 的 2026-10 基础数据",
+          "action": "两位新人打开练习库，用 SELECT、计算列 Quantity*UnitPrice、DISTINCT 与 ORDER BY 摸清当月 3 笔订单明细。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E15_02",
+      "title": "第二幕：预测投票——零成交社隐身与 NULL 陷阱",
+      "sceneType": "virtual_pc",
+      "location": "主机查询工作台 · 单表统计视图",
+      "sevenStepStage": "prediction",
+      "summary": "在运行分组查询前定格预测：第一，从已支付订单出发统计，零成交合作社会不会变成 0 出现在结果里？第二，对含 NULL 备注的订单写 WHERE Remark = NULL 能否查出记录？随后实操验证 WHERE 与 HAVING 的执行顺序差异。",
+      "cast": [
+        "chen",
+        "tang",
+        "lu"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E15_02_01",
+          "visual": "屏幕定格预测卡，右侧列出 O1501(100元)、O1502(120+80=200元，Remark=NULL)、O1503(已取消60元)",
+          "action": "引导全班在运行前先写预测，重点对比 WHERE Remark = NULL（0行）与 IS NULL（1行），以及 COUNT(*)=3 与 COUNT(Remark)=2。",
+          "teacherStopHere": true,
+          "classQuestion": "O1502 有两行明细（120元和80元）。如果我想筛出整月合计满 150 元的合作社，把条件写在 WHERE 里会出什么事？"
+        },
+        {
+          "beatId": "BEAT_E15_02_02",
+          "visual": "并排对照 WHERE LineAmount >= 100（COOP_B 变成 120） vs HAVING SUM(LineAmount) >= 150（COOP_B 完整 200）",
+          "action": "实操证明 WHERE 先筛单行会误砍 80 元明细，HAVING 在 GROUP BY 汇总后再筛组才保证账目准确；同时确认单表统计只出现了 COOP_A=100 与 COOP_B=200（社均 150）。",
+          "teacherStopHere": false
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E15_PROACTIVE_DENOMINATOR",
+          "label": "学生提前识破两份需求分母不同且指出单表必漏零成交社",
+          "condition": "投票阶段学生准确预判单表从已支付订单查起必然漏掉 COOP_C，且指出 Remark 判空须用 IS NULL",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "许岚与陆工当场认可全班的口径直觉，不要求走弯路，直接把“内连接 150 元”和“左连接错放 WHERE 退化”当作对照验证实验，要求学生用不同连接与子查询写出两套严谨数字证据。",
+          "reconvergeTo": "ACT_E15_03"
+        },
+        {
+          "branchId": "BR_E15_SINGLE_NUM_TEST",
+          "label": "部分同学认为可以直接用 150 元一并回复或用 = NULL 判空",
+          "condition": "课堂存在用单表结果或 = NULL 尝试的同学",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "在沙盒实际执行 WHERE Remark = NULL 返回 0 行、单表汇总仅返回 2 家合作社，对照 3 家签约清单直观暴露缺口，自然转入多表连接攻防。",
+          "reconvergeTo": "ACT_E15_03"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E15_03",
+      "title": "第三幕：连接攻防——INNER、LEFT 退化反例、RIGHT 与 SELF JOIN",
+      "sceneType": "split_comparison",
+      "location": "主机查询工作台 · 多表连接对照视图",
+      "sevenStepStage": "counterexample",
+      "summary": "从合作社全集 Cooperative 出发做多表连接，依次对比 INNER JOIN（2行，150元）、反例 LEFT JOIN + WHERE o.Status='已支付'（退化只剩2行！）、正确 LEFT/RIGHT JOIN + COALESCE 补零（3行：100/200/0，均100元），并用 Product 自连接示范同分类商品价差比对。",
+      "cast": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E15_03_01",
+          "visual": "左侧显示 LEFT JOIN + WHERE o.Status='已支付'（仅 2 行，COOP_C 消失）；右侧显示条件移入 ON/子查询（3 行：100/200/0）",
+          "action": "陆工演示为何把右表状态过滤留在 WHERE 会把左外连接补出的 NULL 行直接滤掉，使其退化为内连接；移入 ON 或先聚合已支付订单后再左连接并用 COALESCE 补零，成功找回 COOP_C = 0。",
+          "teacherStopHere": true,
+          "classQuestion": "COOP_C 右表拼出来的状态列是 NULL，执行 WHERE o.Status = '已支付' 时，NULL = '已支付' 的真值是什么？"
+        },
+        {
+          "beatId": "BEAT_E15_03_02",
+          "visual": "切换 RIGHT JOIN 等价写法与 Product 自连接（p1.Price > p2.Price）输出 6 对同分类高价商品组合",
+          "action": "补齐 RIGHT JOIN 与 SELF JOIN 用法，说明自连接如何通过双表别名在同一张表中做两两比对。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E15_04",
+      "title": "第四幕：子查询、UNION 全名单与 T-SQL 方言边界",
+      "sceneType": "virtual_pc",
+      "location": "主机查询工作台 · 子查询与集合视图",
+      "sevenStepStage": "root_cause",
+      "summary": "用四种不同子查询路径交叉验算双口径：IN 与 NOT IN 遇 NULL 陷阱、NOT EXISTS 安全找回 COOP_C、标量比较子查询定位超均额订单 O1502、相关子查询逐社汇总，再以 UNION 合并完整三社通报清单，并静态核对 SQL Server 专属 TOP (n) 与 SELECT INTO。",
+      "cast": [
+        "lu",
+        "tang",
+        "chen"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E15_04_01",
+          "visual": "并排展示 NOT IN (含 NULL 集合 → 0 行) vs NOT EXISTS (准确返回 COOP_C)",
+          "action": "揭示三值逻辑在 NOT IN 中的连锁反应，确立“查缺失集合优先用 NOT EXISTS 或正确 LEFT JOIN”的工程规范。",
+          "teacherStopHere": true,
+          "classQuestion": "为什么子查询里只要混进一个 NULL，NOT IN 整条查询就会一条记录都查不出来？"
+        },
+        {
+          "beatId": "BEAT_E15_04_02",
+          "visual": "展示 UNION 合并清单（COOP_A 有成交 / COOP_B 有成交 / COOP_C 待回访）与 SQL Server TOP (2) / SELECT INTO 静态核对卡",
+          "action": "完成标量与相关子查询演练，并明确区分离线 SQLite 沙盒实算与 SQL Server 专属语法（TOP / SELECT INTO 标为静态语法核对、尚待机房验证）。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E15_05",
+      "title": "第五幕：双口径说明定稿与“漂亮的 150 元月报”伏笔",
+      "sceneType": "comic_portrait",
+      "location": "研发一组办公区",
+      "sevenStepStage": "business_explanation",
+      "summary": "学生给老周写清两套口径与分母（150 元 vs 100 元 + 零成交名单），许岚肯定思路并追问“单一平均数不能证明谁没卖出去”。尾声唐悦先按运营需求整理出一张排版精美、社均 150 元的月报草稿，为 E16 临发前被陈一航提醒及 E17 深入查清 C 社取消单埋下伏笔。",
+      "cast": [
+        "xu",
+        "zhou",
+        "tang",
+        "chen"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E15_05_01",
+          "visual": "许岚对照两栏数据点头，蓝文件夹下压着“运营 150 元（分母=2）｜县里 100 元（分母=3）+ 待核名单”",
+          "action": "许岚点评：两个平均数都能算出来，但只有把分母、未成交对象和适用场景写清楚，数字才算帮到了业务。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E15_05_02",
+          "visual": "唐悦在 B 桌导出了一版排版清爽的运营月报草稿，标题醒目标着“社均 150 元”",
+          "action": "唐悦先把运营要的单表月报草稿排版好，打算下节课机房实验（E16）把单表分组明细逐行复核无误再正式发出——屏幕角落的三社签约名单正安静地等着下一次对照。",
+          "teacherStopHere": false
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "从陈一航视角出发：先动手在查询窗口试跑单表与连接，遇到 NULL 与退化坑时快速试错修正，末尾看到邻座唐悦排好运营版 150 元月报，记下明天一起核对三社名单。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "从唐悦视角出发：先细拆运营与县里两封来信的文字口径，用子查询与外连接核清 150 元与 100 元两种分母，末尾先按运营需求整理出排版漂亮的 150 元月报草稿，为 E16 伏笔衔接。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

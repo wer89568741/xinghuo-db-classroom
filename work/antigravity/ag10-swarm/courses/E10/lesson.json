@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E10",
+  "lessonNo": 10,
+  "week": 5,
+  "title": "实验二 · 创建和管理数据库与表",
+  "storyTitle": "从零开始的建库生活",
+  "subtitle": "把试运行三表做成同伴换台空库也能跑通、同库再跑也不坏的可交接脚本",
+  "tickets": [
+    "T04"
+  ],
+  "stageId": "stage3",
+  "act": 2,
+  "room": "机房",
+  "calendarFormat": "实验",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K172"
+  ],
+  "reviewKnowledgePoints": [
+    "K071",
+    "K074",
+    "K076",
+    "K157",
+    "K158",
+    "K160"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E08",
+      "E09"
+    ],
+    "knowledge": [
+      "K071",
+      "K074",
+      "K076",
+      "K157",
+      "K158",
+      "K160"
+    ],
+    "skipEntryNotice": "若跳过 E08–E09 直接进入 E10，开场直接提供试运行三表业务需求（P1 黔阳冰糖橙 5 箱、客户 C1/C2、订单 1–4）与 E09 约束结论摘要，不预设本班经历过 E08 连错库或 E09 签字插曲。"
+  },
+  "roles": [
+    "lu",
+    "su",
+    "tang",
+    "chen",
+    "xu"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "机房独立建库与同伴互换复跑实验型",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "Personal_Stage3_Trial",
+    "schemaStage": "stage3",
+    "verificationLabels": [
+      "[沙盒实时计算]",
+      "[教学模拟与预设推演]",
+      "[SQL Server 真实执行(待实机接入)]"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "试运行三表（商品 Product、客户 Customer、订单 Orders）的业务规则与 CHECK/FK 约束已在纸面确认，今日需在机房空库从零写出同伴可复跑、同库可重跑的建表脚本，并独立完成订单明细表迁移。",
+    "injectedArtifacts": [
+      "试运行三表需求规格（商品 P1 黔阳冰糖橙 5 箱、客户 C1/C2、订单 1–4）",
+      "第 10 次课练习库只读核对脚本（00-机房环境与空库核对.sql）",
+      "E10 异库首跑与同库复跑记录单"
+    ],
+    "defaultPriorState": {
+      "schemaStage": "stage3",
+      "productRows": 1,
+      "customerRows": 2,
+      "orderRows": 4,
+      "p1InitialStock": 5,
+      "p1OriginAfterAlter": "黔阳"
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "episodeId": "E14",
+    "stageId": "stage4",
+    "ticketId": "T03",
+    "datasetName": "湘农鲜达 · E14 完整七表定稿、无损回连与反例验证数据集",
+    "verificationLabel": "沙盒实算",
+    "privacyDeclaration": "全部合作社、商品、顾客与订单数据均为脱敏教学合成样本，手机号使用 00000000001–00000000003，座机使用 0745-0000001–0000003，不含任何真实个人隐私或真实业务订单。"
+  },
+  "sevenTables": {
+    "Cooperative": [
+      {
+        "CoopID": "COOP_A",
+        "CoopName": "桥头合作社",
+        "County": "黔阳县",
+        "ContactPhone": "0745-0000001"
+      },
+      {
+        "CoopID": "COOP_B",
+        "CoopName": "青溪合作社",
+        "County": "麻阳县",
+        "ContactPhone": "0745-0000002"
+      },
+      {
+        "CoopID": "COOP_C",
+        "CoopName": "山南合作社",
+        "County": "通道县",
+        "ContactPhone": "0745-0000003"
+      }
+    ],
+    "Category": [
+      {
+        "CategoryID": "FR",
+        "CategoryName": "鲜果"
+      },
+      {
+        "CategoryID": "TE",
+        "CategoryName": "茶叶"
+      },
+      {
+        "CategoryID": "ME",
+        "CategoryName": "生鲜肉品"
+      }
+    ],
+    "Product": [
+      {
+        "ProductID": "P1",
+        "ProductName": "黔阳冰糖橙",
+        "CoopID": "COOP_A",
+        "CategoryID": "FR",
+        "Origin": "黔阳",
+        "Price": 59,
+        "Stock": 40
+      },
+      {
+        "ProductID": "P2",
+        "ProductName": "湘西猕猴桃",
+        "CoopID": "COOP_B",
+        "CategoryID": "FR",
+        "Origin": "麻阳",
+        "Price": 39,
+        "Stock": 60
+      },
+      {
+        "ProductID": "P3",
+        "ProductName": "安化黑茶",
+        "CoopID": "COOP_C",
+        "CategoryID": "TE",
+        "Origin": "通道",
+        "Price": 88,
+        "Stock": 20
+      },
+      {
+        "ProductID": "P4",
+        "ProductName": "宁乡花猪肉",
+        "CoopID": "COOP_B",
+        "CategoryID": "ME",
+        "Origin": "麻阳",
+        "Price": 68,
+        "Stock": 35
+      }
+    ],
+    "Customer": [
+      {
+        "CustomerID": "C1",
+        "Name": "陈明远",
+        "Phone": "00000000001",
+        "Address": "麓山路 18 号",
+        "City": "长沙市"
+      },
+      {
+        "CustomerID": "C2",
+        "Name": "陈志强",
+        "Phone": "00000000002",
+        "Address": "芙蓉路 28 号",
+        "City": "株洲市"
+      },
+      {
+        "CustomerID": "C3",
+        "Name": "李梅",
+        "Phone": "00000000003",
+        "Address": "样例路 3 号",
+        "City": "湘潭市"
+      }
+    ],
+    "Orders": [
+      {
+        "OrderID": "O1401",
+        "CustomerID": "C1",
+        "OrderTime": "2026-10-08 10:00:00",
+        "Status": "已支付"
+      },
+      {
+        "OrderID": "O1402",
+        "CustomerID": "C2",
+        "OrderTime": "2026-10-09 11:30:00",
+        "Status": "已支付"
+      }
+    ],
+    "OrderItem": [
+      {
+        "OrderID": "O1401",
+        "ProductID": "P1",
+        "Quantity": 2,
+        "UnitPrice": 55
+      },
+      {
+        "OrderID": "O1401",
+        "ProductID": "P2",
+        "Quantity": 1,
+        "UnitPrice": 39
+      },
+      {
+        "OrderID": "O1402",
+        "ProductID": "P3",
+        "Quantity": 1,
+        "UnitPrice": 88
+      }
+    ],
+    "SettlementLog": [
+      {
+        "LogID": 1,
+        "OrderID": "O1401",
+        "CoopID": "COOP_A",
+        "LogType": "成交",
+        "Amount": 110,
+        "LoggedAt": "2026-10-08 10:00:00"
+      },
+      {
+        "LogID": 2,
+        "OrderID": "O1401",
+        "CoopID": "COOP_B",
+        "LogType": "成交",
+        "Amount": 39,
+        "LoggedAt": "2026-10-08 10:00:00"
+      },
+      {
+        "LogID": 3,
+        "OrderID": "O1402",
+        "CoopID": "COOP_C",
+        "LogType": "成交",
+        "Amount": 88,
+        "LoggedAt": "2026-10-09 11:30:00"
+      }
+    ]
+  },
+  "lossyDecompositionSample": {
+    "description": "K057 有损连接经典反例：按非码公共属性 CategoryName 拆表后自然连接生成 2 条虚假跨社元组",
+    "originalRows": [
+      {
+        "OrderID": "O1401",
+        "CoopID": "COOP_A",
+        "CategoryName": "鲜果"
+      },
+      {
+        "OrderID": "O1402",
+        "CoopID": "COOP_B",
+        "CategoryName": "鲜果"
+      }
+    ],
+    "r1Cols": [
+      "OrderID",
+      "CategoryName"
+    ],
+    "r2Cols": [
+      "CoopID",
+      "CategoryName"
+    ],
+    "expectedJoinedRows": 4,
+    "expectedSpuriousCount": 2
+  },
+  "dependencyLossSample": {
+    "description": "K058 保持函数依赖反例：ShipRule(County, CoopID, WarehouseCode) 满足 CoopID->County 与 (County, WarehouseCode)->CoopID；硬拆为 BCNF (CoopID, County) 与 (CoopID, WarehouseCode) 后虽无损却丢失 (County, WarehouseCode)->CoopID。",
+    "attributes": [
+      "County",
+      "CoopID",
+      "WarehouseCode"
+    ],
+    "fds": [
+      {
+        "lhs": [
+          "CoopID"
+        ],
+        "rhs": [
+          "County"
+        ]
+      },
+      {
+        "lhs": [
+          "County",
+          "WarehouseCode"
+        ],
+        "rhs": [
+          "CoopID"
+        ]
+      }
+    ],
+    "bcnfSplit": [
+      [
+        "CoopID",
+        "County"
+      ],
+      [
+        "CoopID",
+        "WarehouseCode"
+      ]
+    ],
+    "lostFd": "(County, WarehouseCode) -> CoopID"
+  },
+  "expectedBenchmarks": {
+    "o1401ItemCount": 2,
+    "o1401HistoricalTotal": 149,
+    "o1401WrongCurrentPriceTotal": 157,
+    "o1401PriceDrift": 8,
+    "o1401SettlementSum": 149,
+    "o1402HistoricalTotal": 88,
+    "allOrdersTotal": 237,
+    "rejoinedTotalRows": 3
+  }
+}

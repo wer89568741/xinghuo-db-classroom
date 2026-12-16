@@ -1,0 +1,477 @@
+{
+  "startedAt": "2026-12-15T16:29:19.192Z",
+  "checks": [
+    {
+      "status": "PASS",
+      "name": "开场动画画布正常渲染无黑块",
+      "detail": "canvas 尺寸正常"
+    },
+    {
+      "status": "PASS",
+      "name": "办公室无冗余模式药丸",
+      "detail": "冗余元素数=0"
+    },
+    {
+      "status": "PASS",
+      "name": "陈一航过肩推镜平滑进入 Win11 桌面",
+      "detail": "S.seen.camera=true"
+    },
+    {
+      "status": "PASS",
+      "name": "星火邮箱收件箱计数正确（无 2 封信却显示 0）",
+      "detail": "列表=2, 侧栏=\"收件箱 2\""
+    },
+    {
+      "status": "PASS",
+      "name": "邮箱开场预测明确选中态并持久化",
+      "detail": "S.prediction=只能回到昨晚"
+    },
+    {
+      "status": "PASS",
+      "name": "开场预测唐悦分支回应自然且不提前剧透答案",
+      "detail": "唐悦：“我也倾向这么想——备份就像昨晚拍的照片。先不公布答案，可要是今天的新单真丢了合作社肯定不答应，咱们一会儿实验看看有没有办法追回来。”"
+    },
+    {
+      "status": "PASS",
+      "name": "SSMS 状态栏无 “master 离线” 误导",
+      "detail": "就绪\n数据库: master\n|\n教学模拟环境"
+    },
+    {
+      "status": "PASS",
+      "name": "SSMS 无冗余“离线课堂”字样",
+      "detail": "出现次数=0"
+    },
+    {
+      "status": "PASS",
+      "name": "SSMS 标识精简无 9 处重复“教学模拟”",
+      "detail": "当前界面出现次数=2"
+    },
+    {
+      "status": "PASS",
+      "name": "模拟备份路径无 V 盘双反斜杠",
+      "detail": "V:\\星火实训\\SQL Server\\Backup\\"
+    },
+    {
+      "status": "PASS",
+      "name": "完整备份回执简洁、无“模拟校/验”断行且 DOM 无双反斜杠",
+      "detail": "数据库“XiangNong_Lab”的完整备份已完成。 备份文件：V:\\星火实训\\SQL Server\\Backup\\XiangNong_Lab.bak 完成时间：2026-12-16 00:29:34.679 ｜ 文件大小：3.25 MB"
+    },
+    {
+      "status": "PASS",
+      "name": "备份回执不剧透课堂答案",
+      "detail": "未含剧透文案"
+    },
+    {
+      "status": "PASS",
+      "name": "第 2 幕：00 → 建库 → 01 建四表 → 完整备份完成",
+      "detail": "root=XiangNong_Lab"
+    },
+    {
+      "status": "PASS",
+      "name": "事件驱动：完整备份完成后小林自动发来李四订单 O24051",
+      "detail": "kefu 频道收到 O24051"
+    },
+    {
+      "status": "PASS",
+      "name": "此电脑正常展示 2 份备份文件且地址栏无双反斜杠",
+      "detail": "地址=V:\\星火实训\\SQL Server\\Backup\\, 文件数=2"
+    },
+    {
+      "status": "PASS",
+      "name": "还原文件页无双反斜杠 (XiangNong_Lab_Full)",
+      "detail": "V:\\星火实训\\SQL Server\\Data\\XiangNong_Lab_Full.mdf"
+    },
+    {
+      "status": "PASS",
+      "name": "事件驱动：_Full 还原/03 对比后小林质疑缺李四订单",
+      "detail": "kefu 质疑 3 单/缺李四"
+    },
+    {
+      "status": "PASS",
+      "name": "还原文件页无双反斜杠 (XiangNong_Lab_Diff)",
+      "detail": "V:\\星火实训\\SQL Server\\Data\\XiangNong_Lab_Diff.mdf"
+    },
+    {
+      "status": "PASS",
+      "name": "还原文件页无双反斜杠 (XiangNong_Lab_Diff)",
+      "detail": "V:\\星火实训\\SQL Server\\Data\\XiangNong_Lab_Diff.mdf"
+    },
+    {
+      "status": "PASS",
+      "name": "事件驱动：_Diff 还原/04 对比后小林确认 206 元",
+      "detail": "kefu 确认 206 元"
+    },
+    {
+      "status": "PASS",
+      "name": "第 5 幕：日志1 + 05 王五订单取得正常恢复时间",
+      "detail": "safeTime=2026-12-16 00:29:52"
+    },
+    {
+      "status": "PASS",
+      "name": "Esc 控场菜单无 A/B/C 裸字母标签",
+      "detail": "[\"独立教学模拟\"]"
+    },
+    {
+      "status": "PASS",
+      "name": "Esc 控场菜单含自动剧情开关与未满足条件列表",
+      "detail": "三项齐备"
+    },
+    {
+      "status": "PASS",
+      "name": "Esc 自动剧情开关可正常切换",
+      "detail": "false → true"
+    },
+    {
+      "status": "PASS",
+      "name": "触发一元误改价演练后保留 05 王五订单结果窗口",
+      "detail": "kept05=true"
+    },
+    {
+      "status": "PASS",
+      "name": "一元误改价演练触发成功且无大红框压迫感",
+      "detail": "incident=true"
+    },
+    {
+      "status": "PASS",
+      "name": "06 结果区 Price=1 异常单价醒目高亮",
+      "detail": "高亮元素数=4"
+    },
+    {
+      "status": "PASS",
+      "name": "一元误改价工作群收到同事自然反馈",
+      "detail": "客 客服小林 11:05 等一下！！！ 客 客服小林 11:06 商城里的东西怎么全变成一块钱了？客服这边消息一下涌进来十几条！ 唐悦 正在输入…"
+    },
+    {
+      "status": "PASS",
+      "name": "一元事故群聊不提前剧透“时间点恢复/STOPAT”",
+      "detail": "无剧透词"
+    },
+    {
+      "status": "PASS",
+      "name": "群聊无“本地对白/离线打开”开发调试字样",
+      "detail": "界面干净"
+    },
+    {
+      "status": "PASS",
+      "name": "F7 安静模式开启与恢复正常",
+      "detail": "quiet true → false"
+    },
+    {
+      "status": "PASS",
+      "name": "F8 完全暂停定格与恢复正常",
+      "detail": "inert/paused true → false"
+    },
+    {
+      "status": "PASS",
+      "name": "时间线刻度无重叠",
+      "detail": "刻度数=0, 重叠=0"
+    },
+    {
+      "status": "PASS",
+      "name": "还原文件页无双反斜杠 (XiangNong_Lab_Time)",
+      "detail": "V:\\星火实训\\SQL Server\\Data\\XiangNong_Lab_Time.mdf"
+    },
+    {
+      "status": "PASS",
+      "name": "07 四库对比：SSMS 水平分隔线可拖动扩大结果区",
+      "detail": "高度 424px → 510px"
+    },
+    {
+      "status": "PASS",
+      "name": "结果栏无重复前缀“目标库：目标库”",
+      "detail": " 结果 消息 目标库：XiangNong_Lab 共 5 个结果表 恢复默认"
+    },
+    {
+      "status": "PASS",
+      "name": "长路径浮层 .ssms-cell-tooltip 无粘滞残留",
+      "detail": "stuck=false"
+    },
+    {
+      "status": "PASS",
+      "name": "07 四库对比展示核心基准数据（155/152/148/185）",
+      "detail": "四库核心口径齐全"
+    },
+    {
+      "status": "PASS",
+      "name": "08 权限第 6 步展示同连接 REVERT 与回收核验表",
+      "detail": "perm-revert-box 已渲染"
+    },
+    {
+      "status": "PASS",
+      "name": "08 权限六步预测演示完整走完（0/229/229/0/229/229）",
+      "detail": "已揭晓 6 / 6 步"
+    },
+    {
+      "status": "PASS",
+      "name": "整页刷新续课不重复触发已完成事件或重复发消息",
+      "detail": "before={\"step\":8,\"groupLen\":2,\"kefuLen\":7,\"eventLogLen\":14}, after={\"step\":8,\"groupLen\":2,\"kefuLen\":7,\"eventLogLen\":14}"
+    },
+    {
+      "status": "PASS",
+      "name": "交接表单采用多行 textarea 或满宽单列输入，避免大屏截断",
+      "detail": "字段数=5, textarea=0, 最小宽=986px"
+    },
+    {
+      "status": "PASS",
+      "name": "交接表单展示“预测回顾与实证对比卡”",
+      "detail": "预测回顾与实证对比卡 教学模拟推演 课前全班判断：只能回到昨晚 恢复副本 本轮实证指标 验证结论 _Full（仅完整备份） 3 单 / 4 明细 / 库存 155 只回到昨晚基线，"
+    },
+    {
+      "status": "PASS",
+      "name": "陆工电话自动切换办公室傍晚 dusk 光线",
+      "detail": "data-office-mood=\"dusk\""
+    },
+    {
+      "status": "PASS",
+      "name": "陆工电话诚实标注模拟/演练环境",
+      "detail": "拨给陆工 · 通话中 教学模拟 · 全流程推演完成（实机待复核） 陆工 “数据库怎么了？” 重听 下一句 跳过"
+    },
+    {
+      "status": "PASS",
+      "name": "终幕默认选中《湘农鲜达项目交付文档》且无大留白",
+      "detail": "选中=\"湘农鲜达项目交付文档\", 正文长度=384"
+    },
+    {
+      "status": "PASS",
+      "name": "终幕头部无冗余模式药丸",
+      "detail": "干净"
+    },
+    {
+      "status": "PASS",
+      "name": "玻璃门离场卡片无冗余模式药丸",
+      "detail": "干净"
+    },
+    {
+      "status": "PASS",
+      "name": "切换主角唐悦开新一轮完全隔离旧证据",
+      "detail": "{\"hero\":\"tang\",\"bookCount\":0,\"signed\":null}"
+    },
+    {
+      "status": "PASS",
+      "name": "唐悦过肩推镜平滑进入 Win11 桌面",
+      "detail": "双主角过肩实测通过"
+    },
+    {
+      "status": "PASS",
+      "name": "分辨率 2560×1440 视觉检查（无横向溢出/按钮无裁切/发送按钮无遮挡）",
+      "detail": "overflow=0px, runBtn=true, imSend=true, toastCover=false"
+    },
+    {
+      "status": "PASS",
+      "name": "分辨率 1920×1080 视觉检查（无横向溢出/按钮无裁切/发送按钮无遮挡）",
+      "detail": "overflow=0px, runBtn=true, imSend=true, toastCover=false"
+    },
+    {
+      "status": "PASS",
+      "name": "分辨率 1366×768 视觉检查（无横向溢出/按钮无裁切/发送按钮无遮挡）",
+      "detail": "overflow=0px, runBtn=true, imSend=true, toastCover=false"
+    },
+    {
+      "status": "PASS",
+      "name": "分辨率 1280×720 视觉检查（无横向溢出/按钮无裁切/发送按钮无遮挡）",
+      "detail": "overflow=0px, runBtn=true, imSend=true, toastCover=false"
+    },
+    {
+      "status": "PASS",
+      "name": "分辨率 1024×768 视觉检查（无横向溢出/按钮无裁切/发送按钮无遮挡）",
+      "detail": "overflow=0px, runBtn=true, imSend=true, toastCover=false"
+    },
+    {
+      "status": "PASS",
+      "name": "断网/离线运行零 console.error",
+      "detail": "errors=0"
+    },
+    {
+      "status": "PASS",
+      "name": "断网/离线运行零 pageerror",
+      "detail": "errors=0"
+    },
+    {
+      "status": "PASS",
+      "name": "断网/离线运行零外部网络请求",
+      "detail": "ext=0"
+    },
+    {
+      "status": "PASS",
+      "name": "全流程零破图",
+      "detail": "broken=0"
+    }
+  ],
+  "failures": [],
+  "screenshots": [
+    {
+      "filename": "01-opening.png",
+      "note": "开场封面（验证无黑块）"
+    },
+    {
+      "filename": "02-office-chen.png",
+      "note": "办公室首屏（验证无冗余药丸）"
+    },
+    {
+      "filename": "03-shoulder-chen.png",
+      "note": "陈一航过肩推镜中段"
+    },
+    {
+      "filename": "04-desktop-mail.png",
+      "note": "星火邮箱开场预测选中态与唐悦分支回应"
+    },
+    {
+      "filename": "05-ssms-main.png",
+      "note": "SSMS 主界面（验证净化标识与布局）"
+    },
+    {
+      "filename": "06-backup-receipt.png",
+      "note": "完整备份简洁回执"
+    },
+    {
+      "filename": "07-this-pc.png",
+      "note": "此电脑查看完整+差异备份文件"
+    },
+    {
+      "filename": "18-esc-menu.png",
+      "note": "Esc 游戏式控场菜单"
+    },
+    {
+      "filename": "09-incident-06-price1.png",
+      "note": "06 一元误改价结果（验证 Price=1 高亮且无大红框）"
+    },
+    {
+      "filename": "08-incident-group.png",
+      "note": "一元误改价工作群自然反馈"
+    },
+    {
+      "filename": "10-timeline.png",
+      "note": "时间线还原对话框（验证刻度不重叠）"
+    },
+    {
+      "filename": "11-compare4-expanded.png",
+      "note": "07 四库对比结果区放大查看"
+    },
+    {
+      "filename": "12-perm-stepper-6steps.png",
+      "note": "08 权限六步预测演示（第6步+REVERT核验）"
+    },
+    {
+      "filename": "13-handoff-form.png",
+      "note": "交接表单（textarea + 预测回顾对比卡）"
+    },
+    {
+      "filename": "14-phone-lu-dusk.png",
+      "note": "陆工傍晚电话（dusk 光线与诚实模拟对白）"
+    },
+    {
+      "filename": "15-end-delivery.png",
+      "note": "终幕交付文档（默认选中无大留白）"
+    },
+    {
+      "filename": "16-end-door.png",
+      "note": "终幕玻璃门离场"
+    },
+    {
+      "filename": "17-shoulder-tang.png",
+      "note": "唐悦过肩推镜中段"
+    },
+    {
+      "filename": "vp-2560x1440-ssms.png",
+      "note": "2560×1440 SSMS 布局"
+    },
+    {
+      "filename": "vp-1920x1080-ssms.png",
+      "note": "1920×1080 SSMS 布局"
+    },
+    {
+      "filename": "vp-1366x768-ssms.png",
+      "note": "1366×768 SSMS 布局"
+    },
+    {
+      "filename": "vp-1280x720-ssms.png",
+      "note": "1280×720 SSMS 布局"
+    },
+    {
+      "filename": "vp-1024x768-ssms.png",
+      "note": "1024×768 SSMS 布局"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "brokenImages": [],
+  "externalRequests": [],
+  "viewports": [
+    {
+      "viewport": "2560x1440",
+      "ok": true,
+      "ssmsMetrics": {
+        "docOverflow": 0,
+        "runVisible": true,
+        "studioW": 2560,
+        "studioH": 1348
+      },
+      "imMetrics": {
+        "sendInBounds": true,
+        "coveredByToast": false
+      }
+    },
+    {
+      "viewport": "1920x1080",
+      "ok": true,
+      "ssmsMetrics": {
+        "docOverflow": 0,
+        "runVisible": true,
+        "studioW": 1920,
+        "studioH": 988
+      },
+      "imMetrics": {
+        "sendInBounds": true,
+        "coveredByToast": false
+      }
+    },
+    {
+      "viewport": "1366x768",
+      "ok": true,
+      "ssmsMetrics": {
+        "docOverflow": 0,
+        "runVisible": true,
+        "studioW": 1366,
+        "studioH": 693
+      },
+      "imMetrics": {
+        "sendInBounds": true,
+        "coveredByToast": false
+      }
+    },
+    {
+      "viewport": "1280x720",
+      "ok": true,
+      "ssmsMetrics": {
+        "docOverflow": 0,
+        "runVisible": true,
+        "studioW": 1280,
+        "studioH": 645
+      },
+      "imMetrics": {
+        "sendInBounds": true,
+        "coveredByToast": false
+      }
+    },
+    {
+      "viewport": "1024x768",
+      "ok": true,
+      "ssmsMetrics": {
+        "docOverflow": 0,
+        "runVisible": true,
+        "studioW": 1024,
+        "studioH": 693
+      },
+      "imMetrics": {
+        "sendInBounds": true,
+        "coveredByToast": false
+      }
+    }
+  ],
+  "finishedAt": "2026-12-15T16:30:24.224Z",
+  "summary": {
+    "total": 59,
+    "passed": 59,
+    "failed": 0
+  }
+}

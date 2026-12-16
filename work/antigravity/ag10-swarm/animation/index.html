@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星火数科（数据库篇）AG10 · 24 课美术原画与交互动画预览画廊</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #06101C;
+      color: #F8FAFC;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    }
+    header {
+      padding: 18px 24px;
+      background: linear-gradient(90deg, #0E223A 0%, #17365A 100%);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 20px; color: #FFFDF5; }
+    header p { margin: 4px 0 0; font-size: 13px; color: #93C5FD; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .chip-btn {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(15, 23, 42, 0.78);
+      color: #CBD5E1;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .chip-btn:hover { border-color: #38BDF8; color: #FFF; }
+    .chip-btn.active { background: #285E9B; border-color: #60A5FA; color: #FFFDF5; }
+    .layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .sidebar {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+    }
+    .ep-list { display: flex; flex-direction: column; gap: 6px; }
+    .ep-item {
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 8px;
+      padding: 9px 10px;
+      color: #E2E8F0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .ep-item:hover { border-color: #38BDF8; background: rgba(30, 41, 59, 0.9); }
+    .ep-item.active { background: rgba(40, 94, 155, 0.45); border-color: #60A5FA; }
+    .ep-item-top { display: flex; justify-content: space-between; font-size: 12px; color: #93C5FD; font-weight: 700; }
+    .ep-item-title { font-size: 14px; font-weight: 700; color: #FFFDF5; }
+    .ep-item-sub { font-size: 12px; color: #94A3B8; }
+    .main-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .stage-wrapper { transition: max-width 0.2s ease; width: 100%; }
+    .gallery-section {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .gallery-section h2 { margin: 0 0 12px; font-size: 16px; color: #FFFDF5; }
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .art-card {
+      background: #0B1929;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .art-card:hover { border-color: #FFB35B; }
+    .art-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .art-card-meta { padding: 8px 10px; font-size: 12px; color: #CBD5E1; display: flex; justify-content: space-between; }
+    .direct-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: #60A5FA;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .direct-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>星火数科（数据库篇）AG10 · 24 课美术原画与交互动画预览画廊</h1>
+      <p>蜂群 F（art-director）· 14 张 16:9 现代都市国漫定稿原画 + 24 课四幕交互式 SVG/Canvas 知识动画（100% 离线）</p>
+    </div>
+    <div class="toolbar" id="stageFilter">
+      <button class="chip-btn active" data-stage="0">全部 24 课</button>
+      <button class="chip-btn" data-stage="1">阶段1 (E01–E07)</button>
+      <button class="chip-btn" data-stage="2">阶段2 (E08–E14)</button>
+      <button class="chip-btn" data-stage="3">阶段3 (E15–E21)</button>
+      <button class="chip-btn" data-stage="4">阶段4 (E22–E24)</button>
+      <button class="chip-btn" id="openStandalone">↗ 打开本课独立页</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="ep-list" id="epList"></div>
+    </aside>
+    <main class="main-col">
+      <div class="stage-wrapper" id="stageHost"></div>
+      <section class="gallery-section">
+        <h2>已验收 14 张 16:9 现代都市国漫核心原画（点击跳转对应课次）</h2>
+        <div class="art-grid" id="artGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./scenes-data.js"></script>
+  <script src="./scene-renderer.js"></script>
+  <script>
+    (function () {
+      const data = window.AG10_ANIMATION_DATA;
+      const epListEl = document.getElementById('epList');
+      const stageHost = document.getElementById('stageHost');
+      const artGrid = document.getElementById('artGrid');
+      let currentEpId = 'E01';
+      let currentStage = 0;
+      let ctrl = null;
+
+      const APPROVED_ART = [
+        { ep: 'E01', file: '../art/generated/e01_morning_arrival_slips.png', label: 'E01 报到日纸单交接 (AG10新增)' },
+        { ep: 'E02', file: '../art/generated/e02_excel_chaos_desk.png', label: 'E02 三份最终版Excel冲突' },
+        { ep: 'E04', file: '../art/generated/e04_er_whiteboard.png', label: 'E04 玻璃白板E-R建模' },
+        { ep: 'E08', file: '../art/generated/e08_wrong_db_master_warning.png', label: 'E08 陆工指屏防连错库 (AG10新增)' },
+        { ep: 'E09', file: '../art/generated/e09_warehouse_negative_stock.png', label: 'E09 冷链仓负库存-5告警' },
+        { ep: 'E11', file: '../art/generated/e11_eight_phone_numbers_board.png', label: 'E11 宽表八遍电话白板 (AG10新增)' },
+        { ep: 'E12', file: '../art/generated/e12_one_yuan_flash_alert.png', label: 'E12 全场一元双人抢修' },
+        { ep: 'E14', file: '../art/generated/e14_seven_table_blueprint.png', label: 'E14 七表规范化蓝图联署' },
+        { ep: 'E17', file: '../art/generated/e17_missing_third_coop.png', label: 'E17 消失的第三家合作社' },
+        { ep: 'E18', file: '../art/generated/e18_spinning_loader_night_tuning.png', label: 'E18 直播前夜索引调优 (AG10新增)' },
+        { ep: 'E20', file: '../art/generated/e20_missing_one_cent_ledger.png', label: 'E20 少了一分钱尾差微距 (AG10新增)' },
+        { ep: 'E22', file: '../art/generated/e22_double_deduction_trigger_test.png', label: 'E22 苏瑾验收双扣库存 (AG10新增)' },
+        { ep: 'E23', file: '../art/generated/e23_live_stream_last_box.png', label: 'E23 直播夜最后一箱并发' },
+        { ep: 'E24', file: '../art/generated/e24_glass_door_pull_epilogue.png', label: 'E24 终幕拉门出门呼应' }
+      ];
+
+      function mountEp(epId) {
+        currentEpId = epId;
+        if (ctrl) ctrl.destroy();
+        ctrl = window.AG10Animation.mount(stageHost, epId, { assetPrefix: '', initialScene: 'cover', autoplay: true });
+        renderList();
+      }
+
+      function renderList() {
+        epListEl.innerHTML = '';
+        data.episodes
+          .filter(e => currentStage === 0 || e.stage === currentStage)
+          .forEach(ep => {
+            const btn = document.createElement('button');
+            btn.className = 'ep-item' + (ep.id === currentEpId ? ' active' : '');
+            btn.innerHTML = `
+              <div class="ep-item-top"><span>${ep.id} · ${ep.ticket}</span><span>${ep.room}</span></div>
+              <div class="ep-item-title">《${ep.storyTitle}》</div>
+              <div class="ep-item-sub">${ep.title}</div>
+            `;
+            btn.addEventListener('click', () => mountEp(ep.id));
+            epListEl.appendChild(btn);
+          });
+      }
+
+      APPROVED_ART.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'art-card';
+        card.innerHTML = `
+          <img src="${item.file}" alt="${item.label}" loading="lazy" />
+          <div class="art-card-meta"><span>${item.label}</span><span style="color:#10B981;font-weight:700;">PASS</span></div>
+        `;
+        card.addEventListener('click', () => {
+          mountEp(item.ep);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        artGrid.appendChild(card);
+      });
+
+      document.getElementById('stageFilter').addEventListener('click', e => {
+        const btn = e.target.closest('[data-stage]');
+        if (!btn) return;
+        currentStage = Number(btn.dataset.stage) || 0;
+        document.querySelectorAll('#stageFilter [data-stage]').forEach(b => b.classList.toggle('active', b === btn));
+        renderList();
+      });
+
+      document.getElementById('openStandalone').addEventListener('click', () => {
+        window.open('./scenes/' + currentEpId.toLowerCase() + '.html', '_blank');
+      });
+
+      mountEp('E01');
+    })();
+  </script>
+</body>
+</html>

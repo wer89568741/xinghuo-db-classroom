@@ -1,0 +1,250 @@
+{
+  "episodeId": "E21",
+  "primaryWidget": {
+    "widgetId": "WIDGET_E21_TSQL_BATCH_SCOPE",
+    "widgetType": "tsql_batch_scope_sim",
+    "title": "T-SQL 批处理 GO 作用域与退款边界推演器",
+    "description": "离线模拟 SQL Server 客户端（SSMS/sqlcmd）按 GO 切分批处理后的局部变量生命周期变化，并对苏瑾初版退款试算脚本执行 0.00、30.00、100.00、100.01 四组边界对照与 IF 代码块缩进陷阱验证。",
+    "verificationLabel": "教学模拟",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "scenarioTitle": "苏瑾初版退款校验脚本排雷（实付 100.00 元基准）",
+      "verificationNote": "本交互器用于课堂离线教学模拟，直观演示 GO 批处理切分与 CASE/IF 边界行为；原生 Msg 137 报错与函数执行计划尚待机房 SQL Server / SSMS 实测。",
+      "batches": [
+        {
+          "batchNo": 1,
+          "code": "DECLARE @discountRate DECIMAL(5,2) = 0.10;\nDECLARE @paidAmount   DECIMAL(10,2) = 100.00;\nSELECT @paidAmount AS PaidAmount, @discountRate AS DiscountRate;",
+          "declaredVars": [
+            "@discountRate",
+            "@paidAmount"
+          ],
+          "referencedVars": [
+            "@paidAmount",
+            "@discountRate"
+          ],
+          "status": "ok",
+          "message": "批次 1 编译并执行成功：在当前批次作用域内声明并读取 @discountRate=0.10、@paidAmount=100.00。批处理结束时，这两个局部变量随即销毁。"
+        },
+        {
+          "batchNo": 2,
+          "code": "-- 上方存在客户端批分隔符 GO，以下进入独立批次 2\nDECLARE @refundAmount DECIMAL(10,2) = 100.00;\nSELECT @paidAmount * (1 - @discountRate) AS NetBase, @refundAmount AS RefundAmount;",
+          "declaredVars": [
+            "@refundAmount"
+          ],
+          "referencedVars": [
+            "@paidAmount",
+            "@discountRate",
+            "@refundAmount"
+          ],
+          "status": "scope_error",
+          "message": "批次 2 编译失败（模拟 SQL Server Msg 137）：Must declare the scalar variable \"@paidAmount\" / \"@discountRate\"。原因：GO 是 SSMS/sqlcmd 的批分隔符，批次 1 的局部变量已销毁，无法跨 GO 访问。"
+        }
+      ],
+      "fixedBatches": [
+        {
+          "batchNo": 1,
+          "code": "-- 修复方案：删除多余 GO，使声明与计算处于同一批处理内\nDECLARE @discountRate DECIMAL(5,2) = 0.10;\nDECLARE @paidAmount   DECIMAL(10,2) = 100.00;\nDECLARE @refundAmount DECIMAL(10,2) = 100.00;\nSELECT @paidAmount * (1 - @discountRate) AS NetBase, @refundAmount AS RefundAmount;",
+          "declaredVars": [
+            "@discountRate",
+            "@paidAmount",
+            "@refundAmount"
+          ],
+          "referencedVars": [
+            "@paidAmount",
+            "@discountRate",
+            "@refundAmount"
+          ],
+          "status": "ok",
+          "message": "同一批次编译并执行成功：NetBase = 90.00，RefundAmount = 100.00。全部局部变量在同一批处理作用域内有效。"
+        }
+      ],
+      "boundaryCases": [
+        {
+          "id": "R0",
+          "label": "零元边界（无效退款）",
+          "paid": 100.0,
+          "refund": 0.0,
+          "expectedBranch": "无效退款",
+          "actualBranch": "无效退款",
+          "fixedBranch": "无效退款",
+          "matchedBeforeFix": true,
+          "note": "原脚本 WHEN @RefundAmount <= 0 命中，但需继续验证 100.00 边界。"
+        },
+        {
+          "id": "R1",
+          "label": "常规部分退款（同时检验 IF 缺 BEGIN...END）",
+          "paid": 100.0,
+          "refund": 30.0,
+          "expectedBranch": "部分退款",
+          "actualBranch": "部分退款（但误触发缩进外异常日志写入）",
+          "fixedBranch": "部分退款（无误写日志）",
+          "matchedBeforeFix": false,
+          "note": "CASE 命中 < 100.00，但紧随其后的 IF 缺少 BEGIN...END，导致第二行拦截日志在正常部分退款时也被无条件执行！"
+        },
+        {
+          "id": "R2",
+          "label": "恰好退完（苏瑾清单漏测的等号边界）",
+          "paid": 100.0,
+          "refund": 100.0,
+          "expectedBranch": "整单退款",
+          "actualBranch": "未知状态（漏等号穿透至 ELSE）",
+          "fixedBranch": "整单退款",
+          "matchedBeforeFix": false,
+          "note": "高光漏测项：原脚本仅写 < @PaidAmount 与 > @PaidAmount，漏掉 = @PaidAmount，导致 100.00 穿透至 ELSE！"
+        },
+        {
+          "id": "R3",
+          "label": "超额退款 1 分钱（防资金穿透）",
+          "paid": 100.0,
+          "refund": 100.01,
+          "expectedBranch": "超额拒绝",
+          "actualBranch": "超额拒绝",
+          "fixedBranch": "超额拒绝",
+          "matchedBeforeFix": true,
+          "note": "精准拦住超出实付 1 分钱的异常退款，需配合 BEGIN...END 记录超额拒绝日志。"
+        }
+      ],
+      "ifBlockTrap": {
+        "buggySql": "IF @RefundAmount > @PaidAmount\n    SET @Status = N'超额拒绝';\n    INSERT INTO #RefundAlertLog(OrderID, Reason) VALUES ('O2101', N'疑似超额退款'); -- 缩进伪装，实际在 IF 之外！",
+        "fixedSql": "IF @RefundAmount > @PaidAmount\nBEGIN\n    SET @Status = N'超额拒绝';\n    INSERT INTO #RefundAlertLog(OrderID, Reason) VALUES ('O2101', N'疑似超额退款');\nEND",
+        "testInput": {
+          "paid": 100.0,
+          "refund": 30.0
+        },
+        "buggyAlertRowsInserted": 1,
+        "fixedAlertRowsInserted": 0
+      }
+    },
+    "steps": [
+      {
+        "stepId": "STEP_E21_01",
+        "title": "预测与观察 GO 批次切分",
+        "prompt": "先判断 Batch 2 是否能读取 Batch 1 声明的 @discountRate 和 @paidAmount，再点击模拟执行查看批处理作用域边界。",
+        "expectedOutcome": "Batch 1 成功，Batch 2 触发模拟 Msg 137 作用域错误；切到修复模式后两段合并为同一批次，顺利算出 NetBase = 90.00。"
+      },
+      {
+        "stepId": "STEP_E21_02",
+        "title": "逐笔核对 4 组退款边界",
+        "prompt": "依次测试 0.00、30.00、100.00、100.01 四组退款额，标出哪两条用例击中了苏瑾原脚本漏洞。",
+        "expectedOutcome": "R2（100.00）揭露 CASE 漏等号掉进 ELSE；R1（30.00）揭露 IF 缺 BEGIN...END 导致异常日志误写。"
+      },
+      {
+        "stepId": "STEP_E21_03",
+        "title": "核对修复版并沉淀四条编码守则",
+        "prompt": "切换至修复版验证 4 组边界与 IF 代码块全部达标，将规则整理进漏测排查报告并标明待机房 SSMS 实测项。",
+        "expectedOutcome": "四组用例输出与期望 100% 一致，R1 异常日志写入行数归 0，且输出清晰区分教学模拟与机房待验口径。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "RULE_E21_GO_SCOPE",
+        "description": "跨 GO 批处理访问前一批局部变量必须判定为 scope_error（对应 SQL Server 错误 137）",
+        "checkType": "batch_scope_check",
+        "expected": {
+          "batch1Status": "ok",
+          "batch2Status": "scope_error",
+          "sqlServerErrorNo": 137
+        }
+      },
+      {
+        "ruleId": "RULE_E21_EQUAL_BOUNDARY",
+        "description": "当 paid = 100.00 且 refund = 100.00 时，修复版必须返回“整单退款”，原脚本暴露穿透至 ELSE",
+        "checkType": "boundary_branch_match",
+        "expected": {
+          "caseId": "R2",
+          "expectedBranch": "整单退款",
+          "buggyContains": "ELSE"
+        }
+      },
+      {
+        "ruleId": "RULE_E21_IF_BLOCK",
+        "description": "当 paid = 100.00 且 refund = 30.00 时，漏写 BEGIN...END 会误插入 1 条告警日志，补全后应为 0 条",
+        "checkType": "if_block_rowcount",
+        "expected": {
+          "buggyAlertRowsInserted": 1,
+          "fixedAlertRowsInserted": 0
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E21_01",
+        "title": "反例一：误把 GO 当成注释分隔线导致跨批引用 @discountRate",
+        "wrongAssumption": "只要在同一个 .sql 文件里先写了 DECLARE @discountRate，下面不管插几个 GO 都能接着用。",
+        "observedFailure": "第 2 批次编译阶段直接触发 SQL Server Msg 137（必须声明标量变量 @discountRate），整段试算脚本中断。",
+        "rootCause": "GO 并非 T-SQL 关键字，而是 SSMS/sqlcmd 的客户端批处理分隔符；每个批次单独编译执行，局部变量作用域随当前批结束而销毁（K125）。"
+      },
+      {
+        "id": "CE_E21_02",
+        "title": "反例二：IF 后仅靠缩进对齐而省略 BEGIN...END",
+        "wrongAssumption": "第二行 INSERT 语句向右缩进了 4 个空格，看起来就在 IF 里面，所以只在超额时执行。",
+        "observedFailure": "对正常部分退款（30.00 元）执行时，IF 条件为假跳过第 1 行 SET，却无条件执行第 2 行 INSERT，把正常订单写进了超额异常拦截表。",
+        "rootCause": "T-SQL 不以缩进划分代码块；无 BEGIN...END 时 IF 仅控制紧随其后的唯一一条语句（K126、K127）。"
+      },
+      {
+        "id": "CE_E21_03",
+        "title": "反例三：CASE 区间条件漏写等号边界（恰好退完 100.00 元）",
+        "wrongAssumption": "写完 <=0、小于实付、大于实付就已经覆盖了全部业务情况。",
+        "observedFailure": "当实付 100.00 元、退款 100.00 元时，所有 WHEN 条件均为假，结果掉入 ELSE 未知状态，导致财务整单退款无法正常冲回。",
+        "rootCause": "连续数值区间划分必须检查开闭端点（等号归属）及 NULL 输入防护，绝不能依赖 ELSE 掩盖遗漏分支（K128）。"
+      },
+      {
+        "id": "CE_E21_04",
+        "title": "反例四：WHILE 循环漏写步进变量造成死循环",
+        "wrongAssumption": "只要写上 WHILE @idx <= @total 就能自动逐行遍历完退款队列。",
+        "observedFailure": "循环体漏写 SET @idx = @idx + 1，@idx 永远停在 1，会话无限空转占用 CPU 与日志资源直至人工强停。",
+        "rootCause": "WHILE 循环必须保证每条分支路径都能推进终止条件并加最大轮次护栏；能用集合查询表达的汇总应优先避免 WHILE（K129）。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "点击“重置模拟”即可恢复初始两批次与 4 组未修复边界状态；机房 SSMS 中如误触发 WHILE 死循环，立即点击工具栏红色“取消执行查询（Alt+Break）”终止会话，再补全步进语句后在独立测试副本重跑。",
+      "verificationAfterRecovery": "确认修复后 Batch 1 单批顺利返回 NetBase=90.00，4 组边界 R0/R1/R2/R3 输出全部命中预期分支，且 R1 告警日志插入行数为 0。"
+    }
+  },
+  "auxiliaryWidgets": [
+    {
+      "widgetId": "AUX_E21_UDF_COMPARE",
+      "title": "三类自定义函数速查对照卡（标量 / 内联表值 / 多语句表值）",
+      "verificationLabel": "静态语法核对",
+      "rows": [
+        {
+          "kind": "标量函数（K122）",
+          "objectName": "dbo.fn_CalcRefundStatus",
+          "returnsClause": "RETURNS NVARCHAR(20)",
+          "bodyStyle": "BEGIN ... RETURN @Result; END",
+          "callStyle": "SELECT dbo.fn_CalcRefundStatus(100.00, 100.00);",
+          "bestFor": "单值规则判定；注意大表逐行调用存在行级开销"
+        },
+        {
+          "kind": "内联表值函数（K123）",
+          "objectName": "dbo.tvf_CoopPeriodSummary",
+          "returnsClause": "RETURNS TABLE",
+          "bodyStyle": "AS RETURN (SELECT ... FROM dbo.Cooperative LEFT JOIN ...)",
+          "callStyle": "SELECT * FROM dbo.tvf_CoopPeriodSummary('2026-10-01', '2026-10-31');",
+          "bestFor": "带参数的集合汇总查询；优化器可直接内联展开，报表首选"
+        },
+        {
+          "kind": "多语句表值函数（K124）",
+          "objectName": "dbo.mstvf_RefundAuditDetail",
+          "returnsClause": "RETURNS @Result TABLE (...)",
+          "bodyStyle": "AS BEGIN INSERT INTO @Result ...; UPDATE @Result ...; RETURN; END",
+          "callStyle": "SELECT * FROM dbo.mstvf_RefundAuditDetail('COOP_A', '2026-11-15');",
+          "bestFor": "确需多步临时表变量组装与复杂状态标注时使用，须留意基数估计代价"
+        }
+      ]
+    }
+  ],
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

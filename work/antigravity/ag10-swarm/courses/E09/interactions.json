@@ -1,0 +1,282 @@
+{
+  "episodeId": "E09",
+  "primaryWidget": {
+    "widgetId": "WGT_E09_CONSTRAINT_CONTRAST",
+    "widgetType": "constraint_contrast_lab",
+    "title": "CHECK 约束与客户外键五组写入对照实验台",
+    "description": "每轮实验均从完全相同的干净起点（P1 黔阳冰糖橙库存 5 箱、客户 C1/C2、订单 1 至 4）起步，单一变量对照“无约束副本”与“有约束副本”对 -5、0、8、C999、C1 五组写入的执行反馈与回查数据。",
+    "executionMode": "[沙盒实时计算]",
+    "verificationLabel": "[沙盒实时计算]",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "verificationNote": "本实验台五组数据已通过本地 SQLite 内存副本完成【沙盒实算】核对；SQL Server 实机报错号（Msg 547）与 SSMS 建库脚本属【尚待机房验证】。",
+      "initialState": {
+        "product": {
+          "id": "P1",
+          "name": "黔阳冰糖橙",
+          "stock": 5
+        },
+        "customers": [
+          "C1",
+          "C2"
+        ],
+        "ordersCount": 4,
+        "orphanOrderCount": 0,
+        "orders": [
+          { "orderId": 1, "customerId": "C1" },
+          { "orderId": 2, "customerId": "C2" },
+          { "orderId": 3, "customerId": "C1" },
+          { "orderId": 4, "customerId": "C2" }
+        ]
+      },
+      "cases": [
+        {
+          "id": "negative",
+          "kind": "stock",
+          "label": "组 1 · 负库存反例（-5）",
+          "inputValue": "-5",
+          "speaker": "su",
+          "prompt": "网页输入框拦住了负数。现在模拟仓库批量导入直接执行 UPDATE 写入 -5，无约束和有 CHECK 约束的副本会分别发生什么？",
+          "sql": "UPDATE Product\nSET Stock = -5\nWHERE ProductID = 'P1';",
+          "plainResult": {
+            "accepted": true,
+            "affectedRows": 1,
+            "stockAfter": -5,
+            "ordersAfter": 4,
+            "orphanAfter": 0,
+            "message": "执行成功（影响 1 行）。无 CHECK 约束拦截，P1 库存被改写为 -5 箱，测试商城标红异常。"
+          },
+          "guardedResult": {
+            "accepted": false,
+            "affectedRows": 0,
+            "stockAfter": 5,
+            "ordersAfter": 4,
+            "orphanAfter": 0,
+            "errorCode": "CK_Product_Stock",
+            "message": "写入被拒绝：违反检查约束 CHECK (Stock >= 0)（SQLite 沙盒报错 CHECK constraint failed；SQL Server 对应 547 约束冲突，尚待机房验证）。回查确认 P1 库存仍为 5 箱。"
+          },
+          "explanation": "前端校验只能守住网页正门；只有数据库底层 CHECK (Stock >= 0) 才能拦住绕过页面的非法负库存写入，且拒绝后必须回查确认原值 5 未受污染。"
+        },
+        {
+          "id": "zero",
+          "kind": "stock",
+          "label": "组 2 · 售罄边界（0）",
+          "inputValue": "0",
+          "speaker": "tang",
+          "prompt": "唐悦追问：如果把规则写成 Stock > 0，最后一箱橙子卖空变成 0 怎么办？从起点 5 试写 0 验证边界。",
+          "sql": "UPDATE Product\nSET Stock = 0\nWHERE ProductID = 'P1';",
+          "plainResult": {
+            "accepted": true,
+            "affectedRows": 1,
+            "stockAfter": 0,
+            "ordersAfter": 4,
+            "orphanAfter": 0,
+            "message": "执行成功（影响 1 行）。P1 库存更新为 0 箱（售罄）。"
+          },
+          "guardedResult": {
+            "accepted": true,
+            "affectedRows": 1,
+            "stockAfter": 0,
+            "ordersAfter": 4,
+            "orphanAfter": 0,
+            "errorCode": null,
+            "message": "执行成功（影响 1 行）。0 满足 Stock >= 0，合法售罄被正常放行，回查 P1 库存为 0 箱。"
+          },
+          "explanation": "业务上卖完最后一箱后的 0 库存完全合法，因此检查约束必须写成 Stock >= 0 而非 Stock > 0；若写成 > 0 将误杀正常售罄业务。"
+        },
+        {
+          "id": "restock",
+          "kind": "stock",
+          "label": "组 3 · 正常盘点补货（8）",
+          "inputValue": "8",
+          "speaker": "lu",
+          "prompt": "仓库盘点确认共有 8 箱。从起点 5 执行这条 UPDATE 后，库存会变成 8 还是 13？",
+          "sql": "UPDATE Product\nSET Stock = 8\nWHERE ProductID = 'P1';",
+          "plainResult": {
+            "accepted": true,
+            "affectedRows": 1,
+            "stockAfter": 8,
+            "ordersAfter": 4,
+            "orphanAfter": 0,
+            "message": "执行成功（影响 1 行）。P1 库存更新为 8 箱。"
+          },
+          "guardedResult": {
+            "accepted": true,
+            "affectedRows": 1,
+            "stockAfter": 8,
+            "ordersAfter": 4,
+            "orphanAfter": 0,
+            "errorCode": null,
+            "message": "执行成功（影响 1 行）。8 满足 Stock >= 0，回查 P1 库存为 8 箱（直接赋值覆盖，非 5+8=13）。"
+          },
+          "explanation": "验证合法正值正常放行，同时强化 K079 UPDATE 读法：SET Stock = 8 是覆盖为 8，累加需要写 Stock = Stock + 8，且必须核对 WHERE 条件只命中 P1。"
+        },
+        {
+          "id": "unknown",
+          "kind": "order",
+          "label": "组 4 · 陌生客户补单（C999）",
+          "inputValue": "C999",
+          "speaker": "zhou",
+          "prompt": "老周要求补录第 5 单，客户写的是 C999（现有客户表仅有 C1、C2）。两边各会出现几张订单、能不能找到收货人？",
+          "sql": "INSERT INTO Orders (OrderID, CustomerID)\nVALUES (5, 'C999');",
+          "plainResult": {
+            "accepted": true,
+            "affectedRows": 1,
+            "stockAfter": 5,
+            "ordersAfter": 5,
+            "orphanAfter": 1,
+            "message": "执行成功（影响 1 行）。无外键拦截，订单总数变为 5 单，但回查出现 1 条找不到对应客户的孤儿订单（OrderID=5, C999）。"
+          },
+          "guardedResult": {
+            "accepted": false,
+            "affectedRows": 0,
+            "stockAfter": 5,
+            "ordersAfter": 4,
+            "orphanAfter": 0,
+            "errorCode": "FK_Orders_Customer",
+            "message": "写入被拒绝：违反外键约束 FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID)。回查订单仍为 4 单，孤儿订单为 0。"
+          },
+          "explanation": "C999 的问题不是字符串格式非法，而是在客户表中查无此人；这属于跨表参照完整性，必须靠 FOREIGN KEY 外键约束而非单列 CHECK 来拦截。"
+        },
+        {
+          "id": "known",
+          "kind": "order",
+          "label": "组 5 · 已知客户补单（C1）",
+          "inputValue": "C1",
+          "speaker": "su",
+          "prompt": "把第 5 单的客户编号更正为已建档客户 C1。从同样的 4 单起点再试一次，需要回查哪两项来证明补单成功？",
+          "sql": "INSERT INTO Orders (OrderID, CustomerID)\nVALUES (5, 'C1');",
+          "plainResult": {
+            "accepted": true,
+            "affectedRows": 1,
+            "stockAfter": 5,
+            "ordersAfter": 5,
+            "orphanAfter": 0,
+            "message": "执行成功（影响 1 行）。订单总数变为 5 单，第 5 单归属 C1，孤儿订单数为 0。"
+          },
+          "guardedResult": {
+            "accepted": true,
+            "affectedRows": 1,
+            "stockAfter": 5,
+            "ordersAfter": 5,
+            "orphanAfter": 0,
+            "errorCode": null,
+            "message": "执行成功（影响 1 行）。C1 存在于 Customer 表，外键放行，回查共 5 单、第 5 单归属 C1、孤儿订单为 0。"
+          },
+          "explanation": "正反双向测试缺一不可：C999 被拦证明外键生效，C1 放行且归属清晰证明合法业务不受误伤。"
+        }
+      ],
+      "migrationCheck": {
+        "title": "R4 独立迁移自测：订单明细表 OrderItem(OrderID, ProductID, Quantity)",
+        "executionMode": "[教学模拟与预设推演]",
+        "items": [
+          {
+            "id": "MIG_01",
+            "scenario": "某条订单明细把购买数量 Quantity 写成 0 或 -2",
+            "expectedConstraint": "CHECK (Quantity > 0)",
+            "reason": "单列数值范围限制；且购买数量不能为 0，与商品库存允许售罄 (>= 0) 不同。"
+          },
+          {
+            "id": "MIG_02",
+            "scenario": "某条订单明细引用了商品表不存在的编号 P999",
+            "expectedConstraint": "FOREIGN KEY (ProductID) REFERENCES Product(ProductID)",
+            "reason": "跨表核对商品编号真实存在，属于参照完整性。"
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "stepId": "STEP_01",
+        "title": "核对干净起点",
+        "prompt": "确认 Product(P1=5)、Customer(C1,C2)、Orders(1..4) 与无主订单 0 条处于干净初始基线。",
+        "expectedOutcome": "P1 库存为 5，客户 2 人，订单 4 单，孤儿单 0 条。"
+      },
+      {
+        "stepId": "STEP_02",
+        "title": "CHECK 三组边界实证（-5 / 0 / 8）",
+        "prompt": "每轮先作预测再点击运行，依次对照 -5（拒绝且留 5）、0（允许售罄）、8（覆盖赋值）。",
+        "expectedOutcome": "掌握 CHECK (Stock >= 0) 的零值边界与 UPDATE 赋值读法。"
+      },
+      {
+        "stepId": "STEP_03",
+        "title": "外键两组对照实证（C999 / C1）",
+        "prompt": "复位至 4 单起步，先测 C999 观察孤儿订单与外键报错，再测 C1 确认合法补单与归属。",
+        "expectedOutcome": "能用数据清晰区分 CHECK（本表范围）与 FOREIGN KEY（跨表归属）。"
+      },
+      {
+        "stepId": "STEP_04",
+        "title": "蓝文件夹分栏决策与迁移验收",
+        "prompt": "明确写入模拟不等于真实文件导入，完成“可以演示 / 可以上线”两栏汇报与订单明细迁移判断。",
+        "expectedOutcome": "产出一份不越界的工程汇报与正确的新场景约束选型。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VAL_E09_CHECK_NEG",
+        "description": "有 CHECK 约束副本执行 Stock = -5 后必须拒绝写入且回查 P1 仍为 5",
+        "checkType": "state_assertion",
+        "expected": { "guardedAccepted": false, "guardedStockAfter": 5, "plainStockAfter": -5 }
+      },
+      {
+        "ruleId": "VAL_E09_CHECK_BOUNDARY",
+        "description": "有 CHECK 约束副本对 0（售罄）与 8（盘点）均必须放行且回查值分别等于 0 与 8",
+        "checkType": "state_assertion",
+        "expected": { "zeroAccepted": true, "zeroStockAfter": 0, "restockAccepted": true, "restockStockAfter": 8 }
+      },
+      {
+        "ruleId": "VAL_E09_FK_C999_VS_C1",
+        "description": "有外键副本必须拒绝 C999（订单保持 4、孤儿 0）并放行 C1（订单为 5、孤儿 0）",
+        "checkType": "state_assertion",
+        "expected": { "c999GuardedAccepted": false, "c999GuardedOrders": 4, "c999PlainOrphans": 1, "c1GuardedAccepted": true, "c1GuardedOrders": 5 }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E09_01",
+        "title": "把库存约束误写成 Stock > 0",
+        "wrongAssumption": "库存不能是负数，那写成大于 0 更保险",
+        "observedFailure": "卖完最后一箱冰糖橙试图将库存更新为 0 时被约束拒绝报错，正常售罄业务卡死",
+        "rootCause": "混淆了“非负（>= 0）”与“正数（> 0）”的业务边界"
+      },
+      {
+        "id": "CE_E09_02",
+        "title": "向已有负库存（-5）脏数据的表直接追加 CHECK 约束",
+        "wrongAssumption": "只要执行 ALTER TABLE ADD CONSTRAINT CHECK (Stock >= 0) 就能立刻把旧表修好",
+        "observedFailure": "SQL Server 与 SQLite 均因存量数据不满足约束而拒绝添加（或需先核验修复）",
+        "rootCause": "未遵循“先查出违规脏数据 → 核实修正为合法值 → 再补加约束”的恢复顺序"
+      },
+      {
+        "id": "CE_E09_03",
+        "title": "有外键引用时直接 DROP TABLE Customer 或 DELETE 客户 C1",
+        "wrongAssumption": "想重建客户表或删掉测试客户，直接执行 DROP 或 DELETE 就行",
+        "observedFailure": "外键默认 NO ACTION 拒绝删除被 Orders 引用的父表或父表行",
+        "rootCause": "违背父子表参照依赖顺序（建表先父后子，删表或删引用记录先子后父）"
+      },
+      {
+        "id": "CE_E09_04",
+        "title": "把单条 SQL 写入模拟当成真实批量文件导入已通过",
+        "wrongAssumption": "五组对照全绿，明天就可以让仓库直接上传正式批量 Excel/CSV 导单",
+        "observedFailure": "真实批量文件可能存在列错位、编码异常、空值或半途报错未回滚等前端/导入程序漏洞",
+        "rootCause": "混淆了“数据库单条写入模拟验证”与“端到端批量文件导入测试”两层测试范围"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "点击“复位本轮干净起点”或重新执行 lab/02-加约束建表.sql（或在 lab/04-错误反例与恢复.sql 中先清理脏数据 -5 与孤儿单 C999 后再追加约束）。",
+      "verificationAfterRecovery": "执行基线核查查询，确认同时满足四项：P1.Stock = 5、Customer = {C1, C2}（2 行）、Orders = 1..4（4 行）、OrphanOrderCount = 0。"
+    }
+  },
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

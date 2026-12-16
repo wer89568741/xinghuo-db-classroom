@@ -1,0 +1,91 @@
+{
+  "episodeId": "E13",
+  "summary": "围绕湘农鲜达订单宽表重构争议，学生能够独立完成候选码与主属性识别、1NF原子性核查、2NF消除部分依赖、3NF消除传递依赖及BCNF主属性决定因素辨析，并用同一笔混合订单O1301量化对比两套设计草图的异常与改动范围，形成有据可查的架构评审意见。",
+  "objectives": [
+    {
+      "id": "OBJ_E13_01",
+      "title": "核查第一范式并求解订单宽表候选码与主属性",
+      "description": "将含多商品拼接单元格的原始接单记录规范为满足第一范式（1NF）的原子属性表 RawOrderSheet，再结合最小函数依赖集与属性闭包法求出唯一候选码 (OrderID, ProductID)，明确区分 2 个主属性与 12 个非主属性。",
+      "measurableAction": "拆分非原子多品字段并写出 14 列宽表的候选码闭包推导过程，列出全部主属性与非主属性。",
+      "knowledgeIds": [
+        "K052",
+        "K051"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "对照最小函数依赖集核验 (OrderID, ProductID)+ 是否覆盖全部 14 个属性且任意真子集不覆盖。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "1NF 原子列清单与候选码闭包推导步骤（含 OrderID+、ProductID+ 真子集证伪）"
+        }
+      ],
+      "ideologicalFocus": "用可核验的逻辑推导替代拍脑袋争吵，培养实事求是的工程求真意识。"
+    },
+    {
+      "id": "OBJ_E13_02",
+      "title": "识别部分函数依赖并完成 1NF 到 2NF 的拆分诊断",
+      "description": "定位非主属性对复合候选码 (OrderID, ProductID) 的部分函数依赖（OrderID 决定下单时间与顾客信息、ProductID 决定商品/分类/合作社信息），拆出订单明细表以达到第二范式（2NF），同时论证为何“加长主键”不能消除冗余。",
+      "measurableAction": "在依赖图中标出全部部分函数依赖，输出 2NF 中间关系模式并反驳“拼入 CoopID 做三列主键”的错误方案。",
+      "knowledgeIds": [
+        "K053",
+        "K045",
+        "K046"
+      ],
+      "bloomLevel": "分析",
+      "verificationMethod": "核对拆分后 OrderItem 仅保留完全依赖属性 (Quantity, UnitPrice)，并说明 UnitPrice 为何必须保留为历史成交价。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "2NF 拆分三表结构及各表候选码、完全函数依赖标注"
+        },
+        {
+          "evidenceType": "business_explanation",
+          "description": "保留 OrderItem.UnitPrice（55元历史成交价而非59元现价）的业务对账说明"
+        }
+      ],
+      "ideologicalFocus": "守住历史成交单价底线，确保助农账目可回溯、不糊涂。"
+    },
+    {
+      "id": "OBJ_E13_03",
+      "title": "消除传递函数依赖以达到 3NF 并量化对比两套设计改动范围",
+      "description": "找出 2NF 表中残留的传递函数依赖（OrderID → CustomerID → CustomerName/CustomerPhone、ProductID → CoopID → CoopName/CoopPhone、ProductID → CategoryID → CategoryName），拆分为满足 3NF 的六张核心业务表（并预留结算日志），用混合订单 O1301 与 10 行宽表对比改动行数与三类异常。",
+      "measurableAction": "画出传递依赖链、输出 3NF 六表关系模式，并准确算出修改 COOP_A 电话（8行→1行）与 C1 电话（6行→4行→1行）的改动差异。",
+      "knowledgeIds": [
+        "K054",
+        "K047"
+      ],
+      "bloomLevel": "综合",
+      "verificationMethod": "使用 10 行合成样例复算更新行数、新签合作社 COOP_D 插入结果及删除山南社 O1308 后的保留结果。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "同一笔订单 O1301 与 10 行样本在宽表、2NF、3NF 三种结构下的改动行数与异常对照表"
+        },
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "向许岚提交的重构评审建议与移交 E14 无损回连验证的待办清单"
+        }
+      ],
+      "ideologicalFocus": "不让一线仓库和助农合作社为劣质表结构反复背锅，用规范设计降低基层维护成本。"
+    },
+    {
+      "id": "OBJ_E13_04",
+      "title": "辨析 3NF 与 BCNF 的边界并掌握标准化四步范式判断流程",
+      "description": "通过湘农冷链专仓分配表 CoopWarehouseDispatch(County, CategoryID, WarehouseID) 识别“所有属性皆为主属性但决定因素非超码”的 3NF 非 BCNF 反例，归纳“查1NF→求候选码→验部分/传递依赖→检左部是否含码”的标准化四步范式判断流程。",
+      "measurableAction": "准确判定 CoopWarehouseDispatch 最高范式为 3NF 而非 BCNF，指出违规依赖 WarehouseID → CategoryID，并按四步流程独立诊断新关系模式。",
+      "knowledgeIds": [
+        "K055",
+        "K056"
+      ],
+      "bloomLevel": "评价",
+      "verificationMethod": "核对学生工作纸对 3 个测试关系模式的候选码、主属性、最高范式及违规依赖判定结论。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "冷链专仓表的双候选码推导、非超码决定因素定位及四步判断流程诊断表"
+        }
+      ],
+      "ideologicalFocus": "明白“规范化不是越高越盲目”，能在工程工期与数据一致性之间做有边界的理性权衡。"
+    }
+  ]
+}

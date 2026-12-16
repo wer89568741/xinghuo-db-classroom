@@ -1,0 +1,103 @@
+{
+  "episodeId": "E20",
+  "channels": [
+    {
+      "channelId": "CH_E20_GROUP",
+      "type": "project_group",
+      "name": "湘农鲜达 · 研发一组对账群",
+      "members": [
+        "xu",
+        "lu",
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "CH_E20_DM_PAIR",
+      "type": "dm",
+      "name": "邻座私信（陈一航 / 唐悦）",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E20_01",
+      "channelId": "CH_E20_GROUP",
+      "sender": "lu",
+      "order": 1,
+      "triggerCondition": "ACT_E20_01 邮件送达后 5 秒，安静排队",
+      "text": "两张异常试算单和记录表都发邮箱了。记住：没报错不等于算对了，先把中间商值打出来看清楚。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E20_01"
+      }
+    },
+    {
+      "msgId": "IM_E20_02",
+      "channelId": "CH_E20_DM_PAIR",
+      "sender": "chen",
+      "order": 2,
+      "triggerCondition": "ACT_E20_02 预测阶段停留且未展开卡片时（仅弹一次）",
+      "text": "刚才一瞬间我也以为 60/100 会直接得出 0.6，结果在 T-SQL 里两个 INT 相除根本不四舍五入，直接把小数切没了！",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "刚才我也差点以为 60/100 直接得 0.6，原来在 T-SQL 里两个 INT 相除根本不四舍五入，直接把小数切没了！",
+        "tang": "唐悦你看，刚才我也差点以为 60/100 直接得 0.6，结果 T-SQL 里两个 INT 相除直接把小数切没了！"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E20_02"
+      }
+    },
+    {
+      "msgId": "IM_E20_03",
+      "channelId": "CH_E20_DM_PAIR",
+      "sender": "tang",
+      "order": 3,
+      "triggerCondition": "ACT_E20_03 查出 SELECT 0 行残留旧值与 NULL 传染后",
+      "text": "太险了——SELECT 赋值遇到 0 行竟然留着上一单的 200 元！以后查单赋值前必须清零，优惠券为空也全套 COALESCE 补 0。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "一航太险了——SELECT 赋值遇到 0 行竟然留着上一单的 200 元！以后查单赋值前必须清零，优惠券为空也全套 COALESCE 补 0。",
+        "tang": "太险了——SELECT 赋值遇到 0 行竟然留着上一单的 200 元！咱把查前清零、紧邻抓 @@ROWCOUNT 和 COALESCE 补 0 都写进规范吧。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E20_03"
+      }
+    },
+    {
+      "msgId": "IM_E20_04",
+      "channelId": "CH_E20_GROUP",
+      "sender": "xu",
+      "order": 4,
+      "triggerCondition": "ACT_E20_04 请示函提交后触发下集 E21 钩子",
+      "text": "0.01 元尾差请示我收到了，今天找业务方敲定。另外退款那边需求只改一点点——整单退、部分退、刚好退完，下节课（E21）麻烦都试一下。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E20_04"
+      }
+    }
+  ]
+}

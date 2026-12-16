@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星火数科 · 互动实训教学平台</title>
+  <link rel="icon" href="/assets/e24/assets/spark.svg">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/animations.css">
+  <link rel="stylesheet" href="/styles/course-hall.css">
+  <link rel="stylesheet" href="/styles/launch-screen.css">
+  <link rel="stylesheet" href="/styles/teaching-prep.css">
+  <link rel="stylesheet" href="/styles/esc-console.css">
+  <link rel="stylesheet" href="/styles/system-settings.css">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--ag-bg-deep, #0d1828);
+      color: var(--ag-text-primary, #faf6ee);
+      overflow: hidden;
+    }
+    #ag11-app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--ag-bg-deep, #0d1828);
+    }
+    #view-root {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+    }
+    #view-root.is-classroom {
+      overflow: hidden;
+    }
+    .ag11-overlay-slot {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+    }
+    .ag11-overlay-slot.is-open {
+      display: block;
+    }
+    #overlay-console {
+      z-index: var(--ag-z-console, 100);
+    }
+    #overlay-settings {
+      z-index: 110;
+    }
+    /* F8 暂停定格遮罩：低于 Esc 控制台，确保 F8 下呼出并关闭菜单后仍保持定格 */
+    #freeze-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 16, 28, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    html.low-perf #freeze-veil {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: rgba(8, 16, 28, 0.78);
+    }
+    #freeze-veil.is-active {
+      display: flex;
+    }
+    .ag11-freeze-card {
+      padding: 28px 36px;
+      border-radius: 20px;
+      background: rgba(16, 30, 50, 0.92);
+      border: 1px solid var(--ag-border-amber, rgba(245, 166, 74, 0.45));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      text-align: center;
+      max-width: 440px;
+    }
+    .ag11-freeze-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ag-text-primary, #faf6ee);
+      margin: 0 0 10px;
+      letter-spacing: 0.04em;
+    }
+    .ag11-freeze-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ag-text-secondary, #d6dfed);
+      margin: 0 0 20px;
+    }
+    .ag11-freeze-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    /* F7 安静模式克制角标 */
+    #quiet-badge {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 125;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(14, 27, 45, 0.88);
+      border: 1px solid var(--ag-border-amber, rgba(245, 166, 74, 0.45));
+      color: var(--ag-accent-amber, #f5a64a);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    #quiet-badge.is-active {
+      display: inline-flex;
+    }
+    /* 全局鼠标点击高亮 */
+    #click-ripple-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ag11-click-ring {
+      position: fixed;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ag-accent-amber, #f5a64a);
+      background: rgba(245, 166, 74, 0.14);
+      pointer-events: none;
+      animation: ag11-click-ring-pop 420ms ease-out forwards;
+    }
+    @keyframes ag11-click-ring-pop {
+      0% { transform: scale(0.35); opacity: 0.95; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    #toast-host {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      pointer-events: none;
+    }
+    .ag11-toast-item {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(16, 30, 50, 0.94);
+      border: 1px solid var(--ag-border-default, rgba(255, 255, 255, 0.16));
+      color: var(--ag-text-primary, #faf6ee);
+      font-size: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div id="ag11-app" data-view="boot">
+    <main id="view-root" aria-live="polite"></main>
+    <div id="overlay-prep" class="ag11-overlay-slot" aria-hidden="true"></div>
+    <div id="overlay-console" class="ag11-overlay-slot" aria-hidden="true"></div>
+    <div id="overlay-settings" class="ag11-overlay-slot" aria-hidden="true"></div>
+
+    <div id="freeze-veil" class="ag11-freeze-overlay" data-freeze-overlay role="dialog" aria-modal="true" aria-label="课堂已暂停定格">
+      <div class="ag11-freeze-card">
+        <div class="ag-badge ag-badge-amber" style="margin-bottom:12px;">F8 完全暂停</div>
+        <h2 class="ag11-freeze-title">课堂画面已定格</h2>
+        <p class="ag11-freeze-desc">当前剧情、动画与计时已冻结，未改动任何实验状态。按 <strong>F8</strong> 继续授课，或按 <strong>Esc</strong> 打开教师控制台。</p>
+        <div id="freeze-pending-note" style="font-size:12px;color:var(--ag-accent-amber,#f5a64a);margin-bottom:14px;display:none;"></div>
+        <div class="ag11-freeze-actions">
+          <button type="button" class="ag-btn ag-btn-primary" id="btn-freeze-resume">恢复授课（F8）</button>
+          <button type="button" class="ag-btn ag-btn-secondary" id="btn-freeze-console">打开控制台（Esc）</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiet-badge" class="ag11-quiet-badge" data-quiet-badge role="status" aria-live="polite">
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--ag-accent-amber,#f5a64a);display:inline-block;"></span>
+      <span>安静模式 · F7</span>
+    </div>
+
+    <div id="click-ripple-layer" aria-hidden="true"></div>
+    <div id="toast-host" aria-live="polite"></div>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

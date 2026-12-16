@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "owner": "d-art-anim",
+  "pathBase": "repository_root",
+  "pathConvention": "全部路径采用相对仓库根目录的正斜杠路径；严禁绝对路径与外网图床依赖",
+  "summary": {
+    "reusableCategories": [
+      "portraits_standard",
+      "portraits_hires",
+      "avatars",
+      "office_scene_layers",
+      "office_props",
+      "story_and_opening_backgrounds",
+      "opening_frame_sequences",
+      "transition_calibrated_plates",
+      "e24_offline_voice_wavs"
+    ],
+    "doNotDuplicate": [
+      "AG07 活办公室 2.5 头身 Q 版通用动作库（80+ 帧精灵与 actionLibrary.ts）",
+      "AG08 过肩推镜入屏转场（双主角 8 张校准底板与 homography 引擎）",
+      "AG06 第 24 课两页开场样片（work/ag06-opening/index.html 与 window.opening 播放器接口）",
+      "AG06 第 24 课已预生成的 23 条百炼 WAV 离线音轨（public/e24/voice/*.wav）"
+    ]
+  },
+  "existingReusable": {
+    "portraitsStandard": [
+      { "id": "portrait_chen", "roleId": "chen", "repoPath": "public/e24/assets/portrait-chen.jpg", "dimensions": "900x1200", "usage": "正式对话立绘（陈一航·正常比例）" },
+      { "id": "portrait_tang", "roleId": "tang", "repoPath": "public/e24/assets/portrait-tang.jpg", "dimensions": "900x1200", "usage": "正式对话立绘（唐悦·正常比例）" },
+      { "id": "portrait_xu", "roleId": "xu", "repoPath": "public/e24/assets/portrait-xu.jpg", "dimensions": "900x1200", "usage": "正式对话立绘（许岚·正常比例）" },
+      { "id": "portrait_lu", "roleId": "lu", "repoPath": "public/e24/assets/portrait-lu.jpg", "dimensions": "900x1200", "usage": "正式对话立绘（陆沉·正常比例，E01–E23使用，E24禁用）" },
+      { "id": "portrait_su", "roleId": "su", "repoPath": "public/e24/assets/portrait-su.jpg", "dimensions": "900x1200", "usage": "正式对话立绘（苏瑾·正常比例）" },
+      { "id": "portrait_zhou", "roleId": "zhou", "repoPath": "public/e24/assets/portrait-zhou.jpg", "dimensions": "900x1200", "usage": "正式对话立绘（周明·正常比例）" }
+    ],
+    "portraitsHiresMaster": [
+      { "id": "hires_portrait_chen", "roleId": "chen", "repoPath": "work/antigravity/living-office/src/assets/raw/hires/portrait-chen.png", "usage": "4K 定稿母版与表情差分生成参考源" },
+      { "id": "hires_portrait_tang", "roleId": "tang", "repoPath": "work/antigravity/living-office/src/assets/raw/hires/portrait-tang.png", "usage": "4K 定稿母版与开场分层原画源" },
+      { "id": "hires_portrait_xu", "roleId": "xu", "repoPath": "work/antigravity/living-office/src/assets/raw/hires/portrait-xu.png", "usage": "4K 定稿母版与开场分层原画源" },
+      { "id": "hires_portrait_lu", "roleId": "lu", "repoPath": "work/antigravity/living-office/src/assets/raw/hires/portrait-lu.png", "usage": "4K 定稿母版" },
+      { "id": "hires_portrait_su", "roleId": "su", "repoPath": "work/antigravity/living-office/src/assets/raw/hires/portrait-su.png", "usage": "4K 定稿母版" },
+      { "id": "hires_portrait_zhou", "roleId": "zhou", "repoPath": "work/antigravity/living-office/src/assets/raw/hires/portrait-zhou.png", "usage": "4K 定稿母版" }
+    ],
+    "avatars": [
+      { "id": "avatar_chen", "roleId": "chen", "repoPath": "public/e24/assets/avatar-chen.jpg", "dimensions": "320x320", "usage": "IM/邮件/消息气泡头像" },
+      { "id": "avatar_tang", "roleId": "tang", "repoPath": "public/e24/assets/avatar-tang.jpg", "dimensions": "320x320", "usage": "IM/邮件/消息气泡头像" },
+      { "id": "avatar_xu", "roleId": "xu", "repoPath": "public/e24/assets/avatar-xu.jpg", "dimensions": "320x320", "usage": "IM/邮件/消息气泡头像" },
+      { "id": "avatar_lu", "roleId": "lu", "repoPath": "public/e24/assets/avatar-lu.jpg", "dimensions": "320x320", "usage": "IM/邮件/通话栏头像（E24仅限终幕电话后使用，开场禁用）" },
+      { "id": "avatar_su", "roleId": "su", "repoPath": "public/e24/assets/avatar-su.jpg", "dimensions": "320x320", "usage": "IM/邮件/消息气泡头像" },
+      { "id": "avatar_zhou", "roleId": "zhou", "repoPath": "public/e24/assets/avatar-zhou.jpg", "dimensions": "320x320", "usage": "IM/邮件/来电提醒头像" }
+    ],
+    "officeSceneAndLayers": [
+      { "id": "office_main_bg", "repoPath": "public/e24/assets/office.jpg", "usage": "常驻白色微缩办公室标准底图（1344x756坐标体系）" },
+      { "id": "office_src_legacy", "repoPath": "src/assets/office.png", "usage": "主工程常驻办公室参考原图" },
+      { "id": "office_team_ref", "repoPath": "src/assets/team.png", "usage": "主工程研发一组全员在岗构图参考" },
+      { "id": "office_visitor_ref", "repoPath": "src/assets/visitor.png", "usage": "主工程老周入口来访构图参考" },
+      { "id": "ag07_bg_clean", "repoPath": "work/antigravity/ag07-living-office/src/assets/scene/bg-clean.jpg", "usage": "AG07 无人净版办公室底图" },
+      { "id": "ag07_desk_midground", "repoPath": "work/antigravity/ag07-living-office/src/assets/scene/desk-midground.png", "usage": "AG07 办公桌中景遮挡层" },
+      { "id": "ag07_scene_layers_json", "repoPath": "work/antigravity/ag07-living-office/src/assets/scene/scene-layers.json", "usage": "AG07 场景分层坐标与深度配置" },
+      { "id": "ag07_chair_chen", "repoPath": "work/antigravity/ag07-living-office/src/assets/scene/chair-chen.png", "usage": "A桌独立椅层" },
+      { "id": "ag07_chair_tang", "repoPath": "work/antigravity/ag07-living-office/src/assets/scene/chair-tang.png", "usage": "B桌独立椅层" },
+      { "id": "ag07_chair_lu", "repoPath": "work/antigravity/ag07-living-office/src/assets/scene/chair-lu.png", "usage": "陆工空椅独立层（E24休假视觉锚点）" },
+      { "id": "ag07_chair_su", "repoPath": "work/antigravity/ag07-living-office/src/assets/scene/chair-su.png", "usage": "苏瑾独立椅层" },
+      { "id": "ag07_chair_xu", "repoPath": "work/antigravity/ag07-living-office/src/assets/scene/chair-xu.png", "usage": "许岚独立椅层" },
+      { "id": "ag07_prop_chen_snacks", "repoPath": "work/antigravity/ag07-living-office/src/assets/props/prop-chen_snacks.png", "usage": "陈一航桌面零食道具" },
+      { "id": "ag07_prop_tang_mug", "repoPath": "work/antigravity/ag07-living-office/src/assets/props/prop-tang_mug.png", "usage": "唐悦桌面奶油马克杯" },
+      { "id": "ag07_prop_lu_thermos", "repoPath": "work/antigravity/ag07-living-office/src/assets/props/prop-lu_thermos.png", "usage": "陆工深蓝保温杯（全学期及E24核心道具）" },
+      { "id": "ag07_prop_su_headphones", "repoPath": "work/antigravity/ag07-living-office/src/assets/props/prop-su_headphones.png", "usage": "苏瑾耳机道具" },
+      { "id": "ag07_prop_xu_folder", "repoPath": "work/antigravity/ag07-living-office/src/assets/props/prop-xu_folder.png", "usage": "许岚宝蓝文件夹道具" }
+    ],
+    "qVersionSeatedAndSprites": {
+      "e24SeatedSprites": [
+        "public/e24/assets/seat-chen.png",
+        "public/e24/assets/seat-chen-slack.png",
+        "public/e24/assets/seat-tang.png",
+        "public/e24/assets/seat-tang-slack.png",
+        "public/e24/assets/seat-su.png",
+        "public/e24/assets/seat-su-slack.png",
+        "public/e24/assets/seat-xu.png",
+        "public/e24/assets/seat-xu-slack.png"
+      ],
+      "ag07CharacterManifest": "work/antigravity/ag07-living-office/src/assets/characters/manifest.json",
+      "ag07CharacterCoverage": {
+        "chen": { "seatedStates": 2, "actionSprites": 16, "totalFiles": 18 },
+        "tang": { "seatedStates": 2, "actionSprites": 22, "totalFiles": 24 },
+        "lu": { "seatedStates": 2, "actionSprites": 8, "totalFiles": 10 },
+        "su": { "seatedStates": 2, "actionSprites": 14, "totalFiles": 16 },
+        "xu": { "seatedStates": 2, "actionSprites": 14, "totalFiles": 16 }
+      }
+    },
+    "storyAndOpeningMedia": [
+      { "id": "brand_spark_svg", "repoPath": "public/spark.svg", "usage": "星火数科品牌图标" },
+      { "id": "scn_xiangjiang", "repoPath": "public/e24/assets/xiangjiang.png", "usage": "长沙湘江清晨全景底图（E01/E24及多课晨景开场复用）" },
+      { "id": "scn_glass_door", "repoPath": "public/e24/assets/glass-door.jpg", "usage": "星火数科玻璃门场景（E01推门/E24拉门首尾呼应）" },
+      { "id": "scn_handoff", "repoPath": "public/e24/assets/handoff.jpg", "usage": "正式剧情办公室交接全景底图" },
+      { "id": "vid_e01_act1", "repoPath": "public/media/e01-act1.mp4", "usage": "E01 第一幕开场动画视频" },
+      { "id": "ag06_morning", "repoPath": "work/ag06-opening/assets/morning.png", "usage": "E24 无人晨景办公室与空椅保温杯底图" },
+      { "id": "ag06_desk", "repoPath": "work/ag06-opening/assets/desk.jpg", "usage": "B桌第一人称显示器近景底图" },
+      { "id": "ag06_reach", "repoPath": "work/ag06-opening/assets/reach.jpg", "usage": "唐悦右手悬停鼠标左键特写帧" },
+      { "id": "ag06_press", "repoPath": "work/ag06-opening/assets/press.jpg", "usage": "唐悦食指按下鼠标左键特写帧" },
+      { "id": "ag06_eye", "repoPath": "work/ag06-opening/assets/eye.jpg", "usage": "唐悦眼部聚焦特写底图" },
+      { "id": "ag06_ink", "repoPath": "work/ag06-opening/assets/ink.png", "usage": "E24 行楷片名与便签透明字图" },
+      { "id": "ag06_seq_run", "repoPath": "work/ag06-opening/assets/run/0.jpg", "frameCount": 64, "usage": "陈一航跑向办公楼逐帧动画序列（0..63.jpg，24fps）" },
+      { "id": "ag06_seq_meet", "repoPath": "work/ag06-opening/assets/meet/0.jpg", "frameCount": 60, "usage": "三人群像见主管逐帧动画序列（0..59.jpg，24fps）" }
+    ],
+    "transitionCalibratedPlates": [
+      { "id": "ag08_calibration", "repoPath": "work/antigravity/ag08-transition/src/assets/processed/calibration.json", "usage": "双主角过肩与第一人称屏幕四边形精确标定" },
+      { "id": "ag08_chen_ots", "repoPath": "work/antigravity/ag08-transition/src/assets/processed/chen-ots-plate.png", "usage": "陈一航 A 桌过肩中景底板" },
+      { "id": "ag08_chen_shoulder", "repoPath": "work/antigravity/ag08-transition/src/assets/processed/chen-shoulder-fg.png", "usage": "陈一航前景肩部遮罩" },
+      { "id": "ag08_chen_pov", "repoPath": "work/antigravity/ag08-transition/src/assets/processed/chen-pov-plate.png", "usage": "陈一航第一人称桌面底板" },
+      { "id": "ag08_chen_hand", "repoPath": "work/antigravity/ag08-transition/src/assets/processed/chen-pov-hand.png", "usage": "陈一航第一人称手部前景" },
+      { "id": "ag08_tang_ots", "repoPath": "work/antigravity/ag08-transition/src/assets/processed/tang-ots-plate.png", "usage": "唐悦 B 桌过肩中景底板" },
+      { "id": "ag08_tang_shoulder", "repoPath": "work/antigravity/ag08-transition/src/assets/processed/tang-shoulder-fg.png", "usage": "唐悦前景肩部遮罩" },
+      { "id": "ag08_tang_pov", "repoPath": "work/antigravity/ag08-transition/src/assets/processed/tang-pov-plate.png", "usage": "唐悦第一人称桌面底板" },
+      { "id": "ag08_tang_hand", "repoPath": "work/antigravity/ag08-transition/src/assets/processed/tang-pov-hand.png", "usage": "唐悦第一人称手部前景" }
+    ],
+    "e24OfflineVoiceBaseline": {
+      "configPath": "public/e24/voices.js",
+      "indexPath": "public/e24/voice-index.js",
+      "auditionScriptPath": "public/e24/audition.js",
+      "pregenScriptPath": "work/antigravity/ag06/pregen-voice.mjs",
+      "cachedWavCount": 23,
+      "wavFiles": [
+        "public/e24/voice/chenCall.wav",
+        "public/e24/voice/chenDiff.wav",
+        "public/e24/voice/chenIncident.wav",
+        "public/e24/voice/chenStart.wav",
+        "public/e24/voice/kefuStart.wav",
+        "public/e24/voice/luCall.wav",
+        "public/e24/voice/luCup.wav",
+        "public/e24/voice/suAccess.wav",
+        "public/e24/voice/suEnd.wav",
+        "public/e24/voice/suIncident.wav",
+        "public/e24/voice/suPass.wav",
+        "public/e24/voice/suPending.wav",
+        "public/e24/voice/suProof.wav",
+        "public/e24/voice/suStart.wav",
+        "public/e24/voice/tangCall.wav",
+        "public/e24/voice/tangDiff.wav",
+        "public/e24/voice/tangIncident.wav",
+        "public/e24/voice/tangStart.wav",
+        "public/e24/voice/xuAccess.wav",
+        "public/e24/voice/xuIncident.wav",
+        "public/e24/voice/xuProof.wav",
+        "public/e24/voice/xuStart.wav",
+        "public/e24/voice/zhouStart.wav"
+      ]
+    }
+  },
+  "collaborationInterfaces": {
+    "AG07_living_office": {
+      "owner": "AG07",
+      "contractFile": "work/antigravity/ag07-living-office/src/api/officeApi.ts",
+      "reusableExports": [
+        "CourseOfficeConfig",
+        "PRESET_NORMAL_OFFICE",
+        "PRESET_LESSON_24_LU_LEAVE",
+        "StoryDirective",
+        "OfficeEventCallbacks",
+        "TeacherControlState"
+      ],
+      "ag09UsageRule": "全学期 E01–E24 均通过 CourseOfficeConfig 驱动常驻办公室；E01–E23 启用全员五人在岗，E24 启用 onLeave:['lu'] 与 leaveNotes；仅向 AG07 提报 zhou 入口访客 Q 版增量需求，不在 AG09 重复实现。"
+    },
+    "AG08_transition": {
+      "owner": "AG08",
+      "contractFile": "work/antigravity/ag08-transition/src/core/types.ts",
+      "foleyFile": "work/antigravity/ag08-transition/src/core/foley.ts",
+      "reusableExports": [
+        "HeroId",
+        "TransitionRoute",
+        "TransitionPhase",
+        "TeacherControlFlags",
+        "TransitionBridgeAPI"
+      ],
+      "ag09UsageRule": "全学期从常驻办公室进入主角电脑统一调用 TransitionBridgeAPI.playTransition（E01 用 first，常规课用 daily，重点事故课用 drama，回办公室用 exit），严禁重写推镜代码。"
+    },
+    "AG06_e24_opening": {
+      "owner": "AG06",
+      "entryFile": "work/ag06-opening/index.html",
+      "integrationDoc": "work/ag06-opening/正式课件接入.md",
+      "designSpec": "work/ag06-opening/人物美术与动画设计规范.md",
+      "reusableApi": [
+        "window.opening.ready",
+        "window.opening.go(page, instant)",
+        "window.opening.command(prev|next|skip|replay|quiet|pause|full)",
+        "window.opening.state()",
+        "window.opening.stop()",
+        "event:openingchange",
+        "event:openingend"
+      ],
+      "ag09UsageRule": "E24 直接通过同源 iframe 适配接入 work/ag06-opening/index.html，E01–E23 的两页动态开场统一采用兼容该播放器接口规范的数据驱动方案（animation/openings-24.json）。"
+    },
+    "AG06_e24_virtual_pc": {
+      "owner": "AG06",
+      "coordFile": "public/e24/art.js",
+      "courseMetaFile": "public/e24/course.js",
+      "platformFile": "public/e24/platform.js",
+      "ag09UsageRule": "只读参考星火邮箱、值班手册、湘农鲜达与 SSMS 窗口风格及 Office24 坐标约定，严禁修改 public/e24/ 下任何文件。"
+    }
+  },
+  "ag09NewAssetNeeds": {
+    "d03ExpressionDiffs": [
+      { "roleId": "chen", "baseMaster": "work/antigravity/living-office/src/assets/raw/hires/portrait-chen.png", "variants": ["flustered", "thinking", "relieved", "serious"], "priority": "P0", "episodes": ["E01", "E09", "E12", "E13", "E23", "E24"] },
+      { "roleId": "tang", "baseMaster": "work/antigravity/living-office/src/assets/raw/hires/portrait-tang.png", "variants": ["amused", "sharp", "shocked", "warm"], "priority": "P0", "episodes": ["E01", "E04", "E12", "E17", "E24"] },
+      { "roleId": "xu", "baseMaster": "work/antigravity/living-office/src/assets/raw/hires/portrait-xu.png", "variants": ["smile_probe", "stern", "approve"], "priority": "P0", "episodes": ["E01", "E09", "E15", "E23", "E24"] },
+      { "roleId": "lu", "baseMaster": "work/antigravity/living-office/src/assets/raw/hires/portrait-lu.png", "variants": ["deadpan", "alert", "proud"], "priority": "P1", "episodes": ["E01", "E08", "E10", "E20", "E23"] },
+      { "roleId": "su", "baseMaster": "work/antigravity/living-office/src/assets/raw/hires/portrait-su.png", "variants": ["smirk", "focused", "impressed"], "priority": "P1", "episodes": ["E07", "E09", "E19", "E21", "E22", "E23", "E24"] },
+      { "roleId": "zhou", "baseMaster": "work/antigravity/living-office/src/assets/raw/hires/portrait-zhou.png", "variants": ["urgent", "realize", "grateful"], "priority": "P1", "episodes": ["E02", "E06", "E09", "E11", "E17", "E23"] }
+    ],
+    "d04LessonSceneKeyframesLog": "work/antigravity/ag09-swarm/art/GENERATED_LOG.json",
+    "d07AccidentUiOverlays": [
+      { "id": "OVL_E09_NEG_STOCK", "episodeId": "E09", "type": "frontend_canvas_overlay", "desc": "湘农鲜达商品卡库存红标 -5箱 警报条与 CHECK/FK 双门闸示意（程序排字，无需静态图）" },
+      { "id": "OVL_E12_ONE_YUAN", "episodeId": "E12", "type": "frontend_canvas_overlay", "desc": "测试商城三款商品齐变 ¥1.00 与 3 rows affected 红框回查高亮（程序排字）" },
+      { "id": "OVL_E17_DENOMINATOR", "episodeId": "E17", "type": "frontend_canvas_overlay", "desc": "三社月报 100/200/0 元与社均 150 元 vs 100 元双分母动态对照条（程序排字）" },
+      { "id": "OVL_E23_DUAL_SESSION", "episodeId": "E23", "type": "frontend_canvas_overlay", "desc": "最后一箱 T1/T2 双会话并发时间轨、锁等待标识与通知冲突闪烁提示（程序排字）" }
+    ]
+  }
+}

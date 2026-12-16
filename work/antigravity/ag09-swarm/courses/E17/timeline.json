@@ -1,0 +1,201 @@
+{
+  "episodeId": "E17",
+  "totalMinutes": 90,
+  "bufferMinutes": 6,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节 · 问题暴露、反例复现与漏行机理剖析（45 分钟）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E17_S1_01",
+          "title": "两页开场与月报悬念导入",
+          "startMin": 0,
+          "endMin": 5,
+          "durationMinutes": 5,
+          "teachingStep": "opening",
+          "owner": "教师大屏领衔",
+          "classroomAction": "展示两页开场：第 1 页定格在“社均 150 元月报旁并排放着三家签约社名单”的画面；第 2 页明示本课 3 项可检验目标与 K175 综合实验任务。若是跳课班级，简述三家签约社与取消单测试卡前情。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "桥头 100 元、青溪 200 元，平均 150 元账全对得上——你敢直接把这份报表发给县助农办吗？"
+          ],
+          "fallbackNote": "断网或跳过动画时直接投屏静态摘要卡片与两份来信文字。"
+        },
+        {
+          "id": "E17_S1_02",
+          "title": "阅读星火邮箱两封需求与初版报表核查",
+          "startMin": 5,
+          "endMin": 13,
+          "durationMinutes": 8,
+          "teachingStep": "business_problem",
+          "owner": "师生共同审单",
+          "classroomAction": "打开星火邮箱，逐句对比老周转发的运营口吻与县助农办邮件中的“全部签约合作社”四字，检查学生机房个人练习库初始化状态（3 社、4 品、3 订单、4 明细）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "县里邮件里多了“全部”两个字，对我们的 SQL 查询意味着哪张表必须做主表（左表）？"
+          ]
+        },
+        {
+          "id": "E17_S1_03",
+          "title": "执行前预测：换用 LEFT JOIN 后 C 社会不会出来",
+          "startMin": 13,
+          "endMin": 19,
+          "durationMinutes": 6,
+          "teachingStep": "prediction",
+          "owner": "全班举手表决",
+          "classroomAction": "投影唐悦刚改完的 SQL（LEFT JOIN 搭配 WHERE o.Status = N'已支付'），先不点执行，邀请全班在“会出现 C 社 / 仍漏掉 C 社 / 语句报错”三项中表态并说出理由；若已有学生提前识破 WHERE 陷阱，立即切换至主动识破承接支线。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "已经从 INNER JOIN 改成 LEFT JOIN 了，C 社的取消单走到 WHERE 这一行时，会被留下还是被扔掉？"
+          ]
+        },
+        {
+          "id": "E17_S1_04",
+          "title": "机房实操（上）：复现 150 元内连接与 WHERE 陷阱",
+          "startMin": 19,
+          "endMin": 33,
+          "durationMinutes": 14,
+          "teachingStep": "operation",
+          "owner": "学生独立上机 + 教师巡视",
+          "classroomAction": "学生在个人 SSMS 练习库（或离线预览器口径对比器）依次运行 02 内连接与 03 外连接 WHERE 陷阱脚本，同时单查 Orders/OrderItem 核实 COOP_C 的 O1703 为 60 元已取消单，填写《口径对比记录表》前两栏。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "对照结果行数：签约表 3 行，查询结果 2 行，缺的那一行在哪个步骤被丢掉了？"
+          ]
+        },
+        {
+          "id": "E17_S1_05",
+          "title": "三大典型反例拆解：WHERE 退化、多表 SUM 误算 60 元与 NULL 均值",
+          "startMin": 33,
+          "endMin": 45,
+          "durationMinutes": 12,
+          "teachingStep": "counterexample",
+          "owner": "教师精讲 + 陆工/苏瑾点评",
+          "classroomAction": "大屏一步步演示 SQL 逻辑执行顺序（FROM/JOIN → WHERE → GROUP BY → SELECT），并重点拆解两个进阶陷阱：① 四表链式 LEFT JOIN 仅移最后 ON 却 SUM(oi.*) 误算取消单 60 元；② 未补零导致 COOP_C 为 NULL，AVG 忽略 NULL 依然输出 150 元。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "就算屏幕终于显示出 3 行，如果 C 社金额是 NULL，AVG(PaidAmount) 的分母到底是 2 还是 3？"
+          ]
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节 · 正确口径重构、业务汇报与独立迁移验收（45 分钟）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E17_S2_01",
+          "title": "机房实操（下）：写出 100 元全量月报与 NOT EXISTS 零成交名单",
+          "startMin": 45,
+          "endMin": 59,
+          "durationMinutes": 14,
+          "teachingStep": "root_cause",
+          "owner": "学生独立编码 + 互查",
+          "classroomAction": "学生自主选用 CTE/派生表 + LEFT JOIN + COALESCE(SUM(...), 0) 或相关子查询完成三社 100/200/0 元全量月报，并用 NOT EXISTS 单独输出零成交回访名单，同时对照“从未下单”与“无已支付单”差异（呼应 E07 反例）。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "如果用 NOT EXISTS 查“从未下过单的合作社”，COOP_C 会出现吗？为什么？"
+          ]
+        },
+        {
+          "id": "E17_S2_02",
+          "title": "许岚评审追问：150 元与 100 元的业务归属与回信撰写",
+          "startMin": 59,
+          "endMin": 69,
+          "durationMinutes": 10,
+          "teachingStep": "business_explanation",
+          "owner": "小组讨论 + 代表发言",
+          "classroomAction": "展示许岚追问：“150 元和 100 元到底哪个对？县里要看哪一群人？光交一个 100 元的平均数，县里能知道有几家没开张吗？”学生完成《县里月报说明》草稿，并听 1–2 位学生口头汇报双口径边界。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果只为了数字好看报 150 元，县里的助农帮扶资源和下一阶段的直播名额会流向哪里？"
+          ]
+        },
+        {
+          "id": "E17_S2_03",
+          "title": "独立迁移验证：换一组订单测试防硬编码",
+          "startMin": 69,
+          "endMin": 81,
+          "durationMinutes": 12,
+          "teachingStep": "observation",
+          "owner": "学生独立迁移作答",
+          "classroomAction": "放出交叉测试集（COOP_A 两笔已支付 61+61 与取消 40、COOP_B 无任何订单、COOP_C 已支付 207），学生不改核心查询逻辑直接复算三社金额（122 / 0 / 207）、零成交社（COOP_B）与双口径均值（164.50 vs 109.67）。此阶段暂停 AI 主动提示。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "换一组数据后，连取消单都没有的 B 社，你的 SQL 还能稳定给出 0 元而不是 NULL 或漏行吗？"
+          ]
+        },
+        {
+          "id": "E17_S2_04",
+          "title": "值班手册沉淀、提交验收与下集伏笔",
+          "startMin": 81,
+          "endMin": 84,
+          "durationMinutes": 3,
+          "teachingStep": "handover_summary",
+          "owner": "教师收束课堂",
+          "classroomAction": "总结“月报复核四步口诀”（核全集行数、查 WHERE 过滤位置、查 NULL 补零、写清分母与零值名单）；教师确认是否写入本班记忆；揭晓下集伏笔：老周联系山南合作社后对方回问“上直播要准备多少箱？”，顺势预告 E18 报表查询变慢的视图与索引优化。",
+          "teacherPausePoint": false
+        },
+        {
+          "id": "E17_S2_05",
+          "title": "机动缓冲与分层答疑",
+          "startMin": 84,
+          "endMin": 90,
+          "durationMinutes": 6,
+          "teachingStep": "buffer",
+          "owner": "教师巡视个别指导",
+          "classroomAction": "用于吸收机房登录延迟、SQL 报错排错与等价写法（CTE vs 相关子查询 vs 条件聚合）展评，确保后排同学完成个人脚本与记录表归档。",
+          "teacherPausePoint": false,
+          "fallbackNote": "若前序环节进度偏紧，优先压缩此 6 分钟缓冲并启用精简方案。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "第 1 节结束超过 45 分钟尚未完成 WHERE 陷阱剖析，或机房环境初始化耗时超过 10 分钟导致第 2 节可用时间不足 35 分钟。",
+    "cuttableSegments": [
+      "E17_S2_05（6 分钟机动缓冲压缩为 0 分钟）",
+      "E17_S1_05 中的多表链式 60 元进阶反例改为口头点拨（节省 5 分钟）",
+      "E17_S2_01 中的相关子查询等价写法留作课后拓展，课内聚焦 CTE+LEFT JOIN+COALESCE 主路径（节省 4 分钟）"
+    ],
+    "minimumCorePath": "保底闭环（75 分钟内完成）：两页开场与需求审单 → 复现 150 元与 WHERE 陷阱 → 写出正确三社 100/200/0 元与 100 元均值 → 回答许岚双口径追问并列出 COOP_C 回访名单 → 交叉集快速口算核验。",
+    "timeSavedMinutes": 15
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "在线大模型角色临场追问",
+      "阿里云百炼云端流式 TTS 语音合成"
+    ],
+    "localSubstitutes": [
+      "离线预览器内置的三社月报统计口径实时对比器（report_metric_comparator）",
+      "dialogue.json 中预审的固定台词、离线文字字幕与三级分层提示卡片",
+      "本地机房 SQL Server + SSMS 离线脚本包（lab/01–05）与纸质/本地 Markdown 学生记录表"
+    ],
+    "continuitySteps": "全班切换为纯字幕 + 本地预写分级提示模式，教师使用离线预览器演示 3 种口径切换，学生在本地 SSMS 独立跑通 01–05 脚本，所有教学目标、反例演示与验收标准 100% 不打折扣完成。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "E17_S1_03",
+      "allowedActions": ["pause_F8", "quiet_F7", "ask_class", "skip_to_next"],
+      "promptForClass": "先别点运行！请投票：把 INNER JOIN 改成 LEFT JOIN 但 WHERE 保留 o.Status = N'已支付'，C 社会不会出现在结果里？"
+    },
+    {
+      "segmentId": "E17_S1_05",
+      "allowedActions": ["pause_F8", "ask_class", "trigger_ai", "step_back", "reset_lab"],
+      "promptForClass": "现在已经用了左连接，沿着 C 社那张取消单 O1703 往下看，它究竟在哪一步消失了？如果补回了这一行却忘了 COALESCE，AVG 又会算成多少？"
+    },
+    {
+      "segmentId": "E17_S2_02",
+      "allowedActions": ["pause_F8", "quiet_F7", "ask_class", "trigger_ai"],
+      "promptForClass": "150 元和 100 元都能算出来且各自算术无误：县助农办到底要看哪一个？光给一个平均数能知道谁没卖出去吗？"
+    },
+    {
+      "segmentId": "E17_S2_03",
+      "allowedActions": ["pause_F8", "quiet_F7", "reset_lab", "skip_to_next"],
+      "promptForClass": "独立迁移自检开始（暂停主动提示）：换用 A=122、B=0、C=207 的交叉订单集，请验证你的 SQL 能否零修改给出全部三社与双口径均值。"
+    }
+  ]
+}

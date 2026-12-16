@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E04",
+  "lessonNo": 4,
+  "week": 2,
+  "title": "实验一 · E-R 图转关系模型",
+  "storyTitle": "你画的是组织架构图吗",
+  "subtitle": "从一张装着两种水果的混合订单出发，破解多对多联系并转换主外键关系模式",
+  "tickets": [
+    "T01"
+  ],
+  "stageId": "stage1",
+  "act": 1,
+  "room": "机房",
+  "calendarFormat": "实验",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K171"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E03"
+    ],
+    "knowledge": [
+      "K014",
+      "K015",
+      "K016",
+      "K021"
+    ],
+    "skipEntryNotice": "跳过E01–E03直接进入实验一时，系统自动注入两位同名陈老师（C1/C2）的顾客区分结论与O0401混合水果订单原始单据，不引用前课未经历对话。"
+  },
+  "roles": [
+    "tang",
+    "chen",
+    "lu",
+    "zhou"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "机房绘图实操与概念转关系模型训练型",
+  "environment": {
+    "primaryEngine": "classroom_workshop",
+    "databaseName": "XiangNong_Stage1_Conceptual",
+    "schemaStage": "stage1",
+    "verificationLabels": [
+      "静态语法核对",
+      "教学模拟"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "团队已确认两位同名“陈老师”必须以顾客编号 C1、C2 区分，商品昨日成交价不能随今日标价覆盖；现需在机房针对“一单装两种水果、横跨两家合作社”的混合订单独立画出 E-R 图并转换为带主外键的关系模式。",
+    "injectedArtifacts": [
+      "混合订单业务样例单据（O0401、O0402）与三家签约合作社清单",
+      "陈一航初稿错图：合作社→商品→订单层级组织架构草图",
+      "两位同名陈老师实体区分备忘（C1 陈明远、C2 陈志强）"
+    ],
+    "defaultPriorState": {
+      "homonymCustomersResolved": true,
+      "mixedOrderId": "O0401",
+      "mixedOrderItemCount": 2,
+      "coopCount": 3,
+      "multiBatchShipmentInCoreScope": false
+    },
+    "quickRecap30s": "团队已明确同名“陈老师”靠 C1/C2 区分且历史成交价须冻结。今天机房实验一面对一张同时装了桥头合作社黔阳冰糖橙（5箱×55元）与青溪合作社永兴黄桃（2箱×48元）的混合订单 O0401（合计 371 元），要拆掉陈一航画歪的三层“组织架构图”，画出含 M:N 联系的 E-R 图并转换为带 PK/FK 的五表关系模式。"
+  },
+  "studentPackageWhitelist": [
+    "student-handbook.md",
+    "student/实验一-E-R图转关系模型指导书.md",
+    "student/同桌互检与关系模式记录表.md",
+    "lab/mixed-order-sample.json",
+    "lab/wrong-models-counterexamples.md"
+  ],
+  "teacherOnlyFiles": [
+    "handbook.md",
+    "teaching-plan.md",
+    "teacher-runbook.md",
+    "teacher-guide.md",
+    "acceptance.json",
+    "animation-storyboard.md",
+    "HANDOFF.md",
+    "lab/correct-relation-schemas.json",
+    "lab/schema-mapping-check.mjs",
+    "tests/verify-e04.mjs"
+  ],
+  "offlineFallback": {
+    "supported": true,
+    "audioFallback": "断网或无音频时自动显示本地字幕条与角色卡片，机房实验全程零外网依赖。",
+    "labFallback": "机房断网或无在线绘图网站时，使用本地纸笔/Word/Draw.io 离线版 + lab/mixed-order-sample.json 完成 E-R 图绘制、五表关系模式书写及同桌互检验算（O0401=371 元）。",
+    "localEntryFiles": [
+      "lab/mixed-order-sample.json",
+      "lab/wrong-models-counterexamples.md",
+      "student/实验一-E-R图转关系模型指导书.md",
+      "student-handbook.md"
+    ]
+  },
+  "pacing90Min": {
+    "format": "机房实验课（45+45 分钟弹性节奏，无每幕硬性倒计时）",
+    "hardCountdownPerAct": false,
+    "f7MuteSupported": true,
+    "f8FullFreezeSupported": true,
+    "normalRoute": "第1节（0-45分）：拆解“组织架构图”误区、剖析 O0401 混合订单、机房独立绘制四实体 E-R 图（标清 1:N、M:N 与联系属性）；第2节（45-90分）：重复列反例爆破、五表关系模式转换与 PK/FK 标注、同桌交叉读图验算（371 vs 391 元）及多批发货边界记录。",
+    "simplifiedRoute": "基础薄弱班先由教师示范 Cooperative—Product（1:N）转换，再放手让学生独立完成 Orders—Product（M:N → OrderItem）转换并互检。",
+    "extendedRoute": "进度较快班可尝试在拓展区草绘 Shipment / ShipmentItem 表头结构，思考如何承接“5 箱拆 3+2 两车发运”的多批发货扩展需求。",
+    "compressedRoute": "时间紧张时同桌互检聚焦 O0401“一单多品”总额 371 元与 P1“一品多单”合计 8 箱两项硬指标，确保五表 PK/FK 准确无误。"
+  },
+  "memoryAnchor": {
+    "uniqueBusinessConflict": "陈一航把“合作社→商品→订单”画成上下级组织架构树，面对一单装两果、跨两家合作社的混合订单 O0401（桥头社黔阳冰糖橙 5箱×55元=275元 + 青溪社永兴黄桃 2箱×48元=96元，合计 371 元）彻底卡死，必须用 M:N 独立关联表 OrderItem 破局。",
+    "coreCounterexamples": [
+      "层级组织架构图错把订单挂在单家合作社下，无法表达跨社混合订单 O0401",
+      "在 Orders 表硬塞 Product1/Qty1/Price1、Product2/Qty2/Price2 重复列，遇第 3 种水果立刻崩盘且无法统计单品总销量",
+      "把多批发货硬说成五表/七表已经覆盖，混淆核心范围与扩展边界"
+    ],
+    "oneSentenceHook": "实体独立、1:N 外码归多端、M:N 必拆关联表 OrderItem；画完必须经得起同桌按数据反读验算。"
+  }
+}

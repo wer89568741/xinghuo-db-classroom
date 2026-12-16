@@ -1,0 +1,83 @@
+{
+  "episodeId": "E06",
+  "events": [
+    {
+      "eventId": "EVT_E06_MISSING_COOP_DIFF",
+      "title": "用差运算找回名单上消失的第三家合作社 COOP_C",
+      "storyline": "value",
+      "firstAppearsIn": "E06",
+      "prerequisiteEvents": ["EVT_E05_LEAVE_SLIP_AND_LIST"],
+      "triggerCondition": "学生完成任务二关系代数推演，定位 Product ⋈ OrderPaid 丢弃悬浮元组 P4(COOP_C)，并通过 AllCoops − DealCoops 找回 COOP_C 且经教师确认。",
+      "involvedRoles": ["zhou", "chen", "tang", "lu", "county_officer"],
+      "businessImpact": "县助农办拿到完整的零成交签约社待回访名单（含通道县山南合作社 COOP_C），避免因运营表口径缺失而遗漏最需要帮扶的合作社。",
+      "knowledgeIds": ["K027", "K030", "K033", "K035"],
+      "followUpEpisodes": ["E07", "E15", "E17", "E23"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E06 通过差运算（AllCoops − DealCoops）与左外连接核实，指出自然连接在订单匹配时丢弃了零成交的 COOP_C 山南合作社，已向老周提交两份核准名单。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当教师跳过 E05 直接进入 E06 时，系统自动注入三家签约合作社通讯录（COOP_A/COOP_B/COOP_C）作为现成附件。",
+        "injectedContext": "背景补述：项目组已有三家签约合作社清单，今天直接核对老周发来的两家运营成交表为何少了第三家。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E05 翻陆工抽屉发现改期休假单的细节",
+          "不假设全班已看过 E05 的逻辑与物理设计变更单"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E06_HANDBOOK_SET_DIFF_RULE",
+      "title": "值班手册新增“查找缺失对象必须以全集为基准”核查条目",
+      "storyline": "growth",
+      "firstAppearsIn": "E06",
+      "prerequisiteEvents": [],
+      "triggerCondition": "学生完成差运算反写空集反例复盘，并写出左外连接与差运算双视角对照结论后，由教师确认归档至值班手册。",
+      "involvedRoles": ["chen", "tang", "lu"],
+      "businessImpact": "为后续 SQL 多表报表开发（E15–E17）留下方法论防线：任何核查“未发生/零成交”对象的查询都必须先明确全集表，不能仅从业务流水表倒推。",
+      "knowledgeIds": ["K026", "K027", "K028", "K029", "K034", "K035"],
+      "followUpEpisodes": ["E15", "E17", "E24"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班已在值班手册记下“查零成交/缺失名单须以全集表做差或左外连接，禁止仅从订单表出发”的核查规则。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "即使跳过前序五课，值班手册仍以独立“关系运算核查卡”页面打开。",
+        "injectedContext": "提示全班：值班手册是研发一组沉淀排查经验的共享文档，本课新增“名单缺失核查规范”一页。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E01 手册最后一页“打我电话”的首次翻页反应",
+          "不提及 E05 为陆工补写休假手册的私下约定"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E06_SU_NOT_ORDERED_QUESTION",
+      "title": "苏瑾提出课尾反问：没成交与从来没人下过单是一回事吗",
+      "storyline": "value",
+      "firstAppearsIn": "E06",
+      "prerequisiteEvents": ["EVT_E06_MISSING_COOP_DIFF"],
+      "triggerCondition": "两份核准名单提交老周后，苏瑾路过工位核对回信措辞时触发，引出 E07 关系演算等价性反例讨论（严禁在本课剧透 E17 山南社十月仅有取消单的真实月报事实）。",
+      "involvedRoles": ["su", "chen", "tang"],
+      "businessImpact": "提醒团队在对外汇报中保持严谨：本课仅证明 COOP_C 在已支付样本表中缺席，尚未核实是否存在未支付或已取消订单，直接衔接 E07 规则等价性验证。",
+      "knowledgeIds": ["K027", "K031", "K035"],
+      "followUpEpisodes": ["E07", "E17"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E06 结尾收到苏瑾的边界追问：“没成交”与“从未下单”是否等价，已作为待核问题转入 E07 关系演算反例检验。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若教师直接跳至 E07，E07 可将该问题作为独立测试单直接呈现，不依赖本课剧情回顾。",
+        "injectedContext": "若本班跳过 E06，后续课次不引用本班在本课的口头争论，仅展示两份待比对的筛选规则文本。",
+        "suppressJokesOrCallbacks": [
+          "禁止在 E06 提前提及 E07 的咖啡赌约",
+          "禁止在 E06 提前透露 E17 山南合作社十月仅有取消单的真实月报结论"
+        ]
+      }
+    }
+  ]
+}

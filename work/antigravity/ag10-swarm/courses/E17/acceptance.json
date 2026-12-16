@@ -1,0 +1,115 @@
+{
+  "episodeId": "E17",
+  "criteria": [
+    {
+      "id": "ACC_E17_01",
+      "category": "db_result",
+      "description": "三社 2026-10 全量月报查询返回恰好 3 行，有效成交金额严格闭合为 COOP_A=100.00、COOP_B=200.00、COOP_C=0.00（非 NULL，未误计 60 元取消单）。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "运行 lab/04 与 lab/05 核对脚本及 tests/verify-e17.mjs 离线 SQLite 沙盒复算"
+    },
+    {
+      "id": "ACC_E17_02",
+      "category": "db_result",
+      "description": "交叉迁移测试集（COOP_A=61+61 与取消 40、COOP_B 无单、COOP_C=207）无需修改查询逻辑即可输出 A=122、B=0、C=207 与零成交社 COOP_B。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "用同一条核心 SQL 在 alternateOrders 测试集复跑并校验结果集与分母"
+    },
+    {
+      "id": "ACC_E17_03",
+      "category": "business_evidence",
+      "description": "准确解释 INNER JOIN 与 LEFT JOIN+WHERE 陷阱导致的漏行机理，并写清 150 元（分母=2，已成交社）与 100 元（分母=3，全部签约社）各自的业务场景与零成交回访对象 COOP_C。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "审阅学生提交的《口径对比记录表》与《县里月报说明》回信内容"
+    },
+    {
+      "id": "ACC_E17_04",
+      "category": "risk_statement",
+      "description": "明确声明数据期间仅限 2026-10（与 E23 直播期 C 社有效首单不冲突），诚实区分离线沙盒实算与机房 SQL Server 尚待验证边界，严禁将 SQLite 沙盒冒充 SQL Server 实测。",
+      "verificationLabel": "尚待机房验证",
+      "mustPass": true,
+      "checkMethod": "检查学生回信、实验脚本注释与值班手册验证口径标注"
+    },
+    {
+      "id": "ACC_E17_05",
+      "category": "handover_artifact",
+      "description": "交付学生独立实验脚本、口径对比记录表、县里月报说明与值班手册“月报四步核对口诀”，保证下一位同事可复跑核对。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "核验交付物清单完整性与师生资料隔离合规性"
+    },
+    {
+      "id": "ACC_E17_06",
+      "category": "risk_statement",
+      "description": "严格落实零行返还分母=0边界（严禁替换为 1，区分 0/0 无符合条件记录与 3 行全 0 均值 0.00 元）以及个人实验库归属保护前置条件（严禁触碰系统库、保护五库或归属不明库，冲突时安全停止不暴力 DROP）。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核验 interactions.json zeroRowBoundary 与 lab/01 归属守卫及教案/手册同步说明"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E17_01",
+      "name": "实验五学生独立实验指导书",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/实验五-学生独立实验指导书.md"
+    },
+    {
+      "id": "DEL_E17_02",
+      "name": "合作社月报统计口径对比记录表",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/口径对比记录表.md"
+    },
+    {
+      "id": "DEL_E17_03",
+      "name": "县里月报说明模板（回信交付）",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student/县里月报说明模板.md"
+    },
+    {
+      "id": "DEL_E17_04",
+      "name": "教师专用走课单与控场应急指南",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student/实验五-学生独立实验指导书.md",
+      "./student/口径对比记录表.md",
+      "./student/县里月报说明模板.md",
+      "./student/2026-10-签约名单与合成订单快照.json",
+      "./student-handbook.md",
+      "./lab/01-初始化数据.sql",
+      "./lab/02-内连接150元对比.sql"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-guide.md",
+      "./teacher-runbook.md",
+      "./lab/synthetic-dataset.json",
+      "./lab/04-正确外连接与子查询100元口径.sql",
+      "./lab/05-核对脚本.sql"
+    ],
+    "forbiddenInStudent": [
+      "teacher-runbook",
+      "教师走课单",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "评分细则答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

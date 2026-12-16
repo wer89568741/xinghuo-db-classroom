@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E05",
+  "verificationLabel": "教学模拟",
+  "note": "本文件全部为湘农鲜达合成教学数据，用于 E05 教室推演逻辑设计与物理设计边界，不涉及任何真实业务或真实数据库。",
+  "referenceSchemaStage1": {
+    "tables": [
+      { "name": "Cooperative", "pk": ["CoopID"], "columns": ["CoopID", "CoopName", "County", "ContactPhone"] },
+      { "name": "Product", "pk": ["ProductID"], "columns": ["ProductID", "ProductName", "CurrentPrice", "Stock", "CoopID"] },
+      { "name": "Customer", "pk": ["CustomerID"], "columns": ["CustomerID", "CustomerName", "Phone", "Address"] },
+      { "name": "Orders", "pk": ["OrderID"], "columns": ["OrderID", "CustomerID", "OrderTime", "Status"] },
+      { "name": "OrderItem", "pk": ["OrderID", "ProductID"], "columns": ["OrderID", "ProductID", "Quantity", "UnitPrice"] }
+    ]
+  },
+  "sampleOrder": {
+    "orderId": "ORD-1001",
+    "orderDate": "2026-09-08",
+    "coopId": "COOP_A",
+    "coopName": "桥头合作社",
+    "customerId": "C1",
+    "customerLabel": "陈明远（陈老师A）",
+    "productId": "P1",
+    "productName": "黔阳冰糖橙",
+    "quantity": 5,
+    "historicalUnitPrice": 48,
+    "historicalTotal": 240,
+    "nextDayCurrentPrice": 55,
+    "distortedTotalIfUnitPriceDeleted": 275,
+    "distortionDelta": 35
+  },
+  "changeRequests": [
+    {
+      "changeId": "CHG-01",
+      "title": "在订单表新增“配送时段备注（DeliverySlot）”列",
+      "proposer": "zhou",
+      "rawRequest": "合作社希望在订单上多记一项“上午送/下午送”的配送时段备注，方便装车。",
+      "layer": "logical",
+      "layerLabel": "逻辑设计变更",
+      "affectedComponents": ["Orders 表结构", "关系模式字段清单", "前台下单与业务单据口径"],
+      "altersOrderSemantics": true,
+      "requiresBusinessConfirm": true,
+      "recommendedAction": "须先与老周及合作社确认字段取值范围与是否允许为空，评审通过后纳入逻辑模式。",
+      "ord1001Effect": "历史订单 ORD-1001 该字段默认留空或补标“未指定”，需明确历史数据兼容口径。"
+    },
+    {
+      "changeId": "CHG-02",
+      "title": "删除订单明细表“历史成交单价（UnitPrice）”改拼商品现价",
+      "proposer": "zhou",
+      "rawRequest": "有人反馈商品表和订单明细表都有单价显得重复，建议删掉 OrderItem.UnitPrice 省点存储空间。",
+      "layer": "logical",
+      "layerLabel": "逻辑设计变更（高危）",
+      "affectedComponents": ["OrderItem 关系模式", "历史成交金额计算口径", "财务对账准确性"],
+      "altersOrderSemantics": true,
+      "requiresBusinessConfirm": true,
+      "recommendedAction": "强烈建议否决并拦截！该项披着“省空间”外衣实为破坏历史交易事实的逻辑变更。",
+      "ord1001Effect": "次日商品表冰糖橙从 48 元涨价至 55 元后，ORD-1001 总额由 240 元被篡改为 275 元（虚增 35 元）。"
+    },
+    {
+      "changeId": "CHG-03",
+      "title": "把订单与商品的多对多联系规范拆出独立订单明细主键",
+      "proposer": "lu",
+      "rawRequest": "固定 Orders 与 OrderItem 的主外键约束关系，支持一笔订单同时购买多种农产品。",
+      "layer": "logical",
+      "layerLabel": "逻辑设计变更",
+      "affectedComponents": ["Orders 与 OrderItem 关系模式", "复合主键 (OrderID, ProductID) 与外键约束"],
+      "altersOrderSemantics": true,
+      "requiresBusinessConfirm": true,
+      "recommendedAction": "须与业务方确认“同一订单是否允许重复出现同一商品行”等业务规则后再定稿。",
+      "ord1001Effect": "ORD-1001 拆分为订单头 + 明细行，金额仍精确保持 5 箱 × 48 元 = 240 元。"
+    },
+    {
+      "changeId": "CHG-04",
+      "title": "将数据文件从旧磁盘目录迁移至独立高速存储卷",
+      "proposer": "lu",
+      "rawRequest": "机房运维准备把数据库主数据文件从系统盘迁到独立高速数据盘，提升磁盘吞吐。",
+      "layer": "physical",
+      "layerLabel": "物理设计变更",
+      "affectedComponents": ["物理数据文件路径", "磁盘 I/O 分布（内模式）"],
+      "altersOrderSemantics": false,
+      "requiresBusinessConfirm": false,
+      "recommendedAction": "研发与运维在测试环境验证后选择非营业低峰窗口执行并留档，无需找合作社重签订单。",
+      "ord1001Effect": "ORD-1001 字段、数量、单价与 240 元总额完全不变（物理数据独立性）。"
+    },
+    {
+      "changeId": "CHG-05",
+      "title": "在 Orders(OrderTime) 上建立非聚集 B+ 树索引",
+      "proposer": "lu",
+      "rawRequest": "运营高频按日期区间查询订单，计划对下单时间列建立非聚集索引加速范围检索。",
+      "layer": "physical",
+      "layerLabel": "物理设计变更",
+      "affectedComponents": ["索引存取路径", "查询计划与写入维护开销（内模式）"],
+      "altersOrderSemantics": false,
+      "requiresBusinessConfirm": false,
+      "recommendedAction": "研发按查询频率与写入代价评估后执行并留档，具体查询计划收益留待 E18 量化验证。",
+      "ord1001Effect": "按日期查找 ORD-1001 更快，查询返回的 5 箱、48 元、240 元结果一字不差。"
+    },
+    {
+      "changeId": "CHG-06",
+      "title": "将高频下单业务表与历史审计日志分盘/分文件组存放",
+      "proposer": "lu",
+      "rawRequest": "把高频读写的订单表与只追加的历史日志分配到不同文件组与物理磁盘，降低 I/O 争用。",
+      "layer": "physical",
+      "layerLabel": "物理设计变更",
+      "affectedComponents": ["文件组布局", "物理存储结构（内模式）"],
+      "altersOrderSemantics": false,
+      "requiresBusinessConfirm": false,
+      "recommendedAction": "由研发与 DBA 规划实施并写入值班手册物理配置记录，不改变任何业务单据口径。",
+      "ord1001Effect": "ORD-1001 的全部业务属性与 240 元金额保持原样不变。"
+    }
+  ],
+  "accessMethodComparison": [
+    { "method": "顺序存取（全表扫描）", "bestFor": "极小表或需读取全表绝大多数记录的批量统计", "tradeoff": "无需索引维护开销，但大表按条件查单笔或单月订单速度慢" },
+    { "method": "B+ 树索引存取", "bestFor": "按日期范围（如 OrderTime 区间）查询、排序与高频等值查找", "tradeoff": "显著加速范围检索，但每次 INSERT/UPDATE/DELETE 需同步维护索引页并占额外空间" },
+    { "method": "哈希存取", "bestFor": "仅做精确等值查找（如按唯一单号直查），不做范围排序", "tradeoff": "不支持大于/小于范围扫描，遇到桶冲突需额外处理" },
+    { "method": "聚簇存储", "bestFor": "高频按同一键一起连接或分组读取的关联记录（如订单与订单明细）", "tradeoff": "大幅减少跨页随机 I/O，但若频繁更新聚簇键值会引发数据搬移开销" }
+  ]
+}

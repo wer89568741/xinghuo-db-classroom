@@ -1,0 +1,109 @@
+{
+  "episodeId": "E06",
+  "criteria": [
+    {
+      "id": "ACC_E06_01",
+      "category": "db_result",
+      "description": "准确完成任务一（黔阳县在售商品推演）：σ_{County='黔阳县'}(Cooperative) 输出 1 行（COOP_A），σ_{SaleStatus='在售'}(Product) 输出 5 行（剔除已下架 P5），自然连接并投影输出 2 行（P1 黔阳冰糖橙 48 元、P6 黔阳高山黄桃 58 元），且能指出自然连接合并重复列（10 列 vs 等值连接 11 列）及笛卡尔积反例的 15 行错配。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "对照 lab/relational-algebra-engine.mjs 沙盒实算结果与学生纸面推演单行数、编号集合"
+    },
+    {
+      "id": "ACC_E06_02",
+      "category": "db_result",
+      "description": "准确完成任务二（零成交合作社核查）：标明 Product ⋈ OrderPaid 为 COOP_C(P4) 作为悬浮元组消失的精确节点，写出 AllCoops({COOP_A,COOP_B,COOP_C}) − DealCoops({COOP_A,COOP_B}) = {COOP_C}，并能通过反写 DealCoops − AllCoops = ∅ 说明差运算不满足交换律。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核对学生推演单上的每步输出集合、消失步骤标记及山南合作社联络信息回连结果"
+    },
+    {
+      "id": "ACC_E06_03",
+      "category": "business_evidence",
+      "description": "完成组合与扩充运算闭合核验：用并运算 ∪ 复原三社全集，用差运算等价式验证交运算 ∩，用除运算 SupplyCat ÷ ReqCategory 得出全品类合作社 {COOP_A, COOP_B}，并写出左外连接 Cooperative ⟕ CoopSalesSummary 三行结果（COOP_C 右侧补 NULL）。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对推演单上的象集记录、外连接三行表格及与差运算的交叉印证说明"
+    },
+    {
+      "id": "ACC_E06_04",
+      "category": "risk_statement",
+      "description": "向老周提交的两份核准名单与星火邮箱回信中，清楚写明“哪一步导致哪个编号消失”，并诚实标注本课仅基于已支付样本表得出结论，未提前推断山南合作社是否曾有取消单（留待 E07 检验）。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "检查学生两份名单汇报模板中的消失步骤归因与待确认边界栏目"
+    },
+    {
+      "id": "ACC_E06_05",
+      "category": "handover_artifact",
+      "description": "提交完整的个人纸面推演单与两份核准名单汇报草稿，并在值班手册补充一条可供同事复用的“缺失对象核查规则”。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对学生提交物是否完整覆盖任务一、任务二、组合运算与值班手册建议条目"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E06_01",
+      "name": "E06 学生课堂任务书与关系集合卡片包",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/任务书与关系集合卡片.md"
+    },
+    {
+      "id": "DEL_E06_02",
+      "name": "关系代数分步推演实操记录单",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/关系代数分步推演记录单.md"
+    },
+    {
+      "id": "DEL_E06_03",
+      "name": "两份核准名单与星火邮箱汇报模板",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student/两份名单汇报模板.md"
+    },
+    {
+      "id": "DEL_E06_04",
+      "name": "E06 教师专用走课单与控场指令",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student-handbook.md",
+      "./student/任务书与关系集合卡片.md",
+      "./student/关系代数分步推演记录单.md",
+      "./student/两份名单汇报模板.md",
+      "./lab/cooperative.csv",
+      "./lab/product.csv",
+      "./lab/order_paid.csv",
+      "./lab/req_category.csv"
+    ],
+    "teacherOnlyFiles": [
+      "./handbook.md",
+      "./teacher-runbook.md",
+      "./teacher-guide.md",
+      "./teaching-plan.md",
+      "./lab/counterexamples.md",
+      "./lab/relational-algebra-engine.mjs"
+    ],
+    "forbiddenInStudent": [
+      "教师走课单",
+      "teacher-runbook",
+      "完整教师参考解",
+      "标准答案",
+      "评分参考答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

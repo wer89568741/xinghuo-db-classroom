@@ -1,0 +1,236 @@
+{
+  "episodeId": "E10",
+  "totalMinutes": 90,
+  "bufferMinutes": 5,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节 · 空库起建、约束自测与无损增列（45 分钟）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG-E10-01",
+          "title": "两页开场与陆工“哑巴复跑”交接令",
+          "startMin": 0,
+          "endMin": 5,
+          "durationMinutes": 5,
+          "teachingStep": "opening",
+          "owner": "教师主持",
+          "classroomAction": "展示 E10 两页开场，承接苏瑾“换一台空电脑还能演示一遍吗”的追问；陆工宣布今日实验规则：脚本写完后互换给同桌在空库跑，原作者不许开口提示。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "一份在自己机器上点一次 F5 成功的脚本，交给同事在新空库执行，最容易卡在哪三处？"
+          ],
+          "fallbackNote": "若跳课直入本课，直接展示开场第二页的试运行三表需求卡，跳过 E09 签字回溯。"
+        },
+        {
+          "id": "SEG-E10-02",
+          "title": "环境核对与三表依赖顺序图",
+          "startMin": 5,
+          "endMin": 10,
+          "durationMinutes": 5,
+          "teachingStep": "business_problem",
+          "owner": "全体学生独立操作",
+          "classroomAction": "运行只读核对脚本 00-机房环境与空库核对.sql，确认实例代号、SQL Server 版本、当前个人练习库（严禁选 master 等系统库）及建表权限；在任务单手绘 Customer -> Orders 与 Product 的建表顺序图。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么要先建 Customer 表、先写客户 C1/C2，再建 Orders 表和写 4 张订单？"
+          ],
+          "fallbackNote": "若机房学生账号无 CREATE DATABASE 权限，直接切入教师预分配的个人练习空库，并在记录单勾选“使用预分配库”。"
+        },
+        {
+          "id": "SEG-E10-03",
+          "title": "建表顺序与增列行为预测",
+          "startMin": 10,
+          "endMin": 15,
+          "durationMinutes": 5,
+          "teachingStep": "prediction",
+          "owner": "全班举手预测",
+          "classroomAction": "打开课堂交互卡片，先请全班预测两件事：① 客户表尚空时先执行订单 INSERT 会发生什么；② 用 ALTER TABLE 给已有数据的 Product 新增 Origin 列后，原有 P1 行的产地是什么值。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "客户表还是空的，先写订单会成功、报主键错，还是报外键错？",
+            "ALTER TABLE 新增一列后，原来的 P1 行会自动填上“黔阳”，还是先变成 NULL？"
+          ],
+          "fallbackNote": "教师用 F7 保持安静讨论，严禁在学生预测前提前揭晓回查结果。"
+        },
+        {
+          "id": "SEG-E10-04",
+          "title": "从空库独立建三表并验证合法与边界写入",
+          "startMin": 15,
+          "endMin": 35,
+          "durationMinutes": 20,
+          "teachingStep": "operation",
+          "owner": "学生机独立编写与运行",
+          "classroomAction": "学生在个人练习库编写并运行三表建表与初始化脚本（Product 1 行 P1/5箱、Customer 2 行 C1/C2、Orders 4 行 1..4），按要求写出各字段类型理由，并在临时测试块或沙盒中复测 -5/0/8 与 C999/C1，确保最终基线回归 1/2/4 行与 P1=5。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "测完 0 和 8 之后，怎样确认你的练习库回到 P1=5 的标准起点，避免干扰后续同桌核对？"
+          ],
+          "fallbackNote": "教师巡场重点检查三类高频错误：漏建外键、把 Stock 检查写成 >0、把测试脏数据留在基线里。"
+        },
+        {
+          "id": "SEG-E10-05",
+          "title": "保留旧数据 ALTER TABLE 增产地列并回填",
+          "startMin": 35,
+          "endMin": 45,
+          "durationMinutes": 10,
+          "teachingStep": "observation",
+          "owner": "学生实操 + 大屏对比",
+          "classroomAction": "对已有 1/2/4 行的练习库执行 ALTER TABLE Product ADD Origin NVARCHAR(20) NULL，先回查观察 P1 的 Origin 为 NULL，再执行带 WHERE 的定向 UPDATE 回填 N'黔阳'；核对改前/改后三表行数（1/2/4）与 P1 库存（5）均无损。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果只执行了 ALTER TABLE 却忘了把这一步补进完整脚本，交给同桌跑会发生什么？"
+          ],
+          "fallbackNote": "课间前提醒学生将当前能跑通的脚本保存为 v1.0，准备第二节互换盲跑。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节 · 交换盲跑、同库幂等再跑与订单明细迁移（45 分钟）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG-E10-06",
+          "title": "同桌交换脚本：另一份空库盲跑与卡点取证",
+          "startMin": 45,
+          "endMin": 60,
+          "durationMinutes": 15,
+          "teachingStep": "counterexample",
+          "owner": "两人结对互测",
+          "classroomAction": "同桌互换 v1.0 脚本，在自己的另一份独立空库（或新建架构/空测试库）严格按脚本说明盲跑，原作者全程不口头补救；接手人如实记下起点、成功步骤、首个失败位置（常见：顺序错、漏写 Origin 改表步骤、硬编码了原作者库名）及最终回查。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "你接手同桌脚本时卡在第一处的地方，是代码写错了，还是说明漏了前置条件？"
+          ],
+          "fallbackNote": "大屏可同步演示 src/demo/lab.ts 对应场景（缺产地列与先插订单反例）作为全班共性复盘素材。"
+        },
+        {
+          "id": "SEG-E10-07",
+          "title": "修订脚本并在本人同库幂等再跑",
+          "startMin": 60,
+          "endMin": 70,
+          "durationMinutes": 10,
+          "teachingStep": "root_cause",
+          "owner": "原作者修订与自验",
+          "classroomAction": "原作者根据同桌反馈修订脚本为 v2.0（补齐父子顺序、纳入 Origin 增列与回填、增加 IF OBJECT_ID/IF COL_LENGTH/IF NOT EXISTS 幂等守卫），先记新版首次运行结果，再在本人已执行过的同一库直接再按一次 F5，核验仍为 1/2/4 行、P1=5 且 Origin='黔阳'、零重复行、零报错。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "异库首跑通过和同库再跑通过，分别证明了脚本的哪一种工程能力？"
+          ],
+          "fallbackNote": "强调严禁靠 DROP DATABASE 粗暴清空他人数据来伪装“可重跑”，必须保留原有合法记录。"
+        },
+        {
+          "id": "SEG-E10-08",
+          "title": "末尾独立迁移：订单明细表 OrderItem 设计与双反例",
+          "startMin": 70,
+          "endMin": 82,
+          "durationMinutes": 12,
+          "teachingStep": "operation",
+          "owner": "学生独立考核迁移",
+          "classroomAction": "在本人独立练习副本（不覆盖课堂三表基线）中新建 OrderItem(OrderID, ProductID, Quantity)，设置复合主键、双外键及 CHECK (Quantity > 0)；先写合法样例 (1,'P1',2)，再分别预测并测试 Quantity=0 与 ProductID='P999'，记录原始反馈与设计理由。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "商品库存 Stock 允许为 0，为什么订单明细里的购买数量 Quantity 不能为 0？"
+          ],
+          "fallbackNote": "此项为检验真实迁移能力的核心个人作业，课堂大屏不展示完整答案代码。"
+        },
+        {
+          "id": "SEG-E10-09",
+          "title": "分口径交接回信与下集 E11 伏笔",
+          "startMin": 82,
+          "endMin": 85,
+          "durationMinutes": 3,
+          "teachingStep": "business_explanation",
+          "owner": "全班汇总 + 教师点拨",
+          "classroomAction": "对照星火邮箱模板整理交接回信：分开列明“沙盒实算”与“机房 SQL Server 验证”的实测范围，未跑完项如实标“尚待机房验证”；播放结尾 IM：合作社来电换了联系电话，老周问“改一个号码两分钟够了吧？”，埋下 E11 宽表更新异常伏笔。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "三张试运行表已经能交接复跑了，但如果合作社联系电话散落在旧宽表里，改一次真的只要两分钟吗？"
+          ],
+          "fallbackNote": "提醒学生将个人实验报告、v1/v2 脚本与复跑记录打包提交，课堂大屏记录不可代交。"
+        },
+        {
+          "id": "SEG-E10-10",
+          "title": "机房收尾缓冲与个体排错",
+          "startMin": 85,
+          "endMin": 90,
+          "durationMinutes": 5,
+          "teachingStep": "buffer",
+          "owner": "教师巡场兜底",
+          "classroomAction": "为进度略慢的学生提供 5 分钟收尾缓冲，协助核对 OrderItem 外键命名或保存脱敏实验记录，确认无遗留挂起事务并正确退出练习环境。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "提交前请再核一遍：你的记录单里有没有真实姓名/学号泄露到共享模板，或者漏填测试环境口径？"
+          ],
+          "fallbackNote": "若全班提前完成，可请 1 名主动一次跑通同桌脚本的学生分享其脚本注释与防重技巧。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "若机房环境登录/权限排查耗时超过 15 分钟，或第一节结束时尚未完成 ALTER TABLE 增列步骤。",
+    "cuttableSegments": [
+      "压缩 SEG-E10-04 中对 -5/0/8 与 C999/C1 的重复手工输入（保留 -5 与 C999 两条关键反例即可，省 5 分钟）",
+      "将 SEG-E10-08 中 OrderItem 的第二条反例（P999）转为课后实验报告必补实操项，课堂优先完成建表与 Quantity=0 验证（省 5 分钟）"
+    ],
+    "minimumCorePath": "保底必须完整跑通：环境核对（避开系统库）→ 空库按序建三表（1/2/4行）→ ALTER TABLE 补 Origin='黔阳' 且保留 Stock=5 → 同桌异库首跑与本人同库幂等再跑对照 → OrderItem 合法与 Quantity=0 边界分析。",
+    "timeSavedMinutes": 10
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "在线 AI 角色点评（DeepSeek/OpenAI）",
+      "阿里云百炼实时云端语音合成"
+    ],
+    "localSubstitutes": [
+      "本地离线 HTML 预览器（seven_step_card_flow 六组预计算实验卡片 + 沙盒对照表）",
+      "大字号本地字幕与 dialogue.json 预写三级提示文本",
+      "本地 SQLite 内存沙盒自检（verify-e10.mjs）与离线发放的学生实验任务书/SQL 模板"
+    ],
+    "continuitySteps": "断网时自动切入离线字幕与预写提示，机房局域网 SQL Server 实操不受外网影响；若连机房 SQL Server 实例也临时故障，则全班改用本地离线交互卡片完成六组对照预测与推演，并在实验报告中严格勾选“沙盒实算/尚待机房验证”留待下次上机补验。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG-E10-01",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "skip_to_next"
+      ],
+      "promptForClass": "先不翻答案：换一个同事在空库跑你的脚本，最容易卡在哪一步？"
+    },
+    {
+      "segmentId": "SEG-E10-03",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "请全班举手预测：客户表空着先插订单会怎样？加完产地列后原记录会怎样？"
+    },
+    {
+      "segmentId": "SEG-E10-06",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "step_back",
+        "reset_lab"
+      ],
+      "promptForClass": "原作者先管住嘴！让接手同学读出第一条原始报错或缺失的列。"
+    },
+    {
+      "segmentId": "SEG-E10-07",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "reset_lab"
+      ],
+      "promptForClass": "同库再按一次 F5 后，拿哪四项回查数字证明既没丢旧数据，也没重复写入？"
+    }
+  ]
+}

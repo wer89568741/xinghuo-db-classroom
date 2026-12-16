@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 24 课 · 课前机房检查与应急备用方案</title>
+<link rel="icon" href="assets/spark.svg">
+<style>
+  :root{font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#142f45;background:#f7faf9}
+  body{margin:0;padding:24px;max-width:1080px;margin-inline:auto;line-height:1.65}
+  h1{margin:0 0 8px;font-size:24px}
+  h2{margin:22px 0 10px;font-size:18px;color:#0b6656;border-left:4px solid #ef791d;padding-left:10px}
+  .card{background:#fff;border:1px solid #d0dede;border-radius:10px;padding:14px 18px;margin-bottom:14px;font-size:14px}
+  ul,ol{margin:6px 0;padding-left:22px}
+  li{margin:4px 0}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d0dede;font-size:14px;margin:10px 0}
+  th,td{border:1px solid #dce6e7;padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#edf5f4;white-space:nowrap}
+  code{font-family:Consolas,monospace;background:#eef3f6;padding:1px 5px;border-radius:4px;font-size:13px}
+  .danger{background:#fdf1ef;border:1px solid #e6a49d;color:#8e2219;border-radius:8px;padding:10px 14px;font-size:14px;margin:12px 0}
+  code{overflow-wrap:anywhere}th{white-space:normal}tr,.danger{break-inside:avoid}
+  @page{size:A4 portrait;margin:11mm}
+  @media print{body{padding:0;background:white;line-height:1.35}h1{font-size:19px}h2{font-size:14px;margin:11px 0 5px;break-after:avoid}
+    .card,table,.danger,code,li{font-size:11.5px}th,td,.card,.danger{padding:5px}table,.card,ul,ol{margin-block:4px}ul,ol{padding-left:18px}}
+</style>
+</head>
+<body>
+<h1>第 24 课《陆工休假的一天》· 机房检查与应急方案</h1>
+<div class="danger"><b>遇同名即停。</b> 只在获准的空白实例建 <code>XiangNong_Lab</code>，另库还原到 <code>_Full</code>、<code>_Diff</code>、<code>_Time</code>。保留同名原库、副本、数据文件及全部旧介质。<code>XN24_01</code> 和其他库同样受保护。不删除、不覆盖、不分发管理密码。有冲突时用独立教学模拟。</div>
+<h2>一、课前 20 分钟</h2>
+<div class="card"><ol>
+  <li><b>解压整个教师包。</b> 双击 <code>启动第24课.cmd</code>，保留服务窗口，按窗口显示的本机地址进入。核对“SQL Server 实测 · 教师机”。在 <code>课前试音.html</code> 抽听角色，23 句百炼配音随包提供。广播时不输入密钥，共用机不保存个人配置。</li>
+  <li><b>先在 master 只读试跑 00。</b> 双击虚拟桌面 SSMS，Ctrl+O 打开 <code>00-检查环境.sql</code>，取消选区按 F5。核对 SQL Server 2019 版本、服务器时间、默认备份目录和可见同名库。在“此电脑”逐层定位。00 无法证明建库、备份、读文件或还原权限，另与机房管理员确认登录身份及 SQL 服务账户权限。</li>
+  <li><b>抽查两台学生机。</b> 确认中文版桌面 SSMS 能用 Windows 身份验证连入各自的独立实例。只分发 14 页手册、空白记录和 <code>00–07</code> 共 8 份 SQL。核对 00 的结果。08 由教师演示。</li>
+  <li><b>后排实看。</b> 广播桌面，检查右键二级菜单、长路径、结果表和对话框底部。Alt+= / Alt+− 调整字号。测试 F7 和 F8，若与广播软件冲突，用鼠标触顶点控制栏。先确认学生能看清，再打开任务邮件。</li>
+</ol></div>
+<h2>二、现场换路</h2>
+<table>
+<thead><tr><th>现场情况</th><th>先做什么</th><th>记录来源</th></tr></thead>
+<tbody>
+<tr><td>双方具备权限</td><td>路径 A。教师机实连广播，学生在获准的空白实例独立操作。每人抄本机 05 时间。</td><td>个人实测另记</td></tr>
+<tr><td>学生机权限不足</td><td>路径 B。保留教师实训进度，学生只做获准核对或观察。03、04、07 分别需要相应副本，不能强行执行。</td><td>只读或教师演示</td></tr>
+<tr><td>教师机权限不足、有旧库或服务不可用</td><td>路径 C。直接双击 <code>index.html</code>，或 Alt+M 选择 C 并开新一轮。核对“教学模拟”。切换不会删除真实库。退出前保留原轮记录。</td><td>模拟，不记实测</td></tr>
+<tr><td>断网或无在线配置</td><td>本机 SQL Server 不依赖外网。Alt+M 选仅本地对白，触顶选已有音频或仅字幕。</td><td>按实际实验环境</td></tr>
+<tr><td>暂停或进度落后</td><td>F7 停自动消息，仍可操作、问答。F8 阻止新提交，已提交任务仍在跟踪。恢复后先看结果。落后时记录卡点，保留最后约 12 分钟做权限与交接。</td><td>缺项填待办</td></tr>
+</tbody></table>
+<h2>三、桌面文件与还原</h2>
+<div class="card"><ol>
+<li>备份列表“删除”只移除目标行。点“添加 → …”逐级选目录，填未占用的新文件名。回到此电脑按 F5，右键属性核对文件字节和修改时间。备份历史中的备份集大小单列。</li>
+<li>“数据库 → 还原数据库 → 设备 → … → 添加”打开定位窗口。选同一份文件，第一次确定回到设备列表，第二次确定回到计划。填新库名，核对“文件 → 还原为”的两条新路径和“选项”，最后才确定还原。禁止勾选覆盖或尾日志。</li>
+<li>目录不见、无权、文件缺失、头部不符时停止。网页只展示可核准的课堂介质。执行结果不明时保留服务窗口，用同一浏览器回到原轮，刷新对象树、查消息与历史，勿重复提交。缺少证据时登记责任人与复查安排，暂不签收。</li>
+</ol></div>
+<h2>四、常见消息与处理</h2>
+<table>
+<thead><tr><th>消息</th><th>现场处理</th></tr></thead>
+<tbody>
+<tr><td>51000 / 51002 / 51003</td><td>核对 01 的数据库下拉框、空库归属和恢复模式。已有表时停止初始化。</td></tr>
+<tr><td>262 / 3201</td><td>核对建库授权。备份设备无法打开时，结合操作系统消息检查路径、占用和服务账户权限。</td></tr>
+<tr><td>1834</td><td>检查“文件”页，两条物理文件名都要含新副本名。不得使用原库的 .mdf 或 .ldf。</td></tr>
+<tr><td>3117 / 3118</td><td>核对完整基线和副本状态。_Diff 先完整 NORECOVERY，再差异 RECOVERY。已提前联机的副本保留，切模拟另练。</td></tr>
+<tr><td>4305 / 4326</td><td>检查本轮完整、差异、两份连续日志和 05 时间。缺日志或所选日志太早时停止，不能强行联机。</td></tr>
+<tr><td>229</td><td>08 中逐项对照执行身份、允许与拒绝、回收后再查和 REVERT。其他场合的拒绝须单独核实。</td></tr>
+</tbody></table>
+</body>
+</html>

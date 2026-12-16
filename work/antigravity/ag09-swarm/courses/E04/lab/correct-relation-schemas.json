@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "episodeId": "E04",
+    "stageId": "stage1",
+    "audience": "teacher_reference_only",
+    "verificationLabel": "静态语法核对",
+    "description": "E04 实验一 E-R 图向关系模型转换的标准五表参考模式（教师核对与静态脚本校验用，严禁放入 student/ 目录）。"
+  },
+  "erConversionSummary": {
+    "entitiesCount": 4,
+    "relationshipsCount": 3,
+    "resultingTablesCount": 5,
+    "rulesApplied": [
+      "规则 1（实体转关系）：Cooperative、Product、Customer、Orders 四个强实体各转换为一张独立关系表，各自保留其主码与固有属性。",
+      "规则 2（1:N 联系合入多端）：供货（Cooperative 1:N Product）将 CoopID 合入 Product 作外码；下单（Customer 1:N Orders）将 CustomerID 合入 Orders 作外码。",
+      "规则 3（M:N 联系独立成表）：包含（Orders M:N Product）转换为独立关联表 OrderItem，将两端主码组合成复合主码 (OrderID, ProductID)，分别设为外码参照 Orders 与 Product，并携带联系属性 Quantity 与 UnitPrice。"
+    ]
+  },
+  "schemas": [
+    {
+      "tableName": "Cooperative",
+      "chineseName": "合作社",
+      "primaryKey": [
+        "CoopID"
+      ],
+      "foreignKeys": [],
+      "columns": [
+        {
+          "name": "CoopID",
+          "nullable": false,
+          "role": "PK",
+          "domainNote": "合作社唯一编号，如 COOP_A / COOP_B / COOP_C"
+        },
+        {
+          "name": "CoopName",
+          "nullable": false,
+          "role": "ATTR",
+          "domainNote": "合作社名称"
+        },
+        {
+          "name": "County",
+          "nullable": false,
+          "role": "ATTR",
+          "domainNote": "所在县区"
+        },
+        {
+          "name": "ContactPhone",
+          "nullable": false,
+          "role": "ATTR",
+          "domainNote": "脱敏合成联系电话"
+        }
+      ],
+      "notation": "Cooperative(<u>CoopID</u>, CoopName, County, ContactPhone)"
+    },
+    {
+      "tableName": "Product",
+      "chineseName": "商品",
+      "primaryKey": [
+        "ProductID"
+      ],
+      "foreignKeys": [
+        {
+          "column": "CoopID",
+          "refTable": "Cooperative",
+          "refColumn": "CoopID",
+          "fromRelationship": "供货 (1:N)"
+        }
+      ],
+      "columns": [
+        {
+          "name": "ProductID",
+          "nullable": false,
+          "role": "PK",
+          "domainNote": "商品唯一编号，如 P1 / P3 / P5"
+        },
+        {
+          "name": "ProductName",
+          "nullable": false,
+          "role": "ATTR",
+          "domainNote": "商品名称"
+        },
+        {
+          "name": "CurrentPrice",
+          "nullable": false,
+          "role": "ATTR",
+          "domainNote": "当前标价（> 0），随活动或调价变化"
+        },
+        {
+          "name": "Unit",
+          "nullable": false,
+          "role": "ATTR",
+          "domainNote": "销售计量单位（如：箱）"
+        },
+        {
+          "name": "CoopID",
+          "nullable": false,
+          "role": "FK",
+          "domainNote": "所属供货合作社编号，参照 Cooperative(CoopID)"
+        }
+      ],
+      "notation": "Product(<u>ProductID</u>, ProductName, CurrentPrice, Unit, CoopID[FK->Cooperative.CoopID])"
+    },
+    {
+      "tableName": "Customer",
+      "chineseName": "顾客",
+      "primaryKey": [
+        "CustomerID"
+      ],
+      "foreignKeys": [],
+      "columns": [
+        {
+          "name": "CustomerID",
+          "nullable": false,
+          "role": "PK",
+          "domainNote": "顾客唯一编号（如 C1 / C2），消除同名陈老师歧义"
+        },
+        {
+          "name": "CustomerName",
+          "nullable": false,
+          "role": "ATTR",
+          "domainNote": "顾客姓名"
+        },
+        {
+          "name": "Phone",
+          "nullable": false,
+          "role": "ATTR",
+          "domainNote": "脱敏合成联系号"
+        },
+        {
+          "name": "Address",
+          "nullable": false,
+          "role": "ATTR",
+          "domainNote": "默认收货地址"
+        }
+      ],
+      "notation": "Customer(<u>CustomerID</u>, CustomerName, Phone, Address)"
+    },
+    {
+      "tableName": "Orders",
+      "chineseName": "订单",
+      "primaryKey": [
+        "OrderID"
+      ],
+      "foreignKeys": [
+        {
+          "column": "CustomerID",
+          "refTable": "Customer",
+          "refColumn": "CustomerID",
+          "fromRelationship": "下单 (1:N)"
+        }
+      ],
+      "columns": [
+        {
+          "name": "OrderID",
+          "nullable": false,
+          "role": "PK",
+          "domainNote": "订单唯一编号，如 O0401 / O0402"
+        },
+        {
+          "name": "CustomerID",
+          "nullable": false,
+          "role": "FK",
+          "domainNote": "下单顾客编号，参照 Customer(CustomerID)"
+        },
+        {
+          "name": "OrderTime",
+          "nullable": false,
+          "role": "ATTR",
+          "domainNote": "下单时间"
+        },
+        {
+          "name": "Status",
+          "nullable": false,
+          "role": "ATTR",
+          "domainNote": "订单状态（如 待发货 / 已支付 / 已取消）"
+        }
+      ],
+      "notation": "Orders(<u>OrderID</u>, CustomerID[FK->Customer.CustomerID], OrderTime, Status)"
+    },
+    {
+      "tableName": "OrderItem",
+      "chineseName": "订单明细",
+      "primaryKey": [
+        "OrderID",
+        "ProductID"
+      ],
+      "foreignKeys": [
+        {
+          "column": "OrderID",
+          "refTable": "Orders",
+          "refColumn": "OrderID",
+          "fromRelationship": "包含 (M:N)"
+        },
+        {
+          "column": "ProductID",
+          "refTable": "Product",
+          "refColumn": "ProductID",
+          "fromRelationship": "包含 (M:N)"
+        }
+      ],
+      "columns": [
+        {
+          "name": "OrderID",
+          "nullable": false,
+          "role": "PK,FK",
+          "domainNote": "复合主码之一，参照 Orders(OrderID)"
+        },
+        {
+          "name": "ProductID",
+          "nullable": false,
+          "role": "PK,FK",
+          "domainNote": "复合主码之二，参照 Product(ProductID)"
+        },
+        {
+          "name": "Quantity",
+          "nullable": false,
+          "role": "ATTR",
+          "domainNote": "本次订购箱数（> 0），源自 M:N 联系属性"
+        },
+        {
+          "name": "UnitPrice",
+          "nullable": false,
+          "role": "ATTR",
+          "domainNote": "下单瞬间冻结的历史成交单价（> 0），不随商品现价变动"
+        }
+      ],
+      "notation": "OrderItem(<u>OrderID</u>[FK->Orders.OrderID], <u>ProductID</u>[FK->Product.ProductID], Quantity, UnitPrice)"
+    }
+  ],
+  "extensionProposalOutOfCore": {
+    "tables": [
+      "Shipment(<u>ShipmentID</u>, OrderID[FK->Orders.OrderID], BatchNo, ShipDate, Status)",
+      "ShipmentItem(<u>ShipmentID</u>[FK->Shipment.ShipmentID], <u>ProductID</u>[FK->Product.ProductID], ShippedQty)"
+    ],
+    "note": "仅作七表之外的扩展讨论思路，本课及 Stage 1–5 核心关系模式不强制纳入。"
+  }
+}

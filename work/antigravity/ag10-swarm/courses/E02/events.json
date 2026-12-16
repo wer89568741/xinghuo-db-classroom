@@ -1,0 +1,129 @@
+{
+  "episodeId": "E02",
+  "events": [
+    {
+      "eventId": "EVT_E02_THREE_FINAL_EXCEL",
+      "title": "三份“最终版”台账并发覆盖与权限失控排查",
+      "storyline": "career",
+      "firstAppearsIn": "E02",
+      "prerequisiteEvents": [
+        "EVT_E01_COOP_SLIP_GAP"
+      ],
+      "triggerCondition": "老周在 09:22 发送含 v1(09:10)、v2(09:15)、v3(09:18) 三份附件的急件，全班完成版本对比并找出 G2 丢失更新、C2/C3 电话冗余、H2 越权改价与 R02 整行误删。",
+      "involvedRoles": [
+        "zhou",
+        "chen",
+        "tang",
+        "lu",
+        "xu",
+        "warehouse"
+      ],
+      "businessImpact": "阻止了直接按最新时间戳覆盖导致陈老师货发旧址、林老师 2 箱漏单及合作社账面少算 244 元的业务事故，正式确立引入 DBMS 替代散落 Excel 传群的项目方向。",
+      "knowledgeIds": [
+        "K003",
+        "K004",
+        "K005",
+        "K006",
+        "K007",
+        "K008",
+        "K009"
+      ],
+      "followUpEpisodes": [
+        "E03",
+        "E08",
+        "E11",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E02 完成了三份“最终版”台账（09:10/09:15/09:18）差异核查，识破并发覆盖、冗余电话、仓库越权改价与 R02 误删，并向许岚提交了版本差异、岗位权限清单与 4 项待业务确认项。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当班级跳过 E01 直接进入 E02 时，不依赖 EVT_E01_COOP_SLIP_GAP 的历史档案。",
+        "injectedContext": "自动呈现 1 分钟桥头合作社纸单前情速览卡：9 月 8 日合作社接单 5 箱、仓库实发 3 箱且缺共同订单号，今晨老周改用 Excel 传群核对却引发三份最终版撞车。",
+        "suppressJokesOrCallbacks": [
+          "E01 门口拉错门与指路去停车场的玩笑",
+          "E01 本班是否曾选过直接补发 2 箱的未发生记忆"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E02_HANDBOOK_FIRST_PAGE",
+      "title": "研发一组值班手册补写第一页（排查四步法与权限基线）",
+      "storyline": "growth",
+      "firstAppearsIn": "E02",
+      "prerequisiteEvents": [
+        "EVT_E02_THREE_FINAL_EXCEL"
+      ],
+      "triggerCondition": "学生提交经许岚确认三要素齐备的验收回信后，将版本冲突排查四步法与岗位最小权限表正式写入值班手册。",
+      "involvedRoles": [
+        "lu",
+        "xu",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "打破值班手册末页只有“打我电话”的空白现状，为后续 E05 补手册、E12 补改价守则直至 E24 陆工休假独立接班奠定第一份书面规程。",
+      "knowledgeIds": [
+        "K007",
+        "K008",
+        "K009"
+      ],
+      "followUpEpisodes": [
+        "E05",
+        "E12",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班已将 E02 冲突排查四步法与五岗位最小权限清单写入研发一组值班手册第一页。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "即使班级跳过 E01 未看过陆工递手册画面，本课仍可直接展示空白手册卡片并写入第一页规程。",
+        "injectedContext": "向学生说明研发一组正从零整理可交接的值班手册，本课记录第一条团队数据管理与权限规范。",
+        "suppressJokesOrCallbacks": [
+          "E01 现场翻到“打我电话”时的课堂即兴互动"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E02_TWO_TEACHER_CENS_HOOK",
+      "title": "回电证实同一天有两位陈老师（衔接 E03 悬念）",
+      "storyline": "career",
+      "firstAppearsIn": "E02",
+      "prerequisiteEvents": [
+        "EVT_E02_THREE_FINAL_EXCEL"
+      ],
+      "triggerCondition": "E02 验收回信完成并进入尾声环节（ACT_E02_06）时，老周接到桥头合作社回电并在项目群发出确认消息。",
+      "involvedRoles": [
+        "zhou",
+        "tang",
+        "chen"
+      ],
+      "businessImpact": "揭示仅靠收货人姓名“陈老师”无法唯一标识订单和顾客，直接开启 E03《两位陈老师，五箱橙子》的实体、属性、联系与主键设计任务。",
+      "knowledgeIds": [
+        "K003",
+        "K004"
+      ],
+      "followUpEpisodes": [
+        "E03"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "E02 尾声已确认 9 月 8 日桥头合作社有两位同名“陈老师”下单，待 E03 用编号拆分顾客、商品、订单与明细。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若后续班级跳过 E02 直接进入 E03，由 E03 前情卡静态呈现两位陈老师背景，不引用本课未经历的课堂讨论。",
+        "injectedContext": "直接展示两张均写着“陈老师”的 9 月 8 日单据，引出“为什么不能用姓名当唯一标识”的思考。",
+        "suppressJokesOrCallbacks": [
+          "E02 课堂中某组学生关于命名规范的即兴发言"
+        ]
+      }
+    }
+  ]
+}

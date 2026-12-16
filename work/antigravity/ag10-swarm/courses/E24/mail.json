@@ -1,0 +1,157 @@
+{
+  "episodeId": "E24",
+  "inbox": [
+    {
+      "mailId": "MAIL_E24_PAPER",
+      "from": "xu",
+      "to": ["chen", "tang"],
+      "cc": [],
+      "subject": "存档 · 第一天的两张纸单",
+      "timestamp": "入职日（历史存档）",
+      "priority": "normal",
+      "triggerCondition": "课前默认归档，第 1 幕与第 9 幕首尾对照打开",
+      "body": "合作社写了五箱橙子。仓库写了三箱，旁边还加了一句“本车已发完”。两张纸上都只有一个陈老师。你还记得我们当时没敢直接补发的原因吗？今天交班时，请把这封旧存档重新拿出来对照。",
+      "attachments": [
+        {
+          "id": "ATT_PAPER",
+          "name": "入职首日两张纸单对照说明.md",
+          "fileType": "md",
+          "relativePath": "./student-handbook.md",
+          "summary": "记录纸单 A（合作社 5 箱）与纸单 B（仓库实发 3 箱、本车已发完）的证据缺口，用于第 9 幕区分数据库已证事实与仓库待核物流。"
+        }
+      ]
+    },
+    {
+      "mailId": "MAIL_E24_TASK",
+      "from": "xu",
+      "to": ["chen", "tang"],
+      "cc": ["su"],
+      "subject": "陆工今天休假，你们接班",
+      "timestamp": "08:45",
+      "priority": "high",
+      "triggerCondition": "第 1 幕进入工位自动抵达",
+      "body": "早上好。陆工请假批准了，今天请你们独立值班。\n\n合作社刚问我，如果现在这块硬盘坏了，昨天的订单还找得回来吗？先别急着答应。请在独立练习库 XiangNong_Lab 里准备一份备份，记清它装下了哪些生意。第一天那两张纸，我也夹回蓝文件夹了。\n\n下午交班时，请把能演示的、能承诺的分开写。",
+      "attachments": [
+        {
+          "id": "ATT_HANDBOOK",
+          "name": "研发一组值班手册（四表版）.md",
+          "fileType": "md",
+          "relativePath": "./student-handbook.md",
+          "summary": "陆工留下的四表 XiangNong_Lab 操作流程、恢复顺序规则与错误码排查表。"
+        },
+        {
+          "id": "ATT_SCRIPT_MAP",
+          "name": "AG06四表脚本与验证口径对照.md",
+          "fileType": "md",
+          "relativePath": "./lab/ag06-script-map.md",
+          "summary": "只读索引 00–07 学生实操脚本与 08 教师演示边界。"
+        }
+      ]
+    },
+    {
+      "mailId": "MAIL_E24_PROOF",
+      "from": "xu",
+      "to": ["chen", "tang"],
+      "cc": ["su"],
+      "subject": "请证明两份备份真的能用",
+      "timestamp": "10:20",
+      "priority": "high",
+      "triggerCondition": "第 4 幕（完成完整备份与差异备份后）",
+      "body": "先在“此电脑”里核对两份备份文件的名称、大小和修改时间。请分别还原到两个新库，原库留着。\n\n一份只用完整备份（XiangNong_Lab_Full），另一份先完整（NORECOVERY）再接差异（XiangNong_Lab_Diff）。对照李四的订单 O24051（206 元）和库存，告诉我哪一份能接班。",
+      "attachments": [
+        {
+          "id": "ATT_FOUR_TABLE",
+          "name": "四表基准数据与四库预期对照.json",
+          "fileType": "json",
+          "relativePath": "./lab/four-table-reference.json",
+          "summary": "包含原库、_Full、_Diff、_Time 四库订单/明细/库存/售价闭环数值。"
+        }
+      ]
+    },
+    {
+      "mailId": "MAIL_E24_TIME",
+      "from": "xu",
+      "to": ["chen", "tang"],
+      "cc": ["su", "zhou"],
+      "subject": "请保留改价现场，另库核对",
+      "timestamp": "14:20",
+      "priority": "urgent",
+      "triggerCondition": "第 7 幕（第 6 幕误改价演练后）",
+      "body": "如果已经出现批量改价，先把原库留给苏瑾复查。恢复方案有两个条件：既要找回 4 款商品原价，也要保住王五的订单 O24052（185 元）。\n\n请用本机服务器记下的 05 正常时间，绝不能从别人的截图抄。另库还原到 XiangNong_Lab_Time 后，把四份库的差异列给我。",
+      "attachments": [
+        {
+          "id": "ATT_COUNTER",
+          "name": "恢复反例与错误码排查手册.md",
+          "fileType": "md",
+          "relativePath": "./lab/counterexamples-and-recovery.md",
+          "summary": "覆盖 3117/3118/4214/4305/4326/4327/1834/3101/229 成因与恢复步骤。"
+        }
+      ]
+    },
+    {
+      "mailId": "MAIL_E24_HANDOFF",
+      "from": "xu",
+      "to": ["chen", "tang"],
+      "cc": ["su"],
+      "subject": "下班前请回复值班交接",
+      "timestamp": "17:30",
+      "priority": "high",
+      "triggerCondition": "第 9 幕（完成权限演示与换手核验后）",
+      "body": "苏瑾在等你的复测记录。拿第一天的纸单对照一笔有单号的订单，说清哪笔订单在哪个副本里、金额是多少。分社结算另核。\n\n哪些可以演示？哪些还不能承诺？物流凭据请明确找谁核实。请直接回复这封邮件。",
+      "attachments": [
+        {
+          "id": "ATT_REPLY_TPL",
+          "name": "值班交接回信模板.md",
+          "fileType": "md",
+          "relativePath": "./student/值班交接回信模板.md",
+          "summary": "学生填写交接回信的规范结构模板。"
+        }
+      ]
+    }
+  ],
+  "replyTemplate": {
+    "to": ["xu", "su"],
+    "cc": ["zhou"],
+    "subjectTemplate": "回复：下班前请回复值班交接（工单 T10 · 四表 XiangNong_Lab）",
+    "requiredSections": [
+      "四库核对证据（原库 / _Full / _Diff / _Time 的订单数、明细数、库存合计、售价与 O24051/O24052 金额）",
+      "最小权限核验结论（脱敏视图 vw_DeliveryLookup 可见范围、229 拒绝与 REVOKE 回收复查结果）",
+      "首日纸单缺什么（对照今天可追溯单号，明确四表仍无法证明分车发货与签收）",
+      "换手接班卡点与手册补写（接手同事卡在哪一步、已如何补进手册）",
+      "物流核实责任方与下一步（明确交仓库凭出库单与签收单核实）",
+      "可演示与可上线边界（区分课堂教学模拟与真实机房 SQL Server 实测状态，未验项写明责任人与复测计划）"
+    ],
+    "samplePrompts": [
+      "仅记录合成业务数据（O24051 李四 206 元、O24052 王五 185 元），不填真实姓名、长号码或密钥。",
+      "若在离线模拟模式完成，须显式写明“本次为教学模拟，SQL Server 实机复核另行安排”。"
+    ],
+    "acceptanceChecks": [
+      "明确列出 _Full（3/4/155）、_Diff（4/6/152）、_Time（5/8/148 原价）与事故原库（5/8/148 全 1 元）差异",
+      "准确指出“剩两箱是否下一车发出”须找仓库核实，不靠四表硬猜",
+      "若存在未实测项，走部分交接并写清责任人与下一步复测环境"
+    ]
+  },
+  "openItemsTracking": [
+    {
+      "itemId": "OPEN_E24_01",
+      "description": "入职首日纸单中“桥头合作社 5 箱 vs 仓库实发 3 箱、本车已发完”的分车车次与客户签收凭据",
+      "owner": "warehouse（仓库老赵）与 zhou（老周）协同核实",
+      "status": "待确认",
+      "nextStep": "凭出库单号、车次记录与客户签收单线下核实后再决定是否补发"
+    },
+    {
+      "itemId": "OPEN_E24_02",
+      "description": "四表练习库范围之外的分社结算流水明细（原七表体系中的 SettlementLog 与 Cooperative 归属）",
+      "owner": "研发一组与财务/产品核对",
+      "status": "后续课次处理",
+      "nextStep": "按学期六项成果归档衔接说明，与 E14–E23 七表脚本及财务结算台账另行交叉核验"
+    },
+    {
+      "itemId": "OPEN_E24_03",
+      "description": "学生个人在目标机房 SQL Server 2019 + 原版中文 SSMS 独立完成 00–07 与权限验证记录",
+      "owner": "每位学生（个人实验独立提交）",
+      "status": "待复测",
+      "nextStep": "使用学生 SQL 实验包在机房空白实例独立复跑并记录本机版本号、目录与回查证据"
+    }
+  ]
+}

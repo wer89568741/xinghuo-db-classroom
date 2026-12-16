@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E02",
+  "lessonNo": 2,
+  "week": 1,
+  "title": "数据管理与数据库系统",
+  "storyTitle": "到底听谁的 Excel",
+  "subtitle": "三份“最终版”台账冲突溯源：用同一份业务单据读懂数据、数据库、DBMS 与权限边界",
+  "tickets": [
+    "T01"
+  ],
+  "stageId": "stage1",
+  "act": 1,
+  "room": "教室",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K003",
+    "K004",
+    "K005",
+    "K006",
+    "K007",
+    "K008",
+    "K009"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E01"
+    ],
+    "knowledge": [
+      "K001",
+      "K002"
+    ],
+    "skipEntryNotice": "支持独立跳过 E01 直接进入 E02：开场自动加载 1 分钟桥头合作社纸单前情速览卡（接单 5 箱 vs 实发 3 箱、缺共同订单号），不引用未经历的 E01 班级记忆或门口玩笑。"
+  },
+  "roles": [
+    "zhou",
+    "tang",
+    "chen",
+    "xu",
+    "lu",
+    "warehouse"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "日常剧情 · 冲突溯源与概念建立型",
+  "environment": {
+    "primaryEngine": "classroom_workshop",
+    "databaseName": "XiangNong_Stage1_ExcelSim",
+    "schemaStage": "stage1",
+    "verificationLabels": [
+      "教学模拟"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "9 月 8 日桥头合作社（COOP_A）接单纸条写着陈老师订购黔阳冰糖橙 5 箱，仓库发货登记写着陈老师 3 箱且备注“本车已发完”，两张纸都缺少共同订单号。次日上午老周改用 Excel 传表核对，却在 09:10、09:15、09:18 撞车产出三份“最终版”。",
+    "injectedArtifacts": [
+      "桥头合作社 09-08 纸单争议速览卡（5 箱接单 vs 3 箱实发）",
+      "三份进销存台账样本（v1_原始台账 / v2_合作社改地址 / v3_仓库改数量_最终版）"
+    ],
+    "defaultPriorState": {
+      "coopId": "COOP_A",
+      "productId": "P1",
+      "coopPaperQty": 5,
+      "warehousePaperQty": 3,
+      "e01Completed": false,
+      "suppressE01GlassDoorJoke": true
+    },
+    "quickRecap30s": "老周为解决纸单缺号问题改用微信群传 Excel，结果 09:10（v1底表）、09:15（v2合作社改地址为梅溪湖路66号、专线改0999）、09:18（v3仓库改3箱50元并删林老师草稿）撞车产出三份“最终版”，账面从 394 元跌到 150 元，亟需查明四类病根并论证引入 DBMS。"
+  },
+  "studentPackageWhitelist": [
+    "student-handbook.md",
+    "student/task-sheet.md",
+    "student/practice-log.md",
+    "student/submission-template.md",
+    "lab/v1_原始台账.csv",
+    "lab/v2_合作社改地址.csv",
+    "lab/v3_仓库改数量_最终版.csv",
+    "lab/v1_原始台账.json",
+    "lab/v2_合作社改地址.json",
+    "lab/v3_仓库改数量_最终版.json",
+    "lab/counterexamples.md"
+  ],
+  "teacherOnlyFiles": [
+    "handbook.md",
+    "teaching-plan.md",
+    "teacher-runbook.md",
+    "teacher-guide.md",
+    "acceptance.json",
+    "animation-storyboard.md",
+    "HANDOFF.md",
+    "lab/compare-versions.mjs",
+    "tests/verify-e02.mjs"
+  ],
+  "offlineFallback": {
+    "supported": true,
+    "audioFallback": "断网或无音频时自动显示本地字幕与角色名牌，教师可直接口播三份文件时间线冲突。",
+    "labFallback": "本课为教室理论课，100% 离线运行；通过本地三份 CSV/JSON 台账文件与 excel_version_diff 组件完成单元格逐项比对与 394→150 元算术核验。",
+    "localEntryFiles": [
+      "lab/v1_原始台账.csv",
+      "lab/v2_合作社改地址.csv",
+      "lab/v3_仓库改数量_最终版.csv",
+      "student-handbook.md"
+    ]
+  },
+  "pacing90Min": {
+    "format": "教室理论课（45+45 分钟弹性节奏，无每幕硬性倒计时）",
+    "hardCountdownPerAct": false,
+    "f7MuteSupported": true,
+    "f8FullFreezeSupported": true,
+    "normalRoute": "第1节（0-45分）：三份“最终版”冲突导入、09:10/09:15/09:18 逐单元格回放、4 类病根与 394→150 元算术复核；第2节（45-90分）：同一份台账分清 K003–K008、岗位权限边界 4 题与许岚回信验收。",
+    "simplifiedRoute": "基础薄弱班可先锁定 G2（地址丢失）与 H2（越权改价 58→50）两处最直观冲突，再带读 C2/C3 电话冗余与 A3:I3 误删。",
+    "extendedRoute": "进度较快班可讨论：如果只靠“文件加日期命名规范”或“钉钉在线表格”，哪两类病根（如越权改价、跨表参照一致性）仍无法根治？",
+    "compressedRoute": "时间紧张时合并 4 道权限题为 2 道核心红线（仓库能否改价/硬删），确保三版差异、K003–K009 概念对照与 4 项待业务确认值全部落地。"
+  },
+  "memoryAnchor": {
+    "uniqueBusinessConflict": "09:10/09:15/09:18 三份都叫“最终版”的桥头合作社台账撞车：v3 覆盖丢掉 v2 的梅溪湖路66号新地址、v2 留下模拟专线-0101/0999 电话打架、仓库越权把单价从 58 改成 50 并误删林老师 2 箱草稿，账面凭空蒸发 244 元（394→150）。",
+    "coreCounterexamples": [
+      "G2 丢失更新：v3 覆盖回退了 v2 刚改好的“梅溪湖路66号”为旧址“麓山南路18号”",
+      "C2 vs C3 数据冗余冲突：同一合作社在同一张表出现“模拟专线-0101”与“模拟专线-0999”两个电话",
+      "H2 越权改价（58→50元）与 A3:I3 无日志整行误删林老师待发草稿"
+    ],
+    "oneSentenceHook": "文件名写“最终版”救不了并发覆盖；没有统一约束、权限与日志的共享表格，越传越乱。"
+  }
+}

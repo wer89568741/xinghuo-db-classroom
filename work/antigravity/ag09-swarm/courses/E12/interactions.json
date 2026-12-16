@@ -1,0 +1,164 @@
+{
+  "episodeId": "E12",
+  "primaryWidget": {
+    "widgetId": "WGT_E12_DML_GUARD_FLOW",
+    "widgetType": "seven_step_card_flow",
+    "title": "E12 “全场一元”止损与增删改安全七步互动卡片流",
+    "description": "围绕 db-e12.1 独立三款商品改价副本（P1=2、P2=3、P3=4），按“预测 → 事务误改与回滚 → 先查后改定向更新 → 显式插入与定向删除 → 反例对照 → 业务汇报”交互推演，实时核对受影响行数与价格向量。",
+    "verificationLabel": "沙盒实算",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "datasetVersion": "db-e12.1",
+      "initialProducts": [
+        { "ProductID": "P1", "ProductName": "黔阳冰糖橙", "Price": 2 },
+        { "ProductID": "P2", "ProductName": "湘西猕猴桃", "Price": 3 },
+        { "ProductID": "P3", "ProductName": "炎陵黄桃", "Price": 4 }
+      ],
+      "cards": [
+        {
+          "id": "E12_CARD_01",
+          "step": "① 预测（漏写 WHERE）",
+          "title": "预测 UPDATE Product SET Price = 1; 的影响范围",
+          "prompt": "当前独立副本中有 P1(2元)、P2(3元)、P3(4元) 三款商品。若执行不带 WHERE 的 `UPDATE Product SET Price = 1;`，数据库会如何响应？",
+          "optionsOrAction": [
+            "只改 P1 一款（价格变为 1,3,4）",
+            "三款全部被改为 1 元（影响 3 行，价格变为 1,1,1）",
+            "数据库拒绝执行并报错提示缺少 WHERE"
+          ],
+          "revealEvidence": "SQL 标准与 SQL Server / SQLite 均允许不带 WHERE 的 UPDATE：语法完全合法，不会报错，结果直接影响全部 3 行，三款价格齐刷刷变成 (1,1,1)！",
+          "counterexample": "切勿把“命令执行成功（无红色报错）”等同于“改对了目标范围”。",
+          "businessTakeaway": "若在生产环境发生此类漏写 WHERE 事故，将导致全店商品 1 元抛售，造成严重资损。"
+        },
+        {
+          "id": "E12_CARD_02",
+          "step": "② 止损（事务回滚）",
+          "title": "显式事务包裹高风险更新并 ROLLBACK 复原",
+          "prompt": "在独立副本执行 `BEGIN TRANSACTION; UPDATE Product SET Price = 1;` 后看到 `3 rows affected`（预期仅 1 行），此时最稳妥的止损动作是什么？",
+          "optionsOrAction": [
+            "立即执行 ROLLBACK TRANSACTION 并回查确认恢复为 (2,3,4)",
+            "直接再写两条 UPDATE 凭记忆把 P2 和 P3 改回去"
+          ],
+          "revealEvidence": "执行 ROLLBACK TRANSACTION 后，事务内全部修改原子撤销，回查三款商品精确恢复为 P1=2、P2=3、P3=4，不依赖人工记忆原价。",
+          "counterexample": "若未开显式事务且未留存起点备份，凭记忆手工改回极易写错历史标价，扩大二次事故。",
+          "businessTakeaway": "高风险批量写操作前，先开事务或先建独立副本快照，是工程止损的最后一道安全绳。"
+        },
+        {
+          "id": "E12_CARD_03",
+          "step": "③ 先查后改（K079）",
+          "title": "先 SELECT 锁定 1 行，再带同条件 UPDATE",
+          "prompt": "恢复起点 (2,3,4) 后，先运行 `SELECT ProductID, ProductName, Price FROM Product WHERE ProductID = 'P1';`，确认仅返回 1 行（P1 原价 2），再运行 `UPDATE Product SET Price = 1 WHERE ProductID = 'P1';`。",
+          "optionsOrAction": "核对先查 1 行、更新影响 1 行与回查全表 (1,3,4)",
+          "revealEvidence": "先查结果：1 行 (`P1, 黔阳冰糖橙, 2`)；定向更新：影响 1 行；全表回查：`P1=1, P2=3, P3=4`——其余两款价格纹丝未动！",
+          "counterexample": "若先查用的是 `WHERE ProductID = 'P1'`，改价时手抖写成 `WHERE Price >= 2`，范围不一致仍会误改 3 行。",
+          "businessTakeaway": "先查与后改必须复用完全一致的 WHERE 条件，并以影响行数 + 全表回查双重作证。"
+        },
+        {
+          "id": "E12_CARD_04",
+          "step": "④ 增删闭环（K078/K080）",
+          "title": "显式列名 INSERT 新品与先查后删定向 DELETE",
+          "prompt": "在副本执行 `INSERT INTO Product (ProductID, ProductName, Price) VALUES ('P4', '山南生态蜜柚', 5);`，确认行数 3→4 后，再先 SELECT 核对 P4 并执行 `DELETE FROM Product WHERE ProductID = 'P4';`。",
+          "optionsOrAction": "验证 INSERT (+1行→4行) 与 DELETE (-1行→3行) 闭环",
+          "revealEvidence": "INSERT 影响 1 行（总行数 4）；定向 DELETE 影响 1 行（总行数回落为 3，价格向量仍为 1,3,4）。同时实测重复插入 P1 被主键拦截、插入价格 -2 被 CHECK (Price >= 0) 拦截。",
+          "counterexample": "若执行无 WHERE 的 `DELETE FROM Product;`，整表 3 行商品记录将瞬间清空！",
+          "businessTakeaway": "显式列名 INSERT 可防止后续表结构加列（如 E10 加产地）导致列序错位；测试造数必须按主键定向清理。"
+        },
+        {
+          "id": "E12_CARD_05",
+          "step": "⑤ 汇报与沉淀",
+          "title": "向许岚交付四要素证据链并补写值班手册",
+          "prompt": "汇总测试商城误改截图、独立副本前后回查向量 (2,3,4)→(1,1,1)→(2,3,4)→(1,3,4) 与增删验证结果，起草发往许岚的说明回信。",
+          "optionsOrAction": "核对许岚蓝文件夹验收四要素与《改价前先查》手册页",
+          "revealEvidence": "四要素齐备：① 明确限定在独立测试副本未影响生产；② 诚实说明漏写 WHERE 影响 3 行；③ 附先查 1 行与回查 (1,3,4) 完整证据；④ 将《增删改四步防呆清单》正式写入值班手册。",
+          "counterexample": "只口头回复“改回来了”却拿不出回查证据，无法通过主管与测试验收。",
+          "businessTakeaway": "把一次测试失误固化成全员可执行的团队规范，是实习生迈向独立值班的关键一步。"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "stepId": "S1",
+        "title": "预测无 WHERE 更新后果",
+        "prompt": "执行 UPDATE Product SET Price = 1; 前先预测会改几行。",
+        "expectedOutcome": "明确判断会影响全部 3 行，价格从 (2,3,4) 变为 (1,1,1)。"
+      },
+      {
+        "stepId": "S2",
+        "title": "事务回滚恢复起点",
+        "prompt": "在显式事务内复现 3 行受影响，随后立即 ROLLBACK 复原。",
+        "expectedOutcome": "回查全表恢复为 P1=2、P2=3、P3=4。"
+      },
+      {
+        "stepId": "S3",
+        "title": "先查后改定向更新 P1",
+        "prompt": "先 SELECT WHERE ProductID='P1' 核对 1 行，再执行同条件 UPDATE。",
+        "expectedOutcome": "影响行数=1，全表价格向量为 (1,3,4)。"
+      },
+      {
+        "stepId": "S4",
+        "title": "显式 INSERT 与定向 DELETE 闭环",
+        "prompt": "录入 P4（3→4 行）并先查后删清理 P4（4→3 行），测试重复主键与负价拦截。",
+        "expectedOutcome": "INSERT/DELETE 各影响 1 行，异常写入被约束拒绝，表状态洁净。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VR_E12_MISTAKE_3_ROWS",
+        "description": "无 WHERE 的 UPDATE 影响 3 行且价格从 (2,3,4) 变为 (1,1,1)",
+        "checkType": "rowcount_and_vector",
+        "expected": { "affected": 3, "after": [1, 1, 1] }
+      },
+      {
+        "ruleId": "VR_E12_FIXED_1_ROW",
+        "description": "先查 1 行后定向 UPDATE 影响 1 行且价格向量为 (1,3,4)",
+        "checkType": "rowcount_and_vector",
+        "expected": { "previewRows": 1, "affected": 1, "after": [1, 3, 4] }
+      },
+      {
+        "ruleId": "VR_E12_INSERT_DELETE_CYCLE",
+        "description": "INSERT P4 使总行数 3→4，定向 DELETE P4 使总行数 4→3",
+        "checkType": "rowcount_cycle",
+        "expected": { "afterInsert": 4, "afterDelete": 3 }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E12_NO_WHERE_UPDATE",
+        "title": "反例 1：UPDATE 漏写 WHERE 导致全店一元",
+        "wrongAssumption": "以为刚才界面选中了 P1，SQL 就会只改 P1 一款商品。",
+        "observedFailure": "语句无报错直接返回 3 rows affected，三款水果全部变成 1 元。",
+        "rootCause": "UPDATE 语句未指定 WHERE 过滤谓词时默认作用于整张表的所有行。"
+      },
+      {
+        "id": "CE_E12_NO_WHERE_DELETE",
+        "title": "反例 2：DELETE 漏写 WHERE 清空整张商品表",
+        "wrongAssumption": "清理测试商品时漏写主键条件，误以为只会删最后插入的那一行。",
+        "observedFailure": "返回 3 rows affected，表内全部商品记录瞬间被清空。",
+        "rootCause": "DELETE 语句同样以 WHERE 限定行集，缺省即删除全表数据，必须开事务并先查后删。"
+      },
+      {
+        "id": "CE_E12_NEGATIVE_OR_DUP_INSERT",
+        "title": "反例 3：INSERT 写入重复主键或负价格",
+        "wrongAssumption": "以为重复录入 P1 会自动覆盖原行，或负价格可在测试表临时放行。",
+        "observedFailure": "数据库直接抛出 PRIMARY KEY 唯一性冲突与 CHECK (Price >= 0) 拦截报错，影响 0 行。",
+        "rootCause": "实体完整性禁止重复主码，用户定义完整性禁止非法负价格，改价必须用 UPDATE 而非重复 INSERT。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "若在显式事务内发现受影响行数异常，立即执行 ROLLBACK TRANSACTION；若已自动提交，则重新执行 lab/01-起点初始化与先查核验.sql 重建独立副本起点 (2,3,4)。",
+      "verificationAfterRecovery": "执行 SELECT ProductID, ProductName, Price FROM Product ORDER BY ProductID; 确认恰有 3 行且价格精确恢复为 P1=2、P2=3、P3=4。"
+    }
+  },
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

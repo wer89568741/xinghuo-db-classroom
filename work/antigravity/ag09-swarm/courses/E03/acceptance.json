@@ -1,0 +1,99 @@
+{
+  "episodeId": "E03",
+  "criteria": [
+    {
+      "id": "ACC_E03_01",
+      "category": "business_evidence",
+      "description": "准确将 12 个双纸单字段拆入顾客、商品、订单、订单明细四张表，标清 C1/C2 与 O0301/O0302 主外码及 1:N、M:N 联系，并复算昨日 440 元 vs 误用今日现价 472 元（偏差 32 元）。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "运行 lab/verify-entities-and-price.mjs 离线核验并核对 entity_field_classifier 12/12 归类结果"
+    },
+    {
+      "id": "ACC_E03_02",
+      "category": "business_evidence",
+      "description": "准确说明数据模型三要素、概念/逻辑/物理三层模型分工及关系模型核心术语（关系/元组/属性/域/分量/关系模式），覆盖 K010–K021。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "检查 student/practice-log.md 第二、四部分及课堂三层模型问答"
+    },
+    {
+      "id": "ACC_E03_03",
+      "category": "risk_statement",
+      "description": "准确拦截 NULL 主码、重复 O0301、不存在客户 C999 与负数量 Quantity=-2 四条违规记录，并正确归类至实体完整性（K022）、参照完整性（K023）与用户定义完整性（K024）。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对实操记录表第四部分 4 组完整性守门员判定结论"
+    },
+    {
+      "id": "ACC_E03_04",
+      "category": "handover_artifact",
+      "description": "向老周与许岚交出四表字段归属草图、历史价冻结说明、暂缓补发依据及待向仓库追问的三项物流事实（对应单号、车次批次、签收凭据），并将建模守则补写进值班手册。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核查星火邮箱模拟回信与 student/submission-template.md 四项要素完整性"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E03_01",
+      "name": "独立学生任务书（E03）",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/task-sheet.md"
+    },
+    {
+      "id": "DEL_E03_02",
+      "name": "学生实操记录表（双纸单拆解、涨价算账与完整性判定）",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/practice-log.md"
+    },
+    {
+      "id": "DEL_E03_03",
+      "name": "成果提交模板（四表字段归属草图与仓库物流追问单）",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/submission-template.md"
+    },
+    {
+      "id": "DEL_E03_04",
+      "name": "研发一组值班手册 · E03 建模与完整性分册",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./handbook.md"
+    },
+    {
+      "id": "DEL_E03_05",
+      "name": "教师专用走课单（严格隔离，禁止进入学生包）",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student/task-sheet.md",
+      "./student/practice-log.md",
+      "./student/submission-template.md"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-runbook.md",
+      "./lab/counterexamples.md"
+    ],
+    "forbiddenInStudent": [
+      "teacher-runbook",
+      "教师走课单",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "参考答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

@@ -1,0 +1,674 @@
+{
+  "schemaVersion": "1.0",
+  "generatedBy": "pedagogy-90m",
+  "courseCode": "D7310260",
+  "courseName": "数据库原理与应用",
+  "projectName": "星火数科 · 湘农鲜达（实习生的一学期）",
+  "sourceOfTruth": [
+    "docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md",
+    "docs/星火数科_启动评审/课程与工单映射.json",
+    "public/e24/走课单.html"
+  ],
+  "globalRules": {
+    "totalLessons": 24,
+    "totalPeriods": 48,
+    "calendarBreakdown": {
+      "theoryLessons": 19,
+      "theoryPeriods": 38,
+      "labLessons": 5,
+      "labPeriods": 10
+    },
+    "venueBreakdown": {
+      "classroomLessons": 8,
+      "computerLabLessons": 16
+    },
+    "sessionMinutes": "45+45=90（弹性参考节奏）",
+    "hardActCountdownAllowed": false,
+    "teacherStudentIsolationRequired": true,
+    "labMigrationBlockMinutes": 15
+  },
+  "lessons": [
+    {
+      "episodeId": "E01",
+      "week": 1,
+      "title": "入职与工具准备",
+      "storyTitle": "差一分钟",
+      "calendarFormat": "理论",
+      "suggestedVenue": "教室",
+      "tickets": ["T01"],
+      "sections": ["1.1", "1.2"],
+      "kCount": 2,
+      "cognitiveLoad": "低-中",
+      "activityRatiosPct": { "intro": 10, "lecture": 28, "demo": 18, "studentPractice": 26, "debugAndSummary": 18 },
+      "elasticPacing": {
+        "firstHalf45": ["0-8 序章选角(无倒计时)", "8-20 纸单冲突预测(不强迫犯错)", "20-32 起草给许岚的三问", "32-45 课程地图与考核K001"],
+        "secondHalf45": ["45-56 Excel台账静默覆盖推演", "56-78 引擎vsSSMS与首连四反例K002", "78-90 手册末页交接与安装预排错缓冲"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "收敛为CONN_ERR_01/02核心两反例，提供三问句式支架",
+        "fastClassStrategy": "追问同单号分车发货1:N伏笔及SQL Server实例命名规则",
+        "compressedMin": 68,
+        "compressedKeepCore": "纸单缺口分析、Excel覆盖推演、DB_NAME()与master红线"
+      },
+      "ag09Findings": ["残留倒计时字样", "缺少快班扩展与系统安装排错"],
+      "teacherGuidePath": "../courses/E01/teacher-guide.md"
+    },
+    {
+      "episodeId": "E02",
+      "week": 1,
+      "title": "数据管理与数据库系统",
+      "storyTitle": "到底听谁的 Excel",
+      "calendarFormat": "理论",
+      "suggestedVenue": "教室",
+      "tickets": ["T01"],
+      "sections": ["2.1", "2.2", "2.3"],
+      "kCount": 7,
+      "cognitiveLoad": "中",
+      "activityRatiosPct": { "intro": 10, "lecture": 28, "demo": 22, "studentPractice": 25, "debugAndSummary": 15 },
+      "elasticPacing": {
+        "firstHalf45": ["0-8 三份最终版Excel导入", "8-22 四连反例推演", "22-38 数据管理三阶段演进", "38-45 微信群共享表格快测"],
+        "secondHalf45": ["45-62 一表辨DB/DBMS/DBS与独立性", "62-76 多用户角色权限边界矩阵", "76-90 给许岚回信与E03陈老师伏笔"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "独立性用生活比喻点到为止(详留E05)，权限聚焦3角色勾选",
+        "fastClassStrategy": "深挖在线协同表格与DBMS在事务/锁/约束上的本质差异",
+        "compressedMin": 68,
+        "compressedKeepCore": "文件系统vsDBS差异、DB/DBMS/DBS辨析、四项统一控制"
+      },
+      "ag09Findings": ["缺分层路线", "缺学生高频提问与误区纠偏"],
+      "teacherGuidePath": "../courses/E02/teacher-guide.md"
+    },
+    {
+      "episodeId": "E03",
+      "week": 2,
+      "title": "数据模型、实体与联系",
+      "storyTitle": "两位陈老师，五箱橙子",
+      "calendarFormat": "理论",
+      "suggestedVenue": "教室",
+      "tickets": ["T01"],
+      "sections": ["2.4", "2.5", "2.6", "2.7"],
+      "kCount": 15,
+      "cognitiveLoad": "高",
+      "activityRatiosPct": { "intro": 10, "lecture": 34, "demo": 14, "studentPractice": 28, "debugAndSummary": 14 },
+      "elasticPacing": {
+        "firstHalf45": ["0-6 两位陈老师同名冲突导入", "6-20 三层模型(层次/网状压3分钟速过)", "20-36 实体字段归属与成交价反例", "36-45 基数与M:N拆明细"],
+        "secondHalf45": ["45-62 关系术语与候选码/主外码", "62-78 三类完整性攻防", "78-90 暂缓补发回执与E04预告"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "超码一句话带过，聚焦候选码/主外码与规范二维表直白表述",
+        "fastClassStrategy": "讨论外码允许NULL场景及组合主键vs代理键权衡",
+        "compressedMin": 70,
+        "compressedKeepCore": "成交价归属、M:N关系、主外码辨析、三类完整性反例"
+      },
+      "ag09Findings": ["15个K点平铺易超载", "缺分层路线与提问纠偏"],
+      "teacherGuidePath": "../courses/E03/teacher-guide.md"
+    },
+    {
+      "episodeId": "E04",
+      "week": 2,
+      "title": "实验一 · E-R 图转关系模型",
+      "storyTitle": "你画的是组织架构图吗",
+      "calendarFormat": "实验（选修项目2）",
+      "suggestedVenue": "机房",
+      "tickets": ["T01"],
+      "sections": ["8.1"],
+      "kCount": 1,
+      "reviewKCount": 6,
+      "cognitiveLoad": "中",
+      "activityRatiosPct": { "intro": 12, "lecture": 14, "demo": 0, "studentPractice": 59, "debugAndSummary": 15 },
+      "elasticPacing": {
+        "firstHalf45": ["0-8 组织架构图误区导入", "8-18 E-R绘图与转换四铁律速讲", "18-45 学生独立绘制E-R图(27分实操)"],
+        "secondHalf45": ["45-57 错图反例爆破+独立转关系模式", "57-70 同桌盲读互验", "70-85 15分钟独立迁移(多批发货Shipment)", "85-90 个人归档与E05预告"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "提供4实体名骨架聚焦连线/基数/拆OrderItem",
+        "fastClassStrategy": "推进ShipmentItem明细化对应E01分车发货悬案",
+        "compressedMin": 70,
+        "compressedKeepCore": "个人独立完成5表关系模式及主外键标注+局部迁移"
+      },
+      "ag09Findings": ["缺分层路线", "缺错图排错手册与可观察证据"],
+      "teacherGuidePath": "../courses/E04/teacher-guide.md"
+    },
+    {
+      "episodeId": "E05",
+      "week": 3,
+      "title": "逻辑设计与物理设计",
+      "storyTitle": "陆工的抽屉里有什么",
+      "calendarFormat": "理论",
+      "suggestedVenue": "教室",
+      "tickets": ["T01"],
+      "sections": ["2.8"],
+      "kCount": 1,
+      "reviewKCount": 2,
+      "cognitiveLoad": "低-中",
+      "activityRatiosPct": { "intro": 10, "lecture": 26, "demo": 16, "studentPractice": 30, "debugAndSummary": 18 },
+      "elasticPacing": {
+        "firstHalf45": ["0-8 陆工休假单与换硬盘提问", "8-28 三级模式与两级映像精讲", "28-45 逻辑/物理边界与两级独立性"],
+        "secondHalf45": ["45-65 6条真实变更实战分类", "65-78 双反例(缩Price精度/改Status编码)", "78-90 一页变更说明与E06伏笔"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "用图书馆类比辅助，6条变更精选4条最直观场景",
+        "fastClassStrategy": "探讨全列加索引写入代价(埋E18)与逻辑删除权衡",
+        "compressedMin": 70,
+        "compressedKeepCore": "三级模式多-一-一、物理/逻辑独立性、变更归属判定"
+      },
+      "ag09Findings": ["缺分层路线与提问纠偏手册"],
+      "teacherGuidePath": "../courses/E05/teacher-guide.md"
+    },
+    {
+      "episodeId": "E06",
+      "week": 3,
+      "title": "关系代数基本与组合运算",
+      "storyTitle": "名单上少了一个人",
+      "calendarFormat": "理论",
+      "suggestedVenue": "教室",
+      "tickets": ["T02"],
+      "sections": ["3.1", "3.2", "3.3"],
+      "kCount": 10,
+      "cognitiveLoad": "中-高",
+      "activityRatiosPct": { "intro": 8, "lecture": 30, "demo": 16, "studentPractice": 30, "debugAndSummary": 16 },
+      "elasticPacing": {
+        "firstHalf45": ["0-6 三社签约报表少一人导入", "6-22 选择/投影/自然连接丢行推演", "22-35 差运算找回COOP_C", "35-45 先选择后连接行数对比"],
+        "secondHalf45": ["45-60 并/交与左外连接补NULL", "60-73 除运算2x3小表直观破冰", "73-85 两份名单表达式交付", "85-90 苏瑾追问伏笔E07"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "除运算降级为语义识别打勾法，不考基本运算展开推导",
+        "fastClassStrategy": "用五种基本运算表达交与除，证明完备性",
+        "compressedMin": 70,
+        "compressedKeepCore": "σ/π/⋈/-、自然连接丢C社机理、左外连接保留NULL"
+      },
+      "ag09Findings": ["除运算易拖慢全班", "缺快班扩展路线"],
+      "teacherGuidePath": "../courses/E06/teacher-guide.md"
+    },
+    {
+      "episodeId": "E07",
+      "week": 4,
+      "title": "关系演算、安全性与等价性",
+      "storyTitle": "你确定这两种写法一样吗",
+      "calendarFormat": "理论",
+      "suggestedVenue": "教室",
+      "tickets": ["T02"],
+      "sections": ["3.4", "3.5"],
+      "kCount": 4,
+      "reviewKCount": 2,
+      "cognitiveLoad": "中-高",
+      "activityRatiosPct": { "intro": 10, "lecture": 28, "demo": 26, "studentPractice": 24, "debugAndSummary": 12 },
+      "elasticPacing": {
+        "firstHalf45": ["0-7 咖啡赌约两规则导入", "7-25 元组/域关系演算TRC/DRC", "25-38 安全表达式有限域边界", "38-45 安全性快测修复"],
+        "secondHalf45": ["45-62 关系代数与安全演算等价性", "62-78 构造只有取消单反例证伪", "78-90 反例入册(不武断推断C社)+E08预告"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "重TRC轻DRC(仅读懂1例)，用中文伪代码桥接∃",
+        "fastClassStrategy": "德摩根律推导∀转¬∃，直通SQL NOT EXISTS原型",
+        "compressedMin": 70,
+        "compressedKeepCore": "安全表达式判定、逻辑等价vs样本碰巧一致、取消单反例"
+      },
+      "ag09Findings": ["缺分层路线、提问纠偏与可观察证据"],
+      "teacherGuidePath": "../courses/E07/teacher-guide.md"
+    },
+    {
+      "episodeId": "E08",
+      "week": 4,
+      "title": "SQL Server 概述",
+      "storyTitle": "恭喜你，连错库了",
+      "calendarFormat": "理论",
+      "suggestedVenue": "机房",
+      "tickets": ["T04"],
+      "sections": ["5.1"],
+      "kCount": 8,
+      "reviewKCount": 1,
+      "cognitiveLoad": "中",
+      "activityRatiosPct": { "intro": 8, "lecture": 24, "demo": 16, "studentPractice": 26, "debugAndSummary": 26 },
+      "elasticPacing": {
+        "firstHalf45": ["0-6 刷新三次一片空白悬念", "6-24 体系结构与四大系统库", "24-35 教师大屏SSMS规范首连示范", "35-45 学生首次实机四项取证+巡场"],
+        "secondHalf45": ["45-62 沙盒vs机房与跨库/选区反例", "62-78 五组连错库排错实战", "78-90 手册动手前四核对与E09预告"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "简化网络协议细节，死守打开SSMS→认库名→取消选区F5",
+        "fastClassStrategy": "查看多实例配置与三段式跨库只读查询",
+        "compressedMin": 70,
+        "compressedKeepCore": "四系统库红线、实机四项取证、208与选区误执行排错"
+      },
+      "ag09Findings": ["缺分层路线与可观察证据", "首次机房巡场排错预案不够具体"],
+      "teacherGuidePath": "../courses/E08/teacher-guide.md"
+    },
+    {
+      "episodeId": "E09",
+      "week": 5,
+      "title": "建库、建表、完整性与数据操作",
+      "storyTitle": "仓库欠我们五箱橙子",
+      "calendarFormat": "理论",
+      "suggestedVenue": "机房",
+      "tickets": ["T04", "T05"],
+      "sections": ["5.2", "5.3", "7.2", "5.4"],
+      "kCount": 19,
+      "reviewKCount": 3,
+      "cognitiveLoad": "极高",
+      "activityRatiosPct": { "intro": 7, "lecture": 18, "demo": 22, "studentPractice": 31, "debugAndSummary": 22 },
+      "elasticPacing": {
+        "firstHalf45": ["0-6 旁路导入悬念(支持提前识破)", "6-20 建表与六约束精讲(文件组压3分速过)", "20-26 读懂UPDATE覆盖并预测", "26-45 CHECK三组边界(-5/0/8)复位对照"],
+        "secondHalf45": ["45-60 外键两组对照(C999 vs C1)", "60-72 脏数据加约束/删父表反例", "72-84 许岚两栏决策+R4订单明细迁移", "84-90 缓冲收尾与E10预告"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "文件组/ALTER DB/计算列转课后自读，聚焦PK/FK/CHECK/NOT NULL",
+        "fastClassStrategy": "追问WITH NOCHECK隐患与ON DELETE CASCADE电商红线",
+        "compressedMin": 70,
+        "compressedKeepCore": "-5/0/8三组CHECK、C999/C1两组FK、演示vs上线分栏与R4迁移"
+      },
+      "ag09Findings": ["19个K点跨双工单明显超载", "缺分层路线"],
+      "teacherGuidePath": "../courses/E09/teacher-guide.md"
+    },
+    {
+      "episodeId": "E10",
+      "week": 5,
+      "title": "实验二 · 创建和管理数据库与表",
+      "storyTitle": "从零开始的建库生活",
+      "calendarFormat": "实验（必修项目3）",
+      "suggestedVenue": "机房",
+      "tickets": ["T04"],
+      "sections": ["8.2"],
+      "kCount": 1,
+      "reviewKCount": 6,
+      "cognitiveLoad": "中-高",
+      "activityRatiosPct": { "intro": 8, "lecture": 0, "demo": 0, "studentPractice": 65, "debugAndSummary": 27 },
+      "elasticPacing": {
+        "firstHalf45": ["0-7 换手盲跑规则与个人库安全红线", "7-32 学生空库独立建三表+合法/非法自测(25分)", "32-45 无损增列Origin与回查"],
+        "secondHalf45": ["45-60 同桌互换脚本盲跑与修订", "60-70 同库安全幂等再跑(禁暴力DROP)", "70-85 15分钟独立迁移(OrderItem)", "85-90 提交归档与E11预告"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "提供无约束字段名骨架，聚焦补齐类型/主外键/CHECK",
+        "fastClassStrategy": "显式命名全部约束并实测已有数据增NOT NULL报4901",
+        "compressedMin": 70,
+        "compressedKeepCore": "空库跑通三表+合法/非法写入验证+基础迁移"
+      },
+      "ag09Findings": ["lab/04迁移参考解存在混入学生包风险", "缺分层与可观察证据"],
+      "teacherGuidePath": "../courses/E10/teacher-guide.md"
+    },
+    {
+      "episodeId": "E11",
+      "week": 6,
+      "title": "设计异常与函数依赖",
+      "storyTitle": "为什么一个电话要改八遍",
+      "calendarFormat": "理论",
+      "suggestedVenue": "教室",
+      "tickets": ["T03"],
+      "sections": ["4.1", "4.2"],
+      "kCount": 12,
+      "reviewKCount": 1,
+      "cognitiveLoad": "高",
+      "activityRatiosPct": { "intro": 8, "lecture": 30, "demo": 14, "studentPractice": 32, "debugAndSummary": 16 },
+      "elasticPacing": {
+        "firstHalf45": ["0-7 同一合作社三电话宽表导入", "7-22 更新/插入/删除三类异常复现", "22-38 完全/部分/传递依赖解剖", "38-45 分组圈画宽表FD"],
+        "secondHalf45": ["45-53 Armstrong公理直观速览(严控8分)", "53-70 属性闭包与L/R法求候选码实战", "70-82 最小覆盖3行小例三步法", "82-90 收尾与E12预告"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "最小覆盖降级为大屏看1例，保底掌握L/R法求候选码",
+        "fastClassStrategy": "探讨最小覆盖不唯一及多候选码穷举",
+        "compressedMin": 70,
+        "compressedKeepCore": "三类异常、部分vs传递依赖、属性闭包求候选码"
+      },
+      "ag09Findings": ["12个高抽象K点易在Armstrong与最小覆盖卡死", "缺报错/误区手册"],
+      "teacherGuidePath": "../courses/E11/teacher-guide.md"
+    },
+    {
+      "episodeId": "E12",
+      "week": 6,
+      "title": "实验三 · 表的数据操作",
+      "storyTitle": "全场一元，老板知道吗",
+      "calendarFormat": "实验（必修项目4）",
+      "suggestedVenue": "机房",
+      "tickets": ["T05"],
+      "sections": ["8.3", "5.4"],
+      "kCount": 4,
+      "cognitiveLoad": "中",
+      "activityRatiosPct": { "intro": 10, "lecture": 12, "demo": 0, "studentPractice": 62, "debugAndSummary": 16 },
+      "elasticPacing": {
+        "firstHalf45": ["0-8 全场一元预测(支持提前识破)", "8-18 先查后改+事务试跑铁律", "18-35 独立副本误改复现与ROLLBACK恢复", "35-45 定向UPDATE与回查证明"],
+        "secondHalf45": ["45-63 显式列名INSERT与定向DELETE实操", "63-78 15分钟独立迁移(双条件打9折+删取消单)", "78-90 许岚事故复盘汇报与E13预告"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "提供BEGIN TRAN...ROLLBACK包裹壳聚焦写准WHERE与回查",
+        "fastClassStrategy": "演练OUTPUT deleted/inserted审计与DELETE vs TRUNCATE对比",
+        "compressedMin": 70,
+        "compressedKeepCore": "先查后改铁律、精准UPDATE/INSERT/DELETE实机回查与诚实复盘"
+      },
+      "ag09Findings": ["缺分层路线", "缺@@TRANCOUNT悬空事务排错指导"],
+      "teacherGuidePath": "../courses/E12/teacher-guide.md"
+    },
+    {
+      "episodeId": "E13",
+      "week": 7,
+      "title": "范式与候选码",
+      "storyTitle": "我们真的要推倒重来吗",
+      "calendarFormat": "理论",
+      "suggestedVenue": "教室",
+      "tickets": ["T03"],
+      "sections": ["4.3"],
+      "kCount": 5,
+      "reviewKCount": 4,
+      "cognitiveLoad": "中-高",
+      "activityRatiosPct": { "intro": 8, "lecture": 28, "demo": 16, "studentPractice": 34, "debugAndSummary": 14 },
+      "elasticPacing": {
+        "firstHalf45": ["0-6 陈vs唐重构争议导入", "6-18 1NF核查与候选码复核", "18-35 2NF消部分依赖拆解", "35-45 圈画Product_Coop传递链"],
+        "secondHalf45": ["45-58 3NF消传递依赖拆出Coop", "58-70 BCNF反例(左部全超码)", "70-83 两稿打擂与适度反规范化权衡", "83-90 分工伏笔E14"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "BCNF收敛为一句话判据，三问卡练熟1NF/2NF/3NF",
+        "fastClassStrategy": "讨论3NF与BCNF在依赖保持上的取舍定理",
+        "compressedMin": 70,
+        "compressedKeepCore": "1NF/2NF/3NF判定、宽表拆出OrderItem/Product/Coop"
+      },
+      "ag09Findings": ["缺快班扩展与常见概念误区手册"],
+      "teacherGuidePath": "../courses/E13/teacher-guide.md"
+    },
+    {
+      "episodeId": "E14",
+      "week": 7,
+      "title": "模式分解",
+      "storyTitle": "拆散容易，拼回来呢",
+      "calendarFormat": "理论",
+      "suggestedVenue": "机房",
+      "tickets": ["T03"],
+      "sections": ["4.4"],
+      "kCount": 3,
+      "reviewKCount": 2,
+      "cognitiveLoad": "中-高",
+      "activityRatiosPct": { "intro": 8, "lecture": 26, "demo": 0, "studentPractice": 42, "debugAndSummary": 24 },
+      "elasticPacing": {
+        "firstHalf45": ["0-6 有损假元组爆炸悬念", "6-22 二元无损充要判据精讲", "22-38 机房有损vs无损回连实算", "38-45 Chase表法3表直观一例"],
+        "secondHalf45": ["45-60 保持依赖与3NF分解思路", "60-78 湘农鲜达七表定稿与三表对照", "78-90 联合署名归档与E15伏笔"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "跳过Chase长表推演，死守二元无损判据与七表主外键图",
+        "fastClassStrategy": "验证(City,Street,Zip)拆BCNF丢依赖经典例",
+        "compressedMin": 70,
+        "compressedKeepCore": "有损假元组反例、二元无损判据、正式七表结构定稿"
+      },
+      "ag09Findings": ["缺分层路线、提问手册与可观察证据"],
+      "teacherGuidePath": "../courses/E14/teacher-guide.md"
+    },
+    {
+      "episodeId": "E15",
+      "week": 8,
+      "title": "简单查询、连接、子查询与统计",
+      "storyTitle": "老周又来要数据了",
+      "calendarFormat": "理论",
+      "suggestedVenue": "机房",
+      "tickets": ["T05", "T06"],
+      "sections": ["5.5", "5.6"],
+      "kCount": 19,
+      "cognitiveLoad": "极高",
+      "activityRatiosPct": { "intro": 7, "lecture": 22, "demo": 22, "studentPractice": 34, "debugAndSummary": 15 },
+      "elasticPacing": {
+        "firstHalf45": ["0-6 老周一数两用冲突导入", "6-18 SELECT/NULL三值逻辑预测", "18-36 执行顺序与WHERE vs HAVING反例", "36-45 单表局限(COOP_C消失)"],
+        "secondHalf45": ["45-63 INNER vs LEFT JOIN退化攻防(核心)", "63-76 NOT IN遇NULL vs NOT EXISTS+其余模板速览", "76-90 双口径说明模板与E16/E17伏笔"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "相关子查询/SELF JOIN/UNION/SELECT INTO仅看大屏认识，主攻LEFT JOIN防退化",
+        "fastClassStrategy": "对比UNION/UNION ALL并改写为CTE公用表表达式",
+        "compressedMin": 70,
+        "compressedKeepCore": "IS NULL、WHERE vs HAVING、LEFT JOIN防退化、150 vs 100双口径"
+      },
+      "ag09Findings": ["19个K点跨双工单极度超载", "缺可观察证据与快班路线"],
+      "teacherGuidePath": "../courses/E15/teacher-guide.md"
+    },
+    {
+      "episodeId": "E16",
+      "week": 8,
+      "title": "实验四 · 简单查询",
+      "storyTitle": "这份报表看起来很完美",
+      "calendarFormat": "实验（必修项目5）",
+      "suggestedVenue": "机房",
+      "tickets": ["T05"],
+      "sections": ["8.4"],
+      "kCount": 1,
+      "reviewKCount": 8,
+      "cognitiveLoad": "中",
+      "activityRatiosPct": { "intro": 8, "lecture": 0, "demo": 0, "studentPractice": 70, "debugAndSummary": 22 },
+      "elasticPacing": {
+        "firstHalf45": ["0-6 临发月报导入与个人库初始化", "6-28 实操一：筛选/排序/IS NULL/COUNT对比(22分)", "28-45 巡场8120/207典型错因集中点评"],
+        "secondHalf45": ["45-68 实操二：GROUP BY与WHERE/HAVING对比(23分)", "68-83 15分钟独立迁移(双条件订单+单表局限)", "83-90 许岚追问伏笔E17"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "提供表名/列名注释骨架跨过拼写障碍",
+        "fastClassStrategy": "实测SELECT别名在ORDER BY可用而在WHERE/HAVING报错207",
+        "compressedMin": 70,
+        "compressedKeepCore": "独立跑通WHERE/GROUP BY/HAVING并书面解释分工与单表局限"
+      },
+      "ag09Findings": ["lab/02标准参考解存在混入学生包风险", "缺报错手册与可观察证据"],
+      "teacherGuidePath": "../courses/E16/teacher-guide.md"
+    },
+    {
+      "episodeId": "E17",
+      "week": 9,
+      "title": "实验五 · 高级查询",
+      "storyTitle": "消失的第三家合作社",
+      "calendarFormat": "实验（选修项目6）",
+      "suggestedVenue": "机房",
+      "tickets": ["T06"],
+      "sections": ["8.5"],
+      "kCount": 1,
+      "reviewKCount": 4,
+      "cognitiveLoad": "中-高",
+      "activityRatiosPct": { "intro": 8, "lecture": 0, "demo": 14, "studentPractice": 64, "debugAndSummary": 14 },
+      "elasticPacing": {
+        "firstHalf45": ["0-6 许岚追问与安全归属初始化(P0-001修复)", "6-25 实操一：复现150元内连接与LEFT+WHERE退化", "25-38 查明C社取消单真相与漏行机理", "38-45 交互核对双分母"],
+        "secondHalf45": ["45-66 实操二：重构100元口径+NOT EXISTS零成交名单", "66-81 15分钟独立迁移(新增零单社COOP_D均值75)", "81-90 价值线收束与E18伏笔"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "保底掌握先子查询聚合再LEFT JOIN+COALESCE一种工业写法",
+        "fastClassStrategy": "单条SQL用CASE WHEN条件聚合同时输出四类订单统计与标签",
+        "compressedMin": 70,
+        "compressedKeepCore": "亲见退化反例、跑出100/200/0与100元社均、区分150 vs 100分母"
+      },
+      "ag09Findings": ["原lab/01缺库归属校验(AG10-P0-001)", "lab/04参考解需严禁入学生包"],
+      "teacherGuidePath": "../courses/E17/teacher-guide.md"
+    },
+    {
+      "episodeId": "E18",
+      "week": 10,
+      "title": "视图与索引",
+      "storyTitle": "客户还在等那个转圈圈",
+      "calendarFormat": "理论",
+      "suggestedVenue": "机房",
+      "tickets": ["T07"],
+      "sections": ["5.7", "5.8"],
+      "kCount": 7,
+      "reviewKCount": 2,
+      "cognitiveLoad": "中",
+      "activityRatiosPct": { "intro": 7, "lecture": 24, "demo": 20, "studentPractice": 35, "debugAndSummary": 14 },
+      "elasticPacing": {
+        "firstHalf45": ["0-6 转圈催单区分视图与索引职责", "6-25 创建运营视图并验证不存副本", "25-38 聚合/多表视图更新报错反例", "38-45 视图脱敏伏笔E24"],
+        "secondHalf45": ["45-63 聚集/非聚集索引与执行计划Scan vs Seek", "63-78 索引失效四反例改写与读写权衡", "78-90 严守实测vs示意口径与E19预告"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "聚焦YEAR()套列与前导LIKE两核心失效反例，执行计划只看Scan/Seek",
+        "fastClassStrategy": "演示INCLUDE覆盖索引消除Key Lookup回表",
+        "compressedMin": 70,
+        "compressedKeepCore": "视图不存数据、聚合视图只读、聚集vs非聚集、范围写法防失效"
+      },
+      "ag09Findings": ["原lab/01暴力DROP清表(AG10-P0-002)", "缺分层路线"],
+      "teacherGuidePath": "../courses/E18/teacher-guide.md"
+    },
+    {
+      "episodeId": "E19",
+      "week": 11,
+      "title": "游标",
+      "storyTitle": "每一家，都要算清楚",
+      "calendarFormat": "理论",
+      "suggestedVenue": "机房",
+      "tickets": ["T07"],
+      "sections": ["5.9"],
+      "kCount": 2,
+      "reviewKCount": 2,
+      "cognitiveLoad": "低-中",
+      "activityRatiosPct": { "intro": 8, "lecture": 22, "demo": 16, "studentPractice": 38, "debugAndSummary": 16 },
+      "elasticPacing": {
+        "firstHalf45": ["0-7 跨社混单退货账务导入", "7-22 游标五步生命周期精讲", "22-38 机房跑通逐社结算游标模板", "38-45 核对@@FETCH_STATUS三态"],
+        "secondHalf45": ["45-62 游标三大反例(死循环/16915/顺序错)", "62-76 游标vs集合查询架构判断", "76-90 沉淀工单08样本与E20差一分钱伏笔"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "聚焦LOCAL FAST_FORWARD与前两大反例(死循环/16915)",
+        "fastClassStrategy": "探讨LOCAL FAST_FORWARD减少锁开销与会话冲突原理",
+        "compressedMin": 70,
+        "compressedKeepCore": "游标五步模板、防死循环与漏释放、95%场景优先集合思维"
+      },
+      "ag09Findings": ["缺分层路线与可观察证据"],
+      "teacherGuidePath": "../courses/E19/teacher-guide.md"
+    },
+    {
+      "episodeId": "E20",
+      "week": 12,
+      "title": "T-SQL 基础、数据类型与表达式",
+      "storyTitle": "少了一分钱",
+      "calendarFormat": "理论",
+      "suggestedVenue": "机房",
+      "tickets": ["T08"],
+      "sections": ["6.1", "6.2"],
+      "kCount": 10,
+      "reviewKCount": 1,
+      "cognitiveLoad": "中-高",
+      "activityRatiosPct": { "intro": 8, "lecture": 24, "demo": 16, "studentPractice": 36, "debugAndSummary": 16 },
+      "elasticPacing": {
+        "firstHalf45": ["0-6 9.99元尾差与比例归零双谜案", "6-25 DECIMAL vs FLOAT与NVARCHAR中文截断", "25-40 SET vs SELECT赋值与@@ROWCOUNT瞬时性", "40-45 半场核对"],
+        "secondHalf45": ["45-63 双谜案实算(整数除法修复+倒减补尾差)", "63-78 运算符优先级AND/OR括号与NULL防护", "78-90 尾差归属请示与E21伏笔"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "次要类型缩为速查表，死守算钱DECIMAL/比例乘1.0/中文N/空值COALESCE四铁律",
+        "fastClassStrategy": "演示DECIMAL连续乘除精度缩放与8115溢出防护",
+        "compressedMin": 70,
+        "compressedKeepCore": "DECIMAL算钱、整数除法修复、10元分三份倒减补尾差与业务请示"
+      },
+      "ag09Findings": ["缺快班路线与8115/245典型报错手册"],
+      "teacherGuidePath": "../courses/E20/teacher-guide.md"
+    },
+    {
+      "episodeId": "E21",
+      "week": 13,
+      "title": "批处理、控制流与函数",
+      "storyTitle": "岚姐说需求只改一点点",
+      "calendarFormat": "理论",
+      "suggestedVenue": "机房",
+      "tickets": ["T08"],
+      "sections": ["6.3", "6.4"],
+      "kCount": 11,
+      "reviewKCount": 2,
+      "cognitiveLoad": "中-高",
+      "activityRatiosPct": { "intro": 7, "lecture": 22, "demo": 18, "studentPractice": 37, "debugAndSummary": 16 },
+      "elasticPacing": {
+        "firstHalf45": ["0-6 刚好退完边界挑错导入", "6-20 GO批处理与变量作用域断裂实测", "20-38 IF漏BEGIN..END与CASE四档边界", "38-45 WHILE与TRY..CATCH速览"],
+        "secondHalf45": ["45-55 四组高频内置函数速用", "55-78 标量+内联表值函数实操(mTVF对照)", "78-90 4组边界补测验收与E22双扣伏笔"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "mTVF/TRY..CATCH仅了解，聚焦写通1个标量函数并牢记dbo.与禁改表",
+        "fastClassStrategy": "探讨WHERE中标量函数RBAR退化及iTVF+CROSS APPLY优化",
+        "compressedMin": 70,
+        "compressedKeepCore": "GO销毁变量、BEGIN..END、CASE无空隙边界、标量函数加dbo.且禁改表"
+      },
+      "ag09Findings": ["三类自定义函数全手写易超时", "缺分层路线"],
+      "teacherGuidePath": "../courses/E21/teacher-guide.md"
+    },
+    {
+      "episodeId": "E22",
+      "week": 14,
+      "title": "存储过程与触发器",
+      "storyTitle": "苏瑾的最终测试",
+      "calendarFormat": "理论",
+      "suggestedVenue": "机房",
+      "tickets": ["T08"],
+      "sections": ["6.5", "6.6"],
+      "kCount": 9,
+      "reviewKCount": 2,
+      "cognitiveLoad": "高",
+      "activityRatiosPct": { "intro": 8, "lecture": 22, "demo": 18, "studentPractice": 36, "debugAndSummary": 16 },
+      "elasticPacing": {
+        "firstHalf45": ["0-7 双扣库存破案与单一扣减铁律", "7-25 存储过程封装与OUTPUT双向参数", "25-45 机房实操修复usp_PlaceOrder并核验"],
+        "secondHalf45": ["45-65 inserted多行集合触发器排错重构(核心)", "65-74 DDL防删表触发器演示与当堂解锁", "74-90 百箱双窗测试与E23最后一箱伏笔"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "INSTEAD OF与DDL仅看大屏，聚焦改通去重扣库存+inserted集合写法",
+        "fastClassStrategy": "讨论嵌套触发器风险与服务层/过程/触发器职责划分",
+        "compressedMin": 70,
+        "compressedKeepCore": "单一扣减职责、OUTPUT双向关键字、inserted多行集合写法"
+      },
+      "ag09Findings": ["代码量大缺乏骨架降负策略", "缺DDL触发器当堂卸载提醒"],
+      "teacherGuidePath": "../courses/E22/teacher-guide.md"
+    },
+    {
+      "episodeId": "E23",
+      "week": 15,
+      "title": "事务与并发控制",
+      "storyTitle": "最后一箱冰糖橙",
+      "calendarFormat": "理论",
+      "suggestedVenue": "机房",
+      "tickets": ["T09"],
+      "sections": ["6.7"],
+      "kCount": 5,
+      "reviewKCount": 2,
+      "cognitiveLoad": "极高",
+      "activityRatiosPct": { "intro": 10, "lecture": 18, "demo": 18, "studentPractice": 36, "debugAndSummary": 18 },
+      "elasticPacing": {
+        "firstHalf45": ["0-8 四线汇合与彩排/事故双分支定调(不限时)", "8-16 先读后改书面预测与ACID", "16-34 双会话超卖复现→条件扣减原子事务修复", "34-45 三证闭环与S/X/U锁等待剖析"],
+        "secondHalf45": ["45-59 四档隔离刻度尺+RU/RC实操(统一5箱/4单变5单)", "59-74 独立双会话1205死锁复现与升序修复", "74-84 向许岚提交分支恢复建议", "84-90 陆工交班预告明日休假"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "双窗超卖与死锁由大屏主控+交互步进器复盘，学生单窗跑通条件扣减",
+        "fastClassStrategy": "对比CHECK约束局限及悲观锁UPDLOCK vs 乐观锁RowVersion",
+        "compressedMin": 70,
+        "compressedKeepCore": "条件扣减原子事务三证、四档隔离矩阵、死锁升序修复、双分支诚实处置"
+      },
+      "ag09Findings": ["残留倒计时字样", "四档隔离全双窗实操超载", "原脚本基线未统一(AG10-P1-007已修为5箱/4单变5单)"],
+      "teacherGuidePath": "../courses/E23/teacher-guide.md"
+    },
+    {
+      "episodeId": "E24",
+      "week": 16,
+      "title": "数据库维护与安全管理",
+      "storyTitle": "陆工今天休假",
+      "calendarFormat": "理论",
+      "suggestedVenue": "机房",
+      "tickets": ["T10"],
+      "sections": ["7.3", "7.1"],
+      "kCount": 21,
+      "reviewKCount": 3,
+      "cognitiveLoad": "极高",
+      "activityRatiosPct": { "intro": 6, "lecture": 14, "demo": 22, "studentPractice": 44, "debugAndSummary": 14 },
+      "elasticPacing": {
+        "firstHalf45": ["0-5 第1幕空椅子与预测(手册第1页)", "5-16 第2幕建四表XiangNong_Lab与完整备份(第2-3页)", "16-27 第3幕李四O24051与差异备份(第4页)", "27-41 第4幕_Full/_Diff另库还原对比(第5-7页)", "41-45 手册推演台缓冲"],
+        "secondHalf45": ["45-54 第5幕日志一+王五O24052+抄本机时间(第8-9页)", "54-60 第6幕统一发令06模拟全店1元(第9页)", "60-76 第7幕日志二+时间线还原_Time+07四库对比(第10-12页)", "76-83 第8幕教师大屏08最小权限6步演示(第13页)", "83-90 第9幕交接回信+陆工3句电话+玻璃门收课(第14页)"]
+      },
+      "routes": {
+        "normalMin": 90,
+        "weakClassStrategy": "走路径B：第4幕教师大屏示范_Full/_Diff，学生集中动手攻克第5-7幕时间点恢复",
+        "fastClassStrategy": "挑战手册推演台15:20大容量日志4327限制场景",
+        "compressedMin": 70,
+        "compressedKeepCore": "第5-7幕时间点恢复07四库对比、第8幕08最小权限演示、第9幕首尾纸单与陆工电话"
+      },
+      "ag09Findings": ["残留倒计时字样", "9幕全实操时间极紧缺路径B熔断标准", "需强标08/99脚本严禁入学生包且保护五库"],
+      "teacherGuidePath": "../courses/E24/teacher-guide.md"
+    }
+  ]
+}

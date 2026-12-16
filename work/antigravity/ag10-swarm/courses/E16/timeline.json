@@ -1,0 +1,187 @@
+{
+  "episodeId": "E16",
+  "totalMinutes": 90,
+  "bufferMinutes": 6,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节 · 单表精准筛选、异常订单定位与 NULL/COUNT 反例攻防（45 分钟）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E16_01",
+          "title": "两页开场与“发送前急刹”情境引入",
+          "startMin": 0,
+          "endMin": 6,
+          "durationMinutes": 6,
+          "teachingStep": "opening",
+          "owner": "教师主持 + 剧情两页开场",
+          "classroomAction": "播放 E16 两页开场：呈现唐悦整理好的 2026-10 已支付月报（总额 300 元、已成交 2 社、社均 150 元），光标悬停“发送”前陈一航把三社签约名单拖到群里；展示可检验目标并抛出课前预测。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "这份单表月报每一笔已支付订单都能对上账，为什么陈一航要拉住别急着点发送？",
+            "如果你先过滤单笔订单再分组，和先分组汇总后再筛选，留下的合作社一定一样吗？"
+          ],
+          "fallbackNote": "若跳课进入本课，先读 1 分钟前情摘要并直接展示 8 笔订单与三社名单对照。"
+        },
+        {
+          "id": "SEG_E16_02",
+          "title": "机房环境确认与单表精准筛选实操（WHERE/BETWEEN/IN/LIKE/TOP）",
+          "startMin": 6,
+          "endMin": 20,
+          "durationMinutes": 14,
+          "teachingStep": "operation",
+          "owner": "学生独立机房操作 + 教师巡视",
+          "classroomAction": "学生在个人练习库 XiangNong_Stage5_E16Lab 核对当前库名（严禁连入 master 或受保护库），独立编写 4 条核心单表查询：① 10 月已支付明细（4 笔/300 元，验证半开区间排除 9 月 O1608）；② 10 月异常状态订单（IN 定位 3 笔）；③ 价格 BETWEEN 40 AND 60 与商品去重 DISTINCT；④ ORDER BY + TOP 3 高价商品榜。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果忘了加 10 月时间范围，哪一笔旧订单会偷偷混进来，让 COOP_A 多出多少钱？",
+            "BETWEEN 40 AND 60 是否包含 40 元和 60 元两个端点？改写成 > 40 AND < 60 会少哪两款商品？"
+          ],
+          "fallbackNote": "无机房网络或 SSMS 异常时，切入本地离线预览器七步互动卡片与沙盒实算结果对照。"
+        },
+        {
+          "id": "SEG_E16_03",
+          "title": "三类高频反例攻防：= NULL、LIKE 精度与 COUNT(*) vs COUNT(col)",
+          "startMin": 20,
+          "endMin": 34,
+          "durationMinutes": 14,
+          "teachingStep": "counterexample",
+          "owner": "全班先预测后实测 + 苏瑾点评触发",
+          "classroomAction": "先让学生口头预测 Origin = NULL 与 COUNT(Origin) 的结果，再在练习库逐条运行反例与修正 SQL：对比 Origin = NULL（0 行）vs Origin IS NULL（2 行 P5/P6）；对比 LIKE '%橙%'（4 款）vs LIKE '%冰糖橙%'（2 款）；对比 Product 表 COUNT(*)=6 vs COUNT(Origin)=4 及 Orders 表 COUNT(*)=8 vs COUNT(DispatchNote)=6。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "表里明明有两款商品产地是空的，为什么 WHERE Origin = NULL 一行也查不出来？",
+            "如果同事用 COUNT(Origin) 去报“我们在售商品总数”，少算的那 2 款会造成什么业务误判？"
+          ],
+          "fallbackNote": "提醒 T-SQL 与 SQLite 在 TOP 与 LIMIT 上的语法差异，绝不混淆方言。"
+        },
+        {
+          "id": "SEG_E16_04",
+          "title": "第一节根因复盘与执行顺序小结",
+          "startMin": 34,
+          "endMin": 45,
+          "durationMinutes": 11,
+          "teachingStep": "root_cause",
+          "owner": "教师板书 + 陆工提示卡",
+          "classroomAction": "归纳 SQL 三值逻辑（TRUE/FALSE/UNKNOWN）、NULL 不可用等号比较、以及单表查询逻辑执行顺序（FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → TOP），为第二节分组与 HAVING 攻坚做好铺垫。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "为什么在 WHERE 里写 SELECT 起好的列别名会报错？用逻辑执行顺序一句话解释。"
+          ],
+          "fallbackNote": "板书保留执行顺序编号 1–8，第二节随时回指。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节 · GROUP BY 与 WHERE/HAVING 对比、明细复核与单表边界迁移（45 分钟）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E16_05",
+          "title": "分组汇总预测与 WHERE vs HAVING 三组对照实验",
+          "startMin": 45,
+          "endMin": 62,
+          "durationMinutes": 17,
+          "teachingStep": "observation",
+          "owner": "学生独立实操 + 同屏对照",
+          "classroomAction": "学生基于 10 月已支付明细按 CoopID 分组核算出 COOP_A=100 元（2 笔）、COOP_B=200 元（2 笔）；随后分别运行三组条件：① WHERE OrderAmount >= 100（先删单行 → 仅 COOP_B=120 元）；② HAVING SUM(OrderAmount) >= 100（先分组后筛组 → COOP_A=100、COOP_B=200）；③ HAVING SUM(OrderAmount) > 100（仅 COOP_B=200），逐笔追回 O1601–O1604 明细自证。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "COOP_A 整月卖了 100 元，为什么把 >= 100 写进 WHERE 后 COOP_A 直接消失了，COOP_B 也从 200 缩水成了 120？",
+            "如果只给你分组结果表，没有明细反查，你能发现漏掉了哪几笔订单吗？"
+          ],
+          "fallbackNote": "若部分学生 GROUP BY 漏写非聚集列报错，即时展示反例并回到执行顺序图排错。"
+        },
+        {
+          "id": "SEG_E16_06",
+          "title": "迁移练习：商品表按合作社分组与单表统计边界自证",
+          "startMin": 62,
+          "endMin": 77,
+          "durationMinutes": 15,
+          "teachingStep": "business_explanation",
+          "owner": "学生独立迁移实操（15 分钟独立迁移）",
+          "classroomAction": "完成两项迁移任务：① 切换到 Product 表，按 CoopID 统计各社上架款数、均价与零库存商品数，并用 HAVING 筛出“在售商品款数 >= 2 且均价 <= 65 元”的合作社（精确命中 COOP_A：3 款均价 45.00 元、COOP_B：2 款均价 60.00 元）；② 将 Orders 分组结果（2 社）与三社签约清单（3 社）并排核对，在汇报单写清“为何单查 Orders 表列不出 COOP_C”及待 E17 多表联查的留存问题。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么查 Product 表能看到 COOP_C，但查 10 月已支付 Orders 表却只看到两家？",
+            "许岚指着县里邮件里的“全部”二字问“咱们签了几家呀”，你今天交出去的月报草稿必须补上一句什么口径声明？"
+          ],
+          "fallbackNote": "迁移题不展示完整标答，教师巡视核验学生自行写出的 GROUP BY 与边界声明。"
+        },
+        {
+          "id": "SEG_E16_07",
+          "title": "星火邮箱回信验收与 E17 悬念交接",
+          "startMin": 77,
+          "endMin": 84,
+          "durationMinutes": 7,
+          "teachingStep": "handover_summary",
+          "owner": "全班审阅回信 + 许岚/陈一航/唐悦收尾",
+          "classroomAction": "填写星火邮箱回信（附单表脚本、明细与分组对照、异常订单 3 笔清单、明确标注“本草稿仅反映已成交 2 社，COOP_C 仅有一笔取消单待下课联表核对全口径”）；许岚合上草稿并留下 E17 任务钩子。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "确认你的提交包里是否同时包含明细行证据、分组汇总值和统计范围声明？"
+          ],
+          "fallbackNote": "引导学有余力者记录“下课如何用外连接保留第三家合作社”的预想，不提前剧透 E17 完整 SQL。"
+        },
+        {
+          "id": "SEG_E16_08",
+          "title": "机动缓冲、答疑与机房脚本保存归档",
+          "startMin": 84,
+          "endMin": 90,
+          "durationMinutes": 6,
+          "teachingStep": "buffer",
+          "owner": "教师个别辅导 + 学生打包提交",
+          "classroomAction": "预留 6 分钟处理学生 SSMS 连接异常、编码乱码（中文条件漏写 N 前缀导致匹配异常）或语法排障，确认学生个人实验脚本与记录单完整保存。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "提交前是否已确认所有注释无个人敏感信息、脚本在个人练习库可重复运行？"
+          ],
+          "fallbackNote": "若前面环节紧凑，本段可用于补充演示 DISTINCT 与 ORDER BY 多列排序细节。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "第一节机房登录或初始化脚本耗时超出预期 10 分钟以上，导致第二节剩余不足 35 分钟时触发。",
+    "cuttableSegments": [
+      "SEG_E16_08（6 分钟缓冲压缩至 2 分钟）",
+      "SEG_E16_03 中 LIKE 两条通配符对比改为教师 2 分钟演示（省 4 分钟）",
+      "SEG_E16_06 中 Product 表迁移题改为课后延伸，保留 Orders 单表边界说明必做（省 7 分钟）"
+    ],
+    "minimumCorePath": "必保四项硬核产出：10 月已支付明细 4 笔（300 元）→ Origin IS NULL 与 COUNT(*)/COUNT(Origin) 对照 → WHERE>=100 与 HAVING SUM>=100 差异实测 → 对照三社名单写出单表统计范围声明（共约 75 分钟完成）。",
+    "timeSavedMinutes": 15
+  },
+  "offlineFallback": {
+    "disabledCapabilities": ["联网 AI 临场点评", "阿里云百炼实时流式语音合成"],
+    "localSubstitutes": [
+      "本地离线课程预览器（preview/serve.mjs）七步互动卡片流",
+      "纯字幕固定对白与三级离线预写提示梯队",
+      "机房局域网/本地 SQL Server 个人练习库或离线 SQLite 沙盒脚本（lab/verify-e16-sandbox.mjs）"
+    ],
+    "continuitySteps": "断外网后关闭 AI 点评开关并切至仅字幕模式；使用本地 SQL 脚本在机房 SSMS 或离线预览器完成全部 6 组查询与 4 组反例验证，学生用纸质或本地 Markdown 任务单提交，教学闭环零损失。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E16_01",
+      "allowedActions": ["pause_F8", "quiet_F7", "ask_class", "skip_to_next"],
+      "promptForClass": "先别急着帮唐悦点发送——对比一下她手里的月报（2 行）和项目群里的签约名单（3 家），你最先怀疑哪里？"
+    },
+    {
+      "segmentId": "SEG_E16_03",
+      "allowedActions": ["pause_F8", "ask_class", "trigger_ai", "reset_lab"],
+      "promptForClass": "动手按 F5 执行之前，先举手预测：WHERE Origin = NULL 和 COUNT(Origin) 各自会返回几行、数值是多少？"
+    },
+    {
+      "segmentId": "SEG_E16_05",
+      "allowedActions": ["pause_F8", "ask_class", "trigger_ai", "step_back", "reset_lab"],
+      "promptForClass": "把 >= 100 分别放进 WHERE 和 HAVING，为什么一个让 COOP_A 直接消失，另一个却保留了 COOP_A？拿着 4 条明细讲清楚！"
+    },
+    {
+      "segmentId": "SEG_E16_06",
+      "allowedActions": ["pause_F8", "quiet_F7", "ask_class"],
+      "promptForClass": "只查 Orders 这一张表，无论 WHERE 和 HAVING 写得多完美，能变出第三家签约合作社 COOP_C 吗？为什么？"
+    }
+  ]
+}

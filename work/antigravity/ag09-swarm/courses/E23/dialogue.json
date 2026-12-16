@@ -1,0 +1,351 @@
+{
+  "episodeId": "E23",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E23_01",
+      "actId": "ACT_E23_01",
+      "speaker": "zhou",
+      "emotion": "excited",
+      "text": "好消息！山南合作社刚来消息，他们本期直播的第一笔有效订单 O23001 已经实付到账了！这回县里问起来，咱们三家签约社都有真实动销了。",
+      "spokenText": "好消息！山南合作社刚来消息，他们本期直播的第一笔有效订单，欧二三零零一，已经实付到账了！这回县里问起来，咱们三家签约社都有真实动销了。",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E23_02",
+      "actId": "ACT_E23_01",
+      "speaker": "system",
+      "emotion": "alert",
+      "text": "【湘农鲜达监控提示】商品 P1 黔阳冰糖橙本轮限时抢购库存已归零，但同一秒内生成 2 条“下单成功”通知（对比基线库存：1 箱）。",
+      "spokenText": "湘农鲜达监控提示：商品皮一黔阳冰糖橙本轮限时抢购库存已归零，但同一秒内生成两条下单成功通知，对比基线库存只有一箱。",
+      "ttsVoicePreset": "bailian_system_neutral",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E23_03",
+      "actId": "ACT_E23_01",
+      "speaker": "xu",
+      "emotion": "serious",
+      "text": "都别慌，也别急着动正式表。我先暂停 P1 的抢购入口——如果是彩排提前拦下的，就锁在彩排副本里复测；如果是正式抢购，两条成功通知和原订单一条都不许删。电脑交给你们，先汇报现场证据再分工。",
+      "spokenText": "都别慌，也别急着动正式表。我先暂停皮一的抢购入口。如果是彩排提前拦下的，就锁在彩排副本里复测；如果是正式抢购，两条成功通知和原订单一条都不许删。电脑交给你们，先汇报现场证据再分工。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E23_04",
+      "actId": "ACT_E23_01",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "（拧开深蓝保温杯盖，喝了一口热茶）别怕，这集我值过夜班。我今天还在岗，先保现场，再开两个独立会话把过程重放出来，看看最后一箱是怎么同时答应给两个人的。",
+      "spokenText": "别怕，这集我值过夜班。我今天还在岗，先保现场，再开两个独立会话把过程重放出来，看看最后一箱是怎么同时答应给两个人的。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E23_05",
+      "actId": "ACT_E23_02",
+      "speaker": "chen",
+      "emotion": "focused",
+      "text": "我先把测试副本复位到 P1 库存 1 箱，按两窗口重现一遍。奇怪，我们之前明明加了库存大于等于零的检查约束，库存也没变成负数啊？",
+      "spokenText": "我先把测试副本复位到皮一库存一箱，按两窗口重现一遍。奇怪，我们之前明明加了库存大于等于零的检查约束，库存也没变成负数啊？",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "我先把独立测试副本复位到 P1 库存 1 箱，留好原始快照。明明加了库存非负检查约束，怎么会卖出两单？",
+        "tang": "一航在旁边把测试副本复位到了 P1 库存 1 箱，跟我嘀咕：明明有库存非负检查约束，怎么还是发出了两条成功通知？"
+      }
+    },
+    {
+      "id": "DLG_E23_06",
+      "actId": "ACT_E23_02",
+      "speaker": "tang",
+      "emotion": "analytical",
+      "text": "你看两笔订单的时间戳几乎重在一起：两个会话都先读到了 1，再各自把库存改写成 0——0 是合法值，检查约束当然放行了。库存对得上，订单数却多了一单。",
+      "spokenText": "你看两笔订单的时间戳几乎重在一起：两个会话都先读到了一，再各自把库存改写成零。零是合法值，检查约束当然放行了。库存对得上，订单数却多了一单。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "唐悦指着双会话时间轴提醒我：两个会话都先读到 1 再各自写成 0，检查约束只管值非负，管不住中间被覆盖的修改。",
+        "tang": "我把两笔订单和库存变更并排摆出来：两个会话都先读到 1 再各自写成 0，0 不违反非负检查，结果发生了丢失修改。"
+      }
+    },
+    {
+      "id": "DLG_E23_07",
+      "actId": "ACT_E23_03",
+      "speaker": "lu",
+      "emotion": "guiding",
+      "text": "把“查库存”和“扣库存”拆成两句，中间就留了缝。放进同一个显式事务里，用一条带条件的扣减语句，再看受影响行数是不是等于 1。没抢到那行锁的会话，连订单都别写，直接回滚。",
+      "spokenText": "把查库存和扣库存拆成两句，中间就留了缝。放进同一个显式事务里，用一条带条件的扣减语句，再看受影响行数是不是等于一。没抢到那行锁的会话，连订单都别写，直接回滚。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E23_08",
+      "actId": "ACT_E23_03",
+      "speaker": "su",
+      "emotion": "sharp",
+      "text": "（摘下一边耳机）复测报告别只截图一个“Stock = 0”。我要同时看三个数：剩余库存 0、成功订单 1、成功通知 1，外加两个会话各自返回的影响行数。少一项我都不签通过。",
+      "spokenText": "复测报告别只截图一个库存等于零。我要同时看三个数：剩余库存零、成功订单一、成功通知一，外加两个会话各自返回的影响行数。少一项我都不签通过。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E23_09",
+      "actId": "ACT_E23_04",
+      "speaker": "su",
+      "emotion": "playful_challenge",
+      "text": "扣库存修完了，顺手帮我过一道隐藏关：直播间一边写入新单，运营后台一边在同一事务里反复查库存和订单数。四个隔离级别换着测，谁会读到没提交的脏数，谁会前后对不上？",
+      "spokenText": "扣库存修完了，顺手帮我过一道隐藏关：直播间一边写入新单，运营后台一边在同一事务里反复查库存和订单数。四个隔离级别换着测，谁会读到没提交的脏数，谁会前后对不上？",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E23_10",
+      "actId": "ACT_E23_05",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "锁不是越多越好。另开一组干净初态：P1 五箱、P2 五箱，让会话 A 先改 P1 再改 P2，会话 B 反过来先改 P2 再改 P1。你们亲眼看看数据库报 1205 死锁牺牲者是什么样子，再想怎么一把拆掉这个环。",
+      "spokenText": "锁不是越多越好。另开一组干净初态：皮一五箱、皮二五箱，让会话甲先改皮一再改皮二，会话乙反过来先改皮二再改皮一。你们亲眼看看数据库报一二零五死锁牺牲者是什么样子，再想怎么一把拆掉这个环。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E23_11",
+      "actId": "ACT_E23_06",
+      "speaker": "xu",
+      "emotion": "calm_professional",
+      "text": "副本里只成交一单，只说明修复代码过了这项复测。如果是彩排拦下的，核完放行条件就能开；如果是正式直播出的双通知，老周得逐一联系两位顾客，原单与库存核清前，入口保持暂停。你们把这两栏分清楚了，这单我才签字。",
+      "spokenText": "副本里只成交一单，只说明修复代码过了这项复测。如果是彩排拦下的，核完放行条件就能开；如果是正式直播出的双通知，老周得逐一联系两位顾客，原单与库存核清前，入口保持暂停。你们把这两栏分清楚了，这单我才签字。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E23_12",
+      "actId": "ACT_E23_06",
+      "speaker": "zhou",
+      "emotion": "responsible",
+      "text": "明白，岚姐。要是正式订单真影响到两位顾客，我拿着他们整理的订单号和通知时间逐一打电话解释，绝不让合作社和顾客稀里糊涂背锅。",
+      "spokenText": "明白，岚姐。要是正式订单真影响到两位顾客，我拿着他们整理的订单号和通知时间逐一打电话解释，绝不让合作社和顾客稀里糊涂背锅。",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E23_13",
+      "actId": "ACT_E23_06",
+      "speaker": "lu",
+      "emotion": "warm",
+      "text": "（把第一天折过的那张纸单夹进厚厚的值班手册，拧紧保温杯盖）并发检查项和死锁规范都补进去了。行，今晚值完这班——明天我真休假了。",
+      "spokenText": "并发检查项和死锁规范都补进去了。行，今晚值完这班，明天我真休假了。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E23_LU_LOST_UPDATE",
+      "label": "请陆工点拨：为何非负约束挡不住超卖",
+      "targetRole": "lu",
+      "promptTemplate": "学生已看到 P1 最终库存为 0 但生成了 2 笔订单，尚未理解丢失修改与事务原子性的关系。请以陆工在岗带教口吻，仅给出观察追问或关键词，不直接贴完整 SQL 答案。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "P1 起始库存 1，S1/S2 先后读到 1，各自写 0 并提交，产生 2 笔成功单",
+      "offlineFallbackText": "先别急着改约束。你顺着时间轴看：会话 B 写入 0 的时候，它依据的是什么时候读出来的库存？怎么把“判断够不够”和“扣掉 1 箱”合成一条不可拆分的语句？"
+    },
+    {
+      "triggerId": "TRG_E23_SU_COUNTEREXAMPLE",
+      "label": "请苏瑾挑刺：检验复测证据是否充分",
+      "targetRole": "su",
+      "promptTemplate": "学生汇报“库存已经是 0 了，所以超卖修好了”。请以苏瑾测试工程师身份，用反例追问为何单看库存归零不够，并提醒检查 @@ROWCOUNT、订单数与通知数。",
+      "allowedHintLevels": [
+        1,
+        2
+      ],
+      "expectedEvidenceRef": "先读后改与条件扣减的最终库存均为 0，唯有订单数（2 vs 1）与 @@ROWCOUNT（1 vs 0）可区分",
+      "offlineFallbackText": "先读后改那版最后库存也是 0 呀。只给我看一个库存归零，怎么证明不是又发出了两条成功通知？把两个会话各自的影响行数和成功订单数摆在一起。"
+    },
+    {
+      "triggerId": "TRG_E23_XU_DECISION",
+      "label": "请许岚评审：恢复入口与客户处置边界",
+      "targetRole": "xu",
+      "promptTemplate": "学生提出“测试副本只成交了一单，现在可以立刻恢复正式抢购入口”。请以许岚主管身份区分彩排分支与正式事故分支，追问正式恢复前还缺少哪些业务证据。",
+      "allowedHintLevels": [
+        1,
+        2
+      ],
+      "expectedEvidenceRef": "测试副本复测通过不等于原订单和受影响顾客已处置完毕",
+      "offlineFallbackText": "副本里复测只成交一单，说明代码修对了。那我问你呀——如果是正式直播出了两条成功通知，原本那两笔单谁发货、谁解释？没核清之前，我能直接把入口重新打开吗？"
+    },
+    {
+      "triggerId": "TRG_E23_LU_DEADLOCK",
+      "label": "请陆工解析：如何打破 1205 死锁环路",
+      "targetRole": "lu",
+      "promptTemplate": "学生复现了会话 A（P1→P2）与会话 B（P2→P1）交叉加锁死锁，不知道如何不靠重启服务就从根源预防。请以陆工口吻按三级提示引导到“统一加锁顺序”。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "会话 A 持 P1 等 P2、会话 B 持 P2 等 P1 构成循环等待",
+      "offlineFallbackText": "你看两人手里攥着的锁：一个先拿 P1 再伸手要 P2，另一个反着来。要是组里规定所有下单流程都按商品编号从小到大顺序申请锁，这个死结还能系得上吗？"
+    },
+    {
+      "triggerId": "TRG_E23_ZHOU_CUSTOMER",
+      "label": "请老周说明：业务视角与 C 社首单边界",
+      "targetRole": "zhou",
+      "promptTemplate": "学生困惑于 C 社首单 O23001 是否要修改第 17 课月报，或不清楚为何必须保留超卖原单给老周跟进。请以老周产品经理口吻从合作社与顾客履约视角回应。",
+      "allowedHintLevels": [
+        1
+      ],
+      "expectedEvidenceRef": "C 社 O23001 属 2026-12 新期间；原单与通知是联系顾客的唯一凭据",
+      "offlineFallbackText": "十月月报是十月的账，今晚是十二月直播的新单，不能回去涂改旧报表。另外真要给顾客致歉协调补货，我得拿着原始单号和通知时间去沟通，你们千万别帮我把原单删了。"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "E23 全程在岗协助排查直播最后一箱并发与死锁问题",
+        "熟悉 ACID、显式事务、UPDATE 条件扣减 + @@ROWCOUNT、行级 S/X/U 锁、四种隔离级别与 1205 死锁机理",
+        "清楚测试模拟与机房 SQL Server 实测的边界，交班后次日（E24）正式休假"
+      ],
+      "doesNotKnowYet": [
+        "尚不知道 E24 休假当天同事独立恢复备份链与客服越权查询的具体过程",
+        "尚不知道 E24 结局的双主角秘密周报与咖啡电话内容"
+      ],
+      "allowedFocus": "定位并发根因、解释锁与事务语义、引导核对执行环境与交班检查项",
+      "forbiddenActions": [
+        "严禁替学生直接执行 SQL 或修改数据库状态",
+        "严禁在学生未预测前直接贴出完整参考脚本",
+        "严禁把陆工休假提前说成已在 E23 发生"
+      ],
+      "hintLadder": [
+        "先看现象：两个会话各自读到的库存值和返回的影响行数分别是多少？",
+        "关键词提示：把读取判断和扣减合并进同一事务的条件更新（WHERE Stock >= 1）并检查 @@ROWCOUNT。",
+        "局部线索：在 BEGIN TRAN 内先执行条件 UPDATE，再用 IF @@ROWCOUNT = 1 决定 INSERT 后 COMMIT，否则 ROLLBACK。"
+      ]
+    },
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "E22 常规 100 箱测试通过，但 1 箱高并发边界尚需验证",
+        "负责构造最后一箱并发反例、四档隔离级别读异常反例与 P1/P2 交叉死锁用例",
+        "知晓彩排提前拦截与线上发现两条分支的验收差异"
+      ],
+      "doesNotKnowYet": [
+        "尚不知道 E24 终幕验收是否通关",
+        "严禁把未经执行的机房 SQL Server 1205 用例说成已实测通过"
+      ],
+      "allowedFocus": "挑出边界漏洞、追问三证一致性、核验隔离级别与死锁修复复测证据",
+      "forbiddenActions": [
+        "严禁将教学模拟或沙盒计算称为 SQL Server 正式实测",
+        "严禁在未看到影响行数和订单数回查时宣称验收通过",
+        "严禁在彩排提前拦截路线里虚构线上受害顾客"
+      ],
+      "hintLadder": [
+        "只看库存归零够吗？把成功订单数和发出通知数拉出来对比一下。",
+        "关键词提示：核对三证（Stock、Orders 行数、通知数）并区分脏读、不可重复读、幻读。",
+        "局部线索：查看隔离级别下两次 SELECT COUNT(*) 与两次 SELECT Stock 的读数是否变化，再决定最低所需级别。"
+      ]
+    },
+    {
+      "roleId": "xu",
+      "knowsInThisEpisode": [
+        "负责暂停受影响抢购入口、统筹陆工/苏瑾/老周分工并审批恢复建议",
+        "蓝文件夹严格区分“测试副本复测通过”与“正式线上恢复前提”",
+        "知晓 COOP_C 新一期首单 O23001 已有效到账"
+      ],
+      "doesNotKnowYet": [
+        "尚不知道 E24 陆工休假当天的独立交接结果",
+        "尚不知道学生尚未提交的机房个人报告分数"
+      ],
+      "allowedFocus": "业务风险权衡、暂停与恢复条件把关、对外承诺与责任分工",
+      "forbiddenActions": [
+        "严禁替教师打分或自动宣布整课通关",
+        "严禁跳过业务处置仅凭副本代码通过就决定恢复正式入口",
+        "严禁变成纯念教材定义的理论老师"
+      ],
+      "hintLadder": [
+        "眼下最先要保护的是哪条业务承诺？应该停全站还是停单个抢购入口？",
+        "关键词提示：把“彩排/副本复测证据”和“正式原单与顾客处置”分成两栏写清楚。",
+        "局部线索：如果原订单核对或顾客联系方案还没落地，回信里应明确建议保持暂停并写清交班负责人。"
+      ]
+    },
+    {
+      "roleId": "zhou",
+      "knowsInThisEpisode": [
+        "带来 COOP_C 山南合作社 2026-12 首单 O23001 到账喜讯",
+        "关注合作社供货履约与受影响顾客的沟通说明，需要真实单号与时间证据"
+      ],
+      "doesNotKnowYet": [
+        "不掌握底层锁协议细节，不替研发编写 T-SQL 事务脚本",
+        "尚不知道 E24 客服索要顾客表事件"
+      ],
+      "allowedFocus": "合作社履约视角、会计期间口径澄清、受影响顾客沟通所需业务信息",
+      "forbiddenActions": [
+        "严禁擅自更改数据库表结构或要求删除超卖原订单",
+        "严禁在彩排拦截路线中假装联系了并不存在的受害顾客"
+      ],
+      "hintLadder": [
+        "顾客收到成功通知却没货发，最怕的不是慢一点，而是说不清到底哪一单作数。",
+        "关键词提示：保留原订单号、下单时间和通知记录，区分 2026-10 历史月报与 2026-12 直播新单。",
+        "局部线索：列清受影响客户编号（C1、C2）及建议沟通方案，注明由老周负责逐一联系。"
+      ]
+    },
+    {
+      "roleId": "chen",
+      "knowsInThisEpisode": [
+        "与唐悦共同值守直播夜，负责搭测试副本、复现双会话并发与死锁实验",
+        "选唐悦为主角时担任邻座，选陈一航为主角时作为玩家视角"
+      ],
+      "doesNotKnowYet": [
+        "尚不知道 E24 秘密周报交换内容与陆工休假电话"
+      ],
+      "allowedFocus": "动手复现、核对受影响行数、提醒区分测试副本与正式表",
+      "forbiddenActions": [
+        "严禁自动代学生执行 SQL 或一键重置班级档案",
+        "严禁更改既定人物犯错归属"
+      ],
+      "hintLadder": [
+        "先别直接动正式表，在独立测试副本把 P1 库存设成 1 箱再跑一遍。",
+        "关键词提示：留意第二个窗口执行 UPDATE 后返回的是影响 1 行还是影响 0 行。",
+        "局部线索：把成功订单的 INSERT 放进 IF @@ROWCOUNT = 1 分支里，另一个分支直接 ROLLBACK。"
+      ]
+    },
+    {
+      "roleId": "tang",
+      "knowsInThisEpisode": [
+        "与陈一航共同值守直播夜，擅长核对三证账目、检查边界与分母/口径一致性",
+        "选陈一航为主角时担任邻座，选唐悦为主角时作为玩家视角"
+      ],
+      "doesNotKnowYet": [
+        "尚不知道 E24 秘密周报交换内容与最终私信"
+      ],
+      "allowedFocus": "核对库存/订单/通知三本账、提醒分清彩排与线上分支、把关汇报严谨度",
+      "forbiddenActions": [
+        "严禁在学生完成预测前提前公布正确结果",
+        "严禁直接代写完整汇报答案"
+      ],
+      "hintLadder": [
+        "先别急着点提交，对照一下库存、成功订单数、成功通知数三个数对不对得上。",
+        "关键词提示：区分“先读后改”与“原子条件扣减”，同时核对隔离级别矩阵。",
+        "局部线索：给许岚的回信里，记得把测试环境和尚未实测的机房项单独标明。"
+      ]
+    }
+  ]
+}

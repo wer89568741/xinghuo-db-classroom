@@ -1,0 +1,216 @@
+{
+  "episodeId": "E18",
+  "totalMinutes": 90,
+  "bufferMinutes": 8,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第 1 节（45 分钟）：转圈催单场景、运营视图封装与视图更新限制（K100–K103）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E18_S1_01",
+          "title": "两页动态开场与业务难题：老周连环催单“出来了吗？”",
+          "startMin": 0,
+          "endMin": 6,
+          "durationMinutes": 6,
+          "teachingStep": "opening",
+          "owner": "老周 IM / 教师主控",
+          "classroomAction": "展示两页开场（C 社确认参加直播、运营反复刷新三社新报表转圈等待、老周既催速度又想把对账表发给合作社看）；教师定格提问：给合作社和运营直接开放七张基表行不行？",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "老周每次查报表都要重写 40 行多表连接 SQL，还想让合作社自己查订单——能直接把 Customer 和 Orders 整表给出去吗？",
+            "视图查出来像一张表，它是不是把底层订单数据复制了一份存在磁盘上？"
+          ],
+          "fallbackNote": "跳课班级自动播报“三社均已纳入直播备战”背景卡，不提 E17 过程细节。"
+        },
+        {
+          "id": "E18_S1_02",
+          "title": "视图概念与创建实操：封装运营月报视图与脱敏视图（K100/K101/K103）",
+          "startMin": 6,
+          "endMin": 20,
+          "durationMinutes": 14,
+          "teachingStep": "operation",
+          "owner": "师生同步编写与沙盒验证",
+          "classroomAction": "基于七表编写运营月报视图 vw_CoopMonthlySales（复算 A=100、B=200、C=0 共 3 行）与合作社脱敏对账视图 vw_CoopOrderMasked（掩码隐藏顾客完整电话）；向基表写入 1 笔测试单再回查视图，现场证实“视图随基表实时变化，不独立存数据”。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "往基表新插一笔已支付订单后，不需要重建视图就能查到新合计，这证明了视图的什么本质？"
+          ],
+          "fallbackNote": "机房无实连权限时，使用本课 `lab/verify-e18-sandbox.py` 或预览器卡片对照演示视图随基表同步更新。"
+        },
+        {
+          "id": "E18_S1_03",
+          "title": "视图更新限制反例与 WITH CHECK OPTION（K102）",
+          "startMin": 20,
+          "endMin": 36,
+          "durationMinutes": 16,
+          "teachingStep": "counterexample",
+          "owner": "苏瑾反例 + 全班推演",
+          "classroomAction": "先让学生预测：运营能不能直接 `UPDATE vw_CoopMonthlySales SET TotalAmount = 200`？随后展示三类反例：① 聚合/计算列视图更新报 4406；② 多表连接视图同时改两基表报 4405；③ 单表视图 `vw_ActiveProduct`（`WHERE Price >= 10`）漏加 `WITH CHECK OPTION` 导致把 Price 改成 1 后记录从视图“消失”，加上 `WITH CHECK OPTION` 后拦截违规写入。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么数据库拒绝你直接修改 SUM(金额) 这一列？它应该把多出来的钱加到哪一笔订单上？",
+            "如果单表视图过滤了 Price >= 10，没有 WITH CHECK OPTION 时把价格改成 1 元会发生什么诡异现象？"
+          ],
+          "fallbackNote": "明确标注 4405/4406 与 WITH CHECK OPTION 为 SQL Server 官方语义（静态语法核对/待机房验证），SQLite 沙盒不支持可写视图。"
+        },
+        {
+          "id": "E18_S1_04",
+          "title": "上半场小结与预测衔接：建了视图，查询就会自动变快吗？",
+          "startMin": 36,
+          "endMin": 40,
+          "durationMinutes": 4,
+          "teachingStep": "prediction",
+          "owner": "陆工追问 / 全班预测",
+          "classroomAction": "陆工拆穿常见误区：“普通视图只是把 SQL 存成了快捷方式，底层扫描的行数一行都没少！”自然引出下半场物理调优主角——索引。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "把 40 行慢查询封进普通视图后，老周再刷新还会转圈吗？为什么？"
+          ],
+          "fallbackNote": "快速收口进入缓冲段。"
+        },
+        {
+          "id": "E18_S1_05",
+          "title": "上半场缓冲 · 视图可更新性速判与进度对齐",
+          "startMin": 40,
+          "endMin": 45,
+          "durationMinutes": 5,
+          "teachingStep": "buffer",
+          "owner": "教师巡视",
+          "classroomAction": "用 3 条判断小卡巩固视图可更新条件，检查学生视图脚本语法并消化上半场耗时波动。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "包含 DISTINCT 或 GROUP BY 的视图能直接 UPDATE 吗？"
+          ],
+          "fallbackNote": "若上半场超时，本缓冲可压缩至 1 分钟。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第 2 节（45 分钟）：索引分类、执行计划对比、失效反例与读写权衡（K104–K106）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E18_S2_01",
+          "title": "索引原理与分类：聚集索引 vs 非聚集索引 vs 唯一/覆盖索引（K104/K105）",
+          "startMin": 45,
+          "endMin": 57,
+          "durationMinutes": 12,
+          "teachingStep": "root_cause",
+          "owner": "陆工带教 + 大屏图解",
+          "classroomAction": "用“字典正文按拼音排（聚集索引，每本只能 1 套）vs 书前部首检字表（非聚集索引，可建多套 + 书签回表 Key Lookup）vs 检字表直接附带页码和释义（INCLUDE 覆盖索引）”讲透 B+ 树索引分类与唯一索引。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么一张表最多只能建一个聚集索引，却可以建多个非聚集索引？",
+            "查非聚集索引后再回聚集索引取其他列叫什么代价（Key Lookup）？INCLUDE 怎么消除它？"
+          ],
+          "fallbackNote": "断网状态下使用本地文字结构对照表完成讲解。"
+        },
+        {
+          "id": "E18_S2_02",
+          "title": "创建与删除索引 + 相同条件执行计划对比（K106）",
+          "startMin": 57,
+          "endMin": 70,
+          "durationMinutes": 13,
+          "teachingStep": "observation",
+          "owner": "师生操作与对比",
+          "classroomAction": "针对运营高频查询 `WHERE Status = N'已支付' AND OrderTime >= '2026-10-01' AND OrderTime < '2026-11-01'` 创建复合覆盖索引 `IX_Orders_Status_OrderTime`（含 `INCLUDE (CustomerID)`）与外键索引 `IX_OrderItem_ProductID`；核对建索引前后返回行 100% 一致，分开标注“小样本等价性沙盒实算”“大样本逻辑读教学示意（620页→12页）”与“机房 `SET STATISTICS IO ON` 待实测”。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "建完索引第一件事该核对什么？（先确认返回结果和原查询一字不差，再谈快慢！）",
+            "为什么教学示意里的毫秒数绝对不能写进正式报告冒充 SQL Server 实测？"
+          ],
+          "fallbackNote": "若机房无法造大样本，明确用教学模拟计划对照逻辑读概念，并在记录单勾选“教学模拟/尚待机房验证”。"
+        },
+        {
+          "id": "E18_S2_03",
+          "title": "索引失效三大反例与盲目建索引写入代价（K104–K106）",
+          "startMin": 70,
+          "endMin": 80,
+          "durationMinutes": 10,
+          "teachingStep": "counterexample",
+          "owner": "苏瑾反例 + 陆工追问",
+          "classroomAction": "逐一剖析三类失效写法：① 列上套函数 `YEAR(OrderTime)=2026` → 改写半开区间范围条件；② 前导通配符 `LIKE N'%冰糖橙'` → 改前缀匹配 `N'黔阳%'`；③ 隐式类型转换（字符串列用数字比）。随后抛问：既然索引快，给七表所有列都建上索引行不行？引导分析直播下单高峰期仓库和顾客 `INSERT/UPDATE` 维护多棵 B+ 树的写入代价。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "索引已经建在 OrderTime 上了，为什么写 YEAR(OrderTime) = 2026 还是走全表扫描？",
+            "后台运营查询变快了，为什么还要请负责录单的同事试一下下单速度？"
+          ],
+          "fallbackNote": "若学生提前指出盲目建索引拖慢写入，直接进入“精简保留哪两个索引”的决策评审。"
+        },
+        {
+          "id": "E18_S2_04",
+          "title": "业务解释与工单交付：提交运营视图与索引保留建议（引出 E19）",
+          "startMin": 80,
+          "endMin": 87,
+          "durationMinutes": 7,
+          "teachingStep": "business_explanation",
+          "owner": "全班汇报 / 老周与陆工确认",
+          "classroomAction": "整理星火邮箱回信：交付 2 个规范视图 + 2 个高价值索引建议，明确标注“沙盒等价性 / 教学示意 / 机房待实测”三类边界；老周确认报表不转圈后，抛来下一集难题——跨两家合作社的退货结算单（引出 E19 游标）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如何向老周和许岚证明你的优化真正改善了等待的人，又没有拖慢直播下单？"
+          ],
+          "fallbackNote": "未完成实测的项在交接邮件中如实标明待机房复核。"
+        },
+        {
+          "id": "E18_S2_05",
+          "title": "下半场缓冲 · 课后机房实测清单与下集预告",
+          "startMin": 87,
+          "endMin": 90,
+          "durationMinutes": 3,
+          "teachingStep": "buffer",
+          "owner": "教师收口",
+          "classroomAction": "交代机房开启 `SET STATISTICS IO ON` 与实际执行计划的实操步骤，回收学生记录单。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "机房实测时除了看执行时间，为什么更看重逻辑读取（Logical Reads）页数？"
+          ],
+          "fallbackNote": "若第 2 节偏紧，本 3 分钟缓冲可整段省去，随第 4 幕收口同步口头布置机房实测清单（与上半场省 4 分钟合计省 7 分钟）。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "当第 1 节结束超过第 43 分钟，或视图更新反例讨论超时导致索引环节不足 35 分钟时触发。",
+    "cuttableSegments": ["E18_S1_05", "E18_S2_05"],
+    "minimumCorePath": "保住视图创建与脱敏价值（vw_CoopMonthlySales / vw_CoopOrderMasked）→ 视图更新限制与 WITH CHECK OPTION → 聚集/非聚集/覆盖索引核心区分 → 建索引前后等价性与 SARGable 改写 → 读写权衡回信结论。",
+    "timeSavedMinutes": 7
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "在线 AI 角色点评",
+      "阿里云百炼云端实时语音合成"
+    ],
+    "localSubstitutes": [
+      "AG09 轻量预览器 `preview/`（全离线运行七步闭环卡片与读写对比流）",
+      "本课离线验证脚本 `lab/verify-e18-sandbox.py`（SQLite 沙盒等价性与 EXPLAIN QUERY PLAN 演示）",
+      "本地 `dialogue.json` 离线预写提示与纯字幕"
+    ],
+    "continuitySteps": "断网或无 SQL Server 实例时：本地运行预览器与 Python SQLite 沙盒验证视图结果与建索引前后结果集等价，大样本逻辑读与 SQL Server 专有语法（INCLUDE / WITH CHECK OPTION / STATISTICS IO）显式标为“教学模拟 / 静态语法核对 / 尚待机房验证”，绝不启用本地 TTS 推理。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "E18_S1_01",
+      "allowedActions": ["pause_F8", "quiet_F7", "ask_class"],
+      "promptForClass": "先别写 SQL：普通视图会不会复制底层表数据？能直接把七张基表给合作社查吗？"
+    },
+    {
+      "segmentId": "E18_S1_03",
+      "allowedActions": ["pause_F8", "ask_class", "trigger_ai"],
+      "promptForClass": "尝试直接修改聚合视图里的成交总额为什么报错？WITH CHECK OPTION 守住了什么边界？"
+    },
+    {
+      "segmentId": "E18_S2_02",
+      "allowedActions": ["pause_F8", "ask_class", "reset_lab"],
+      "promptForClass": "建索引前后哪两项必须同时核对？（返回行一致 + 查询计划/写入代价）"
+    },
+    {
+      "segmentId": "E18_S2_03",
+      "allowedActions": ["pause_F8", "quiet_F7", "trigger_ai", "ask_class"],
+      "promptForClass": "给每张表的每一列都加上索引，直播抢购下单时谁会最先叫苦？"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "episodeId": "E22",
+  "storyTitle": "苏瑾的最终测试",
+  "storylines": [
+    "career",
+    "growth"
+  ],
+  "pacingArchetype": "封装联调·职责纠偏与多行边界压测型",
+  "opening": {
+    "page1": {
+      "title": "第 22 集 · 苏瑾的最终测试",
+      "episodeBadge": "E22 · 工单 T08B · 直播前封板联调",
+      "sceneSummary": "离助农直播只剩最后关头，优惠分摊与退款试算函数刚刚对平。两位实习生把下单逻辑封装成了存储过程和触发器，准备迎接苏瑾的最终验收——可测试单刚跑完一笔，库存却凭空多掉了一倍。",
+      "hookQuestion": "买 2 箱 P1 和 3 箱 P2，初始 40/60 的库存怎么一下掉到了 36/54？谁在背后偷偷多扣了一次？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": [
+        "su",
+        "lu",
+        "chen",
+        "tang",
+        "xu"
+      ],
+      "animationBeats": [
+        "苏瑾摘下一边耳机，把测试回查单推到两张工位中间：P1 从 40 掉到 36，P2 从 60 掉到 54",
+        "陈一航检查存储过程只扣了一次，唐悦翻开 OrderItem 表发现触发器也在“热心帮忙”扣库存",
+        "陆工端着保温杯走过来点题：“一个活两个人干，不光多扣，一次插两行明细还会漏掉一个。”",
+        "屏幕聚焦主角工位，移交全班开始职责划界与多行触发器重构"
+      ]
+    },
+    "page2": {
+      "title": "本课核心业务问题与可检验学习目标",
+      "coreBusinessProblem": "如何用存储过程（含 INPUT/OUTPUT 参数）与触发器（inserted/deleted 集合语义 + DDL 护栏）合理分工，确保单行与多行批量订单每件商品只扣一次库存、分社结算流水一分不差，并诚实标明尚未覆盖的低库存并发边界？",
+      "objectiveBullets": [
+        "划清存储过程（显式业务扣减）与触发器（隐式审计与分社流水）的单一职责边界，消除双扣缺陷（K130、K134）",
+        "编写带输入参数、OUTPUT 状态参数与错误处理的 usp_PlaceOrder，掌握 CREATE OR ALTER / DROP 管理（K131、K132、K133）",
+        "剖析标量赋值触发器在多行订单 O2201（P1×2、P2×3）中漏扣的根因，改用 inserted 集合聚合实现库存 38/57 与结算 118+117=235 元完全闭合（K135、K137、K138）",
+        "部署数据库级 DDL 触发器防止直播封板期误删核心表，并掌握 ON DATABASE 安全卸载语法（K136）",
+        "审视“起始库存 100 箱”测试单的局限性，分栏写明已测路径与待测并发边界（衔接 E23 R22 路线）"
+      ],
+      "keyKPoints": [
+        "K130",
+        "K131",
+        "K132",
+        "K133",
+        "K134",
+        "K135",
+        "K136",
+        "K137",
+        "K138"
+      ],
+      "previewArtifacts": [
+        "七步互动卡片流（双扣 36/54 反例、标量漏扣 38/60 反例、集合修复 38/57 与 235 元三方对账）",
+        "usp_PlaceOrder 与 trg_OrderItem_AuditSettlement 职责对照表",
+        "DDL 触发器封板防护演示脚本",
+        "苏瑾测试单（右上角“起始库存 100 箱”）覆盖边界声明模板"
+      ],
+      "readyCta": "进入主角电脑，拆解双扣缺陷并重构下单封装"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E22_01",
+      "title": "第一幕 · 一次下单，库存掉了一倍",
+      "sceneType": "comic_portrait",
+      "location": "星火数科研发一组办公室",
+      "sevenStepStage": "business_problem",
+      "summary": "苏瑾投入首笔测试单（购买 P1×2、P2×3，初态 40/60），回查却显示 P1=36、P2=54。排查发现存储过程扣了一次，OrderItem 上的 AFTER INSERT 触发器又自动扣了一次。",
+      "cast": [
+        "su",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B_E22_01_01",
+          "visual": "苏瑾将商品库存回查单与订单明细并排展示：买 2 箱扣 4 箱，买 3 箱扣 6 箱",
+          "action": "展示双扣现象：明确“存储过程写一次扣减、触发器再写一次扣减”造成的隐性双扣危害。",
+          "teacherStopHere": true,
+          "classQuestion": "两处代码都没写乘以 2，为什么库存整整少了一倍？存储过程和触发器各自最适合干哪件事？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E22_PROACTIVE_ARCH_SPLIT",
+          "label": "提前提出单一职责与集合触发器规范",
+          "condition": "学生看一眼代码框架即指出必须只保留存储过程扣库存、触发器专注 inserted 集合审计",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "苏瑾立刻点头认可方案方向，跳过泛泛概念铺垫，直接投入多行批量订单 O2201 对照验证单行标量与集合写法的差异。",
+          "reconvergeTo": "ACT_E22_02"
+        },
+        {
+          "branchId": "BR_E22_STANDARD_DEBUG",
+          "label": "标准排查路线：对照双扣现象划清职责",
+          "condition": "按常规进度先检查存储过程与触发器定义，定位两处重复 UPDATE",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "全班在陆工引导下画清职责表：显式调用的 usp_PlaceOrder 唯一负责库存校验与扣减，隐式触发的 trg_OrderItem_AuditSettlement 仅负责写结算流水。",
+          "reconvergeTo": "ACT_E22_02"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E22_02",
+      "title": "第二幕 · 封装 usp_PlaceOrder 与 OUTPUT 状态回传",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑（SQL 工作台与星火 IM）",
+      "sevenStepStage": "operation",
+      "summary": "学生使用 CREATE OR ALTER PROCEDURE 封装下单过程，设计输入参数与 OUTPUT 状态输出参数，解决调用端获取结果码与异常回滚问题，并在单行订单上验证双扣已消除。",
+      "cast": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B_E22_02_01",
+          "visual": "主角电脑并排显示存储过程定义与 EXEC 调用窗口，高亮 @ResultCode INT OUTPUT",
+          "action": "演示定义端与 EXEC 调用端双向标明 OUTPUT 的规则，对照缺货返回失败码与有货返回成功码，并学习 DROP/ALTER 管理过程对象（K130–K133）。",
+          "teacherStopHere": true,
+          "classQuestion": "调用带 OUTPUT 参数的存储过程时，如果 EXEC 里忘了写 OUTPUT 关键字会发生什么？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E22_03",
+      "title": "第三幕 · 多行明细 O2201 揭穿标量触发器陷阱",
+      "sceneType": "split_comparison",
+      "location": "主角电脑（O2201 多行插入对照窗口）",
+      "sevenStepStage": "counterexample",
+      "summary": "单行订单全部通过后，苏瑾投入一条语句同时写入两行明细的混合订单 O2201（P1×2@59元、P2×3@39元）。先预测触发器跑几次，再揭晓标量赋值漏处理一行的隐蔽缺陷，改写为基于 inserted 的集合聚合触发器。",
+      "cast": [
+        "su",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B_E22_03_01",
+          "visual": "左侧展示错误触发器 SELECT @pid = ProductID FROM inserted，右侧高亮 inserted 逻辑表中同时存在的两行（P1×2、P2×3）",
+          "action": "学生先预测标量触发器跑完后 P1/P2 库存和 SettlementLog 行数，随后对照结果（38/60 或 40/57 漏掉一行）剖析 SQL Server 语句级触发机制（K135、K137）。",
+          "teacherStopHere": true,
+          "classQuestion": "一条 INSERT 写了 2 行订单明细，SQL Server 的 AFTER INSERT 触发器到底触发 1 次还是 2 次？SQLite 呢？"
+        },
+        {
+          "beatId": "B_E22_03_02",
+          "visual": "三方对账面板亮绿：Product（P1=38, P2=57）、OrderItem（118.00 + 117.00 = 235.00）、SettlementLog（COOP_A=118.00, COOP_B=117.00）",
+          "action": "使用 inserted JOIN Product + GROUP BY (OrderID, CoopID) 重构触发器并完成三方算术闭合核验（K138）。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E22_04",
+      "title": "第四幕 · 封板护栏：数据库级 DDL 触发器",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑（DDL 触发器演练面板）",
+      "sevenStepStage": "root_cause",
+      "summary": "直播封板前许岚发来表结构冻结提醒：为防止高压联调期误删核心表，陆工带领大家部署数据库级 DDL 触发器（ON DATABASE FOR DROP_TABLE, ALTER_TABLE），并演练 EVENTDATA() 审计与安全清理。",
+      "cast": [
+        "xu",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B_E22_04_01",
+          "visual": "屏幕演示尝试 DROP TABLE dbo.OrderItem 被 DDL 触发器 ROLLBACK 拦截并输出阻断提示",
+          "action": "对比 DML 触发器（表级）与 DDL 触发器（数据库/服务器级），记住演练结束后必须用 DROP TRIGGER ... ON DATABASE 清理以免影响后续实验（K136）。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E22_05",
+      "title": "第五幕 · 测试单右上角的“起始库存 100 箱”",
+      "sceneType": "comic_portrait",
+      "location": "星火数科研发一组办公室",
+      "sevenStepStage": "business_explanation",
+      "summary": "苏瑾把两个窗口并排放好：在起始库存 100 箱条件下两人同时下单都成功了。镜头定格在测试单右上角的“起始库存 100 箱”，由全班判断这份测试的真实覆盖边界——埋下 E23 最后一箱并发伏笔，同时为提前识破 1 箱风险的班级打开 R22 彩排拦截通道。",
+      "cast": [
+        "su",
+        "xu",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B_E22_05_01",
+          "visual": "苏瑾把测试清单和商家后台并排展示，手指轻点右上角“起始库存 100 箱”字样",
+          "action": "要求学生填报测试覆盖边界声明：明确已覆盖单行、多行、防双扣与百箱下单，同时思考若库存只剩 1 箱时双窗口同时下单会怎样。",
+          "teacherStopHere": true,
+          "classQuestion": "100 箱库存下两人同时各买 1 箱，最终剩 98 箱全都通过了。这能证明直播抢购只剩 1 箱时也不会卖超吗？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E22_PROACTIVE_ONE_BOX_CATCH",
+          "label": "R22 彩排前瞻分支：主动指出 1 箱并发超卖隐患",
+          "condition": "学生在审视 100 箱测试单时，主动提出“把库存改成 1 箱测双窗口会暴露超卖”并登记进交接风险清单",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "苏瑾摘下耳机点赞：“抓到隐藏关了！”许岚当即在蓝文件夹记录彩排拦截项（写入 E22_EARLY_CONCURRENCY_FOUND），下节课 E23 自动转入彩排副本复现与暂缓放行路线，不虚构正式线上受害顾客。",
+          "reconvergeTo": "E23_PROACTIVE_REHEARSAL"
+        },
+        {
+          "branchId": "BR_E22_STANDARD_HANDOVER_TO_E23",
+          "label": "常规交接路线：如实标注并发边界待下轮压测",
+          "condition": "学生按要求签收“100 箱单/多行通过，极低库存并发待验证”，进入下节课 E23 直播夜场景",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "测试单连同未验证的低库存并发清单正式归档，下节课 E23 直播夜围绕“最后一箱冰糖橙”正面交锋事务与并发控制。",
+          "reconvergeTo": "E23_LIVE_INCIDENT"
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "我（陈一航）负责定位存储过程扣减与补写 OUTPUT 调用脚本，邻座唐悦帮我盯着 OrderItem 触发器与 O2201 的三方分社对账。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "我（唐悦）核对出 O2201 库存与 SettlementLog 的双扣及漏行账目，邻座陈一航同步帮我重构 usp_PlaceOrder 并测通单/多行用例。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

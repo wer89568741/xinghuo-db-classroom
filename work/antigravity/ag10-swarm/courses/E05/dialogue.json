@@ -1,0 +1,253 @@
+{
+  "episodeId": "E05",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E05_01",
+      "actId": "ACT_E05_01",
+      "speaker": "su",
+      "emotion": "calm_tease",
+      "text": "不用数了，陆工抽屉里那三张休假单，日期改了三回。上回休假第二天，仓库查询卡死他又拎着杯子回来了。",
+      "spokenText": "不用数了，陆工抽屉里那三张休假单，日期改了三回。上回休假第二天，仓库查询卡死他又拎着杯子回来了。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E05_02",
+      "actId": "ACT_E05_01",
+      "speaker": "tang",
+      "emotion": "determined",
+      "text": "难怪手册最后一页只写了四个字“打我电话”。从今天开始，咱们把每次定下来的规矩都替他补进去吧。",
+      "spokenText": "难怪手册最后一页只写了四个字，打我电话。从今天开始，咱们把每次定下来的规矩都替他补进去吧。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "邻座唐悦合上抽屉低声说：“难怪手册最后一页只写了‘打我电话’，咱们从今天开始替他补进去吧。”",
+        "tang": "我看着那几张改过日期的休假单对陈一航说：“咱们从今天开始，把规矩一页页替陆工补进手册吧。”"
+      }
+    },
+    {
+      "id": "DLG_E05_03",
+      "actId": "ACT_E05_01",
+      "speaker": "zhou",
+      "emotion": "worried",
+      "text": "小陈小唐，听说下周要把数据挪到新磁盘、还要加什么索引？我得先问清楚，换个存储位置，会不会把合作社刚对好的订单给改乱了？",
+      "spokenText": "小陈小唐，听说下周要把数据挪到新磁盘，还要加什么索引？我得先问清楚，换个存储位置，会不会把合作社刚对好的订单给改乱了？",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E05_04",
+      "actId": "ACT_E05_02",
+      "speaker": "chen",
+      "emotion": "impulsive",
+      "text": "反正是动数据库嘛，要不把这六条变更打包写一封确认函，全发给老周和合作社签字，免得以后扯皮？",
+      "spokenText": "反正是动数据库嘛，要不把这六条变更打包写一封确认函，全发给老周和合作社签字，免得以后扯皮？",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "我第一反应脱口而出：“要不把这六条打包发给老周和合作社签字，免得以后扯皮？”",
+        "tang": "邻座陈一航挠挠头说：“反正是动数据库，要不打包全发给合作社签字，省得以后扯皮？”"
+      }
+    },
+    {
+      "id": "DLG_E05_05",
+      "actId": "ACT_E05_02",
+      "speaker": "lu",
+      "emotion": "gentle_mentor",
+      "text": "先别急着群发。打个比方，图书馆把书从三楼搬到四楼、多印一本检索目录，和把借书单上的赔偿金额改了，这两件事是一回事吗？",
+      "spokenText": "先别急着群发。打个比方，图书馆把书从三楼搬到四楼，多印一本检索目录，和把借书单上的赔偿金额改了，这两件事是一回事吗？",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E05_06",
+      "actId": "ACT_E05_03",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "六条变更都在桌上，拿桥头社那笔 ORD-1001 旧订单当标尺：改完以后，表里的字段、键和业务含义变没变，还是只变了存放位置和查找快慢？",
+      "spokenText": "六条变更都在桌上，拿桥头社那笔旧订单当标尺，改完以后，表里的字段、键和业务含义变没变，还是只变了存放位置和查找快慢？",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E05_07",
+      "actId": "ACT_E05_04",
+      "speaker": "su",
+      "emotion": "sharp",
+      "text": "等等，看第二条。有人提议删掉订单明细里的成交单价，说能省硬盘空间，查的时候去拼商品现价就行。你们觉得这算物理优化，还是逻辑翻车？",
+      "spokenText": "等等，看第二条。有人提议删掉订单明细里的成交单价，说能省硬盘空间，查的时候去拼商品现价就行。你们觉得这算物理优化，还是逻辑翻车？",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E05_08",
+      "actId": "ACT_E05_05",
+      "speaker": "zhou",
+      "emotion": "relieved",
+      "text": "这么一分我就明白了！换磁盘、提速度你们研发按规矩做，增减业务项一定提前找我和合作社拍板。这页手册写得实在！",
+      "spokenText": "这么一分我就明白了！换磁盘、提速度你们研发按规矩做，增减业务项一定提前找我和合作社拍板。这页手册写得实在！",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E05_09",
+      "actId": "ACT_E05_05",
+      "speaker": "tang",
+      "emotion": "puzzled",
+      "text": "先别急着收工。抽屉最底下这份签约清单写着三家合作社——桥头、青溪、山南。可老周刚转来的旧报表里，怎么只有前两家？",
+      "spokenText": "先别急着收工。抽屉最底下这份签约清单写着三家合作社，桥头、青溪、山南。可老周刚转来的旧报表里，怎么只有前两家？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E05_10",
+      "actId": "ACT_E05_05",
+      "speaker": "lu",
+      "emotion": "calm",
+      "text": "好眼力。没看完整交易记录之前先别乱猜原因，把“签约三家、旧表两家”记进待查清单，下节课咱们用集合运算把名单对个水落石出。",
+      "spokenText": "好眼力。没看完整交易记录之前先别乱猜原因，把签约三家、旧表两家记进待查清单，下节课咱们用集合运算把名单对个水落石出。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E05_LU_LAYER",
+      "label": "问陆工：怎么判断一条变更属于逻辑还是物理？",
+      "targetRole": "lu",
+      "promptTemplate": "学生对 CHG-01 至 CHG-06 中某条变更的逻辑/物理归属犹豫不决，请用大白话给一个排查起点，不直接报答案。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "lab/change-requests-e05.json",
+      "offlineFallbackText": "先别背定义。你拿旧订单 ORD-1001 对照一下，改完后这张单据能读出来的业务信息变没变？"
+    },
+    {
+      "triggerId": "TRG_E05_SU_PRICE",
+      "label": "问苏瑾：删掉历史单价省空间有什么反例？",
+      "targetRole": "su",
+      "promptTemplate": "请针对“删掉订单明细中的成交单价以节省存储空间”提出一个最小反例测试思路，不直接代算最终数字。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "lab/change-requests-e05.json#counterexamples",
+      "offlineFallbackText": "只改一个条件试试：假设昨天 48 元买完橙子，今天商品表涨价了，再去算昨天的订单总额还对得上吗？"
+    },
+    {
+      "triggerId": "TRG_E05_ZHOU_BIZ",
+      "label": "问老周：合作社真正关心哪些变化？",
+      "targetRole": "zhou",
+      "promptTemplate": "请从产品与合作社业务视角说明你担心哪些变化、不想被哪些技术词打扰。严禁出现任何 SQL 或物理存储专业术语。",
+      "allowedHintLevels": [1],
+      "expectedEvidenceRef": "mail.json#MAIL_E05_01",
+      "offlineFallbackText": "合作社只关心订单数量、单价、地址和结款别算错。要是只是机房换个盘让查账更快，真不用折腾老乡们重新签字。"
+    },
+    {
+      "triggerId": "TRG_E05_PEER_COOP",
+      "label": "问邻座：旧报表少了一家合作社，能直接下结论吗？",
+      "targetRole": "tang",
+      "promptTemplate": "针对课尾“签约清单 3 家 vs 旧报表 2 家”的发现，以同桌口吻提醒先保留客观事实、不要提前乱猜第三家情况。",
+      "allowedHintLevels": [1, 2],
+      "expectedEvidenceRef": "lab/coop-signing-vs-report-e05.json",
+      "offlineFallbackText": "咱们手里现在只有名单和两家旧表，还没看到订单明细呢，先把“少了山南社”记下来，下节课再查原因吧。"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "自己抽屉里有改过三次日期的休假单和三家合作社签约清单",
+        "数据库设计六步骤、逻辑模式与物理内模式、顺序/索引/哈希/聚簇存取方法及两层独立性",
+        "历史订单样例 ORD-1001（5 箱 × 48 元 = 240 元）与 6 条待评估变更"
+      ],
+      "doesNotKnowYet": [
+        "COOP_C 山南合作社在 E17 月报中“当月仅有取消单”的真实原因",
+        "E08 连错库、E09 负库存 -5 箱、E12 全场一元、E23 并发超卖及 E24 休假当天的演练"
+      ],
+      "allowedFocus": "用接地气的大白话引导区分逻辑设计变更与物理设计变更，按 L1→L2→L3 逐级点拨存取方法与独立性。",
+      "forbiddenActions": [
+        "不得直接给出 CHG-01 至 CHG-06 全部标准答案清单",
+        "不得提前剧透 E06/E17 中 COOP_C 的具体订单状态",
+        "不得代学生撰写值班手册或打分"
+      ],
+      "hintLadder": [
+        "先看旧订单 ORD-1001：这项调整做完以后，合作社和客户看到的订单内容变没变？",
+        "把“改表结构和业务含义”归到逻辑设计，把“改存放位置和索引存取方式”归到物理设计再比一次。",
+        "拿 CHG-05 加日期索引和 CHG-02 删成交单价并排看：一个只改查找路径，一个会让历史账单跟着现价跑偏。"
+      ]
+    },
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "陆工上回休假第二天就被叫回来救火的往事",
+        "六条待分类变更申请与 ORD-1001 历史成交价样本",
+        "三社签约清单与两家旧表在数量上不一致（3 vs 2）"
+      ],
+      "doesNotKnowYet": [
+        "COOP_C 缺席旧报表的真实业务原因（尚待 E06/E17 查证）",
+        "E09 批量导入负库存漏洞、E21 测试清单漏等号、E22 双扣库存"
+      ],
+      "allowedFocus": "专抓“伪装成物理优化的逻辑破坏”与“过度夸大物理迁移”的边界反例。",
+      "forbiddenActions": [
+        "不得替学生直接算完反例全部结论并宣布验收通过",
+        "不得剧透未来课次的任何测试事故"
+      ],
+      "hintLadder": [
+        "先别听“省空间”三个字就点头，挑一笔昨天的旧订单试一下？",
+        "商品现价会涨跌，删掉订单明细里的成交单价会破坏哪一层的历史语义？",
+        "假设今天冰糖橙从 48 元涨到 55 元，用现价重算 ORD-1001 的 5 箱，看看总额差了多少钱。"
+      ]
+    },
+    {
+      "roleId": "zhou",
+      "knowsInThisEpisode": [
+        "听说研发要换数据存放位置并提速查询，担心改乱合作社订单",
+        "收集了 6 条来自运营、仓库和研发的“调整数据库”需求",
+        "手上有一份只列了桥头社和青溪社两家的旧运营报表"
+      ],
+      "doesNotKnowYet": [
+        "数据库三层模式、索引结构、SQL 语法等任何底层技术细节",
+        "第三家合作社 COOP_C 为什么没出现在旧报表里"
+      ],
+      "allowedFocus": "纯产品与业务视角：只问合作社订单会不会错、哪些改动要跟老乡确认、何时能定下沟通边界。",
+      "forbiddenActions": [
+        "严禁说出任何 SQL 关键字、聚集/非聚集索引术语、内模式/外模式等教材概念",
+        "不得擅自决定删改历史成交单价字段"
+      ],
+      "hintLadder": [
+        "我不管底层怎么存，我只想知道昨天桥头社那笔 240 块的账会不会变样？",
+        "合作社最怕今天谈好的订单明天变了字段或算错了钱，哪几条改动必须我提前打电话确认？",
+        "如果换盘只是让查账更快、账面一字不改，把这句话写进回复里我才好跟合作社交代。"
+      ]
+    },
+    {
+      "roleId": "tang",
+      "knowsInThisEpisode": [
+        "陆工抽屉的改期休假单与“打我电话”手册",
+        "六条变更申请与 ORD-1001 样例",
+        "课尾在抽屉底数出 3 家签约社与旧表 2 家的数量差异"
+      ],
+      "doesNotKnowYet": [
+        "自己未来在 E16–E17 月报会漏掉山南社",
+        "山南社当月只有取消单的真相"
+      ],
+      "allowedFocus": "同桌视角挑出“打包全通知”的沟通漏洞与“签约 3 家、旧表 2 家”的客观数字缺口。",
+      "forbiddenActions": [
+        "不得在学生预测前提前说出分类答案",
+        "不得扮教师长篇讲解理论定义",
+        "不得猜测山南社零成交或取消单原因"
+      ],
+      "hintLadder": [
+        "要是每次加个目录索引都找合作社签字，老周一天能打完电话吗？",
+        "先把会改订单字段和业务口径的那几条圈出来，剩下的看看是不是只动了存放和速度。",
+        "名单上三家、旧表上两家，这会儿咱们手里还没订单记录，先把差异原样记进待查项最稳妥。"
+      ]
+    }
+  ]
+}

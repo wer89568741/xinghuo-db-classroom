@@ -1,0 +1,190 @@
+{
+  "episodeId": "E12",
+  "totalMinutes": 90,
+  "bufferMinutes": 8,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节（45分钟）：全场一元事故引入、预测与先查后改复原",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E12_S1_01",
+          "title": "两页开场与“全场一元”截屏急件",
+          "startMin": 0,
+          "endMin": 7,
+          "durationMinutes": 7,
+          "teachingStep": "opening",
+          "owner": "teacher",
+          "classroomAction": "播放两页动态开场，展示测试商城 P1/P2/P3 三款齐刷刷变成 1 元的画面与陈一航的 SQL 草稿，引出“执行成功不等于改对范围”。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "语句执行没报错，却提示 3 rows affected，现在能直接向老周报喜说改好价了吗？"
+          ],
+          "fallbackNote": "若跳过前序课程，先用 1 分钟口述三款商品初始价格（2、3、4 元）起点。"
+        },
+        {
+          "id": "E12_S1_02",
+          "title": "先预测再判断：漏写 WHERE 的后果与提前识破承接",
+          "startMin": 7,
+          "endMin": 14,
+          "durationMinutes": 7,
+          "teachingStep": "prediction",
+          "owner": "class",
+          "classroomAction": "投影 `UPDATE Product SET Price = 1;` 让全班先预测“只改一款 / 三款都改 / 报错”。若班级提前发现漏写 WHERE，肯定学生敏锐度并切入保留截屏对照分支。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果你在回车前就看出少了 WHERE，怎么向旁边急着提交的同事解释风险？"
+          ]
+        },
+        {
+          "id": "E12_S1_03",
+          "title": "保留现场 + 独立副本初始化与误改复现（含事务回滚）",
+          "startMin": 14,
+          "endMin": 27,
+          "durationMinutes": 13,
+          "teachingStep": "operation",
+          "owner": "student",
+          "classroomAction": "学生在个人独立练习库执行 `01-起点初始化与先查核验.sql` 建立 [2,3,4] 起点；随后按 `02-无WHERE误改反例与回滚恢复.sql` 在 BEGIN TRAN 中观察 3 行受影响，再执行 ROLLBACK 复原并回查确认。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "如果改价前既没开事务也没记原价，还能拿出什么证据证明其余两款原本是 3 元和 4 元？"
+          ]
+        },
+        {
+          "id": "E12_S1_04",
+          "title": "“先查后改”定向调整 P1 价格并核对回查证据",
+          "startMin": 27,
+          "endMin": 40,
+          "durationMinutes": 13,
+          "teachingStep": "observation",
+          "owner": "student",
+          "classroomAction": "先执行 `SELECT ProductID, ProductName, Price FROM Product WHERE ProductID = 'P1';` 确认仅命中 1 行且原价为 2，再执行带相同 WHERE 的 UPDATE 将 P1 改为 1，核对受影响行数=1 且全表为 (1,3,4)。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么要求先查出的编号、行数与紧接着改价的 WHERE 条件完全一致？"
+          ]
+        },
+        {
+          "id": "E12_S1_05",
+          "title": "第一节小结与检查点核对",
+          "startMin": 40,
+          "endMin": 45,
+          "durationMinutes": 5,
+          "teachingStep": "root_cause",
+          "owner": "teacher",
+          "classroomAction": "巡视抽查 2 名学生屏幕，对比 [2,3,4]→[1,1,1]→回滚→[1,3,4] 证据链，收束 K079 UPDATE 关键铁律。",
+          "teacherPausePoint": false
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节（45分钟）：INSERT/DELETE 全流程实操、反例迁移与主管汇报",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E12_S2_01",
+          "title": "K078 INSERT 显式列名录入新品与边界反例",
+          "startMin": 45,
+          "endMin": 57,
+          "durationMinutes": 12,
+          "teachingStep": "operation",
+          "owner": "student",
+          "classroomAction": "在个人副本演练显式列名插入 `P4 山南生态蜜柚（5元）`，并尝试两条反例：重复插入主键 P1、插入负数价格 -2，记录数据库原始拦截信息与总行数变化（3→4）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "相比省略列名的 INSERT INTO Product VALUES(...)，显式写出列名在以后加字段（如 E10 加产地）时有什么好处？"
+          ]
+        },
+        {
+          "id": "E12_S2_02",
+          "title": "K080 DELETE 先查后删与误删整表反例止损",
+          "startMin": 57,
+          "endMin": 69,
+          "durationMinutes": 12,
+          "teachingStep": "counterexample",
+          "owner": "student",
+          "classroomAction": "先 `SELECT` 锁定 `ProductID = 'P4'`，再定向 `DELETE` 清理试录新品（影响 1 行，总行数 4→3）；随后在事务内演练无条件 `DELETE FROM Product;` 看到 3 行受影响后立刻 `ROLLBACK` 救回全表。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "无 WHERE 的 DELETE 和无 WHERE 的 UPDATE 谁的破坏力更隐蔽？为什么两者都要遵循“先查后写”？"
+          ]
+        },
+        {
+          "id": "E12_S2_03",
+          "title": "15 分钟独立迁移：多条件批量改价与向许岚回信",
+          "startMin": 69,
+          "endMin": 82,
+          "durationMinutes": 13,
+          "teachingStep": "business_explanation",
+          "owner": "student",
+          "classroomAction": "独立完成迁移题（仅将价格 >= 3 的非试卖品统一加价 1 元，先查命中 2 行再执行验证），并按星火邮箱模板起草向许岚说明事故原因、影响范围与修复证据的回信，补充值班手册《改价前先查》清单。",
+          "teacherPausePoint": false
+        },
+        {
+          "id": "E12_S2_04",
+          "title": "成果归档、剧情收尾与弹性缓冲",
+          "startMin": 82,
+          "endMin": 90,
+          "durationMinutes": 8,
+          "teachingStep": "buffer",
+          "owner": "teacher",
+          "classroomAction": "展示唐悦把“一元购”截图贴进值班手册的彩蛋收尾，自然过渡到 E13 规范化拆表讨论；留出 8 分钟处理机房 SQL Server 环境差异与答疑缓冲。",
+          "teacherPausePoint": false
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "若第一节机房环境登录或脚本初始化耗时超出预期 8 分钟以上",
+    "cuttableSegments": [
+      "E12_S2_03",
+      "E12_S2_04"
+    ],
+    "minimumCorePath": "保留“预测无 WHERE 后果 → 事务包裹误改与 ROLLBACK 复原 → 先 SELECT 再定向 UPDATE P1 核查 (1,3,4) → 精简演练 INSERT P4 与定向 DELETE P4”，将多条件批量加价迁移题与完整书面回信留为课后实验报告提交。",
+    "timeSavedMinutes": 14
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "在线 AI 角色临场点评",
+      "阿里云百炼云端实时语音合成"
+    ],
+    "localSubstitutes": [
+      "预览器纯字幕固定对白与三级预设提示",
+      "本地 SQLite 沙盒（verify-e12.mjs）或机房本地 SSMS 独立练习库",
+      "离线 Markdown 学生任务书与实操记录单"
+    ],
+    "continuitySteps": "断外网时直接关闭语音与在线点评开关，使用本地预览器呈现剧情与卡片流，学生在机房本地 SSMS 个人副本完成全部 01–03 号 SQL 脚本并纸质/本地电子提交实操记录单。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "E12_S1_02",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "请全班先表决：执行 UPDATE Product SET Price = 1; 会改 1 行还是 3 行？如果有人提前看出漏了 WHERE，请直接说明怎么改安全。"
+    },
+    {
+      "segmentId": "E12_S1_04",
+      "allowedActions": [
+        "quiet_F7",
+        "pause_F8",
+        "reset_lab",
+        "step_back"
+      ],
+      "promptForClass": "核对大家屏幕上的三项证据：先查行数=1、改价影响行数=1、回查三款价格为 1 / 3 / 4。"
+    },
+    {
+      "segmentId": "E12_S2_02",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "skip_to_next"
+      ],
+      "promptForClass": "对比无 WHERE 的 DELETE 在事务内 ROLLBACK 救回全表与无事务直接执行的差别，总结写入手册的四步防呆检查。"
+    }
+  ]
+}

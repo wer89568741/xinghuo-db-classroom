@@ -1,0 +1,605 @@
+/* ==========================================================================
+   星火数科全平台公共界面 · 基础样式与公共组件契约 (Base & Components)
+   依赖：tokens.css（须在 base.css 之前引入）
+   维护者：art-design (AG11)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--ag-bg-deep);
+  color: var(--ag-text-primary);
+  font-family: var(--ag-font-sans);
+  font-size: 16px;
+  line-height: var(--ag-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--ag-accent-amber-bright);
+  text-decoration: none;
+}
+
+/* 键盘焦点环（教室投影清晰可见） */
+:focus-visible {
+  outline: 3px solid var(--ag-accent-amber);
+  outline-offset: 3px;
+}
+
+/* 克制暗色滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(12, 24, 38, 0.45);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(210, 222, 235, 0.24);
+  border-radius: var(--ag-radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 166, 74, 0.55);
+}
+
+/* ==========================================================================
+   排版层级 (Typography)
+   ========================================================================== */
+.ag-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ag-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ag-accent-amber-bright);
+}
+
+.ag-title-hero {
+  margin: 0;
+  font-family: var(--ag-font-display);
+  font-size: var(--ag-text-hero);
+  font-weight: 800;
+  line-height: var(--ag-leading-tight);
+  letter-spacing: 0.02em;
+  color: var(--ag-text-primary);
+  text-shadow: 0 4px 24px rgba(7, 15, 26, 0.65);
+}
+
+.ag-title-xl {
+  margin: 0;
+  font-family: var(--ag-font-display);
+  font-size: var(--ag-text-xl);
+  font-weight: 700;
+  line-height: var(--ag-leading-tight);
+  color: var(--ag-text-primary);
+}
+
+.ag-title-lg {
+  margin: 0;
+  font-family: var(--ag-font-display);
+  font-size: var(--ag-text-lg);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ag-text-primary);
+}
+
+.ag-title-md {
+  margin: 0;
+  font-size: var(--ag-text-md);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ag-text-primary);
+}
+
+.ag-subtitle {
+  margin: 0;
+  font-size: var(--ag-text-md);
+  color: var(--ag-text-secondary);
+  line-height: var(--ag-leading-normal);
+}
+
+.ag-body {
+  margin: 0;
+  font-size: var(--ag-text-base);
+  color: var(--ag-text-secondary);
+  line-height: var(--ag-leading-relaxed);
+}
+
+.ag-caption {
+  margin: 0;
+  font-size: var(--ag-text-sm);
+  color: var(--ag-text-muted);
+}
+
+.ag-mono {
+  font-family: var(--ag-font-mono);
+}
+
+/* ==========================================================================
+   容器、玻璃面板与阅读纸面 (Surfaces)
+   ========================================================================== */
+.ag-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--ag-bg-canvas);
+  overflow-x: hidden;
+}
+
+.ag-glass {
+  background: var(--ag-surface-glass);
+  border: 1px solid var(--ag-border-default);
+  border-radius: var(--ag-radius-lg);
+  box-shadow: var(--ag-shadow-md);
+  backdrop-filter: blur(var(--ag-blur-md));
+  -webkit-backdrop-filter: blur(var(--ag-blur-md));
+}
+
+.ag-glass-strong {
+  background: var(--ag-surface-glass-strong);
+  border: 1px solid var(--ag-border-strong);
+  border-radius: var(--ag-radius-lg);
+  box-shadow: var(--ag-shadow-lg);
+  backdrop-filter: blur(var(--ag-blur-lg));
+  -webkit-backdrop-filter: blur(var(--ag-blur-lg));
+}
+
+.ag-glass-soft {
+  background: var(--ag-surface-glass-soft);
+  border: 1px solid var(--ag-border-subtle);
+  border-radius: var(--ag-radius-md);
+  backdrop-filter: blur(var(--ag-blur-sm));
+  -webkit-backdrop-filter: blur(var(--ag-blur-sm));
+}
+
+.ag-card {
+  position: relative;
+  background: var(--ag-surface-glass);
+  border: 1px solid var(--ag-border-subtle);
+  border-radius: var(--ag-radius-lg);
+  box-shadow: var(--ag-shadow-sm);
+  backdrop-filter: blur(var(--ag-blur-md));
+  -webkit-backdrop-filter: blur(var(--ag-blur-md));
+  transition:
+    transform var(--ag-duration-base) var(--ag-ease-out),
+    border-color var(--ag-duration-base) var(--ag-ease-out),
+    box-shadow var(--ag-duration-base) var(--ag-ease-out),
+    background-color var(--ag-duration-base) var(--ag-ease-out);
+}
+
+.ag-card-interactive {
+  cursor: pointer;
+}
+
+.ag-card-interactive:hover {
+  transform: translateY(-4px);
+  border-color: var(--ag-border-amber);
+  box-shadow: var(--ag-shadow-md), 0 0 0 1px rgba(245, 166, 74, 0.22);
+}
+
+.ag-card-interactive:active {
+  transform: translateY(-1px);
+}
+
+/* 教案/讲义纸白阅读卡片 */
+.ag-paper-card {
+  background: var(--ag-surface-paper);
+  color: var(--ag-ink-on-paper);
+  border: 1px solid rgba(22, 38, 56, 0.12);
+  border-radius: var(--ag-radius-md);
+  box-shadow: var(--ag-shadow-sm);
+}
+
+.ag-paper-card .ag-caption,
+.ag-paper-card .ag-body {
+  color: var(--ag-ink-on-paper-muted);
+}
+
+/* 低配模式显式关闭滤镜以防 GPU 合成卡顿 */
+.low-perf .ag-glass,
+.low-perf .ag-glass-strong,
+.low-perf .ag-glass-soft,
+.low-perf .ag-card,
+.low-perf .ag-backdrop {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ==========================================================================
+   电影级背景光影与人物安全框 (Cinema Stage & Portraits)
+   ========================================================================== */
+.ag-vignette-left {
+  position: absolute;
+  inset: 0;
+  background: var(--ag-scrim-left);
+  pointer-events: none;
+}
+
+.ag-vignette-bottom {
+  position: absolute;
+  inset: 0;
+  background: var(--ag-scrim-bottom);
+  pointer-events: none;
+}
+
+.ag-warm-sunlight {
+  position: absolute;
+  inset: 0;
+  background: var(--ag-scrim-warm-glow);
+  pointer-events: none;
+}
+
+/* 人物立绘安全容器：严禁拉伸变形与裁头 */
+.ag-portrait-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ag-radius-lg);
+  background: var(--ag-bg-elevated);
+}
+
+.ag-portrait-frame > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+/* ==========================================================================
+   顶部极简导航与模态遮罩 (Topbar & Overlays)
+   ========================================================================== */
+.ag-topbar {
+  position: relative;
+  z-index: var(--ag-z-topbar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ag-space-4);
+  padding: var(--ag-space-4) var(--ag-space-8);
+}
+
+.ag-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: var(--ag-text-md);
+  color: var(--ag-text-primary);
+  letter-spacing: 0.03em;
+}
+
+.ag-brand-mark {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.ag-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ag-z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ag-space-6);
+  background: rgba(8, 16, 27, 0.72);
+  backdrop-filter: blur(var(--ag-blur-md));
+  -webkit-backdrop-filter: blur(var(--ag-blur-md));
+}
+
+/* ==========================================================================
+   游戏化按钮与主机主菜单项 (Buttons & Game Menu Items)
+   ========================================================================== */
+.ag-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: var(--ag-radius-md);
+  border: 1px solid transparent;
+  font-size: var(--ag-text-base);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition:
+    transform var(--ag-duration-fast) var(--ag-ease-out),
+    background-color var(--ag-duration-fast) var(--ag-ease-out),
+    border-color var(--ag-duration-fast) var(--ag-ease-out),
+    box-shadow var(--ag-duration-fast) var(--ag-ease-out),
+    opacity var(--ag-duration-fast) var(--ag-ease-out);
+}
+
+.ag-btn:disabled,
+.ag-btn[aria-disabled="true"] {
+  opacity: 0.46;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.ag-btn:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.ag-btn-primary {
+  background: linear-gradient(135deg, var(--ag-accent-amber-bright) 0%, var(--ag-accent-amber) 55%, var(--ag-accent-amber-deep) 100%);
+  color: var(--ag-text-inverse);
+  box-shadow: var(--ag-shadow-amber);
+}
+
+.ag-btn-primary:not(:disabled):hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(245, 166, 74, 0.38);
+}
+
+.ag-btn-secondary {
+  background: rgba(250, 246, 238, 0.08);
+  border-color: var(--ag-border-default);
+  color: var(--ag-text-primary);
+}
+
+.ag-btn-secondary:not(:disabled):hover {
+  background: rgba(250, 246, 238, 0.15);
+  border-color: var(--ag-border-amber);
+  transform: translateY(-1px);
+}
+
+.ag-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ag-text-secondary);
+}
+
+.ag-btn-ghost:not(:disabled):hover {
+  background: rgba(250, 246, 238, 0.08);
+  color: var(--ag-text-primary);
+}
+
+.ag-btn-danger {
+  background: var(--ag-status-danger-bg);
+  border-color: rgba(239, 99, 99, 0.45);
+  color: #ffd5d5;
+}
+
+.ag-btn-danger:not(:disabled):hover {
+  background: rgba(239, 99, 99, 0.28);
+  border-color: var(--ag-status-danger);
+}
+
+.ag-btn-lg {
+  min-height: 54px;
+  padding: 14px 28px;
+  font-size: var(--ag-text-md);
+  border-radius: var(--ag-radius-md);
+}
+
+.ag-btn-sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: var(--ag-text-sm);
+  border-radius: var(--ag-radius-sm);
+}
+
+.ag-btn-block {
+  width: 100%;
+}
+
+/* 主机剧情游戏风格主菜单行（适用于启动页 5 入口与 Esc 暂停菜单） */
+.ag-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ag-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 22px 14px 26px;
+  background: rgba(18, 34, 52, 0.68);
+  border: 1px solid var(--ag-border-subtle);
+  border-radius: var(--ag-radius-md);
+  color: var(--ag-text-primary);
+  font-size: var(--ag-text-md);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--ag-duration-fast) var(--ag-ease-out),
+    background-color var(--ag-duration-fast) var(--ag-ease-out),
+    border-color var(--ag-duration-fast) var(--ag-ease-out),
+    box-shadow var(--ag-duration-fast) var(--ag-ease-out);
+}
+
+.ag-menu-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: transparent;
+  transition: background-color var(--ag-duration-fast) var(--ag-ease-out);
+}
+
+.ag-menu-item:hover,
+.ag-menu-item:focus-visible {
+  transform: translateX(6px);
+  background: rgba(29, 53, 80, 0.88);
+  border-color: var(--ag-border-amber);
+  box-shadow: var(--ag-shadow-sm);
+}
+
+.ag-menu-item:hover::before,
+.ag-menu-item:focus-visible::before,
+.ag-menu-item.is-primary::before {
+  background: var(--ag-accent-amber);
+}
+
+.ag-menu-item.is-primary {
+  background: linear-gradient(90deg, rgba(245, 166, 74, 0.24) 0%, rgba(22, 42, 65, 0.86) 68%);
+  border-color: var(--ag-border-amber);
+}
+
+.ag-menu-item.is-primary:hover {
+  background: linear-gradient(90deg, rgba(245, 166, 74, 0.34) 0%, rgba(28, 52, 80, 0.92) 72%);
+}
+
+.ag-menu-item-meta {
+  font-size: var(--ag-text-sm);
+  font-weight: 400;
+  color: var(--ag-text-muted);
+}
+
+/* ==========================================================================
+   徽章、快捷键与字幕条 (Badges, KBD, Subtitles, Toasts)
+   ========================================================================== */
+.ag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--ag-radius-pill);
+  font-size: var(--ag-text-xs);
+  font-weight: 600;
+  line-height: 1.3;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.ag-badge-amber {
+  background: var(--ag-accent-amber-soft);
+  border-color: rgba(245, 166, 74, 0.38);
+  color: var(--ag-accent-amber-bright);
+}
+
+.ag-badge-teal {
+  background: var(--ag-status-ok-bg);
+  border-color: rgba(43, 196, 153, 0.38);
+  color: #6ee7c6;
+}
+
+.ag-badge-blue {
+  background: var(--ag-accent-blue-soft);
+  border-color: rgba(74, 140, 212, 0.38);
+  color: #9ecbff;
+}
+
+.ag-badge-danger {
+  background: var(--ag-status-danger-bg);
+  border-color: rgba(239, 99, 99, 0.42);
+  color: #ffb8b8;
+}
+
+.ag-badge-muted {
+  background: rgba(250, 246, 238, 0.08);
+  border-color: var(--ag-border-subtle);
+  color: var(--ag-text-secondary);
+}
+
+.ag-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--ag-radius-xs);
+  background: rgba(250, 246, 238, 0.1);
+  border: 1px solid rgba(250, 246, 238, 0.24);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+  font-family: var(--ag-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ag-text-primary);
+}
+
+.ag-subtitle-bar {
+  font-size: var(--subtitle-size);
+  line-height: 1.5;
+  color: var(--ag-text-primary);
+  background: rgba(11, 22, 36, 0.86);
+  border: 1px solid var(--ag-border-default);
+  border-radius: var(--ag-radius-md);
+  padding: 12px 22px;
+  box-shadow: var(--ag-shadow-md);
+}
+
+.ag-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--ag-z-toast);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  background: var(--ag-surface-glass-strong);
+  border: 1px solid var(--ag-border-amber);
+  border-radius: var(--ag-radius-pill);
+  color: var(--ag-text-primary);
+  font-size: var(--ag-text-sm);
+  font-weight: 600;
+  box-shadow: var(--ag-shadow-lg);
+}
+
+.ag-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--ag-border-subtle);
+  border: 0;
+  margin: var(--ag-space-4) 0;
+}
+
+.ag-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,211 @@
+{
+  "episodeId": "E11",
+  "primaryWidget": {
+    "widgetId": "WGT_E11_ANOMALY_FD_LAB",
+    "widgetType": "e11_anomaly_fd_lab",
+    "title": "宽表三类设计异常诊断与函数依赖实时计算工作台（一个电话改八遍）",
+    "description": "面向 90 分钟理论互动课的离线实时计算工作台：加载 10 行历史混合宽表 RawOrderSheet（COOP_A 重复 8 行含 3 个矛盾电话），支持实时复现更新/插入/删除三类异常、动态选择任意属性集计算属性闭包 X+、验证 11 条最小覆盖 Fm 与候选码，彻底独立于 E13。",
+    "executionMode": "[沙盒实时计算]",
+    "verificationLabel": "[沙盒实时计算]",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "datasetVersion": "e11-wide-v1.0",
+      "wideTableRows": [
+        { "OrderID": "O1101", "ProductID": "P1", "OrderTime": "2026-10-01", "CustomerID": "C1", "CustomerName": "陈明远", "ProductName": "黔阳冰糖橙", "CategoryID": "CAT_CJ", "CategoryName": "柑橘", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000001", "Quantity": 2, "UnitPrice": 59 },
+        { "OrderID": "O1102", "ProductID": "P1", "OrderTime": "2026-10-02", "CustomerID": "C2", "CustomerName": "陈志强", "ProductName": "黔阳冰糖橙", "CategoryID": "CAT_CJ", "CategoryName": "柑橘", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000001", "Quantity": 1, "UnitPrice": 59 },
+        { "OrderID": "O1103", "ProductID": "P1", "OrderTime": "2026-10-03", "CustomerID": "C3", "CustomerName": "李梅", "ProductName": "黔阳冰糖橙", "CategoryID": "CAT_CJ", "CategoryName": "柑橘", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000002", "Quantity": 3, "UnitPrice": 59 },
+        { "OrderID": "O1104", "ProductID": "P1", "OrderTime": "2026-10-04", "CustomerID": "C1", "CustomerName": "陈明远", "ProductName": "黔阳冰糖橙", "CategoryID": "CAT_CJ", "CategoryName": "柑橘", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000002", "Quantity": 1, "UnitPrice": 59 },
+        { "OrderID": "O1105", "ProductID": "P1", "OrderTime": "2026-10-05", "CustomerID": "C2", "CustomerName": "陈志强", "ProductName": "黔阳冰糖橙", "CategoryID": "CAT_CJ", "CategoryName": "柑橘", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000003", "Quantity": 2, "UnitPrice": 59 },
+        { "OrderID": "O1106", "ProductID": "P1", "OrderTime": "2026-10-06", "CustomerID": "C3", "CustomerName": "李梅", "ProductName": "黔阳冰糖橙", "CategoryID": "CAT_CJ", "CategoryName": "柑橘", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000003", "Quantity": 1, "UnitPrice": 59 },
+        { "OrderID": "O1107", "ProductID": "P1", "OrderTime": "2026-10-07", "CustomerID": "C1", "CustomerName": "陈明远", "ProductName": "黔阳冰糖橙", "CategoryID": "CAT_CJ", "CategoryName": "柑橘", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000001", "Quantity": 4, "UnitPrice": 55 },
+        { "OrderID": "O1108", "ProductID": "P1", "OrderTime": "2026-10-08", "CustomerID": "C2", "CustomerName": "陈志强", "ProductName": "黔阳冰糖橙", "CategoryID": "CAT_CJ", "CategoryName": "柑橘", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000002", "Quantity": 2, "UnitPrice": 55 },
+        { "OrderID": "O1109", "ProductID": "P2", "OrderTime": "2026-10-09", "CustomerID": "C3", "CustomerName": "李梅", "ProductName": "麻阳冰糖橙礼盒", "CategoryID": "CAT_CJ", "CategoryName": "柑橘", "CoopID": "COOP_B", "CoopName": "青溪合作社", "CoopPhone": "0743-0000001", "Quantity": 2, "UnitPrice": 68 },
+        { "OrderID": "O1110", "ProductID": "P4", "OrderTime": "2026-10-10", "CustomerID": "C1", "CustomerName": "陈明远", "ProductName": "山南生态蜜柚", "CategoryID": "CAT_MY", "CategoryName": "蜜柚", "CoopID": "COOP_C", "CoopName": "山南合作社", "CoopPhone": "0745-0000301", "Quantity": 1, "UnitPrice": 42 }
+      ],
+      "anomalies": [
+        {
+          "type": "update",
+          "demoAction": "检查 COOP_A（桥头合作社）在 RawOrderSheet 的 8 条记录并尝试单行修改电话",
+          "issue": "COOP_A 在 O1101–O1108 重复出现 8 处，局部分次修改导致同一合作社并存 0745-0000001、0745-0000002、0745-0000003 三个矛盾号码，破坏业务规则 CoopID → CoopPhone。"
+        },
+        {
+          "type": "insert",
+          "demoAction": "尝试向 RawOrderSheet 录入新签约但暂无商品与订单的 COOP_D（辰溪助农社，0745-0000401）",
+          "issue": "由于主码 (OrderID, ProductID) 均为空（NULL），违反实体完整性约束，无法提前登记新合作社档案。"
+        },
+        {
+          "type": "delete",
+          "demoAction": "撤销/删除山南合作社在宽表中的唯一记录 O1110（P4 山南生态蜜柚）",
+          "issue": "删除 O1110 后宽表剩余 9 行，COOP_C 的合作社名称与座机号 0745-0000301 连带永久丢失，再也无法从表内查回。"
+        }
+      ],
+      "fds": [
+        { "lhs": ["OrderID", "ProductID"], "rhs": ["Quantity"], "kind": "full", "inMinimalCover": true },
+        { "lhs": ["OrderID", "ProductID"], "rhs": ["UnitPrice"], "kind": "full", "inMinimalCover": true },
+        { "lhs": ["OrderID"], "rhs": ["OrderTime"], "kind": "partial", "inMinimalCover": true },
+        { "lhs": ["OrderID"], "rhs": ["CustomerID"], "kind": "partial", "inMinimalCover": true },
+        { "lhs": ["ProductID"], "rhs": ["ProductName"], "kind": "partial", "inMinimalCover": true },
+        { "lhs": ["ProductID"], "rhs": ["CategoryID"], "kind": "partial", "inMinimalCover": true },
+        { "lhs": ["ProductID"], "rhs": ["CoopID"], "kind": "partial", "inMinimalCover": true },
+        { "lhs": ["CustomerID"], "rhs": ["CustomerName"], "kind": "transitive_target", "inMinimalCover": true },
+        { "lhs": ["CategoryID"], "rhs": ["CategoryName"], "kind": "transitive_target", "inMinimalCover": true },
+        { "lhs": ["CoopID"], "rhs": ["CoopName"], "kind": "transitive_target", "inMinimalCover": true },
+        { "lhs": ["CoopID"], "rhs": ["CoopPhone"], "kind": "transitive_target", "inMinimalCover": true }
+      ],
+      "closuresAndKeys": {
+        "closures": {
+          "ProductID": ["ProductID", "ProductName", "CategoryID", "CoopID", "CategoryName", "CoopName", "CoopPhone"],
+          "OrderID": ["OrderID", "OrderTime", "CustomerID", "CustomerName"],
+          "OrderID_ProductID": [
+            "OrderID", "ProductID", "OrderTime", "CustomerID", "CustomerName",
+            "ProductName", "CategoryID", "CategoryName", "CoopID", "CoopName",
+            "CoopPhone", "Quantity", "UnitPrice"
+          ]
+        },
+        "classification": {
+          "L": ["OrderID", "ProductID"],
+          "R": ["OrderTime", "CustomerName", "ProductName", "CategoryName", "CoopName", "CoopPhone", "Quantity", "UnitPrice"],
+          "LR": ["CustomerID", "CategoryID", "CoopID"],
+          "N": []
+        },
+        "candidateKeys": [["OrderID", "ProductID"]],
+        "multiKeyDemo": {
+          "attributes": ["ProductID", "Barcode", "ProductName", "CoopID"],
+          "candidateKeys": [["ProductID"], ["Barcode"]]
+        }
+      },
+      "stages": [
+        {
+          "nf": "1NF",
+          "label": "当前诊断对象：RawOrderSheet 原始宽表（存在部分依赖与传递依赖）",
+          "tables": [
+            { "name": "RawOrderSheet", "pk": ["OrderID", "ProductID"], "columns": ["OrderID", "ProductID", "OrderTime", "CustomerID", "CustomerName", "ProductName", "CategoryID", "CategoryName", "CoopID", "CoopName", "CoopPhone", "Quantity", "UnitPrice"] }
+          ]
+        },
+        {
+          "nf": "2NF",
+          "label": "E13 预告 · 消除部分依赖（仍残留传递依赖 CoopID → CoopPhone）",
+          "tables": [
+            { "name": "OrderItem", "pk": ["OrderID", "ProductID"], "columns": ["OrderID", "ProductID", "Quantity", "UnitPrice"] },
+            { "name": "OrderWithCustomer", "pk": ["OrderID"], "columns": ["OrderID", "OrderTime", "CustomerID", "CustomerName"] },
+            { "name": "ProductWithCoop", "pk": ["ProductID"], "columns": ["ProductID", "ProductName", "CategoryID", "CategoryName", "CoopID", "CoopName", "CoopPhone"] }
+          ]
+        },
+        {
+          "nf": "3NF",
+          "label": "E13/E14 目标 · 消除传递依赖（合作社电话仅维护 1 次）",
+          "tables": [
+            { "name": "OrderItem", "pk": ["OrderID", "ProductID"], "columns": ["OrderID", "ProductID", "Quantity", "UnitPrice"] },
+            { "name": "Orders", "pk": ["OrderID"], "columns": ["OrderID", "OrderTime", "CustomerID"] },
+            { "name": "Customer", "pk": ["CustomerID"], "columns": ["CustomerID", "CustomerName"] },
+            { "name": "Product", "pk": ["ProductID"], "columns": ["ProductID", "ProductName", "CategoryID", "CoopID"] },
+            { "name": "Category", "pk": ["CategoryID"], "columns": ["CategoryID", "CategoryName"] },
+            { "name": "Cooperative", "pk": ["CoopID"], "columns": ["CoopID", "CoopName", "CoopPhone"] }
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "stepId": "UI_E11_01",
+        "title": "圈出冗余并复现三类设计异常",
+        "prompt": "在 10 行宽表中定位 COOP_A 的 8 行 3 冲突电话，依次验证更新、插入（COOP_D）、删除（O1110→COOP_C 丢失）异常。",
+        "expectedOutcome": "量化确认 8 处冗余与三类异常，否定“靠员工细心即可解决”的错误归因。"
+      },
+      {
+        "stepId": "UI_E11_02",
+        "title": "画函数依赖并识破两大语义反例",
+        "prompt": "区分完全/部分/传递依赖，用 O1101(59元) vs O1107(55元) 证伪 ProductID→UnitPrice，用同名顾客事实证伪 CustomerName→CustomerID。",
+        "expectedOutcome": "准确锁定 CoopID→CoopPhone 为传递依赖链末端，确认 UnitPrice 完全依赖于 (OrderID, ProductID)。"
+      },
+      {
+        "stepId": "UI_E11_03",
+        "title": "算属性闭包、求 11 条最小覆盖 Fm 与候选码",
+        "prompt": "迭代计算 {ProductID}+、{OrderID}+ 与 {OrderID,ProductID}+，三步消去左部多余属性与 3 条传递冗余，再按 L/R/LR/N 求解候选码。",
+        "expectedOutcome": "收敛到 11 条最小函数依赖集 Fm、唯一候选码 (OrderID, ProductID)，并掌握含 Barcode 的双候选码求解方法。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VR_E11_REDUNDANCY",
+        "description": "COOP_A 在 10 行宽表中必须出现 8 行且存在 3 个不同座机号码。",
+        "checkType": "anomaly_metrics",
+        "expected": { "totalRows": 10, "coopARowCount": 8, "coopADistinctPhones": 3 }
+      },
+      {
+        "ruleId": "VR_E11_DELETE_LOSS",
+        "description": "删除 O1110 后，COOP_C 的剩余行数必须为 0（山南合作社联系方式彻底丢失）。",
+        "checkType": "delete_check",
+        "expected": { "remainingRows": 9, "coopCRemaining": 0 }
+      },
+      {
+        "ruleId": "VR_E11_MINIMAL_COVER",
+        "description": "三步法化简后最小函数依赖集 Fm 条数必须严格为 11 条，且消去左部 OrderID 与 3 条传递冗余。",
+        "checkType": "minimal_cover_count",
+        "expected": 11
+      },
+      {
+        "ruleId": "VR_E11_CANDIDATE_KEY",
+        "description": "RawOrderSheet 的唯一候选码必须为 (OrderID, ProductID)，闭包大小等于 13。",
+        "checkType": "candidate_key",
+        "expected": [["OrderID", "ProductID"]]
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E11_BLAME_STAFF",
+        "title": "反例 1：把三个矛盾电话归咎于一线同事粗心",
+        "wrongAssumption": "以为靠培训提醒仓库改满 8 行就能杜绝电话冲突。",
+        "observedFailure": "每次换号都要同步改动 8 行，且依然无法解决无单新社 COOP_D 插不进、删 O1110 丢 COOP_C 的结构缺陷。",
+        "rootCause": "宽表存在部分依赖与传递依赖（ProductID → CoopID → CoopPhone），冗余是模式自带的结构性隐患。"
+      },
+      {
+        "id": "CE_E11_CUSTOMER_NAME_FD",
+        "title": "反例 2：看当前 10 行没撞名就误写 CustomerName → CustomerID",
+        "wrongAssumption": "以为样本表里某列暂时没重复就成立函数依赖。",
+        "observedFailure": "一旦出现两位同名“陈老师”（如 E03 业务场景），该依赖立即崩塌。",
+        "rootCause": "函数依赖是模式级现实语义约束，不能仅凭单一时刻数据快照碰巧无重值来反推。"
+      },
+      {
+        "id": "CE_E11_UNITPRICE_FD",
+        "title": "反例 3：误将历史成交价写成 ProductID → UnitPrice",
+        "wrongAssumption": "以为单价只跟着商品走，与订单编号无关。",
+        "observedFailure": "宽表 O1101–O1106 中 P1 成交价为 59 元，O1107–O1108 中同款 P1 成交价为 55 元，直接冲突。",
+        "rootCause": "订单表中的 UnitPrice 是下单瞬间的历史成交价，完全函数依赖于 (OrderID, ProductID)。"
+      },
+      {
+        "id": "CE_E11_L_ONLY_KEY",
+        "title": "反例 4：误以为仅出现在左部的 L 类属性必然是唯一候选码",
+        "wrongAssumption": "以为找到 L 类就不用再算闭包、也不用考察 LR 类。",
+        "observedFailure": "在含唯一条码 Barcode 的商品表对照题中 L = ∅，不组合 LR 算闭包将直接漏掉两个候选码 {ProductID} 与 {Barcode}。",
+        "rootCause": "必须验证 (L ∪ N)+ 是否覆盖全属性集 U，未覆盖时须逐步补入 LR 属性并检验极小性。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "点击工作台顶部“↺ 重置”按钮恢复 10 行原始宽表（含 O1110）与三类冲突电话初态，不清空本班记忆档案。",
+      "verificationAfterRecovery": "确认总行数恢复为 10 行、COOP_C 行数恢复为 1、COOP_A 占 8 行且 3 个冲突电话可见，随后对照 3NF 目标卡片确认唯一维护点。"
+    }
+  },
+  "auxiliaryWidgets": [
+    {
+      "widgetId": "WGT_E11_FD_PAPER_WORKSHOP",
+      "title": "离线教室宽表圈注与函数依赖连线工作坊",
+      "executionMode": "[教学模拟与预设推演]",
+      "verificationLabel": "[教学模拟与预设推演]",
+      "description": "断网或无电脑环境下，学生直接在打印版 10 行宽表上用三色笔圈出矛盾电话、划掉 O1110 验证删除异常，并在依赖框图上完成闭包与最小化手算。"
+    }
+  ],
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

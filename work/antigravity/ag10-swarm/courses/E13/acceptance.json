@@ -1,0 +1,91 @@
+{
+  "episodeId": "E13",
+  "criteria": [
+    {
+      "id": "ACC_E13_01",
+      "category": "db_result",
+      "description": "准确求出 RawOrderSheet 唯一候选码 (OrderID, ProductID)，并验证 1NF→2NF→3NF 拆表后修改 COOP_A 电话由 8 行降为 1 行、修改 C1 电话由 6 行（宽表）/4 行（2NF）降为 1 行、新签 COOP_D 可直接建档、删除 O1308 明细不丢失 COOP_C。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "对照 lab/03-1NF-2NF-3NF逐步分解与反例对照.sql 与 tests/verify-e13.mjs 复算结果核验行数闭合"
+    },
+    {
+      "id": "ACC_E13_02",
+      "category": "business_evidence",
+      "description": "基于混合订单 O1301 清晰论证 OrderItem.UnitPrice（55 元×2 + 39 元×1 = 149 元）为何是必须保留的历史成交字段，并指出误用商品现价（59 元）会导致 8 元错账（157 元）。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "检查学生诊断工作纸与评审回信中对 UnitPrice 依赖归属及 149 元 vs 157 元的算账证据"
+    },
+    {
+      "id": "ACC_E13_03",
+      "category": "risk_statement",
+      "description": "在冷链专仓表案例中准确判定其满足 3NF 但不满足 BCNF（违规依赖 WarehouseID -> CategoryID），并在向许岚的评审回信中明确列出“无损连接与依赖保持留待 E14 机房验证”“多批发货不纳入首期七表”两项边界风险。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "核查学生回信模板的未决风险栏与 BCNF 诊断结论"
+    },
+    {
+      "id": "ACC_E13_04",
+      "category": "handover_artifact",
+      "description": "完成《候选码与范式诊断工作纸》与《许岚重构评审回信草稿》，并将 O1301 测试单基准移交 E14 作为无损回连验证起点。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "逐项核验 student/ 下学生提交物完整性与信息脱敏合规性"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E13_01",
+      "name": "候选码与范式诊断工作纸",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/候选码与范式诊断工作纸.md"
+    },
+    {
+      "id": "DEL_E13_02",
+      "name": "许岚重构评审回信草稿",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student/许岚重构评审回信模板.md"
+    },
+    {
+      "id": "DEL_E13_03",
+      "name": "E13 教师专用走课单与控场应急卡",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student-handbook.md",
+      "./student/任务书.md",
+      "./student/候选码与范式诊断工作纸.md",
+      "./student/许岚重构评审回信模板.md",
+      "./lab/01-宽表合成样例与1NF反例.json",
+      "./lab/02-函数依赖集与候选码推导.md"
+    ],
+    "teacherOnlyFiles": [
+      "./handbook.md",
+      "./teacher-guide.md",
+      "./teacher-runbook.md",
+      "./lab/03-1NF-2NF-3NF逐步分解与反例对照.sql",
+      "./lab/04-BCNF冷链专仓反例辨析.md"
+    ],
+    "forbiddenInStudent": [
+      "teacher-runbook",
+      "教师走课单",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "标准答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

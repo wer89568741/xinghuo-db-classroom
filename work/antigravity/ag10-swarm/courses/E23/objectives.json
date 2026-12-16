@@ -1,0 +1,104 @@
+{
+  "episodeId": "E23",
+  "summary": "围绕湘农鲜达助农直播“最后一箱冰糖橙”并发抢购场景，学生能够运用 ACID 事务语义、显式事务控制、条件扣减与 @@ROWCOUNT 核验防止超卖，辨识三类并发不一致与 SQL Server 四种隔离级别的对应关系，并通过独立双会话实验复现并消除死锁，最终依据可核查数据向主管提交恢复建议与客户处置方案。",
+  "objectives": [
+    {
+      "id": "OBJ_E23_01",
+      "title": "用业务证据阐释事务的 ACID 特性",
+      "description": "结合“扣减库存、写入订单与订单明细、发送成功通知”三步下单流程，准确说出原子性、一致性、隔离性、持久性各自守住的业务底线，说明为何库存归零本身不能证明没有超卖。",
+      "measurableAction": "在实验记录单中逐项对应 ACID 四要素与最后一箱抢购失败现象，指出仅靠库存检查约束无法拦截重复发单的根本原因。",
+      "knowledgeIds": [
+        "K139"
+      ],
+      "bloomLevel": "理解",
+      "verificationMethod": "检查双会话实验记录单的 ACID 对照表与课堂口头复述证据",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "business_explanation",
+          "description": "准确指出扣库存与插订单必须作为同一原子单元，成功通知必须在事务提交确认后发出"
+        }
+      ],
+      "ideologicalFocus": "技术承诺对应真实履约：每一条成功通知背后都是一箱要兑现给顾客的农产品，不能只看页面或局部数字就宣称没问题。"
+    },
+    {
+      "id": "OBJ_E23_02",
+      "title": "编写显式事务与条件扣减脚本并校验 @@ROWCOUNT",
+      "description": "在 T-SQL 中正确组合 BEGIN TRANSACTION、UPDATE ... WHERE ProductID = 'P1' AND Stock >= @Qty、IF @@ROWCOUNT = 1、COMMIT TRANSACTION 与 ROLLBACK TRANSACTION，确保双会话并发抢购最后一箱时仅成交 1 单且无负库存。",
+      "measurableAction": "完成双会话先后交错执行脚本对照：对比先读后改（库存 0、订单 2 单）与条件扣减事务（库存 0、订单 1 单、另一会话影响 0 行并回滚）。",
+      "knowledgeIds": [
+        "K140"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "核对修复脚本逻辑、双会话交互推演轨迹及机房 SSMS 执行记录（标注验证口径）",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "rowcount_proof",
+          "description": "两会话分别记录 UPDATE 影响行数（成功会话 @@ROWCOUNT = 1，失败会话 @@ROWCOUNT = 0）"
+        },
+        {
+          "evidenceType": "transaction_trace",
+          "description": "提交后回查三证一致：P1 库存 = 0、成功订单 = 1 单、成功通知 = 1 条"
+        }
+      ],
+      "ideologicalFocus": "先保账实相符再发对外承诺，杜绝侥幸心理与未经复测的口头保证。"
+    },
+    {
+      "id": "OBJ_E23_03",
+      "title": "区分丢失修改、脏读、不可重复读与幻读",
+      "description": "根据双会话交错时间线与查询读数变化，准确判别丢失修改、脏读、不可重复读和幻读的触发条件及业务危害。",
+      "measurableAction": "在交互时序推演与隔离级别实验中，根据订单计数（4 单变 5 单）和库存两次读数（5/4/3 箱）准确标注发生的并发异常类型。",
+      "knowledgeIds": [
+        "K141"
+      ],
+      "bloomLevel": "分析",
+      "verificationMethod": "通过交互推演预测校验与 4 道场景判别题核验",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "transaction_trace",
+          "description": "完整记录四组读数变化并准确归因至脏读、不可重复读或幻读"
+        }
+      ],
+      "ideologicalFocus": "精准定位问题根因，不凭直觉贴标签或甩锅给前端/合作社。"
+    },
+    {
+      "id": "OBJ_E23_04",
+      "title": "运用封锁协议解释锁等待并复现修复 1205 死锁",
+      "description": "理解共享锁（S 锁）、排他锁（X 锁）和更新锁（U 锁）的相容矩阵与两段锁直觉，在独立实验组中用两会话按相反顺序更新 P1、P2 复现死锁（SQL Server 错误 1205），并通过固定按主键升序加锁消除死锁。",
+      "measurableAction": "在独立双会话死锁实验组中记录持锁与等待关系、牺牲者回滚现象，改写为统一按 P1 再 P2 顺序加锁后验证两会话依次成功提交。",
+      "knowledgeIds": [
+        "K142"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "核对死锁持锁等待图、修复前后双会话执行顺序记录及环境标注",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_error_message",
+          "description": "记录死锁形成条件与牺牲者回滚机制（教学模拟标明模拟依据，机房实测记录 1205 报错原文）"
+        },
+        {
+          "evidenceType": "transaction_trace",
+          "description": "提供按 ProductID 升序统一加锁后的无死锁复测记录"
+        }
+      ],
+      "ideologicalFocus": "团队协作与编码规范如同统一加锁顺序：各自为政必然互相卡死，遵循约定才能平稳交班。"
+    },
+    {
+      "id": "OBJ_E23_05",
+      "title": "对照 SQL Server 四种隔离级别并形成恢复决策报告",
+      "description": "比较 READ UNCOMMITTED、READ COMMITTED、REPEATABLE READ 与 SERIALIZABLE 对三类读异常的防护边界与并发代价，并结合现场证据向主管提交分场景恢复建议与客户处置清单。",
+      "measurableAction": "在四种隔离级别切换实验后填写防护矩阵，并依据本班所走分支（彩排提前拦截 vs 直播现场发现）提交对应恢复建议回信，明确列出已核验项与未验证项。",
+      "knowledgeIds": [
+        "K143"
+      ],
+      "bloomLevel": "评价",
+      "verificationMethod": "审核星火邮箱回复草稿是否区分已复测副本与正式业务处置、是否如实界定彩排与正式订单受影响范围",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "提交含复测证据、入口恢复前提、受影响顾客处置（仅限正式订单事故）及交班待办的完整回信"
+        }
+      ],
+      "ideologicalFocus": "面对线上故障坦诚透明、先止损后复盘；在彩排阶段拦截风险时不制造虚假焦虑，对真实受损顾客则逐一负责到底。"
+    }
+  ]
+}

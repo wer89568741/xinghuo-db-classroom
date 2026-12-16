@@ -1,0 +1,35 @@
+{
+  "ledgerVersion": "1.0.0",
+  "verifierRole": "Verifier-8 (b-course-e01)",
+  "exclusiveDir": "work/antigravity/ag09-swarm/qa/reviews-batch8/",
+  "updatedAt": "2026-12-15T16:28:00+08:00",
+  "reviews": [
+    {
+      "episodeId": "E03",
+      "title": "数据模型、实体与联系",
+      "storyTitle": "两位陈老师，五箱橙子",
+      "author": "b-course-e02",
+      "sourceMessageSeq": 73,
+      "round": 1,
+      "verdict": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 3
+      },
+      "reportPath": "./E03-review.md",
+      "automatedChecks": {
+        "validateAllSingle": "PASS [P0=0, P1=0, 时长=90分, K覆盖=15/175]",
+        "verifyLessonScript": "PASS (291/291)",
+        "labVerifierScript": "PASS (440 vs 472, delta=32)",
+        "crossLessonSimilarityChecked": "PASS=6 WARN=0 FAIL=0 (E01,E02,E03,E06,E07,E09)",
+        "reusedAssetsVerified": "15/15"
+      },
+      "p2Notes": [
+        "E03-P2-01: 教案/走课单/分镜局部写“10个核心字段”，与 interactions.json（12项）及 student/practice-log.md（13项）略有文案出入，建议后续统一表述。",
+        "E03-P2-02: events.json 前置事件 EVT_E02_TWO_TEACHER_CENS_HOOK 略缺字母 H，建议全学期事件联调时与 timeline-master.json 对齐。",
+        "E03-P2-03: 文档中“离线算术复核”可在润色时统一改标为规范五类枚举中的“沙盒实算”。"
+      ]
+    }
+  ]
+}

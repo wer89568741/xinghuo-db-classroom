@@ -1,0 +1,520 @@
+{
+  "generatedAt": "2026-12-15T09:26:19.885Z",
+  "port": 4299,
+  "status": "PASS",
+  "fatalError": null,
+  "passed": 101,
+  "failed": 0,
+  "checks": [
+    {
+      "urlPath": "/",
+      "ok": true,
+      "status": 200,
+      "bytes": 4451
+    },
+    {
+      "urlPath": "/app.js",
+      "ok": true,
+      "status": 200,
+      "bytes": 82306
+    },
+    {
+      "urlPath": "/styles.css",
+      "ok": true,
+      "status": 200,
+      "bytes": 19594
+    },
+    {
+      "urlPath": "/widgets.js",
+      "ok": true,
+      "status": 200,
+      "bytes": 109854
+    },
+    {
+      "urlPath": "/api/courses",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E01/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E01/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E01/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E01/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E02/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E02/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E02/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E02/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E03/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E03/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E03/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E03/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E04/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E04/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E04/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E04/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E05/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E05/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E05/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E05/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E06/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E06/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E06/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E06/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E07/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E07/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E07/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E07/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E08/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E08/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E08/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E08/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E09/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E09/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E09/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E09/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E10/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E10/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E10/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E10/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E11/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E11/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E11/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E11/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E12/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E12/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E12/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E12/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E13/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E13/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E13/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E13/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E14/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E14/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E14/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E14/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E15/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E15/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E15/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E15/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E16/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E16/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E16/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E16/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E17/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E17/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E17/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E17/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E18/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E18/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E18/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E18/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E19/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E19/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E19/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E19/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E20/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E20/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E20/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E20/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E21/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E21/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E21/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E21/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E22/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E22/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E22/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E22/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E23/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E23/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E23/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E23/interactions.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E24/lesson.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E24/timeline.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E24/story.json",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "urlPath": "/courses/E24/interactions.json",
+      "ok": true,
+      "status": 200
+    }
+  ],
+  "serverStderr": null
+}

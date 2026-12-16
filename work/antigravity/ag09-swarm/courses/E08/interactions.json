@@ -1,0 +1,187 @@
+{
+  "episodeId": "E08",
+  "primaryWidget": {
+    "widgetId": "WGT_E08_ENV_DIAGNOSTIC_FLOW",
+    "widgetType": "seven_step_card_flow",
+    "title": "SQL Server 连接环境诊断与七步排错卡片流",
+    "description": "面向 E08 机房/课堂双场景，采用七步教学闭环交互卡片流逐步呈现双窗口脱敏连接快照、配置管理器排错、四大系统库禁区、五组“找不到表”对比归因与值班手册共创检查，全程离线运行、绝不连接真实 SQL Server。",
+    "verificationLabel": "教学模拟",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "verificationNote": "本互动组件基于 lab/connection-snapshots.json 脱敏数据与 lab/env-diagnostic-sim.mjs 离线诊断规则完成【教学模拟】；机房实机 SSMS 连接与只读查询属【尚待机房验证】。",
+      "cards": [
+        {
+          "step": "business_problem",
+          "title": "第 1 步 · 业务现场：刷新三遍还是空的",
+          "prompt": "陈一航说已经在 XiangNong_Try 建好了 dbo.Product 商品表，唐悦在自己的 SSMS 同名库下刷新三次仍是一片空白。你会直接劝陈一航再建一次，还是先查连接身份？",
+          "optionsOrAction": [
+            "直接重跑建表脚本试试",
+            "先并排核对两个窗口的服务器实例、当前库名与架构（推荐）",
+            "重启整台电脑"
+          ],
+          "revealEvidence": "窗口 A 状态栏显示 LAB-HOST\\XN_DEV_01 | XiangNong_Try；窗口 B 状态栏显示 LAB-HOST\\SQLEXPRESS | XiangNong_Try。两份库名相同却不在同一实例！",
+          "counterexample": "盲目重跑建表不仅无法解决双端不一致，还可能把重复或残缺的表塞进错误实例。",
+          "businessTakeaway": "动手建表或排错前，第一步永远是确认自己到底连在哪个实例与数据库。"
+        },
+        {
+          "step": "prediction",
+          "title": "第 2 步 · 直觉预测：同名数据库必为同一张表？",
+          "prompt": "同一台机房主机上同时安装了两个命名实例（XN_DEV_01 与 SQLEXPRESS），两边都新建了叫 XiangNong_Try 的数据库。它们的数据文件是共享的还是彻底隔离的？",
+          "optionsOrAction": [
+            "数据库同名就会自动共享同一套表",
+            "不同 SQL Server 实例完全隔离，同名库彼此互不可见（正确）",
+            "只有使用 sa 登录才能互相看见"
+          ],
+          "revealEvidence": "每个 SQL Server 实例拥有独立的服务进程、独立系统库（master/model/msdb/tempdb）与独立数据目录，属于实例级硬隔离。",
+          "counterexample": "案例 1（DIAG_E08_01_DIFF_INSTANCE）：两边都叫 XiangNong_Try，但实例名不同导致唐悦刷新三次仍为空白。",
+          "businessTakeaway": "记住实例隔离概念（K062）：主机名相同且库名相同，只要反斜杠后的实例名不同，就是两套完全独立的世界。"
+        },
+        {
+          "step": "operation",
+          "title": "第 3 步 · 配置管理器排错：连不上实例先看哪两处？",
+          "prompt": "机房打开 SSMS 连接命名实例 LAB-HOST\\XN_DEV_01 时弹窗提示“无法连接到服务器”，且确认登录身份无误。打开 SQL Server 配置管理器后应优先核查哪两项？",
+          "optionsOrAction": [
+            "核查 SQL Server 数据库引擎服务与 SQL Server Browser 运行状态 + TCP/IP 协议端口（正确）",
+            "立刻打开数据库引擎优化顾问（DTA）自动修复",
+            "直接卸载重装操作系统"
+          ],
+          "revealEvidence": "K061/K064：命名实例依赖 SQL Server 服务处于 Running 状态、SQL Server Browser 负责解析动态端口，远程或标准网络访问需启用 TCP/IP 协议。",
+          "counterexample": "误把 DTA（K067，后续索引与性能调优工具）当成连库修复按钮，白白浪费排错时间。",
+          "businessTakeaway": "连接故障按“后台服务 → 网络协议与端口 → 客户端连接串”三层顺藤摸瓜。"
+        },
+        {
+          "step": "observation",
+          "title": "第 4 步 · 四项只读取证：读懂状态栏与元数据查询",
+          "prompt": "执行只读语句 SELECT @@SERVERNAME, DB_NAME(), SUSER_SNAME(), SCHEMA_NAME(); 返回：LAB-HOST\\XN_DEV_01 | master | LAB-HOST\\intern_a | dbo。此时能直接执行 CREATE TABLE Product 吗？",
+          "optionsOrAction": [
+            "能，反正都是自己电脑上的测试实例",
+            "绝对不能！DB_NAME() 显示当前停在系统库 master，必须先切换到个人练习库（正确）",
+            "建在 tempdb 里更省事"
+          ],
+          "revealEvidence": "K065/K066：master/model/msdb/tempdb 为四大系统数据库，严禁建业务表；tempdb 重启即清空，master 承载实例核心元数据。",
+          "counterexample": "案例 2（DIAG_E08_02_SYSTEM_DB_MASTER，陆工工作第八年往事）：未切换数据库直接建表落入 master，用户练习库里空空如也。",
+          "businessTakeaway": "执行任何 DDL/DML 前，用眼睛看一遍左下角数据库框并用 DB_NAME() 确认绝非四大系统库。"
+        },
+        {
+          "step": "counterexample",
+          "title": "第 5 步 · 跨架构与沙盒混用双反例对照",
+          "prompt": "同实例同库下为什么 SELECT * FROM Product 仍提示对象名无效？另外，浏览器离线预览沙盒里建的表能在机房 SSMS 刷出来吗？",
+          "optionsOrAction": [
+            "查看 sys.tables + sys.schemas 定位实际架构（如 staging.Product），并明确浏览器内存沙盒与 SSMS 彻底隔离（正确）",
+            "说明数据库损坏需要重建实例",
+            "等十分钟浏览器会自动同步进 SQL Server"
+          ],
+          "revealEvidence": "案例 3（SCHEMA_MISMATCH）需用两段式对象名 staging.Product 或统一迁至 dbo；案例 4（SANDBOX_VS_REAL_ENGINE_CONFUSION）说明内存沙盒不写入本机 SQL Server 实例。",
+          "counterexample": "混淆课堂【沙盒实算】与机房【SQL Server正式实测】会导致实验报告环境记录失真。",
+          "businessTakeaway": "养成显式两段式 dbo.表名 写法，并永远如实区分课堂沙盒与机房 SSMS 环境。"
+        },
+        {
+          "step": "root_cause",
+          "title": "第 6 步 · 归因总结：五步排错决策树与认证安全",
+          "prompt": "综合以上五组双窗口快照，按排查效率从高到低排列，确认同事建好的表去哪了应遵循哪一条诊断顺序？同时日常练习该选哪种身份登录？",
+          "optionsOrAction": [
+            "工具环境 → 实例名 → 系统库红线 → 数据库名 → 架构名；优先 Windows 身份验证或最小权限账号，禁用 sa（正确）",
+            "先删库重来，登录一律用 sa 省去权限麻烦",
+            "反复右键刷新直到出现"
+          ],
+          "revealEvidence": "lab/env-diagnostic-sim.mjs 离线验证 5 组快照 100% 命中对应归因码；K063 明确非必要不用 sa，截图与脚本零明文密码。",
+          "counterexample": "为了图省事使用 sa 登录或在聊天群发送含密码的连接截图，造成严重安全隐患。",
+          "businessTakeaway": "排错靠结构化顺序，安全靠最小权限与严格脱敏。"
+        },
+        {
+          "step": "business_explanation",
+          "title": "第 7 步 · 团队沉淀：写入值班手册第一页并迎接 E09",
+          "prompt": "两人对齐 LAB-HOST\\XN_DEV_01 与 XiangNong_Try 后，终于同时看到了 dbo.Product。为了防止下一位接班同事再踩坑，值班手册新增插页必须固化哪四步动作？",
+          "optionsOrAction": [
+            "一辨工具 → 二看实例 → 三核库名（远离四大系统库）→ 四明架构与脱敏（正确）",
+            "只需写一句“找不到表就打陆工电话”",
+            "把个人登录密码抄在手册封面"
+          ],
+          "revealEvidence": "对应案例 5（ALIGNED_OK）：双端状态栏四项一致、共同看见 dbo.Product；动手前检查清单正式补入值班手册，承接下集 E09 完整性攻防。",
+          "counterexample": "不留书面操作核对清单，导致每次新人入职或换机房都要重踩一遍连错库的坑。",
+          "businessTakeaway": "优秀数据库工程师不仅自己少犯错，更把防错检查单沉淀给整个团队。"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "stepId": "STEP_01",
+        "title": "读取双窗口脱敏快照",
+        "prompt": "并排对照 windowA 与 windowB 的工具类型、实例名、当前库名与默认架构。",
+        "expectedOutcome": "一眼发现两窗口虽然库名相同但实例或系统库落点不同。"
+      },
+      {
+        "stepId": "STEP_02",
+        "title": "运行五组排错归因推演",
+        "prompt": "依次完成不同实例、误落 master、跨架构、沙盒混用与对齐正常 5 组诊断。",
+        "expectedOutcome": "全部 5 组与 lab/env-diagnostic-sim.mjs 归因码一致。"
+      },
+      {
+        "stepId": "STEP_03",
+        "title": "沉淀脱敏核对单与手册插页",
+        "prompt": "填写不含密码和真实隐私的核对单，补全值班手册四步防呆清单。",
+        "expectedOutcome": "产出可直接移交同伴核验的脱敏环境文档。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VAL_E08_FIVE_DIAG_CASES",
+        "description": "5 组双窗口脱敏快照经 env-diagnostic-sim.mjs 诊断必须 100% 命中预期归因码",
+        "checkType": "diagnostic_matrix",
+        "expected": {
+          "DIAG_E08_01_DIFF_INSTANCE": "DIFFERENT_INSTANCE",
+          "DIAG_E08_02_SYSTEM_DB_MASTER": "SYSTEM_DATABASE_POLLUTION",
+          "DIAG_E08_03_SCHEMA_MISMATCH": "SCHEMA_MISMATCH",
+          "DIAG_E08_04_SANDBOX_VS_SSMS": "SANDBOX_VS_REAL_ENGINE_CONFUSION",
+          "DIAG_E08_05_ALIGNED_OK": "ALIGNED_OK"
+        }
+      },
+      {
+        "ruleId": "VAL_E08_SYS_DB_GUARD",
+        "description": "四大系统库（master/model/msdb/tempdb）均必须标记为 allowUserTables: false",
+        "checkType": "policy_assertion",
+        "expected": { "systemDatabasesCount": 4, "allForbidUserTables": true }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E08_01",
+        "title": "同名数据库误认同一实例",
+        "wrongAssumption": "只要两边 SSMS 下拉框都选了 XiangNong_Try，就一定是同一个数据库",
+        "observedFailure": "一方在 XN_DEV_01 建表，另一方在 SQLEXPRESS 刷新三次仍然一片空白",
+        "rootCause": "忽略了实例级隔离（K062），未核对 @@SERVERNAME 反斜杠后的实例名"
+      },
+      {
+        "id": "CE_E08_02",
+        "title": "新开查询窗口误停在系统库 master",
+        "wrongAssumption": "在左侧对象资源管理器点开了练习库，点击新建查询就自动落在练习库里",
+        "observedFailure": "建表脚本实际执行在了 master 系统库，练习库中查不到表且污染了系统库",
+        "rootCause": "未核对查询编辑器左上角数据库下拉框或执行 DB_NAME()（K065/K066）"
+      },
+      {
+        "id": "CE_E08_03",
+        "title": "误以为数据库引擎优化顾问（DTA）能自动修复连错库",
+        "wrongAssumption": "软件里自带“优化顾问”，点一下就能帮我找回丢失的表或修复连接失败",
+        "observedFailure": "DTA 需要已有工作负载脚本用于索引与分区调优，完全无法解决实例未连上或连错库问题",
+        "rootCause": "混淆了性能调优辅助工具（K067）与配置管理器/连接诊断工具（K064/K066）的职责"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "点击卡片流“重置排查进度”回到第 1 步；若在机房个人练习实例误建了空表到 master，务必先只读查询 sys.tables(is_ms_shipped=0) 核实确认系本人刚建空表后清理，再显式执行 USE <个人练习库>; 重建。",
+      "verificationAfterRecovery": "运行 lab/01-环境身份四项核对.sql 核对：ServerAndInstance 一致、CurrentDatabase 为本人独立练习库（非四大系统库）、SchemaName 为 dbo 且可见目标表。"
+    }
+  },
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

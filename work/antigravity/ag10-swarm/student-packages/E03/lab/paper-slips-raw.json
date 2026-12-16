@@ -1,0 +1,107 @@
+{
+  "datasetId": "DS_E03_TWO_CHENS",
+  "episodeId": "E03",
+  "verificationMode": "教学模拟 / 离线算术复核",
+  "privacyNote": "全部顾客姓名、地址与专线均为教学合成样例，不含任何真实客户或学生个人信息。",
+  "rawPaperSlips": [
+    {
+      "slipId": "SLIP_COOP_01",
+      "source": "桥头合作社接单纸条",
+      "date": "2026-09-08",
+      "coopId": "COOP_A",
+      "coopName": "桥头合作社",
+      "writtenCustomerName": "陈老师",
+      "productName": "黔阳冰糖橙",
+      "quantityBoxes": 5,
+      "dealUnitPriceYuan": 55,
+      "missingKeys": [
+        "CustomerID",
+        "OrderID",
+        "ProductID",
+        "shipping_address"
+      ]
+    },
+    {
+      "slipId": "SLIP_WH_01",
+      "source": "仓库发货登记本",
+      "date": "2026-09-08",
+      "coopId": "COOP_A",
+      "coopName": "桥头合作社",
+      "writtenCustomerName": "陈老师",
+      "productName": "黔阳冰糖橙",
+      "quantityBoxes": 3,
+      "warehouseRemark": "本车已发完",
+      "missingKeys": [
+        "CustomerID",
+        "OrderID",
+        "shipment_batch_no",
+        "recipient_sign_proof"
+      ]
+    }
+  ],
+  "structuredEntities": {
+    "Customer": [
+      {
+        "CustomerID": "C1",
+        "CustomerName": "陈明远（陈老师A）",
+        "Address": "麓山南路18号",
+        "ContactCode": "合成专线-0001"
+      },
+      {
+        "CustomerID": "C2",
+        "CustomerName": "陈志强（陈老师B）",
+        "Address": "芙蓉路28号",
+        "ContactCode": "合成专线-0002"
+      }
+    ],
+    "Product": [
+      {
+        "ProductID": "P1",
+        "ProductName": "黔阳冰糖橙",
+        "CoopID": "COOP_A",
+        "YesterdayPromoPriceYuan": 55,
+        "CurrentCatalogPriceYuan": 59
+      },
+      {
+        "ProductID": "P2",
+        "ProductName": "麻阳冰糖橙礼盒",
+        "CoopID": "COOP_B",
+        "YesterdayPromoPriceYuan": 48,
+        "CurrentCatalogPriceYuan": 52
+      }
+    ],
+    "Orders": [
+      {
+        "OrderID": "O0301",
+        "CustomerID": "C1",
+        "OrderDate": "2026-09-08",
+        "OrderStatus": "待核实签收"
+      },
+      {
+        "OrderID": "O0302",
+        "CustomerID": "C2",
+        "OrderDate": "2026-09-08",
+        "OrderStatus": "待核实签收"
+      }
+    ],
+    "OrderItem": [
+      {
+        "OrderID": "O0301",
+        "ProductID": "P1",
+        "Quantity": 5,
+        "DealUnitPriceYuan": 55
+      },
+      {
+        "OrderID": "O0302",
+        "ProductID": "P1",
+        "Quantity": 3,
+        "DealUnitPriceYuan": 55
+      }
+    ]
+  },
+  "pendingLogisticsFacts": [
+    "仓库 3 箱发货单究竟对应 O0301（首批拆发）还是 O0302（整单发完）？",
+    "发货车次编号与是否安排第二批补发车次？",
+    "两位陈老师各自的签收时间与实收箱数凭据？"
+  ]
+}

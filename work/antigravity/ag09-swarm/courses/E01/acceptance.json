@@ -1,0 +1,93 @@
+{
+  "episodeId": "E01",
+  "criteria": [
+    {
+      "id": "ACC_E01_01",
+      "category": "business_evidence",
+      "description": "对照 9 月 8 日桥头合作社 5 箱接单条与仓库 3 箱“本车已发完”发货登记，准确写出 1 条已知事实、1 条未证实假设、1 个待补记字段，并整理 3 个回电核实问题，拒绝盲目补发 2 箱。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核验 student/E01-独立任务单.md 与 student/E01-三问回信模板.md 的三问覆盖度（单号/批次/签收）。"
+    },
+    {
+      "id": "ACC_E01_02",
+      "category": "business_evidence",
+      "description": "通过桥头合作社.xlsx 三态模拟指出第 1 行 P1 品名“黔阳”被旧副本覆盖丢失，准确匹配 DBMS 四项核心职责并复述 48 学时课程分布与“独立做/换机跑/说得清”考核口径（K001）。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "课堂口头抽测及核查任务单中台账覆盖观察与 48 学时（8+6+16+8+6+4）核对栏。"
+    },
+    {
+      "id": "ACC_E01_03",
+      "category": "db_result",
+      "description": "读懂首次连接查询 `SELECT @@SERVERNAME, @@VERSION, DB_NAME()` 的三列含义，准确区分版本号与当前活动库名，识别停留在 master 建表、仅装 SSMS 缺引擎与截图泄密等四类反例（K002）。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "对照 lab/03-ssms-first-connection-samples.json 完成课堂四组反例辨认演练。"
+    },
+    {
+      "id": "ACC_E01_04",
+      "category": "risk_statement",
+      "description": "在环境核对栏中如实区分教室教学模拟与真实机房环境，未在真实 SQL Server 上实测前一律标明“待验（尚待机房验证）”，且提交的任何截图与记录严禁含真实账号密码或个人敏感信息。",
+      "verificationLabel": "尚待机房验证",
+      "mustPass": true,
+      "checkMethod": "检查任务单环境登记栏口径标注与脱敏合规声明，确认零凭据泄露。"
+    },
+    {
+      "id": "ACC_E01_05",
+      "category": "handover_artifact",
+      "description": "完成向许岚的星火邮箱三问回信草稿，并明确列出需由老周、仓库老赵及 E08 机房课继续跟进的 3 项未完待办。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对回信草稿中的“待业务核实与待机房补验”留痕栏目是否清晰可交接。"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E01_01",
+      "name": "E01 独立任务单（纸单证据标注、台账覆盖观察与环境人工登记）",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E01-独立任务单.md"
+    },
+    {
+      "id": "DEL_E01_02",
+      "name": "E01 给许岚的三问回信模板（含未完事项与待机房验证声明）",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student/E01-三问回信模板.md"
+    },
+    {
+      "id": "DEL_E01_03",
+      "name": "E01 教师专用走课单与应急指令",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student/E01-独立任务单.md",
+      "./student/E01-三问回信模板.md"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-runbook.md",
+      "./lab/04-first-connection-check.sql"
+    ],
+    "forbiddenInStudent": [
+      "teacher-runbook",
+      "教师走课单",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "标准答案",
+      "评分细则答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

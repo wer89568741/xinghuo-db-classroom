@@ -1,0 +1,104 @@
+{
+  "episodeId": "E07",
+  "channels": [
+    {
+      "channelId": "CH_E07_DM_NEIGHBOR",
+      "type": "dm",
+      "name": "邻座私信",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "CH_E07_WORK_GROUP",
+      "type": "work_group",
+      "name": "研发一组 · 湘农鲜达工单群",
+      "members": [
+        "su",
+        "lu",
+        "zhou",
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E07_01",
+      "channelId": "CH_E07_DM_NEIGHBOR",
+      "sender": "chen",
+      "order": 1,
+      "triggerCondition": "进入 E07 桌面查看 Dataset A 两规则结果一致时安静到达",
+      "text": "这回我可是跑了两遍样例核对过的，两张名单完全重合。这杯冰美式先替我记账，回头你可别反悔啊。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦回你一条私信：“先别急着点冰美式，等会儿找着一条取消单，看谁给谁记账。”",
+        "tang": "陈一航发来私信：“这回我可是跑了两遍样例核对过的，两张名单完全重合。这杯冰美式先替我记账，回头你可别反悔啊。”"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E07_01"
+      }
+    },
+    {
+      "msgId": "IM_E07_02",
+      "channelId": "CH_E07_WORK_GROUP",
+      "sender": "su",
+      "order": 2,
+      "triggerCondition": "进入安全性判别环节发现无范围限定否定式时提示",
+      "text": "写关系演算最忌讳偷懒省掉前面的范围表。没有有限取值域托底，一个否定号就能把宇宙里所有不存在的编码全算进答案里。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E07_02"
+      }
+    },
+    {
+      "msgId": "IM_E07_03",
+      "channelId": "CH_E07_DM_NEIGHBOR",
+      "sender": "chen",
+      "order": 3,
+      "triggerCondition": "Dataset B 取消单反例跑出分叉结果、反例归档手册后推送",
+      "text": "服了，一条取消单就把我的咖啡打没了……这杯我先赊账记在测试单背面，等以后真用上这条反例时连本带利请你。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "你给唐悦发去私信：“服了，一条取消单就把我的咖啡打没了……这杯我先赊账记在测试单背面，等以后真用上这条反例时请你。”",
+        "tang": "陈一航敲来私信：“服了，一条取消单就把我的咖啡打没了……这杯我先赊账记在测试单背面，等以后真用上这条反例时请你。”"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E07_03"
+      }
+    },
+    {
+      "msgId": "IM_E07_04",
+      "channelId": "CH_E07_WORK_GROUP",
+      "sender": "zhou",
+      "order": 4,
+      "triggerCondition": "收尾预告下周试运行演示时发送",
+      "text": "反例清清楚楚，县里口径回头我去同步。另外下周试运行演示时间定好了，陆工刚把练习库连接说明发你们邮箱了，别看花眼啊！",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E07_03"
+      }
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "1.0.0",
+  "ledgerId": "AG09-QA-LEDGER-BATCH3",
+  "verifier": "qa-verifier-3",
+  "rolesCovered": [
+    "E-QA01",
+    "E-QA02",
+    "E-QA03",
+    "E-QA04",
+    "E-QA05",
+    "E-QA06"
+  ],
+  "updatedAt": "2026-12-15T17:25:10+08:00",
+  "standardsBaseline": {
+    "courseSchema": "../../standards/course-schema.json",
+    "commonIds": "../../standards/COMMON_IDS.json",
+    "schemaGuide": "../../standards/SCHEMA_GUIDE.md",
+    "acceptanceCriteria": "../automation/ACCEPTANCE_CRITERIA.md",
+    "reviewTemplate": "../reviews/REVIEW_TEMPLATE.md",
+    "courseMapping": "../../../../../docs/星火数科_启动评审/课程与工单映射.json",
+    "prd": "../../../../../docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md"
+  },
+  "isolationDeclaration": {
+    "exclusiveWriteDir": "work/antigravity/ag09-swarm/qa/reviews-batch3/",
+    "independentVerifier": true,
+    "neverModifiesCoursesOrCode": true,
+    "neverTouchesOtherVerifierDirs": true,
+    "noRealSqlServerConnection": true,
+    "noGitOperations": true
+  },
+  "summary": {
+    "totalTracked": 7,
+    "reassignedToOtherVerifier": 1,
+    "pendingSubmission": 0,
+    "inReview": 0,
+    "rework": 0,
+    "passed": 6
+  },
+  "lessons": {
+    "E04": {
+      "episodeId": "E04",
+      "title": "实验一 · E-R 图转关系模型",
+      "storyTitle": "你画的是组织架构图吗",
+      "author": "b-course-e04",
+      "submissionSeq": 50,
+      "tickets": [
+        "T01"
+      ],
+      "knowledgeIds": [
+        "K171"
+      ],
+      "stageId": "stage1",
+      "suggestedRoom": "机房",
+      "expectedWidgetType": "er_to_relation_mapper",
+      "status": "已通过内容审核",
+      "currentRound": 1,
+      "latestVerdict": "PASS",
+      "defectCounts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 3
+      },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E04 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分]",
+        "node work/antigravity/ag09-swarm/courses/E04/lab/schema-mapping-check.mjs => PASS",
+        "node work/antigravity/ag09-swarm/tests/smoke-preview.mjs --port 4297 => PASS (62/62)"
+      ],
+      "reviewReportPath": "./E04-review.md",
+      "history": [
+        {
+          "round": 1,
+          "date": "2026-12-15",
+          "verdict": "PASS",
+          "P0": 0,
+          "P1": 0,
+          "P2": 3,
+          "note": "19项23文件齐备，K171/T01精确匹配，业务数字与45+45=90分完全闭合，严守Stage 1口径、不强迫犯错、跳课兼容与师生隔离；仅记录3项非阻断P2建议。"
+        }
+      ]
+    },
+    "E14": {
+      "episodeId": "E14",
+      "title": "模式分解",
+      "storyTitle": "拆散容易，拼回来呢",
+      "author": "b-course-e04",
+      "submissionSeq": 88,
+      "tickets": [
+        "T03"
+      ],
+      "knowledgeIds": [
+        "K057",
+        "K058",
+        "K059"
+      ],
+      "stageId": "stage4",
+      "suggestedRoom": "机房",
+      "expectedWidgetType": "normalization_workbench",
+      "status": "已通过内容审核",
+      "currentRound": 1,
+      "latestVerdict": "PASS",
+      "defectCounts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 3
+      },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E14 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分]",
+        "node work/antigravity/ag09-swarm/courses/E14/lab/lossless-join-verifier.mjs => PASS",
+        "Independent Python sqlite3 7-table rejoin => O1401(149/157/149), O1402(88/88/88), 3 rows, 0 broken links"
+      ],
+      "reviewReportPath": "./E14-review.md",
+      "history": [
+        {
+          "round": 1,
+          "date": "2026-12-15",
+          "verdict": "PASS",
+          "P0": 0,
+          "P1": 0,
+          "P2": 3,
+          "note": "19项22文件齐备，K057-K059/T03精确匹配，七表DDL与stage4基线一致，独立SQLite七表回连149/157/88元与2->4虚假元组/Chase证明全部闭合，师生隔离与45+45=90分通过；仅记录3项非阻断P2。"
+        }
+      ]
+    },
+    "E21": {
+      "episodeId": "E21",
+      "title": "批处理、控制流与函数",
+      "storyTitle": "岚姐说需求只改一点点",
+      "author": "b-course-e21",
+      "submissionSeq": 52,
+      "tickets": [
+        "T08A"
+      ],
+      "knowledgeIds": [
+        "K119",
+        "K120",
+        "K121",
+        "K122",
+        "K123",
+        "K124",
+        "K125",
+        "K126",
+        "K127",
+        "K128",
+        "K129"
+      ],
+      "stageId": "stage5",
+      "suggestedRoom": "机房",
+      "expectedWidgetType": "tsql_batch_scope_sim",
+      "status": "已通过内容审核",
+      "currentRound": 2,
+      "latestVerdict": "PASS",
+      "defectCounts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E21 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分] (161/161)"
+      ],
+      "reviewReportPath": "./E21-review.md",
+      "history": [
+        {
+          "round": 1,
+          "date": "2026-12-15",
+          "verdict": "REWORK",
+          "P0": 2,
+          "P1": 1,
+          "P2": 1,
+          "note": "P0-01: lab/04 WHILE内DECLARE且SELECT零行不置NULL致缺号护栏失效；P0-02: mail.json学生邮件直接挂载teacherOnlyFiles完整修复脚本破坏师生隔离；P1-01: im.json IM_E21_02/03发件人与heroVariant角色错位；P2-01: dialogue.json heroVariant人称润色。"
+        },
+        {
+          "round": 2,
+          "date": "2026-12-15",
+          "verdict": "PASS",
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "note": "#103 返工修复全部验证清零：lab/04 变量移出WHILE并显式置NULL+ROWCOUNT兜底；mail.json 改为仅挂纯净学生附件；im.json/dialogue.json 发言人视角对齐；validate-all 161/161 PASS。"
+        }
+      ]
+    },
+    "E16": {
+      "episodeId": "E16",
+      "title": "实验四 · 简单查询",
+      "storyTitle": "这份报表看起来很完美",
+      "author": "d-art-anim",
+      "submissionSeq": 109,
+      "tickets": [
+        "T05"
+      ],
+      "knowledgeIds": [
+        "K174"
+      ],
+      "stageId": "stage5",
+      "suggestedRoom": "机房",
+      "expectedWidgetType": "seven_step_card_flow",
+      "status": "已分流qa-verifier-2",
+      "currentRound": 0,
+      "latestVerdict": null,
+      "defectCounts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "automationChecks": [
+        "已按 #121 协调人指令分流由 qa-verifier-2 独立审核（qa/reviews-batch2/E16-review.md），避免重复审单"
+      ],
+      "reviewReportPath": null,
+      "history": []
+    },
+    "E18": {
+      "episodeId": "E18",
+      "title": "视图与索引",
+      "storyTitle": "客户还在等那个转圈圈",
+      "author": "a-arch",
+      "submissionSeq": 116,
+      "tickets": [
+        "T07"
+      ],
+      "knowledgeIds": [
+        "K100",
+        "K101",
+        "K102",
+        "K103",
+        "K104",
+        "K105",
+        "K106"
+      ],
+      "stageId": "stage5",
+      "suggestedRoom": "机房",
+      "expectedWidgetType": "seven_step_card_flow",
+      "status": "已通过内容审核",
+      "currentRound": 2,
+      "latestVerdict": "PASS",
+      "defectCounts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E18 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分]",
+        "python -X utf8 work/antigravity/ag09-swarm/courses/E18/lab/verify-e18-sandbox.py => PASS (COOP_A=100, COOP_B=200, COOP_C=0, total=300)"
+      ],
+      "reviewReportPath": "./E18-review.md",
+      "history": [
+        {
+          "round": 1,
+          "date": "2026-12-15",
+          "verdict": "REWORK",
+          "P0": 2,
+          "P1": 0,
+          "P2": 2,
+          "note": "E18-P0-01: mail.json挂载含全部参考答案的lab/01、02与counterexamples-and-recovery.md且未纳入teacherOnlyFiles；E18-P0-02: im.json IM_E18_04将每列建索引失误翻转至唐悦违背mistakeAttributionFixed且dialogue.json DLG_E18_05说话人气泡错位。"
+        },
+        {
+          "round": 2,
+          "date": "2026-12-15",
+          "verdict": "PASS",
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "note": "#116 第2轮返工全部4项(2×P0+2×P2)磁盘实核清零：lab/01、02与counterexamples归入teacherOnlyFiles，mail.json改挂纯净student/E18-运营慢查询原脚本-待排查.sql与handbook.md；IM_E18_04与DLG_E18_05说话人及mistakeAttributionFixed完全对齐；DDL约束与timeline分钟数对齐；validate-all与sandbox全绿。"
+        }
+      ]
+    },
+    "E19": {
+      "episodeId": "E19",
+      "title": "游标",
+      "storyTitle": "每一家，都要算清楚",
+      "author": "a-db-architect",
+      "submissionSeq": 124,
+      "tickets": [
+        "T07"
+      ],
+      "knowledgeIds": [
+        "K107",
+        "K108"
+      ],
+      "stageId": "stage5",
+      "suggestedRoom": "机房",
+      "expectedWidgetType": "seven_step_card_flow",
+      "status": "已通过内容审核",
+      "currentRound": 2,
+      "latestVerdict": "PASS",
+      "defectCounts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E19 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分]",
+        "Independent Python sqlite3 lab/01 (R2 pre-aggregated) => O1901(118/0, net 118), FullPool(177/0/88, net 265)"
+      ],
+      "reviewReportPath": "./E19-review.md",
+      "history": [
+        {
+          "round": 1,
+          "date": "2026-12-15",
+          "verdict": "REWORK",
+          "P0": 0,
+          "P1": 1,
+          "P2": 3,
+          "note": "E19-P1-01: im.json IM_E19_02固定sender=tang但heroVariant.tang为(陈一航私信)致预览器唐悦头像气泡说陈一航台词；P2含timeline.json L102文件名拼写对齐等3项。"
+        },
+        {
+          "round": 2,
+          "date": "2026-12-15",
+          "verdict": "PASS",
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "note": "#124 第2轮返工全部4项(1×P1+3×P2)磁盘实核清零：IM_E19_02双视角归位唐悦并新增IM_E19_02B(sender=chen)；timeline.json L102修正文件名；dialogue去旁白前缀与whitelist补handbook.md；lab/01查询A防扇出预聚合；validate-all与SQLite重跑全绿。"
+        }
+      ]
+    },
+    "E20": {
+      "episodeId": "E20",
+      "title": "T-SQL 基础、数据类型与表达式",
+      "storyTitle": "少了一分钱",
+      "author": "b-course-e21",
+      "submissionSeq": 103,
+      "tickets": [
+        "T08A"
+      ],
+      "knowledgeIds": [
+        "K109",
+        "K110",
+        "K111",
+        "K112",
+        "K113",
+        "K114",
+        "K115",
+        "K116",
+        "K117",
+        "K118"
+      ],
+      "stageId": "stage5",
+      "suggestedRoom": "机房",
+      "expectedWidgetType": "seven_step_card_flow",
+      "status": "已通过内容审核",
+      "currentRound": 1,
+      "latestVerdict": "PASS",
+      "defectCounts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 3
+      },
+      "automationChecks": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E20 --no-report --run-lesson-tests => PASS [P0=0, P1=0, 时长=90分]",
+        "Independent Python Decimal/float/links => 60/100=0 vs 0.6, 0.1+0.2!=0.3, 10/3=>3.33*3=9.99(diff 0.01), 0 broken links"
+      ],
+      "reviewReportPath": "./E20-review.md",
+      "history": [
+        {
+          "round": 1,
+          "date": "2026-12-15",
+          "verdict": "PASS",
+          "P0": 0,
+          "P1": 0,
+          "P2": 3,
+          "note": "19项26文件齐备，K109-K118/T08A精确匹配，45+45=90分、lab/01-04 T-SQL语法严谨、独立算术闭合、mail.json零泄题且heroVariant发言人严格对齐；仅3项非阻断P2润色建议。"
+        }
+      ]
+    }
+  }
+}

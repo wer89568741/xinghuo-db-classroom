@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E15",
+  "note": "全部路径采用相对当前文件目录（courses/E15/assets/）的正斜杠相对路径，严格复用仓库已核验定稿资产，零占位图、零绝对路径。",
+  "reusedAssets": [
+    {
+      "id": "AST_E15_BG_HANDOFF",
+      "kind": "scene_background",
+      "usage": "开场页1与第五幕办公场景底图",
+      "relativePath": "../../../../../../public/e24/assets/handoff.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E15_BG_OFFICE",
+      "kind": "scene_background",
+      "usage": "常驻办公室与开场页2预览背景",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E15_BRAND_SPARK",
+      "kind": "ui_icon",
+      "usage": "星火邮箱与工单栏图标",
+      "relativePath": "../../../../../../public/spark.svg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E15_PORTRAIT_ZHOU",
+      "kind": "character_portrait",
+      "usage": "周明正式剧情立绘（带来运营与县里两封需求邮件）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E15_PORTRAIT_XU",
+      "kind": "character_portrait",
+      "usage": "许岚正式剧情立绘（圈出“全部”二字与双口径验收）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E15_PORTRAIT_LU",
+      "kind": "character_portrait",
+      "usage": "陆沉正式剧情立绘（讲解三值逻辑、WHERE/HAVING 与左连接防退化）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E15_PORTRAIT_CHEN",
+      "kind": "character_portrait",
+      "usage": "陈一航正式剧情立绘（单表试跑与 NOT EXISTS 验算）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E15_PORTRAIT_TANG",
+      "kind": "character_portrait",
+      "usage": "唐悦正式剧情立绘（外连接排错与运营 150 元月报草稿伏笔）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E15_AVATAR_ZHOU",
+      "kind": "character_avatar",
+      "usage": "周明邮件与 IM 头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-zhou.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E15_AVATAR_XU",
+      "kind": "character_avatar",
+      "usage": "许岚邮件与 IM 头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-xu.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E15_AVATAR_LU",
+      "kind": "character_avatar",
+      "usage": "陆沉 IM 提示头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-lu.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E15_AVATAR_CHEN",
+      "kind": "character_avatar",
+      "usage": "陈一航 IM 头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-chen.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E15_AVATAR_TANG",
+      "kind": "character_avatar",
+      "usage": "唐悦 IM 头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-tang.jpg",
+      "sourceStatus": "existing_reused"
+    }
+  ],
+  "plannedIncrementalAssets": [],
+  "styleReference": "../../../art/ART_STYLE_BIBLE.md"
+}

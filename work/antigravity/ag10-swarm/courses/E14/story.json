@@ -1,0 +1,200 @@
+{
+  "episodeId": "E14",
+  "storyTitle": "拆散容易，拼回来呢",
+  "storylines": [
+    "career",
+    "bond"
+  ],
+  "pacingArchetype": "双人搭档举证回拼 + 七表蓝图定稿联合署名",
+  "opening": {
+    "page1": {
+      "title": "拆散容易，拼回来呢",
+      "episodeBadge": "E14 · 工单 T03 · 模式分解与七表定稿",
+      "sceneSummary": "经过上回关于“保工期还是彻底拆表”的争论，陈一航主动把自己的 O1401 测试单递给唐悦：“你负责拆，我来想办法证明一箱都没丢。”唐悦把新旧两份设计并排贴在屏幕边，指着历史成交价发问：“成交价按今天的商品价拼，昨天买橙子的人同意吗？”",
+      "hookQuestion": "一张宽表拆成七张表后，怎样从数学上证明它既不会拼出虚假记录（无损连接），又不会丢掉关键约束（保持函数依赖），还能一分不差地还原 149 元旧账？",
+      "visualRef": "../../../../../public/e24/assets/handoff.jpg",
+      "speakers": [
+        "tang",
+        "chen"
+      ],
+      "animationBeats": [
+        "双人桌面并排摊开旧版宽表蓝图与新版七表草图，旁边压着 O1401 历史纸单",
+        "唐悦红笔圈出“昨日成交价 55 元”与“今日商品现价 59 元”的 8 元落差",
+        "镜头推进至双表自然连接校验框，定格本课核心追问并切入目标页"
+      ]
+    },
+    "page2": {
+      "title": "模式分解：无损连接、保持依赖与 3NF 算法定稿七表",
+      "coreBusinessProblem": "在湘农鲜达从试运行三表/旧宽表正式升级至完整七表前，必须同时经受住无损连接判定、函数依赖保持核验以及 O1401 历史订单（149.00 元）样本回连三重考验，防止“拆散容易拼歪账”。",
+      "objectiveBullets": [
+        "运用交集定理与 Chase 表法判定无损连接（K057），复现错误拆表 2 行变 4 行的虚假元组灾难",
+        "核查分解方案是否保持全部关键函数依赖（K058），守住 (OrderID, ProductID)→UnitPrice 防止 149 元变 157 元",
+        "按 3NF 分解算法（K059）推导出规范七表架构，保存新旧版本对照并完成双人联合署名"
+      ],
+      "keyKPoints": [
+        "K057",
+        "K058",
+        "K059"
+      ],
+      "previewArtifacts": [
+        "O1401 / O1402 旧宽表与七表回连对照样本（149 元闭环）",
+        "无损连接与 3NF 分解互动工作台（decomposition_lossless_lab）",
+        "七表定稿旧新映射对照与联合署名回信模板"
+      ],
+      "readyCta": "启动回连校验，给七表正式署名"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E14_01",
+      "title": "第一幕 · 并排贴好的两份设计与 8 元价差",
+      "sceneType": "comic_portrait",
+      "location": "研发一组 A/B 双人工位",
+      "sevenStepStage": "business_problem",
+      "summary": "陈一航带着 O1401 测试单来帮唐悦验收拆表方案。两人发现：如果拆表时图省事删掉明细里的历史单价、靠今天商品表 59 元回连，昨天实付 149 元的账单会瞬间变成 157 元，同时还要严防拆表结构拼出假数据。",
+      "cast": [
+        "tang",
+        "chen"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B14_01",
+          "visual": "唐悦与陈一航立绘先后出现，桌面并排展示旧宽表和拆表方案",
+          "action": "唐悦指出 O1401 昨日买了 2 箱冰糖橙（55 元）和 1 箱猕猴桃（39 元），实付 149 元；如果回连时拿商品表今日现价 59 元顶替，总额立刻变成 157 元。",
+          "teacherStopHere": true,
+          "classQuestion": "为什么拆表后商品表明明已经存了 Price，订单明细里依然绝不能删掉 UnitPrice？"
+        },
+        {
+          "beatId": "B14_02",
+          "visual": "陈一航敲开电脑终端，切出极简 2 行样本关系准备测试自然连接",
+          "action": "陈一航提出光核对价格还不够：要是拆表拆歪了，自然连接拼回来时会不会凭空多出根本不存在的跨社记录？",
+          "teacherStopHere": false
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E14_01_PROACTIVE",
+          "label": "学生提前说出无损连接交集条件与历史价函数依赖",
+          "condition": "全班在实算前即主动指出：只有公共属性构成任一子模式超码才能无损连接，且 UnitPrice 依赖于 (OrderID, ProductID) 而非 ProductID。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆沉赞许全班直击要害，直接把有损拆分 R1(OrderID, CategoryName) 与 R2(CoopID, CategoryName) 作为测试反例交由学生用沙盒跑出 2→4 行证据自证，并直接进阶至多元 Chase 判定与 3NF 合成算法。",
+          "reconvergeTo": "ACT_E14_02"
+        },
+        {
+          "branchId": "BR_E14_01_PREDICT",
+          "label": "学生先做行数预测再验证虚假元组",
+          "condition": "部分同学以为不删列不删行就一定能原样拼回 2 行。",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "陆沉引导大家先写下行数预测，随后在离线沙盒一键执行自然连接，亲眼目睹 2 行变 4 行的虚假元组冲击。",
+          "reconvergeTo": "ACT_E14_02"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E14_02",
+      "title": "第二幕 · 2 行变 4 行：虚假元组反例与无损证明",
+      "sceneType": "split_comparison",
+      "location": "主角电脑回连验算台",
+      "sevenStepStage": "counterexample",
+      "summary": "在离线沙盒运行有损分解与无损分解对照：亲眼看见按非码属性 CategoryName 拆分后自然连接多出 2 条虚假跨社元组；随后用交集定理和 Chase 表法建立严密的无损判定标准。",
+      "cast": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B14_03",
+          "visual": "分屏左栏展示原始 2 行关系，右栏展示自然连接后的 4 行结果（2 条虚假行标示警告徽章）",
+          "action": "沙盒实算把 (O1401, COOP_A, 鲜果) 和 (O1402, COOP_B, 鲜果) 拼成了 4 行，凭空造出 O1401 买了 COOP_B、O1402 买了 COOP_A 两笔假关联。",
+          "teacherStopHere": true,
+          "classQuestion": "只靠 O1401 这笔样例拼对了，能证明所有未来订单都拼得对吗？还需要哪条基于函数依赖的判定定理？"
+        },
+        {
+          "beatId": "B14_04",
+          "visual": "工作台切换至 Chase 推演矩阵与交集判定卡片",
+          "action": "陆沉带两人核验二元交集定理（R1 ∩ R2 → R1 - R2 或 R2 - R1）及多元 Chase 表格推演，证明只有当交集充当连接锚点超码时，才能对所有合法数据实例保证无损。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E14_03",
+      "title": "第三幕 · 保持依赖检验与 3NF 算法推导七表",
+      "sceneType": "virtual_pc",
+      "location": "机房个人实验工作台",
+      "sevenStepStage": "operation",
+      "summary": "用 ShipRule 反例辨明“无损不等于保依赖”，随后完整执行 3NF 合成算法三步法，在机房实算验证完整七表对 O1401（149.00 元）与 O1402（88.00 元）的无损回连和结算日志一致闭合。",
+      "cast": [
+        "lu",
+        "tang",
+        "chen"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B14_05",
+          "visual": "3NF 分解算法三步进度条：最小依赖集 → 按左部归并 → 候补候选码表",
+          "action": "学生独立对照原始宽表 6 组核心函数依赖，逐一映射至 Cooperative、Category、Product、Customer、Orders、OrderItem 六张基础业务表，并汇入按社对账所需的 SettlementLog 组成完整七表。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "B14_06",
+          "visual": "离线沙盒回连结果窗：O1401 2 行明细合计 149.00 元 = SettlementLog(110+39)，O1402 1 行 88.00 元",
+          "action": "实算验证七表自然连接精确还原原始宽表全部 3 条明细行，0 条虚假元组、0 箱遗漏、历史金额 149.00 元与分社结算日志逐分吻合。",
+          "teacherStopHere": true,
+          "classQuestion": "把宽表拆成七张表并核验无损后，如果合作社 COOP_A 再次更换联系电话，现在只需修改几张表的几行记录？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E14_03_PROACTIVE_3NF",
+          "label": "学生主动补全候选码子表 OrderItem 并完成依赖保持闭环",
+          "condition": "学生在 3NF 算法实操中完整保留 (OrderID, ProductID)→Quantity, UnitPrice 且验证六组依赖全部单表可检。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆沉肯定该组已一次性通过 3NF 既无损又保依赖双重检验，直接授权进入七表版本定稿与旧新对照归档环节。",
+          "reconvergeTo": "ACT_E14_04"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E14_04",
+      "title": "第四幕 · 首次共同署名与老周转来的月报附件",
+      "sceneType": "office_chibi",
+      "location": "研发一组办公区（A/B 桌与入口来访位）",
+      "sevenStepStage": "business_explanation",
+      "summary": "陈一航和唐悦并肩在《湘农鲜达七表定稿与旧新对照说明》下方第一次共同署名；刚收好文档，老周便转来县里要的合作社月报邮件，附件正是三家签约合作社原始名单，自然引出第三幕 E15。",
+      "cast": [
+        "chen",
+        "tang",
+        "zhou"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B14_07",
+          "visual": "A/B 桌交接视图，七表定稿文档落款处并排写下“唐悦 / 陈一航”，下方附旧版三表与宽表映射对照表",
+          "action": "两人保存新旧版本对照记录，并在边界说明里如实注明：多批发货仍保持为七表之外的扩展记录，不新增第八张核心表；SQL Server 机房建表与约束实测留待机房环境补验。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "B14_08",
+          "visual": "周明出现在右下入口，群聊弹出县里月报邮件与三家签约社名单附件",
+          "action": "老周兴奋地发来消息：“七表定稿太及时了！正好运营和县里都要本月合作社销售数据，我把三家签约名单一并转过来了，你们帮我出一个平均数同时回两封信吧！”——埋下 E15 双口径分母争议伏笔。",
+          "teacherStopHere": false
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "以陈一航视角推进：承接上回把测试单交给唐悦的约定，负责用反例样本和自然连接回拼检验“一箱都没丢”，最终与唐悦首次在同一份七表设计下并排署名。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "以唐悦视角推进：主导把两份草图并排核验、守住历史成交价与 3NF 依赖保持，接住陈一航的测试单举证，最终与陈一航首次在同一份七表设计下并排署名。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

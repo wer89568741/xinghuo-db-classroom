@@ -1,0 +1,137 @@
+{
+  "episodeId": "E23",
+  "schemaVersion": "1.0.0",
+  "description": "E23《事务与并发控制（最后一箱冰糖橙）》标准化资产清单。全部 livePath 均为已核验存在的相对路径，严禁绝对路径与占位图。",
+  "reusedAssets": [
+    {
+      "assetId": "AST_E23_OFFICE_BG",
+      "kind": "background",
+      "usage": "白色微缩常驻办公室主背景（E23 全员在岗，陆工坐镇后排左侧）",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E23_PORTRAIT_XU",
+      "kind": "portrait",
+      "usage": "许岚立绘：暂停入口决策与蓝文件夹复核",
+      "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E23_PORTRAIT_LU",
+      "kind": "portrait",
+      "usage": "陆沉立绘：E23 在岗拧开保温杯盖协查与交班收尾",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E23_PORTRAIT_SU",
+      "kind": "portrait",
+      "usage": "苏瑾立绘：三证复测把关与隔离级别/死锁验收",
+      "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E23_PORTRAIT_ZHOU",
+      "kind": "portrait",
+      "usage": "周明立绘：播报 COOP_C 首单 O23001 与客户跟进说明",
+      "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E23_PORTRAIT_CHEN",
+      "kind": "portrait",
+      "usage": "陈一航立绘：双主角视角与双会话复现分工",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E23_PORTRAIT_TANG",
+      "kind": "portrait",
+      "usage": "唐悦立绘：双主角视角与三证对账分工",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E23_AVATARS",
+      "kind": "avatar_set",
+      "usage": "星火 IM 与邮箱头像（许岚/陆沉/苏瑾/周明/陈一航/唐悦）",
+      "relativePaths": [
+        "../../../../../../public/e24/assets/avatar-xu.jpg",
+        "../../../../../../public/e24/assets/avatar-lu.jpg",
+        "../../../../../../public/e24/assets/avatar-su.jpg",
+        "../../../../../../public/e24/assets/avatar-zhou.jpg",
+        "../../../../../../public/e24/assets/avatar-chen.jpg",
+        "../../../../../../public/e24/assets/avatar-tang.jpg"
+      ],
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E23_HANDOFF_SCENE",
+      "kind": "keyframe",
+      "usage": "交班手册特写参考底图（衔接陆工夹入第一天纸单与 E24）",
+      "relativePath": "../../../../../../public/e24/assets/handoff.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E23_STANDALONE_COURSEWARE_REF",
+      "kind": "courseware_reference",
+      "usage": "已有离线单文件互动课件只读备份（本课交互模型已升级标准化写入 interactions.json，严禁修改原文件）",
+      "relativePath": "../../../../../../work/courseware/事务并发与隔离级别.html",
+      "status": "reused_readonly_reference"
+    }
+  ],
+  "localCourseFiles": [
+    {
+      "assetId": "LAB_E23_INIT",
+      "kind": "sql_script",
+      "relativePath": "../lab/01-初始化七表并发起点.sql",
+      "verificationLabel": "静态语法核对"
+    },
+    {
+      "assetId": "LAB_E23_REPRO",
+      "kind": "sql_script",
+      "relativePath": "../lab/02-双会话丢失修改复现.sql",
+      "verificationLabel": "静态语法核对"
+    },
+    {
+      "assetId": "LAB_E23_FIX",
+      "kind": "sql_script",
+      "relativePath": "../lab/03-条件扣减与事务修复.sql",
+      "verificationLabel": "静态语法核对"
+    },
+    {
+      "assetId": "LAB_E23_ISOLATION",
+      "kind": "sql_script",
+      "relativePath": "../lab/04-隔离级别对照演练.sql",
+      "verificationLabel": "静态语法核对"
+    },
+    {
+      "assetId": "LAB_E23_DEADLOCK",
+      "kind": "sql_script",
+      "relativePath": "../lab/05-死锁双会话复现与修复.sql",
+      "verificationLabel": "静态语法核对"
+    },
+    {
+      "assetId": "LAB_E23_MATH",
+      "kind": "offline_verifier",
+      "relativePath": "../lab/verify-e23-math.mjs",
+      "verificationLabel": "沙盒实算"
+    }
+  ],
+  "plannedArtEnhancements": [
+    {
+      "artCode": "ART_PLAN_E23_LIVE_LAST_BOX",
+      "title": "助农直播夜倒计时“最后一箱”高并发大屏现代都市国漫关键帧",
+      "targetSpecs": "1920x1080 现代都市国漫风，体现 C 社首单绿标与 P1 最后 1 箱双通知告警对比",
+      "fallbackAssetId": "AST_E23_OFFICE_BG",
+      "registrationDoc": "../../../art/generated/README.md",
+      "status": "planned_pending_image_generator"
+    }
+  ],
+  "voicePolicy": {
+    "provider": "aliyun_bailian_tts_only",
+    "localTtsForbidden": true,
+    "offlineBehavior": "仅字幕 + 预写固定台词文本，不发起任何云端合成请求"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "episodeId": "E16",
+  "events": [
+    {
+      "eventId": "EVT_E16_PERFECT_REPORT_PAUSE",
+      "title": "月报发送前急刹与单表统计范围自证",
+      "storyline": "value",
+      "firstAppearsIn": "E16",
+      "prerequisiteEvents": ["EVT_E15_TWO_REPORTS_ONE_NUMBER"],
+      "triggerCondition": "学生完成 2026-10 已支付单表分组（COOP_A=100、COOP_B=200，合计 300 元），对照三社签约名单停下发送并写明单表查询无法独立列全零成交签约社。",
+      "involvedRoles": ["tang", "chen", "xu", "zhou"],
+      "businessImpact": "阻止了一份看似逐笔准确却遗漏零成交签约社（COOP_C）的单表月报草稿被直接误发给县助农办，同时清晰区分单表已成交明细核对与多表全口径统计的职责边界。",
+      "knowledgeIds": ["K174"],
+      "followUpEpisodes": ["E17"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "E16 在发送 10 月单表月报前核准了 4 笔已支付明细（300 元）与 3 笔异常单，对照三社名单确认单查 Orders 表仅覆盖已成交 2 社，保留 COOP_C 待 E17 联表核查。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当教师跳过 E15 直接进入 E16 时触发",
+        "injectedContext": "直接提供 2026-10 规范化练习库样本（6 款商品、8 笔订单）、唐悦单表月报草稿与三社签约只读名单，无需前置班级经历即可完整开展实验四。",
+        "suppressJokesOrCallbacks": [
+          "不引用未经历的 E07 咖啡赌约玩笑（保留至 E17 且仅对经历过 E07 的班级开放）",
+          "不假设本班在 E15 已手写过多表连接语句"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E16_NULL_AND_HAVING_PROOF",
+      "title": "单表三大暗礁实测与 WHERE/HAVING 厘清",
+      "storyline": "growth",
+      "firstAppearsIn": "E16",
+      "prerequisiteEvents": [],
+      "triggerCondition": "学生独立实测并记录 Origin = NULL vs IS NULL、COUNT(*) vs COUNT(col) 及 WHERE OrderAmount >= 100 vs HAVING SUM(OrderAmount) >= 100 的正反例差异。",
+      "involvedRoles": ["su", "lu", "chen", "tang"],
+      "businessImpact": "形成可复用的单表查询自检清单写入值班手册，防止后续运营统计中因空值计数偏差、跨月日期遗漏或 WHERE/HAVING 混用导致报表失真。",
+      "knowledgeIds": ["K174"],
+      "followUpEpisodes": ["E17", "E18"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "E16 已实测确认 NULL 判空、COUNT 列计数差异与 WHERE/HAVING 执行顺序，并在值班手册补充单表月报发送前四项自检。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "支持零前置独立运行",
+        "injectedContext": "自动载入独立练习库 XiangNong_Stage5_E16Lab，直接对比正反例查询输出。",
+        "suppressJokesOrCallbacks": [
+          "不引用前序 E12 一元购失误归属（除非班级存档已确认经历过 E12）"
+        ]
+      }
+    }
+  ]
+}

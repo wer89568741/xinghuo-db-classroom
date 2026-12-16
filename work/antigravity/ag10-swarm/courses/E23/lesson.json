@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E23",
+  "lessonNo": 23,
+  "week": 15,
+  "title": "事务与并发控制",
+  "storyTitle": "最后一箱冰糖橙",
+  "subtitle": "直播只剩一箱，能接几单？四条主线正式汇合",
+  "tickets": [
+    "T09"
+  ],
+  "stageId": "stage5",
+  "act": 4,
+  "room": "机房",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "chapter": "8.3",
+  "sections": [
+    "6.7"
+  ],
+  "knowledgePoints": [
+    "K139",
+    "K140",
+    "K141",
+    "K142",
+    "K143"
+  ],
+  "reviewKnowledgePoints": [
+    "K130",
+    "K135",
+    "K160"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E17",
+      "E22"
+    ],
+    "knowledge": [
+      "K130",
+      "K135",
+      "K160"
+    ],
+    "skipEntryNotice": "跳过前置课次直接进入 E23 时，系统自动注入七表直播前夜统一并发起点：包含 4 笔起始订单（含山南合作社 COOP_C 2026-12 直播期首笔有效订单 O23001 及 O23011/O23012/O23013）与 P1=5 箱、P2=5 箱库存；在最后一箱超卖对照中于独立副本调至 P1=1 箱，隔离级别演练重置后同样恢复为 4 笔订单与 5 箱库存（不设强制失误门槛，彩排发现超卖可提前解决）。"
+  },
+  "studentPackageWhitelist": [
+    "student-handbook.md",
+    "student/E23-学生任务书.md",
+    "student/E23-双会话并发实验记录单.md",
+    "student/E23-恢复建议与复盘汇报模板.md",
+    "lab/01-初始化七表并发起点.sql",
+    "lab/02-双会话丢失修改复现.sql",
+    "lab/04-隔离级别对照演练.sql",
+    "lab/verify-e23-math.mjs"
+  ],
+  "teacherOnlyFiles": [
+    "handbook.md",
+    "teaching-plan.md",
+    "teacher-runbook.md",
+    "teacher-guide.md",
+    "acceptance.json",
+    "HANDOFF.md",
+    "lab/03-条件扣减与事务修复.sql",
+    "lab/05-死锁双会话复现与修复.sql"
+  ],
+  "roles": [
+    "xu",
+    "lu",
+    "su",
+    "zhou",
+    "chen",
+    "tang",
+    "coop_c_rep",
+    "system"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "高并发应急止损与双分支压测验证型",
+  "storylinesConverged": [
+    "career",
+    "growth",
+    "bond",
+    "value"
+  ],
+  "luStatusInEpisode": "on_duty_assisting",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_Stage5_E23Lab",
+    "schemaStage": "stage5",
+    "verificationLabels": [
+      "静态语法核对",
+      "沙盒实算",
+      "教学模拟",
+      "尚待机房验证"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false,
+    "labNotice": "本课涉及双会话真并发、锁等待、SQL Server 四种事务隔离级别与 1205 死锁检测；预览器提供离线教学模拟与算术校验，真实双会话并发与 1205 报错须在机房 SQL Server 与 SSMS 独立练习库中实测，严禁冒充 SQL Server 正式实测。"
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "湘农鲜达七表体系与下单存储过程已通过常规 100 箱库存单线程及宽松并发校验；2026-12 助农直播期山南合作社（COOP_C）刚迎来首笔有效订单 O23001，随后桥头合作社 P1 黔阳冰糖橙进入仅剩 1 箱的并发抢购边界检验。",
+    "injectedArtifacts": [
+      "七表直播期合成起点脚本（./lab/01-初始化七表并发起点.sql）",
+      "COOP_C 首笔有效订单 O23001 确认单（与 E17 2026-10 月报零成交分属不同会计期间）",
+      "P1 最后一箱双会话并发对照推演场景（interactions.json）"
+    ],
+    "defaultPriorState": {
+      "coopCFirstPaidOrderId": "O23001",
+      "coopCFirstPaidPeriod": "2026-12",
+      "initialOrdersCount": 4,
+      "initialOrderIds": ["O23001", "O23011", "O23012", "O23013"],
+      "p1UnifiedInitialStock": 5,
+      "p1LastBoxScenarioStock": 1,
+      "p2DeadlockInitialStock": 5,
+      "isolationResetOrdersCount": 4,
+      "isolationResetP1Stock": 5,
+      "luOnDuty": true,
+      "e22ProactiveCatch": false
+    }
+  }
+}

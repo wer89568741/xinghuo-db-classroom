@@ -1,0 +1,313 @@
+{
+  "episodeId": "E22",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E22_01",
+      "actId": "ACT_E22_01",
+      "speaker": "su",
+      "emotion": "sharp",
+      "text": "（摘下一边耳机，敲了敲桌面）刚跑完第一笔测试单，买 2 箱 P1、3 箱 P2。初始库存 40 和 60，结果回查变成了 36 和 54——你们俩谁给库存开了双倍暴击？",
+      "spokenText": "刚跑完第一笔测试单，买两箱皮一、三箱皮二。初始库存四十和六十，结果回查变成了三十六和五十四。你们俩谁给库存开了双倍暴击？",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E22_02",
+      "actId": "ACT_E22_01",
+      "speaker": "chen",
+      "emotion": "surprised",
+      "text": "不对呀，我在下单存储过程里明明只减了一次 Quantity！难道表上还有别的东西在自动跑？",
+      "spokenText": "不对呀，我在下单存储过程里明明只减了一次购买数量！难道表上还有别的东西在自动跑？",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "我赶紧核对自己的存储过程：里面清清楚楚只写了一次扣减，问题一定出在隐式触发的环节！",
+        "tang": "一航盯着自己的过程代码直挠头：“我这边只扣了一次呀，怎么凭空又少了一份？”"
+      }
+    },
+    {
+      "id": "DLG_E22_03",
+      "actId": "ACT_E22_01",
+      "speaker": "tang",
+      "emotion": "analytical",
+      "text": "找到了——OrderItem 表上挂了个 AFTER INSERT 触发器，也在“热心帮忙”扣库存！过程扣一次、触发器再扣一次，可不就是 40 变 36、60 变 54 嘛。",
+      "spokenText": "找到了，订单明细表上挂了个插入后触发器，也在热心帮忙扣库存！过程扣一次、触发器再扣一次，可不就是四十变三十六、六十变五十四嘛。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "唐悦在旁边很快翻出了表上的触发器定义：“抓到现行了，过程和触发器都在扣库存。”",
+        "tang": "我顺着表结构往下一翻，果然在 OrderItem 下揪出了那个重复扣库存的 AFTER INSERT 触发器。"
+      }
+    },
+    {
+      "id": "DLG_E22_04",
+      "actId": "ACT_E22_01",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "（放下保温杯，指了指两段代码）好心办坏事在数据库里最常见。规矩先立好：核心下单扣库存只归存储过程一处管，触发器只干结算审计流水，谁也别越界。",
+      "spokenText": "好心办坏事在数据库里最常见。规矩先立好：核心下单扣库存只归存储过程一处管，触发器只干结算审计流水，谁也别越界。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E22_05",
+      "actId": "ACT_E22_02",
+      "speaker": "lu",
+      "emotion": "guiding",
+      "text": "写下单存储过程别忘了给调用方留出口：用 OUTPUT 参数把执行结果码和订单总额传出来。记住，定义过程要写 OUTPUT，EXEC 调用那一行也必须写 OUTPUT。",
+      "spokenText": "写下单存储过程别忘了给调用方留出口：用输出参数把执行结果码和订单总额传出来。记住，定义过程要写输出关键字，调用那一行也必须写输出关键字。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E22_06",
+      "actId": "ACT_E22_03",
+      "speaker": "su",
+      "emotion": "playful_challenge",
+      "text": "单行订单修对了，别急着开香槟。来接我第二发测试：订单 O2201 用一条 INSERT 语句同时插 P1 两箱和 P2 三箱。你们猜，写标量变量的触发器会漏掉谁？",
+      "spokenText": "单行订单修对了，别急着开香槟。来接我第二发测试：订单欧二二零一用一条插入语句同时插皮一两箱和皮二三箱。你们猜，写标量变量的触发器会漏掉谁？",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E22_07",
+      "actId": "ACT_E22_03",
+      "speaker": "lu",
+      "emotion": "serious",
+      "text": "这一坑必须记牢：SQL Server 的 DML 触发器是语句级触发，不是每插一行跑一次。一条语句插两行明细，inserted 表里就有两行；拿单个变量去接，肯定丢数据。必须用 JOIN 加 GROUP BY 按集合处理。",
+      "spokenText": "这一坑必须记牢：SQL Server 的数据操作触发器是语句级触发，不是每插一行跑一次。一条语句插两行明细，逻辑表里就有两行；拿单个变量去接，肯定丢数据。必须用连接加分组按集合处理。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E22_08",
+      "actId": "ACT_E22_03",
+      "speaker": "tang",
+      "emotion": "relieved",
+      "text": "改完集合聚合后三本账全平了：P1 剩 38 箱、P2 剩 57 箱；结算日志里桥头社 118 元、青溪社 117 元，加起来正好 235 元，一分不多一分不少。",
+      "spokenText": "改完集合聚合后三本账全平了：皮一剩三十八箱、皮二剩五十七箱；结算日志里桥头社一百一十八元、青溪社一百一十七元，加起来正好二百三十五元，一分不多一分不少。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E22_09",
+      "actId": "ACT_E22_04",
+      "speaker": "xu",
+      "emotion": "calm_professional",
+      "text": "直播前核心表结构今天起正式封板。除了业务触发器，再给练习库挂一道数据库级 DDL 触发器——防手滑删表，也顺便记清演练完怎么用 ON DATABASE 卸载。",
+      "spokenText": "直播前核心表结构今天起正式封板。除了业务触发器，再给练习库挂一道数据库级结构定义触发器，防手滑删表，也顺便记清演练完怎么卸载。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E22_10",
+      "actId": "ACT_E22_05",
+      "speaker": "su",
+      "emotion": "focused",
+      "text": "好了，最后看一眼这两个并排窗口：两人同时各下一单，全都绿灯通过。签字前，先抬头念一遍测试单右上角写的字——“起始库存 100 箱”。",
+      "spokenText": "好了，最后看一眼这两个并排窗口：两人同时各下一单，全都绿灯通过。签字前，先抬头念一遍测试单右上角写的字：起始库存一百箱。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E22_11",
+      "actId": "ACT_E22_05",
+      "speaker": "chen",
+      "emotion": "thoughtful",
+      "text": "等一下……起始有 100 箱的时候，两个人同时各买 1 箱当然都能成功。那要是直播抢到最后只剩 1 箱呢？这份测试单可还没验证过那个条件！",
+      "spokenText": "等一下，起始有一百箱的时候，两个人同时各买一箱当然都能成功。那要是直播抢到最后只剩一箱呢？这份测试单可还没验证过那个条件！",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "我盯着右上角“起始库存 100 箱”忽然回过神：100 箱不冲突，不代表只剩 1 箱时也不会卖超！",
+        "tang": "一航指着右上角“起始库存 100 箱”提醒我：咱俩这次只证明了库存充足没问题，极低库存并发得单独列进未测边界。"
+      }
+    },
+    {
+      "id": "DLG_E22_12",
+      "actId": "ACT_E22_05",
+      "speaker": "xu",
+      "emotion": "approving",
+      "text": "能把“已测路径”和“未测并发条件”分栏写进交接单，这才像研发一组的正式交付。要是你们现在就决定提前把 1 箱边界记入彩排拦截项，下节课我们就直接在彩排副本里先把它按死。",
+      "spokenText": "能把已测路径和未测并发条件分栏写进交接单，这才像研发一组的正式交付。要是你们现在就决定提前把一箱边界记入彩排拦截项，下节课我们就直接在彩排副本里先把它按死。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": false
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E22_LU_DOUBLE_DEDUCT",
+      "label": "请陆工点拨：双扣库存与单一职责",
+      "targetRole": "lu",
+      "promptTemplate": "学生看到 P1=40 变成 36、P2=60 变成 54 但找不到原因。请以陆工带教口吻引导学生同时检查存储过程与表上挂载的触发器，不直接给完整答案代码。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "购买 2 箱扣了 4 箱，说明存在两处独立扣减逻辑",
+      "offlineFallbackText": "存储过程里只减了一次，库存却掉了两倍。除了你显式 EXEC 的过程，想想写入 OrderItem 表的时候，还有什么对象会自动悄悄执行？"
+    },
+    {
+      "triggerId": "TRG_E22_LU_OUTPUT_PARAM",
+      "label": "请陆工提示：OUTPUT 参数双向写法",
+      "targetRole": "lu",
+      "promptTemplate": "学生调用带 OUTPUT 参数的存储过程后发现外部变量依然为 NULL。请以陆工口吻提示检查 EXEC 语句是否遗漏 OUTPUT 关键字。",
+      "allowedHintLevels": [
+        1,
+        2
+      ],
+      "expectedEvidenceRef": "EXEC dbo.usp_PlaceOrder ..., @ResultCode = @Code OUTPUT;",
+      "offlineFallbackText": "过程定义里你写了 OUTPUT，回过头看看你那句 EXEC 调用——传进去的接收变量后面，是不是也得把 OUTPUT 四个字补齐？"
+    },
+    {
+      "triggerId": "TRG_E22_SU_MULTIROW",
+      "label": "请苏瑾挑刺：多行订单 O2201 与 inserted 集合",
+      "targetRole": "su",
+      "promptTemplate": "学生用单行订单测完就宣称触发器通过，或者触发器仍写 SELECT @pid = ProductID FROM inserted。请以苏瑾口吻抛出 O2201 两行批量插入反例追问。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "O2201 同时含 P1×2@59 与 P2×3@39，inserted 有 2 行，标量赋值会漏处理一行",
+      "offlineFallbackText": "单行订单当然好过。我现在一条 INSERT 塞进去 P1 两箱和 P2 三箱，SQL Server 触发器只跑一次——你那两个标量变量装得下两件商品吗？去看看 SettlementLog 少了哪家社。"
+    },
+    {
+      "triggerId": "TRG_E22_XU_BOUNDARY",
+      "label": "请许岚评审：100 箱测试单能证明什么",
+      "targetRole": "xu",
+      "promptTemplate": "学生看到 100 箱双窗口下单都成功，准备签“全部通过”。请以许岚主管口吻追问测试单右上角的“起始库存 100 箱”，引导分栏写出未测并发边界。",
+      "allowedHintLevels": [
+        1,
+        2
+      ],
+      "expectedEvidenceRef": "100 箱库存下双单余 98 箱，无法暴露库存为 1 箱时的并发竞争",
+      "offlineFallbackText": "测试单右上角明明白白写着“起始库存 100 箱”。100 箱减 2 还剩 98，我问你呀——如果明天直播抢到只剩最后 1 箱，这份测试单能替你担保吗？"
+    },
+    {
+      "triggerId": "TRG_E22_LU_DIALECT_DIFF",
+      "label": "请陆工澄清：SQL Server 与 SQLite 触发器差异",
+      "targetRole": "lu",
+      "promptTemplate": "学生疑惑为什么本地 SQLite 沙盒测试触发器时用的是 NEW/OLD 且逐行触发。请以陆工口吻强调 SQL Server 语句级 inserted/deleted 与 SQLite 行级差异。",
+      "allowedHintLevels": [
+        1,
+        2
+      ],
+      "expectedEvidenceRef": "SQL Server 为语句级 inserted/deleted；SQLite 为 FOR EACH ROW 的 NEW/OLD",
+      "offlineFallbackText": "千万别把两个引擎混为一谈：SQLite 触发器是逐行触发、拿 NEW 接单行；SQL Server 触发器是一条语句触发一次、整个 inserted 是张多行表。SQLite 能跑通，绝不等于 SQL Server 没漏行。"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "负责验收下单存储过程与触发器封装，先后构造双扣库存、O2201 多行插入、100 箱测试单三关测试",
+        "了解 SQL Server 语句级 inserted/deleted 集合语义与标量赋值漏洞"
+      ],
+      "doesNotKnowYet": [
+        "尚不知道下节课 E23 直播夜是否真的会在正式线上发生最后一箱超卖事故（严禁提前剧透 E23 结果）",
+        "尚不知道 E24 陆工休假后的交接细节"
+      ],
+      "allowedFocus": "构造多行与边界反例、核对三方对账数字（38/57 与 118+117=235）、把关测试覆盖声明",
+      "forbiddenActions": [
+        "严禁提前剧透 E23 直播夜具体事故剧情",
+        "严禁把 SQLite 行级触发器结果冒充 SQL Server 正式实测",
+        "严禁在未核对多行订单与结算日志前签通过"
+      ],
+      "hintLadder": [
+        "先看三本账：P1/P2 库存差额、OrderItem 明细额、SettlementLog 汇总额三边对得上吗？",
+        "关键词提示：SQL Server 的 inserted 是一张可能有多行的逻辑表，不要用标量变量接。",
+        "局部线索：在触发器里用 FROM inserted i JOIN dbo.Product p ON p.ProductID = i.ProductID GROUP BY i.OrderID, p.CoopID。"
+      ]
+    },
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "熟悉存储过程（INPUT/OUTPUT、CREATE OR ALTER/DROP）、DML 触发器（inserted/deleted）、DDL 触发器（ON DATABASE、EVENTDATA）",
+        "本课在岗带教，已把休假单夹在手册里准备直播结束后休假"
+      ],
+      "doesNotKnowYet": [
+        "尚不知道 E23 直播夜的突发并发抢购细节与 E24 休假电话"
+      ],
+      "allowedFocus": "职责划界、参数与集合语法指导、SQL Server 与 SQLite 方言差异提醒",
+      "forbiddenActions": [
+        "严禁替学生运行 SQL 或直接贴出整套完整参考代码",
+        "严禁在 E22 提前进入休假状态"
+      ],
+      "hintLadder": [
+        "先查清单：整个库里一共有几处地方写了 UPDATE dbo.Product SET Stock = ...？",
+        "关键词提示：单一职责——扣库存留给存储过程，结算审计留给集合触发器；OUTPUT 需在定义与 EXEC 两处声明。",
+        "局部线索：删除触发器里的 UPDATE dbo.Product，只保留对 inserted 分组写入 dbo.SettlementLog 的语句。"
+      ]
+    },
+    {
+      "roleId": "xu",
+      "knowsInThisEpisode": [
+        "要求直播前核心表结构封板（部署 DDL 触发器防护）并审阅测试覆盖边界声明",
+        "若学生在 E22 提前指出 1 箱并发隐患，会在蓝文件夹登记彩排拦截项供 E23 承接"
+      ],
+      "doesNotKnowYet": [
+        "尚不知道 E23 直播夜最终是否发生线上超卖及 C 社首单何时到账"
+      ],
+      "allowedFocus": "封板风控意识、区分已测路径与未测边界、为提前发现风险的班级登记彩排拦截",
+      "forbiddenActions": [
+        "严禁替教师打分或压制学生提前提出 1 箱并发质疑",
+        "严禁变成照本宣科讲语法的理论老师"
+      ],
+      "hintLadder": [
+        "这份测试单全绿了，那右上角“起始库存 100 箱”意味着我们还没测过哪类场景？",
+        "关键词提示：把“已验证路径”与“未验证边界”分栏写清楚。",
+        "局部线索：如果怀疑低库存高并发会超卖，直接写进移交清单，下节课我们直接在彩排副本先验它。"
+      ]
+    },
+    {
+      "roleId": "chen",
+      "knowsInThisEpisode": [
+        "参与排查双扣缺陷与重构 usp_PlaceOrder，选唐悦时作邻座"
+      ],
+      "doesNotKnowYet": [
+        "尚不知道 E23 直播夜具体订单号与 E24 结局"
+      ],
+      "allowedFocus": "提醒检查过程调用 OUTPUT 参数、提醒核对测试单起始库存条件",
+      "forbiddenActions": [
+        "严禁代学生执行修改或替学生写完脚本"
+      ],
+      "hintLadder": [
+        "先核对一下 EXEC 调过程之后，输出参数变量有没有真的拿到值。",
+        "关键词提示：分别跑一次单行订单和一次 O2201 两行订单再对照库存。",
+        "局部线索：看看测试单右上角那个 100 箱，只剩 1 箱时咱们还没测呢。"
+      ]
+    },
+    {
+      "roleId": "tang",
+      "knowsInThisEpisode": [
+        "负责查出触发器重复扣库存并核对 O2201 三方分社对账，选陈一航时作邻座"
+      ],
+      "doesNotKnowYet": [
+        "尚不知道 E23 直播夜具体事件与 E24 秘密周报交换结果"
+      ],
+      "allowedFocus": "核对 40/60→38/57 与 118+117=235 三方账目、提醒记录验证口径",
+      "forbiddenActions": [
+        "严禁在学生预测前抢答多行插入的漏行结果"
+      ],
+      "hintLadder": [
+        "买 2 箱 P1、3 箱 P2，总价 2×59 + 3×39 应该等于 235 元，核对一下 SettlementLog 合计对不对。",
+        "关键词提示：检查 COOP_A 和 COOP_B 是不是各生成了一条结算日志。",
+        "局部线索：别忘了在记录单里标清哪些是离线算术核对、哪些待机房 SQL Server 实测。"
+      ]
+    }
+  ]
+}

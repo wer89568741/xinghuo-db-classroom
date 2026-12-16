@@ -1,0 +1,12 @@
+{
+  "title": "湘农鲜达 · 2026 年 10 月签约合作社只读对照清单",
+  "source": "E05 签约名单与规范化七表 Cooperative 基线（只读核对附件）",
+  "reportMonth": "2026-10",
+  "signedCount": 3,
+  "cooperatives": [
+    { "CoopID": "COOP_A", "CoopName": "桥头合作社", "County": "黔阳县", "Status": "已签约" },
+    { "CoopID": "COOP_B", "CoopName": "青溪合作社", "County": "麻阳县", "Status": "已签约" },
+    { "CoopID": "COOP_C", "CoopName": "山南合作社", "County": "通道县", "Status": "已签约" }
+  ],
+  "usageNote": "供实验四发送单表月报草稿前核对合作社覆盖范围：若单查 Orders 已支付记录仅返回 2 家，必须如实注明未出现签约社并留至 E17 多表联查。"
+}

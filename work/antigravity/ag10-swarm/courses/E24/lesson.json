@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E24",
+  "lessonNo": 24,
+  "week": 16,
+  "title": "数据库维护与安全管理",
+  "storyTitle": "陆工今天休假",
+  "subtitle": "备份还原、时间点恢复、最小权限核验与学期项目独立交接（四表手册版 XiangNong_Lab）",
+  "tickets": ["T10"],
+  "stageId": "stage6",
+  "act": 5,
+  "room": "机房",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K163", "K164", "K165", "K166", "K167", "K168", "K169", "K170",
+    "K144", "K145", "K146", "K147", "K148", "K149", "K150", "K151",
+    "K152", "K153", "K154", "K155", "K156"
+  ],
+  "prerequisites": {
+    "episodes": ["E01", "E10", "E14", "E23"],
+    "knowledge": ["K071", "K074", "K101", "K139", "K140"],
+    "skipEntryNotice": "直接跳入第24课时，自动加载入职首日两张纸单存档与四表 XiangNong_Lab 标准起点，不引用未上过课次的本班偶发失误，仅保留工单10独立值班与交接主线。"
+  },
+  "roles": ["xu", "su", "lu", "chen", "tang", "zhou", "kefu"],
+  "luStatusInEpisode": "on_vacation_ending_phone_only",
+  "luVacationConstraint": "陆工休假，开场两页及第 1–8 幕办公室场景严禁出现陆工本人、头像、立绘或对白（仅以空工位、保温杯与交接便签叙事）；陆工仅在第 9 幕交接完成后通过底部通话栏语音/字幕出现。",
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "独立接班与四线总收官型",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_Lab",
+    "schemaStage": "stage6",
+    "schemaEditionNote": "严格遵循教师确认的四表操作手册版本（Product、Customer、Orders、OrderItem），与前序 E14–E23 七表版本的关系与差异在 handbook.md 与 lab/ag06-script-map.md 明确衔接，绝不擅自改回七表。",
+    "timeBoundaryGuard": "与 AG06 后端 1.5 秒时间边界保护逻辑完全一致：05 脚本提交后 WAITFOR DELAY '00:00:02' 再返回本机恢复时间；执行 06 误改价前若服务器当前秒 <= 05 记录时间则自动等待 1.5 秒（桌面 SSMS 亦须在抄完时间后停顿至少 1.5–2 秒再听发令执行 06），确保 STOPAT 严格落在 O24052 提交之后、06 改价之前。",
+    "verificationLabels": ["静态语法核对", "教学模拟", "尚待机房验证"],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "studentPackageWhitelist": [
+    "student-handbook.md",
+    "student/任务书.md",
+    "student/四库对比与恢复实操记录单.md",
+    "student/值班交接回信模板.md",
+    "lab/four-table-reference.json",
+    "lab/ag06-script-map.md",
+    "lab/counterexamples-and-recovery.md"
+  ],
+  "teacherOnlyFiles": [
+    "handbook.md",
+    "teaching-plan.md",
+    "teacher-runbook.md",
+    "teacher-guide.md",
+    "acceptance.json",
+    "HANDOFF.md",
+    "08-教师权限管理演示.sql",
+    "99-教师专用清理.sql"
+  ],
+  "ag06Integration": {
+    "status": "已有AG06正式虚拟电脑课件与两页独立开场，AG10本课包仅做只读对齐、10项操作细节补齐、接口适配说明与独立复核，严禁修改AG06原始正式课包或 public/e24/",
+    "formalAppEntry": "../../../../../public/e24/index.html",
+    "formalCourseManifest": "../../../../../public/e24/course.js",
+    "formalPlatformAdapter": "../../../../../public/e24/platform.js",
+    "formalSqlLabAdapter": "../../../../../public/e24/sql-lab.js",
+    "openingEntry": "../../../../../work/ag06-opening/index.html",
+    "openingIntegrationDoc": "../../../../../work/ag06-opening/正式课件接入.md",
+    "protectedDatabasesDoNotTouch": [
+      "XiangNong_Lab",
+      "XiangNong_Lab_Full",
+      "XiangNong_Lab_Diff",
+      "XiangNong_Lab_Time",
+      "XN24_01"
+    ]
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "陆工休假获批，研发一组由两位实习生独立值班。手头保留入职第一天的两张纸单存档，本课在四表练习库 XiangNong_Lab 中依次演练完整备份、差异备份、另库还原、事务日志时间点恢复与客服最小权限核验，向许岚与苏瑾完成值班交接。",
+    "injectedArtifacts": [
+      "首日两张纸单存档（桥头社5箱 vs 仓库3箱、本车已发完）",
+      "四表 XiangNong_Lab 初始业务基线（4商品/3顾客/3历史订单/4明细/155库存）",
+      "陆工留下的值班手册框架（含恢复顺序推演台与13类报错排查表）"
+    ],
+    "defaultPriorState": {
+      "luOnVacation": true,
+      "schemaEdition": "four_tables_XiangNong_Lab",
+      "initialOrders": 3,
+      "initialItems": 4,
+      "initialTotalStock": 155,
+      "suppressUnexperiencedCallbacks": true
+    }
+  }
+}

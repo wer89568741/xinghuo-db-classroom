@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E19",
+  "title": "E19《每一家，都要算清楚》轻量视觉、脚本与学生材料清单",
+  "notes": "所有路径均为相对本文件（courses/E19/assets/asset-manifest.json）的有效相对路径；严格复用仓库现有定稿视觉资产，零占位图、零本机绝对路径。",
+  "visualAssets": [
+    {
+      "assetId": "AST_E19_OFFICE_BG",
+      "usage": "常驻 16:9 白色微缩办公室背景（开场与傍晚陆工台灯收尾）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg"
+    },
+    {
+      "assetId": "AST_E19_PORTRAIT_ZHOU",
+      "usage": "老周正常比例立绘（带来跨社退货单 O1901 与合作社回执催办）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg"
+    },
+    {
+      "assetId": "AST_E19_PORTRAIT_SU",
+      "usage": "苏瑾正常比例立绘（提出跨社退款归属追问与主持三大游标反例代码审查）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg"
+    },
+    {
+      "assetId": "AST_E19_PORTRAIT_LU",
+      "usage": "陆工正常比例立绘（拆解游标五步闭环与结尾“差一分钱”E20 钩子）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg"
+    },
+    {
+      "assetId": "AST_E19_PORTRAIT_CHEN",
+      "usage": "陈一航正常比例立绘（A 桌主角或邻座）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg"
+    },
+    {
+      "assetId": "AST_E19_PORTRAIT_TANG",
+      "usage": "唐悦正常比例立绘（B 桌主角或邻座，主导集合 GROUP BY 复核对账）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg"
+    },
+    {
+      "assetId": "AST_E19_AVATARS_IM",
+      "usage": "主角电脑右侧星火 IM 小头像（代码区聚焦时仅显示小头像）",
+      "sourceType": "existing_reused",
+      "files": [
+        "../../../../../../public/e24/assets/avatar-zhou.jpg",
+        "../../../../../../public/e24/assets/avatar-su.jpg",
+        "../../../../../../public/e24/assets/avatar-lu.jpg",
+        "../../../../../../public/e24/assets/avatar-chen.jpg",
+        "../../../../../../public/e24/assets/avatar-tang.jpg"
+      ]
+    },
+    {
+      "assetId": "AST_E19_SEATS_Q",
+      "usage": "常驻办公室 2.5 头身工位手办",
+      "sourceType": "existing_reused",
+      "files": [
+        "../../../../../../public/e24/assets/seat-chen.png",
+        "../../../../../../public/e24/assets/seat-tang.png",
+        "../../../../../../public/e24/assets/seat-su.png",
+        "../../../../../../public/e24/assets/seat-xu.png"
+      ]
+    }
+  ],
+  "labScripts": [
+    {
+      "id": "LAB_E19_01",
+      "name": "01-跨社退货样例与集合对账.sql",
+      "relativePath": "../lab/01-跨社退货样例与集合对账.sql",
+      "verificationLabel": "沙盒实算",
+      "audience": "student_and_teacher"
+    },
+    {
+      "id": "LAB_E19_02",
+      "name": "02-SQLServer游标五步逐社结算模板.sql",
+      "relativePath": "../lab/02-SQLServer游标五步逐社结算模板.sql",
+      "verificationLabel": "静态语法核对",
+      "audience": "teacher_demo"
+    },
+    {
+      "id": "LAB_E19_03",
+      "name": "03-游标三大反例与集合改写对照.sql",
+      "relativePath": "../lab/03-游标三大反例与集合改写对照.sql",
+      "verificationLabel": "静态语法核对",
+      "audience": "teacher_only"
+    }
+  ],
+  "studentMaterials": [
+    {
+      "id": "STU_E19_01",
+      "name": "E19-学生任务书与对账工作纸.md",
+      "relativePath": "../student/E19-学生任务书与对账工作纸.md"
+    },
+    {
+      "id": "STU_E19_02",
+      "name": "E19-工单08试算样本与交接回信模板.md",
+      "relativePath": "../student/E19-工单08试算样本与交接回信模板.md"
+    }
+  ],
+  "audioPolicy": {
+    "ttsProvider": "aliyun_bailian_cloud_only",
+    "localTtsForbidden": true,
+    "offlineBehavior": "仅显示大字号字幕与预写三级提示，无音频文件时静默降级"
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "officeMonitors": {
+    "chen": {
+      "rawImageSize": [
+        3840,
+        2160
+      ],
+      "roiBrightBBox1344": {
+        "x": 468.65,
+        "y": 399.7,
+        "w": 112.0,
+        "h": 71.4
+      },
+      "meanScreenRGB": [
+        192.7,
+        238.0,
+        201.9
+      ]
+    },
+    "tang": {
+      "rawImageSize": [
+        3840,
+        2160
+      ],
+      "roiBrightBBox1344": {
+        "x": 738.5,
+        "y": 400.05,
+        "w": 113.4,
+        "h": 70.7
+      },
+      "meanScreenRGB": [
+        192.6,
+        238.5,
+        201.9
+      ]
+    }
+  },
+  "plates": {
+    "chenOtsPlate": {
+      "w": 1344,
+      "h": 756,
+      "alphaHoleQuad": [
+        [
+          597.98,
+          190.47
+        ],
+        [
+          1072.98,
+          205.49
+        ],
+        [
+          1058.01,
+          517.54
+        ],
+        [
+          582.01,
+          478.54
+        ]
+      ],
+      "ringPixelCount": 4962,
+      "mintResiduePixels": 294,
+      "brightEdgePixels": 292,
+      "ringMeanRGB": [
+        61.0,
+        69.9,
+        67.0
+      ],
+      "calDesktopQuad": [
+        [
+          597.26,
+          189.59
+        ],
+        [
+          1074.56,
+          204.88
+        ],
+        [
+          1059.83,
+          519.43
+        ],
+        [
+          580.54,
+          480.41
+        ]
+      ],
+      "cornerDiffVsCalPx": [
+        1.14,
+        1.69,
+        2.62,
+        2.38
+      ],
+      "maxDiffVsCalPx": 2.62
+    },
+    "tangOtsPlate": {
+      "w": 1344,
+      "h": 756,
+      "alphaHoleQuad": [
+        [
+          208.02,
+          205.49
+        ],
+        [
+          635.65,
+          215.49
+        ],
+        [
+          648.13,
+          481.69
+        ],
+        [
+          223.98,
+          530.53
+        ]
+      ],
+      "ringPixelCount": 4650,
+      "mintResiduePixels": 366,
+      "brightEdgePixels": 331,
+      "ringMeanRGB": [
+        60.3,
+        70.2,
+        67.1
+      ],
+      "calDesktopQuad": [
+        [
+          207.07,
+          204.56
+        ],
+        [
+          636.52,
+          214.66
+        ],
+        [
+          651.21,
+          483.74
+        ],
+        [
+          223.14,
+          532.44
+        ]
+      ],
+      "cornerDiffVsCalPx": [
+        1.33,
+        1.2,
+        3.7,
+        2.09
+      ],
+      "maxDiffVsCalPx": 3.7
+    },
+    "chenPovPlate": {
+      "w": 1672,
+      "h": 941,
+      "alphaHoleQuad": [
+        [
+          325.0,
+          93.0
+        ],
+        [
+          1345.0,
+          93.0
+        ],
+        [
+          1345.0,
+          623.0
+        ],
+        [
+          325.0,
+          623.0
+        ]
+      ],
+      "ringPixelCount": 9348,
+      "mintResiduePixels": 326,
+      "brightEdgePixels": 170,
+      "ringMeanRGB": [
+        39.0,
+        45.8,
+        45.4
+      ],
+      "calDesktopQuad": [
+        [
+          323.78,
+          92.85
+        ],
+        [
+          1347.22,
+          92.85
+        ],
+        [
+          1347.22,
+          624.15
+        ],
+        [
+          323.78,
+          624.15
+        ]
+      ],
+      "cornerDiffVsCalPx": [
+        1.23,
+        2.23,
+        2.5,
+        1.68
+      ],
+      "maxDiffVsCalPx": 2.5
+    },
+    "tangPovPlate": {
+      "w": 1344,
+      "h": 756,
+      "alphaHoleQuad": [
+        [
+          269.0,
+          159.0
+        ],
+        [
+          887.0,
+          159.0
+        ],
+        [
+          887.0,
+          526.0
+        ],
+        [
+          269.0,
+          526.0
+        ]
+      ],
+      "ringPixelCount": 5958,
+      "mintResiduePixels": 0,
+      "brightEdgePixels": 0,
+      "ringMeanRGB": [
+        46.2,
+        55.0,
+        53.0
+      ],
+      "calDesktopQuad": [
+        [
+          267.85,
+          158.72
+        ],
+        [
+          889.15,
+          158.72
+        ],
+        [
+          889.15,
+          527.28
+        ],
+        [
+          267.85,
+          527.28
+        ]
+      ],
+      "cornerDiffVsCalPx": [
+        1.18,
+        2.17,
+        2.5,
+        1.72
+      ],
+      "maxDiffVsCalPx": 2.5
+    }
+  },
+  "rawOtsTrueBezel": {
+    "chenOtsRaw": {
+      "w": 1344,
+      "h": 756,
+      "trueBezelInnerQuad": [
+        [
+          598.84,
+          190.51
+        ],
+        [
+          1072.93,
+          205.64
+        ],
+        [
+          1058.16,
+          518.45
+        ],
+        [
+          582.34,
+          479.62
+        ]
+      ],
+      "scaledToPlateQuad": [
+        [
+          598.84,
+          190.51
+        ],
+        [
+          1072.93,
+          205.64
+        ],
+        [
+          1058.16,
+          518.45
+        ],
+        [
+          582.34,
+          479.62
+        ]
+      ],
+      "cornerDiffVsCalPx": [
+        1.83,
+        1.8,
+        1.94,
+        1.97
+      ],
+      "maxDiffVsCalPx": 1.97
+    },
+    "tangOtsRaw": {
+      "w": 1344,
+      "h": 756,
+      "trueBezelInnerQuad": [
+        [
+          208.68,
+          205.53
+        ],
+        [
+          635.2,
+          215.59
+        ],
+        [
+          649.13,
+          482.96
+        ],
+        [
+          224.57,
+          531.35
+        ]
+      ],
+      "scaledToPlateQuad": [
+        [
+          208.68,
+          205.53
+        ],
+        [
+          635.2,
+          215.59
+        ],
+        [
+          649.13,
+          482.96
+        ],
+        [
+          224.57,
+          531.35
+        ]
+      ],
+      "cornerDiffVsCalPx": [
+        1.88,
+        1.61,
+        2.22,
+        1.8
+      ],
+      "maxDiffVsCalPx": 2.22
+    }
+  }
+}

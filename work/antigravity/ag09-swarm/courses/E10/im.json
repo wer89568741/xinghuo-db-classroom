@@ -1,0 +1,101 @@
+{
+  "episodeId": "E10",
+  "channels": [
+    {
+      "channelId": "CH_E10_GROUP",
+      "type": "project_group",
+      "name": "湘农鲜达 · 研发一组",
+      "members": [
+        "xu",
+        "lu",
+        "su",
+        "chen",
+        "tang",
+        "zhou"
+      ]
+    },
+    {
+      "channelId": "CH_E10_DM_NEIGHBOR",
+      "type": "dm",
+      "name": "邻座私聊（陈一航 ↔ 唐悦）",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E10_01",
+      "channelId": "CH_E10_GROUP",
+      "sender": "lu",
+      "order": 1,
+      "triggerCondition": "进入实验二开场后",
+      "text": "今天实验二规则只有一条：先跑 00 只读检查确认不是 master，写完三表和补产地列后再跟同桌换脚本。交换期间原作者不许说话。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "opening"
+      }
+    },
+    {
+      "msgId": "IM_E10_02",
+      "channelId": "CH_E10_DM_NEIGHBOR",
+      "sender": "tang",
+      "order": 2,
+      "triggerCondition": "完成 ALTER TABLE 增加产地列节点",
+      "text": "提醒你一句：在查询窗口顺手跑过的 ALTER TABLE 和 UPDATE 产地，记得粘回你的主脚本里！不然我一会儿拿去空库跑肯定缺列。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "（唐悦私信）提醒你一句：刚顺手跑过的 ALTER TABLE 和 UPDATE 产地，记得粘回主脚本里，不然一会儿我拿去空库跑肯定缺列！",
+        "tang": "（陈一航私信）糟了，刚差点忘了把 ALTER TABLE 补产地那两行粘进发给你的文件里，谢啦先补上再发！"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "alter_table"
+      }
+    },
+    {
+      "msgId": "IM_E10_03",
+      "channelId": "CH_E10_GROUP",
+      "sender": "su",
+      "order": 3,
+      "triggerCondition": "同桌异库首跑后切入同库幂等再跑前",
+      "text": "异库首跑过了先别庆祝，回自己刚跑过的库再按一次 F5。如果报对象已存在、主键重复，或者把 4 条订单变成了 8 条，都算复跑不通过。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "idempotent_rerun"
+      }
+    },
+    {
+      "msgId": "IM_E10_04",
+      "channelId": "CH_E10_GROUP",
+      "sender": "zhou",
+      "order": 4,
+      "triggerCondition": "全班提交 E10 交接与 OrderItem 迁移后触发下集伏笔",
+      "text": "刚接到桥头合作社来电，他们换了新的联系电话。旧台账表里改一个号码，两分钟够了吧？下回上课前先帮我看一眼。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "closing_hook"
+      }
+    }
+  ]
+}

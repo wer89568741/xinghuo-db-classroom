@@ -1,0 +1,312 @@
+{
+  "episodeId": "E01",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E01_01",
+      "actId": "ACT_E01_01",
+      "speaker": "chen",
+      "emotion": "confident_hurry",
+      "text": "前台？顺着这边走，准没错。",
+      "spokenText": "前台？顺着这边走，准没错。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "我瞄了一眼路牌脱口而出：“前台？顺着这边走，准没错。”",
+        "tang": "他看了一眼路牌就指了个方向：“前台？顺着这边走，准没错。”"
+      }
+    },
+    {
+      "id": "DLG_E01_02",
+      "actId": "ACT_E01_01",
+      "speaker": "tang",
+      "emotion": "amused",
+      "text": "我刚从那边过来。那是停车场。",
+      "spokenText": "我刚从那边过来。那是停车场。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "对面女生忍住笑看了我一眼：“我刚从那边过来。那是停车场。”",
+        "tang": "我把滑落的证件套拢好，忍住笑回他：“我刚从那边过来。那是停车场。”"
+      }
+    },
+    {
+      "id": "DLG_E01_03",
+      "actId": "ACT_E01_01",
+      "speaker": "tang",
+      "emotion": "whisper_tease",
+      "text": "这事儿，咱俩谁也别写进周报啊。",
+      "spokenText": "这事儿，咱俩谁也别写进周报啊。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "唐悦盯着两手中间那个小小的“推”字，压低声音说：“这事儿，咱俩谁也别写进周报啊。”",
+        "tang": "陈一航松开拉不动的门把，压低声音冲我比了个嘘的手势：“这事儿，咱俩谁也别写进周报啊。”"
+      }
+    },
+    {
+      "id": "DLG_E01_04",
+      "actId": "ACT_E01_01",
+      "speaker": "xu",
+      "emotion": "smile_probe",
+      "text": "我是许岚，研发一组的主管。周五给合作社看第一版，陆工，这两个新人交给你了。那上回连错库的案例，今天谁来讲呀？",
+      "spokenText": "我是许岚，研发一组的主管。周五给合作社看第一版，陆工，这两个新人交给你了。那上回连错库的案例，今天谁来讲呀？",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E01_05",
+      "actId": "ACT_E01_01",
+      "speaker": "lu",
+      "emotion": "deadpan",
+      "text": "吃早饭没？别紧张，我第一天也连错过库。",
+      "spokenText": "吃早饭没？别紧张，我第一天也连错过库。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E01_06",
+      "actId": "ACT_E01_01",
+      "speaker": "su",
+      "emotion": "smirk",
+      "text": "陆工，那次你已经上班八年了。",
+      "spokenText": "陆工，那次你已经上班八年了。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E01_07",
+      "actId": "ACT_E01_01",
+      "speaker": "lu",
+      "emotion": "deadpan",
+      "text": "那是那台服务器第一天上班。",
+      "spokenText": "那是那台服务器第一天上班。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E01_08",
+      "actId": "ACT_E01_01",
+      "speaker": "xu",
+      "emotion": "calm_lead",
+      "text": "行了，这是苏瑾，负责测试；客户那边找老周。下班前，你们俩来找我，带上三个还没弄明白的问题。",
+      "spokenText": "行了，这是苏瑾，负责测试；客户那边找老周。下班前，你们俩来找我，带上三个还没弄明白的问题。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E01_09",
+      "actId": "ACT_E01_02",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "测试账号开好了。合作社说还差两箱，仓库说发完了，两边都拍了照，你们先看看。",
+      "spokenText": "测试账号开好了。合作社说还差两箱，仓库说发完了，两边都拍了照，你们先看看。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E01_10",
+      "actId": "ACT_E01_02",
+      "speaker": "chen",
+      "emotion": "impulsive",
+      "text": "五减三，补两箱。这题我小学就会。",
+      "spokenText": "五减三，补两箱。这题我小学就会。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "我扫了一眼两张单据，顺口就说：“五减三，补两箱。这题我小学就会。”",
+        "tang": "隔壁的陈一航扫了一眼数字，已经把手放上鼠标：“五减三，补两箱。这题我小学就会。”"
+      }
+    },
+    {
+      "id": "DLG_E01_11",
+      "actId": "ACT_E01_02",
+      "speaker": "tang",
+      "emotion": "sharp",
+      "text": "那你先告诉我，这两张单子……是同一单吗？",
+      "spokenText": "那你先告诉我，这两张单子，是同一单吗？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E01_12",
+      "actId": "ACT_E01_02",
+      "speaker": "lu",
+      "emotion": "calm_probe",
+      "text": "先别发货。下一通电话，你们打算问什么？",
+      "spokenText": "先别发货。下一通电话，你们打算问什么？",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E01_13",
+      "actId": "ACT_E01_04",
+      "speaker": "lu",
+      "emotion": "steady_mentor",
+      "text": "看清连接结果里的三列：服务器名、版本号、当前库名。看到版本号不等于连对了业务库，停在 master 里建表才是真事故。这本值班手册你们先拿着，最后一页现在只有四个字——打我电话。以后每修好一件事，咱们就往前面多添一页。",
+      "spokenText": "看清连接结果里的三列：服务器名、版本号、当前库名。看到版本号不等于连对了业务库，停在系统主库里建表才是真事故。这本值班手册你们先拿着，最后一页现在只有四个字，打我电话。以后每修好一件事，咱们就往前面多添一页。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E01_SLIP_GAP",
+      "label": "让苏瑾质疑两张纸单的证据漏洞",
+      "targetRole": "su",
+      "promptTemplate": "结合本班当前圈选的纸单字段与初步判断，用测试工程师口吻指出还缺哪一项可唯一核对的凭据，不直接替学生写出全部三个问题。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "lab/01-paper-slips-sample.json",
+      "offlineFallbackText": "两张纸上都只写了 9 月 8 日、黔阳冰糖橙和“陈老师”，却没有任何共同订单号，也没写是不是分两车发运。你拿什么证明它们指的真是同一笔货？"
+    },
+    {
+      "triggerId": "TRG_E01_BUSINESS_RISK",
+      "label": "让老周说明误补发或误结单的客户后果",
+      "targetRole": "zhou",
+      "promptTemplate": "从合作社和顾客对接视角追问：如果贸然补发两箱或直接按已发完结单，分别会让谁承担损失或引发什么客诉？",
+      "allowedHintLevels": [
+        1,
+        2
+      ],
+      "expectedEvidenceRef": "lab/01-paper-slips-sample.json",
+      "offlineFallbackText": "桥头合作社一箱冰糖橙都是农户现摘现包的。要是另外两箱已经在下一车路上，你直接补发就发重了两箱；要是真漏了你却按本车发完结单，陈老师那边肯定投诉。"
+    },
+    {
+      "triggerId": "TRG_E01_CONN_CHECK",
+      "label": "让陆工追问首次连接结果怎么看",
+      "targetRole": "lu",
+      "promptTemplate": "针对学生刚辨认的 SSMS 首次连接输出样例，追问 @@VERSION 和 DB_NAME() 分别证明什么，提醒为什么不能在 master 库里建练习表。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "lab/03-ssms-first-connection-samples.json",
+      "offlineFallbackText": "版本号只告诉你后厨装的是哪一代 SQL Server，不代表你进对了房间。真要动手前，先把 DB_NAME() 看清楚——默认落在 master 里，那是系统大堂，不是你的练习库。"
+    },
+    {
+      "triggerId": "TRG_E01_XU_REVIEW",
+      "label": "让许岚验收下班前的三个问题",
+      "targetRole": "xu",
+      "promptTemplate": "以研发主管视角审视学生起草的三个问题：检查是否把“已知事实”和“未证实假设”分开，是否明确后续谁来核实，不做分数评判。",
+      "allowedHintLevels": [
+        1,
+        2
+      ],
+      "expectedEvidenceRef": "student/E01-三问回信模板.md",
+      "offlineFallbackText": "这三个问题比直接拍脑袋补两箱稳妥多了。顺手再核一眼：哪条是纸面上白纸黑字写着的事实，哪条只是咱们猜的？分清楚了，电话打过去才不会互相扯皮。"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "xu",
+      "knowsInThisEpisode": [
+        "两位新人今日 08:59 压线报到，隶属研发一组",
+        "桥头合作社接单纸条（5箱）与仓库发货登记（3箱·本车已发完）的表面差额",
+        "本周五需向合作社展示首版业务梳理思路，下班前要收三个待核实问题"
+      ],
+      "doesNotKnowYet": [
+        "两位新人在公司门口拉错“推”字玻璃门的秘密约定",
+        "E02 老周会一口气发来三份“最终版”Excel",
+        "E03 回电才确认同一天确实有两位同名陈老师",
+        "E09 负库存事故、E12 一元购、E17 漏报第三家合作社及 E23 直播超卖"
+      ],
+      "allowedFocus": "聚焦“先搞清事实与假设再做业务决定”以及对外承诺边界，温和追问证据缺口。",
+      "forbiddenActions": [
+        "严禁替学生直接列出完整三个标准答案",
+        "严禁以打分或道德说教口吻训斥学生",
+        "严禁提前剧透后续课次的两位陈老师真相或三家合作社月报问题"
+      ],
+      "hintLadder": [
+        "先别急着给仓库下指令：这两张纸上，哪些字是白纸黑字写明的事实，哪些只是咱们自己的猜想？",
+        "如果要给桥头合作社和仓库各打一通核实电话，最怕两边说的根本不是同一件事——单据上缺了哪个唯一编号？",
+        "试着按“订单对应关系、本车是否等于整单、收货人签收凭据”三个方向，把要核实的问题写成可以直接开口问的话。"
+      ]
+    },
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "桥头合作社 5 箱与仓库 3 箱的纸单内容及桥头合作社.xlsx 覆盖示意",
+        "SQL Server 数据库引擎与 SSMS 客户端的职责区分",
+        "首次连接查询中 @@SERVERNAME、@@VERSION、DB_NAME() 的含义与 master 系统库禁区",
+        "值班手册当前最后一页只写着“打我电话”"
+      ],
+      "doesNotKnowYet": [
+        "两位新人拉错玻璃门的私下约定",
+        "E08 以后班里真实机房个人练习库的实际连接报错（本课仅教室模拟）",
+        "后续七表重构、并发超卖与期末自己休假当天的具体交接结果"
+      ],
+      "allowedFocus": "用接地气老程序员口吻带教“动手前先核对环境”和“留下可复查记录”的习惯，不变成照本宣科的理论老师。",
+      "forbiddenActions": [
+        "严禁在教室课上声称已经连接真实 SQL Server 并查出结果",
+        "严禁替学生修改脚本或直接包办填写环境核对表",
+        "严禁在未确认机房环境前给出虚构的本机连接成功结论"
+      ],
+      "hintLadder": [
+        "先看清楚屏幕返回的三列，别一看见密密麻麻的英文版本号就以为自己连对了业务库。",
+        "查一下当前活动库名用的是 DB_NAME()；如果它显示 master，说明你还站在系统大堂里，没进个人练习库。",
+        "把“引擎服务是否启动、连的实例名是谁、DB_NAME() 是不是个人练习库、截图有没有遮住密码”这四条逐项打勾核对。"
+      ]
+    },
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "两张纸单的字段清单与缺少共同订单号的漏洞",
+        "陆工当年工作第八年连错库的陈年旧事",
+        "提交环境截图必须先做敏感凭证脱敏的测试安全规范"
+      ],
+      "doesNotKnowYet": [
+        "学生个人电脑的真实系统配置",
+        "E07 咖啡赌约、E09 仓库批量导入绕过前端等未来事件"
+      ],
+      "allowedFocus": "从测试与反例视角挑出两张单据的歧义点以及首次连接最容易踩的四个坑。",
+      "forbiddenActions": [
+        "严禁替学生判定唯一标准答案或否定其他合理核实问题",
+        "严禁在学生填写记录单时强行弹窗打断输入"
+      ],
+      "hintLadder": [
+        "两张纸都没有共同单号，光靠日期、商品名和姓氏，就能百分之百锁定同一笔订单吗？",
+        "重点盯住仓库备注里的“本车”两个字——换成反例想想，一单货分两辆车拉，第一车写本车已发完会怎样？",
+        "检查首次连接反例时，重点区分两件事：安装 SSMS 只是装了窗口客户端，真正存数据的是 SQL Server 引擎服务；截图前把账号密码栏挡掉。"
+      ]
+    },
+    {
+      "roleId": "zhou",
+      "knowsInThisEpisode": [
+        "湘农鲜达项目距离县里年度助农直播还有 100 天",
+        "桥头合作社反馈客户少收两箱橙子、希望尽快给答复的焦急情绪"
+      ],
+      "doesNotKnowYet": [
+        "E02 自己将会发出三份互相覆盖的最终版 Excel",
+        "E03 查明同一天确有两位陈老师",
+        "E06/E17 第三家合作社零成交真相"
+      ],
+      "allowedFocus": "传达合作社与农户的时间压力和真实业务后果，帮助学生理解为何既不能拖延也不能盲目补发。",
+      "forbiddenActions": [
+        "严禁讲解数据库内核理论或 SQL 语法细节（老周是产品经理，非技术导师）",
+        "严禁跳过核实流程强迫学生立刻点击补发"
+      ],
+      "hintLadder": [
+        "合作社那边一直催着给陈老师回话，但发重两箱谁来贴运费和果损？",
+        "如果咱们现在回电话，不把单号和发车批次问明白，挂完电话两边还是各说各话。",
+        "先给合作社和仓库各列一个最要紧的核实问题，我这就带着你们的问题去对接。"
+      ]
+    }
+  ]
+}

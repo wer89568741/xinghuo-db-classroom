@@ -1,0 +1,75 @@
+{
+  "episodeId": "E11",
+  "inbox": [
+    {
+      "mailId": "MAIL_E11_01",
+      "from": "zhou",
+      "to": ["tang", "chen"],
+      "cc": ["lu"],
+      "subject": "桥头合作社换了新电话，怎么表里查出三个号码？",
+      "timestamp": "第6周 周一 09:10",
+      "priority": "high",
+      "triggerCondition": "进入 E11 桌面或完成两页开场后立即显示于星火邮箱收件箱",
+      "body": "唐悦、一航：\n\n桥头合作社（COOP_A）刚来电说换了新办公座机号，催着赶紧改一下，免得下午仓库联系不上。原本以为两分钟就能改完，结果仓库同事打开旧版综合订单宽表（RawOrderSheet）一看直接傻眼：光桥头合作社就占了 8 行，上面居然并存着 0745-0000001、0745-0000002、0745-0000003 三个不同的号码！\n\n另外顺手问一句：下周可能还要新签一家合作社（COOP_D，暂时还没上架商品也没订单），能不能先往这张表里录个联系方式？附件是这份 10 行历史宽表，麻烦帮我查清到底是谁填错了，还是表设计本身出了毛病。\n\n——老周",
+      "attachments": [
+        {
+          "id": "ATT_E11_WIDE",
+          "name": "raw_order_sheet.csv（旧版综合订单宽表 · 10行13列）",
+          "fileType": "csv",
+          "relativePath": "./lab/raw_order_sheet.csv",
+          "summary": "记录 10 笔订单明细与冗余的合作社/商品/分类/顾客信息；其中 COOP_A 重复 8 行且留存 3 个矛盾电话，COOP_C 仅占 O1110 一行。"
+        }
+      ]
+    },
+    {
+      "mailId": "MAIL_E11_02",
+      "from": "coop_a_rep",
+      "to": ["zhou"],
+      "cc": ["tang", "chen"],
+      "subject": "转发：桥头合作社办公座机变更核实通知",
+      "timestamp": "第6周 周一 09:25",
+      "priority": "normal",
+      "triggerCondition": "第 1 节异常复现阶段可由教师点击展示",
+      "body": "周经理您好：\n\n我社（COOP_A 桥头合作社）近期仅变更过一次办公座机，不知为何贵司发给仓库的核对单上同时出现了三个旧号与新号混用，导致今早装车确认耽误了半小时。烦请一次性统一更新，别再出现不同订单写着不同号码的情况。\n\n——桥头社负责人",
+      "attachments": []
+    }
+  ],
+  "replyTemplate": {
+    "to": ["zhou"],
+    "cc": ["lu"],
+    "subjectTemplate": "回复：旧宽表三类异常诊断、函数依赖真源与唯一维护点说明（T03-E11）",
+    "requiredSections": [
+      "一、异常实证：更新异常（COOP_A 8行3号）、插入异常（新社 COOP_D 无法录入）与删除异常（删 O1110 丢 COOP_C）",
+      "二、根因归属：证明问题源于宽表的部分依赖与传递依赖，而非一线同事粗心",
+      "三、函数依赖真源：附上 11 条最小函数依赖集 Fm 与唯一候选码 (OrderID, ProductID)",
+      "四、唯一维护点圈定：明确列出 CoopID → CoopName, CoopPhone 等本应只维护一次的核心属性组",
+      "五、下一步安排：正式拆表与范式判定排入 E13/E14，当前不采用“填假订单号占位”的权宜办法"
+    ],
+    "samplePrompts": [
+      "请直接回答老周的两个追问：新社 COOP_D 为什么不能直接插进宽表？改出三个号码是不是仓库同事的锅？",
+      "请注明历史成交价 UnitPrice 随订单与商品共同变化（O1101 为 59 元、O1107 为 55 元），后续拆表必须保留在订单明细中。"
+    ],
+    "acceptanceChecks": [
+      "准确量化 COOP_A 出现 8 行、3 个矛盾座机号，且明确指出 COOP_D 插入受阻与删 O1110 丢失 COOP_C",
+      "准确区分完全、部分、传递三类依赖，驳斥 ProductID → UnitPrice 与 CustomerName → CustomerID",
+      "准确给出 {ProductID}+=7、{OrderID}+=4、{OrderID,ProductID}+=13 及 11 条最小函数依赖集与唯一候选码",
+      "圈出本应只维护一次的合作社信息，明确提出不能让一线员工替结构冗余背锅"
+    ]
+  },
+  "openItemsTracking": [
+    {
+      "itemId": "OPEN_E11_01",
+      "description": "依据本课确立的 11 条最小函数依赖集 Fm，在 E13 正式判定 1NF→2NF→3NF→BCNF 并比对两套拆表草图",
+      "owner": "唐悦 + 陈一航",
+      "status": "后续课次处理",
+      "nextStep": "在 E13 拿同一张混合订单对比“保工期微调”与“规范化拆分”的改动范围与范式层级。"
+    },
+    {
+      "itemId": "OPEN_E11_02",
+      "description": "老周课尾提出测试商城一款商品需临时调整试卖价",
+      "owner": "陈一航 + 唐悦（E12 实验三）",
+      "status": "后续课次处理",
+      "nextStep": "在 E12 独立练习副本中演练先查范围、再定向修改与影响行数复核。"
+    }
+  ]
+}

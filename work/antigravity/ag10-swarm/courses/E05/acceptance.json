@@ -1,0 +1,92 @@
+{
+  "episodeId": "E05",
+  "criteria": [
+    {
+      "id": "ACC_E05_01",
+      "category": "db_result",
+      "description": "准确将 CHG-01 至 CHG-06 划分为 3 条逻辑设计变更（CHG-01/02/03）与 3 条物理设计变更（CHG-04/05/06），逐条指明受影响模式层与存取方法选型理由（K025）。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "对照 lab/change-requests-e05.json 与 lab/evaluate-changes.mjs 离线验算输出核对分类记录单。"
+    },
+    {
+      "id": "ACC_E05_02",
+      "category": "business_evidence",
+      "description": "以旧订单 ORD-1001（5箱×48元=240元）证明迁移数据文件与新建索引不改变业务语义，并算清误删历史成交单价在涨价至 55 元后导致 240 元失真为 275 元（+35元）的逻辑破坏后果。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对学生在记录单与课堂口头解释中的 240 元 vs 275 元对照算式与独立性说明。"
+    },
+    {
+      "id": "ACC_E05_03",
+      "category": "handover_artifact",
+      "description": "独立补写《研发一组值班手册》第 1 页《数据设计变更说明》，写清逻辑/物理分类判据、须向业务方确认的变更清单及物理调优留档与错峰要求。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "检查 student/E05-值班手册变更说明页模板.md 填写完整性及给老周的回信要点。"
+    },
+    {
+      "id": "ACC_E05_04",
+      "category": "risk_statement",
+      "description": "客观登记抽屉签约清单（3 家：COOP_A/B/C）与老周旧报表（2 家：COOP_A/B）的数量缺口，明确标注 COOP_C 缺席原因尚待 E06 核查，绝不无证据臆断。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "检查待办追踪记录，确认仅陈述 3 vs 2 客观差异、无剧透或臆测语句。"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E05_01",
+      "name": "逻辑与物理变更分类记录单（个人）",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E05-逻辑与物理变更分类记录单.md"
+    },
+    {
+      "id": "DEL_E05_02",
+      "name": "值班手册·逻辑与物理变更说明页（个人与班级共创）",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E05-值班手册变更说明页模板.md"
+    },
+    {
+      "id": "DEL_E05_03",
+      "name": "本课教室推演与离线验算基线脚本",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./lab/evaluate-changes.mjs"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student-handbook.md",
+      "./student/E05-学生任务书.md",
+      "./student/E05-逻辑与物理变更分类记录单.md",
+      "./student/E05-值班手册变更说明页模板.md",
+      "./lab/change-requests-brief-e05.json",
+      "./lab/coop-signing-vs-report-e05.json"
+    ],
+    "teacherOnlyFiles": [
+      "./handbook.md",
+      "./teacher-runbook.md",
+      "./teacher-guide.md",
+      "./teaching-plan.md",
+      "./lab/change-requests-e05.json",
+      "./lab/evaluate-changes.mjs"
+    ],
+    "forbiddenInStudent": [
+      "教师走课单",
+      "teacher-runbook",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "标准答案汇总",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "episodeId": "E24",
+  "channels": [
+    {
+      "channelId": "CH_E24_GROUP",
+      "type": "work_group",
+      "name": "研发一组工作群",
+      "members": ["xu", "su", "chen", "tang", "zhou", "kefu"]
+    },
+    {
+      "channelId": "CH_E24_PEER",
+      "type": "dm",
+      "name": "邻座私聊",
+      "members": ["chen", "tang"]
+    },
+    {
+      "channelId": "CH_E24_KEFU",
+      "type": "dm",
+      "name": "客服小林",
+      "members": ["kefu", "chen", "tang"]
+    },
+    {
+      "channelId": "CH_E24_XU",
+      "type": "dm",
+      "name": "许岚（研发主管）",
+      "members": ["xu", "chen", "tang"]
+    },
+    {
+      "channelId": "CH_E24_SU",
+      "type": "dm",
+      "name": "苏瑾（测试与安全）",
+      "members": ["su", "chen", "tang"]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E24_01",
+      "channelId": "CH_E24_KEFU",
+      "sender": "kefu",
+      "order": 1,
+      "triggerCondition": "进入第 3 幕（完成首次完整备份后）",
+      "text": "李四刚下了一单，单号 O24051。冰糖橙两份（59元×2），安化黑茶一份（88元×1），一共 206 元。麻烦记一下，合作社等着核账。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_03" }
+    },
+    {
+      "msgId": "IM_E24_02",
+      "channelId": "CH_E24_PEER",
+      "sender": "tang",
+      "order": 2,
+      "triggerCondition": "第 3 幕执行 02-李四下单.sql 核验成功后",
+      "text": "多一笔订单就把整库再背一遍？要不问问，有没有只记变化的办法？",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "多一笔订单就把整库再背一遍？要不问问，有没有只记变化的办法？",
+        "tang": "再备一整份肯定稳。等一下，要是一天多两万单呢？"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_03" }
+    },
+    {
+      "msgId": "IM_E24_03",
+      "channelId": "CH_E24_GROUP",
+      "sender": "kefu",
+      "order": 3,
+      "triggerCondition": "第 6 幕教师发令执行 06 模拟改价后（突发第 1 句）",
+      "text": "有客户问，四样商品怎么全是一块钱？我先把新报价停下来，谁能给我一个准信？",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_06" }
+    },
+    {
+      "msgId": "IM_E24_04",
+      "channelId": "CH_E24_GROUP",
+      "sender": "zhou",
+      "order": 4,
+      "triggerCondition": "第 6 幕工作群突发第 2 句（可手动下一句或定时推进）",
+      "text": "小林，先别承诺退款。我找合作社核价。刚才王五那单 O24052，一百八十五，账也不能少。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_06" }
+    },
+    {
+      "msgId": "IM_E24_05",
+      "channelId": "CH_E24_GROUP",
+      "sender": "tang",
+      "order": 5,
+      "triggerCondition": "第 6 幕工作群突发第 3 句",
+      "text": "我差点想拿李四下单后的那份差异备份。可那里面……有王五吗？",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "我差点想拿李四下单后的那份差异备份。可那里面……有王五吗？",
+        "tang": "我刚想说换回之前那份差异备份就好。等等，王五下单在那份备份之后啊。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_06" }
+    },
+    {
+      "msgId": "IM_E24_06",
+      "channelId": "CH_E24_GROUP",
+      "sender": "xu",
+      "order": 6,
+      "triggerCondition": "第 6 幕工作群突发第 4 句",
+      "text": "小林先联系客户，老周去核价。我们保留原库，找个新库试。谁记下了最后一次正常的服务器时间？",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_06" }
+    },
+    {
+      "msgId": "IM_E24_07",
+      "channelId": "CH_E24_KEFU",
+      "sender": "kefu",
+      "order": 7,
+      "triggerCondition": "进入第 8 幕（最小权限冲突触发）",
+      "text": "我帮李四核对一下配送，能不能把整张顾客表发给我？以后查起来也快。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_08" }
+    },
+    {
+      "msgId": "IM_E24_08",
+      "channelId": "CH_E24_XU",
+      "sender": "xu",
+      "order": 8,
+      "triggerCondition": "第 8 幕紧随客服要表消息后",
+      "text": "你们先别发。查配送需要改商品价格吗？需要看所有人的完整手机号吗？请试给我看最小权限怎么做。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_08" }
+    },
+    {
+      "msgId": "IM_E24_09",
+      "channelId": "CH_E24_SU",
+      "sender": "su",
+      "order": 9,
+      "triggerCondition": "进入第 9 幕（换手验收开始）",
+      "text": "轮到我照着手册接班。请把订单金额、库存和回查结果附在回信里，分社结算与发货另列责任人和下一步。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_09" }
+    },
+    {
+      "msgId": "IM_E24_10",
+      "channelId": "CH_E24_PEER",
+      "sender": "tang",
+      "order": 10,
+      "triggerCondition": "第 9 幕终幕正式签收并打开《这事儿，别写进周报》时触发（教师可跳过私信直接收课，绝不写入正式交接记录）",
+      "text": "快点，下楼了。明早不用打卡，还一起吃早餐吗？",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "快点，下楼了。明早不用打卡，还一起吃早餐吗？",
+        "tang": "快点，下楼了。明早那家米粉店，我这次认得路。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": { "dropOnLessonSwitch": true, "dropOnRerun": true, "dropOnReset": true, "ttlPhase": "act_09_epilogue" }
+    }
+  ]
+}

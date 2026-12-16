@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E19",
+  "lessonNo": 19,
+  "week": 11,
+  "title": "游标",
+  "storyTitle": "每一家，都要算清楚",
+  "subtitle": "跟踪跨社订单退货的游标逐社结算，并用集合查询完成对账与架构取舍",
+  "tickets": [
+    "T07"
+  ],
+  "stageId": "stage5",
+  "act": 3,
+  "room": "机房",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K107",
+    "K108"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E14",
+      "E17",
+      "E18"
+    ],
+    "knowledge": [
+      "K081",
+      "K087",
+      "K089",
+      "K090"
+    ],
+    "skipEntryNotice": "若跳过 E17–E18 直接进入 E19，直接注入七表跨社订单 O1901（含 COOP_A 118 元与 COOP_B 39 元及 P2 退货 39 元）与对照单 O1902 样本，不依赖前课运营慢查询上下文。"
+  },
+  "roles": [
+    "zhou",
+    "su",
+    "lu",
+    "chen",
+    "tang"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "逐行对账与集合架构取舍型",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_Stage5_Settlement",
+    "schemaStage": "stage5",
+    "verificationLabels": [
+      "静态语法核对",
+      "沙盒实算",
+      "教学模拟",
+      "尚待机房验证"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "七表结构与运营报表已就绪，直播前夜合作社需要逐笔可核对的分社结算单；今日处理一笔跨两家合作社且含单品退货的混合订单 O1901（157 元退 39 元得净额 118 元）。",
+    "injectedArtifacts": [
+      "跨社混合订单 O1901（COOP_A 118 元 + COOP_B 39 元，退 P2 39 元）与对照单 O1902（147 元）合成样本",
+      "SQL Server 游标五步标准模板与三大反例对照脚本",
+      "E19 跨社退货分社对账与工单 08 输入清单模板"
+    ],
+    "defaultPriorState": {
+      "schemaStage": "stage5",
+      "o1901Gross": 157,
+      "o1901RefundCoopB": 39,
+      "o1901NetCoopA": 118,
+      "o1901NetCoopB": 0,
+      "o1901NetTotal": 118
+    }
+  }
+}

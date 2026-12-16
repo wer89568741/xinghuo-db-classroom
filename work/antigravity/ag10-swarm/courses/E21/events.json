@@ -1,0 +1,127 @@
+{
+  "episodeId": "E21",
+  "events": [
+    {
+      "eventId": "EVT_E21_BOUNDARY_WIN_OVER_SU",
+      "title": "实习生反客为主找出苏瑾退款脚本三处漏测隐患",
+      "storyline": "growth",
+      "firstAppearsIn": "E21",
+      "prerequisiteEvents": [
+        "EVT_E20_MISSING_ONE_CENT"
+      ],
+      "triggerCondition": "在 E21 第三幕中，学生通过提前静态审查或对照模拟器运行，完整举证跨 GO 变量 137 报错、IF 缺 BEGIN...END 误写日志以及 100.00 元恰好退完等号边界缺失，并提交修复方案。",
+      "involvedRoles": [
+        "su",
+        "chen",
+        "tang",
+        "xu"
+      ],
+      "businessImpact": "阻止了退款结算脚本上线后将“恰好退完”订单错标为未知状态、以及正常部分退款误写超额异常日志的两起生产故障，同时标志两位实习生具备独立反向复核测试代码的能力。",
+      "knowledgeIds": [
+        "K125",
+        "K126",
+        "K127",
+        "K128"
+      ],
+      "followUpEpisodes": [
+        "E22",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E21 成功找出苏瑾退款试算脚本中的跨 GO 作用域错误、IF 缺代码块陷阱与 100.00 元等号漏测边界，并将四条 T-SQL 审查守则写入值班手册。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若本班跳过 E20 直接进入 E21，未经历 10 元优惠分摊尾差排查",
+        "injectedContext": "系统直接注入“金额统一采用 DECIMAL(10,2) 定点小数、单笔测试订单实付 100.00 元”的结算基线，不强求学生回忆 E20 尾差计算过程。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E20 中陈一航将 60/100 算成 0 的具体糗事回调",
+          "不引用 E20 纸面叠放两张试算单的旧剧情细节"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E21_UDF_AND_WHILE_HANDBOOK",
+      "title": "结算函数封装入库与 WHILE 集合对照规范定稿",
+      "storyline": "career",
+      "firstAppearsIn": "E21",
+      "prerequisiteEvents": [
+        "EVT_E21_BOUNDARY_WIN_OVER_SU"
+      ],
+      "triggerCondition": "在 E21 第四幕完成标量函数 fn_CalcRefundStatus、内联表值函数 tvf_CoopPeriodSummary 与多语句表值函数 mstvf_RefundAuditDetail 的核对，并明确 WHILE 防死循环及集合查询优先原则。",
+      "involvedRoles": [
+        "lu",
+        "chen",
+        "tang",
+        "xu"
+      ],
+      "businessImpact": "将易漂移的退款状态判断与三社周期结算口径固化为标准函数资产，同时如实标注机房 SQL Server 实测待验项，圆满收口工单 T08A。",
+      "knowledgeIds": [
+        "K119",
+        "K120",
+        "K121",
+        "K122",
+        "K123",
+        "K124",
+        "K129"
+      ],
+      "followUpEpisodes": [
+        "E22",
+        "E23",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班完成工单 T08A（下）三类自定义函数核对与 WHILE 边界审查，已区分静态核对/教学模拟与机房待验项。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若本班跳过了 E17 合作社零成交月报课次",
+        "injectedContext": "在内联表值函数 tvf_CoopPeriodSummary 讲解时直接说明“采用 LEFT JOIN Cooperative 保留零成交的 COOP_C 并用 COALESCE 补零”，不依赖 E17 前情回忆。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E07/E17 两位实习生押注咖啡的旧赌约"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E21_DOUBLE_DEDUCT_HOOK",
+      "title": "联调下单发现单笔订单两条扣库存记录（E22 悬念钩子）",
+      "storyline": "career",
+      "firstAppearsIn": "E21",
+      "prerequisiteEvents": [
+        "EVT_E21_UDF_AND_WHILE_HANDBOOK"
+      ],
+      "triggerCondition": "E21 第五幕收尾回信归档后触发，作为衔接 E22（工单 T08B）的自然转折点。",
+      "involvedRoles": [
+        "su",
+        "chen",
+        "tang",
+        "lu"
+      ],
+      "businessImpact": "暴露试算通过不代表下单扣库存闭环安全，推动全班在 E22 查清存储过程与触发器各自的唯一职责。",
+      "knowledgeIds": [
+        "K125",
+        "K127"
+      ],
+      "followUpEpisodes": [
+        "E22"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": false,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "E21 尾声收到苏瑾关于测试单 O2201 双扣库存的告警截图，留待 E22 拆解排查。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "教师单独试讲 E21 且不立即衔接 E22 时",
+        "injectedContext": "可将此钩子作为课末 30 秒风险预告展示，不强制要求当前课次展开存储过程与触发器代码。",
+        "suppressJokesOrCallbacks": [
+          "不剧透 E22 中具体的触发器双扣代码位置"
+        ]
+      }
+    }
+  ]
+}

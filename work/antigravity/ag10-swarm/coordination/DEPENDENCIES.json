@@ -1,0 +1,94 @@
+{
+  "updatedAt": "2026-12-15T19:12:00+08:00",
+  "updatedBy": "coord-ops",
+  "description": "AG10 蜂群跨组接口契约与关键路径依赖关系图",
+  "interfaces": [
+    {
+      "id": "IF-01",
+      "name": "公共标准与课程映射基线",
+      "provider": "coord-ops",
+      "consumers": ["course-e01-04", "course-e05-08", "course-e09-12", "course-e13-16", "course-e17-20", "course-e21-24", "platform-preview", "qa-e2e"],
+      "artifacts": ["standards/", "curriculum/", "business/", "knowledge/"],
+      "status": "已就绪"
+    },
+    {
+      "id": "IF-02",
+      "name": "个人实验库归属校验模板与 24 课安全 SQL",
+      "provider": "db-safety",
+      "consumers": ["course-e17-20", "course-e21-24", "student-packages", "qa-auditor"],
+      "artifacts": ["database/SQL_SAFE_GUARD_TEMPLATE.sql", "courses/E01..E24/lab/*.sql", "database/DB_SAFETY_AUDIT.md"],
+      "status": "已复验"
+    },
+    {
+      "id": "IF-03",
+      "name": "24 课互动计算引擎与浏览器渲染 API (window.AG10Widgets)",
+      "provider": "widgets-engine",
+      "consumers": ["platform-preview", "course-e09-12", "course-e13-16", "course-e17-20", "qa-e2e", "student-sim"],
+      "artifacts": ["preview/widgets-compute.mjs", "preview/widgets.js", "tests/test-widgets-compute.mjs"],
+      "status": "已复验"
+    },
+    {
+      "id": "IF-04",
+      "name": "24 课电影感两页开场播放器 API (window.AG10Openings)",
+      "provider": "openings-24",
+      "consumers": ["platform-preview", "qa-e2e", "student-sim", "qa-auditor"],
+      "artifacts": ["openings/openings-data.json", "preview/openings.js", "preview/openings-player.css"],
+      "status": "已复验"
+    },
+    {
+      "id": "IF-05",
+      "name": "美术与动画资产注册表 (art/ASSET_REGISTRY.json)",
+      "provider": "art-director",
+      "consumers": ["platform-preview", "openings-24", "qa-auditor"],
+      "artifacts": ["art/ASSET_REGISTRY.json", "art/generated/", "animation/"],
+      "status": "已复验"
+    },
+    {
+      "id": "IF-06",
+      "name": "剧情/跳课摘要/百炼语音字幕与离线降级清单",
+      "provider": "story-audio",
+      "consumers": ["platform-preview", "qa-auditor", "student-sim"],
+      "artifacts": ["story/JUMP_IN_RECAPS_24.json", "audio/VOICE_LINES_24.json", "audio/SUBTITLES_24.json", "audio/AUDIO_GENERATION_STATUS.json"],
+      "status": "已复验"
+    },
+    {
+      "id": "IF-07",
+      "name": "缺失学生数据文件与 24 份学生安全手册/压缩包",
+      "provider": "student-packages",
+      "consumers": ["course-e01-04", "course-e05-08", "course-e09-12", "course-e13-16", "platform-preview", "qa-e2e", "student-sim", "qa-auditor"],
+      "artifacts": ["courses/E02/lab/*.csv", "courses/E03/lab/*.json", "courses/E13/lab/*.json", "courses/E01..E24/student-handbook.md", "student-packages/"],
+      "status": "已复验"
+    },
+    {
+      "id": "IF-08",
+      "name": "全学期候选运行平台（4310）与通用契约层",
+      "provider": "platform-preview",
+      "consumers": ["qa-e2e", "student-sim", "qa-auditor"],
+      "artifacts": ["platform/platform-contracts.mjs", "preview/serve.mjs", "preview/index.html", "preview/app.js"],
+      "status": "已复验"
+    },
+    {
+      "id": "IF-09",
+      "name": "90 分钟教学节奏审查与 24 份独立教师走课指南",
+      "provider": "pedagogy-90m",
+      "consumers": ["course-e01-04", "course-e05-08", "course-e09-12", "course-e13-16", "course-e17-20", "course-e21-24", "student-sim", "qa-auditor"],
+      "artifacts": ["pedagogy/PACING_90MIN_24.json", "pedagogy/TEACHING_EXPERT_REVIEW.md", "courses/E01..E24/teacher-guide.md"],
+      "status": "已复验"
+    },
+    {
+      "id": "IF-10",
+      "name": "全量静态校验、浏览器 E2E 与模拟学生缺陷回流",
+      "provider": "qa-e2e",
+      "consumers": ["qa-auditor", "coord-ops", "platform-preview", "widgets-engine", "openings-24"],
+      "artifacts": ["reports/VALIDATION_SUMMARY.md", "reports/E2E_BROWSER_REPORT.md", "reports/e2e-screenshots/"],
+      "status": "已复验"
+    }
+  ],
+  "criticalPath": [
+    "IF-01 (公共基线就绪) -> 蜂群 B/C/D/E+H/F/G/I/K+J/包工程并行研发",
+    "IF-02 (db-safety 24课SQL加固) -> student-packages 最终全量打包复验",
+    "IF-03 (widgets-engine) + IF-04 (openings-24) + IF-05 (art-director) + IF-06 (story-audio) -> IF-08 (platform-preview 集成)",
+    "IF-08 + 全学期24课 + IF-07 -> qa-e2e 真浏览器三档分辨率 E2E & student-sim 9画像走查",
+    "全部交付 + 缺陷返工 -> qa-auditor 源码级独立终审 -> coord-ops 刷新终版九件套与总交接"
+  ]
+}

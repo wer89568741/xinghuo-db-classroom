@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "2.0.0",
+  "docId": "AG10-AUDIO-SFX-MANIFEST",
+  "updatedAt": "2026-12-15",
+  "owner": "story-audio",
+  "policy": {
+    "thirdPartyCopyrightAssetsAllowed": false,
+    "offlineProceduralEngine": "AG08 WebAudio Foley Engine (work/antigravity/ag08-transition/src/core/foley.ts)",
+    "globalMuteSync": true,
+    "neverBlockLabInteraction": true,
+    "maxConcurrentSfx": 2,
+    "volumeCeilingDb": -12
+  },
+  "categories": [
+    { "id": "office_im", "label": "办公即时通讯与邮件提示" },
+    { "id": "workspace_foley", "label": "桌面工位与设备拟音" },
+    { "id": "alert_feedback", "label": "数据校验、告警与状态反馈" },
+    { "id": "scene_transition", "label": "场景推镜、转场与道具声" },
+    { "id": "phone_call", "label": "电话振铃与通话状态音" }
+  ],
+  "sfx": [
+    {
+      "sfxId": "sfx_im_ping_normal",
+      "category": "office_im",
+      "name": "普通工作群消息提示",
+      "usage": "同事常规 IM 提醒、邻座无声短消息切轻提示（可选）",
+      "implementation": "procedural_webaudio",
+      "synthesisProfile": "双音短正弦波轻叩 (740Hz -> 988Hz, 90ms, 柔包络)",
+      "durationMs": 140,
+      "defaultVolume": 0.35,
+      "generationStatus": "程序化离线就绪（WebAudio 合成，无需外部音频文件）",
+      "episodes": ["E01", "E02", "E04", "E06", "E08", "E10", "E14", "E16", "E19", "E21", "E24"]
+    },
+    {
+      "sfxId": "sfx_im_urgent_badge",
+      "category": "office_im",
+      "name": "临时紧急消息红点提示",
+      "usage": "老周下班前连环催单、运营刷转圈催促、客服突发截图上报、直播夜超卖告警",
+      "implementation": "procedural_webaudio",
+      "synthesisProfile": "短促三连轻敲音 (880Hz, 60ms × 2, 衰减干净无刺耳感)",
+      "durationMs": 220,
+      "defaultVolume": 0.45,
+      "generationStatus": "程序化离线就绪（WebAudio 合成，无需外部音频文件）",
+      "episodes": ["E09", "E11", "E12", "E15", "E18", "E20", "E23", "E24"]
+    },
+    {
+      "sfxId": "sfx_mail_pop",
+      "category": "office_im",
+      "name": "邮件弹出与附件到达",
+      "usage": "许岚派工邮件、县助农办与运营双口径邮件撞车、老周发来三份最终版 Excel",
+      "implementation": "procedural_webaudio",
+      "synthesisProfile": "温润上滑音 (523Hz -> 659Hz, 160ms, 低通滤波)",
+      "durationMs": 180,
+      "defaultVolume": 0.38,
+      "generationStatus": "程序化离线就绪（WebAudio 合成，无需外部音频文件）",
+      "episodes": ["E01", "E02", "E05", "E15", "E17", "E24"]
+    },
+    {
+      "sfxId": "sfx_keyboard_burst",
+      "category": "workspace_foley",
+      "name": "机械键盘短敲击",
+      "usage": "推镜进入主角电脑、执行 SQL 前短促敲击反馈（切入实操后自动静默）",
+      "implementation": "procedural_webaudio",
+      "synthesisProfile": "带通白噪声微脉冲序列 (4–6 击, 1800–3200Hz)",
+      "durationMs": 320,
+      "defaultVolume": 0.28,
+      "generationStatus": "程序化离线就绪（WebAudio 合成，无需外部音频文件）",
+      "episodes": ["E08", "E09", "E10", "E12", "E14", "E16", "E17", "E20", "E22", "E23", "E24"]
+    },
+    {
+      "sfxId": "sfx_mouse_click",
+      "category": "workspace_foley",
+      "name": "鼠标轻点确认",
+      "usage": "打开工单卡片、切换视图标签、点击执行按钮",
+      "implementation": "procedural_webaudio",
+      "synthesisProfile": "单次高通瞬态点击 (2400Hz, 22ms)",
+      "durationMs": 30,
+      "defaultVolume": 0.25,
+      "generationStatus": "程序化离线就绪（WebAudio 合成，无需外部音频文件）",
+      "episodes": ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17", "E18", "E19", "E20", "E21", "E22", "E23", "E24"]
+    },
+    {
+      "sfxId": "sfx_chair_swivel",
+      "category": "workspace_foley",
+      "name": "办公转椅轻滑声",
+      "usage": "苏瑾听见“绝对没问题”摘耳机转椅、唐悦拉椅子靠过来帮陈一航救场",
+      "implementation": "procedural_webaudio",
+      "synthesisProfile": "低频粉红噪声扫频 (160Hz -> 320Hz, 280ms)",
+      "durationMs": 300,
+      "defaultVolume": 0.30,
+      "generationStatus": "程序化离线就绪（WebAudio 合成，无需外部音频文件）",
+      "episodes": ["E07", "E09", "E12", "E21", "E22", "E24"]
+    },
+    {
+      "sfxId": "sfx_coffee_cup_set",
+      "category": "workspace_foley",
+      "name": "咖啡杯/保温杯轻放桌面",
+      "usage": "陆工拧保温杯/放杯、E07 咖啡赌约、E24 递无糖咖啡",
+      "implementation": "procedural_webaudio",
+      "synthesisProfile": "短木质共鸣低击 (220Hz + 480Hz, 75ms)",
+      "durationMs": 95,
+      "defaultVolume": 0.32,
+      "generationStatus": "程序化离线就绪（WebAudio 合成，无需外部音频文件）",
+      "episodes": ["E01", "E05", "E07", "E17", "E23", "E24"]
+    },
+    {
+      "sfxId": "sfx_folder_close",
+      "category": "scene_transition",
+      "name": "蓝文件夹翻开与合上",
+      "usage": "许岚翻开蓝文件夹记两栏（E09）、终幕微笑合上蓝文件夹（E24）",
+      "implementation": "procedural_webaudio",
+      "synthesisProfile": "纸页摩擦白噪 + 轻合低沉收尾 (240ms)",
+      "durationMs": 260,
+      "defaultVolume": 0.36,
+      "generationStatus": "程序化离线就绪（WebAudio 合成，无需外部音频文件）",
+      "episodes": ["E01", "E09", "E15", "E23", "E24"]
+    },
+    {
+      "sfxId": "sfx_alert_constraint_hit",
+      "category": "alert_feedback",
+      "name": "约束拦截 / 数据异常提醒",
+      "usage": "E09 出现 -5 箱或 CHECK 拦截成功、E12 影响 3 行告警、E22 双扣异常、E23 并发超卖拦截",
+      "implementation": "procedural_webaudio",
+      "synthesisProfile": "克制双音下行提示 (587Hz -> 440Hz, 210ms, 绝不刺耳吓人)",
+      "durationMs": 240,
+      "defaultVolume": 0.42,
+      "generationStatus": "程序化离线就绪（WebAudio 合成，无需外部音频文件）",
+      "episodes": ["E09", "E12", "E17", "E20", "E22", "E23", "E24"]
+    },
+    {
+      "sfxId": "sfx_milestone_pass",
+      "category": "alert_feedback",
+      "name": "阶段核验通过 / 签收盖章",
+      "usage": "E10 互换建库通过、E14 七表并肩署名、E17 找回山南社、E21 赢得苏师姐认可、E24 通关签收",
+      "implementation": "procedural_webaudio",
+      "synthesisProfile": "温暖三音阶和弦轻响 (523Hz -> 659Hz -> 784Hz, 340ms)",
+      "durationMs": 360,
+      "defaultVolume": 0.40,
+      "generationStatus": "程序化离线就绪（WebAudio 合成，无需外部音频文件）",
+      "episodes": ["E04", "E09", "E10", "E14", "E17", "E21", "E23", "E24"]
+    },
+    {
+      "sfxId": "sfx_camera_zoom_desktop",
+      "category": "scene_transition",
+      "name": "办公室推镜切入主角桌面",
+      "usage": "微缩办公室视图平滑推进至主角电脑工作台（对齐 AG08 转场）",
+      "implementation": "procedural_webaudio",
+      "synthesisProfile": "轻柔空气扫频 + 屏幕唤醒微鸣 (320ms)",
+      "durationMs": 340,
+      "defaultVolume": 0.28,
+      "generationStatus": "程序化离线就绪（WebAudio 合成，无需外部音频文件）",
+      "episodes": ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17", "E18", "E19", "E20", "E21", "E22", "E23", "E24"]
+    },
+    {
+      "sfxId": "sfx_glass_door_pull",
+      "category": "scene_transition",
+      "name": "公司玻璃门拉动与开启",
+      "usage": "E01 两人拉错“推”字门闷响、E24 终幕看清“拉”字一次顺畅拉开",
+      "implementation": "procedural_webaudio",
+      "synthesisProfile": "金属把手轻叩 + 低频阻尼滑动 (380ms)",
+      "durationMs": 400,
+      "defaultVolume": 0.35,
+      "generationStatus": "程序化离线就绪（WebAudio 合成，无需外部音频文件）",
+      "episodes": ["E01", "E24"]
+    },
+    {
+      "sfxId": "sfx_phone_ring_short",
+      "category": "phone_call",
+      "name": "通话栏拨出与接通音",
+      "usage": "E02 尾声客户回电证实两位陈老师、E17 老周联系山南社回电、E24 终幕全量签收后接通陆工休假电话",
+      "implementation": "procedural_webaudio",
+      "synthesisProfile": "柔和双频嘟声一次 + 接通轻嗒 (650ms)",
+      "durationMs": 680,
+      "defaultVolume": 0.42,
+      "generationStatus": "程序化离线就绪（WebAudio 合成，无需外部音频文件）",
+      "episodes": ["E02", "E17", "E24"]
+    }
+  ]
+}

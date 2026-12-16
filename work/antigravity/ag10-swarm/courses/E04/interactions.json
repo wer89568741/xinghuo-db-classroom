@@ -1,0 +1,542 @@
+{
+  "episodeId": "E04",
+  "primaryWidget": {
+    "widgetId": "WDG_E04_ER_MAPPER",
+    "widgetType": "er_to_relation_mapper",
+    "title": "混合订单 E-R 图转关系模式与 PK/FK 校验台",
+    "description": "围绕 O0401（黔阳冰糖橙 + 永兴黄桃）与 O0402 混合订单，交互式完成实体与 1:N / M:N 联系辨识、独立关联表 OrderItem 拆分、PK/FK 参照核对，并一键对照三类常见错图反例与多批发货边界。",
+    "verificationLabel": "沙盒实算",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "mixedOrderSample": {
+        "orderId": "O0401",
+        "customerId": "C1",
+        "customerName": "陈明远（陈老师A）",
+        "address": "麓山路 18 号",
+        "orderTime": "2026-09-10 14:00:00",
+        "status": "待发货",
+        "items": [
+          {
+            "productId": "P1",
+            "productName": "黔阳冰糖橙",
+            "coopId": "COOP_A",
+            "coopName": "桥头合作社",
+            "quantity": 5,
+            "unitPrice": 55,
+            "currentPrice": 59,
+            "lineTotal": 275
+          },
+          {
+            "productId": "P5",
+            "productName": "永兴黄桃",
+            "coopId": "COOP_B",
+            "coopName": "青溪合作社",
+            "quantity": 2,
+            "unitPrice": 48,
+            "currentPrice": 48,
+            "lineTotal": 96
+          }
+        ],
+        "expectedHistoricalTotal": 371,
+        "wrongCurrentPriceTotal": 391,
+        "companionOrder": {
+          "orderId": "O0402",
+          "customerId": "C2",
+          "customerName": "陈志强（陈老师B）",
+          "address": "芙蓉路 28 号",
+          "orderTime": "2026-09-11 09:30:00",
+          "status": "已支付",
+          "items": [
+            {
+              "productId": "P1",
+              "productName": "黔阳冰糖橙",
+              "coopId": "COOP_A",
+              "coopName": "桥头合作社",
+              "quantity": 3,
+              "unitPrice": 59,
+              "currentPrice": 59,
+              "lineTotal": 177
+            },
+            {
+              "productId": "P3",
+              "productName": "湘西高山猕猴桃",
+              "coopId": "COOP_B",
+              "coopName": "青溪合作社",
+              "quantity": 1,
+              "unitPrice": 39,
+              "currentPrice": 39,
+              "lineTotal": 39
+            }
+          ],
+          "expectedHistoricalTotal": 216
+        },
+        "multiBatchShipmentExtension": {
+          "inCoreSchema": false,
+          "orderId": "O0401",
+          "productId": "P1",
+          "orderedBoxes": 5,
+          "batches": [
+            {
+              "shipmentId": "SH01",
+              "batchNo": 1,
+              "shippedQty": 3,
+              "status": "已签收"
+            },
+            {
+              "shipmentId": "SH02",
+              "batchNo": 2,
+              "shippedQty": 2,
+              "status": "待发运"
+            }
+          ],
+          "boundaryNote": "一笔 5 箱明细拆两车发货属于首期核心关系模式与七表范围之外的扩展记录，需单列说明并另向仓库老赵核实。"
+        }
+      },
+      "entities": [
+        {
+          "id": "Cooperative",
+          "chineseName": "合作社",
+          "pk": "CoopID",
+          "attributes": [
+            "CoopID",
+            "CoopName",
+            "County",
+            "ContactPhone"
+          ],
+          "sampleCount": 3
+        },
+        {
+          "id": "Product",
+          "chineseName": "商品",
+          "pk": "ProductID",
+          "attributes": [
+            "ProductID",
+            "ProductName",
+            "CurrentPrice",
+            "Unit"
+          ],
+          "sampleCount": 3
+        },
+        {
+          "id": "Customer",
+          "chineseName": "顾客",
+          "pk": "CustomerID",
+          "attributes": [
+            "CustomerID",
+            "CustomerName",
+            "Phone",
+            "Address"
+          ],
+          "sampleCount": 2
+        },
+        {
+          "id": "Orders",
+          "chineseName": "订单",
+          "pk": "OrderID",
+          "attributes": [
+            "OrderID",
+            "OrderTime",
+            "Status"
+          ],
+          "sampleCount": 2
+        }
+      ],
+      "relationships": [
+        {
+          "id": "REL_SUPPLY",
+          "name": "供货",
+          "from": "Cooperative",
+          "to": "Product",
+          "cardinality": "1:N",
+          "bridgeTable": null,
+          "attributes": [],
+          "mappingRule": "1:N 联系合入多端：在 Product 表中加入外码 CoopID 参照 Cooperative(CoopID)。"
+        },
+        {
+          "id": "REL_PLACE",
+          "name": "下单",
+          "from": "Customer",
+          "to": "Orders",
+          "cardinality": "1:N",
+          "bridgeTable": null,
+          "attributes": [],
+          "mappingRule": "1:N 联系合入多端：在 Orders 表中加入外码 CustomerID 参照 Customer(CustomerID)，彻底区分同名顾客 C1/C2。"
+        },
+        {
+          "id": "REL_CONTAINS",
+          "name": "包含",
+          "from": "Orders",
+          "to": "Product",
+          "cardinality": "M:N",
+          "bridgeTable": "OrderItem",
+          "attributes": [
+            "Quantity",
+            "UnitPrice"
+          ],
+          "mappingRule": "M:N 联系独立成表 OrderItem，将两端主码 (OrderID, ProductID) 合并为复合主码并分别设为外码，同时携带联系属性 Quantity 与 UnitPrice。"
+        }
+      ],
+      "relationSchemas": [
+        {
+          "table": "Cooperative",
+          "chineseName": "合作社",
+          "pk": [
+            "CoopID"
+          ],
+          "fk": [],
+          "columns": [
+            "CoopID",
+            "CoopName",
+            "County",
+            "ContactPhone"
+          ],
+          "sourceRule": "实体 Cooperative 直接转换为独立关系模式",
+          "sampleRows": [
+            {
+              "CoopID": "COOP_A",
+              "CoopName": "桥头合作社",
+              "County": "黔阳县",
+              "ContactPhone": "0745-0000001"
+            },
+            {
+              "CoopID": "COOP_B",
+              "CoopName": "青溪合作社",
+              "County": "麻阳县",
+              "ContactPhone": "0745-0000002"
+            },
+            {
+              "CoopID": "COOP_C",
+              "CoopName": "山南合作社",
+              "County": "通道县",
+              "ContactPhone": "0745-0000003"
+            }
+          ]
+        },
+        {
+          "table": "Product",
+          "chineseName": "商品",
+          "pk": [
+            "ProductID"
+          ],
+          "fk": [
+            {
+              "column": "CoopID",
+              "references": "Cooperative(CoopID)"
+            }
+          ],
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "CurrentPrice",
+            "Unit",
+            "CoopID"
+          ],
+          "sourceRule": "实体 Product 转换并吸纳 1:N 供货联系的一端主码 CoopID 作外码",
+          "sampleRows": [
+            {
+              "ProductID": "P1",
+              "ProductName": "黔阳冰糖橙",
+              "CurrentPrice": 59,
+              "Unit": "箱",
+              "CoopID": "COOP_A"
+            },
+            {
+              "ProductID": "P3",
+              "ProductName": "湘西高山猕猴桃",
+              "CurrentPrice": 39,
+              "Unit": "箱",
+              "CoopID": "COOP_B"
+            },
+            {
+              "ProductID": "P5",
+              "ProductName": "永兴黄桃",
+              "CurrentPrice": 48,
+              "Unit": "箱",
+              "CoopID": "COOP_B"
+            }
+          ]
+        },
+        {
+          "table": "Customer",
+          "chineseName": "顾客",
+          "pk": [
+            "CustomerID"
+          ],
+          "fk": [],
+          "columns": [
+            "CustomerID",
+            "CustomerName",
+            "Phone",
+            "Address"
+          ],
+          "sourceRule": "实体 Customer 直接转换为独立关系模式，以 CustomerID 区分同名顾客",
+          "sampleRows": [
+            {
+              "CustomerID": "C1",
+              "CustomerName": "陈明远",
+              "Phone": "00000000001",
+              "Address": "麓山路 18 号"
+            },
+            {
+              "CustomerID": "C2",
+              "CustomerName": "陈志强",
+              "Phone": "00000000002",
+              "Address": "芙蓉路 28 号"
+            }
+          ]
+        },
+        {
+          "table": "Orders",
+          "chineseName": "订单",
+          "pk": [
+            "OrderID"
+          ],
+          "fk": [
+            {
+              "column": "CustomerID",
+              "references": "Customer(CustomerID)"
+            }
+          ],
+          "columns": [
+            "OrderID",
+            "CustomerID",
+            "OrderTime",
+            "Status"
+          ],
+          "sourceRule": "实体 Orders 转换并吸纳 1:N 下单联系的一端主码 CustomerID 作外码",
+          "sampleRows": [
+            {
+              "OrderID": "O0401",
+              "CustomerID": "C1",
+              "OrderTime": "2026-09-10 14:00:00",
+              "Status": "待发货"
+            },
+            {
+              "OrderID": "O0402",
+              "CustomerID": "C2",
+              "OrderTime": "2026-09-11 09:30:00",
+              "Status": "已支付"
+            }
+          ]
+        },
+        {
+          "table": "OrderItem",
+          "chineseName": "订单明细",
+          "pk": [
+            "OrderID",
+            "ProductID"
+          ],
+          "fk": [
+            {
+              "column": "OrderID",
+              "references": "Orders(OrderID)"
+            },
+            {
+              "column": "ProductID",
+              "references": "Product(ProductID)"
+            }
+          ],
+          "columns": [
+            "OrderID",
+            "ProductID",
+            "Quantity",
+            "UnitPrice"
+          ],
+          "sourceRule": "Orders 与 Product 的 M:N 包含联系独立转换为关联表，携带联系属性 Quantity 与 UnitPrice",
+          "sampleRows": [
+            {
+              "OrderID": "O0401",
+              "ProductID": "P1",
+              "Quantity": 5,
+              "UnitPrice": 55
+            },
+            {
+              "OrderID": "O0401",
+              "ProductID": "P5",
+              "Quantity": 2,
+              "UnitPrice": 48
+            },
+            {
+              "OrderID": "O0402",
+              "ProductID": "P1",
+              "Quantity": 3,
+              "UnitPrice": 59
+            },
+            {
+              "OrderID": "O0402",
+              "ProductID": "P3",
+              "Quantity": 1,
+              "UnitPrice": 39
+            }
+          ]
+        }
+      ],
+      "antiPatterns": [
+        {
+          "id": "ANTI_E04_ORG_TREE",
+          "label": "错图反例 1：合作社→商品→订单层级组织架构图",
+          "schemaPreview": "Cooperative(CoopID) -> Product(ProductID, CoopID) -> Orders(OrderID, ProductID)",
+          "brokenTest": "录入混合订单 O0401（含 COOP_A 的 P1 与 COOP_B 的 P5）",
+          "failureMessage": "Orders 仅能挂在单一商品/单一合作社下方，无法表达跨两家合作社的一单多品，且被迫复制 OrderID 导致主键冲突。"
+        },
+        {
+          "id": "ANTI_E04_REPEAT_COLUMNS",
+          "label": "错图反例 2：把商品塞进订单表导致重复列",
+          "schemaPreview": "Orders(OrderID PK, CustomerID FK, ProductID_1, Qty_1, ProductID_2, Qty_2)",
+          "brokenTest": "客户在 O0401 中追加第 3 种水果 P3 湘西猕猴桃，或按商品汇总 P1 总销量",
+          "failureMessage": "列数写死为 2 种水果，买第 3 种立即无处存放；空单品行产生大量 NULL；统计 P1 总箱数须横扫所有重复列，违反第一范式与可扩展性。"
+        },
+        {
+          "id": "ANTI_E04_MISSING_UNITPRICE",
+          "label": "错图反例 3：OrderItem 省略 UnitPrice 直接引用商品现价",
+          "schemaPreview": "OrderItem(OrderID PK/FK, ProductID PK/FK, Quantity)  -- 缺少 UnitPrice",
+          "brokenTest": "P1 黔阳冰糖橙由昨日活动价 55 元涨至今日现价 59 元后重算 O0401",
+          "failureMessage": "历史订单 O0401 金额被错误改算为 5×59 + 2×48 = 391 元，凭空多出 20 元账目偏差（正确应为 371 元）。"
+        }
+      ],
+      "peerCheckScenarios": [
+        {
+          "id": "PEER_ONE_ORDER_MULTI_PROD",
+          "title": "验证一单多品（O0401）",
+          "prompt": "仅依据五表关系模式与样例行，读出 O0401 归哪位顾客、包含哪两款水果、各归哪家合作社、历史成交总额是多少。",
+          "expectedAnswerSummary": "顾客 C1 陈明远；包含 P1 黔阳冰糖橙（COOP_A 桥头社，5 箱×55 元=275 元）与 P5 永兴黄桃（COOP_B 青溪社，2 箱×48 元=96 元）；合计 7 箱，历史总额 371 元。"
+        },
+        {
+          "id": "PEER_ONE_PROD_MULTI_ORDER",
+          "title": "验证一品多单（P1）",
+          "prompt": "仅依据 OrderItem 与 Orders、Customer，追踪 P1 黔阳冰糖橙出现在哪几张订单中、累计订购多少箱、各按多少单价成交。",
+          "expectedAnswerSummary": "出现在 O0401（C1 陈明远，5 箱，55 元）与 O0402（C2 陈志强，3 箱，59 元）共 2 笔订单，累计订购 8 箱。"
+        },
+        {
+          "id": "PEER_OUT_OF_SCOPE_SHIPMENT",
+          "title": "识别无法表达的事实（多批发货）",
+          "prompt": "仓库告知 O0401 的 5 箱冰糖橙第一车发了 3 箱已签收、第二车待发 2 箱，请问这五张表里哪一列能存这两车批次？",
+          "expectedAnswerSummary": "五张核心表均无发运批次与签收明细列；需单列为七表之外的扩展记录（如 Shipment / ShipmentItem）并另向仓库核实。"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "stepId": "STEP_01_PREDICT",
+        "title": "预测：数量与成交价归属",
+        "prompt": "在 Orders 与 Product 之间若只画一条连线，Quantity（5 箱）和 UnitPrice（55 元）应归属哪一侧？",
+        "expectedOutcome": "归属于 Orders 与 Product 之间的 M:N “包含”联系，而非任一单侧实体。"
+      },
+      {
+        "stepId": "STEP_02_CARDINALITY",
+        "title": "标注三条核心联系基数",
+        "prompt": "分别确认 Cooperative-Product（供货）、Customer-Orders（下单）、Orders-Product（包含）的联系基数。",
+        "expectedOutcome": "供货 1:N、下单 1:N、包含 M:N。"
+      },
+      {
+        "stepId": "STEP_03_CONVERT",
+        "title": "转换为五表关系模式并标 PK/FK",
+        "prompt": "依据 1:N 合入多端、M:N 独立成表规则，生成 5 张表并检查复合主码与双外码。",
+        "expectedOutcome": "OrderItem 主码为 (OrderID, ProductID)，含外码 OrderID->Orders 与 ProductID->Product 及属性 Quantity、UnitPrice。"
+      },
+      {
+        "stepId": "STEP_04_COUNTEREXAMPLE",
+        "title": "反例对比与同桌互读边界",
+        "prompt": "对比重复列反例与漏价反例，完成一单多品（371 元）、一品多单（8 箱）与多批发货边界确认。",
+        "expectedOutcome": "明确重复列无法扩展至第 3 种水果，多批发货单列为扩展说明。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "RULE_E04_01",
+        "description": "必须包含 5 张关系模式：Cooperative、Product、Customer、Orders、OrderItem",
+        "checkType": "table_set_exact",
+        "expected": [
+          "Cooperative",
+          "Product",
+          "Customer",
+          "Orders",
+          "OrderItem"
+        ]
+      },
+      {
+        "ruleId": "RULE_E04_02",
+        "description": "OrderItem 主码必须为复合主码 (OrderID, ProductID)，且包含 Quantity 与 UnitPrice",
+        "checkType": "composite_pk_and_attrs",
+        "expected": {
+          "table": "OrderItem",
+          "pk": [
+            "OrderID",
+            "ProductID"
+          ],
+          "requiredColumns": [
+            "Quantity",
+            "UnitPrice"
+          ]
+        }
+      },
+      {
+        "ruleId": "RULE_E04_03",
+        "description": "4 条外码参照必须全部指向有效父表主码（Product.CoopID、Orders.CustomerID、OrderItem.OrderID、OrderItem.ProductID）",
+        "checkType": "fk_referential_closure",
+        "expected": 4
+      },
+      {
+        "ruleId": "RULE_E04_04",
+        "description": "混合订单 O0401 按 UnitPrice 核算为 371 元，区别于按商品现价误算的 391 元",
+        "checkType": "historical_amount_match",
+        "expected": {
+          "O0401": 371,
+          "O0402": 216,
+          "wrongCurrentPriceO0401": 391
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E04_01",
+        "title": "树状组织架构图：合作社→商品→订单",
+        "wrongAssumption": "误以为数据库实体关系等同于公司上下级从属树，一个订单只能隶属于一家合作社的一款商品。",
+        "observedFailure": "混合订单 O0401 同时购买桥头社冰糖橙与青溪社黄桃，在树状图中无唯一父节点可挂，且商品 P1 跨 O0401/O0402 两单导致结构冲突。",
+        "rootCause": "把 M:N 业务联系错误简化为单向层级从属，忽视了“一单多品”与“一品多单”的双向多值特征。"
+      },
+      {
+        "id": "CE_E04_02",
+        "title": "订单表塞入重复列（ProductID_1 / Qty_1 / ProductID_2 / Qty_2）",
+        "wrongAssumption": "为了少建一张表，直接在 Orders 表末尾拼出固定数量的商品列和数量列。",
+        "observedFailure": "顾客一旦在一张单里买第 3 种水果（如加购 P3 猕猴桃）便无列可填；仅买 1 种水果的订单出现空列；统计 P1 总销量必须写冗长的跨列合并逻辑。",
+        "rootCause": "未将 M:N 联系独立转换为关联表，试图用定长水平列承载不定长业务集合。"
+      },
+      {
+        "id": "CE_E04_03",
+        "title": "关联表遗漏成交单价 UnitPrice",
+        "wrongAssumption": "认为商品表已有 CurrentPrice 字段，明细表只需记 OrderID、ProductID 和 Quantity 即可。",
+        "observedFailure": "次日 P1 冰糖橙由活动价 55 元调回现价 59 元，重算 O0401 得到 391 元而非实付 371 元，历史账目被静默篡改。",
+        "rootCause": "混淆了商品实体当前属性（CurrentPrice）与交易发生瞬间的联系快照属性（UnitPrice）。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "点击互动台“重置映射与反例视图”按钮，恢复空白映射区与 O0401/O0402 初始单据快照；不影响班级选角与前课记忆。",
+      "verificationAfterRecovery": "确认五表区回到待转换初始态、O0401 历史总额核验值显示 371 元、所有反例对比卡片可独立重新切换。"
+    },
+    "executionMode": "[沙盒实时计算]",
+    "sourceDatasetRef": "lab/mixed-order-sample.json",
+    "classroomPredictionPrompt": "动笔前先集体判断：O0401 一笔订单里同时买了桥头合作社的黔阳冰糖橙（5箱）和青溪合作社的永兴黄桃（2箱），如果直接在 Orders 表加“商品1、商品2”两列，客户再加买第三种湘西高山猕猴桃（P3）会发生什么？",
+    "businessValueSummary": "将“纸上谈兵的 E-R 图”转化为可落地建表的五表主外键契约，让任意同事拿着模式就能无歧义读回跨社混合订单的准确历史账目，同时诚实标出多批发货的扩展边界。"
+  },
+  "auxiliaryWidgets": [
+    {
+      "widgetId": "WDG_E04_PEER_CHECKLIST",
+      "title": "同桌互读四项快速核验卡",
+      "purpose": "供同桌互换纸面或电子图纸后逐项勾选：一单多品 O0401（371 元）、一品多单 P1（8 箱）、PK/FK 闭环、多批发货边界单列。"
+    }
+  ],
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

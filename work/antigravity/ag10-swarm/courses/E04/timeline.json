@@ -1,0 +1,240 @@
+{
+  "episodeId": "E04",
+  "totalMinutes": 90,
+  "bufferMinutes": 8,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节 · 拆解组织架构图误区与绘制混合订单 E-R 图",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E04_S1_01",
+          "title": "两页开场与机房任务导入",
+          "startMin": 0,
+          "endMin": 6,
+          "durationMinutes": 6,
+          "teachingStep": "opening",
+          "owner": "教师 + 开场播放器",
+          "classroomAction": "播放两页开场，展示 O0401 混合订单（黔阳冰糖橙 5 箱 + 永兴黄桃 2 箱）；若跳课进入则口头宣读前情卡片，确认机房本地绘图工具与学生指导书已打开。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "这张 O0401 订单里装着两家合作社的水果，跟上周单品纸条有什么不同？"
+          ],
+          "fallbackNote": "断网或投影异常时直接朗读指导书第 1 页业务单据表格。"
+        },
+        {
+          "id": "E04_S1_02",
+          "title": "业务争议：你画的是组织架构图吗",
+          "startMin": 6,
+          "endMin": 14,
+          "durationMinutes": 8,
+          "teachingStep": "business_problem",
+          "owner": "唐悦 + 陈一航 + 教师控场",
+          "classroomAction": "大屏展示陈一航自上而下排列的“合作社→商品→订单”层级草图，播放唐悦发问“这箱橙子究竟归哪个部门”，引导全班发现树状层级图无法表达跨合作社混合订单与一品多单。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "按陈一航的上下层级图，订单 O0401 同时买了桥头社的橙子和青溪社的黄桃，它该挂在哪个合作社下面？",
+            "商品 P1 既出现在 O0401 又出现在 O0402，一张树状图能把它同时画在两个位置吗？"
+          ],
+          "fallbackNote": "若班级有同学提前识破树状图错误，直接切入 story.json 提前识破分支，请该同学板书指出断裂点。"
+        },
+        {
+          "id": "E04_S1_03",
+          "title": "执行前预测：数量与成交价写在哪儿",
+          "startMin": 14,
+          "endMin": 20,
+          "durationMinutes": 6,
+          "teachingStep": "prediction",
+          "owner": "全班学生 + 教师",
+          "classroomAction": "在操作绘图前定格：若订单和商品之间只画一条连线，购买数量（5 箱/2 箱）与昨日成交单价（55 元）应该写在订单、写在商品，还是写在联系上？学生先在纸面/记录单写下预测再亮出结论。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果把数量写在商品实体上，另一位陈老师买 3 箱时，原来那 5 箱会被覆盖吗？",
+            "如果把成交单价写在订单实体上，同一张订单里橙子 55 元、黄桃 48 元，一个字段装得下吗？"
+          ],
+          "fallbackNote": "严禁未预测前直接展示标准 E-R 答案图。"
+        },
+        {
+          "id": "E04_S1_04",
+          "title": "机房独立实操一：绘制四实体 E-R 图并标基数",
+          "startMin": 20,
+          "endMin": 40,
+          "durationMinutes": 20,
+          "teachingStep": "operation",
+          "owner": "学生个人独立操作 + 教师巡堂",
+          "classroomAction": "学生使用机房本地绘图工具（Draw.io 离线版 / Visio / 纸笔草图）独立绘制 Cooperative、Product、Customer、Orders 四实体 E-R 图，标出主码属性、1:N 与 M:N 基数以及联系属性 Quantity、UnitPrice。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "合作社与商品、顾客与订单、订单与商品这三条线的两端分别写 1 还是 N/M？依据是哪条业务事实？"
+          ],
+          "fallbackNote": "绘图软件故障时立即改用指导书背面方格纸手绘，不影响实验核心目标。"
+        },
+        {
+          "id": "E04_S1_05",
+          "title": "抽查展示与基数分歧观察",
+          "startMin": 40,
+          "endMin": 45,
+          "durationMinutes": 5,
+          "teachingStep": "observation",
+          "owner": "教师 + 2名学生代表",
+          "classroomAction": "投屏展示 2 份匿名学生草图（一份漏标联系属性或误标 1:N，一份规范标出 M:N 与联系属性），引导全班对照混合订单 O0401/O0402 检验是否读得出每款水果箱数。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "遮住业务原单只看这张图，你能指着图说出 O0401 买了 5 箱冰糖橙、2 箱黄桃吗？"
+          ],
+          "fallbackNote": "可直接在黑板快速重绘两份草图的关键连线进行对比。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节 · 错图反例爆破、关系模式转换与同桌互读验收",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E04_S2_01",
+          "title": "对照反例：把商品编号塞进订单表的重复列陷阱",
+          "startMin": 45,
+          "endMin": 53,
+          "durationMinutes": 8,
+          "teachingStep": "counterexample",
+          "owner": "陆沉 + 教师互动演示",
+          "classroomAction": "在预览器 er_to_relation_mapper 组件中切换“重复列反例（Orders 含 ProductID_1/Qty_1/ProductID_2/Qty_2）”与“漏存成交价反例”，现场演示当客户买第 3 种水果或冰糖橙涨价到 59 元时如何导致表结构崩溃与账目多算 20 元（371 元变 391 元）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果在 Orders 里硬加 ProductID_1 和 ProductID_2，直播间促销时顾客一单买 6 种水果怎么办？",
+            "如果不存 UnitPrice 而直接查 Product.CurrentPrice，O0401 的总价会从 371 元变成多少？差的那 20 元谁赔？"
+          ],
+          "fallbackNote": "断网或大屏卡顿时用黑板画 2 行 6 列反例表格手工算 5×55+2×48=371 与 5×59+2×48=391。"
+        },
+        {
+          "id": "E04_S2_02",
+          "title": "机房独立实操二：E-R 转五表关系模式并标 PK/FK",
+          "startMin": 53,
+          "endMin": 68,
+          "durationMinutes": 15,
+          "teachingStep": "operation",
+          "owner": "学生个人独立操作 + 教师巡堂",
+          "classroomAction": "依据值班手册转换规则，学生独立将个人 E-R 图转换为 5 张关系模式（Cooperative、Product、Customer、Orders、OrderItem），逐表标注下划线主码（PK）与外码参照箭头（FK），并填入 O0401、O0402 样例元组自测。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "OrderItem 表为什么不能只用 OrderID 做主码，也不能只用 ProductID 做主码？",
+            "Product 表里的 CoopID 和 Orders 表里的 CustomerID 分别对应 E-R 图里的哪两条 1:N 联系？"
+          ],
+          "fallbackNote": "在互动映射器中提供结构自检按钮，学生可逐表核对 PK/FK 完整性（离线运行）。"
+        },
+        {
+          "id": "E04_S2_03",
+          "title": "原因分析与同桌互读互检（一单多品 / 一品多单）",
+          "startMin": 68,
+          "endMin": 76,
+          "durationMinutes": 8,
+          "teachingStep": "root_cause",
+          "owner": "同桌两两互换 + 教师巡视",
+          "classroomAction": "同桌交换 E-R 图与关系模式记录表（原作者暂不口头提示）：接手人仅看对方图纸与关系模式，读出“一单多品”（O0401 的 P1+P5 及 371 元）与“一品多单”（P1 出现在 O0401 与 O0402 共 8 箱），并圈出一处图纸遗漏或无法表达的事实。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "不听同桌解释，光看他写的关系模式和样例行，你能查出 P1 总共被订走了几箱、分别卖给哪两位陈老师吗？"
+          ],
+          "fallbackNote": "单数座位同学与相邻两人组成 3 人循环互检小组。"
+        },
+        {
+          "id": "E04_S2_04",
+          "title": "业务解释：多批发货扩展边界与下课伏笔",
+          "startMin": 76,
+          "endMin": 82,
+          "durationMinutes": 6,
+          "teachingStep": "business_explanation",
+          "owner": "教师 + 陆沉 + 周明",
+          "classroomAction": "结合 O0401 的 5 箱冰糖橙分首车 3 箱（已签收）、次车 2 箱（待发运）两批出库场景，说明为何首期五表/未来七表不强行塞入多批发货表，要求学生在回信中单列扩展记录（Shipment/ShipmentItem）与仓库核实说明；结尾由老周抛问“换个存储位置会不会改掉订单”引出 E05。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "既然我们的五张表很清楚地记下了 5 箱和 55 元，为什么依然无法单靠它回答‘首车发了 3 箱、还剩 2 箱什么时候发’？"
+          ],
+          "fallbackNote": "时间偏紧时直接口述老周留给 E05 的悬念问题，不展开物理存储概念。"
+        },
+        {
+          "id": "E04_S2_05",
+          "title": "弹性缓冲、错图补修与实验包归档",
+          "startMin": 82,
+          "endMin": 90,
+          "durationMinutes": 8,
+          "teachingStep": "buffer",
+          "owner": "全体学生 + 教师",
+          "classroomAction": "预留 8 分钟弹性缓冲：针对互检未通过的复合主键/外码漏标问题现场返修，整理星火邮箱回信草稿并提交个人 E-R 图、关系模式记录表与多批发货扩展说明。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "提交前再核对最后一遍：主码是否唯一非空、外码是否都指向已存在主码、多批发货边界是否已单列？"
+          ],
+          "fallbackNote": "若前面实操用完缓冲，本环节压缩至 3 分钟集中收尾提交。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "若第 1 节结束时学生仍未完成 E-R 图初稿，或第 2 节开始已落后标准进度超过 8 分钟。",
+    "cuttableSegments": [
+      "E04_S1_05（抽查展示由 2 份减为 1 份，节省 3 分钟）",
+      "E04_S2_01（反例演示聚焦“订单表重复列”1 个主反例，漏价反例改为口头提问，节省 3 分钟）",
+      "E04_S2_05（弹性缓冲由 8 分钟压缩至 3 分钟，节省 5 分钟）"
+    ],
+    "minimumCorePath": "保留核心主线：混合订单争议 → 数量/单价归属预测 → 个人 E-R 图（含 M:N） → 转换为含 OrderItem 的 5 表关系模式并标 PK/FK → 同桌互读 O0401/P1 → 口头交代多批发货边界。",
+    "timeSavedMinutes": 11
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "云端大模型按需点评",
+      "阿里云百炼云端临场语音合成",
+      "在线绘图网页工具"
+    ],
+    "localSubstitutes": [
+      "本地离线课程预览器（preview/serve.mjs + er_to_relation_mapper 互动组件）",
+      "机房本地离线绘图软件（Draw.io Desktop / LibreOffice Draw）或 A4 方格纸手绘拍照",
+      "dialogue.json 内置纯字幕对白与 teacherPromptTriggers 离线备选提示语",
+      "student/ 目录本地 Markdown 实验指导书与同桌互检记录表"
+    ],
+    "continuitySteps": "断网时立即切至安静/纯字幕档位，严禁等待云端响应；学生用本地离线绘图工具或纸笔完成 E-R 图与五表模式，教师使用本地预览器演示重复列反例并按 timeline.json 原定 90 分钟节奏正常结课。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "E04_S1_02",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "请全班看陈一航画的三层树状图：混合订单 O0401 买了两家合作社的水果，它到底该画在桥头社下面还是青溪社下面？"
+    },
+    {
+      "segmentId": "E04_S1_03",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "step_back"
+      ],
+      "promptForClass": "动手画图前先写预测：订单和商品之间如果只拉一条线，5 箱和 55 元单价放在哪个实体都会出问题？为什么？"
+    },
+    {
+      "segmentId": "E04_S2_01",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "reset_lab"
+      ],
+      "promptForClass": "大家对比一下重复列反例表：若顾客在一张单里同时买 4 种湖南鲜果，或者冰糖橙明天涨到 59 元，这张表会在哪一列当场失效？"
+    },
+    {
+      "segmentId": "E04_S2_03",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "skip_to_next"
+      ],
+      "promptForClass": "同桌互检时原作者先闭麦：接手人请只看对方的五张关系模式，读回 O0401 买了什么、P1 被哪两笔单买了，以及图里还没法记录的一件物流事实。"
+    }
+  ]
+}

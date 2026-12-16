@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E11",
+  "lessonNo": 11,
+  "week": 6,
+  "title": "设计异常与函数依赖",
+  "storyTitle": "为什么一个电话要改八遍",
+  "subtitle": "从宽表里三个互相矛盾的合作社电话，解剖三类设计异常、函数依赖、最小覆盖与候选码",
+  "tickets": ["T03"],
+  "stageId": "stage4",
+  "act": 2,
+  "room": "教室",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K040",
+    "K041",
+    "K042",
+    "K043",
+    "K044",
+    "K045",
+    "K046",
+    "K047",
+    "K048",
+    "K049",
+    "K050",
+    "K051"
+  ],
+  "prerequisites": {
+    "episodes": ["E10"],
+    "knowledge": ["K010", "K172"],
+    "skipEntryNotice": "跳过 E10 直接进入 E11 时，系统自动提供一份 10 行原始宽表样本（RawOrderSheet）及 E10 试运行三表结构对照卡片，不强依赖前课交换脚本细节。"
+  },
+  "roles": ["zhou", "tang", "chen", "lu", "coop_a_rep"],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "故障溯源与依赖建模型",
+  "environment": {
+    "primaryEngine": "classroom_workshop",
+    "databaseName": "XiangNong_Stage4_WideDiag",
+    "schemaStage": "stage4",
+    "verificationLabels": ["[沙盒实时计算]", "[教学模拟与预设推演]"],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "试运行库刚跑通，桥头合作社（COOP_A）来电更换联系电话。老周觉得改个号码只需两分钟，唐悦却在历史宽表 RawOrderSheet 里圈出了 8 处桥头社记录和 3 个互相打架的电话号码。",
+    "injectedArtifacts": [
+      "原始混合宽表 RawOrderSheet（10 行 13 列，COOP_A 占 8 行含 3 个冲突号码）",
+      "E10 试运行三表结构卡片（Product / Customer / Orders）",
+      "函数依赖诊断与最小化推演卡片"
+    ],
+    "defaultPriorState": {
+      "wideTableRows": 10,
+      "coopARows": 8,
+      "coopAConflictingPhones": 3,
+      "trialTablesBuilt": true
+    }
+  }
+}

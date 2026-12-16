@@ -1,0 +1,241 @@
+{
+  "episodeId": "E07",
+  "primaryWidget": {
+    "widgetId": "WGT_E07_CALCULUS_COUNTEREXAMPLE",
+    "widgetType": "seven_step_card_flow",
+    "title": "E07 关系演算安全性检查与取消单反例证伪七步交互流",
+    "description": "离线互动卡片流：带领学生对比规则甲（从未下单）与规则乙（无已支付成交）的 TRC/DRC 表达式，排查无范围限定的不安全查询，通过切换合成测试社的订单状态实时观察结果分叉，并演练合法关系代数等价变换。",
+    "verificationLabel": "沙盒实算",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "cards": [
+        {
+          "step": "business_problem",
+          "title": "第 1 步 · 业务问题：两套写法在现有样例上结果完全一样，能互换吗？",
+          "prompt": "查看基础样本集 Dataset A（COOP_A 有已支付单 O701=100 元，COOP_B 有已支付单 O702=200 元，合成测试社 COOP_TEST_ZERO 无订单）。对比规则甲（从未下单）与规则乙（无已支付成交）的输出结果。",
+          "optionsOrAction": [
+            "规则甲输出：{ COOP_TEST_ZERO }（共 1 家）",
+            "规则乙输出：{ COOP_TEST_ZERO }（共 1 家）",
+            "核对争议：两份结果一字不差，能否据此宣布两者等价互换？"
+          ],
+          "revealEvidence": "在 Dataset A 中所有已有订单恰好全是“已支付”状态，掩盖了“存在非已支付订单”的业务场景，造成两条规则表面结果偶合一致。",
+          "counterexample": "拿 3 行顺风样本的结果一致当成普遍等价，上线后遇到退款单、取消单或待支付单立刻口径跑偏。",
+          "businessTakeaway": "有限样本上跑出相同结果只能说明“目前没撞出差异”，绝不能证明两条业务筛选规则普遍等价。"
+        },
+        {
+          "step": "prediction",
+          "title": "第 2 步 · 学生预测：你会押哪一边？能直接说出反例状态吗？",
+          "prompt": "在写出形式表达式前先表决：如果往订单表里补充一条合法记录，能否让规则甲与规则乙给出不同名单？（提前想到“取消单/未支付单”直接走主动识破分支，绝不强迫先猜错。）",
+          "optionsOrAction": [
+            "预测 A：两条规则等价，任何合法数据下输出永远相同",
+            "预测 B：不等价——只要存在“下过单但取消/未支付”的记录，两规则就会分叉（主动识破）"
+          ],
+          "revealEvidence": "选预测 B 的班级立即获得苏瑾认可，顺势进入 TRC/DRC 精确表达与最小反例构造；选预测 A 的同学保留原记录，在下一步形式化对照中自行发现状态谓词差异。",
+          "counterexample": "将“没卖出货（无有效成交）”与“连尝试下单都没有（从未下单）”在口语里混为一谈。",
+          "businessTakeaway": "精准测试的第一步，是敢于质疑“看起来差不多”的两句话在边界条件下是否真的一样。"
+        },
+        {
+          "step": "operation",
+          "title": "第 3 步 · 操作验证：用 TRC（K036）与 DRC（K037）写出两条规则",
+          "prompt": "分别用元组关系演算（行变量 t、u）和域关系演算（列域变量 cid、cname、cty、oid、amt、st）写清规则甲与规则乙，标出唯一多出来的核心谓词。",
+          "optionsOrAction": [
+            "规则甲 TRC：{ t.CoopID | Cooperative(t) ∧ ¬∃u (OrderRecord(u) ∧ u.CoopID = t.CoopID) }",
+            "规则乙 TRC：{ t.CoopID | Cooperative(t) ∧ ¬∃u (OrderRecord(u) ∧ u.CoopID = t.CoopID ∧ u.Status = '已支付') }",
+            "规则甲 DRC：{ <cid, cname> | ∃cty (Cooperative(cid, cname, cty) ∧ ¬∃oid, amt, st (OrderRecord(oid, cid, amt, st))) }",
+            "规则乙 DRC：{ <cid, cname> | ∃cty (Cooperative(cid, cname, cty) ∧ ¬∃oid, amt, st (OrderRecord(oid, cid, amt, st) ∧ st = '已支付')) }"
+          ],
+          "revealEvidence": "两套写法在形式上清晰暴露出差异：规则乙在存在量词内部多了一项状态限定 `u.Status = '已支付'`（DRC 中为 `st = '已支付'`），说明它仅排除有已支付订单的合作社。",
+          "counterexample": "在 DRC 中忘记对未出现在结果列里的 cty、oid、amt、st 施加 ∃ 存在量词绑定，导致自由变量悬空。",
+          "businessTakeaway": "元组关系演算按“整行”思考，域关系演算按“单列值”思考；两者安全子集与关系代数具有同等表达能力。"
+        },
+        {
+          "step": "counterexample",
+          "title": "第 4 步 · 对照反例：删掉 Cooperative(t) 范围限定会引发什么？（K038）",
+          "prompt": "检验不安全表达式 `{ t | ¬∃u (OrderRecord(u) ∧ u.CoopID = t.CoopID) }`：它漏掉了哪个正谓词？如果拿虚拟编码 COOP_99999 代入，真值是什么？",
+          "optionsOrAction": [
+            "测试代入 COOP_99999（不在签约表、也没订单）→ 否定存在式求值为 TRUE！",
+            "测试代入“火星冰糖橙社” → 否定存在式求值为 TRUE！",
+            "修复动作：在最外层加回正向关系限定 `Cooperative(t) ∧ ...`，将自由变量锁定在有限活动域 dom(P) 内"
+          ],
+          "revealEvidence": "缺少正向范围约束的否定查询属于不安全表达式（Unsafe Expression），其结果集可能包含无穷多个不在数据库中的虚构元组，数据库引擎无法有限终止求值。",
+          "counterexample": "仅写 `{ t | ¬OrderRecord(t) }` 或 `{ <x> | x ≠ 'COOP_A' }`，都会产生无限结果集。",
+          "businessTakeaway": "关系运算安全性的底线是“先划定有限业务全集，再在全集里做筛选与排除”。"
+        },
+        {
+          "step": "root_cause",
+          "title": "第 5 步 · 原因分析：真等价变换 vs 伪等价偷换（K039）",
+          "prompt": "对比合法的关系代数等价变换律（如选择下推 `σ_{Status='已支付'}(Cooperative ⋈ OrderRecord) ≡ Cooperative ⋈ σ_{Status='已支付'}(OrderRecord)`）与规则甲/乙代数式的本质差异。",
+          "optionsOrAction": [
+            "合法等价变换 1（选择下推）：先筛 OrderRecord 的已支付行再连接 Cooperative，结果 100% 一致且中间行数更少",
+            "合法等价变换 2（选择串接/交换）：σ_{A ∧ B}(R) ≡ σ_A(σ_B(R)) ≡ σ_B(σ_A(R))",
+            "伪等价警报：π_{CoopID}(C) - π_{CoopID}(O) 与 π_{CoopID}(C) - π_{CoopID}(σ_{Status='已支付'}(O)) 无法由等价律互推"
+          ],
+          "revealEvidence": "因为 `σ_{Status='已支付'}(O) ⊆ O`，只有当 O 中不存在非已支付订单时两个差集才碰巧相等；一旦出现取消单，减数集合缩小，差集必然扩大。",
+          "counterexample": "把改变语义集合的删条件动作误当成“等价化简优化”。",
+          "businessTakeaway": "等价变换改变的是执行路径与性能（保持结果恒等），绝不改变业务需求口径。"
+        },
+        {
+          "step": "observation",
+          "title": "第 6 步 · 观察结果：投入“仅有取消单”合成测试社实算分叉",
+          "prompt": "将样本从 Dataset A 切换至 Dataset B：新增合成测试社 `COOP_TEST_CANCEL`，仅挂一笔订单 `O703（Amount=60, Status='已取消'）`，对照离线脚本实算结果。",
+          "optionsOrAction": [
+            "切换状态 1（无订单）：规则甲入选 ✓，规则乙入选 ✓",
+            "切换状态 2（仅 1 笔已取消订单 O703）：规则甲剔除 ✗，规则乙保留 ✓ → 立即分叉！",
+            "切换状态 3（含 1 笔已支付订单）：规则甲剔除 ✗，规则乙剔除 ✗"
+          ],
+          "revealEvidence": "离线脚本 lab/02-eval-calculus-e07.mjs 沙盒实算确认：Dataset B 下规则甲输出 {COOP_TEST_ZERO}（1 行），规则乙输出 {COOP_TEST_ZERO, COOP_TEST_CANCEL}（2 行）。单一合法反例彻底证伪等价性。",
+          "counterexample": "仅凭基础样本未报错就签发口径等效结论，导致有取消单的合作社被回访名单悄悄漏掉。",
+          "businessTakeaway": "证明普遍等价需要形式定律推导，而推翻伪等价只需构造 1 条满足模式约束的精准反例。"
+        },
+        {
+          "step": "business_explanation",
+          "title": "第 7 步 · 业务解释：反例归档手册与严守不臆测边界",
+          "prompt": "把“仅有取消单”的合成测试社反例正式写入《值班手册》，同时回答：现在能否凭这条反例宣布真实山南合作社（COOP_C）本月就是只有取消单？",
+          "optionsOrAction": [
+            "归档动作：将 COOP_TEST_CANCEL / O703 写入值班手册边界测试库，防止未来写报表混用口径",
+            "实证红线：当前尚未核对真实全量月度订单表，严禁猜测 COOP_C 真实状态，留待月报实查（E15–E17）"
+          ],
+          "revealEvidence": "测试反例证明的是“规则甲 ≠ 规则乙”，并不证明“现实里某家社一定发生了取消单”。把逻辑储备与业务事实核查严格分开，才不会凭空造假结论。",
+          "counterexample": "拿着测试单里的假设去向县里汇报某合作社的真实经营原因。",
+          "businessTakeaway": "值班手册记下的是防错武器，真实助农决策永远以核实后的真实业务数据为准。"
+        }
+      ],
+      "statusSwitchSimulation": {
+        "testCoopId": "COOP_TEST_CANCEL",
+        "testCoopName": "合成测试社（边界验证专用）",
+        "states": [
+          {
+            "stateId": "NO_ORDER",
+            "label": "状态 1：从未下过单（0 条订单）",
+            "orders": [],
+            "inRuleA_NeverOrdered": true,
+            "inRuleB_NoPaidOrder": true,
+            "diverges": false
+          },
+          {
+            "stateId": "CANCELLED_ONLY",
+            "label": "状态 2：仅有一笔已取消订单（O703，60 元，已取消）",
+            "orders": [
+              { "OrderID": "O703", "Amount": 60, "Status": "已取消" }
+            ],
+            "inRuleA_NeverOrdered": false,
+            "inRuleB_NoPaidOrder": true,
+            "diverges": true
+          },
+          {
+            "stateId": "HAS_PAID",
+            "label": "状态 3：有一笔已支付订单（O704，120 元，已支付）",
+            "orders": [
+              { "OrderID": "O704", "Amount": 120, "Status": "已支付" }
+            ],
+            "inRuleA_NeverOrdered": false,
+            "inRuleB_NoPaidOrder": false,
+            "diverges": false
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "stepId": "STEP_E07_01",
+        "title": "Dataset A 巧合一致与赌约预测",
+        "prompt": "观察规则甲与规则乙在基础样本上的相同输出，预测两者在任意合法数据上是否等价。",
+        "expectedOutcome": "指出基础样本仅含已支付与无单社，无法代表所有合法业务状态。"
+      },
+      {
+        "stepId": "STEP_E07_02",
+        "title": "TRC / DRC 转写与安全性检查",
+        "prompt": "写出规则甲与规则乙的安全 TRC/DRC 表达式，并识别省略 Cooperative(t) 的不安全反例。",
+        "expectedOutcome": "准确定位 u.Status='已支付' 差异并补全有限活动域范围限定。"
+      },
+      {
+        "stepId": "STEP_E07_03",
+        "title": "等价变换与取消单反例实算",
+        "prompt": "验证选择下推等价变换，并在 Dataset B 中投入仅含取消单的合成测试社核对输出分叉。",
+        "expectedOutcome": "规则甲返回 1 行、规则乙返回 2 行，推翻等价性；手册归档且不对真实 COOP_C 做无依据推断。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VAL_E07_DATASET_A_COINCIDE",
+        "description": "在 Dataset A（仅含已支付单与无单社）上，规则甲与规则乙输出集合完全一致均为 {COOP_TEST_ZERO}。",
+        "checkType": "sandbox_set_equality",
+        "expected": {
+          "ruleA": ["COOP_TEST_ZERO"],
+          "ruleB": ["COOP_TEST_ZERO"],
+          "equalOnDatasetA": true
+        }
+      },
+      {
+        "ruleId": "VAL_E07_DATASET_B_DIVERGE",
+        "description": "在 Dataset B（新增仅含取消单 O703 的 COOP_TEST_CANCEL）上，规则甲返回 1 行、规则乙返回 2 行，等价性被推翻。",
+        "checkType": "sandbox_set_divergence",
+        "expected": {
+          "ruleA": ["COOP_TEST_ZERO"],
+          "ruleB": ["COOP_TEST_ZERO", "COOP_TEST_CANCEL"],
+          "equalOnDatasetB": false
+        }
+      },
+      {
+        "ruleId": "VAL_E07_SAFETY_GUARD",
+        "description": "规则甲与规则乙的关系演算表达式必须包含正向关系约束 Cooperative(t)，防止产生无限结果集。",
+        "checkType": "safety_predicate_check",
+        "expected": {
+          "requiresPositiveRangeGuard": true,
+          "unsafeWithoutGuard": true
+        }
+      },
+      {
+        "ruleId": "VAL_E07_NO_COOPC_SPOILER",
+        "description": "归档结论必须明确标注反例为合成测试社，不得无证据断定真实 COOP_C 当月状态。",
+        "checkType": "evidence_boundary_declaration",
+        "expected": {
+          "usesSyntheticTestCoop": true,
+          "concludesRealCoopCStatus": false
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E07_01",
+        "title": "仅含已取消订单的合成测试社 COOP_TEST_CANCEL",
+        "wrongAssumption": "假设“在基础样例上查出同一份名单”就证明“从未下单”与“无已支付成交”普遍等价。",
+        "observedFailure": "当测试社存在一笔 Status='已取消' 的订单 O703 时，规则甲将其误判为“已下过单”从而剔除出回访名单，规则乙则将其保留在“无有效成交”名单中。",
+        "rootCause": "规则甲忽略了订单状态维度，把未成交的取消单等同于有效交易。"
+      },
+      {
+        "id": "CE_E07_02",
+        "title": "省略 Cooperative(t) 的不安全否定表达式",
+        "wrongAssumption": "以为直接写 `{ t | ¬∃u(OrderRecord(u) ∧ u.CoopID = t.CoopID) }` 就能自动只查签约合作社。",
+        "observedFailure": "任何不在订单表中的任意字符串（如 COOP_99999、火星水果社）都使表达式为真，导致结果集无限且包含无穷非业务元组。",
+        "rootCause": "自由变量 t 未绑定到有限活动域 dom(P)，违反关系运算安全性约束（K038）。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "在交互卡中点击“重置至 Dataset A 初始样本”或重新运行 `node lab/02-eval-calculus-e07.mjs`，即可清空状态切换与安全性演练记录回到初始对比态。",
+      "verificationAfterRecovery": "确认样本列表回到 3 家基础合作社与 2 笔已支付订单（O701/O702），规则甲与规则乙输出重新一致为 {COOP_TEST_ZERO}。"
+    }
+  },
+  "auxiliaryWidgets": [
+    {
+      "widgetId": "WGT_E07_AUX_SANDBOX_EVAL",
+      "title": "关系演算与等价变换离线沙盒核对引擎",
+      "verificationLabel": "沙盒实算",
+      "dataSource": "./lab/02-eval-calculus-e07.mjs",
+      "description": "零外部依赖 Node.js 离线脚本，实时实算 TRC、DRC、关系代数及选择下推等价变换在 Dataset A 与 Dataset B 上的精确输出集合。"
+    }
+  ],
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "episodeId": "E05",
+  "events": [
+    {
+      "eventId": "EVT_E05_LEAVE_SLIP_AND_HANDBOOK",
+      "title": "陆工抽屉里的改期休假单与值班手册第一页设计说明",
+      "storyline": "growth",
+      "firstAppearsIn": "E05",
+      "prerequisiteEvents": ["EVT_E01_HANDBOOK_LAST_PAGE", "EVT_E04_ER_MIXED_ORDER"],
+      "triggerCondition": "全班完成六条数据库变更申请的逻辑/物理分层判定、验证 ORD-1001 语义不变性，并提交《值班手册·逻辑与物理变更说明页》。",
+      "involvedRoles": ["lu", "su", "chen", "tang", "zhou"],
+      "businessImpact": "建立清晰的逻辑设计与物理设计变更治理边界：防止未经业务确认私删历史成交单价（导致旧账 240 元被篡改为 275 元），也避免把纯物理磁盘迁移或索引调优误报为业务改版惊扰合作社；正式迈出替陆工完善值班手册的第一步。",
+      "knowledgeIds": ["K025"],
+      "followUpEpisodes": ["E08", "E10", "E14", "E18", "E24"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班已完成逻辑设计与物理设计边界核验（6条变更分层与ORD-1001反例论证），为值班手册补录第1页《数据设计变更说明》。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若跳过 E01/E04 直达本课，系统直接提供初始关系模式草图与六条变更申请，不强行回忆 E01 翻手册最后一页或 E04 组织架构图桥段。",
+        "injectedContext": "提供只读示范版初始关系模式（合作社/商品/顾客/订单/订单明细）与历史订单 ORD-1001（5箱×48元=240元）。",
+        "suppressJokesOrCallbacks": [
+          "未上 E01 时不提“拉错玻璃门”或“翻手册最后一页”",
+          "未上 E04 时不调侃陈一航画过“组织架构图”"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E05_THREE_COOPS_LIST_FOUND",
+      "title": "抽屉底的三家签约合作社名单与两家旧报表数量缺口",
+      "storyline": "value",
+      "firstAppearsIn": "E05",
+      "prerequisiteEvents": ["EVT_E05_LEAVE_SLIP_AND_HANDBOOK"],
+      "triggerCondition": "课尾整理陆工抽屉存档资料并比对老周旧运营报表时，客观发现签约清单共 3 家（COOP_A 桥头、COOP_B 青溪、COOP_C 山南），旧报表仅列 2 家（缺 COOP_C）。",
+      "involvedRoles": ["tang", "chen", "lu", "zhou"],
+      "businessImpact": "首次暴露助农数据口径的隐性盲区，为 E06 关系代数差运算与 E17 合作社月报真相埋下核心伏笔；本课严守“无证据不臆断”底线，仅登记 3 家 vs 2 家的客观差异，严禁提前剧透 COOP_C 的订单状态。",
+      "knowledgeIds": ["K025"],
+      "followUpEpisodes": ["E06", "E15", "E17", "E23"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在工单 T01 收尾时已核对出签约清单 3 家合作社（COOP_A/COOP_B/COOP_C）与旧报表 2 家的数量差异，记入 E06 待查清单。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若跳过 E05 直达 E06，由 E06 直接发放三社签约全集表与旧报表，不提及陆工抽屉里的休假单或翻抽屉过程。",
+        "injectedContext": "在 `lab/coop-signing-vs-report-e05.json` 附带只读三社名单与两家旧表对照。",
+        "suppressJokesOrCallbacks": [
+          "严禁在 E05 提前透露“COOP_C 当月只有取消单”或“E17 会算出 150 vs 100”"
+        ]
+      }
+    }
+  ]
+}

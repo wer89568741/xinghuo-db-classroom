@@ -1,0 +1,122 @@
+{
+  "episodeId": "E19",
+  "channels": [
+    {
+      "channelId": "CH_E19_GROUP",
+      "type": "project_group",
+      "name": "湘农鲜达 · 研发一组",
+      "members": [
+        "xu",
+        "lu",
+        "su",
+        "chen",
+        "tang",
+        "zhou"
+      ]
+    },
+    {
+      "channelId": "CH_E19_DM_NEIGHBOR",
+      "type": "dm",
+      "name": "邻座私聊（陈一航 ↔ 唐悦）",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E19_01",
+      "channelId": "CH_E19_GROUP",
+      "sender": "zhou",
+      "order": 1,
+      "triggerCondition": "进入 E19 跨社订单 O1901 问题剖析后",
+      "text": "桥头社和青溪社都在等这笔 O1901 的对账回执：157 块退掉 39 块猕猴桃，千万别把桥头社的 118 块给扣错啦。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "opening"
+      }
+    },
+    {
+      "msgId": "IM_E19_02",
+      "channelId": "CH_E19_DM_NEIGHBOR",
+      "sender": "tang",
+      "order": 2,
+      "triggerCondition": "完成游标五步步进与集合 GROUP BY 对账后",
+      "text": "你看，集合 GROUP BY 一条 SQL 就把三家社 177 / 0 / 88 全算平了。快把游标草稿里漏掉的 CLOSE 和 DEALLOCATE 补上，苏师姐正盯着呢。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "你看，我拿集合 GROUP BY 一条 SQL 就把三家社 177 / 0 / 88 全算平了。快把你那段游标草稿里漏掉的 CLOSE 和 DEALLOCATE 补上，苏师姐正盯着呢。",
+        "tang": "三家社 177 / 0 / 88 我已经拿集合 GROUP BY 一条 SQL 算平了。陈一航，快把你那段游标草稿里漏掉的第二次 FETCH NEXT 和 DEALLOCATE 补上，苏师姐正盯着呢。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "reconciliation"
+      }
+    },
+    {
+      "msgId": "IM_E19_02B",
+      "channelId": "CH_E19_DM_NEIGHBOR",
+      "sender": "chen",
+      "order": 3,
+      "triggerCondition": "唐悦发出集合对账核对提醒后紧接回复",
+      "text": "收到！刚差点忘了在游标尾巴补第二次 FETCH NEXT 和 DEALLOCATE，还好你拿集合查询先把 177 / 0 / 88 核平了，我马上改成 LOCAL FAST_FORWARD。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "收到！我刚差点忘了在游标尾巴补第二次 FETCH NEXT 和 DEALLOCATE，还好你先拿集合查询把 177 / 0 / 88 核平了，我这就补全。",
+        "tang": "救命，我刚差点忘了在游标尾巴补第二次 FETCH NEXT 和 DEALLOCATE，还好你拿集合查询把 177 / 0 / 88 核平了，谢啦我马上改！"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "reconciliation"
+      }
+    },
+    {
+      "msgId": "IM_E19_03",
+      "channelId": "CH_E19_GROUP",
+      "sender": "su",
+      "order": 4,
+      "triggerCondition": "进入三大反例代码审查环节",
+      "text": "记住三条测试红线：循环尾不 FETCH 就是死循环；不加 LOCAL 又漏释放二次跑必弹 16915；能一条集合 UPDATE 干完的活，严禁写游标逐行扫表。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "counterexamples"
+      }
+    },
+    {
+      "msgId": "IM_E19_04",
+      "channelId": "CH_E19_GROUP",
+      "sender": "lu",
+      "order": 5,
+      "triggerCondition": "学生提交工单 08 输入清单后触发 E20 钩子",
+      "text": "工单 08 的原价退货基准收下了。我刚拿 10 元优惠往三份明细里试分，两张试算单叠在灯下一对——最后一行少了一分钱。下节课咱们专门拆这“一分钱”。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "closing_hook"
+      }
+    }
+  ]
+}

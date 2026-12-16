@@ -1,0 +1,101 @@
+{
+  "episodeId": "E09",
+  "criteria": [
+    {
+      "id": "ACC_E09_01",
+      "category": "db_result",
+      "description": "在统一干净起点（P1=5）下完成 CHECK (Stock >= 0) 三组对照：无约束写入 -5 变为 -5，有约束拒绝 -5 且回查仍为 5；边界值 0 与 8 在两侧均写入成功且分别回查为 0 与 8。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核对 constraint_contrast_lab 或 verify-e09.mjs 的 SQLite 沙盒实算断言与回查记录"
+    },
+    {
+      "id": "ACC_E09_02",
+      "category": "db_result",
+      "description": "在统一干净起点（Customer={C1,C2}、Orders=1..4）下完成外键两组对照：无外键插入 C999 成 5 单且孤儿单为 1，有外键拒绝 C999 保持 4 单且孤儿单为 0；插入 C1 两侧均成 5 单且归属清晰。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核对 Orders 行数、OrderID=5 客户号及 LEFT JOIN 无主订单统计"
+    },
+    {
+      "id": "ACC_E09_03",
+      "category": "business_evidence",
+      "description": "完成 R4 独立迁移判断：对订单明细表 OrderItem 的“数量为 0/-2”正确选用 CHECK (Quantity > 0) 并解释为何不含等号，对“商品号 P999 不存在”正确选用 FOREIGN KEY 引用 Product 表。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "审查学生填写的 E09-边界预测与实操记录单第四节迁移判断与理由"
+    },
+    {
+      "id": "ACC_E09_04",
+      "category": "risk_statement",
+      "description": "按许岚蓝文件夹两栏规范区分“可以演示”与“可以上线”，明确写入模拟不能替代真实仓库批量文件导入，列出至少 2 项剩余导入风险与下午复测节点。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "审查星火邮箱回信或 E09-许岚分栏决策回报模板两栏内容"
+    },
+    {
+      "id": "ACC_E09_05",
+      "category": "handover_artifact",
+      "description": "四份 T-SQL 脚本（lab/01–04）完成 SQL Server 静态语法核对，明确标注物理文件定义、GO 批处理与 Msg 547/3726 报错号属尚待机房验证，绝不冒充 SQL Server 正式实测。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "审查 lab/01–04 脚本头部验证口径声明与 E10 机房验证衔接项"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E09_01",
+      "name": "E09 学生任务书",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E09-学生任务书.md"
+    },
+    {
+      "id": "DEL_E09_02",
+      "name": "E09 边界预测与实操记录单（含 R4 迁移练习）",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E09-边界预测与实操记录单.md"
+    },
+    {
+      "id": "DEL_E09_03",
+      "name": "E09 许岚分栏决策回报模板",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student/E09-许岚分栏决策回报模板.md"
+    },
+    {
+      "id": "DEL_E09_04",
+      "name": "E09 教师专用走课与操控手册",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student/E09-学生任务书.md",
+      "./student/E09-边界预测与实操记录单.md",
+      "./student/E09-许岚分栏决策回报模板.md"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-runbook.md",
+      "./lab/04-错误反例与恢复.sql"
+    ],
+    "forbiddenInStudent": [
+      "教师走课单",
+      "教师专用",
+      "完整参考解",
+      "教师参考解",
+      "标准答案",
+      "参考答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

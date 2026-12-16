@@ -1,0 +1,112 @@
+{
+  "episodeId": "E17",
+  "channels": [
+    {
+      "channelId": "CH_E17_NEIGHBOR_DM",
+      "type": "dm",
+      "name": "邻座私信（陈一航 ↔ 唐悦）",
+      "members": ["chen", "tang"]
+    },
+    {
+      "channelId": "CH_E17_RD_GROUP",
+      "type": "project_group",
+      "name": "湘农鲜达 · 研发一组月报核对群",
+      "members": ["chen", "tang", "xu", "lu", "su", "zhou"]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E17_01",
+      "channelId": "CH_E17_NEIGHBOR_DM",
+      "sender": "chen",
+      "order": 1,
+      "triggerCondition": "进入 ACT_E17_01 并打开初版 150 元报表后触发",
+      "text": "我刚把九月签约的三家合作社名单传你窗口旁边了——桥头、青溪、山南三家都在，你这份报表里怎么只剩下两行？",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "我刚把九月签约的三家合作社名单拖到你报表旁边了——桥头、青溪、山南三家都在，结果里怎么只剩两行？先别急着发老周。",
+        "tang": "唐悦，我刚把九月签约的三家合作社名单发你窗口旁边了——桥头、青溪、山南一共三家，你这份报表里怎么只剩下两行？"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E17_01"
+      }
+    },
+    {
+      "msgId": "IM_E17_02",
+      "channelId": "CH_E17_NEIGHBOR_DM",
+      "sender": "tang",
+      "order": 2,
+      "triggerCondition": "运行 LEFT JOIN + WHERE 反例仍返回 2 行时触发",
+      "text": "我都改成 LEFT JOIN 了，结果里还是只有 COOP_A 和 COOP_B！山南合作社不会真的没记录吧？",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "一航你看我刚截的图，我都把 INNER JOIN 改成 LEFT JOIN 了，结果窗口里怎么还是只有 COOP_A 和 COOP_B 两行？",
+        "tang": "奇怪，我已经把 INNER JOIN 改成 LEFT JOIN 了，结果里还是只有 COOP_A 和 COOP_B 两行！先查查 Orders 表里山南社到底有没有单据吧。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E17_02"
+      }
+    },
+    {
+      "msgId": "IM_E17_03",
+      "channelId": "CH_E17_RD_GROUP",
+      "sender": "lu",
+      "order": 3,
+      "triggerCondition": "学生同一漏行问题连续出现两次，或教师点击求助陆工时触发",
+      "text": "提示一下执行顺序：SQL 先跑 FROM 和 LEFT JOIN，再跑 WHERE。右表状态条件写在 WHERE 里，左连接留下的未匹配行一样会被清掉。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E17_02"
+      }
+    },
+    {
+      "msgId": "IM_E17_04",
+      "channelId": "CH_E17_RD_GROUP",
+      "sender": "su",
+      "order": 4,
+      "triggerCondition": "结果集出现 3 行但 COOP_C 为 NULL 或刚通过主测试集时触发",
+      "text": "两项测试提醒：① 检查 COOP_C 是 0.00 还是 NULL，AVG 会跳过 NULL 让你白忙一场；② 待会儿我换一组订单数据（A=122、B=0、C=207），别写死社号哦。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E17_03"
+      }
+    },
+    {
+      "msgId": "IM_E17_05",
+      "channelId": "CH_E17_RD_GROUP",
+      "sender": "zhou",
+      "order": 5,
+      "triggerCondition": "ACT_E17_03 提交更正月报与零成交回访名单后触发",
+      "text": "更正后的双口径月报和山南社回访名单已经交给县里了！我刚给山南合作社打了电话，对方特别高兴，回复问：“要是上直播，我们要准备多少箱？”",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E17_03"
+      }
+    }
+  ]
+}

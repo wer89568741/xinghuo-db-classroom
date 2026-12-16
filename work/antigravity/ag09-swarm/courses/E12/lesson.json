@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E12",
+  "lessonNo": 12,
+  "week": 6,
+  "title": "实验三 · 表的数据操作",
+  "storyTitle": "全场一元，老板知道吗",
+  "subtitle": "保留误改现场、独立副本恢复与“先查后改”数据安全实操",
+  "tickets": [
+    "T05"
+  ],
+  "stageId": "stage4",
+  "act": 2,
+  "room": "机房",
+  "calendarFormat": "实验",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K173",
+    "K078",
+    "K079",
+    "K080"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E09",
+      "E10"
+    ],
+    "knowledge": [
+      "K078",
+      "K079",
+      "K080"
+    ],
+    "skipEntryNotice": "跳过前序课程直接进入本实验时，自动注入 db-e12.1 独立三款商品改价副本（P1=2、P2=3、P3=4）与测试商城全场一元截屏样本，不强行关联 E11 拆表讨论。"
+  },
+  "roles": [
+    "chen",
+    "tang",
+    "xu",
+    "lu",
+    "su"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "事故复盘与止损实操型",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_Stage4_PriceSandbox",
+    "schemaStage": "stage4",
+    "verificationLabels": [
+      "静态语法核对",
+      "沙盒实算",
+      "教学模拟",
+      "尚待机房验证"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "试运行商城上架了三款农产品试卖样本（P1 黔阳冰糖橙 2 元、P2 湘西猕猴桃 3 元、P3 炎陵黄桃 4 元）。陈一航原计划仅把 P1 试卖价改为 1 元，执行 UPDATE 时漏写 WHERE，导致三款商品齐刷刷变成 1 元；唐悦截下现场图并叫停盲目补救，准备带全班在独立副本完成先查后改、回滚复位与全套增删改核验。",
+    "injectedArtifacts": [
+      "db-e12.1 独立改价副本初始数据（P1=2、P2=3、P3=4）",
+      "测试商城“全场一元”误改现场截图摘要与受影响行数 3 行日志",
+      "值班手册《改价前先查》空白修订页"
+    ],
+    "defaultPriorState": {
+      "datasetVersion": "db-e12.1",
+      "initialPrices": [2, 3, 4],
+      "mistakePrices": [1, 1, 1],
+      "targetFixedPrices": [1, 3, 4]
+    }
+  }
+}

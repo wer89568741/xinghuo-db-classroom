@@ -1,0 +1,68 @@
+# AG10 独立质量复审标准清单与缺陷台账（DEFECT_LOG）
+
+> **角色**：蜂群 L-2 独立质量复审总官（`qa-auditor`）  
+> **红线声明**：本台账所有结论均基于**直接读取磁盘源文件 + 独立执行校验脚本/核对输出**得出，严禁仅凭开发汇报给 PASS；`qa-auditor` 绝不替开发修改代码或课程内容。  
+> **最后更新**：2026-12-15（终审闭环：Codex 9/9 + 独立/模拟缺陷 18/18 全部复验闭环，0 遗留开放缺陷）
+
+---
+
+## 一、独立复审标准清单（QA Audit Checklist）
+
+| 序号 | 复审维度 | 硬性判定标准（任一条不满足即判退回） |
+| --- | --- | --- |
+| C1 | **Codex 9 项强制返工闭环** | `AG10-P0-001`~`002`、`AG10-P1-003`~`009` 逐项源码级复审 + 实跑测试输出核对，零敷衍、零遗漏 |
+| C2 | **24 课内容深度与去模板化** | E01–E24 每课具备独立业务矛盾、教学价值、反例观察与记忆点；无套壳重复、无简单扩写 |
+| C3 | **零 TODO / 占位符** | 全量扫描无 `TODO`、`FIXME`、`后续补充`、`待补`、`占位符`、`TBD` 等未完工标记（明确标注“待真实环境/实机/配额验证”的诚实边界声明除外） |
+| C4 | **计算真实性与运行方式标注** | 所有互动组件在 UI 与数据中明确标注 `[沙盒实时计算]` / `[教学模拟与预设推演]` / `[SQL Server 真实执行(待实机接入)]`；严禁静态揭示/选择题冒充沙盒实算；标“沙盒实算”者改输入必改变输出 |
+| C5 | **SQL 实验库归属保护** | 个人练习库归属校验不仅排除系统库/保护五库，且必须验证目标库为明确声明的个人实验库；目标不明/存在无关表时 `RAISERROR` + `RETURN` 安全停止；不默认暴力 `DROP TABLE`/`DROP VIEW`；不连接真实 SQL Server |
+| C6 | **师生隔离与学生包闭合** | 24 课 `studentPackageWhitelist` 全部指向安全且真实存在的学生文件（含 `student-handbook.md`）；学生包独立解压零断链、零教师脚本（如 E24 `08`/`99`）、零参考答案、零密钥 |
+| C7 | **E24 四表与 10 项全对齐** | 严格对齐四表 `XiangNong_Lab`（`Product`/`Customer`/`Orders`/`OrderItem`），绝不恢复七表；AG06 10 项操作步骤零遗漏；陆工仅结尾电话出现（开场/办公不出现本人/立绘/对白）；绝不修改 AG06 原包 |
+| C8 | **美术/开场/语音诚实标注与安全** | 美术保持 2.5 头身 Q 版（日常）与现代都市国漫（正式剧情）一致性；开场两页分主题差异化、响应 F7/F8 且无硬性倒计时；语音仅规划/复用阿里云百炼 TTS，未合成者如实标“待生成”，零 API Key 泄露 |
+| C9 | **测试分层诚实与真实 E2E** | 严格区分资源访问 / 结构校验 / 逻辑计算 / 浏览器 E2E / 人工视觉 / 真实 SQL Server（未实测）/ 真实机房（未实测）；覆盖 1920×1080、1366×768、1024×768 三档分辨率 |
+| C10 | **写入边界合规** | 全部改动严格限定在 `work/antigravity/ag10-swarm/` 内，未触碰 `ag06`/`ag07`/`ag08`/`ag09`/`public/e24`/`docs`/`ai`/`src` |
+
+---
+
+## 二、缺陷台账（Defect Log）
+
+> **必填字段**：问题编号｜所属课次｜严重程度（P0/P1/P2）｜复现步骤｜实际结果｜预期结果｜源文件位置｜负责 Agent｜修复结果｜独立复验结果  
+> **状态枚举**：`待开发报审` / `复审中` / `已退回返工` / `复验通过` / `受阻`
+
+### A. Codex 9 项强制返工追踪（基线预置）
+
+| 问题编号 | 所属课次 | 严重程度 | 复现步骤 | 实际结果（AG09 基线问题） | 预期结果（AG10 验收标准） | 源文件位置 | 负责 Agent | 修复结果 | 独立复验结果 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| AG10-P0-001 | E17 | P0 | 检查 `courses/E17/lab/01-初始化数据.sql` 并在归属不明库/含无关表库反例下静态核验 | AG09 仅做基础黑名单排除，默认 `DROP TABLE`/`DROP VIEW` 清旧表，缺乏个人实验库归属校验 | 建立 `SQL_SAFE_GUARD_TEMPLATE.sql` 归属校验（白名单前缀/专属标记+无关表检测），归属不明时 `RAISERROR`+`RETURN` 安全停止；不默认暴力 `DROP`；注释头完整；通过 `offline-sql-verifier.mjs` 反例检测 | `database/SQL_SAFE_GUARD_TEMPLATE.sql`<br>`courses/E17/lab/01-初始化数据.sql`<br>`database/offline-sql-verifier.mjs` | `@db-safety`<br>`@course-e17-20` | `db-safety` 与 `course-e17-20` 已落盘并同步 | **复验通过（PASS）**：已直读 `E17/lab/01-初始化数据.sql`（四道防线+`XN_LabLesson='E17'`+`RAISERROR+SET NOEXEC ON+RETURN`+0 永久 DROP），独立实跑 `offline-sql-verifier.mjs` 64/64 PASS、`verify-e17.mjs` 10/10 PASS（真实 SQL Server 标未实测） |
+| AG10-P0-002 | E18 | P0 | 检查 `courses/E18/lab/01-七表样本与运营视图.sql` 并在归属不明库/含无关表库反例下静态核验 | AG09 默认暴力 `DROP TABLE`/`DROP VIEW`，缺乏个人实验库归属校验 | 同 AG10-P0-001 标准加固，不默认暴力清表，具备明确前置条件/停止条件注释头，且全学期 E01–E24 同步普查消除同类风险 | `courses/E18/lab/01-七表样本与运营视图.sql`<br>`database/DB_SAFETY_AUDIT.md` | `@db-safety`<br>`@course-e17-20` | `db-safety` 与 `course-e17-20` 已落盘并同步 | **复验通过（PASS）**：已直读 `E18/lab/01-七表样本与运营视图.sql`（四道防线+`XN_LabLesson='E18'`+0 永久 DROP+Stage5 列宽对齐），独立扫描全 50 份 SQL 仅 E21 临时表 `#...` 有 DROP（0 永久表/视图 DROP），`offline-sql-verifier.mjs` 64/64 PASS |
+| AG10-P1-003 | E17 | P1 | 在 E17 互动中选择 `INNER JOIN` 并将 A/B/C 三家合作社有效成交金额全部设为 0，观察行数、分母、均值与提示 | AG09 将 0 行分母人为替换为 1，导致均值计算错误且取消单金额与示例不一致 | 返回行数为 0 时分母必须为 0 家（严禁替换为 1），显示“无符合条件记录（0/0，无法计算均值）”；清晰区分 4 种状态；取消订单金额与示例同步一致；所有联动文本/证据同步更新 | `preview/widgets-compute.mjs`<br>`preview/widgets.js`<br>`courses/E17/interactions.json`<br>`tests/test-widgets-compute.mjs` | `@widgets-engine`<br>`@course-e17-20` | `course-e17-20` 与 `widgets-engine` 已修并经 `qa-e2e` Chrome 实测通过 | **全链路复验通过（PASS）**：`computeE17ReportMetrics` 实探 `denom=0, avg=null, totalCancelled=60`；`test-widgets-compute.mjs` 26/26 PASS；Chrome E2E `REG-E17` PASS（`hasZeroDenom=true, hasFakeOneDenom=false, hasEmptyTip=true`） |
+| AG10-P1-004 | E10（及全24课） | P1 | 在 E10 第三步互动中仅点击“校验三表”而不执行 `ALTER TABLE ... ADD Origin`，观察反馈与完成状态 | AG09 预设反馈直接提示加字段成功并标完成，且存在预设揭示冒充沙盒实算 | 真实动作状态机驱动：未执行 `ALTER TABLE ... ADD Origin` 绝不提示加字段成功或记完成；全 24 课 UI 与数据明确标注三类运行方式，沙盒实算改输入必变输出 | `preview/widgets-compute.mjs`<br>`preview/widgets.js`<br>`courses/E10/interactions.json`<br>`tests/test-widgets-compute.mjs` | `@widgets-engine`<br>`@course-e09-12` | `course-e09-12` 与 `widgets-engine` 已修并经 `qa-e2e` Chrome 实测通过 | **全链路复验通过（PASS）**：`ddl_schema_evolution_lab` 状态机只读不标完成；全 24 课仅限三类官方标签；`test-widgets-compute.mjs` 26/26 PASS；Chrome E2E `REG-E10` PASS（`fakeAddSuccess=false, fakeStep3Done=false`） |
+| AG10-P1-005 | E14（及 E11/E13） | P1 | 打开 E14 课程与互动组件，检查数据来源提示、任务目标、文本及切课状态 | AG09 的 E14 中残留“已自动加载E13实盘……”等错配提示 | E14 全部文件与渲染界面零 E13 错配残留，明确绑定 E14 本课专属任务/来源/证据；切课零跨课状态污染 | `preview/widgets.js`<br>`courses/E14/lesson.json`<br>`courses/E14/interactions.json`<br>`courses/E14/*.md` | `@widgets-engine`<br>`@course-e13-16` | `course-e13-16` 与 `widgets-engine` 已修并经 `qa-e2e` Chrome 实测通过 | **全链路复验通过（PASS）**：E11/E13/E14 彻底拆分专属组件，全仓扫描零 E13 错配残留；Chrome E2E `REG-E14` PASS 且 24 课切课零污染 |
+| AG10-P1-006 | E02/E03/E06/E11/E13（及全24课） | P1 | 核对 5 课 9 处缺失依赖并实跑 `build-student-packages.mjs` 解压校验全部 24 课学生包 | AG09 缺失 E02 3份CSV+手册、E03 json+手册、E06/E11 手册、E13 json 共 9 处依赖 | 9 处缺失全部补齐且数据真实合理；24 课全部产出独立安全版 `student-handbook.md`；隔离解压 24 包 100% 闭合无断链、零教师内容/答案/密钥泄露 | `courses/E02/lab/*.csv`<br>`courses/E03/lab/paper-slips-raw.json`<br>`courses/E13/lab/01-宽表合成样例与1NF反例.json`<br>`courses/E01..E24/student-handbook.md`<br>`tools/build-student-packages.mjs` | `@student-packages`<br>各课程组 | 终包已同步 `db-safety` 加固 SQL 并重跑 24/24 解压复验通过 | **全链路复验通过（PASS）**：9/9 缺失依赖补齐且数据真实，24/24 zip 与手册齐全，全包 0 泄露，SHA-256 独立核验 E17/E18/E23/E24 100% 一致，E24 严格 `00`–`07` 无 `08`/`99` |
+| AG10-P1-007 | E23 | P1 | 核对 E23 `01-初始化七表并发起点.sql`、`04-隔离级别对照演练.sql` 及教案/手册/互动脚本 | AG09 起始订单数/库存数在初始化、演练重置与教案间不一致 | 全口径统一：库存 5 箱、起始订单 4 笔、并发观察 4 笔变 5 笔、重置后恢复 4 笔订单与 5 箱库存；不强迫学生犯错 | `courses/E23/lab/01-初始化七表并发起点.sql`<br>`courses/E23/lab/04-隔离级别对照演练.sql`<br>`courses/E23/teaching-plan.md`<br>`preview/widgets.js` | `@db-safety`<br>`@course-e21-24`<br>`@widgets-engine` | SQL/教案/`widgets.js` 全统一并经 `qa-e2e` Chrome 复跑通过 | **全链路复验通过（PASS）**：SQL、教案、`widgets.js` L1543/L1599 均统一 5 箱/4 单，Chrome E2E `REG-E23` PASS（`has4Orders=true, has5Stock=true`） |
+| AG10-P1-008 | E24 | P1 | 逐项对照 AG06 14 页四表手册与 `public/e24/` 检查 E24 全部 10 项操作步骤与剧情约束 | AG09 遗漏多项 SSMS 还原关键步骤或存在口径漂移 | 严格四表 `XiangNong_Lab`；10 项步骤零遗漏（切回原库/设备添加/切换数据库源/四份备份核对/自用05时间/重定位+尾日志+恢复状态/三端反馈区分/1.5秒时间边界/陆工仅结尾电话/不动AG06原包） | `courses/E24/*`<br>`openings/openings-data.json`<br>`courses/E24/student-handbook.md`<br>`courses/E24/teacher-guide.md` | `@course-e21-24`<br>`@db-safety`<br>`@openings-24`<br>`@student-packages`<br>`@pedagogy-90m` | 全部 5 组对齐落盘并经 `qa-e2e` Chrome 复跑通过 | **全链路复验通过（PASS）**：`E24/handbook.md`、`student-handbook.md`、`teacher-guide.md`、`openings-data.json` 10/10 项与陆工结尾电话全齐，未改 AG06，Chrome E2E `REG-E24` PASS |
+| AG10-P1-009 | 全局 | P1 | 审查 `tests/validate-all.mjs`、`tests/e2e-browser.mjs` 及报告分层与实跑截图 | AG09 缺少全学期真实浏览器 E2E 测试且存在验收层级混统 | 真实 Playwright E2E 覆盖 3 档分辨率 + 24 课全交互 + Codex 专项回归；报告严格 7 层分列，如实标注未实测边界，零降低标准 | `tests/validate-all.mjs`<br>`tests/e2e-browser.mjs`<br>`reports/VALIDATION_SUMMARY.md`<br>`reports/E2E_BROWSER_REPORT.md` | `@qa-e2e` | `#72` `run-all-checks.mjs` 全链路 exit 0，三档分辨率 3/3、24/24 课、Codex 5/5 回归 PASS，控制台报错 0 | **全链路复验通过（PASS）**：已直读刷新后的 `E2E_BROWSER_REPORT.md`（7 层诚实分列、控制台报错 0）与 `VALIDATION_SUMMARY.md`，独立核验 14 张 PNG 截图与 `validate-all.mjs` exit 0 |
+
+### B. 本轮新增独立复审与模拟学生缺陷（动态追加）
+
+> 以下 `SIM-001`~`SIM-012` 来源：`qa/student-sim/PERSONA_FINDINGS.json`（Phase 1 基线体验摸底，AI 多角色模拟验收，未进行真人试讲），由 `qa-auditor` 纳入独立复审追踪并在各组报审后复验闭环。
+
+| 问题编号 | 所属课次 | 严重程度 | 复现步骤 | 实际结果 | 预期结果 | 源文件位置 | 负责 Agent | 修复结果 | 独立复验结果 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SIM-001 | ALL | P1 | 打开预览平台并切换学生/教师视图 | AG09 顶栏过密（8组控件），学生视图暴露内部调试/教师控件，缺少线性主线引导 | 学生视图隐藏教师/队列调试控件，提供清晰步骤引导条与下一步主按钮；教师首次进入提供30秒控场速查 | `preview/index.html`<br>`preview/app.js` | `@platform-preview` | 已隐藏学生视图教师控件并新增步骤引导条与教师 30 秒速查 | **复验通过（PASS）**（`student-sim` #68 实测 `teacherControlsVisibleInStudentView: 0`） |
+| SIM-002 | ALL | P1 | 检查预览平台样式字号并在 1920×1080/1366×768/1024×768 测试 | AG09 CSS 29处字号中17处`<14px`、12处`<=12px`（最小11px） | 正文`>=15px`、按钮/标签`>=13px`、大字投屏`>=18px`，三档分辨率零横向溢出与裁切 | `preview/styles.css`<br>`preview/openings-player.css` | `@platform-preview`<br>`@openings-24` | 已升级字号并适配三档分辨率 | **复验通过（PASS）**（`qa-e2e` 与 `student-sim` 三档分辨率 0 溢出、0 过小字号） |
+| SIM-003 | E08/E10/E12/E13/E15/E17–E23 | P0 | 扫描全学期 SQL 脚本与学生手册选库提醒 | AG09 有13课38个 SQL 缺少 USE/归属保护，22课手册缺少醒目选库提醒 | 全部 SQL 带个人实验库归属保护与中文恢复指引；实验课 `student-handbook.md` 顶部带醒目选库必查提示 | `courses/*/lab/*.sql`<br>`courses/*/student-handbook.md` | `@db-safety`<br>`@student-packages` | 50 份 SQL 加固并附中文 `USE` 恢复指引；17 节实验课手册顶部补选库红线 | **复验通过（PASS）**（`offline-sql-verifier.mjs` 64/64 PASS + `student-packages` 24/24 PASS） |
+| SIM-004 | E03/E05–E07/E13–E14/E16–E17/E19 | P1 | 检查 24 课 `student-handbook.md` 报错排错章节 | AG09 有9课学生手册缺少常见报错排错与错序恢复指引 | 全部 24 课 `student-handbook.md` 含常见报错排错表与安全重跑指引 | `courses/*/student-handbook.md` | `@student-packages`<br>相关课程组 | 24/24 课 `student-handbook.md` 全部补齐排错速查表 | **复验通过（PASS）** |
+| SIM-005 | E02/E03/E06/E09/E11/E13/E18/E22–E24 | P0 | 扫描学生手册教师内容残留与白名单闭合 | AG09 5课手册混入教师内容、5课9处白名单文件缺失（同 AG10-P1-006） | 24课全产出纯学生安全版 `student-handbook.md`，解压零断链、零教师泄露 | `courses/*/student-handbook.md`<br>`student-packages/*` | `@student-packages` | 24/24 纯学生安全版手册与隔离解压包闭合 | **复验通过（PASS）**（独立扫描 0 泄露，关联 AG10-P1-006） |
+| SIM-006 | E17 | P0 | E17 INNER JOIN 三社有效金额全设 0 | 分母被误替换为 1（同 AG10-P1-003） | 分母严格为 0，明确显示无符合条件记录（0/0，无法计算均值） | `preview/widgets-compute.mjs`<br>`courses/E17/interactions.json` | `@widgets-engine`<br>`@course-e17-20` | 已修复并经单测与 Chrome E2E 复验 | **复验通过（PASS）**（关联 AG10-P1-003） |
+| SIM-007 | E10 | P0 | E10 第三步仅校验三表不执行加列 | 直接报加字段成功并记完成（同 AG10-P1-004） | 真实状态机驱动，未加字段绝不判成功；24课明确标注运行类别 | `preview/widgets-compute.mjs`<br>`courses/E10/interactions.json` | `@widgets-engine`<br>`@course-e09-12` | 已修复并经单测与 Chrome E2E 复验 | **复验通过（PASS）**（关联 AG10-P1-004） |
+| SIM-008 | E14 | P1 | 打开 E14 互动界面核对来源提示 | 出现 E13 错配来源提示（同 AG10-P1-005） | 仅显示 E14 专属任务与来源，全学期切课零串台零残留 | `preview/widgets.js`<br>`courses/E14/*` | `@widgets-engine`<br>`@course-e13-16` | 已修复并经单测与 Chrome E2E 复验 | **复验通过（PASS）**（关联 AG10-P1-005） |
+| SIM-009 | E23/E24 | P1 | 核对 E23 起点订单数与 E24 10项操作步骤 | E23 起点不一致（P1-007）；E24 遗漏10项关键步骤（P1-008） | E23 统一4笔订单/5箱库存；E24 严格四表+10项步骤+陆工结尾电话 | `courses/E23/*`<br>`courses/E24/*` | `@course-e21-24`<br>`@db-safety` | 已修复并经 Chrome E2E 复验 | **复验通过（PASS）**（关联 AG10-P1-007/008） |
+| SIM-010 | ALL | P1 | 播放两页开场并测试 F7/F8/跳过/重播与互动极端值 | 需防范开场锁死点击/倒计时及互动输入极端值产生 NaN/Infinity | F7/F8严格解耦、开场随时可跳过/重播且无硬性倒计时；互动防呆且提供一键重置 | `preview/openings.js`<br>`preview/widgets.js`<br>`preview/app.js` | `@openings-24`<br>`@platform-preview`<br>`@widgets-engine` | F7/F8 严格分离、零硬性倒计时、24 课极端值防呆零 NaN/Infinity | **复验通过（PASS）** |
+| SIM-011 | ALL | P2 | 跳课进入任意课次后关闭弹窗，查找前情摘要入口 | AG09 仅切课瞬间弹窗，关闭后当前页难回看 | 每课页内保留随时可展开的“30秒前情速览”入口 | `preview/app.js`<br>`story/JUMP_IN_RECAPS_24.json` | `@platform-preview`<br>`@story-audio` | 页内新增 `#inline-recap-panel` 并经 `#64` 补齐正文渲染 | **复验通过（PASS）**（关联 SIM-013） |
+| SIM-012 | E02/E06–E07/E15/E19/E21–E22/E24 | P2 | 检查 24 课学生手册进阶原理延伸 | AG09 有8课手册缺少底层原理/进阶思考延伸 | 每课学生手册末尾或网页折叠区提供 1–2 条进阶原理追问 | `courses/*/student-handbook.md` | `@student-packages`<br>`@pedagogy-90m` | 24 课 `student-handbook.md` 与 `teacher-guide.md` 扩展路线已呼应补齐 | **复验通过（PASS）** |
+| QA-ART-001 | 全局（美术注册表） | P2 | 解析 `art/ASSET_REGISTRY.json` 并相对 `ag10-swarm/` 根路径核验全部 49 项 `previewPath` | `ART-BOUNDARY-AG07` (`../../../ag07-living-office/...`)、`ART-BOUNDARY-AG08` (`../../../ag08-transition/...`)、`ART-BOUNDARY-AG06` (`../../../ag06-opening/...`) 相对 `ag10-swarm/` 多了上级目录跳转，导致路径解析断链 | 统一相对 `ag10-swarm/` 根目录修正为 `../ag07-living-office/src/assets/scene/bg-clean.jpg`、`../ag08-transition/src/assets/processed/chen-ots-plate.png`、`../../ag06-opening/assets/morning.png` | `art/ASSET_REGISTRY.json` | `@art-director` | #56 已修正全部边界路径与 6 条立绘路径，新增双重实盘校验 | **复验通过（PASS）**：独立脚本严格按 `ag10-swarm/` 相对路径核验 49/49 全部存在（missing=0） |
+| QA-E2E-001 | ALL（E01–E24） | P0 | 在预览平台点击任意课次两页开场的“跳过/进入剧情”或等待自然结束 | `preview/openings.js` L1104–1109 / L1149–1154 在宿主回调触发 `destroy()` 将 `active` 置 `null` 后未判空即读 `active.container`，24/24 课抛未捕获 `TypeError` | 先保存局部实例或在宿主回调前派发事件，并在回调后增加 `if (active && active.container)` 判空保护，24/24 课零控制台异常 | `preview/openings.js` | `@openings-24` | `#62` 已修复并经 `#66` `qa-e2e` 全量浏览器复跑通过 | **全链路复验通过（PASS）**：24/24 课零 `pageerror` |
+| QA-E2E-002 | E23 | P1 | 打开 E23 并发双会话组件并点击重置，观察默认库存 | `preview/widgets.js` L1543 默认 `let initialStock = 1;`，违背 AG10-P1-007 要求的 4 笔订单、5 箱库存起点 | 默认与重置后 `initialStock = 5`（保留切换 1 箱按钮供超卖对照），与 E23 SQL/教案 100% 一致 | `preview/widgets.js` | `@widgets-engine` | `#61` 已修复并经 `#66` `qa-e2e` 全量浏览器复跑通过 | **全链路复验通过（PASS）**：Chrome E2E `REG-E23` PASS |
+| QA-E2E-003 | 全局（预览服务） | P2 | Chrome 打开预览平台首页检查控制台错误 | 浏览器自动请求 `/favicon.ico` 返回 404，控制台残留 2 条 404 报错 | `preview/index.html` 加内联 SVG icon 或 `serve.mjs` 对 `/favicon.ico` 返回 204，实现控制台 0 报错 | `preview/index.html`<br>`preview/serve.mjs` | `@platform-preview` | `#67` 已加内联 SVG icon 且 `serve.mjs` 返回 204，经 `#72` `qa-e2e` 复跑通过 | **全链路复验通过（PASS）**：`E2E_BROWSER_REPORT.md` 控制台报错 0 |
+| SIM-013 | ALL（如 E14/E24） | P1 | 点击课内引导条 `📖 30 秒前情速览` 展开 `#inline-recap-panel` | 展开后仅显示标题行与“收起”按钮，正文前情摘要完全空白（字段名不匹配） | 清晰渲染本课专属前情背景、本课独立起点与需补充的前置要点 | `preview/app.js` | `@platform-preview` | `#64` 已对齐 `JUMP_IN_RECAPS_24.json` 字段并经 `#68` 复测通过 | **复验通过（PASS）**（24/24 课正文 256–428 字完整渲染） |
+| SIM-014 | ALL | P2 | 进入任意课次 `② 两页开场` | 同时渲染两套重复控制按钮（外层壳子与内层 `openings.js` 重播/跳过并存） | 收口为唯一一套清晰控制栏，消除双“重播”/双“跳过”重叠 | `preview/app.js`<br>`preview/index.html` | `@platform-preview` | `#64` 已自动隐藏外层重复按钮并经 `#68` 复测通过 | **复验通过（PASS）**（24/24 课 `replay=1, skip=1`） |

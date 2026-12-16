@@ -1,0 +1,83 @@
+{
+  "mode": "concepts",
+  "timestamp": "2026-12-15T14:22:38.677Z",
+  "captured": [
+    {
+      "file": "concept-a-morning-campus.html",
+      "viewport": "1920x1080",
+      "screenshot": "evidence/concepts/concept-a-morning-campus-1920x1080.png",
+      "overflowX": false,
+      "brokenImgs": 0,
+      "brokenImgUrls": [],
+      "consoleErrors": 1,
+      "pageErrors": 0,
+      "domNodes": 82
+    },
+    {
+      "file": "concept-a-morning-campus.html",
+      "viewport": "1366x768",
+      "screenshot": "evidence/concepts/concept-a-morning-campus-1366x768.png",
+      "overflowX": false,
+      "brokenImgs": 0,
+      "brokenImgUrls": [],
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "domNodes": 82
+    },
+    {
+      "file": "concept-b-cinema-amber.html",
+      "viewport": "1920x1080",
+      "screenshot": "evidence/concepts/concept-b-cinema-amber-1920x1080.png",
+      "overflowX": false,
+      "brokenImgs": 0,
+      "brokenImgUrls": [],
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "domNodes": 103
+    },
+    {
+      "file": "concept-b-cinema-amber.html",
+      "viewport": "1366x768",
+      "screenshot": "evidence/concepts/concept-b-cinema-amber-1366x768.png",
+      "overflowX": false,
+      "brokenImgs": 0,
+      "brokenImgUrls": [],
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "domNodes": 103
+    },
+    {
+      "file": "concept-c-modern-studio.html",
+      "viewport": "1920x1080",
+      "screenshot": "evidence/concepts/concept-c-modern-studio-1920x1080.png",
+      "overflowX": false,
+      "brokenImgs": 0,
+      "brokenImgUrls": [],
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "domNodes": 69
+    },
+    {
+      "file": "concept-c-modern-studio.html",
+      "viewport": "1366x768",
+      "screenshot": "evidence/concepts/concept-c-modern-studio-1366x768.png",
+      "overflowX": false,
+      "brokenImgs": 0,
+      "brokenImgUrls": [],
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "domNodes": 69
+    }
+  ],
+  "missing": [],
+  "errors": [
+    {
+      "file": "concept-a-morning-campus.html",
+      "viewport": "1920x1080",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": []
+    }
+  ]
+}

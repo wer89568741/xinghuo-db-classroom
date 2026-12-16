@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E02",
+  "lessonNo": 2,
+  "week": 1,
+  "title": "数据管理与数据库系统",
+  "storyTitle": "到底听谁的 Excel",
+  "subtitle": "三份“最终版”台账冲突溯源：用同一份业务单据读懂数据、数据库、DBMS 与权限边界",
+  "tickets": [
+    "T01"
+  ],
+  "stageId": "stage1",
+  "act": 1,
+  "room": "教室",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K003",
+    "K004",
+    "K005",
+    "K006",
+    "K007",
+    "K008",
+    "K009"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E01"
+    ],
+    "knowledge": [
+      "K001",
+      "K002"
+    ],
+    "skipEntryNotice": "支持独立跳过 E01 直接进入 E02：开场自动加载 1 分钟桥头合作社纸单前情速览卡（接单 5 箱 vs 实发 3 箱、缺共同订单号），不引用未经历的 E01 班级记忆或门口玩笑。"
+  },
+  "roles": [
+    "zhou",
+    "tang",
+    "chen",
+    "xu",
+    "lu",
+    "warehouse"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "日常剧情 · 冲突溯源与概念建立型",
+  "environment": {
+    "primaryEngine": "classroom_workshop",
+    "databaseName": "XiangNong_Stage1_ExcelSim",
+    "schemaStage": "stage1",
+    "verificationLabels": [
+      "教学模拟"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "9 月 8 日桥头合作社（COOP_A）接单纸条写着陈老师订购黔阳冰糖橙 5 箱，仓库发货登记写着陈老师 3 箱且备注“本车已发完”，两张纸都缺少共同订单号。次日上午老周改用 Excel 传表核对，却在 09:10、09:15、09:18 撞车产出三份“最终版”。",
+    "injectedArtifacts": [
+      "桥头合作社 09-08 纸单争议速览卡（5 箱接单 vs 3 箱实发）",
+      "三份进销存台账样本（v1_原始台账 / v2_合作社改地址 / v3_仓库改数量_最终版）"
+    ],
+    "defaultPriorState": {
+      "coopId": "COOP_A",
+      "productId": "P1",
+      "coopPaperQty": 5,
+      "warehousePaperQty": 3,
+      "e01Completed": false,
+      "suppressE01GlassDoorJoke": true
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "episodeId": "E22",
+  "inbox": [
+    {
+      "mailId": "MAIL_E22_01",
+      "from": "su",
+      "to": [
+        "chen",
+        "tang"
+      ],
+      "cc": [
+        "lu"
+      ],
+      "subject": "【Bug 单 T08B-01】下单测试发现库存双扣，且多行明细 O2201 结算漏行",
+      "timestamp": "2026-12-10 14:15",
+      "priority": "urgent",
+      "triggerCondition": "进入 E22 开场即可查看",
+      "body": "两位：\n\n我刚在练习库（初态 P1=40 箱@59 元、P2=60 箱@39 元）跑了两轮下单测试，直接拦下两个硬伤：\n1. 双扣缺陷：按你们现行版本下一单（P1×2、P2×3），库存居然掉到了 P1=36、P2=54！存储过程和触发器各扣了一次。\n2. 多行陷阱：即使把过程里的扣减停掉，仅靠触发器里 SELECT @pid = ProductID, @qty = Quantity FROM inserted 接值，一条 INSERT 同时写入 O2201 两行明细时，只处理了其中一行（38/60 或 40/57），另一家合作社的结算流水直接丢了！\n\n请先划清职责、重写过程与集合触发器，并用 O2201 验证：P1=38、P2=57，COOP_A=118.00、COOP_B=117.00、合计 235.00 元。\n\n—— 苏瑾",
+      "attachments": [
+        {
+          "id": "ATT_E22_01",
+          "name": "01-初始化七表下单起点.sql",
+          "fileType": "sql",
+          "relativePath": "./lab/01-初始化七表下单起点.sql",
+          "summary": "E22 独立练习库七表起点（P1=40@59, P2=60@39，静态语法核对/尚待机房验证）"
+        },
+        {
+          "id": "ATT_E22_02",
+          "name": "02-反例-双扣库存与单行触发器.sql",
+          "fileType": "sql",
+          "relativePath": "./lab/02-反例-双扣库存与单行触发器.sql",
+          "summary": "AP-11 双扣与标量 inserted 漏洞复现脚本"
+        }
+      ]
+    },
+    {
+      "mailId": "MAIL_E22_02",
+      "from": "lu",
+      "to": [
+        "chen",
+        "tang"
+      ],
+      "cc": [
+        "su"
+      ],
+      "subject": "Re: 下单封装职责划界与 SQL Server 触发器注意事项",
+      "timestamp": "2026-12-10 14:25",
+      "priority": "high",
+      "triggerCondition": "ACT_E22_01 定位双扣后触发",
+      "body": "一航、唐悦：\n\n别急着东补一块西删一行，先按组里的封装规范来：\n1. 库存校验与唯一一次扣减留在存储过程 usp_PlaceOrder 中，带输入参数、OUTPUT 结果码和 TRY/CATCH。\n2. OrderItem 上的 AFTER INSERT 触发器只负责按 inserted 集合聚合写入 SettlementLog，严禁再去动 Product.Stock。\n3. 特别提醒：SQL Server DML 触发器是语句级（inserted/deleted 可含多行），不同于 SQLite 的逐行触发（NEW/OLD）。课堂模拟或算术校验请如实标注口径，真实触发行为到机房 SQL Server 复验。\n\n—— 陆沉",
+      "attachments": [
+        {
+          "id": "ATT_E22_03",
+          "name": "E22-学生任务书.md",
+          "fileType": "md",
+          "relativePath": "./student/E22-学生任务书.md",
+          "summary": "工单 T08B 完整实操任务与验收清单"
+        },
+        {
+          "id": "ATT_E22_04",
+          "name": "E22-存储过程与触发器实验记录单.md",
+          "fileType": "md",
+          "relativePath": "./student/E22-存储过程与触发器实验记录单.md",
+          "summary": "学生先预测后对账的实验记录表"
+        }
+      ]
+    },
+    {
+      "mailId": "MAIL_E22_03",
+      "from": "xu",
+      "to": [
+        "chen",
+        "tang",
+        "su",
+        "lu"
+      ],
+      "cc": [],
+      "subject": "【封板通知】直播前核心表结构冻结（DDL 防护）与测试覆盖边界签收",
+      "timestamp": "2026-12-10 15:20",
+      "priority": "normal",
+      "triggerCondition": "ACT_E22_04 进入封板防护与百箱测试单验收时触发",
+      "body": "各位：\n\n今晚起进入直播前表结构封板窗口：\n1. 请在练习库演练数据库级 DDL 触发器，确保能拦住误删核心表，并写明演练后用 ON DATABASE 安全清理的步骤。\n2. 签收苏瑾的最终测试单时，请把“已验证路径”和“尚未验证的边界条件（例如测试单右上角起始库存 100 箱之外的极低库存并发）”分栏写清楚后回复我。\n\n—— 许岚",
+      "attachments": [
+        {
+          "id": "ATT_E22_05",
+          "name": "E22-测试覆盖边界与交接声明模板.md",
+          "fileType": "md",
+          "relativePath": "./student/E22-测试覆盖边界与交接声明模板.md",
+          "summary": "分栏汇报已测路径、未测并发边界与彩排移交项的模板"
+        }
+      ]
+    }
+  ],
+  "replyTemplate": {
+    "to": [
+      "xu"
+    ],
+    "cc": [
+      "su",
+      "lu"
+    ],
+    "subjectTemplate": "回复：工单 T08B 下单存储过程与触发器复测报告及覆盖边界声明",
+    "requiredSections": [
+      "1. 职责划界说明（库存扣减归 usp_PlaceOrder，分社结算审计归 trg_OrderItem_AuditSettlement）",
+      "2. 多行订单 O2201 三方对账结果（初态 40/60 → 正确 38/57，对比双扣 36/54 与标量漏扣 38/60；SettlementLog 118+117=235 元）",
+      "3. 存储过程 OUTPUT 参数与 DDL 触发器防误删表核对结论",
+      "4. 已测路径与未验证低库存并发边界分栏说明（是否触发 E23 彩排提前拦截移交）",
+      "5. 执行环境与验证口径声明（区分静态语法核对、沙盒实算与尚待机房验证）"
+    ],
+    "samplePrompts": [
+      "写出为何不能用 SQLite 行级触发器证明 SQL Server 多行触发器正确",
+      "说明“起始库存 100 箱双窗下单通过”为何不能担保只剩 1 箱时不会超卖"
+    ],
+    "acceptanceChecks": [
+      "O2201 四组数字完全闭合（38/57、36/54、38/60 或 40/57、118+117=235 元）",
+      "准确写出 OUTPUT 双向声明及 DDL 触发器 ON DATABASE 清理语法",
+      "如实列出未验证的极低库存并发边界并标注验证口径"
+    ]
+  },
+  "openItemsTracking": [
+    {
+      "itemId": "OPEN_E22_01",
+      "description": "极低库存（例如仅剩 1 箱）下双会话并发抢购的事务隔离与条件扣减验证",
+      "owner": "研发一组全体（衔接 E23 工单 T09）",
+      "status": "后续课次处理",
+      "nextStep": "若本班在 E22 已提前指出 1 箱隐患则登记 E22_EARLY_CONCURRENCY_FOUND 交由 E23 彩排拦截路线验证；否则在 E23 直播夜专题验证"
+    },
+    {
+      "itemId": "OPEN_E22_02",
+      "description": "在机房真实 SQL Server / SSMS 独立库 XiangNong_Stage5_E22Lab 实测语句级 inserted 触发器、OUTPUT 参数与 DDL 触发器拦截报错",
+      "owner": "苏瑾 + 上机学生",
+      "status": "待复测",
+      "nextStep": "机房运行 lab/01–04 脚本留存真实结果（严禁触碰受保护五库）"
+    }
+  ]
+}

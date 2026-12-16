@@ -1,0 +1,112 @@
+{
+  "episodeId": "E05",
+  "channels": [
+    {
+      "channelId": "CH_E05_GROUP",
+      "type": "work_group",
+      "name": "研发一组工作群",
+      "members": ["xu", "lu", "su", "chen", "tang", "zhou"]
+    },
+    {
+      "channelId": "CH_E05_PEER_DM",
+      "type": "dm",
+      "name": "邻座私聊（值班手册协作）",
+      "members": ["chen", "tang"]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E05_01",
+      "channelId": "CH_E05_PEER_DM",
+      "sender": "tang",
+      "order": 1,
+      "triggerCondition": "ACT_E05_01_A 看见陆工抽屉改期休假单后",
+      "text": "陆工抽屉里那三张改过日期的休假单我都数不过来了。这学期咱俩认真把值班手册一页页补齐，看期末能不能让他安稳休上假。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦发来私信：“陆工那三张改过日期的休假单太扎心了，咱俩从今天开始把手册第一页写实吧。”",
+        "tang": "陈一航发来私信：“陆工抽屉那三张改期休假单看到了吧？今天开始咱们真得替他把手写规范补进手册了。”"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E05_01"
+      }
+    },
+    {
+      "msgId": "IM_E05_02",
+      "channelId": "CH_E05_GROUP",
+      "sender": "zhou",
+      "order": 2,
+      "triggerCondition": "ACT_E05_01_B 老周发完邮件后补催一句",
+      "text": "邮件发过去了！桥头社刚问我换存放位置会不会改了昨天的 240 块订单，你们帮我把这 6 条分清楚，我好按规矩回话。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E05_02"
+      }
+    },
+    {
+      "msgId": "IM_E05_03",
+      "channelId": "CH_E05_PEER_DM",
+      "sender": "chen",
+      "order": 3,
+      "triggerCondition": "ACT_E05_03 学生开始分类 CHG-01 至 CHG-06 时",
+      "text": "我差点把第二条“删掉成交单价省空间”勾成物理设计了，仔细一想，商品涨价了旧订单总价不就乱套了吗？",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦发来提醒：“盯紧 CHG-02 哦，打着‘省空间’旗号删业务字段，可不是物理优化。”",
+        "tang": "陈一航发来私信：“我差点把 CHG-02 勾成物理设计，幸好拿 240 元旧单算了一眼，差点踩坑！”"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E05_04"
+      }
+    },
+    {
+      "msgId": "IM_E05_04",
+      "channelId": "CH_E05_GROUP",
+      "sender": "su",
+      "order": 4,
+      "triggerCondition": "ACT_E05_04 反例验证完成后",
+      "text": "把“改物理存取不影响业务结果”和“动历史成交价属于高危逻辑变更”写进手册红线。以后评审我照这页查。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E05_04"
+      }
+    },
+    {
+      "msgId": "IM_E05_05",
+      "channelId": "CH_E05_GROUP",
+      "sender": "lu",
+      "order": 5,
+      "triggerCondition": "ACT_E05_05_B 露出三社签约名单与两家旧报表差异后",
+      "text": "抽屉底下那份三社签约名单（桥头、青溪、山南）我已经归档到邮件了。旧报表少的那一家先标“待查”，下节课拿集合运算一步步核实，今天别提前猜。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E05_05"
+      }
+    }
+  ]
+}

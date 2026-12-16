@@ -1,0 +1,204 @@
+{
+  "episodeId": "E04",
+  "storyTitle": "你画的是组织架构图吗",
+  "storylines": [
+    "career",
+    "growth",
+    "bond"
+  ],
+  "pacingArchetype": "日常轻喜剧争议切入 + 机房实验双人互检成长",
+  "opening": {
+    "page1": {
+      "title": "你画的是组织架构图吗",
+      "episodeBadge": "E04 · 实验一 · 工单 T01",
+      "sceneSummary": "研发一组白板前，陈一航信心满满地把“合作社→商品→订单”从上到下画成三层树状结构。唐悦拎起一张同时装着黔阳冰糖橙和永兴黄桃的混合订单拍在白板边，挑眉追问：“这箱橙子究竟归哪个部门管？”",
+      "hookQuestion": "一张订单装了两种水果、跨了两家合作社，订单和商品之间只画一条线，数量与成交单价到底该写在哪儿？",
+      "visualRef": "../../../../../public/e24/assets/handoff.jpg",
+      "speakers": [
+        "chen",
+        "tang"
+      ],
+      "animationBeats": [
+        "清晨工位切入会议白板，陈一航用马克笔从上往下连出三层方块并得意收笔",
+        "唐悦走近贴上 O0401 混合订单便签，红笔圈出跨两家合作社的两行水果记录",
+        "白板画面定格在悬空的连线问号上，过渡至本课目标页"
+      ],
+      "cameraGrammar": "白板俯拍三层树状草图 → 唐悦抬手贴上 O0401 混合订单便签 → 红笔圈出跨两家合作社连线冲突定格"
+    },
+    "page2": {
+      "title": "实验一 · E-R 图转关系模型",
+      "coreBusinessProblem": "如何将包含“一单多品、一品多单、跨社供货、历史成交价冻结”的湘农鲜达混合订单，先画成联系基数清晰的 E-R 图，再无歧义地转换为标注主外键（PK/FK）的关系模式，并诚实记录多批发货的边界？",
+      "objectiveBullets": [
+        "独立画出合作社、商品、顾客、订单四实体 E-R 图，标清 1:N 与 M:N 基数及数量/成交单价联系属性（K171）",
+        "按转换规则将 M:N 联系拆为独立关联表 OrderItem，输出标注完整 PK/FK 的五表关系模式（K171）",
+        "用重复列反例完成同桌互读验算（O0401=371 元、P1=8 箱），并诚实单列多批发货扩展边界（K171）"
+      ],
+      "keyKPoints": [
+        "K171"
+      ],
+      "previewArtifacts": [
+        "O0401 / O0402 混合订单业务样本",
+        "E-R 图转关系模式互动工作台（er_to_relation_mapper）",
+        "同桌互检与关系模式记录表"
+      ],
+      "readyCta": "进入机房实验台，拆掉组织架构图",
+      "technicalSkillFocus": "业务单据抽象 E-R 图、1:N 与 M:N 向关系模式转换、PK/FK 参照闭合校验及模型边界界定（K171）",
+      "deliverableSummary": "个人 E-R 图、标注 PK/FK 的五表关系模式、《同桌互检与关系模式记录表》及含多批发货扩展说明的实验回信"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E04_01",
+      "title": "第一幕 · 白板上的三层组织架构图",
+      "sceneType": "comic_portrait",
+      "location": "研发一组会议白板前",
+      "sevenStepStage": "business_problem",
+      "summary": "陈一航把合作社画在最顶层、商品画在中间、订单挂在最底层，以为清晰明了；唐悦拿出混合订单 O0401（C1 陈明远同时买了桥头社 5 箱冰糖橙与青溪社 2 箱黄桃），当场把层级树问卡壳。",
+      "cast": [
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B04_01",
+          "visual": "陈一航半身立绘自信展示白板草图，白板上呈金字塔状写着合作社→商品→订单",
+          "action": "陈一航宣称照着上下级把业务理顺了，合作社管商品，商品下面挂订单，一目了然。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "B04_02",
+          "visual": "唐悦立绘微挑眉，手举 O0401 混合订单纸条与 O0402 订单并排对照",
+          "action": "唐悦指出 O0401 同时装着桥头合作社的冰糖橙（5 箱、昨日价 55 元）和青溪合作社的永兴黄桃（2 箱、48 元），追问订单到底该挂在哪家合作社、哪款商品下面。",
+          "teacherStopHere": true,
+          "classQuestion": "如果你在现场，你会指出陈一航这张草图的哪两处硬伤？订单和商品之间应该是上下级还是多对多？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E04_01_PROACTIVE",
+          "label": "学生提前识破 M:N 联系与关联属性归属",
+          "condition": "全班在绘图前即准确指出订单与商品是 M:N 联系，且数量、成交单价必须挂在联系（未来转独立明细表）上。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆沉点头认可全班判断，直接把陈一航的层级草图和“重复列订单表”作为对照测试样本交给学生验证，跳过试错弯路，进入规范绘图与复合主码推导。",
+          "reconvergeTo": "ACT_E04_02"
+        },
+        {
+          "branchId": "BR_E04_01_EXPLORE",
+          "label": "学生尝试把商品塞进订单实体或只画单线",
+          "condition": "部分学生提议在订单里写商品1、商品2，或在实体上直接加数量字段。",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "陆沉不直接否定，而是邀请全班带着自己的假设进入预测环节，稍后在反例工坊里拿“买第 3 种水果”和“橙子涨价”亲自撞墙验证。",
+          "reconvergeTo": "ACT_E04_02"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E04_02",
+      "title": "第二幕 · 预测与机房独立画图",
+      "sceneType": "virtual_pc",
+      "location": "研发一组 A/B 双人机房工位",
+      "sevenStepStage": "prediction",
+      "summary": "陆沉要求动手前先回答预测题：订单与商品间只画一条连线时，数量和成交价放哪儿？随后全班在机房独立绘制四实体 E-R 图并标出 1:N、M:N 基数与联系属性。",
+      "cast": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B04_03",
+          "visual": "主角虚拟电脑切入绘图画布，左侧置顶混合订单 O0401 与 O0402 样例，右侧为空白实体区",
+          "action": "陆沉提醒先做书面预测再落笔：分清哪些属性属于实体本身（如商品今日现价 CurrentPrice），哪些属性只有订单和商品碰在一起才诞生（如购买数量 Quantity 与成交单价 UnitPrice）。",
+          "teacherStopHere": true,
+          "classQuestion": "商品实体上已经有 CurrentPrice（59 元），为什么联系上还要多记一个 UnitPrice（55 元）？"
+        },
+        {
+          "beatId": "B04_04",
+          "visual": "机房独立绘图状态，IM 静默不打扰",
+          "action": "学生独立完成 Cooperative、Product、Customer、Orders 四个实体的 E-R 图，标明供货（1:N）、下单（1:N）、包含（M:N）及联系属性。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E04_03",
+      "title": "第三幕 · 重复列反例爆破与五表转换",
+      "sceneType": "split_comparison",
+      "location": "主角电脑互动映射台",
+      "sevenStepStage": "counterexample",
+      "summary": "对比陈一航一度想偷懒写的“Orders 表加 ProductID_1 / ProductID_2 重复列”反例与规范拆出的独立关联表 OrderItem，验证五张关系模式的 PK/FK 映射与历史金额 371 元闭合。",
+      "cast": [
+        "chen",
+        "tang",
+        "lu"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B04_05",
+          "visual": "分屏左栏展示反例 Orders(OrderID, CustomerID, ProductID_1, Qty_1, ProductID_2, Qty_2)，右栏展示 Orders + OrderItem",
+          "action": "陈一航试着给 O0401 临时加了第 3 种水果（湘西猕猴桃），左栏表头瞬间装不下；再把 P1 现价改成 59 元，漏存 UnitPrice 的方案让 O0401 账目凭空多出 20 元（371 元变 391 元）。",
+          "teacherStopHere": true,
+          "classQuestion": "OrderItem 表拆出来以后，它的主码为什么必须由 OrderID 和 ProductID 共同组成？"
+        },
+        {
+          "beatId": "B04_06",
+          "visual": "学生独立将 E-R 图转换为 5 张关系模式，并标出主码下划线与外码参照线",
+          "action": "学生完成五表关系模式转换，并在 OrderItem 中填入 O0401 与 O0402 的 4 条明细元组，核对历史总额 371 元 + 216 元 = 587 元。",
+          "teacherStopHere": false
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E04_03_PROACTIVE_PK",
+          "label": "学生主动提出复合主码 (OrderID, ProductID) 并验证引用完整性",
+          "condition": "学生在转换阶段直接写出 OrderItem(OrderID, ProductID, Quantity, UnitPrice) 并正确指出双外码参照。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆沉肯定该组已掌握 M:N 转换要领，顺势追问高阶边界：如果同一笔订单里同一种水果分两次发运，这张明细表还能直接记录发运批次吗？",
+          "reconvergeTo": "ACT_E04_04"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E04_04",
+      "title": "第四幕 · 同桌互读、多批发货边界与老周的新问题",
+      "sceneType": "office_chibi",
+      "location": "研发一组办公区（A/B 桌与入口来访位）",
+      "sevenStepStage": "business_explanation",
+      "summary": "陈一航和唐悦交换图纸与关系模式互相读单，验证“一单多品”与“一品多单”，单列“多批发货”作为七表之外的扩展记录；尾声老周赶来抛出“换个存储位置会不会改掉订单”的新疑问，自然衔接 E05。",
+      "cast": [
+        "tang",
+        "chen",
+        "lu",
+        "zhou"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B04_07",
+          "visual": "A/B 桌同桌互换视图，互相核对 O0401 两款水果与 P1 两笔订单",
+          "action": "唐悦不问陈一航，光看他改好的五张表，一口气读出 O0401 的 5 箱冰糖橙与 2 箱黄桃，以及 P1 在两笔订单里共卖了 8 箱；同时圈出一个空白：仓库首车只发了 3 箱，剩下 2 箱在关系模式里找不到格子记。",
+          "teacherStopHere": true,
+          "classQuestion": "我们的五张表没有装下“分两车发货”，这是建模失败，还是需要在设计说明里明确划清的核心范围边界？"
+        },
+        {
+          "beatId": "B04_08",
+          "visual": "老周在右下入口举着手机出现，向工位递出新需求",
+          "action": "陆沉确认首期核心模式不强行塞入多批发货表，要求把 Shipment 扩展思路与仓库核实项写进回信；正要收尾时，老周兴冲冲凑过来问：“图我都听懂了，那机房要是给数据库换块硬盘或改个存储位置，咱们的订单表和合作社字段是不是也得重写？”",
+          "teacherStopHere": false
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "以陈一航视角进入时，先承接自己把草图画成三层组织架构图被邻座唐悦精准点破的窘迫，随后在机房亲手推翻重画并完成五表转换，与唐悦互检过关。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "以唐悦视角进入时，拿着 O0401 混合订单对邻座陈一航的层级草图发问，随后在机房同样独立完成个人 E-R 图与五表转换，并在互检时帮陈一航查验一单多品与多批发货边界。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

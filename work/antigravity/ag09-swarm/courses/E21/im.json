@@ -1,0 +1,121 @@
+{
+  "episodeId": "E21",
+  "channels": [
+    {
+      "channelId": "CH_E21_GROUP",
+      "type": "project_group",
+      "name": "湘农鲜达 · 研发一组联调群",
+      "members": [
+        "xu",
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "CH_E21_DM_PAIR",
+      "type": "dm",
+      "name": "邻座私信（陈一航 / 唐悦）",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E21_01",
+      "channelId": "CH_E21_GROUP",
+      "sender": "su",
+      "order": 1,
+      "triggerCondition": "ACT_E21_01 邮件送达后 5 秒，安静排队展示",
+      "text": "脚本和测试单都发邮箱了。记住啊，别一上来就跑，先看清中间那行 GO 和下面那段 IF，找到漏测算你们赢。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E21_01"
+      }
+    },
+    {
+      "msgId": "IM_E21_02",
+      "channelId": "CH_E21_DM_PAIR",
+      "sender": "tang",
+      "order": 2,
+      "triggerCondition": "ACT_E21_02 学生停留在预测环节且尚未提交预测时（仅弹一次）",
+      "text": "先别急着点执行！你看苏师姐的 CASE 只写了小于 100 和大于 100，那正好退 100.00 块岂不是掉地板上了？",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "一航，先别急着点执行！你看苏师姐的 CASE 只写了小于 100 和大于 100，那正好退 100.00 块岂不是掉地板上了？",
+        "tang": "我先拦一拍——苏师姐的 CASE 只写了小于 100 和大于 100，正好退 100.00 块肯定掉地板上了，咱先把预测写下来再跑。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E21_02"
+      }
+    },
+    {
+      "msgId": "IM_E21_03",
+      "channelId": "CH_E21_DM_PAIR",
+      "sender": "chen",
+      "order": 3,
+      "triggerCondition": "ACT_E21_03 学生首次触发 Batch 2 作用域 137 报错后（先显数据库报错再静默排队）",
+      "text": "破案了！GO 一刀把前后切成了两个独立批次，上面声明的 @discountRate 在过完 GO 那一瞬间就已经销毁了。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "破案了！我刚才还以为整页共用呢，结果 GO 一刀把前后切成了两个独立批次，上面的 @discountRate 过完 GO 就销毁了。",
+        "tang": "唐悦你看，破案了！GO 一刀把前后切成了两个独立批次，上面声明的 @discountRate 根本传不到第二批。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E21_03"
+      }
+    },
+    {
+      "msgId": "IM_E21_04",
+      "channelId": "CH_E21_GROUP",
+      "sender": "lu",
+      "order": 4,
+      "triggerCondition": "ACT_E21_04 进入自定义函数与 WHILE 循环对比阶段",
+      "text": "提醒一句：写表值函数汇总三家合作社时，记得沿用左连接保留 COOP_C；能一句集合查询搞定的统计，就别写 WHILE 一行行绕。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E21_04"
+      }
+    },
+    {
+      "msgId": "IM_E21_05",
+      "channelId": "CH_E21_GROUP",
+      "sender": "su",
+      "order": 5,
+      "triggerCondition": "ACT_E21_05 补测回信提交后触发下集 E22 钩子",
+      "text": "【异常截图】试算函数全对上了，但这笔测试单 O2201 下单一次怎么扣了两条库存记录？明天 E22 咱们把存储过程和触发器摊开对账。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E21_05"
+      }
+    }
+  ]
+}

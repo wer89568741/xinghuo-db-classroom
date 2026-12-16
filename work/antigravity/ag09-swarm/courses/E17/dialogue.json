@@ -1,0 +1,224 @@
+{
+  "episodeId": "E17",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E17_01",
+      "actId": "ACT_E17_01",
+      "speaker": "zhou",
+      "emotion": "urgent",
+      "text": "两份催报邮件我都转你们邮箱了。运营想看成交社均额，县里想看本月全部签约合作社的销售情况。要是数字没问题，我下午直接一块儿发出去。",
+      "spokenText": "两份催报邮件我都转你们邮箱了。运营想看成交社均额，县里想看本月全部签约合作社的销售情况。要是数字没问题，我下午直接一块儿发出去。",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E17_02",
+      "actId": "ACT_E17_01",
+      "speaker": "tang",
+      "emotion": "confident",
+      "text": "刚核对完十月已支付订单，桥头社 100 元、青溪社 200 元，社均成交 150 元。每一笔流水我都跟明细对过了，一分不差。",
+      "spokenText": "刚核对完十月已支付订单，桥头社一百元、青溪社二百元，社均成交一百五十元。每一笔流水我都跟明细对过了，一分不差。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "刚核对完十月已支付订单，桥头社 100 元、青溪社 200 元，社均成交 150 元。一航你看一眼，没问题我就发老周了。",
+        "tang": "十月已支付流水全核完了，桥头社 100 元、青溪社 200 元，社均 150 元，报表排版也顺手做好了。"
+      }
+    },
+    {
+      "id": "DLG_E17_03",
+      "actId": "ACT_E17_01",
+      "speaker": "chen",
+      "emotion": "curious",
+      "text": "等等，九月签约名单上明明写着三家——桥头、青溪、山南。怎么报表里只剩两行，山南合作社今天请假了？",
+      "spokenText": "等等，九月签约名单上明明写着三家，桥头、青溪、山南。怎么报表里只剩两行，山南合作社今天请假了？",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "我顺手把签约名单拖到旁边一对照：桥头、青溪、山南一共三家，报表里怎么少了一行？山南合作社今天请假了？",
+        "tang": "等等唐悦，我刚把九月签约名单拖到你报表旁边——一共签了三家，山南合作社怎么不见了，今天请假了？"
+      }
+    },
+    {
+      "id": "DLG_E17_04",
+      "actId": "ACT_E17_01",
+      "speaker": "xu",
+      "emotion": "calm_sharp",
+      "text": "呀，数字看着挺整齐。不过县里来信写的是“全部签约合作社”——咱们一共签了几家呀？先把这行漏掉的查明白再点发送。",
+      "spokenText": "呀，数字看着挺整齐。不过县里来信写的是全部签约合作社，咱们一共签了几家呀？先把这行漏掉的查明白再点发送。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E17_05",
+      "actId": "ACT_E17_02",
+      "speaker": "tang",
+      "emotion": "puzzled",
+      "text": "怪了，我已经把 INNER JOIN 换成 LEFT JOIN 了，结果窗口里怎么还是只有桥头和青溪两行？",
+      "spokenText": "怪了，我已经把内连接换成左连接了，结果窗口里怎么还是只有桥头和青溪两行？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E17_06",
+      "actId": "ACT_E17_02",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "先别急着瞎改。你已经换成左连接了，沿着山南社那张订单往下走一遍，看看它在 WHERE 这一行到底发生了什么。",
+      "spokenText": "先别急着瞎改。你已经换成左连接了，沿着山南社那张订单往下走一遍，看看它在条件筛选这一行到底发生了什么。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E17_07",
+      "actId": "ACT_E17_02",
+      "speaker": "chen",
+      "emotion": "relieved_smile",
+      "text": "查到了，山南社十月真下过一单 O1703，两箱蜜柚 60 元，但状态是“已取消”。咱们当时做反例测试的那种情况，这回真碰上了。",
+      "spokenText": "查到了，山南社十月真下过一单 O 一七零三，两箱蜜柚六十元，但状态是已取消。咱们当时做反例测试的那种情况，这回真碰上了。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "conditionalCallbackE07": "你第 7 集押的那杯咖啡，我好像真欠到今天了。"
+    },
+    {
+      "id": "DLG_E17_08",
+      "actId": "ACT_E17_03",
+      "speaker": "su",
+      "emotion": "playful_strict",
+      "text": "别光顾着开心找回三行。先看两件事：第一，山南社那一格是 0 还是 NULL？第二，我换一套订单测试集塞进去，你的 SQL 还能稳定给出三家吗？",
+      "spokenText": "别光顾着开心找回三行。先看两件事：第一，山南社那一格是零还是空值？第二，我换一套订单测试集塞进去，你的查询语句还能稳定给出三家吗？",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E17_09",
+      "actId": "ACT_E17_03",
+      "speaker": "xu",
+      "emotion": "serious_warm",
+      "text": "150 元和 100 元现在都算出来了，算术都没错。那么问题来了——到底哪个对？县里要看哪一群人？如果只报一个平均数，县里怎么知道该去帮谁？",
+      "spokenText": "一百五十元和一百元现在都算出来了，算术都没错。那么问题来了，到底哪个对？县里要看哪一群人？如果只报一个平均数，县里怎么知道该去帮谁？",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E17_10",
+      "actId": "ACT_E17_03",
+      "speaker": "zhou",
+      "emotion": "grateful",
+      "text": "幸好你们拦下来没乱发！我刚把带零成交名单的更正月报交给县里，顺手联系了山南合作社。对方刚回消息问：“要是上直播，我们要准备多少箱？”",
+      "spokenText": "幸好你们拦下来没乱发！我刚把带零成交名单的更正月报交给县里，顺手联系了山南合作社。对方刚回消息问，要是上直播，我们要准备多少箱？",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": false
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E17_LU_WHERE_TRAP",
+      "label": "请陆工点评“左连接仍只出两行”",
+      "targetRole": "lu",
+      "promptTemplate": "学生已把 INNER JOIN 改为 LEFT JOIN，但仍把 o.Status = N'已支付' 写在 WHERE 子句，结果依然只有 2 行（A=100、B=200）。请以陆工口吻，结合 SQL 逻辑执行顺序给出不直接给完整答案的引导追问。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "lab/03-外连接WHERE过滤陷阱反例.sql",
+      "offlineFallbackText": "你已经用了左连接，说明想到要保住合作社全集。现在按执行顺序追一遍：LEFT JOIN 先拼出 C 社和它的取消单，下一步 WHERE 检查状态等于“已支付”时，这行还能留下来吗？"
+    },
+    {
+      "triggerId": "TRG_E17_SU_NULL_AND_CROSS",
+      "label": "请苏瑾抛出空值补零与交叉测试追问",
+      "targetRole": "su",
+      "promptTemplate": "学生找回了 COOP_C 这一行，但可能忘记用 COALESCE/ISNULL 补零，或者尚未经过换数据验证。请以苏瑾的测试视角，针对 AVG 忽略 NULL 及“无任何订单合作社”边界提出反例检验问题。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "lab/synthetic-dataset.json",
+      "offlineFallbackText": "三行是齐了，可你仔细瞅瞅 C 社那一格是 0 还是 NULL？AVG 碰到 NULL 可是直接跳过的。顺便想想，如果换一家连取消单都没有的 B 社，你的语句会不会翻车？"
+    },
+    {
+      "triggerId": "TRG_E17_XU_METRIC_REVIEW",
+      "label": "请许岚评审 150 元 vs 100 元双口径回信",
+      "targetRole": "xu",
+      "promptTemplate": "学生已经算出 150 元（2 社）和 100 元（3 社）。请以许岚主管视角，围绕“统计分母、遗漏对象、县里决策用途与零成交名单”进行业务验收追问，不直接代写汇报。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "student/县里月报说明模板.md",
+      "offlineFallbackText": "两个平均数我都能验算出来。但我盖章前只问一句：单看 100 元这个数字，县里能不能直接看出是三家各卖 100，还是有合作社一单没成？你的回信还缺哪一张名单？"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "Stage 5 七表结构及 Cooperative/Product/OrderItem/Orders 关联路径",
+        "SQL 逻辑执行顺序（FROM/JOIN → WHERE → GROUP BY → SELECT）与 LEFT JOIN 退化机理",
+        "CTE/派生表先聚合再 LEFT JOIN、COALESCE/ISNULL 补零与多表 SUM 避坑点"
+      ],
+      "doesNotKnowYet": [
+        "E23 直播夜的具体并发超卖事件与 E24 休假后的实际交接结果",
+        "未经本班实际运行的 SQL 结果（未执行只能做静态阅读提示）"
+      ],
+      "allowedFocus": "聚焦 SQL 执行机制、多表连接边界与代码可维护性排查，做分级追问而非直接贴完整解答。",
+      "forbiddenActions": [
+        "禁止直接代跑 SQL 或修改学生/课堂练习库",
+        "禁止在教师未允许公布参考解时直接给出完整最终 SQL",
+        "禁止代替教师打分或宣称 SQLite 沙盒等同于 SQL Server 实测"
+      ],
+      "hintLadder": [
+        "L1 现象追问：签约名单有 3 家，当前结果只有 2 行，COOP_C 的记录是在 JOIN 还是在 WHERE 被筛掉的？",
+        "L2 关键词提示：先关注“右表过滤位置（ON / 派生表 vs WHERE）”与“聚合前先筛当月已支付明细”。",
+        "L3 局部结构提示：试着用 CTE 先按 CoopID 汇总 2026-10 已支付金额，再以 Cooperative LEFT JOIN 该结果并对空值使用 COALESCE(..., 0)。"
+      ]
+    },
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "COOP_C 在 2026-10 存在 1 笔 60 元已取消单 O1703，有效成交为 0 元",
+        "多表链式 LEFT JOIN 错算取消单 60 元、NULL 导致 AVG 仍为 150 元等反例",
+        "交叉测试集（A=122、B=0、C=207）的边界设计（含“连取消单都没有的社”）"
+      ],
+      "doesNotKnowYet": [
+        "E18 之后的索引实测读数与 E22/E23 的后续测试事故",
+        "学生尚未提交或尚未执行的个人代码运行结果"
+      ],
+      "allowedFocus": "从测试与反例视角挑边界漏洞（取消单、无订单、NULL 均值、硬编码），要求拿回查证据说话。",
+      "forbiddenActions": [
+        "禁止在未运行验证的情况下宣称测试通过",
+        "禁止代写学生实验报告或泄露未发生剧情",
+        "禁止越权代替教师判分或跳过学生独立迁移测试"
+      ],
+      "hintLadder": [
+        "L1 现象追问：如果某家合作社既没成交、连取消单也没有，或者只有取消单，你的查询分别返回什么值？",
+        "L2 关键词提示：对照检查两件事——`SUM` 是否把已取消单的 60 元算进去了，`AVG` 是否把 `NULL` 排除在分母外了。",
+        "L3 局部结构提示：用 `NOT EXISTS` 核对“本月无已支付订单的合作社”，并把 `COALESCE(PaidAmount, 0)` 放进外层均值计算前验证分母为 3。"
+      ]
+    },
+    {
+      "roleId": "xu",
+      "knowsInThisEpisode": [
+        "运营内部复盘与县助农办全量月报两份需求的口径差异",
+        "三家签约合作社 100/200/0 元事实及 150 元 vs 100 元的业务含义",
+        "统计口径决定助农资源流向与合作社能否获得后续直播机会"
+      ],
+      "doesNotKnowYet": [
+        "E23 山南合作社直播期首单的具体金额与抢购并发故障",
+        "未发生课次的其他业务决策"
+      ],
+      "allowedFocus": "站在研发主管与对外交付角度，追问分母定义、遗漏对象、业务场景边界与交付清单完备性。",
+      "forbiddenActions": [
+        "禁止讲大段枯燥 SQL 语法理论（那是陆工的职责）",
+        "禁止代替教师打分或自动宣布工单验收通过",
+        "禁止在学生未提交数据证据前替学生总结标准答案"
+      ],
+      "hintLadder": [
+        "L1 现象追问：150 元和 100 元都能对上账，你准备把哪一个放进发给县助农办的正文里？理由是什么？",
+        "L2 关键词提示：一份能发出去的业务报表，必须写清“统计分母、过滤条件、遗漏对象”三件事。",
+        "L3 局部结构提示：回信里分成“运营活跃社口径（分母 2）”和“县里全量签约社口径（分母 3）”两栏，并单附一份零成交合作社回访名单。"
+      ]
+    }
+  ]
+}

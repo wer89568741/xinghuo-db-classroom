@@ -1,0 +1,112 @@
+{
+  "episodeId": "E06",
+  "channels": [
+    {
+      "channelId": "CH_E06_DM_PARTNER",
+      "type": "dm",
+      "name": "邻座私信（工位 A ↔ 工位 B）",
+      "members": ["chen", "tang"]
+    },
+    {
+      "channelId": "CH_E06_TEAM_GROUP",
+      "type": "project_group",
+      "name": "湘农鲜达 · 工单 T02 核查群",
+      "members": ["zhou", "chen", "tang", "lu", "su", "xu"]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E06_01",
+      "channelId": "CH_E06_TEAM_GROUP",
+      "sender": "zhou",
+      "order": 1,
+      "triggerCondition": "进入 E06 桌面后 3 秒静默入队",
+      "text": "邮件刚发过去了！三张表都不大，先帮我看看第三家山南合作社到底去哪了，县里催着要回访名单呢。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E06_01"
+      }
+    },
+    {
+      "msgId": "IM_E06_02",
+      "channelId": "CH_E06_DM_PARTNER",
+      "sender": "tang",
+      "order": 2,
+      "triggerCondition": "学生在任务一触发笛卡尔积反例（15行错配）时静默弹出",
+      "text": "哇，15 行里一半都在张冠李戴——桥头合作社啥时候改卖通道县的蜜柚了？快把 CoopID 相等条件补上！",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦发来消息：“15 行里 10 条都在张冠李戴！快把 CoopID 相等的连接条件补上，别让老周看见。”",
+        "tang": "陈一航发来消息：“刚才差点漏写连接条件直接跑出 15 行，还好你拦得快，赶紧切回自然连接核对列数。”"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E06_03"
+      }
+    },
+    {
+      "msgId": "IM_E06_03",
+      "channelId": "CH_E06_DM_PARTNER",
+      "sender": "chen",
+      "order": 3,
+      "triggerCondition": "学生在任务二尝试反写差运算（DealCoops − AllCoops = ∅）时静默弹出",
+      "text": "结果怎么变成 0 行空集了？咱们把有成交集合放减号左边，等于在找“有成交但没签约的社”，顺序反啦！",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦发来消息：“你把有成交社放减号左边了，当然减出空集 ∅！被减数得是三家签约社全集。”",
+        "tang": "陈一航发来消息：“刚试了一下反过来相减直接变 0 行空集，还好差运算不满足交换律这条记在手册里了！”"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E06_04"
+      }
+    },
+    {
+      "msgId": "IM_E06_04",
+      "channelId": "CH_E06_TEAM_GROUP",
+      "sender": "lu",
+      "order": 4,
+      "triggerCondition": "学生完成 AllCoops − DealCoops = {COOP_C} 后静默入队",
+      "text": "找回 COOP_C 了，顺手把这条规律补进值班手册：以后查“谁没发生过某件事”，永远先抓全集表，别光盯着流水表看。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E06_05"
+      }
+    },
+    {
+      "msgId": "IM_E06_05",
+      "channelId": "CH_E06_TEAM_GROUP",
+      "sender": "su",
+      "order": 5,
+      "triggerCondition": "学生提交两份名单回信草稿后弹出，衔接 E07",
+      "text": "回信我都瞄了一眼，差运算和左外连接都对得上。不过下节课前先留个思考题：没成交，跟从来没人下过单，真的是一回事吗？",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E06_06"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1366 @@
+{
+  "schema_version": "1.0.0",
+  "doc_id": "AG09-STORY-TIMELINE-MASTER",
+  "title": "星火数科·实习生的一学期（数据库篇）E01–E24 统一剧情事件时间轴",
+  "baseline_references": [
+    "docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md",
+    "docs/星火数科_启动评审/课程与工单映射.json",
+    "docs/星火数科_开发前准备/01_序章分镜与双主角脚本.md",
+    "docs/星火数科_开发前准备/02_工单04双课脚本与验收.md",
+    "src/demo/semester.ts",
+    "work/story/review.md",
+    "work/antigravity/ag09-swarm/standards/COMMON_IDS.json"
+  ],
+  "story_clock": {
+    "countdown_label": "距离县里年度助农直播还有 100 天",
+    "rule": "100 天仅存在于项目日历与剧情背景中；教师跳课、重讲、暂停或回退均不消耗故事时间。",
+    "milestones": {
+      "V1.0": "E01–E07 · 接到第一单（纸单核对、业务草图、关系运算与反例）",
+      "V2.0": "E08–E17 · 试运行（建库约束、误改止损、七表定稿与三社月报）",
+      "V3.0": "E18–E23 · 直播前夜（性能调优、结算编程、并发抢购最后一箱）",
+      "V4.0": "E24 · 把系统交给下一位（独立值班、恢复演练、最小权限与正式交接）"
+    }
+  },
+  "core_rules": {
+    "never_force_mistake": "严禁强迫学生犯错。剧本设定的失误仅来自同事、演示副本或合理的业务误解；若学生在正式操作前提前发现边界或漏洞，必须走 early_detection_path 平滑承接，绝不为提前解决问题的班级补写事故或强加过错。",
+    "dual_perspective": {
+      "rule": "陈一航(chen)坐 A 桌，唐悦(tang)坐 B 桌。选角仅改变第一视角、电脑署名、谁是邻座以及谁发私信；人物性格、台词风格与各自犯错归属保持不变。",
+      "immutable_mistake_ownership": {
+        "chen": ["E01 指错路指向停车场", "E01 差点按 5-3 直接补发两箱", "E08 连错实例/库", "E09 发起测试只测网页输入框并共同签字", "E12 漏写 WHERE 导致三款商品全场一元"],
+        "tang": ["E09 测试提交按钮并共同签字（随后提出售罄 0 值边界）", "E16–E17 月报排版精美但漏掉零成交的第三家合作社 C 社"]
+      },
+      "no_romance_mechanics": "欢喜冤家、轻微暧昧、职场群像。严禁好感度数值、恋爱任务、攻略分支或强制表白；两条路线共享全部 10 张工单、知识点与大结局。"
+    },
+    "skip_lesson_compatibility": "教师可随时直达任意课次。跳课直达时由系统注入该课 required_seed_pack（标明只读示例来源，不可替代个人作业），自动屏蔽 suppressed_callbacks 中未经历的班级回忆，不伪造未发生过的班级事件。",
+    "lu_leave_boundary": "E23 陆工仍在岗协助核查，交班前才把第一天纸单夹进手册说“明天我真休假了”；E24 陆工正式休假离岗（工位留空椅与保温杯），仅在交接签收后的通话栏以语音/文字出现。"
+  },
+  "four_arcs": [
+    {
+      "arc_id": "ARC_CAREER",
+      "common_id": "career",
+      "name": "事业线 · 《距离开播还有 100 天》",
+      "theme": "湘农鲜达助农生鲜直供与限时抢购系统从纸单到可交接上线",
+      "initial_promise": "老周要一套赶得上助农直播的商城，许岚要求先说清周五能展示什么、哪些能正式上线。",
+      "turning_points": ["E09 区分可以演示与可以上线", "E14 七表设计正式定稿", "E18–E22 报表提速、结算精确与下单封装", "E23 处理最后一箱并发超卖并凭复测证据决定恢复范围"],
+      "payoff": "E24 在独立练习库完成恢复演练与最小权限核验，把可复跑、能接手的系统与手册交给下一位同事。"
+    },
+    {
+      "arc_id": "ARC_GROWTH",
+      "common_id": "growth",
+      "name": "成长线 · 《陆工今天休假》",
+      "theme": "从依赖带教导师“打我电话”到编写可执行手册并独立接班",
+      "initial_promise": "入职领到值班手册，最后一页能用的只有四个字：打我电话。",
+      "turning_points": ["E05 发现抽屉里改过日期的休假单并立志补手册", "E10 首次盲测互换脚本", "E12 补录误改止损流程", "E21 新人反过来帮苏瑾找出漏测的等号边界", "E23 新人先汇报再分工，陆工在岗协查后交班"],
+      "payoff": "E24 陆工正式休假，同事按手册独立接班；签收后接通休假电话，陆工脱口问“数据库怎么了？”，新人笑着问回来喝什么咖啡。"
+    },
+    {
+      "arc_id": "ARC_RELATION",
+      "common_id": "bond",
+      "name": "情感线 · 《这事儿，别写进周报》",
+      "theme": "欢喜冤家从互相拆台到互相留台阶与专业互信（无好感度/恋爱任务）",
+      "initial_promise": "陈一航指错路指向停车场，两人并肩外拉写着“推”的玻璃门，约定“这事儿，咱俩谁也别写进周报啊”。",
+      "turning_points": ["E07 押一杯咖啡的等价性反例赌约", "E12 唐悦帮陈一航收拾一元购现场", "E13 两人为重构范围争执", "E14 首次在同一份七表设计上并肩署名", "E17 陈一航拿回 E07 反例帮唐悦找回 C 社"],
+      "payoff": "E24 交换虚构私页《这事儿，别写进周报》，主动把“今天，别人已经能接手我们的项目了”写入正式周报；楼内出门看清“拉”字，各拉一边一次打开。"
+    },
+    {
+      "arc_id": "ARC_VALUE",
+      "common_id": "value",
+      "name": "价值线 · 《消失的第三家合作社》",
+      "theme": "用完整数据口径看见被平均值遮蔽的助农合作社并兑现每一笔承诺",
+      "initial_promise": "签约清单有三家合作社（COOP_A 桥头、COOP_B 青溪、COOP_C 山南），旧报表里却始终不见第三家。",
+      "turning_points": ["E05 抽屉露出三社签约名单", "E06 关系代数差运算定位名单缺口", "E07 用合成测试社构造只有取消单的反例（不剧透 C 社真相）", "E15–E17 查明 C 社当月只有取消单，核算 150 元与 100 元两种分母并联系 C 社上直播"],
+      "payoff": "E23 新一期直播中 C 社迎来第一笔有效订单；团队随后守住每一笔库存与账目承诺，E24 交接时每笔助农账目均可追溯单号与凭据。"
+    }
+  ],
+  "rhythm_catalog": [
+    {"code": "RHY_ONBOARDING", "name": "开篇入职破冰型", "pacing_pattern": "高能都市喜剧破冰 → 选角定格 → 实体纸单直给冲突 → 首次开电脑立下三问"},
+    {"code": "RHY_VERSION_TRACE", "name": "版本溯源还原型", "pacing_pattern": "多份冲突文件并排 → 倒推操作时间线 → 抓出覆盖真凶 → 抽象制度需求"},
+    {"code": "RHY_DETECTIVE", "name": "侦查破案核证型", "pacing_pattern": "同名疑案线索对质 → 拆分对象与属性 → 划清证据边界 → 暂缓盲目操作"},
+    {"code": "RHY_BLUEPRINT_PEER", "name": "草图实战互审型", "pacing_pattern": "混合业务样例挑刺 → 独立建模绘图 → 同桌交叉读图验漏 → 标明扩展边界"},
+    {"code": "RHY_DRAWER_HOOK", "name": "抽屉伏笔推演型", "pacing_pattern": "日常道具引出隐秘动机 → 区分变化层影响 → 落盘手册规范 → 埋下跨幕大悬念"},
+    {"code": "RHY_SET_HUNT", "name": "集合追凶寻人型", "pacing_pattern": "双清单对照失踪者 → 步进式集合运算追踪 → 锁定记录消失步骤 → 抛出语义追问"},
+    {"code": "RHY_WAGER_COUNTEREXAMPLE", "name": "逻辑对赌反例型", "pacing_pattern": "两套看似等价规则对赌 → 构造极端反例破局 → 沉淀测试单（严禁提前剧透）"},
+    {"code": "RHY_ENV_MISHAP", "name": "乌龙排障定标型", "pacing_pattern": "数据神秘消失乌龙 → 翻旧账自嘲解压 → 逐项核对环境坐标 → 固化自检清单"},
+    {"code": "RHY_RED_BLUE_CHECK", "name": "攻防拆台验收型", "pacing_pattern": "自信签字立 Flag → 测试绕道破防 → 同起点对照实验 → 主管分栏定交付口径"},
+    {"code": "RHY_BLIND_HANDOFF", "name": "盲测换手建库型", "pacing_pattern": "空库独立交付 → 强制交换脚本原作者闭嘴 → 记录首个卡点 → 修订与迁移考核"},
+    {"code": "RHY_PAIN_DIAGNOSIS", "name": "痛点解剖溯因型", "pacing_pattern": "看似两分钟小改动引发连环坑 → 宽表三类异常解剖 → 提炼函数依赖"},
+    {"code": "RHY_INCIDENT_RECOVERY", "name": "故障止损救场型", "pacing_pattern": "突发误操作灾难现场 → 搭档冷静保现场救场 → 副本恢复与先查后改 → 坦诚复盘"},
+    {"code": "RHY_DESIGN_DEBATE", "name": "方案辩论博弈型", "pacing_pattern": "工期派与质量派正面交锋 → 拿同一订单实战打擂 → 范式判定促成和解"},
+    {"code": "RHY_REBUILD_SIGN", "name": "重构拼装定稿型", "pacing_pattern": "拆表后能否还原历史账的拷问 → 样本回连自证无损 → 新旧对照并肩署名"},
+    {"code": "RHY_DUAL_METRIC_SPLIT", "name": "双口径需求拆解型", "pacing_pattern": "两封来信碰出“一数两用”陷阱 → 圈出关键词拆解分母 → 预判缺失集合"},
+    {"code": "RHY_SINGLE_TABLE_TRAP", "name": "单表复核暗哨型", "pacing_pattern": "看似完美的单表报表 → 发送前被拉住对照全名单 → 明确单表能力天花板"},
+    {"code": "RHY_TRUTH_REVERSAL", "name": "真相反转对账型", "pacing_pattern": "左连接仍漏人的二次反转 → 回收旧反例查明真相 → 双均值算清价值账 → 邀约破冰"},
+    {"code": "RHY_PERF_TRADEOFF", "name": "性能压测权衡型", "pacing_pattern": "业务连环催单转圈 → 视图封装与索引前后对比 → 读写代价理性权衡"},
+    {"code": "RHY_LINE_BY_LINE_AUDIT", "name": "逐笔清账追踪型", "pacing_pattern": "跨社退货复杂单据 → 游标逐行跟踪对照集合查询 → 产出门槛试算样本"},
+    {"code": "RHY_PENNY_FORENSICS", "name": "分厘精算溯差型", "pacing_pattern": "一分钱尾差与比例归零双谜案 → 类型与除法实验拆因 → 业务归属上报"},
+    {"code": "RHY_REVERSE_QA", "name": "逆向挑刺补测型", "pacing_pattern": "角色身份反转由新人审测试清单 → 抓出等号边界与跨批作用域 → 赢得测试认可"},
+    {"code": "RHY_INTEGRATION_SPRINT", "name": "联调除虫冲刺型", "pacing_pattern": "双扣库存离奇现象 → 厘清过程与触发器分工 → 单/多行验证后埋下 100 箱并发伏笔"},
+    {"code": "RHY_LIVE_CRISIS", "name": "直播实战危机型", "pacing_pattern": "首单喜讯转瞬切入最后一箱超卖 → 先汇报再分工保现场 → 双会话复测与死锁验证 → 交班告别"},
+    {"code": "RHY_SOLO_HANDOVER", "name": "独立接班终审型", "pacing_pattern": "空椅开场进入独立值班 → 备份恢复、时间点救单、最小权限连环大考 → 旁观换手签收 → 电话与玻璃门收束全季"}
+  ],
+  "episodes": [
+    {
+      "episode_id": "E01",
+      "lesson_no": 1,
+      "title": "差一分钟",
+      "course_title": "入职与工具准备",
+      "act": "ACT1 · 今天，你是谁？",
+      "project_version": "V1.0",
+      "tickets": ["T01"],
+      "knowledge_ids": ["K001", "K002"],
+      "format": "理论",
+      "recommended_room": "教室",
+      "production_tier": "重点剧情",
+      "rhythm_type": "RHY_ONBOARDING",
+      "core_cast": ["chen", "tang", "xu", "lu", "su"],
+      "arcs_touched": ["ARC_CAREER", "ARC_GROWTH", "ARC_RELATION"],
+      "key_business_numbers": "合作社纸条：9月8日桥头社黔阳冰糖橙5箱（陈老师）；仓库登记：同日3箱（陈老师，本车已发完）；缺共同订单号。",
+      "event_ids": ["EVT_E01_MEET_AND_DOOR", "EVT_E01_ONBOARD_SLIPS", "EVT_E01_HANDBOOK_LAST_PAGE"],
+      "skip_seed_pack": "新班跳过序章仍须先选角（chen/tang），注入单句入职交接摘要与 E01 两张原始纸单图片/文本。"
+    },
+    {
+      "episode_id": "E02",
+      "lesson_no": 2,
+      "title": "到底听谁的 Excel",
+      "course_title": "数据管理与数据库系统",
+      "act": "ACT1 · 今天，你是谁？",
+      "project_version": "V1.0",
+      "tickets": ["T01"],
+      "knowledge_ids": ["K003", "K004", "K005", "K006", "K007", "K008", "K009"],
+      "format": "理论",
+      "recommended_room": "教室",
+      "production_tier": "日常剧情",
+      "rhythm_type": "RHY_VERSION_TRACE",
+      "core_cast": ["zhou", "chen", "tang", "lu"],
+      "arcs_touched": ["ARC_CAREER"],
+      "key_business_numbers": "三份同名“最终版”台账：原版基准、合作社改地址版、仓库改数量版；后写覆盖前写导致一侧修改丢失；回电证实同日有两位陈老师。",
+      "event_ids": ["EVT_E02_THREE_EXCELS", "EVT_E02_TWO_CHENS_CALLBACK"],
+      "skip_seed_pack": "直接提供三份带时间戳和修改记录的合成台账附件及客户回电摘要，不强行提及 E01 门口拉错门。"
+    },
+    {
+      "episode_id": "E03",
+      "lesson_no": 3,
+      "title": "两位陈老师，五箱橙子",
+      "course_title": "数据模型、实体与联系",
+      "act": "ACT1 · 今天，你是谁？",
+      "project_version": "V1.0",
+      "tickets": ["T01"],
+      "knowledge_ids": ["K010", "K011", "K012", "K013", "K014", "K015", "K016", "K017", "K018", "K019", "K020", "K021", "K022", "K023", "K024"],
+      "format": "理论",
+      "recommended_room": "教室",
+      "production_tier": "普通剧情",
+      "rhythm_type": "RHY_DETECTIVE",
+      "core_cast": ["chen", "tang", "zhou", "lu"],
+      "arcs_touched": ["ARC_CAREER"],
+      "key_business_numbers": "两位同名“陈老师”各持不同单号；商品今日调价不能改写昨日历史成交价；“本车已发完”无法直接证明整单发完。",
+      "event_ids": ["EVT_E03_ENTITY_SPLIT"],
+      "skip_seed_pack": "并排给出两张原始纸单与“同日有两位陈老师”的既定前提，直接进入实体、属性、主外键与单号区分。"
+    },
+    {
+      "episode_id": "E04",
+      "lesson_no": 4,
+      "title": "你画的是组织架构图吗",
+      "course_title": "实验一 · E-R 图转关系模型",
+      "act": "ACT1 · 今天，你是谁？",
+      "project_version": "V1.0",
+      "tickets": ["T01"],
+      "knowledge_ids": ["K171"],
+      "format": "实验",
+      "recommended_room": "机房",
+      "production_tier": "日常剧情",
+      "rhythm_type": "RHY_BLUEPRINT_PEER",
+      "core_cast": ["chen", "tang", "lu"],
+      "arcs_touched": ["ARC_CAREER", "ARC_RELATION"],
+      "key_business_numbers": "一笔混合订单含 2 种水果（如冰糖橙+安化黑茶），演示订单与商品 M:N 联系必须落到订单明细表记录数量与成交价；多批发货列为七表外拓展说明。",
+      "event_ids": ["EVT_E04_ER_MIXED_ORDER"],
+      "skip_seed_pack": "直接提供混合订单合成样本与七表核心边界说明，由学生独立绘制 E-R 图并转换关系模式。"
+    },
+    {
+      "episode_id": "E05",
+      "lesson_no": 5,
+      "title": "陆工的抽屉里有什么",
+      "course_title": "逻辑设计与物理设计",
+      "act": "ACT1 · 今天，你是谁？",
+      "project_version": "V1.0",
+      "tickets": ["T01"],
+      "knowledge_ids": ["K025"],
+      "format": "理论",
+      "recommended_room": "教室",
+      "production_tier": "日常剧情",
+      "rhythm_type": "RHY_DRAWER_HOOK",
+      "core_cast": ["lu", "su", "chen", "tang", "zhou"],
+      "arcs_touched": ["ARC_CAREER", "ARC_GROWTH", "ARC_VALUE"],
+      "key_business_numbers": "变更对照（改订单字段=逻辑设计需业务确认 vs 迁存储路径/加索引=物理设计不改业务语义）；抽屉发现 3 家签约合作社清单（COOP_A/B/C）vs 老周旧报表仅 2 家。",
+      "event_ids": ["EVT_E05_LEAVE_SLIP_AND_LIST"],
+      "skip_seed_pack": "提供一份标准 E-R 转换关系图、两条待判定变更请求（逻辑 vs 物理）以及三社签约清单样本。"
+    },
+    {
+      "episode_id": "E06",
+      "lesson_no": 6,
+      "title": "名单上少了一个人",
+      "course_title": "关系代数基本与组合运算",
+      "act": "ACT1 · 今天，你是谁？",
+      "project_version": "V1.0",
+      "tickets": ["T02"],
+      "knowledge_ids": ["K026", "K027", "K028", "K029", "K030", "K031", "K032", "K033", "K034", "K035"],
+      "format": "理论",
+      "recommended_room": "教室",
+      "production_tier": "日常剧情",
+      "rhythm_type": "RHY_SET_HUNT",
+      "core_cast": ["zhou", "chen", "tang", "su"],
+      "arcs_touched": ["ARC_VALUE", "ARC_CAREER"],
+      "key_business_numbers": "签约社全集 {COOP_A, COOP_B, COOP_C} 与有成交社集合 {COOP_A, COOP_B} 做差得 {COOP_C}；另用选择/投影/连接列出指定县在售商品。",
+      "event_ids": ["EVT_E06_MISSING_COOP_DIFF"],
+      "skip_seed_pack": "直接下发三社签约全集表、在售商品表、成交订单样本表，无需前置提及 E05 抽屉情节。"
+    },
+    {
+      "episode_id": "E07",
+      "lesson_no": 7,
+      "title": "你确定这两种写法一样吗",
+      "course_title": "关系演算、安全性与等价性",
+      "act": "ACT1 · 今天，你是谁？",
+      "project_version": "V1.0",
+      "tickets": ["T02"],
+      "knowledge_ids": ["K036", "K037", "K038", "K039"],
+      "format": "理论",
+      "recommended_room": "教室",
+      "production_tier": "日常剧情",
+      "rhythm_type": "RHY_WAGER_COUNTEREXAMPLE",
+      "core_cast": ["su", "chen", "tang", "zhou"],
+      "arcs_touched": ["ARC_VALUE", "ARC_RELATION"],
+      "key_business_numbers": "规则一“从未下过单的社”与规则二“无有效成交单的社”在基础样例结果相同；构造合成测试社“只有取消单”即可推翻等价性（此课严禁推断 C 社真实订单状态）。",
+      "event_ids": ["EVT_E07_CANCELLED_COUNTEREXAMPLE"],
+      "skip_seed_pack": "直接给出两条待检验回访规则文本与基础样本表，聚焦关系演算安全性与反例证伪。"
+    },
+    {
+      "episode_id": "E08",
+      "lesson_no": 8,
+      "title": "恭喜你，连错库了",
+      "course_title": "SQL Server 概述",
+      "act": "ACT2 · 程序明明能跑啊",
+      "project_version": "V2.0",
+      "tickets": ["T04"],
+      "knowledge_ids": ["K060", "K061", "K062", "K063", "K064", "K065", "K066", "K067"],
+      "format": "理论",
+      "recommended_room": "机房",
+      "production_tier": "日常剧情",
+      "rhythm_type": "RHY_ENV_MISHAP",
+      "core_cast": ["lu", "su", "chen", "tang"],
+      "arcs_touched": ["ARC_CAREER", "ARC_GROWTH"],
+      "key_business_numbers": "两组高度相似的连接配置（不同实例/默认库 master vs 个人练习库）；核对实例名、版本、当前数据库与表架构 dbo。",
+      "event_ids": ["EVT_E08_WRONG_DATABASE"],
+      "skip_seed_pack": "提供两组脱敏模拟连接截图与 SSMS 查询窗口对照表，直接进入环境坐标核对与个人练习库连接。"
+    },
+    {
+      "episode_id": "E09",
+      "lesson_no": 9,
+      "title": "仓库欠我们五箱橙子",
+      "course_title": "建库、建表、完整性与数据操作",
+      "act": "ACT2 · 程序明明能跑啊",
+      "project_version": "V2.0",
+      "tickets": ["T04", "T05"],
+      "knowledge_ids": ["K068", "K069", "K070", "K071", "K072", "K073", "K074", "K075", "K076", "K077", "K157", "K158", "K159", "K160", "K161", "K162", "K078", "K079", "K080"],
+      "format": "理论",
+      "recommended_room": "机房",
+      "production_tier": "普通剧情",
+      "rhythm_type": "RHY_RED_BLUE_CHECK",
+      "core_cast": ["su", "zhou", "xu", "lu", "chen", "tang"],
+      "arcs_touched": ["ARC_CAREER", "ARC_GROWTH", "ARC_RELATION"],
+      "key_business_numbers": "P1 黔阳冰糖橙初始库存 5 箱：缺 CHECK 写入 -5 变 -5，有 CHECK(Stock>=0) 拒绝仍为 5；边界试 0 与 8 两边均合法。客户 C1/C2、订单 1–4：补单第 5 单写 C999 无外键成 5 单（1孤单），有外键拒绝仍 4 单；改 C1 两边均 5 单有归属。",
+      "event_ids": ["EVT_E09_STOCK_AND_FK_CHECK", "EVT_E09_DEMO_VS_LAUNCH"],
+      "skip_seed_pack": "下发“页面校验通过”测试清单与干净起点的有无约束对照副本（P1=5，C1/C2，订单1–4），直入 12 分钟对照实验。"
+    },
+    {
+      "episode_id": "E10",
+      "lesson_no": 10,
+      "title": "从零开始的建库生活",
+      "course_title": "实验二 · 创建和管理数据库与表",
+      "act": "ACT2 · 程序明明能跑啊",
+      "project_version": "V2.0",
+      "tickets": ["T04"],
+      "knowledge_ids": ["K172"],
+      "format": "实验",
+      "recommended_room": "机房",
+      "production_tier": "日常剧情",
+      "rhythm_type": "RHY_BLIND_HANDOFF",
+      "core_cast": ["lu", "su", "chen", "tang"],
+      "arcs_touched": ["ARC_CAREER", "ARC_GROWTH"],
+      "key_business_numbers": "空库建 Product/Customer/Orders 三表，写入 1/2/4 行；ALTER TABLE 无损新增 Origin 列填“黔阳”保留 P1=5 箱；异库首跑+同库二跑均验证 1/2/4 行；末段独立迁移至订单明细。",
+      "event_ids": ["EVT_E10_SCRIPT_SWAP"],
+      "skip_seed_pack": "跳过 E09 时不回忆负库存故事，直接由陆工发出“换台空电脑按说明从零建库并互换脚本复跑”的独立实验任务单。"
+    },
+    {
+      "episode_id": "E11",
+      "lesson_no": 11,
+      "title": "为什么一个电话要改八遍",
+      "course_title": "设计异常与函数依赖",
+      "act": "ACT2 · 程序明明能跑啊",
+      "project_version": "V2.0",
+      "tickets": ["T03"],
+      "knowledge_ids": ["K040", "K041", "K042", "K043", "K044", "K045", "K046", "K047", "K048", "K049", "K050", "K051"],
+      "format": "理论",
+      "recommended_room": "教室",
+      "production_tier": "普通剧情",
+      "rhythm_type": "RHY_PAIN_DIAGNOSIS",
+      "core_cast": ["zhou", "tang", "chen", "lu"],
+      "arcs_touched": ["ARC_CAREER"],
+      "key_business_numbers": "原始宽表中同一家合作社出现 8 处记录、改漏留下 3 个不同联系电话；复现更新异常、插入异常（无商品难录入新合作社）、删除异常（删最后一件商品丢合作社联系方式）。",
+      "event_ids": ["EVT_E11_PHONE_EIGHT_TIMES"],
+      "skip_seed_pack": "提供包含重复合作社信息的原始宽表样本与已建试运行表结构对照，直接进入三类异常与函数依赖诊断。"
+    },
+    {
+      "episode_id": "E12",
+      "lesson_no": 12,
+      "title": "全场一元，老板知道吗",
+      "course_title": "实验三 · 表的数据操作",
+      "act": "ACT2 · 程序明明能跑啊",
+      "project_version": "V2.0",
+      "tickets": ["T05"],
+      "knowledge_ids": ["K173", "K078", "K079", "K080"],
+      "format": "实验",
+      "recommended_room": "机房",
+      "production_tier": "重点剧情",
+      "rhythm_type": "RHY_INCIDENT_RECOVERY",
+      "core_cast": ["chen", "tang", "xu", "lu"],
+      "arcs_touched": ["ARC_CAREER", "ARC_GROWTH", "ARC_RELATION"],
+      "key_business_numbers": "测试商城 3 款商品原想调 1 款试卖价为 1 元，漏写 WHERE 影响 3 行全变 1 元；独立练习副本恢复起点后先 SELECT 查范围再定向 UPDATE，验证影响行数=1且其余两款保持原价。",
+      "event_ids": ["EVT_E12_ONE_YUAN_INCIDENT"],
+      "skip_seed_pack": "提供三款商品价格独立练习副本与误改价截图样本，若教师跳过前序课程则不关联 E11 拆表争执。"
+    },
+    {
+      "episode_id": "E13",
+      "lesson_no": 13,
+      "title": "我们真的要推倒重来吗",
+      "course_title": "范式与候选码",
+      "act": "ACT2 · 程序明明能跑啊",
+      "project_version": "V2.0",
+      "tickets": ["T03"],
+      "knowledge_ids": ["K052", "K053", "K054", "K055", "K056"],
+      "format": "理论",
+      "recommended_room": "教室",
+      "production_tier": "日常剧情",
+      "rhythm_type": "RHY_DESIGN_DEBATE",
+      "core_cast": ["chen", "tang", "lu"],
+      "arcs_touched": ["ARC_CAREER", "ARC_RELATION"],
+      "key_business_numbers": "两份方案拿同一张混合订单比对：宽表/不彻底拆分存在 (OrderID, ProductID) 上的部分依赖与传递依赖，逐级判定 1NF→2NF→3NF→BCNF。",
+      "event_ids": ["EVT_E13_REFACTOR_DEBATE"],
+      "skip_seed_pack": "直接提供“保工期微调稿”与“规范化拆分稿”两张设计草图及一张混合订单样本，展开范式判定对比。"
+    },
+    {
+      "episode_id": "E14",
+      "lesson_no": 14,
+      "title": "拆散容易，拼回来呢",
+      "course_title": "模式分解",
+      "act": "ACT2 · 程序明明能跑啊",
+      "project_version": "V2.0",
+      "tickets": ["T03"],
+      "knowledge_ids": ["K057", "K058", "K059"],
+      "format": "理论",
+      "recommended_room": "机房",
+      "production_tier": "普通剧情",
+      "rhythm_type": "RHY_REBUILD_SIGN",
+      "core_cast": ["tang", "chen", "lu", "zhou"],
+      "arcs_touched": ["ARC_CAREER", "ARC_RELATION"],
+      "key_business_numbers": "用样本回连检验无损连接（不丢行、不生假元组）与保持函数依赖；确认商品现价与明细历史成交价分离；正式定稿七表核心结构（合作社、分类、商品、顾客、订单、订单明细、结算日志）。",
+      "event_ids": ["EVT_E14_SEVEN_TABLES_SIGNED"],
+      "skip_seed_pack": "下发旧宽表样本、候选拆表脚本与七表目标清单，直接做回连核验与无损/依赖保持论证。"
+    },
+    {
+      "episode_id": "E15",
+      "lesson_no": 15,
+      "title": "老周又来要数据了",
+      "course_title": "简单查询、连接、子查询与统计",
+      "act": "ACT3 · 消失的第三家合作社",
+      "project_version": "V2.0",
+      "tickets": ["T05", "T06"],
+      "knowledge_ids": ["K081", "K082", "K083", "K084", "K085", "K086", "K087", "K088", "K089", "K090", "K091", "K092", "K093", "K094", "K095", "K096", "K097", "K098", "K099"],
+      "format": "理论",
+      "recommended_room": "机房",
+      "production_tier": "日常剧情",
+      "rhythm_type": "RHY_DUAL_METRIC_SPLIT",
+      "core_cast": ["zhou", "xu", "tang", "chen"],
+      "arcs_touched": ["ARC_VALUE", "ARC_CAREER"],
+      "key_business_numbers": "两份统计需求分母不同：运营要“已成交合作社平均销售额”（分母=2），县里要“全部签约合作社销售情况”（分母=3）；老周想用一个平均数同时回复。",
+      "event_ids": ["EVT_E15_TWO_REPORTS_ONE_NUMBER"],
+      "skip_seed_pack": "提供七表试运行数据副本、三社签约名单与两封需求邮件（运营邮件+县里月报要求）。"
+    },
+    {
+      "episode_id": "E16",
+      "lesson_no": 16,
+      "title": "这份报表看起来很完美",
+      "course_title": "实验四 · 简单查询",
+      "act": "ACT3 · 消失的第三家合作社",
+      "project_version": "V2.0",
+      "tickets": ["T05"],
+      "knowledge_ids": ["K174"],
+      "format": "实验",
+      "recommended_room": "机房",
+      "production_tier": "日常剧情",
+      "rhythm_type": "RHY_SINGLE_TABLE_TRAP",
+      "core_cast": ["tang", "chen", "xu"],
+      "arcs_touched": ["ARC_VALUE", "ARC_RELATION"],
+      "key_business_numbers": "单表筛选已支付订单并按条件分组（对比 WHERE 行级过滤与 HAVING 组级过滤），每笔成交逐笔相符、已成交社均 150 元，但仅查订单表永远列不全三家签约社。",
+      "event_ids": ["EVT_E16_PERFECT_REPORT_PAUSE"],
+      "skip_seed_pack": "直接提供已支付订单表、单表查询任务单与对照用的三社签约名单附件。"
+    },
+    {
+      "episode_id": "E17",
+      "lesson_no": 17,
+      "title": "消失的第三家合作社",
+      "course_title": "实验五 · 高级查询",
+      "act": "ACT3 · 消失的第三家合作社",
+      "project_version": "V2.0",
+      "tickets": ["T06"],
+      "knowledge_ids": ["K175"],
+      "format": "实验",
+      "recommended_room": "机房",
+      "production_tier": "重点剧情",
+      "rhythm_type": "RHY_TRUTH_REVERSAL",
+      "core_cast": ["chen", "tang", "lu", "xu", "zhou", "coop_c_rep", "county_officer"],
+      "arcs_touched": ["ARC_VALUE", "ARC_RELATION", "ARC_CAREER"],
+      "key_business_numbers": "当月签约 3 社：COOP_A 已支付 100 元，COOP_B 已支付 200 元，COOP_C 当月仅有取消单（已支付 0 元）。错误在 WHERE 过滤右表状态导致 LEFT JOIN 退化只剩 2 行（均值 150 元）；修正后三社 100/200/0 元，全社均值 100 元，另列零成交回访名单（COOP_C）。",
+      "event_ids": ["EVT_E17_LEFT_JOIN_TRAP_SOLVED", "EVT_E17_COOP_C_CONTACTED"],
+      "skip_seed_pack": "直进 E17 注入三社签约名单、当月订单数据（含 C 社取消单）与一份待核月报；将取消单反例标为“附带测试单”，屏蔽 E07 赌咖啡回忆。"
+    },
+    {
+      "episode_id": "E18",
+      "lesson_no": 18,
+      "title": "客户还在等那个转圈圈",
+      "course_title": "视图与索引",
+      "act": "ACT3 · 消失的第三家合作社",
+      "project_version": "V3.0",
+      "tickets": ["T07"],
+      "knowledge_ids": ["K100", "K101", "K102", "K103", "K104", "K105", "K106"],
+      "format": "理论",
+      "recommended_room": "机房",
+      "production_tier": "普通剧情",
+      "rhythm_type": "RHY_PERF_TRADEOFF",
+      "core_cast": ["zhou", "lu", "chen", "tang", "coop_c_rep"],
+      "arcs_touched": ["ARC_CAREER", "ARC_VALUE"],
+      "key_business_numbers": "C 社正式确认参加助农直播；建立运营视图复用高频查询；相同数据集与筛选条件下对比索引前后的查询计划与读写代价（严格分开标注实测读数与教学示意）。",
+      "event_ids": ["EVT_E18_VIEW_AND_INDEX_TUNING"],
+      "skip_seed_pack": "提供七表数据副本、高频运营慢查询语句与 C 社确认参播的简短背景提示，不依赖前序 E17 班级过程。"
+    },
+    {
+      "episode_id": "E19",
+      "lesson_no": 19,
+      "title": "每一家，都要算清楚",
+      "course_title": "游标",
+      "act": "ACT3 · 消失的第三家合作社",
+      "project_version": "V3.0",
+      "tickets": ["T07"],
+      "knowledge_ids": ["K107", "K108"],
+      "format": "理论",
+      "recommended_room": "机房",
+      "production_tier": "日常剧情",
+      "rhythm_type": "RHY_LINE_BY_LINE_AUDIT",
+      "core_cast": ["zhou", "su", "lu", "chen", "tang"],
+      "arcs_touched": ["ARC_CAREER"],
+      "key_business_numbers": "一笔跨两家合作社的混合订单发生单件退货；跟踪游标逐社取数顺序并与集合 GROUP BY 查询结果逐笔核对，沉淀工单 08 试算样本。",
+      "event_ids": ["EVT_E19_CROSS_COOP_CURSOR"],
+      "skip_seed_pack": "直接提供跨两家合作社且含部分退货的合成订单明细样本，开展游标逐行跟踪与集合查询对比。"
+    },
+    {
+      "episode_id": "E20",
+      "lesson_no": 20,
+      "title": "少了一分钱",
+      "course_title": "T-SQL 基础、数据类型与表达式",
+      "act": "ACT4 · 今晚，谁都别说稳了",
+      "project_version": "V3.0",
+      "tickets": ["T08A"],
+      "knowledge_ids": ["K109", "K110", "K111", "K112", "K113", "K114", "K115", "K116", "K117", "K118"],
+      "format": "理论",
+      "recommended_room": "机房",
+      "production_tier": "日常剧情",
+      "rhythm_type": "RHY_PENNY_FORENSICS",
+      "core_cast": ["lu", "chen", "tang", "xu"],
+      "arcs_touched": ["ARC_CAREER", "ARC_GROWTH"],
+      "key_business_numbers": "10.00 元优惠平分三份：逐行 DECIMAL(10,2) 得 3.33×3=9.99 元（尾差 0.01 元需交业务确认归属）；另一组实付比例因 INT/INT 整数除法直接截断为 0。",
+      "event_ids": ["EVT_E20_MISSING_ONE_CENT"],
+      "skip_seed_pack": "提供两张差异试算单样本（10元分3份得9.99元；整数除法比例归零），直接开展 T-SQL 数据类型与表达式排查。"
+    },
+    {
+      "episode_id": "E21",
+      "lesson_no": 21,
+      "title": "岚姐说需求只改一点点",
+      "course_title": "批处理、控制流与函数",
+      "act": "ACT4 · 今晚，谁都别说稳了",
+      "project_version": "V3.0",
+      "tickets": ["T08A"],
+      "knowledge_ids": ["K119", "K120", "K121", "K122", "K123", "K124", "K125", "K126", "K127", "K128", "K129"],
+      "format": "理论",
+      "recommended_room": "机房",
+      "production_tier": "日常剧情",
+      "rhythm_type": "RHY_REVERSE_QA",
+      "core_cast": ["xu", "su", "chen", "tang"],
+      "arcs_touched": ["ARC_CAREER", "ARC_GROWTH", "ARC_RELATION"],
+      "key_business_numbers": "退款三边界（整单退、部分退、刚好退完即退款额=实付额）；新人抓出苏瑾测试清单中缺少等号边界的漏项；SSMS 对照 GO 批处理前后局部变量作用域。",
+      "event_ids": ["EVT_E21_BOUNDARY_WIN_OVER_SU"],
+      "skip_seed_pack": "提供已确认尾差规则的结算试算需求与苏瑾的待复核测试清单，直接进入 CASE 边界测试与 GO 作用域验证。"
+    },
+    {
+      "episode_id": "E22",
+      "lesson_no": 22,
+      "title": "苏瑾的最终测试",
+      "course_title": "存储过程与触发器",
+      "act": "ACT4 · 今晚，谁都别说稳了",
+      "project_version": "V3.0",
+      "tickets": ["T08B"],
+      "knowledge_ids": ["K130", "K131", "K132", "K133", "K134", "K135", "K136", "K137", "K138"],
+      "format": "理论",
+      "recommended_room": "机房",
+      "production_tier": "普通剧情",
+      "rhythm_type": "RHY_INTEGRATION_SPRINT",
+      "core_cast": ["su", "lu", "chen", "tang"],
+      "arcs_touched": ["ARC_CAREER", "ARC_GROWTH"],
+      "key_business_numbers": "下单封装同时在存储过程与触发器扣减导致一次下单扣两次库存；修复后验证单行与多行明细（inserted 集合处理）只扣一次；末尾测试单起始库存=100箱（双窗口并发通过，为 E23 最后一箱埋伏笔，若学生此刻主动测库存=1 则触发 E23 彩排分支）。",
+      "event_ids": ["EVT_E22_DOUBLE_DEDUCT_BUG", "EVT_E22_STOCK_100_FORESHADOW"],
+      "skip_seed_pack": "提供包含双扣库存缺陷的下单过程+触发器练习副本及多行明细测试单，直接开展排查与封装验证。"
+    },
+    {
+      "episode_id": "E23",
+      "lesson_no": 23,
+      "title": "最后一箱冰糖橙",
+      "course_title": "事务与并发控制",
+      "act": "ACT4 · 今晚，谁都别说稳了",
+      "project_version": "V3.0",
+      "tickets": ["T09"],
+      "knowledge_ids": ["K139", "K140", "K141", "K142", "K143"],
+      "format": "理论",
+      "recommended_room": "机房",
+      "production_tier": "重点剧情",
+      "rhythm_type": "RHY_LIVE_CRISIS",
+      "core_cast": ["xu", "lu", "su", "zhou", "chen", "tang", "warehouse", "coop_c_rep", "kefu"],
+      "arcs_touched": ["ARC_CAREER", "ARC_GROWTH", "ARC_RELATION", "ARC_VALUE"],
+      "key_business_numbers": "四线汇合：C 社新一期第一笔有效订单到账（独立正常单）；稍后另一轮抢购仅剩 1 箱，双会话并发读到库存=1 发出 2 条成功通知；修复后条件扣减+影响行数+事务提交复测仅成交 1 单；另设独立死锁实验。陆工本集在岗协查，交班前把首日纸单夹进手册宣布明天休假。",
+      "event_ids": ["EVT_E23_COOP_C_FIRST_ORDER", "EVT_E23_LAST_BOX_OVERSALE", "EVT_E23_LU_HANDOFF_BEFORE_LEAVE"],
+      "skip_seed_pack": "直进 E23 提供新一期直播期间说明（不冒认已做 E17 上月报表）、C 社首单记录、最后一箱双会话并发副本与独立死锁实验脚本。"
+    },
+    {
+      "episode_id": "E24",
+      "lesson_no": 24,
+      "title": "陆工今天休假",
+      "course_title": "数据库维护与安全管理",
+      "act": "ACT5 · 终幕：陆工今天休假",
+      "project_version": "V4.0",
+      "tickets": ["T10"],
+      "knowledge_ids": ["K163", "K164", "K165", "K166", "K167", "K168", "K169", "K170", "K144", "K145", "K146", "K147", "K148", "K149", "K150", "K151", "K152", "K153", "K154", "K155", "K156"],
+      "format": "理论",
+      "recommended_room": "机房",
+      "production_tier": "重点剧情",
+      "rhythm_type": "RHY_SOLO_HANDOVER",
+      "core_cast": ["xu", "su", "zhou", "kefu", "chen", "tang", "lu", "warehouse"],
+      "arcs_touched": ["ARC_CAREER", "ARC_GROWTH", "ARC_RELATION", "ARC_VALUE"],
+      "key_business_numbers": "对齐 AG06 四表练习库 XiangNong_Lab：李四 O24051（206元）验差异备份；王五 O24052（185元）验日志与时间点恢复救回误改四样商品变1元；客服小林索要整张顾客表验最小权限与 REVOKE 回收；苏瑾独立按手册换手签收；七表/四表皆无法证明分车发货，物流仍需找仓库核实。",
+      "event_ids": ["EVT_E24_EMPTY_CHAIR_DUTY", "EVT_E24_BACKUP_AND_POINT_IN_TIME", "EVT_E24_MIN_PRIVILEGE_AUDIT", "EVT_E24_FINAL_HANDOFF_CALL_AND_DOOR"],
+      "skip_seed_pack": "直进 E24 自动附带“存档：第一天的两张纸单”只读邮件、值班手册框架与四表 XiangNong_Lab 独立练习环境；不引用未经历的 E12 一元购或 E07 咖啡回忆，未完成签收前绝不提前解锁蓝文件夹合上与休假通话。"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "EVT_E01_MEET_AND_DOOR",
+      "title": "转角指错路与“推”字玻璃门保密约定",
+      "arc_ids": ["ARC_RELATION"],
+      "first_episode": "E01",
+      "involved_characters": ["chen", "tang"],
+      "prerequisite_events": [],
+      "business_impact": "无直接业务数据影响；建立双主角平等搭档关系与“面对小尴尬不互相拆台、共担责任”的团队氛围。",
+      "knowledge_links": ["K001"],
+      "payoff_episodes": ["E12", "E17", "E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "序章转角处陈一航指错停车场、唐悦纠正后定格选角；选角后两人并肩外拉写着“推”的玻璃门，约定“这事儿，咱俩谁也别写进周报啊”。此失误属序章人物性格铺垫，不算学生操作失误。",
+        "early_detection_path": "若学生或教师在选角后直接点击“跳过序章”，保留选角结果与入职摘要，不强制播完拉门桥段。",
+        "incomplete_or_failed_path": "不适用（无实验判定）；选角确认前允许教师反复预览两位主角。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "跳过 E01 序章时，默认两位实习生已入职并各自落座 A/B 桌，不将“拉错门”写入本班已确认回忆。",
+        "required_seed_pack": ["双主角选角状态（chen/tang）", "一句话入职交接摘要"],
+        "suppressed_callbacks": ["后续课次不得无条件调侃“拉错玻璃门”或“指路去停车场”，仅在 E01 完整经历且 E24 全量交接签收时解锁虚构私页回声。"]
+      },
+      "dual_perspective_notes": "选 chen：坐 A 桌、唐悦还报到通知并领跑、唐悦发首条私信“门的事儿，说好了啊。”；选 tang：坐 B 桌、陈一航还证件套、陈一航发首条私信。指错停车场始终归属 chen。"
+    },
+    {
+      "event_id": "EVT_E01_ONBOARD_SLIPS",
+      "title": "入职首单：两张没有订单号的纸条",
+      "arc_ids": ["ARC_CAREER", "ARC_VALUE"],
+      "first_episode": "E01",
+      "involved_characters": ["xu", "lu", "chen", "tang", "zhou", "warehouse"],
+      "prerequisite_events": ["EVT_E01_MEET_AND_DOOR"],
+      "business_impact": "合作社记 5 箱黔阳冰糖橙、仓库记 3 箱“本车已发完”、收货人均写“陈老师”。若贸然补发可能多发 2 箱造成损耗；若贸然结单可能让客户少收 2 箱。",
+      "knowledge_links": ["K001", "K002"],
+      "payoff_episodes": ["E02", "E03", "E04", "E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "陈一航脱口想按 5-3 补发，唐悦追问“是同一单吗”，陆工喊停并交给全班判断（补发 / 按已发完结单 / 先核对）。最终三条路都引导至输出“1 条已知事实 + 1 条未证实假设 + 1 个待补问字段（三问清单）”交许岚。",
+        "early_detection_path": "若全班直接选择“先核对”并准确指出缺少共同订单号、可能同名或分车发货，直接肯定判断并请学生拟出回电三问，不强迫学生先选错误选项。",
+        "incomplete_or_failed_path": "若只写结论未区分事实与假设，保留原判断，由老周或邻座追问一个具体反例后允许补充。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "跳过 E01 时，后续 E03/E24 将纸单作为“档案只读附件”呈现，不假定学生亲自提交过三问。",
+        "required_seed_pack": ["合作社接单纸条（9月8日桥头社5箱陈老师）", "仓库发货登记（9月8日3箱陈老师本车已发完）"],
+        "suppressed_callbacks": ["不得声称“上次你们选了立即补发”或“上次你们答对了三问”。"]
+      },
+      "dual_perspective_notes": "“五减三补两箱”的冲动直觉始终属于 chen，“是不是同一单”的质疑始终属于 tang；选谁谁在屏幕上批注纸单并向许岚发回信。"
+    },
+    {
+      "event_id": "EVT_E01_HANDBOOK_LAST_PAGE",
+      "title": "值班手册最后一页：“打我电话”",
+      "arc_ids": ["ARC_GROWTH"],
+      "first_episode": "E01",
+      "involved_characters": ["lu", "chen", "tang"],
+      "prerequisite_events": ["EVT_E01_ONBOARD_SLIPS"],
+      "business_impact": "团队知识全靠老员工人脑与电话兜底，缺乏可复跑的操作规范，存在单点故障风险。",
+      "knowledge_links": ["K001", "K002"],
+      "payoff_episodes": ["E05", "E08", "E10", "E12", "E23", "E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "E01 尾声陆工递来一本薄值班手册，翻到最后一页只有“打我电话”四字，建立整学期“把经验写进手册让陆工放心休假”的成长锚点。",
+        "early_detection_path": "学生主动提出需要建立规范文档时，陆工顺势把空目录交给新人共同维护。",
+        "incomplete_or_failed_path": "不适用（叙事锚点）。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达中后期课次时，值班手册默认作为桌面常驻应用存在，已包含当前课次之前的基础只读章节。",
+        "required_seed_pack": ["值班手册只读模板"],
+        "suppressed_callbacks": ["跳过 E01/E05 时不强行回忆翻看手册最后一页的场景，改以当前工单要求引入手册记录。"]
+      },
+      "dual_perspective_notes": "两位实习生共用一本《研发一组值班手册》，主角电脑桌面展示当前视角署名。"
+    },
+    {
+      "event_id": "EVT_E02_THREE_EXCELS",
+      "title": "老周的三份“最终版”Excel 覆盖冲突",
+      "arc_ids": ["ARC_CAREER"],
+      "first_episode": "E02",
+      "involved_characters": ["zhou", "chen", "tang", "lu"],
+      "prerequisite_events": ["EVT_E01_ONBOARD_SLIPS"],
+      "business_impact": "合作社改了收货地址、仓库改了发货数量，两人同时改表并各自保存，导致“最终版”互相覆盖、新旧各对一半，业务人员无法判断哪条数据可信。",
+      "knowledge_links": ["K003", "K004", "K005", "K006", "K007", "K008", "K009"],
+      "payoff_episodes": ["E03", "E23"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "老周发来三份“最终版”台账，全班先预测“两个人都点了保存，地址和数量是否都生效”，再回放保存时间线找出被覆盖单元格，对应归纳数据、数据库、DBMS 与 DBA 职责。",
+        "early_detection_path": "若学生一眼看出并发文件覆盖问题并提出并发控制与权限隔离，直接进入还原版本差异并请学生为每个 DBMS 功能举出本案对应证据。",
+        "incomplete_or_failed_path": "若只背诵 DBMS 概念未对应到台账差异，追问“具体哪个单元格丢失了、谁有权改这一列”。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "跳过 E02 不影响后续建表与查询；直达 E02 时自带三份合成台账副本，无需 E01 记忆。",
+        "required_seed_pack": ["基准版/合作社改地址版/仓库改数量版三份台账样本"],
+        "suppressed_callbacks": ["未上 E01 时不追问上一课的补发选择。"]
+      },
+      "dual_perspective_notes": "老周面向研发一组发文件，唐悦与陈一航分别从地址和数量两侧对账，主角电脑汇总差异清单。"
+    },
+    {
+      "event_id": "EVT_E02_TWO_CHENS_CALLBACK",
+      "title": "客户回电证实同日有两位“陈老师”",
+      "arc_ids": ["ARC_CAREER", "ARC_VALUE"],
+      "first_episode": "E02",
+      "involved_characters": ["zhou", "tang", "chen"],
+      "prerequisite_events": ["EVT_E01_ONBOARD_SLIPS"],
+      "business_impact": "证实仅靠收货人姓名无法唯一标识客户与订单，彻底否决“按姓名对账并补发”的草率方案。",
+      "knowledge_links": ["K003", "K020"],
+      "payoff_episodes": ["E03", "E04", "E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "E02 尾声老周带来客户回电结果：9月8日当天确实有两位不同的“陈老师”下单。唐悦把两张纸并排放下抛出 E03 钩子：“现在还敢用名字对账吗？”（严格避免在 E01 提前坐实两位陈老师，保持 E01→E02 悬念递进）。",
+        "early_detection_path": "若学生在 E01 已猜到可能同名，E02 回电作为“验证了全班猜想”的正面反馈，而非否定学生。",
+        "incomplete_or_failed_path": "不适用（剧情推进信息）。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E03 时将该回电作为开场已知背景简报直接展示。",
+        "required_seed_pack": ["客户回电纪要：9月8日同日存在两位陈老师"],
+        "suppressed_callbacks": ["跳过 E01 时不提“陈一航上次差点按 5-3 补发”。"]
+      },
+      "dual_perspective_notes": "由唐悦把两张纸单并排提出“不敢用名字对账”，陈一航收起原先的补发草稿；选角只切换镜头视角。"
+    },
+    {
+      "event_id": "EVT_E03_ENTITY_SPLIT",
+      "title": "拆分实体与历史成交价归属核证",
+      "arc_ids": ["ARC_CAREER"],
+      "first_episode": "E03",
+      "involved_characters": ["chen", "tang", "zhou", "lu"],
+      "prerequisite_events": ["EVT_E02_TWO_CHENS_CALLBACK"],
+      "business_impact": "把顾客、订单、商品、订单明细四类对象分开并赋予主键，确保今日调价不篡改昨日账单，同时诚实单列“本车已发完”缺失的物流批次与签收信息。",
+      "knowledge_links": ["K010", "K011", "K012", "K013", "K014", "K015", "K016", "K017", "K018", "K019", "K020", "K021", "K022", "K023", "K024"],
+      "payoff_episodes": ["E04", "E14", "E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "全班先预测“今天橙子涨价，昨天订单上的单价是否跟着变”，再给两位陈老师的订单贴单号、划分实体与属性，标出数量与成交价归属，并单列待向仓库追问的物流事实。",
+        "early_detection_path": "若学生立即指出成交价应存于订单明细、且现有纸单无法证明物流签收，直接进入主外键与三类完整性约束的映射校验。",
+        "incomplete_or_failed_path": "若把成交价只放在商品表，用“今日涨价后重算昨日订单总价”的算术矛盾引导学生自行纠正。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E04 时自动提供已拆清的实体清单与业务规则，不依赖 E03 讨论记录。",
+        "required_seed_pack": ["原始两张纸单", "同名陈老师回电纪要", "商品调价对照样本"],
+        "suppressed_callbacks": ["跳过 E01–E02 时不提及三份 Excel 覆盖冲突。"]
+      },
+      "dual_perspective_notes": "chen 主动收起补发纸条体现反思，tang 协助核对字段归属；主角负责在电脑中标注实体与属性。"
+    },
+    {
+      "event_id": "EVT_E04_ER_MIXED_ORDER",
+      "title": "实验一：混合订单破局“组织架构图”",
+      "arc_ids": ["ARC_CAREER", "ARC_RELATION"],
+      "first_episode": "E04",
+      "involved_characters": ["chen", "tang", "lu"],
+      "prerequisite_events": ["EVT_E03_ENTITY_SPLIT"],
+      "business_impact": "防止用层次/树状思维错误设计电商订单；确保一单多品与一品多单都能准确记账，并明确七表核心模型不强行塞入未经讨论的多批物流表。",
+      "knowledge_links": ["K171"],
+      "payoff_episodes": ["E05", "E14", "E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "陈一航把合作社→商品→订单画成自上而下的树形图，唐悦拿出一笔同时含两种水果的混合订单追问归属；随后全班在机房独立画 E-R 图、标 M:N 基数并转换为关系模式与主外键，同桌互查。",
+        "early_detection_path": "若学生一开始就正确引入“订单明细”化解 M:N 联系，跳过树形图纠偏，直接请学生论证为何多批发货暂作拓展说明而不擅自扩表。",
+        "incomplete_or_failed_path": "若数量写在订单表或商品表上，请同桌拿“一单买 2 箱橙子 + 1 盒黑茶”测试读图，暴露字段无处安放的问题。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "跳过 E04 时，E05 直接提供标准参考 E-R 图与关系模式草图（标明示范来源）。",
+        "required_seed_pack": ["混合订单样例（一单含两种水果）", "七表范围边界说明"],
+        "suppressed_callbacks": ["未上 E04 时不调侃“组织架构图”。"]
+      },
+      "dual_perspective_notes": "树形草图误区归属 chen，混合订单挑刺归属 tang；机房实验为每人独立完成，双主角仅作开场引子。"
+    },
+    {
+      "event_id": "EVT_E05_LEAVE_SLIP_AND_LIST",
+      "title": "陆工抽屉里的休假单与三家合作社签约名单",
+      "arc_ids": ["ARC_GROWTH", "ARC_VALUE", "ARC_CAREER"],
+      "first_episode": "E05",
+      "involved_characters": ["lu", "su", "chen", "tang", "zhou"],
+      "prerequisite_events": ["EVT_E01_HANDBOOK_LAST_PAGE", "EVT_E04_ER_MIXED_ORDER"],
+      "business_impact": "一方面确立“改业务字段需确认（逻辑设计）vs 改存储位置/索引不改业务语义（物理设计）”的变更治理边界；另一方面首次暴露“签约三家合作社，旧报表只见两家”的助农数据盲区。",
+      "knowledge_links": ["K025"],
+      "payoff_episodes": ["E06", "E15", "E17", "E18", "E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "从抽屉里改过日期的休假单和苏瑾的一句“上回休假第二天就回来了”引出补写值班手册的动机；全班完成逻辑与物理变更区分并写入手册第一页设计说明；尾声发现三家签约清单 vs 两家旧报表。",
+        "early_detection_path": "若学生已能准确区分逻辑与物理设计影响，加速进入“哪项变更必须通知老周和合作社确认”的实战决策表编写。",
+        "incomplete_or_failed_path": "若混淆“加索引”与“加订单字段”，用一笔历史订单核对“业务含义变没变”。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "跳过 E05 时，E06 直接给出三社签约名单，不提陆工抽屉与改过日期的休假单。",
+        "required_seed_pack": ["逻辑/物理变更对照样本", "三社签约清单（COOP_A/COOP_B/COOP_C）", "旧运营报表（仅 A/B）"],
+        "suppressed_callbacks": ["未上 E05 不得回忆“陆工抽屉里的休假单”。"]
+      },
+      "dual_perspective_notes": "两位实习生共同起意替陆工补全手册，主角电脑落盘第一页《数据设计变更说明》。"
+    },
+    {
+      "event_id": "EVT_E06_MISSING_COOP_DIFF",
+      "title": "关系代数差运算定位失踪的第三家合作社",
+      "arc_ids": ["ARC_VALUE", "ARC_CAREER"],
+      "first_episode": "E06",
+      "involved_characters": ["zhou", "chen", "tang", "su"],
+      "prerequisite_events": ["EVT_E05_LEAVE_SLIP_AND_LIST"],
+      "business_impact": "县里急需回访尚未卖出货的助农合作社；从订单表出发会漏掉零成交社，只有以签约社全集减去有成交社集合才能找回 COOP_C。",
+      "knowledge_links": ["K026", "K027", "K028", "K029", "K030", "K031", "K032", "K033", "K034", "K035"],
+      "payoff_episodes": ["E07", "E15", "E17"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "全班先预测“从订单表开始查能否找全没卖出货的合作社”，再逐步推演选择、投影、连接列在售商品，最后用“签约社全集 − 有成交社集合”定位 COOP_C 并指出它在哪一步消失；结尾苏瑾抛问“没成交跟从来没人下过单，是一回事吗？”",
+        "early_detection_path": "若学生直接提出使用外连接或集合差以签约表为基数，肯定思路并要求写出每步中间结果的编号集合加以证明。",
+        "incomplete_or_failed_path": "若仍用内连接漏掉 COOP_C，展示连接前后编号集合对比，让学生亲眼看到 COOP_C 在连接步骤被丢弃。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E06 直接发放三社签约表与成交样本，不依赖 E05 剧情；跳过 E06 时 E17 自带三社名单。",
+        "required_seed_pack": ["签约社全集表（A/B/C）", "商品与成交样本表"],
+        "suppressed_callbacks": ["跳过 E06 时，E07 直接以测试组两条筛选规则开场，不提上一课县里通讯录。"]
+      },
+      "dual_perspective_notes": "老周提出找人需求，主角在电脑上完成关系代数步进推导，苏瑾在结尾提出语义边界追问。"
+    },
+    {
+      "event_id": "EVT_E07_CANCELLED_COUNTEREXAMPLE",
+      "title": "咖啡赌约与“只有取消单”的等价性反例",
+      "arc_ids": ["ARC_VALUE", "ARC_RELATION"],
+      "first_episode": "E07",
+      "involved_characters": ["su", "chen", "tang", "zhou"],
+      "prerequisite_events": ["EVT_E06_MISSING_COOP_DIFF"],
+      "business_impact": "在正式写报表前证明“从未下单”与“无有效成交”不等价；严格遵守数据实证原则——本集仅在合成测试社上构造反例收进手册，绝不无证据推断 COOP_C 的真实业务状态。",
+      "knowledge_links": ["K036", "K037", "K038", "K039"],
+      "payoff_episodes": ["E17"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "两套筛选规则在现有样本上碰巧结果相同，陈一航与唐悦各押一杯咖啡；苏瑾引导用关系演算限定安全取值范围，并构造“只有一条已取消订单的测试社”推翻等价性，将反例记入手册，明确暂不对 C 社下结论。",
+        "early_detection_path": "若学生直接想到“下过单但取消/退款了”的反例，顺势请其用关系演算写出两条规则的精确差异并检验安全表达式条件，咖啡赌约转为“提前拆穿陷阱”的轻松收尾。",
+        "incomplete_or_failed_path": "若学生误以为“样本结果相同即等价”，展示反例测试单并要求逐条核对入选结果。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "若跳过 E07，E17 不得提及“咖啡赌约”或“第7集我们写过反例”，而是将取消单样例作为随堂附带测试单发放。",
+        "required_seed_pack": ["两条筛选规则文本", "基础样例与取消单合成测试社样本"],
+        "suppressed_callbacks": ["严禁在 E07 剧透“其实 C 社就是只有取消单”；跳过 E07 时 E17 彻底屏蔽咖啡债台词。"]
+      },
+      "dual_perspective_notes": "两人各押一杯咖啡形成轻松互动；E17 回收时若经历过 E07，由 chen 调侃咖啡债（无论选角是谁，台词归属 chen）。"
+    },
+    {
+      "event_id": "EVT_E08_WRONG_DATABASE",
+      "title": "建好的表不翼而飞与陆工第八年的糗事",
+      "arc_ids": ["ARC_CAREER", "ARC_GROWTH"],
+      "first_episode": "E08",
+      "involved_characters": ["lu", "su", "chen", "tang"],
+      "prerequisite_events": ["EVT_E01_HANDBOOK_LAST_PAGE"],
+      "business_impact": "开发与演示前若未核对实例名、当前库名和架构名，极易把建表语句误执行到 master 或他人测试库，造成环境污染或演示翻车。",
+      "knowledge_links": ["K060", "K061", "K062", "K063", "K064", "K065", "K066", "K067"],
+      "payoff_episodes": ["E09", "E10", "E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "陈一航宣称建表完成，唐悦刷新三次一片空白；陆工刚笑就被苏瑾拆台“上班第八年也连错过库”，陆工冷笑话圆场；全班对比两组连接信息，在机房 SSMS 实查实例/版本/库名/架构，并把“动手前核对四要素”写入手册。",
+        "early_detection_path": "若学生在看连接信息时第一时间发现库名或实例名不一致，立即由其向全班指出差异并起草手册核对清单。",
+        "incomplete_or_failed_path": "若分不清课堂沙盒与机房 SSMS，强制对照标明两者执行引擎与数据落盘差异。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "跳过 E08 时，E09/E10 开场保留 2 分钟环境坐标自查提示，不回忆连错库乌龙。",
+        "required_seed_pack": ["两组脱敏连接配置对照表", "SSMS 环境核对检查项"],
+        "suppressed_callbacks": ["跳过 E08 不提“陈一航建错库”或“刷新三次空白”。"]
+      },
+      "dual_perspective_notes": "连错库归属 chen，刷新发现空白归属 tang；陆工“那是那台服务器第一天上班”与 E01 序章形成笑点闭环。"
+    },
+    {
+      "event_id": "EVT_E09_STOCK_AND_FK_CHECK",
+      "title": "仓库批量导入破防：-5 箱库存与 C999 孤单",
+      "arc_ids": ["ARC_CAREER", "ARC_RELATION"],
+      "first_episode": "E09",
+      "involved_characters": ["su", "zhou", "lu", "chen", "tang"],
+      "prerequisite_events": ["EVT_E08_WRONG_DATABASE"],
+      "business_impact": "仅靠前端网页拦截无法守住仓库批量导入等后端写入入口；缺 CHECK 会写出 -5 箱负库存导致错账，缺外键会让不存在客户 C999 的订单混入系统成为无主孤单。",
+      "knowledge_links": ["K068", "K069", "K070", "K071", "K072", "K073", "K074", "K075", "K076", "K077", "K157", "K158", "K159", "K160", "K161", "K162", "K078", "K079", "K080"],
+      "payoff_episodes": ["E10", "E12", "E22"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "陈一航试输入框十遍、唐悦试提交并共同签“通过”；苏瑾提出走仓库批量导入入口，全班先预测后在同起点副本试写 -5、0、8 验证 CHECK(Stock>=0)（唐悦提醒售罄 0 值边界），再试老周的 C999 与 C1 补单验证外键约束。",
+        "early_detection_path": "若学生在展示清单时主动指出“只测了页面没测数据库/批量导入”或主动提出 Stock>=0 而非 >0，跳过对应盲区铺垫，直接称赞并进入同起点实测留证；未出现 -5 回查结果时绝不播放“橙子欠五箱”台词。",
+        "incomplete_or_failed_path": "若只看报错未回查库存或订单数，陆工提醒必须回查表内实际数据（P1 仍为 5 / 订单仍为 4）才算证据完整。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "跳过 E09 时，E10 不回忆负库存事件，直接从空库建三表和约束验收开始。",
+        "required_seed_pack": ["页面校验通过清单", "P1=5/C1,C2/订单1–4 对照副本"],
+        "suppressed_callbacks": ["预测前严禁播放“现在是橙子欠咱们五箱？”；未跑或未回查出 -5 同样屏蔽该句。"]
+      },
+      "dual_perspective_notes": "chen 发起测试并补失败样例，tang 共同签字、提出 0 值边界并改清单；主角负责在自己电脑运行对照并回查，邻座发消息呼应。"
+    },
+    {
+      "event_id": "EVT_E09_DEMO_VS_LAUNCH",
+      "title": "许岚蓝文件夹分栏：“可以演示”与“可以上线”",
+      "arc_ids": ["ARC_CAREER", "ARC_GROWTH"],
+      "first_episode": "E09",
+      "involved_characters": ["xu", "su", "zhou", "chen", "tang"],
+      "prerequisite_events": ["EVT_E09_STOCK_AND_FK_CHECK"],
+      "business_impact": "把“演示功能”与“向仓库开放正式导入”严格拆开，防止把未验完的真实文件导入入口暴露给生产客户；许岚先自认先前表述含混，再按实测证据给出对外承诺范围。",
+      "knowledge_links": ["K158", "K160"],
+      "payoff_episodes": ["E10", "E23", "E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "许岚追问能否让仓库明天直接导单；学生写清可开放范围、测试证据与剩余风险（数据库模拟已测、真实文件未测）。许岚接起老周电话承诺“周五照常演示、暂缓正式导单、四点前回电”，并在蓝文件夹划出“可以演示 / 可以上线”两栏。",
+        "early_detection_path": "若班级已另行提供真实路径复测完整证据并经教师确认，许岚按已核范围动态调整开放决定，下课由老周发确认消息而非重复派补测清单。",
+        "incomplete_or_failed_path": "若关键对照缺项或失败，许岚叫停正式导单甚至延期演示，仅登记待补项，绝不强行宣布通过。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "跳过 E09 或未经教师确认分支时，E10 无前情回忆，不预设“仅演示”或“已补测”状态。",
+        "required_seed_pack": ["蓝文件夹双栏评审表模板"],
+        "suppressed_callbacks": ["仅在教师于 E09 确认“数据库已测、文件待验”后，E10 开场才由苏瑾发补测清单。"]
+      },
+      "dual_perspective_notes": "许岚对两位新人一视同仁，由当前主角视角提交书面开放建议并向主管汇报。"
+    },
+    {
+      "event_id": "EVT_E10_SCRIPT_SWAP",
+      "title": "实验二：空库建三表与原作者闭嘴的交叉复跑",
+      "arc_ids": ["ARC_GROWTH", "ARC_CAREER"],
+      "first_episode": "E10",
+      "involved_characters": ["lu", "su", "chen", "tang"],
+      "prerequisite_events": ["EVT_E09_DEMO_VS_LAUNCH"],
+      "business_impact": "检验建库脚本的可移植性与幂等/重跑说明，确保换一台空电脑、换一位同事接手时能无痛跑通建表与无损改表，不靠原作者口头救火。",
+      "knowledge_links": ["K172"],
+      "payoff_episodes": ["E14", "E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "个人在独立实验库完成 Product/Customer/Orders 建表（1/2/4 行）与 ALTER TABLE 加 Origin='黔阳'；随后与同桌交换脚本，原作者全程闭嘴，接手人在空库首跑并同库再跑，记录首个卡点（如建表顺序或漏同步改表）并修订；末段独立迁移设计订单明细。",
+        "early_detection_path": "若脚本建表顺序、外键依赖与重复执行防护一次全部写对，接手人如实记录“零卡点一次性通过”的复跑证据，严禁剧本强加“卡在建表顺序上”的设定。",
+        "incomplete_or_failed_path": "若客户表为空就先插订单导致外键失败，或同库二跑导致重复写入/丢旧数据，记录真实报错与行数差异后回改脚本再复测。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E10 直接由陆工给出“换台空电脑照说明跑通三表”的独立任务单，不依赖 E09 记忆。",
+        "required_seed_pack": ["试运行三表需求规格书", "独立个人实验库连接说明"],
+        "suppressed_callbacks": ["未经历 E09 的班级不提“周五仅演示”或“补测清单”。"]
+      },
+      "dual_perspective_notes": "双主角开场示范“交换脚本、原作者先不说话”的规矩，随后全员在机房独立交付并同伴交叉复核。"
+    },
+    {
+      "event_id": "EVT_E11_PHONE_EIGHT_TIMES",
+      "title": "改一个合作社电话要改八遍",
+      "arc_ids": ["ARC_CAREER"],
+      "first_episode": "E11",
+      "involved_characters": ["zhou", "tang", "chen", "lu", "coop_a_rep"],
+      "prerequisite_events": ["EVT_E10_SCRIPT_SWAP"],
+      "business_impact": "合作社更换联系电话，旧宽表里该社联系方式重复出现 8 处，人工漏改留下 3 个矛盾号码导致仓库与客服联系错人；揭示结构性冗余不能靠“一线人员更仔细”来背锅。",
+      "knowledge_links": ["K040", "K041", "K042", "K043", "K044", "K045", "K046", "K047", "K048", "K049", "K050", "K051"],
+      "payoff_episodes": ["E13", "E14"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "老周以为改号码只要两分钟，唐悦在旧宽表中圈出 8 处冗余与 3 个冲突号码；全班在原始宽表上逐一推演更新、插入、删除三类异常，并写出决定合作社电话的函数依赖。",
+        "early_detection_path": "若学生立即提出把合作社信息独立成表，肯定直觉并要求用精确的函数依赖和三类异常反例把“为什么必须拆”讲透。",
+        "incomplete_or_failed_path": "若把多号码归咎于员工填表粗心，追问“删掉该社最后一件商品后，联系方式还在不在”。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E11 注入原始宽表样本与合作社换号通知，不依赖 E10 脚本内容。",
+        "required_seed_pack": ["原始合作社商品宽表（含 8 条重复电话记录）", "合作社换号来电记录"],
+        "suppressed_callbacks": ["跳过 E10 不提脚本互换经历。"]
+      },
+      "dual_perspective_notes": "老周催改号，tang 圈出八处重复，主角负责梳理函数依赖与三类异常证据。"
+    },
+    {
+      "event_id": "EVT_E12_ONE_YUAN_INCIDENT",
+      "title": "实验三：“全场一元”误改价与搭档救场",
+      "arc_ids": ["ARC_CAREER", "ARC_GROWTH", "ARC_RELATION"],
+      "first_episode": "E12",
+      "involved_characters": ["chen", "tang", "xu", "lu"],
+      "prerequisite_events": ["EVT_E09_STOCK_AND_FK_CHECK"],
+      "business_impact": "UPDATE 漏写 WHERE 导致全店三款商品瞬间变成 1 元，若发生在生产库将引发资损与信任危机；训练“保现场→独立副本恢复→先 SELECT 核对范围→再定向 UPDATE→比对影响行数与回查”的安全操作闭环。",
+      "knowledge_links": ["K173", "K078", "K079", "K080"],
+      "payoff_episodes": ["E13", "E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "开场情景中陈一航在测试商城副本误将 3 款全改成 1 元，唐悦截好图拉过椅子帮他先看影响行数；全班在各自独立练习副本中演练误改回滚/恢复、先查后改、定向调价与前后回查，最后向许岚交代影响行数与修复证明，并将“改价前先查”贴进手册。",
+        "early_detection_path": "若学生在实验操作前主动先写 SELECT 验证筛选条件、未触发个人误改，完整保留其规范操作记录，情景里的“一元购”严格限定为角色测试副本案例，绝不硬算学生自己操作失误。",
+        "incomplete_or_failed_path": "若学生改价后未核对另外两款商品原价，提醒仅看“1 行受影响”不够，须回查三款全表证明未扩大改动。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "跳过 E12 的班级，班级记忆中不得写入“经历过一元购误改”，E24 私页与对话亦不强行引用学生版一元购回忆。",
+        "required_seed_pack": ["三款商品独立练习副本", "角色误改价测试截图样本"],
+        "suppressed_callbacks": ["未上 E12 时，E13/E24 禁止提及本班曾发生过全场一元事故。"]
+      },
+      "dual_perspective_notes": "误改三款变一元归属 chen，截图救场与配文“改价前先查”归属 tang。选 chen 时从“我刚才漏了什么”自查；选 tang 时接到邻座求助并一起向许岚说明。"
+    },
+    {
+      "event_id": "EVT_E13_REFACTOR_DEBATE",
+      "title": "保工期还是彻底拆表：两位新人的正面争执",
+      "arc_ids": ["ARC_CAREER", "ARC_RELATION"],
+      "first_episode": "E13",
+      "involved_characters": ["chen", "tang", "lu"],
+      "prerequisite_events": ["EVT_E11_PHONE_EIGHT_TIMES"],
+      "business_impact": "工程落地常见“赶工期凑合用”与“推倒重构控隐患”的路线冲突；用候选码和范式判定把情绪争执变成可量化的改动范围对比。",
+      "knowledge_links": ["K052", "K053", "K054", "K055", "K056"],
+      "payoff_episodes": ["E14"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "陈一航担心重做耽误直播工期，唐悦拒绝让仓库继续改八遍电话；全班把两份草图放在同一笔订单上求候选码、抓部分依赖和传递依赖、判定范式，标出可保留字段与必须拆分的关系；尾声陈一航递出测试单与唐悦分工。",
+        "early_detection_path": "若全班迅速用 2NF/3NF 给出折中且规范的拆分方案，直接转入对每张新表的候选码和历史字段保留必要性论证。",
+        "incomplete_or_failed_path": "若以为“把主键拼得更长就能消除异常”，现场演示联合主键反而引入部分依赖。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E13 提供两份对立设计草图与一笔混合订单样本，不依赖 E11/E12 过程记忆。",
+        "required_seed_pack": ["保守微调草图 vs 规范拆表草图", "对照测试订单样本"],
+        "suppressed_callbacks": ["跳过 E12 时不提一元购截图对陈一航心态的影响。"]
+      },
+      "dual_perspective_notes": "工期顾虑归属 chen，坚持拆表消异常归属 tang；两人都基于真实业务关切，无反派设定。"
+    },
+    {
+      "event_id": "EVT_E14_SEVEN_TABLES_SIGNED",
+      "title": "无损回连验证与七表设计并肩署名",
+      "arc_ids": ["ARC_CAREER", "ARC_RELATION"],
+      "first_episode": "E14",
+      "involved_characters": ["tang", "chen", "lu", "zhou"],
+      "prerequisite_events": ["EVT_E13_REFACTOR_DEBATE"],
+      "business_impact": "验证拆表后不会丢数据也不会凭空拼出假记录，锁定历史成交价与商品现价分离，正式确立湘农鲜达七张核心表架构（合作社、分类、商品、顾客、订单、订单明细、结算日志）。",
+      "knowledge_links": ["K057", "K058", "K059"],
+      "payoff_episodes": ["E15", "E18", "E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "唐悦抛问“按今日商品价拼回去，昨天买橙子的人同意吗”；全班在练习库做样本回连检查有无假元组或漏行，论证无损连接与依赖保持，正式确认七表并保存新旧对照；两位新人首次在同一份设计文档下并肩署名。",
+        "early_detection_path": "若学生提前把历史成交价独立存入订单明细并指出仅靠样本回连不能替代理论证明，顺势推进 3NF 分解算法与公共属性含码条件检查。",
+        "incomplete_or_failed_path": "若分解丢失外键连接列导致笛卡尔积假行，用回连多出的异常行直观揭示有损分解风险。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "跳过 E14 时，E15 起直接采用已定稿的七表结构数据字典（标明标准基线版本）。",
+        "required_seed_pack": ["旧宽表样本", "七表候选方案与测试订单"],
+        "suppressed_callbacks": ["未上 E13 时直接以“拆表定稿验收”切入，不回忆两人争执。"]
+      },
+      "dual_perspective_notes": "并肩署名是情感线与事业线的共同里程碑；无论选角是谁，两人名字并列出现。"
+    },
+    {
+      "event_id": "EVT_E15_TWO_REPORTS_ONE_NUMBER",
+      "title": "运营与县里双需求：许岚圈出“全部”二字",
+      "arc_ids": ["ARC_VALUE", "ARC_CAREER"],
+      "first_episode": "E15",
+      "involved_characters": ["zhou", "xu", "tang", "chen"],
+      "prerequisite_events": ["EVT_E14_SEVEN_TABLES_SIGNED", "EVT_E06_MISSING_COOP_DIFF"],
+      "business_impact": "运营看成交效率、县里看帮扶覆盖面；若用一个数字混答两方，会让没卖出货的合作社在县里决策视野中彻底隐身。",
+      "knowledge_links": ["K081", "K082", "K083", "K084", "K085", "K086", "K087", "K088", "K089", "K090", "K091", "K092", "K093", "K094", "K095", "K096", "K097", "K098", "K099"],
+      "payoff_episodes": ["E16", "E17"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "老周想用一个平均数回复运营和县里两封邮件，许岚圈出县里邮件中的“全部”二字；全班先预测“从已支付订单出发，零成交合作社会不会出现”，再用连接和子查询追到合作社，为两份需求分别写清统计对象与分母。",
+        "early_detection_path": "若学生当场指出两份需求分母不同（成交社 vs 全部签约社），直接进入对比内连接、外连接与子查询的不同集合输出。",
+        "incomplete_or_failed_path": "若仍只交一个平均值，追问“县里按这个数怎么知道哪家需要帮扶”。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E15 自带两封来信与三社签约名单，不强依 E05/E06。",
+        "required_seed_pack": ["运营与县里两封来信", "七表试运行数据副本", "三社签约清单"],
+        "suppressed_callbacks": ["跳过 E05 时不提“第5集那张抽屉名单”，改称“现有三社签约清单”。"]
+      },
+      "dual_perspective_notes": "尾声唐悦先做出排版漂亮的已成交月报（社均 150 元），为 E16–E17 埋下铺垫，不改变选角操作权。"
+    },
+    {
+      "event_id": "EVT_E16_PERFECT_REPORT_PAUSE",
+      "title": "实验四：发送键前被拖到旁边的三社名单",
+      "arc_ids": ["ARC_VALUE", "ARC_RELATION"],
+      "first_episode": "E16",
+      "involved_characters": ["tang", "chen", "xu"],
+      "prerequisite_events": ["EVT_E15_TWO_REPORTS_ONE_NUMBER"],
+      "business_impact": "哪怕单表订单明细一分不差，只要数据源本身缺少零成交记录，报表就存在结构性遗漏；厘清 WHERE 与 HAVING 的执行顺序与单表查询边界。",
+      "knowledge_links": ["K174"],
+      "payoff_episodes": ["E17"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "唐悦的月报逐笔对账无误、正要发送，陈一航默默把三社签约名单拖到旁边；机房实验由学生独立完成单表筛选、排序、分组并对比 WHERE 与 HAVING，最后书面说明“单查订单表为何回答不了县里问题”；许岚收尾笔停在“全部”下问“咱们签了几家呀？”",
+        "early_detection_path": "若学生在单表统计结束后主动标明“缺少零成交社、需跨表左连接”，给予肯定并要求在报告中精准区分单表能力边界与下课多表方案。",
+        "incomplete_or_failed_path": "若混淆单笔金额>100（WHERE）与分组总额>100（HAVING），要求用明细行逐笔加总自证。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "跳过 E16 不阻断 E17；直达 E16 直接提供订单表与三社名单附件。",
+        "required_seed_pack": ["订单明细样本表", "三社签约名单"],
+        "suppressed_callbacks": ["不虚构未完成的 E15 查询记录。"]
+      },
+      "dual_perspective_notes": "漏掉零成交社的漂亮月报归属 tang，拖出签约名单提醒归属 chen；选 tang 视角为“我差点把漏了一社的报表发出去，邻座把名单递了过来”。"
+    },
+    {
+      "event_id": "EVT_E17_LEFT_JOIN_TRAP_SOLVED",
+      "title": "实验五：LEFT JOIN 仍只剩两行与三社 150 vs 100 真相",
+      "arc_ids": ["ARC_VALUE", "ARC_RELATION", "ARC_CAREER"],
+      "first_episode": "E17",
+      "involved_characters": ["chen", "tang", "lu", "xu", "zhou"],
+      "prerequisite_events": ["EVT_E16_PERFECT_REPORT_PAUSE", "EVT_E07_CANCELLED_COUNTEREXAMPLE"],
+      "business_impact": "查明 COOP_C 当月并非没接过单，而是只有取消单；WHERE 过滤右表支付状态使 LEFT JOIN 退化为内连接，把 C 社再次抹去。修复后呈现 A=100、B=200、C=0，讲清 150 元（成交两社均值）与 100 元（全部三社均值）各自回答的问题，并单独输出零成交回访名单，避免县里帮扶资源错配。",
+      "knowledge_links": ["K175", "K089", "K090"],
+      "payoff_episodes": ["E18", "E23"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "唐悦改用 LEFT JOIN 却因 WHERE 筛右表仍只出 2 行；陈一航翻出取消单测试样例，全班沿取消单追踪漏行，改用先聚合/条件移入 ON/子查询保留三社并补零，复算 100/200/0 与 150 vs 100，并回应许岚“平均数本身不能证明有几家零成交，还须另列名单”。",
+        "early_detection_path": "若学生第一次写 LEFT JOIN 就把支付状态放进 ON 或子查询内直接算出三行 100/200/0，绝不强迫改错；转为由学生当场演示“如果放到 WHERE 会发生什么”并解释 150 与 100 两种分母。",
+        "incomplete_or_failed_path": "若只算出一个 100 元却漏掉合作社集合明细或未处理 NULL 为 0，验收指出“单一数字不能证明没漏社或没重复”。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E17 时自动注入三社名单、当月数据（A=100、B=200、C=取消单）及待核月报；取消单样例标为“附带测试单”，彻底屏蔽 E07 咖啡债台词。",
+        "required_seed_pack": ["三社签约名单", "当月订单与取消单数据副本", "待核月报样本", "附带取消单测试单"],
+        "suppressed_callbacks": ["未上 E07 严禁提“你那杯咖啡我好像欠到今天”。"]
+      },
+      "dual_perspective_notes": "换 LEFT JOIN 仍漏社的情境起于 tang 的月报修改，翻测试单提醒归属 chen；机房实验全班各自独立完成并验收。"
+    },
+    {
+      "event_id": "EVT_E17_COOP_C_CONTACTED",
+      "title": "老周更正名单并联系 C 社受邀上直播",
+      "arc_ids": ["ARC_VALUE", "ARC_CAREER"],
+      "first_episode": "E17",
+      "involved_characters": ["zhou", "xu", "coop_c_rep", "county_officer"],
+      "prerequisite_events": ["EVT_E17_LEFT_JOIN_TRAP_SOLVED"],
+      "business_impact": "精准的数据报表直接转化为助农行动：县里拿到完整零成交名单，老周联系 C 社核实取消原因并邀请参与直播，C 社回信询问备货量。",
+      "knowledge_links": ["K175"],
+      "payoff_episodes": ["E18", "E23"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "在学生完成三社 100/200/0 复算与零成交名单输出后，老周发来更正反馈与 C 社回信：“要是上直播，我们要准备多少箱？”",
+        "early_detection_path": "同主线正常触发（需先有合规复算证据）。",
+        "incomplete_or_failed_path": "若未输出零成交回访名单，保留“待补齐名单后再向老周发回信”的提示。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E18 时直接以“C 社已同意参与助农直播、运营高频查表变慢”作为现成背景。",
+        "required_seed_pack": ["C 社确认参播简报"],
+        "suppressed_callbacks": ["跳过 E17 时不冒认本班亲手更正过上月月报。"]
+      },
+      "dual_perspective_notes": "由老周在项目群同步进展，两位实习生共同接收。"
+    },
+    {
+      "event_id": "EVT_E18_VIEW_AND_INDEX_TUNING",
+      "title": "运营报表转圈：视图封装与索引读写权衡",
+      "arc_ids": ["ARC_CAREER", "ARC_VALUE"],
+      "first_episode": "E18",
+      "involved_characters": ["zhou", "lu", "chen", "tang"],
+      "prerequisite_events": ["EVT_E17_COOP_C_CONTACTED"],
+      "business_impact": "直播筹备期运营反复刷新报表导致等待，但盲目加过多索引会拖慢仓库与顾客录单写入；要求在相同结果下用查询计划权衡读取收益与写入代价。",
+      "knowledge_links": ["K100", "K101", "K102", "K103", "K104", "K105", "K106"],
+      "payoff_episodes": ["E19", "E23"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "老周连环语音催单“出来了吗”；学生建立运营视图，在同数据同条件下比较索引前后的查询计划与逻辑读，严禁把教学模拟毫秒数冒充性能实测，最终提交保留/调整索引建议。",
+        "early_detection_path": "若学生提前指出过度建索引会拖累 INSERT/UPDATE 并主张按高频筛选列精准建索引，直接进入执行计划对比验证。",
+        "incomplete_or_failed_path": "若只看单次体感变快未核对返回行一致或未评估写入代价，陆工追问“负责录单的同事试用后会不会更慢”。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E18 自带运营高频查询 SQL 与扩展测试数据副本，无需 E17 过程记忆。",
+        "required_seed_pack": ["七表数据副本", "运营慢查询模板", "实测/示意分栏记录表"],
+        "suppressed_callbacks": ["跳过 E17 时简述“三社均已纳入直播备战”，不提上月漏社纠偏细节。"]
+      },
+      "dual_perspective_notes": "老周催单面向全组，陆工引导看执行计划，主角负责视图脚本与索引建议报告。"
+    },
+    {
+      "event_id": "EVT_E19_CROSS_COOP_CURSOR",
+      "title": "跨两家合作社的混合退货单与游标逐社清账",
+      "arc_ids": ["ARC_CAREER"],
+      "first_episode": "E19",
+      "involved_characters": ["zhou", "su", "lu", "chen", "tang"],
+      "prerequisite_events": ["EVT_E18_VIEW_AND_INDEX_TUNING"],
+      "business_impact": "一笔混合订单含两家合作社商品且其中一件退货；按整单归属一家会导致另一家货款被错扣，必须追到订单明细行算清每家应得与退款边界。",
+      "knowledge_links": ["K107", "K108"],
+      "payoff_episodes": ["E20", "E21", "E22"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "老周拿来跨社退货单，苏瑾追问“钱退给谁、从谁账上扣”；全班跟踪游标逐社处理顺序，并与集合查询复核对照，将订单明细、分社归属、退款边界整理成工单 08 试算样本。",
+        "early_detection_path": "若学生指出大多数汇总场景集合查询比游标更高效，肯定其工程判断，并明确本课通过游标理解逐行状态流转及与集合查询的等价核验。",
+        "incomplete_or_failed_path": "若忽略退货明细导致两社合计多算，要求逐行核对明细金额与结算流水的差额。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E19 提供跨两社退货合成订单样本；跳过 E19 时 E20 直接注入既定试算样本。",
+        "required_seed_pack": ["跨社混合订单及单件退货明细表"],
+        "suppressed_callbacks": ["跳过 E18 不提报表转圈。"]
+      },
+      "dual_perspective_notes": "苏瑾提业务边界疑问，主角操作游标步进并产出工单 08 输入样本。"
+    },
+    {
+      "event_id": "EVT_E20_MISSING_ONE_CENT",
+      "title": "一分钱尾差与实付比例归零双谜案",
+      "arc_ids": ["ARC_CAREER", "ARC_GROWTH"],
+      "first_episode": "E20",
+      "involved_characters": ["lu", "chen", "tang", "xu"],
+      "prerequisite_events": ["EVT_E19_CROSS_COOP_CURSOR"],
+      "business_impact": "10 元优惠分三份账上只分出 9.99 元（逐行舍入尾差），另一组实付比例因整数除法直接变成 0；若不解决，合作社对账永远差钱，且尾差归属属业务口径必须上报许岚确认，研发不可私自拍板。",
+      "knowledge_links": ["K109", "K110", "K111", "K112", "K113", "K114", "K115", "K116", "K117", "K118"],
+      "payoff_episodes": ["E21"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "陆工把两张试算单叠在灯下差一分钱，陈一航又发现另一组比例归零；全班用 T-SQL 对比 INT 与 DECIMAL 除法、逐行舍入与先求和后舍入，定位两类成因，并把尾差归属提交许岚向业务方确认。",
+        "early_detection_path": "若学生立即识别出 INT/INT 截断与 10/3 循环小数舍入误差，直接要求其写出两种对比表达式及给业务方的尾差处理备选方案。",
+        "incomplete_or_failed_path": "若把尾差和比例归零混为一谈，用中间变量打印原始商值与舍入后分摊值强制拆因。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E20 直接提供 10 元分三份（9.99 元）与实付比例为 0 的两张试算样本，不依赖 E19 游标脚本。",
+        "required_seed_pack": ["两张异常结算试算单（差1分 / 比例为0）"],
+        "suppressed_callbacks": ["跳过 E19 不回忆游标逐社清单。"]
+      },
+      "dual_perspective_notes": "陆工发现差一分，chen 眼尖发现比例变零，两人合力整理业务确认单交许岚。"
+    },
+    {
+      "event_id": "EVT_E21_BOUNDARY_WIN_OVER_SU",
+      "title": "新人反向找穿苏瑾的测试清单：恰好退完与 GO 作用域",
+      "arc_ids": ["ARC_GROWTH", "ARC_CAREER", "ARC_RELATION"],
+      "first_episode": "E21",
+      "involved_characters": ["xu", "su", "chen", "tang"],
+      "prerequisite_events": ["EVT_E20_MISSING_ONE_CENT"],
+      "business_impact": "需求微调要求覆盖整单退、部分退、刚好退完三种情况；缺少等号边界会把“刚好退完”判错分支，跨 GO 批次引用局部变量会让脚本在 SSMS 直接报错。",
+      "knowledge_links": ["K119", "K120", "K121", "K122", "K123", "K124", "K125", "K126", "K127", "K128", "K129"],
+      "payoff_episodes": ["E22", "E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "许岚发来“只改一点点”的退款口径，苏瑾首次把自己的测试清单交给新人挑错；全班编写试算函数并用边界值测出清单遗漏“退款额=实付额”的等号边界，并在 SSMS 验证 GO 前后局部变量作用域；苏瑾摘下耳机承认“这关算你们赢”。",
+        "early_detection_path": "若学生在写 CASE 之前就主动补全了 `= 0`、`= 实付额`、`> 实付额` 全套边界，直接解锁苏瑾认可并请学生把补测项正式写入测试清单。",
+        "incomplete_or_failed_path": "若只测了明显小于和明显大于、漏测恰好相等，由邻座提示构造一条“实付 100 退 100”的边界记录重跑。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E21 提供已定稿的尾差口径和苏瑾的测试清单草稿，无需 E20 过程。",
+        "required_seed_pack": ["退款试算需求单", "苏瑾的缺等号测试清单草稿"],
+        "suppressed_callbacks": ["跳过 E20 不追问一分钱尾差如何发现。"]
+      },
+      "dual_perspective_notes": "成长线重要反转节点：从被苏瑾挑刺变成替苏瑾找漏洞，双主角并肩收获测试组首次正面认输。"
+    },
+    {
+      "event_id": "EVT_E22_DOUBLE_DEDUCT_BUG",
+      "title": "一次下单扣两次库存：存储过程与触发器职责划界",
+      "arc_ids": ["ARC_CAREER", "ARC_GROWTH"],
+      "first_episode": "E22",
+      "involved_characters": ["su", "lu", "chen", "tang"],
+      "prerequisite_events": ["EVT_E21_BOUNDARY_WIN_OVER_SU"],
+      "business_impact": "存储过程与触发器各自“热心帮忙”扣了一次库存导致库存虚减；触发器若未按 inserted 集合处理会在多行订单漏扣第二件商品。",
+      "knowledge_links": ["K130", "K131", "K132", "K133", "K134", "K135", "K136", "K137", "K138"],
+      "payoff_episodes": ["E23"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "苏瑾在一次下单后查出两条扣库存记录；全班排查存储过程与触发器重叠逻辑，明确库存扣减只由一处执行（如过程负责业务下单扣减、触发器专注审计/派生校验或反向明确单一职责），并用单行与多行明细订单验证每条明细只扣一次且流水准确。",
+        "early_detection_path": "若学生一开始就指出必须单一职责且触发器需基于 inserted 分组聚合处理多行，直接进入单/多行对比实测验收。",
+        "incomplete_or_failed_path": "若仅用单行订单测过就宣称完成，苏瑾投入一条同时买两件商品的批量 INSERT，暴露触发器取单行变量的隐患。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E22 提供自带双扣库存缺陷的下单过程与触发器练习脚本，不依赖 E21 函数代码。",
+        "required_seed_pack": ["含双扣缺陷的下单过程+触发器脚本", "单行与多行订单测试样例"],
+        "suppressed_callbacks": ["跳过 E21 不提“赢了苏瑾一关”。"]
+      },
+      "dual_perspective_notes": "双主角分工查过程和查触发器，主角屏幕交付修订脚本与多行验证记录。"
+    },
+    {
+      "event_id": "EVT_E22_STOCK_100_FORESHADOW",
+      "title": "起始库存 100 箱的双窗测试与提前发现分支钩子",
+      "arc_ids": ["ARC_CAREER", "ARC_GROWTH"],
+      "first_episode": "E22",
+      "involved_characters": ["su", "chen", "tang", "xu"],
+      "prerequisite_events": ["EVT_E22_DOUBLE_DEDUCT_BUG"],
+      "business_impact": "起始库存 100 箱时两人同时下单看似成功，掩盖了库存仅剩 1 箱时的并发竞争超卖风险。",
+      "knowledge_links": ["K138", "K141"],
+      "payoff_episodes": ["E23"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "E22 结尾苏瑾并排放好两个窗口，起始库存 100 箱下两人同时下单均通过；测试单右上角标明“起始库存 100 箱”，为 E23 埋下并发悬念。",
+        "early_detection_path": "【PRD R22 核心分支】若全班在 E22 主动把库存改成 1 箱并提前发现并发超卖问题，系统记录本班已确认事件 `E22_EARLY_CONCURRENCY_FOUND`：E23 改为“苏瑾在彩排副本复现两条成功通知、许岚暂缓开放抢购、直播现场仅核对 C 社正常首单”，严禁为提前发现问题的班级强行补写一次正式直播事故或虚构受害顾客！",
+        "incomplete_or_failed_path": "若未主动测库存=1，则按标准路径进入 E23 直播夜。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "跳过 E22 时，E23 默认走标准“直播夜最后一箱并发事故”路径，不假定做过 100 箱测试。",
+        "required_seed_pack": ["起始库存 100 箱测试记录卡片"],
+        "suppressed_callbacks": ["跳过 E22 时 E23 不提“上次 100 箱测过了”。"]
+      },
+      "dual_perspective_notes": "测试单由苏瑾递交，两位实习生签收待验并发边界清单。"
+    },
+    {
+      "event_id": "EVT_E23_COOP_C_FIRST_ORDER",
+      "title": "价值线兑现：C 社新一期第一笔有效订单到账",
+      "arc_ids": ["ARC_VALUE", "ARC_CAREER"],
+      "first_episode": "E23",
+      "involved_characters": ["zhou", "xu", "chen", "tang", "coop_c_rep"],
+      "prerequisite_events": ["EVT_E17_COOP_C_CONTACTED"],
+      "business_impact": "曾经因口径问题在月报里“消失”的第三家合作社，在新一期直播中终于迎来第一笔有效已支付订单，必须严格独立核算、确保与后续抢购事故清晰区分。",
+      "knowledge_links": ["K139"],
+      "payoff_episodes": ["E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "E23 开场先确认 C 社新一期有效首单已正常入账并核清金额（明确区分“上月取消单”与“新一期有效首单”，且与稍后另一轮抢购事故分案处理）。",
+        "early_detection_path": "无论 E22 是否提前发现并发问题，两条路线都在直播中用真实业务口径核对 C 社本期有效首单。",
+        "incomplete_or_failed_path": "若学生混淆 C 社首单与超卖订单，要求按订单号、合作社编号和商品独立拆清。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E23 时给出“新一期直播期间与 C 社本期有效首单”说明，不冒认本班亲自做过 E17 上月报表。",
+        "required_seed_pack": ["新一期直播周期说明", "C 社首笔有效订单记录"],
+        "suppressed_callbacks": ["跳过 E17 时不提“上月你们把 C 社从月报里找回来”。"]
+      },
+      "dual_perspective_notes": "老周兴奋报喜，主角在商家后台核实首单有效入账。"
+    },
+    {
+      "event_id": "EVT_E23_LAST_BOX_OVERSALE",
+      "title": "四线汇合：最后一箱冰糖橙并发超卖止损与复测",
+      "arc_ids": ["ARC_CAREER", "ARC_GROWTH", "ARC_RELATION", "ARC_VALUE"],
+      "first_episode": "E23",
+      "involved_characters": ["xu", "lu", "su", "zhou", "chen", "tang", "warehouse", "kefu"],
+      "prerequisite_events": ["EVT_E22_STOCK_100_FORESHADOW", "EVT_E23_COOP_C_FIRST_ORDER"],
+      "business_impact": "仓库只剩最后 1 箱冰糖橙，双并发抢购却给两名顾客都发了成功通知。许岚立刻收起笑容暂停相关入口，新人先汇报再分工（一人保现场、一人核账目），区分“测试副本修好”与“正式订单处置”，确保两位受影响顾客都有人逐一跟进。",
+      "knowledge_links": ["K139", "K140", "K141", "K142", "K143"],
+      "payoff_episodes": ["E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "不设限时作答。学生先提出暂停范围与对外说明，保存现场核对库存、成功订单与通知；在练习库用双会话复现超卖，验证事务内条件扣减（WHERE Stock>=Qty）、@@ROWCOUNT 影响行数判断与 COMMIT/ROLLBACK，复测只成交 1 单；另做一组独立死锁实验。向许岚提交恢复建议与两位受影响顾客处置清单。",
+        "early_detection_path": "若 E22 已提前发现 1 箱并发问题（`E22_EARLY_CONCURRENCY_FOUND`），本事件转为“彩排副本双通知复现 + 暂缓开放抢购 + 双会话条件扣减复测 + 死锁实验”，无需联系真实受影响顾客（严禁虚构受害者）。",
+        "incomplete_or_failed_path": "测试副本仅成交 1 单只能证明修复通过复测，不能单独决定立即恢复正式入口；若原订单/库存/客户处置证据不足，许岚保留暂停状态，学生须写清交给下一班的遗留事项。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "直达 E23 时默认按标准直播事故副本开场，提供完整初始库存=1 并发练习库与双会话脚本说明。",
+        "required_seed_pack": ["抢购最后一箱事故现场快照", "双会话并发测试副本", "独立死锁实验脚本"],
+        "suppressed_callbacks": ["跳过 E22 不提 100 箱测试单。"]
+      },
+      "dual_perspective_notes": "两位新人默契分工：一人保现场查锁与扣减，一人核订单与受影响顾客，合作向许岚先汇报再分工；陆工本集仍在岗拧开杯盖协助核查（“这集我值过夜班”）。"
+    },
+    {
+      "event_id": "EVT_E23_LU_HANDOFF_BEFORE_LEAVE",
+      "title": "交班前陆工把首日纸单夹进手册：“明天我真休假了”",
+      "arc_ids": ["ARC_GROWTH"],
+      "first_episode": "E23",
+      "involved_characters": ["lu", "chen", "tang", "xu"],
+      "prerequisite_events": ["EVT_E23_LAST_BOX_OVERSALE"],
+      "business_impact": "明确 E23→E24 的在岗/休假分界线：E23 陆工在岗完成最后一次协查与交班预演，E24 起正式交由新人独立值班。",
+      "knowledge_links": ["K139", "K143"],
+      "payoff_episodes": ["E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "危机受控、老周跟进客户、苏瑾完成复测后，陆工把第一天折过的合作社纸单夹进已经写满九张工单处理办法的值班手册，笑着说“明天我真休假了”。",
+        "early_detection_path": "在彩排拦截分支下同样于核实 C 社首单并完成复测后触发交班。",
+        "incomplete_or_failed_path": "若遗留事项尚未收尾，陆工叮嘱把待办清单明确写进交班单，再进入下一课交接考验。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "跳过 E23 直达 E24 时，直接以许岚邮件“陆工请假批准了，今天请你们独立值班”与空椅子开场。",
+        "required_seed_pack": ["值班手册累计目录", "首日纸单存档件"],
+        "suppressed_callbacks": ["跳过 E23 不冒认本班处理过直播夜超卖。"]
+      },
+      "dual_perspective_notes": "陆工把手册交到两位新人桌中间，保温杯留在后排左桌，呼应 E24“杯子还在，人走了”。"
+    },
+    {
+      "event_id": "EVT_E24_EMPTY_CHAIR_DUTY",
+      "title": "陆工空椅开场与独立值班邮件",
+      "arc_ids": ["ARC_GROWTH", "ARC_CAREER"],
+      "first_episode": "E24",
+      "involved_characters": ["xu", "su", "chen", "tang"],
+      "prerequisite_events": ["EVT_E23_LU_HANDOFF_BEFORE_LEAVE"],
+      "business_impact": "导师正式离岗休假，验证团队是否真正摆脱对单点老员工的依赖；许岚在邮件中要求下午分栏汇报“可演示”与“可承诺”。",
+      "knowledge_links": ["K163", "K164"],
+      "payoff_episodes": ["E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "早上陆工工位椅子空着、保温杯还在；许岚发来独立值班邮件并附回首日纸单，全班先做课前判断：“如果只有昨晚的备份，今天的新单还能找回吗？”随后在独立四表练习库 XiangNong_Lab 展开环境核对。",
+        "early_detection_path": "若学生立即准确回答“仅昨晚完整备份只能回到昨晚，今天新单需看差异/事务日志备份”，直接记录预测并推进实操。",
+        "incomplete_or_failed_path": "保留学生原判断，留待后续两库/三库/四库对比实测验证。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "E24 支持完全独立直达：收件箱内置“存档：第一天的两张纸单”与“陆工今天休假，你们接班”两封邮件。",
+        "required_seed_pack": ["四表练习库 XiangNong_Lab 脚本包", "首日两张纸单存档", "值班手册模板"],
+        "suppressed_callbacks": ["独立直达 E24 时不引用前序班级私有失误记录。"]
+      },
+      "dual_perspective_notes": "选 chen 时邻座 tang 说“杯子还在，人走了”；选 tang 时邻座 chen 说“保温杯还在，我差点把问题发给陆工”。"
+    },
+    {
+      "event_id": "EVT_E24_BACKUP_AND_POINT_IN_TIME",
+      "title": "四库对比：完整/差异备份与时间点救回王五订单",
+      "arc_ids": ["ARC_CAREER", "ARC_GROWTH"],
+      "first_episode": "E24",
+      "involved_characters": ["xu", "su", "zhou", "kefu", "chen", "tang"],
+      "prerequisite_events": ["EVT_E24_EMPTY_CHAIR_DUTY"],
+      "business_impact": "李四新单 O24051（206 元）验证完整备份与差异备份边界；随后练习原库发生四样商品误改 1 元事故，必须保留原库给苏瑾复查，并利用本机服务器记录的 05 正常时间与尾日志在另库执行时间点恢复（STOPAT），同时找回原价并保住王五 O24052（185 元）订单。",
+      "knowledge_links": ["K163", "K164", "K165", "K166", "K167", "K168", "K169", "K170"],
+      "payoff_episodes": ["E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "在 XiangNong_Lab 依次完成完整备份、李四 O24051 后差异备份、另库两库/三库对照还原、日志备份与王五 O24052 记时、演练误改 1 元保现场、用本机时间另库 STOPAT 恢复并做四库明细与校验和比对。",
+        "early_detection_path": "若学生在演练前主动提出必须先留尾日志且不能覆盖原库、且不能抄他人截图时间戳，直接肯定并按规程跑通四库比对。",
+        "incomplete_or_failed_path": "若漏加 NORECOVERY 导致无法接续差异或日志还原，或时间点早于王五提交导致漏单，记录真实回查差异后另库重跑，绝不覆盖证据。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "严格遵循 AG06 E24 四表 `XiangNong_Lab` 口径，区分 SQL Server 实机与浏览器教学模拟（路径 C）口径标签。",
+        "required_seed_pack": ["XiangNong_Lab 完整/差异/日志演练脚本 00–08"],
+        "suppressed_callbacks": ["若未上 E12，邻座对误改价的台词仅聚焦本轮演练保护王五订单，不提 E12 班级往事。"]
+      },
+      "dual_perspective_notes": "研发一组群聊中邻座提醒“王五下单在那份备份之后”，选谁则由另一位发出提醒。"
+    },
+    {
+      "event_id": "EVT_E24_MIN_PRIVILEGE_AUDIT",
+      "title": "客服小林索要整张顾客表与最小权限核验",
+      "arc_ids": ["ARC_VALUE", "ARC_CAREER"],
+      "first_episode": "E24",
+      "involved_characters": ["kefu", "xu", "su", "chen", "tang"],
+      "prerequisite_events": ["EVT_E24_BACKUP_AND_POINT_IN_TIME"],
+      "business_impact": "客服小林帮李四查配送却顺手索要整张顾客表；暴露“查配送为何能看他人隐私甚至改商品价格”的安全隐患，用脱敏视图、最小权限授权、REVOKE/DENY 与同身份前后复测守住客户数据安全底线。",
+      "knowledge_links": ["K144", "K145", "K146", "K147", "K148", "K149", "K150", "K151", "K152", "K153", "K154", "K155", "K156"],
+      "payoff_episodes": ["E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "客服小林请求整表，许岚立刻喊停并追问“查配送需要改商品价格吗”；学生设计最小可见范围（单号、状态、城市及必要尾号，绝不给整表与写权），演示 GRANT/REVOKE，并按苏瑾要求用同一客服身份在回收前后各测一次。",
+        "early_detection_path": "若学生第一时间拒绝发整表并直接提出通过脱敏视图授予只读权限，直接进入同身份前后复测与权限回收核验。",
+        "incomplete_or_failed_path": "若只口头答应回收权限未用同一身份复测，苏瑾拒绝签收该项，要求补齐前后两次回查证据。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "独立自洽的安全核验环节，不依赖任何前置课次班级记忆。",
+        "required_seed_pack": ["客服最小权限核验脚本", "角色权限测试清单"],
+        "suppressed_callbacks": ["无。"]
+      },
+      "dual_perspective_notes": "邻座提醒“只读整表也能看见别人电话”，主角执行授权、回收与身份复测。"
+    },
+    {
+      "event_id": "EVT_E24_FINAL_HANDOFF_CALL_AND_DOOR",
+      "title": "旁观换手签收、合上蓝文件夹、休假电话与“拉”字玻璃门",
+      "arc_ids": ["ARC_CAREER", "ARC_GROWTH", "ARC_RELATION", "ARC_VALUE"],
+      "first_episode": "E24",
+      "involved_characters": ["su", "xu", "zhou", "lu", "chen", "tang", "warehouse"],
+      "prerequisite_events": ["EVT_E24_MIN_PRIVILEGE_AUDIT"],
+      "business_impact": "以“另一位同事独立按手册跑通”为最终验收金标准；对照第一天纸单明确展示“数据库能追到单号、明细与结算，但分车发货事实仍须找仓库核实”，绝不夸大系统能力边界。",
+      "knowledge_links": ["K166", "K156"],
+      "payoff_episodes": ["E24"],
+      "student_action_conditions": {
+        "never_force_mistake": true,
+        "default_path": "苏瑾按手册在独立环境接手验证，两位新人只能旁观并记录卡点补写手册；交接邮件主动分栏“可演示 / 上线边界”并写明物流核实找仓库。证据齐备后：许岚笑着合上蓝文件夹→苏瑾摘耳机“行吧，这次算你们通关了”→解锁通话栏拨给休假中的陆工（“数据库怎么了？”/“没事，陆工。想问问您回来喝什么咖啡？”/“……保温杯里还有。”）→桌面并排四份文件（含虚构私页《这事儿，别写进周报》与各自专属最后一条私信，教师可跳过）→楼内出门看清门上“拉”字，两人各拉一边一次打开。",
+        "early_detection_path": "一次性备齐恢复证据、权限复测、分栏说明与物流责任边界时，顺畅触发全量签收与完整终幕。",
+        "incomplete_or_failed_path": "若交接证据仍有缺项，触发“部分交接/待复查”路径：苏瑾摊开手册指明卡点（“你看，我照着这句走，到这儿就不知道该点哪儿了”），仅签收已核部分、未验项注明责任人与下一步，允许补做后重试；未完成全量签收绝不解锁蓝文件夹合上与休假咖啡电话。"
+      },
+      "skip_lesson_compatibility": {
+        "default_state_if_skipped": "允许教师在结课时一键跳过私信直接收课；若为教学模拟路径（路径 C）须明确标注“教学模拟交接，SQL Server 实机核验另行安排”。",
+        "required_seed_pack": ["六项学期归档索引模板", "值班交接邮件表单", "终幕通话与玻璃门脚本"],
+        "suppressed_callbacks": ["未完成全量签收时不展示虚构私页《这事儿，别写进周报》；私信不进入交接导出记录，不读取学生真实私信。"]
+      },
+      "dual_perspective_notes": "选 chen：读唐悦私页“第一天，他把我往停车场带。今天换人接手，照着他写的说明，一步也没走错。”，收唐悦末信“快点，下楼了。明早不用打卡，还一起吃早餐吗？”；选 tang：读陈一航私页“第一天，她没跟着我走。后来我每次说‘肯定没问题’，都会等她看完再点确认。”，收陈一航末信“快点，下楼了。明早那家米粉店，我这次认得路。”。两人进门推、出门拉，同一扇门内外呼应。"
+    }
+  ]
+}

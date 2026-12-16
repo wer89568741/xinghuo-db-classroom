@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E12",
+  "title": "E12《全场一元，老板知道吗》视觉复用、实验脚本与学生材料清单",
+  "notes": "所有路径均为相对本文件（courses/E12/assets/asset-manifest.json）的有效相对路径；严格复用仓库定稿资产，零占位图、零本机绝对路径。",
+  "visualAssets": [
+    {
+      "assetId": "AST_E12_OFFICE_BG",
+      "usage": "研发一组常驻 16:9 办公室背景（开场页 1 与工位推进）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg"
+    },
+    {
+      "assetId": "AST_E12_PORTRAIT_CHEN",
+      "usage": "陈一航正常比例立绘（A 座主角或邻座，误改价当事人）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg"
+    },
+    {
+      "assetId": "AST_E12_PORTRAIT_TANG",
+      "usage": "唐悦正常比例立绘（B 座主角或邻座，截屏留证并贴入值班手册）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg"
+    },
+    {
+      "assetId": "AST_E12_PORTRAIT_XU",
+      "usage": "许岚正常比例立绘（发来复盘核查急件并审阅修复证据链）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg"
+    },
+    {
+      "assetId": "AST_E12_PORTRAIT_LU",
+      "usage": "陆工正常比例立绘（传授先查后改与显式事务回滚方法）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg"
+    },
+    {
+      "assetId": "AST_E12_PORTRAIT_SU",
+      "usage": "苏瑾正常比例立绘（核查 INSERT/DELETE 边界与脏数据拦截）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg"
+    },
+    {
+      "assetId": "AST_E12_AVATARS_IM",
+      "usage": "星火 IM 与代码聚焦小头像",
+      "sourceType": "existing_reused",
+      "files": [
+        "../../../../../../public/e24/assets/avatar-chen.jpg",
+        "../../../../../../public/e24/assets/avatar-tang.jpg",
+        "../../../../../../public/e24/assets/avatar-xu.jpg",
+        "../../../../../../public/e24/assets/avatar-lu.jpg",
+        "../../../../../../public/e24/assets/avatar-su.jpg"
+      ]
+    },
+    {
+      "assetId": "AST_E12_SEATS_Q",
+      "usage": "工位手办（双主角与后排导师、主管位）",
+      "sourceType": "existing_reused",
+      "files": [
+        "../../../../../../public/e24/assets/seat-chen.png",
+        "../../../../../../public/e24/assets/seat-tang.png",
+        "../../../../../../public/e24/assets/seat-su.png",
+        "../../../../../../public/e24/assets/seat-xu.png"
+      ]
+    }
+  ],
+  "labScripts": [
+    {
+      "id": "LAB_E12_01",
+      "name": "01-起点初始化与先查核验.sql",
+      "relativePath": "../lab/01-起点初始化与先查核验.sql",
+      "verificationLabel": "沙盒实算"
+    },
+    {
+      "id": "LAB_E12_02",
+      "name": "02-无WHERE误改反例与回滚恢复.sql",
+      "relativePath": "../lab/02-无WHERE误改反例与回滚恢复.sql",
+      "verificationLabel": "沙盒实算"
+    },
+    {
+      "id": "LAB_E12_03",
+      "name": "03-增删改定向实操与回查验证.sql",
+      "relativePath": "../lab/03-增删改定向实操与回查验证.sql",
+      "verificationLabel": "沙盒实算"
+    },
+    {
+      "id": "LAB_E12_04",
+      "name": "04-常见反例与SQLite差异说明.md",
+      "relativePath": "../lab/04-常见反例与SQLite差异说明.md",
+      "verificationLabel": "静态语法核对"
+    }
+  ],
+  "studentMaterials": [
+    {
+      "id": "STU_E12_01",
+      "name": "E12-学生任务书.md",
+      "relativePath": "../student/E12-学生任务书.md"
+    },
+    {
+      "id": "STU_E12_02",
+      "name": "E12-增删改预测与实操记录单.md",
+      "relativePath": "../student/E12-增删改预测与实操记录单.md"
+    },
+    {
+      "id": "STU_E12_03",
+      "name": "E12-许岚事故说明与修复回信模板.md",
+      "relativePath": "../student/E12-许岚事故说明与修复回信模板.md"
+    }
+  ],
+  "audioPolicy": {
+    "ttsProvider": "aliyun_bailian_cloud_only",
+    "localTtsForbidden": true,
+    "offlineBehavior": "无预生成音频时仅展示大字号字幕与预设三级提示，绝不启用本地语音推理"
+  }
+}

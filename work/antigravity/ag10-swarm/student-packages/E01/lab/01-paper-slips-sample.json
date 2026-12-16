@@ -1,0 +1,95 @@
+{
+  "datasetId": "LAB_E01_PAPER_SLIPS",
+  "episodeId": "E01",
+  "verificationLabel": "教学模拟",
+  "syntheticDeclaration": "本样本为「湘农鲜达」虚构助农教学合成数据，不含任何真实订单、真实客户姓名或真实联系方式。",
+  "businessDate": "2026-09-08",
+  "coopId": "COOP_A",
+  "coopName": "桥头合作社",
+  "productId": "P1",
+  "productName": "黔阳冰糖橙",
+  "slips": [
+    {
+      "slipId": "SLIP_COOP_01",
+      "slipType": "合作社接单纸条",
+      "issuerRole": "coop_a_rep",
+      "recordedFields": {
+        "date": "9 月 8 日",
+        "source": "桥头合作社",
+        "productName": "黔阳冰糖橙",
+        "quantityBoxes": 5,
+        "recipientText": "陈老师",
+        "orderId": null,
+        "customerId": null,
+        "address": null,
+        "unitPrice": null,
+        "plannedBatchCount": null
+      },
+      "missingCriticalFields": [
+        "共同订单编号（orderId）",
+        "顾客唯一编号（customerId）",
+        "详细收货地址",
+        "历史成交单价",
+        "预计发货批次数"
+      ]
+    },
+    {
+      "slipId": "SLIP_WH_01",
+      "slipType": "仓库发货登记",
+      "issuerRole": "warehouse",
+      "recordedFields": {
+        "date": "9 月 8 日",
+        "source": "桥头合作社",
+        "productName": "黔阳冰糖橙",
+        "quantityBoxes": 3,
+        "recipientText": "陈老师",
+        "remark": "本车已发完",
+        "orderId": null,
+        "customerId": null,
+        "hasRemainingBatch": null,
+        "signedProofId": null
+      },
+      "missingCriticalFields": [
+        "对应订单编号（orderId）",
+        "顾客唯一编号（customerId）",
+        "是否存在第二车待发批次",
+        "收货人签收数量与签收凭证"
+      ]
+    }
+  ],
+  "arithmeticAndDecisionCheck": {
+    "coopBoxes": 5,
+    "warehouseBoxes": 3,
+    "apparentGapBoxes": 2,
+    "sharedOrderIdExists": false,
+    "canReshipImmediately": false,
+    "canCloseAsCompleteImmediately": false,
+    "recommendedAction": "暂缓补发与结单，先向桥头合作社与仓库老赵核实三个关键问题"
+  },
+  "referenceVerificationDimensions": [
+    {
+      "dimId": "Q1",
+      "topic": "唯一订单与收货人对应",
+      "questionPrompt": "合作社记录的 5 箱与仓库发出的 3 箱，是否归属同一位陈老师、同一张订单编号？",
+      "riskPrevented": "防止将同名不同顾客或不同订单混为一谈导致错补。"
+    },
+    {
+      "dimId": "Q2",
+      "topic": "分车发货语义界定",
+      "questionPrompt": "仓库备注“本车已发完”是指整单全部发完，还是仅首车装走 3 箱、另有 2 箱排在下一车？",
+      "riskPrevented": "防止因分批装车误判少发而发重 2 箱生鲜，或因误判已发完而漏发 2 箱。"
+    },
+    {
+      "dimId": "Q3",
+      "topic": "收货人实际签收凭据",
+      "questionPrompt": "收货人实际签收了几箱，是否存在尚未回传的签收单或拆单记录？",
+      "riskPrevented": "补齐终端履约事实依据，避免仅靠口头转述产生对账扯皮。"
+    }
+  ],
+  "laterCourseEchoes": [
+    "E02：老周发来三份互相覆盖的最终版 Excel 台账，进一步放大无唯一主键与无并发控制的灾难。",
+    "E03：回电确认 9 月 8 日确有两位同名“陈老师”，引出实体、属性、联系与唯一编号。",
+    "E04：讨论多批发货属于核心七表之外的扩展记录，不能未经讨论擅自修改正式主表。",
+    "E24：终幕将第一天的折角纸单与七表/四表交接单并排复核，说明数据库能追清交易明细与结算凭据，分批物流事实仍须向仓库独立核对。"
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "episodeId": "E01",
+  "primaryWidget": {
+    "widgetId": "WGT_E01_SEVEN_STEP",
+    "widgetType": "e01_onboarding_triage",
+    "title": "E01 报到首单破冰、台账覆盖与首次连接辨认七步交互卡",
+    "description": "面向教室大屏的离线七步教学闭环交互流：依次完成两张纸单证据圈选与三问推演、桥头合作社.xlsx 两人修改覆盖教学模拟、DBMS 四大职责对照及 SSMS 首次连接输出正反例辨认。",
+    "verificationLabel": "沙盒实算",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "cards": [
+        {
+          "step": "business_problem",
+          "title": "第 1 步 · 业务问题：5 箱与 3 箱差了两箱，现在能补发吗？",
+          "prompt": "对照 9 月 8 日桥头合作社接单纸条（黔阳冰糖橙 5 箱，收货人陈老师）与仓库发货登记（黔阳冰糖橙 3 箱，收货人陈老师，备注“本车已发完”），找出所有事实与缺失字段。",
+          "optionsOrAction": [
+            "圈选：合作社数量 5 箱",
+            "圈选：仓库数量 3 箱",
+            "圈选：仓库备注“本车已发完”",
+            "圈选：两张单据均缺共同订单编号与顾客唯一编号"
+          ],
+          "revealEvidence": "两张纸单仅有日期、合作社名、商品名与姓氏“陈老师”重合，既无共同订单编号，也未记录发货批次数与顾客签收凭据。",
+          "counterexample": "仅凭“5 - 3 = 2”心算决定补发 2 箱，若另 2 箱已在第二车或两位陈老师分别下单，将直接导致重复发货损失。",
+          "businessTakeaway": "业务决策不能建立在口头差额和未经核对的纸条上，必须先核清唯一标识与流转状态。"
+        },
+        {
+          "step": "prediction",
+          "title": "第 2 步 · 学生预测：如果现在让你拍板，选哪一项？",
+          "prompt": "在未打回访电话前，面对“立即补发两箱 / 按已发完结单 / 暂缓处理，先核对”三个选项，全班先举手预测并说明理由（选第三项直接走主动识破分支，绝不强迫先犯错）。",
+          "optionsOrAction": [
+            "A. 立即补发两箱",
+            "B. 按“已发完”结单",
+            "C. 暂缓处理，先核对订单号、发货批次与签收凭据（推荐主动识破）"
+          ],
+          "revealEvidence": "选 A 时老周追问“另外 2 箱在下一车怎么办？”；选 B 时邻座追问“本车发完等于整单发完吗？”；选 C 时唐悦与陆工直接认可，并将 A/B 作为风险反例留档对照。",
+          "counterexample": "把“本车已发完”偷换为“整单已发完”，或把“两张纸都写陈老师”偷换为“同一位顾客的同一张单”。",
+          "businessTakeaway": "遇到证据缺口时，“暂缓执行并精准追问”本身就是最稳妥的工程判断。"
+        },
+        {
+          "step": "operation",
+          "title": "第 3 步 · 操作验证：起草交给许岚的三个核实问题",
+          "prompt": "在任务单上分三栏写出：1 条已知事实、1 条未证实假设、1 个待补记字段，并整理 3 个可直接拨给合作社和仓库的核实问题。",
+          "optionsOrAction": [
+            "核对要素 1：这两张单是否属于同一位陈老师、同一张订单编号？",
+            "核对要素 2：“本车已发完”是指整单发完，还是分车发货的首批 3 箱？",
+            "核对要素 3：收货人实际签收了几箱，是否有签收凭据或拆单记录？"
+          ],
+          "revealEvidence": "当三问同时覆盖“同单同人标识”“分车批次语义”“签收证据”三维度时，老周回电即可一次闭环，避免二次扯皮。",
+          "counterexample": "只问一句“到底少没少发两箱？”，双方仍各执一词（合作社看接单条说 5 箱，仓库看发车本说本车发完）。",
+          "businessTakeaway": "高质量的业务沟通不是泛泛追责，而是把模糊争议拆解成可核验的数据字段。"
+        },
+        {
+          "step": "counterexample",
+          "title": "第 4 步 · 对照反例：改用 Excel 台账记账，为什么还是乱了？",
+          "prompt": "步进回放「桥头合作社.xlsx」三版状态：初始两行 P1 冰糖橙（5箱/2箱）→ 小陈改第 1 行品名为“黔阳冰糖橙”并保存 → 小唐用旧副本改第 2 行数量为 4 箱并覆盖保存。",
+          "optionsOrAction": [
+            "状态 0（初始副本）：行 1 = P1 冰糖橙 5 箱；行 2 = P1 冰糖橙 2 箱",
+            "状态 1（小陈先保存）：行 1 = P1 黔阳冰糖橙 5 箱；行 2 = P1 冰糖橙 2 箱（同号两名）",
+            "状态 2（小唐覆盖保存）：行 1 = P1 冰糖橙 5 箱；行 2 = P1 冰糖橙 4 箱（“黔阳”静默丢失）"
+          ],
+          "revealEvidence": "两人都收到“保存成功”，却先出现同一商品号 P1 有两个名字（数据冗余不一致），再发生后写覆盖前写（丢失更新）。",
+          "counterexample": "把多份共享 Excel 当成团队核心业务台账，既无唯一事实源也无并发锁控。",
+          "businessTakeaway": "这就是团队需要 DBMS 的四个真实理由：统一存储、并发控制、完整性约束、故障恢复（也为 E02 铺垫）。"
+        },
+        {
+          "step": "root_cause",
+          "title": "第 5 步 · 原因分析：SQL Server 引擎与 SSMS 首次连接三列怎么看？（K002）",
+          "prompt": "审视标准首次连接查询 `SELECT @@SERVERNAME AS ServerName, @@VERSION AS SqlVersion, DB_NAME() AS CurrentDb;` 的脱敏结果，辨认三列各自证明什么。",
+          "optionsOrAction": [
+            "核对第 1 列 @@SERVERNAME：定位当前连接的服务器/实例名（例如 LAB-SQL01\\SQLEXPRESS）",
+            "核对第 2 列 @@VERSION：仅说明数据库引擎版本与补丁，不代表当前业务库名",
+            "核对第 3 列 DB_NAME()：确认当前活动数据库名；若显示 master 则严禁直接建业务表"
+          ],
+          "revealEvidence": "本课在教室采用“静态语法核对 + 教学模拟”讲解输出结构；区分 SQL Server 引擎（存数据的服务端）与 SSMS（操作窗口客户端），个人真实连通测试留至机房实测（尚待机房验证）。",
+          "counterexample": "把 @@VERSION 里的“SQL Server 2019”当成当前库名；或默认连在 master 系统库直接执行建表脚本污染系统库。",
+          "businessTakeaway": "动手操作任何数据库前，先查清“连的是哪台实例、落在哪个库”是防事故的第一道闸门。"
+        },
+        {
+          "step": "observation",
+          "title": "第 6 步 · 观察结果：排查首次连接四类高频反例与脱敏登记",
+          "prompt": "逐一检查 lab/03-ssms-first-connection-samples.json 中的 4 组反例卡片，指出错误所在并填写自己的四项环境人工登记表。",
+          "optionsOrAction": [
+            "反例 1：把 @@VERSION 版本字符串误报为当前活动数据库名",
+            "反例 2：DB_NAME() 为 master 却直接准备新建业务表",
+            "反例 3：只安装了 SSMS 客户端，未安装或未启动 SQL Server 数据库引擎服务",
+            "反例 4：提交的连接截图中直接暴露真实登录账号与密码（违反脱敏红线）"
+          ],
+          "revealEvidence": "四类反例均在脱敏样本中清晰标明诊断依据与修正动作；教室尚未实测者如实登记“待验”，杜绝造假勾选。",
+          "counterexample": "把“装好 SSMS 图标”等同于“已完成 SQL Server 环境实测”，或把含密码的截图直接发进群里。",
+          "businessTakeaway": "诚实标注验证口径（教学模拟 vs 尚待机房验证）并守住凭证脱敏底线，是职业工程师的基本素养。"
+        },
+        {
+          "step": "business_explanation",
+          "title": "第 7 步 · 业务解释：一学期交付路线与值班手册起点（K001）",
+          "prompt": "回顾全学期 24 次课 / 48 学时（8+6+16+8+6+4）与 10 张工单路线，明确“独立做、换机跑、说得清”及期末闭卷 40% 综合题标准，接过陆工末页写着“打我电话”的值班手册。",
+          "optionsOrAction": [
+            "独立做：个人完成建库建表、读写验证与边界排查",
+            "换机跑：交出可复跑 .sql 脚本（异库首跑通、同库再跑不报错）",
+            "说得清：逐行解释改动范围与受影响的合作社/顾客对象"
+          ],
+          "revealEvidence": "48 学时构成：概述与关系模型 8 + 规范化设计 6 + SQL 与数据库对象 16 + 程序设计 8 + 保护技术 6 + 综合应用 4 = 48 学时；期末闭卷综合题占 40%。",
+          "counterexample": "只在自己电脑上跑出一次截图却交不出可复跑脚本，换到同事电脑直接报错无法交接。",
+          "businessTakeaway": "这门课的终点不是背下名词，而是把第一天的折角纸单变成期末别人也能安心接手的助农数据库系统。"
+        }
+      ],
+      "paperSlips": {
+        "date": "9 月 8 日",
+        "coopId": "COOP_A",
+        "coopName": "桥头合作社",
+        "productId": "P1",
+        "productName": "黔阳冰糖橙",
+        "customerText": "陈老师",
+        "coopBoxes": 5,
+        "warehouseBoxes": 3,
+        "apparentGapBoxes": 2,
+        "warehouseRemark": "本车已发完",
+        "sharedOrderIdPresent": false
+      },
+      "excelOverwriteDemo": {
+        "fileName": "桥头合作社.xlsx",
+        "states": [
+          {
+            "version": 0,
+            "label": "原始副本",
+            "rows": [
+              {
+                "rowNo": 1,
+                "productId": "P1",
+                "productName": "冰糖橙",
+                "boxes": 5
+              },
+              {
+                "rowNo": 2,
+                "productId": "P1",
+                "productName": "冰糖橙",
+                "boxes": 2
+              }
+            ],
+            "observation": "同一商品 P1 在两行重复手填品名，尚未发生并发编辑。"
+          },
+          {
+            "version": 1,
+            "label": "小陈先保存（仅改第 1 行品名）",
+            "rows": [
+              {
+                "rowNo": 1,
+                "productId": "P1",
+                "productName": "黔阳冰糖橙",
+                "boxes": 5
+              },
+              {
+                "rowNo": 2,
+                "productId": "P1",
+                "productName": "冰糖橙",
+                "boxes": 2
+              }
+            ],
+            "observation": "同一个 P1 出现“黔阳冰糖橙”和“冰糖橙”两个不一致名称。"
+          },
+          {
+            "version": 2,
+            "label": "小唐基于旧副本改第 2 行数量并覆盖保存",
+            "rows": [
+              {
+                "rowNo": 1,
+                "productId": "P1",
+                "productName": "冰糖橙",
+                "boxes": 5
+              },
+              {
+                "rowNo": 2,
+                "productId": "P1",
+                "productName": "冰糖橙",
+                "boxes": 4
+              }
+            ],
+            "observation": "第 2 行数量更新为 4 箱，但小陈刚补录在第 1 行的“黔阳”二字被静默覆盖丢失。"
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "stepId": "STEP_E01_01",
+        "title": "纸单证据圈选与三选一预测",
+        "prompt": "对比 5 箱接单条与 3 箱“本车已发完”发货登记，圈出缺失字段并作出初步业务判断。",
+        "expectedOutcome": "指出缺共同订单号、“本车已发完”不等于整单发完、收货人仅写姓氏存在同名风险。"
+      },
+      {
+        "stepId": "STEP_E01_02",
+        "title": "三问核实清单起草",
+        "prompt": "填写 1 条已知事实、1 条未证实假设、1 个待补记字段，并整理 3 个回电核实问题。",
+        "expectedOutcome": "形成可直接交付许岚蓝文件夹的三问待确认清单。"
+      },
+      {
+        "stepId": "STEP_E01_03",
+        "title": "台账覆盖三态回放",
+        "prompt": "先预测再依次点击“小陈改名并保存”与“小唐覆盖旧副本”，记录丢失单元格。",
+        "expectedOutcome": "定位第 1 行 P1 品名“黔阳”丢失，说出 DBMS 的四项核心管理职责。"
+      },
+      {
+        "stepId": "STEP_E01_04",
+        "title": "SSMS 首次连接正反例辨认",
+        "prompt": "对照标准连接输出与 4 组反例，区分 @@SERVERNAME、@@VERSION 与 DB_NAME()。",
+        "expectedOutcome": "准确辨认版本号与当前库名，避开 master 建表和截图泄密陷阱，完成人工脱敏登记。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VAL_E01_NO_BLIND_RESHIP",
+        "description": "最终交付结论不得在无订单号与批次核实前提下直接批准补发 2 箱或草率结单。",
+        "checkType": "judgment_must_be_verify_or_rechecked",
+        "expected": {
+          "finalJudgment": "verify",
+          "canReshipImmediately": false
+        }
+      },
+      {
+        "ruleId": "VAL_E01_THREE_QUESTIONS_COMPLETE",
+        "description": "回复许岚的核实清单必须包含 3 个非空问题，且覆盖单号/批次/签收三维度。",
+        "checkType": "required_three_questions",
+        "expected": {
+          "questionCount": 3,
+          "dimensions": [
+            "订单号与同名顾客确认",
+            "分车批次与本车语义确认",
+            "实际签收数量与签收凭证"
+          ]
+        }
+      },
+      {
+        "ruleId": "VAL_E01_EXCEL_LOST_UPDATE",
+        "description": "台账覆盖模拟必须准确指出被覆盖的字段为第 1 行商品名称“黔阳冰糖橙”退回“冰糖橙”。",
+        "checkType": "exact_cell_diff",
+        "expected": {
+          "rowNo": 1,
+          "column": "productName",
+          "beforeOverwrite": "黔阳冰糖橙",
+          "afterOverwrite": "冰糖橙"
+        }
+      },
+      {
+        "ruleId": "VAL_E01_SSMS_COLUMN_DISTINCTION",
+        "description": "连接输出辨认必须准确区分 @@VERSION（版本号）与 DB_NAME()（当前活动库名），并判定 master 为禁止建业务表的系统库。",
+        "checkType": "ssms_output_classification",
+        "expected": {
+          "versionColumn": "@@VERSION",
+          "currentDbColumn": "DB_NAME()",
+          "forbiddenTargetDb": "master"
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E01_01",
+        "title": "直接按 5 - 3 = 2 补发两箱",
+        "wrongAssumption": "假设两张纸单必定属于同一张订单且仓库不再发第二车。",
+        "observedFailure": "若另 2 箱已在第二车发运或属于同名另一位陈老师，立即补发将造成 2 箱生鲜发重与果损。",
+        "rootCause": "缺乏共同订单编号与发货批次字段，误把算术差额当成业务事实。"
+      },
+      {
+        "id": "CE_E01_02",
+        "title": "共享 Excel 覆盖导致“黔阳”品名静默消失",
+        "wrongAssumption": "假设两人先后点击保存后，各自的修改都会自动合并保留。",
+        "observedFailure": "小唐基于旧副本改第 2 行数量覆盖保存，把小陈已保存的第 1 行“黔阳冰糖橙”回退成“冰糖橙”且无报错。",
+        "rootCause": "文件级共享缺少统一存储规范与并发写控制机制。"
+      },
+      {
+        "id": "CE_E01_03",
+        "title": "把 @@VERSION 当当前库名并在 master 系统库建表",
+        "wrongAssumption": "以为 SSMS 连上服务器并看到 SQL Server 2019 版本号就已安全进入个人练习库。",
+        "observedFailure": "DB_NAME() 仍为 master，直接建表会污染 SQL Server 系统数据库，且换机后脚本无法独立复跑。",
+        "rootCause": "混淆数据库实例版本信息与当前会话活动库上下文。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "点击教师控场条“重做本实验”或台账页“还原台账”按钮，一键恢复纸单未圈选状态、桥头合作社.xlsx 初始 2 行副本及连接辨认未作答态。",
+      "verificationAfterRecovery": "确认纸单已清空误选、台账第 1 行恢复为 P1/冰糖橙/5 箱、第 2 行恢复为 P1/冰糖橙/2 箱，且连接辨认四组反例状态均复位为待判断。"
+    },
+    "executionMode": "[沙盒实时计算]",
+    "classroomPredictionPrompt": "在揭晓反例前先全班举手预测：接单纸条写 5 箱、仓库写 3 箱“本车已发完”，现在立刻补发 2 箱，最可能踩中哪两个业务坑？",
+    "businessValueSummary": "把口头“大概少发两箱”转化为可追溯的证据链与唯一单号诉求，避免助农生鲜误补发损耗，并为全学期建立最小暴露与绝不误操作 master 库的安全底线。"
+  },
+  "auxiliaryWidgets": [
+    {
+      "widgetId": "WGT_E01_AUX_SSMS_RECOGNIZER",
+      "title": "SSMS 首次连接脱敏输出辨认卡（K002）",
+      "verificationLabel": "静态语法核对",
+      "dataSource": "./lab/03-ssms-first-connection-samples.json",
+      "description": "离线展示 1 组标准合法首次连接样例与 4 组常见错误反例，供课堂大屏逐项抽问辨认，零真实数据库连接依赖。"
+    }
+  ],
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

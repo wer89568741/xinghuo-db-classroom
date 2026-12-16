@@ -1,0 +1,215 @@
+{
+  "datasetVersion": "e17-stage5-v1.0",
+  "reportingPeriod": "2026-10",
+  "periodBoundaryNote": "本数据集仅涵盖 2026 年 10 月（2026-10-01 至 2026-10-31）签约合作社月报；山南合作社（COOP_C）本月仅有 1 笔取消单（有效成交 0 元），与第 23 集（2026-12 直播期）迎来首笔有效订单完全不冲突。",
+  "verificationLabels": [
+    "静态语法核对",
+    "沙盒实算",
+    "教学模拟",
+    "尚待机房验证"
+  ],
+  "schemaStage": "stage5",
+  "sandboxCompatVersion": "db-e17.1",
+  "tables": {
+    "Cooperative": [
+      {
+        "CoopID": "COOP_A",
+        "ShortAlias": "A",
+        "CoopName": "桥头合作社",
+        "County": "黔阳县",
+        "ContactPhone": "0745-5550101",
+        "SignedMonth": "2026-09"
+      },
+      {
+        "CoopID": "COOP_B",
+        "ShortAlias": "B",
+        "CoopName": "青溪合作社",
+        "County": "麻阳县",
+        "ContactPhone": "0745-5550102",
+        "SignedMonth": "2026-09"
+      },
+      {
+        "CoopID": "COOP_C",
+        "ShortAlias": "C",
+        "CoopName": "山南合作社",
+        "County": "通道县",
+        "ContactPhone": "0745-5550103",
+        "SignedMonth": "2026-09"
+      }
+    ],
+    "Category": [
+      { "CategoryID": "CAT_01", "CategoryName": "柑橘与柚类" },
+      { "CategoryID": "CAT_02", "CategoryName": "高山鲜果类" }
+    ],
+    "Product": [
+      {
+        "ProductID": "P1",
+        "ProductName": "黔阳冰糖橙",
+        "CoopID": "COOP_A",
+        "CategoryID": "CAT_01",
+        "Origin": "黔阳",
+        "Price": 50.0,
+        "Stock": 20
+      },
+      {
+        "ProductID": "P2",
+        "ProductName": "麻阳冰糖橙礼盒",
+        "CoopID": "COOP_B",
+        "CategoryID": "CAT_01",
+        "Origin": "麻阳",
+        "Price": 80.0,
+        "Stock": 15
+      },
+      {
+        "ProductID": "P3",
+        "ProductName": "湘西高山猕猴桃",
+        "CoopID": "COOP_B",
+        "CategoryID": "CAT_02",
+        "Origin": "湘西",
+        "Price": 40.0,
+        "Stock": 30
+      },
+      {
+        "ProductID": "P4",
+        "ProductName": "山南生态蜜柚",
+        "CoopID": "COOP_C",
+        "CategoryID": "CAT_01",
+        "Origin": "通道",
+        "Price": 30.0,
+        "Stock": 25
+      }
+    ],
+    "Customer": [
+      {
+        "CustomerID": "C1",
+        "Name": "陈明远（陈老师A）",
+        "Phone": "0731-85550001",
+        "Address": "长沙市岳麓区麓山路101号（合成样例）",
+        "City": "长沙市"
+      },
+      {
+        "CustomerID": "C2",
+        "Name": "陈志强（陈老师B）",
+        "Phone": "0731-85550002",
+        "Address": "长沙市开福区湘江路202号（合成样例）",
+        "City": "长沙市"
+      },
+      {
+        "CustomerID": "C3",
+        "Name": "李梅（合成客户）",
+        "Phone": "0731-85550003",
+        "Address": "株洲市天元区滨江路303号（合成样例）",
+        "City": "株洲市"
+      }
+    ],
+    "Orders": [
+      {
+        "OrderID": "O1701",
+        "CustomerID": "C1",
+        "OrderTime": "2026-10-05 09:30:00",
+        "Status": "已支付"
+      },
+      {
+        "OrderID": "O1702",
+        "CustomerID": "C2",
+        "OrderTime": "2026-10-12 14:15:00",
+        "Status": "已支付"
+      },
+      {
+        "OrderID": "O1703",
+        "CustomerID": "C3",
+        "OrderTime": "2026-10-19 16:40:00",
+        "Status": "已取消"
+      }
+    ],
+    "OrderItem": [
+      { "OrderID": "O1701", "ProductID": "P1", "Quantity": 2, "UnitPrice": 50.0, "LineTotal": 100.0 },
+      { "OrderID": "O1702", "ProductID": "P2", "Quantity": 1, "UnitPrice": 80.0, "LineTotal": 80.0 },
+      { "OrderID": "O1702", "ProductID": "P3", "Quantity": 3, "UnitPrice": 40.0, "LineTotal": 120.0 },
+      { "OrderID": "O1703", "ProductID": "P4", "Quantity": 2, "UnitPrice": 30.0, "LineTotal": 60.0 }
+    ],
+    "SettlementLog": [
+      {
+        "LogID": 1,
+        "OrderID": "O1701",
+        "CoopID": "COOP_A",
+        "LogType": "成交",
+        "Amount": 100.0,
+        "LoggedAt": "2026-10-05 09:35:00"
+      },
+      {
+        "LogID": 2,
+        "OrderID": "O1702",
+        "CoopID": "COOP_B",
+        "LogType": "成交",
+        "Amount": 200.0,
+        "LoggedAt": "2026-10-12 14:20:00"
+      }
+    ]
+  },
+  "sandboxTwoTableProjection": {
+    "version": "db-e17.1",
+    "Coop": [
+      { "ID": "COOP_A", "ShortID": "A", "CoopName": "桥头合作社" },
+      { "ID": "COOP_B", "ShortID": "B", "CoopName": "青溪合作社" },
+      { "ID": "COOP_C", "ShortID": "C", "CoopName": "山南合作社" }
+    ],
+    "MonthOrders": [
+      { "OrderID": 1, "CoopID": "COOP_A", "OrderDate": "2026-10-05", "Amount": 100, "Status": "已支付" },
+      { "OrderID": 2, "CoopID": "COOP_B", "OrderDate": "2026-10-12", "Amount": 200, "Status": "已支付" },
+      { "OrderID": 3, "CoopID": "COOP_C", "OrderDate": "2026-10-19", "Amount": 60, "Status": "已取消" }
+    ]
+  },
+  "alternateCrossCheckDataset": {
+    "purpose": "迁移自检交叉集：换一组同月订单（COOP_A两笔已支付61+61=122与一笔取消40、COOP_B无任何订单、COOP_C已支付207），验证查询语句不是靠硬编码凑出100/200/0。",
+    "MonthOrders": [
+      { "OrderID": 1, "CoopID": "COOP_A", "OrderDate": "2026-10-01", "Amount": 61, "Status": "已支付" },
+      { "OrderID": 2, "CoopID": "COOP_A", "OrderDate": "2026-10-08", "Amount": 61, "Status": "已支付" },
+      { "OrderID": 3, "CoopID": "COOP_A", "OrderDate": "2026-10-15", "Amount": 40, "Status": "已取消" },
+      { "OrderID": 4, "CoopID": "COOP_C", "OrderDate": "2026-10-31", "Amount": 207, "Status": "已支付" }
+    ],
+    "expectedByCoop": {
+      "COOP_A": 122,
+      "COOP_B": 0,
+      "COOP_C": 207
+    },
+    "expectedZeroCoops": ["COOP_B"],
+    "expectedSoldAvg": 164.5,
+    "expectedAllSignedAvg": 109.67
+  },
+  "expectedMetrics": {
+    "totalPaidAmount": 300.0,
+    "byCoop": {
+      "COOP_A": 100.0,
+      "COOP_B": 200.0,
+      "COOP_C": 0.0
+    },
+    "cancelledOnlyCoops": ["COOP_C"],
+    "cancelledAmountExcluded": 60.0,
+    "innerJoin": {
+      "rowCount": 2,
+      "denominator": 2,
+      "average": 150.0,
+      "missingCoops": ["COOP_C"]
+    },
+    "leftJoinWhereTrap": {
+      "rowCount": 2,
+      "denominator": 2,
+      "average": 150.0,
+      "missingCoops": ["COOP_C"]
+    },
+    "leftJoinNullAvgTrap": {
+      "rowCount": 3,
+      "coopCValue": null,
+      "avgIgnoringNull": 150.0,
+      "denominatorActualUsedByAvg": 2
+    },
+    "leftJoinOnCoalesce": {
+      "rowCount": 3,
+      "denominator": 3,
+      "average": 100.0,
+      "missingCoops": [],
+      "zeroSalesCoops": ["COOP_C"]
+    }
+  }
+}

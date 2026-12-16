@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E05",
+  "verificationLabel": "教学模拟",
+  "audience": "student_and_classroom_projection",
+  "note": "本文件为学生可读纯净业务题面附件（不含任何逻辑/物理分类参考答案或反例推演结果），仅用于 E05 教室读信与独立判断。",
+  "referenceSchemaStage1": {
+    "tables": [
+      { "name": "Cooperative", "pk": ["CoopID"], "columns": ["CoopID", "CoopName", "County", "ContactPhone"] },
+      { "name": "Product", "pk": ["ProductID"], "columns": ["ProductID", "ProductName", "CurrentPrice", "Stock", "CoopID"] },
+      { "name": "Customer", "pk": ["CustomerID"], "columns": ["CustomerID", "CustomerName", "Phone", "Address"] },
+      { "name": "Orders", "pk": ["OrderID"], "columns": ["OrderID", "CustomerID", "OrderTime", "Status"] },
+      { "name": "OrderItem", "pk": ["OrderID", "ProductID"], "columns": ["OrderID", "ProductID", "Quantity", "UnitPrice"] }
+    ]
+  },
+  "sampleOrderBaseline": {
+    "orderId": "ORD-1001",
+    "orderDate": "2026-09-08",
+    "coopId": "COOP_A",
+    "coopName": "桥头合作社",
+    "customerId": "C1",
+    "customerLabel": "陈明远（陈老师A）",
+    "productId": "P1",
+    "productName": "黔阳冰糖橙",
+    "quantity": 5,
+    "historicalUnitPrice": 48,
+    "historicalTotal": 240
+  },
+  "changeRequests": [
+    {
+      "changeId": "CHG-01",
+      "title": "在订单表新增“配送时段备注（DeliverySlot）”列",
+      "proposer": "zhou",
+      "rawRequest": "合作社希望在订单上多记一项“上午送/下午送”的配送时段备注，方便装车。"
+    },
+    {
+      "changeId": "CHG-02",
+      "title": "删除订单明细表“历史成交单价（UnitPrice）”改拼商品现价",
+      "proposer": "zhou",
+      "rawRequest": "有人反馈商品表和订单明细表都有单价显得重复，建议删掉 OrderItem.UnitPrice 省点存储空间。"
+    },
+    {
+      "changeId": "CHG-03",
+      "title": "把订单与商品的多对多联系规范拆出独立订单明细主键",
+      "proposer": "lu",
+      "rawRequest": "固定 Orders 与 OrderItem 的主外键约束关系，支持一笔订单同时购买多种农产品。"
+    },
+    {
+      "changeId": "CHG-04",
+      "title": "将数据文件从旧磁盘目录迁移至独立高速存储卷",
+      "proposer": "lu",
+      "rawRequest": "机房运维准备把数据库主数据文件从系统盘迁到独立高速数据盘，提升磁盘吞吐。"
+    },
+    {
+      "changeId": "CHG-05",
+      "title": "在 Orders(OrderTime) 上建立非聚集 B+ 树索引",
+      "proposer": "lu",
+      "rawRequest": "运营高频按日期区间查询订单，计划对下单时间列建立非聚集索引加速范围检索。"
+    },
+    {
+      "changeId": "CHG-06",
+      "title": "将高频下单业务表与历史审计日志分盘/分文件组存放",
+      "proposer": "lu",
+      "rawRequest": "把高频读写的订单表与只追加的历史日志分配到不同文件组与物理磁盘，降低 I/O 争用。"
+    }
+  ]
+}

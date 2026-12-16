@@ -1,0 +1,96 @@
+{
+  "episodeId": "E18",
+  "inbox": [
+    {
+      "mailId": "MAIL_E18_TASK",
+      "from": "zhou",
+      "to": ["chen", "tang"],
+      "cc": ["lu", "xu"],
+      "subject": "急件 · 直播前运营报表一直转圈，合作社也要查自家订单",
+      "timestamp": "09:15",
+      "priority": "urgent",
+      "triggerCondition": "第 1 幕开场自动抵达",
+      "body": "山南社刚刚正式确认参加助农直播！运营现在每隔五分钟就刷一次新版三社月报，页面转圈半天出不来，每次都得手工粘 40 行多表 SQL。\n\n另外三家合作社也想提前查自家商品的订单情况，但绝不能把顾客的完整手机号和住址发给合作社。请你们今天给出视图封装方案和提速建议，记得别把直播下单写入搞慢了！",
+      "attachments": [
+        {
+          "id": "ATT_E18_STARTER_SQL",
+          "name": "运营待排查慢查询与七表起点脚本",
+          "fileType": "sql",
+          "relativePath": "./student/E18-运营慢查询原脚本-待排查.sql",
+          "summary": "包含七表合成起点数据与 3 条待排查慢查询原稿（不含视图与索引参考解）。"
+        },
+        {
+          "id": "ATT_E18_TASK_DOC",
+          "name": "第18课视图与索引实操任务书",
+          "fileType": "md",
+          "relativePath": "./student/任务书.md",
+          "summary": "明确本课 4 项实操任务与提交清单。"
+        }
+      ]
+    },
+    {
+      "mailId": "MAIL_E18_REVIEW",
+      "from": "lu",
+      "to": ["chen", "tang"],
+      "cc": ["su"],
+      "subject": "视图和索引别混为一谈，提交时把实测与示意分开标",
+      "timestamp": "10:05",
+      "priority": "high",
+      "triggerCondition": "进入第 3 幕索引对照时抵达",
+      "body": "写完视图记得先查两件事：一是哪些视图绝对不能直接 UPDATE；二是普通视图本身不提速。\n\n做索引对比时，必须用同一份数据、同一个筛选条件，先证明建索引前后返回行一字不差，再对比查询计划和写入成本。课堂沙盒只能核对返回行等价，大样本逻辑读如果是教学示意务必标明“教学模拟”，真正的 STATISTICS IO 留到机房 SQL Server 实测后再签。",
+      "attachments": [
+        {
+          "id": "ATT_E18_RECORD",
+          "name": "视图边界与索引计划对照记录单",
+          "fileType": "md",
+          "relativePath": "./student/视图边界与索引计划对照记录单.md",
+          "summary": "供学生记录课前预测、视图更新判断、建索引前后等价性与读写权衡结论。"
+        },
+        {
+          "id": "ATT_E18_HANDBOOK",
+          "name": "研发一组值班手册（视图与索引规则）",
+          "fileType": "md",
+          "relativePath": "./handbook.md",
+          "summary": "查阅视图更新限制、聚集/非聚集索引原则与三类验证口径说明。"
+        }
+      ]
+    }
+  ],
+  "replyTemplate": {
+    "to": ["zhou", "lu"],
+    "cc": ["xu", "su"],
+    "subjectTemplate": "回复：运营视图封装与索引保留建议（工单 T07 · 第 18 课）",
+    "requiredSections": [
+      "视图交付清单（运营汇总视图 vw_CoopMonthlySales 只读边界、合作社脱敏视图 vw_CoopOrderMasked 隐藏字段说明）",
+      "视图更新边界核验（为何聚合/多表视图禁止直接修改、WITH CHECK OPTION 的保护范围）",
+      "精准索引保留清单（IX_Orders_Status_OrderTime 与 IX_OrderItem_ProductID 的选型理由与 INCLUDE 覆盖收益）",
+      "慢查询失效改写对照（YEAR()→半开区间范围、前导通配符与隐式转换修复，证明返回行 100% 一致）",
+      "读写代价权衡与未实测项标注（明确拒绝全列盲目建索引以保护录单写入；严格区分沙盒等价性、教学示意逻辑读与待机房 SQL Server 实测）"
+    ],
+    "samplePrompts": [
+      "切勿把教学示意的逻辑读页数或毫秒数写成 SQL Server 实测结论。",
+      "说明建索引前后在相同数据上的返回行核验结果。"
+    ],
+    "acceptanceChecks": [
+      "明确列出 2 个核心视图与 2 个推荐索引并写清验证口径标签",
+      "正确改写 YEAR(OrderTime)=2026 AND MONTH(OrderTime)=10 为半开区间范围条件",
+      "指出盲目建过多索引对高频 INSERT/UPDATE 的写入代价"
+    ]
+  },
+  "openItemsTracking": [
+    {
+      "itemId": "OPEN_E18_01",
+      "description": "机房 SQL Server 2019 万级合成数据下的 SET STATISTICS IO ON 与实际执行计划（Index Seek vs Clustered Index Scan）实测",
+      "owner": "全体学生（机房个人实测补充）",
+      "status": "待复测",
+      "nextStep": "在机房 SQL Server 实例开启 SET STATISTICS IO ON 对照建索引前后逻辑读取页数与 Key Lookup 消除效果"
+    },
+    {
+      "itemId": "OPEN_E18_02",
+      "description": "三家合作社要求逐笔核对跨社订单退货后的分社结算金额",
+      "owner": "研发一组（第 19 课工单 T07 游标与集合对账）",
+      "status": "后续课次处理",
+      "nextStep": "在 E19 用游标逐社跟踪跨社退货明细并与集合查询对照，输出工单 08 试算样本"
+    }
+  ]
+}

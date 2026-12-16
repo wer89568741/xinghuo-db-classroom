@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E06",
+  "lessonNo": 6,
+  "week": 3,
+  "title": "关系代数基本与组合运算",
+  "storyTitle": "名单上少了一个人",
+  "subtitle": "从三家签约合作社与运营成交表的差集，追踪“哪一步让编号消失”",
+  "tickets": ["T02"],
+  "stageId": "stage2",
+  "act": 1,
+  "room": "教室",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K026",
+    "K027",
+    "K028",
+    "K029",
+    "K030",
+    "K031",
+    "K032",
+    "K033",
+    "K034",
+    "K035"
+  ],
+  "prerequisites": {
+    "episodes": ["E05"],
+    "knowledge": ["K010", "K025"],
+    "skipEntryNotice": "跳过 E05 直接进入 E06 时，系统自动补发三家签约合作社通讯录（COOP_A 桥头、COOP_B 青溪、COOP_C 山南）与试运营初期已支付样本表，不强依赖陆工抽屉旧梗。"
+  },
+  "roles": ["zhou", "chen", "tang", "lu", "su", "xu", "county_officer"],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "推理核账与集合推演型",
+  "environment": {
+    "primaryEngine": "classroom_workshop",
+    "databaseName": "XiangNong_Stage2_Sample",
+    "schemaStage": "stage2",
+    "verificationLabels": ["沙盒实算", "教学模拟"],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "星火数科已与三家合作社签约（COOP_A 桥头合作社·黔阳县、COOP_B 青溪合作社·麻阳县、COOP_C 山南合作社·通道县）。县助农办准备回访尚未成交的签约合作社，但老周从运营台账拉出的名单里只看到两家。",
+    "injectedArtifacts": [
+      "三家签约合作社通讯录（Cooperative，3 行）",
+      "平台登记商品样本表（Product，6 行，含 1 款已下架商品 P5）",
+      "运营部近期已支付成交记录样本表（OrderPaid，4 行，不含 COOP_C）"
+    ],
+    "defaultPriorState": {
+      "signedCoops": ["COOP_A", "COOP_B", "COOP_C"],
+      "paidOrderCount": 4,
+      "missingCoopTarget": "COOP_C",
+      "drawerStoryPlayed": false
+    }
+  },
+  "studentPackageWhitelist": [
+    "./student-handbook.md",
+    "./student/任务书与关系集合卡片.md",
+    "./student/关系代数分步推演记录单.md",
+    "./student/两份名单汇报模板.md",
+    "./lab/cooperative.csv",
+    "./lab/product.csv",
+    "./lab/order_paid.csv",
+    "./lab/req_category.csv"
+  ],
+  "teacherOnlyFiles": [
+    "./handbook.md",
+    "./teacher-runbook.md",
+    "./teacher-guide.md",
+    "./teaching-plan.md",
+    "./lab/counterexamples.md",
+    "./lab/relational-algebra-engine.mjs"
+  ]
+}

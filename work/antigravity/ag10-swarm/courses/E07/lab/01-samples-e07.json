@@ -1,0 +1,66 @@
+{
+  "datasetId": "LAB_E07_CALCULUS_SAMPLES",
+  "episodeId": "E07",
+  "knowledgeIds": ["K036", "K037", "K038", "K039"],
+  "verificationLabel": "沙盒实算",
+  "antiSpoilerDeclaration": "本样本集中的 COOP_TEST_ZERO 与 COOP_TEST_CANCEL 均为教学边界测试专用合成社，用于严格验证规则甲与规则乙的不等价性；不代表也不提前推断真实山南合作社（COOP_C）的任何月度业务实情。",
+  "rules": {
+    "ruleA": {
+      "id": "RULE_A_NEVER_ORDERED",
+      "label": "规则甲：从未下过单的签约社",
+      "trc": "{ t.CoopID | Cooperative(t) ∧ ¬∃u (OrderRecord(u) ∧ u.CoopID = t.CoopID) }",
+      "trcUniversalEquivalent": "{ t.CoopID | Cooperative(t) ∧ ∀u (¬OrderRecord(u) ∨ u.CoopID ≠ t.CoopID) }",
+      "drc": "{ <cid, cname> | ∃cty (Cooperative(cid, cname, cty) ∧ ¬∃oid, amt, st (OrderRecord(oid, cid, amt, st))) }",
+      "algebra": "π_{CoopID}(Cooperative) − π_{CoopID}(OrderRecord)"
+    },
+    "ruleB": {
+      "id": "RULE_B_NO_PAID_ORDER",
+      "label": "规则乙：没有已支付成交单的签约社",
+      "trc": "{ t.CoopID | Cooperative(t) ∧ ¬∃u (OrderRecord(u) ∧ u.CoopID = t.CoopID ∧ u.Status = '已支付') }",
+      "trcUniversalEquivalent": "{ t.CoopID | Cooperative(t) ∧ ∀u (¬OrderRecord(u) ∨ u.CoopID ≠ t.CoopID ∨ u.Status ≠ '已支付') }",
+      "drc": "{ <cid, cname> | ∃cty (Cooperative(cid, cname, cty) ∧ ¬∃oid, amt, st (OrderRecord(oid, cid, amt, st) ∧ st = '已支付')) }",
+      "algebra": "π_{CoopID}(Cooperative) − π_{CoopID}(σ_{Status='已支付'}(OrderRecord))"
+    }
+  },
+  "datasetA_coincident": {
+    "description": "基础样例集：所有订单均为“已支付”，并含 1 家无订单合成测试社，规则甲与规则乙结果碰巧完全相同。",
+    "Cooperative": [
+      { "CoopID": "COOP_A", "CoopName": "桥头合作社", "County": "黔阳县" },
+      { "CoopID": "COOP_B", "CoopName": "青溪合作社", "County": "麻阳县" },
+      { "CoopID": "COOP_TEST_ZERO", "CoopName": "合成无单测试社", "County": "测试县" }
+    ],
+    "OrderRecord": [
+      { "OrderID": "O701", "CoopID": "COOP_A", "Amount": 100, "Status": "已支付" },
+      { "OrderID": "O702", "CoopID": "COOP_B", "Amount": 200, "Status": "已支付" }
+    ],
+    "expected": {
+      "ruleA": ["COOP_TEST_ZERO"],
+      "ruleB": ["COOP_TEST_ZERO"],
+      "areEqual": true
+    }
+  },
+  "datasetB_counterexample": {
+    "description": "反例验证集：在基础样例上新增 1 家仅有一笔“已取消”订单的合成测试社 COOP_TEST_CANCEL，两条规则立即产生分叉。",
+    "Cooperative": [
+      { "CoopID": "COOP_A", "CoopName": "桥头合作社", "County": "黔阳县" },
+      { "CoopID": "COOP_B", "CoopName": "青溪合作社", "County": "麻阳县" },
+      { "CoopID": "COOP_TEST_ZERO", "CoopName": "合成无单测试社", "County": "测试县" },
+      { "CoopID": "COOP_TEST_CANCEL", "CoopName": "合成仅取消单测试社", "County": "测试县" }
+    ],
+    "OrderRecord": [
+      { "OrderID": "O701", "CoopID": "COOP_A", "Amount": 100, "Status": "已支付" },
+      { "OrderID": "O702", "CoopID": "COOP_B", "Amount": 200, "Status": "已支付" },
+      { "OrderID": "O703", "CoopID": "COOP_TEST_CANCEL", "Amount": 60, "Status": "已取消" }
+    ],
+    "expected": {
+      "ruleA": ["COOP_TEST_ZERO"],
+      "ruleB": ["COOP_TEST_CANCEL", "COOP_TEST_ZERO"],
+      "areEqual": false,
+      "divergingCoopId": "COOP_TEST_CANCEL"
+    }
+  },
+  "unsafeDemoProbeTuples": [
+    { "CoopID": "COOP_99999", "CoopName": "越界虚拟编码社", "County": "不在表内" },
+    { "CoopID": "MARS_ORANGE", "CoopName": "火星冰糖橙社", "County": "不在表内" }
+  ]
+}

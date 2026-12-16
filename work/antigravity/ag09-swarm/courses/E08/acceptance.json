@@ -1,0 +1,93 @@
+{
+  "episodeId": "E08",
+  "criteria": [
+    {
+      "id": "ACC_E08_01",
+      "category": "business_evidence",
+      "description": "准确完成 5 组脱敏双窗口连接快照的故障归因（不同实例、误落 master、跨架构、沙盒与 SSMS 混用、对齐成功），与离线诊断脚本结果 100% 一致。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "运行 lab/env-diagnostic-sim.mjs 与 tests/verify-e08.mjs 校验 5 组快照归因并抽查学生记录单"
+    },
+    {
+      "id": "ACC_E08_02",
+      "category": "db_result",
+      "description": "准确读懂只读四项环境核对 SQL（@@SERVERNAME、SERVERPROPERTY、DB_NAME、SUSER_SNAME、SCHEMA_NAME 及 sys.databases 系统库识别），明确区分课堂教学模拟与机房实机环境口径。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "核对 lab/01 与 lab/02 T-SQL 语法合规性及学生脱敏核对卡环境勾选"
+    },
+    {
+      "id": "ACC_E08_03",
+      "category": "risk_statement",
+      "description": "明确列出 master/model/msdb/tempdb 四大系统库禁建业务表红线、配置管理器排错两要素、DTA 仅用于后续性能调优的边界，且提交记录零密码、零 sa 账号、零真实个人隐私。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "检查 E08-脱敏连接核对记录单第四节作答与安全脱敏合规项"
+    },
+    {
+      "id": "ACC_E08_04",
+      "category": "handover_artifact",
+      "description": "提交一份可供下一位同事直接照做的《研发一组值班手册 · 动手前环境核对清单》插页，固化“辨工具→看实例→核库名→明架构”四步核对流程。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "审查学生填写的 E08-值班手册动手前核对页模板完整性与可执行性"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E08_01",
+      "name": "E08 学生任务书",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E08-学生任务书.md"
+    },
+    {
+      "id": "DEL_E08_02",
+      "name": "E08 脱敏连接核对记录单",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E08-脱敏连接核对记录单.md"
+    },
+    {
+      "id": "DEL_E08_03",
+      "name": "E08 值班手册动手前核对页模板",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student/E08-值班手册动手前核对页模板.md"
+    },
+    {
+      "id": "DEL_E08_04",
+      "name": "E08 教师专用走课与操控指南",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student/E08-学生任务书.md",
+      "./student/E08-脱敏连接核对记录单.md",
+      "./student/E08-值班手册动手前核对页模板.md"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-runbook.md",
+      "./lab/02-连错库与跨架构反例诊断.sql"
+    ],
+    "forbiddenInStudent": [
+      "教师走课单",
+      "教师专用",
+      "完整参考解",
+      "教师参考解",
+      "标准答案",
+      "参考答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

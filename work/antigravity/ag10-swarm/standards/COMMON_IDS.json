@@ -1,0 +1,3173 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "sourceOfTruth": {
+    "prd": "docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md",
+    "courseMapping": "docs/星火数科_启动评审/课程与工单映射.json",
+    "semesterDesign": "src/demo/semester.ts",
+    "virtualPcDirection": "work/antigravity/ag06/全项目开发方向-虚拟办公电脑.md"
+  },
+  "project": {
+    "courseId": "database",
+    "courseCode": "D7310260",
+    "courseName": "数据库原理与应用",
+    "projectId": "xiangnong",
+    "projectName": "湘农鲜达",
+    "company": "星火数科",
+    "team": "研发一组",
+    "position": "intern",
+    "totalEpisodes": 24,
+    "totalPeriods": 48,
+    "theoryPeriods": 38,
+    "labPeriods": 10,
+    "suggestedClassroomSessions": 8,
+    "suggestedLabSessions": 16,
+    "totalTickets": 10,
+    "totalKnowledgePoints": 175
+  },
+  "roles": {
+    "core": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "alias": [
+          "小陈"
+        ],
+        "title": "男实习生",
+        "team": "研发一组",
+        "seat": "A",
+        "isHeroOption": true,
+        "presence": "resident",
+        "ttsPreset": "bailian_chen_youth_male",
+        "responsibility": "动手快、偏实操试探，选角互换视角但不改犯错归属"
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "alias": [
+          "小唐"
+        ],
+        "title": "女实习生",
+        "team": "研发一组",
+        "seat": "B",
+        "isHeroOption": true,
+        "presence": "resident",
+        "ttsPreset": "bailian_tang_youth_female",
+        "responsibility": "反应快、偏逻辑核对，选角互换视角但不改犯错归属"
+      },
+      {
+        "id": "xu",
+        "name": "许岚",
+        "alias": [
+          "岚姐"
+        ],
+        "title": "研发主管",
+        "team": "研发一组",
+        "seat": "back_right",
+        "isHeroOption": false,
+        "presence": "resident",
+        "ttsPreset": "bailian_xu_calm_lead",
+        "responsibility": "派工、评审、区分演示与上线、事故止损决策与对外承担"
+      },
+      {
+        "id": "lu",
+        "name": "陆沉",
+        "alias": [
+          "陆工"
+        ],
+        "title": "技术导师",
+        "team": "研发一组",
+        "seat": "back_left",
+        "isHeroOption": false,
+        "presence": "resident_until_e23_phone_in_e24",
+        "ttsPreset": "bailian_lu_steady_mentor",
+        "responsibility": "技术带教、止损复盘、值班手册传承；E23在岗协助，E24休假仅电话联系"
+      },
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "alias": [
+          "苏师姐"
+        ],
+        "title": "数据安全与测试工程师",
+        "team": "研发一组",
+        "seat": "back_mid",
+        "isHeroOption": false,
+        "presence": "resident",
+        "ttsPreset": "bailian_su_sharp_qa",
+        "responsibility": "边界测试、反例构造、验收复核、权限与安全把关"
+      },
+      {
+        "id": "zhou",
+        "name": "周明",
+        "alias": [
+          "老周"
+        ],
+        "title": "产品经理",
+        "team": "产品与客户对接",
+        "seat": "visitor_entrance",
+        "isHeroOption": false,
+        "presence": "visitor",
+        "ttsPreset": "bailian_zhou_product_pm",
+        "responsibility": "带来合作社与县里业务需求、沟通交付节奏与客户说明"
+      }
+    ],
+    "auxiliary": [
+      {
+        "id": "kefu",
+        "name": "林晓",
+        "alias": [
+          "客服小林"
+        ],
+        "title": "客服专员",
+        "presence": "message_only",
+        "responsibility": "E24核对配送时索要顾客表，触发最小权限与视图脱敏核验"
+      },
+      {
+        "id": "warehouse",
+        "name": "仓库老赵",
+        "alias": [
+          "仓库对接"
+        ],
+        "title": "仓库管理员",
+        "presence": "message_only",
+        "responsibility": "发货登记、批量导单入口与分批发货物流核实"
+      },
+      {
+        "id": "coop_a_rep",
+        "name": "桥头社负责人",
+        "alias": [
+          "A社对接人"
+        ],
+        "title": "合作社负责人",
+        "presence": "message_only",
+        "responsibility": "COOP_A 桥头合作社业务确认与供货对接"
+      },
+      {
+        "id": "coop_b_rep",
+        "name": "青溪社负责人",
+        "alias": [
+          "B社对接人"
+        ],
+        "title": "合作社负责人",
+        "presence": "message_only",
+        "responsibility": "COOP_B 青溪合作社业务确认与供货对接"
+      },
+      {
+        "id": "coop_c_rep",
+        "name": "山南社负责人",
+        "alias": [
+          "C社对接人"
+        ],
+        "title": "合作社负责人",
+        "presence": "message_only",
+        "responsibility": "COOP_C 山南合作社零成交回访与E23直播首单确认"
+      },
+      {
+        "id": "county_officer",
+        "name": "县助农办联络员",
+        "alias": [
+          "县里统计对接"
+        ],
+        "title": "助农项目联络员",
+        "presence": "message_only",
+        "responsibility": "要求查看全部签约合作社销售覆盖情况（3家分母口径）"
+      },
+      {
+        "id": "system",
+        "name": "系统通知",
+        "alias": [
+          "湘农后台",
+          "星火邮件系统"
+        ],
+        "title": "系统通道",
+        "presence": "system",
+        "responsibility": "告警通知、回查反馈与工作流状态变更（非人物发言）"
+      }
+    ],
+    "allValidIds": [
+      "chen",
+      "tang",
+      "xu",
+      "lu",
+      "su",
+      "zhou",
+      "kefu",
+      "warehouse",
+      "coop_a_rep",
+      "coop_b_rep",
+      "coop_c_rep",
+      "county_officer",
+      "system"
+    ]
+  },
+  "businessObjects": {
+    "cooperatives": [
+      {
+        "id": "COOP_A",
+        "name": "桥头合作社",
+        "county": "黔阳县",
+        "signedMonth": "2026-09",
+        "e17PaidAmount": 100,
+        "note": "首单核心冰糖橙产区，E01纸单起点"
+      },
+      {
+        "id": "COOP_B",
+        "name": "青溪合作社",
+        "county": "麻阳县",
+        "signedMonth": "2026-09",
+        "e17PaidAmount": 200,
+        "note": "主力签约合作社，E17高成交样本"
+      },
+      {
+        "id": "COOP_C",
+        "name": "山南合作社",
+        "county": "通道县",
+        "signedMonth": "2026-09",
+        "e17PaidAmount": 0,
+        "note": "第三家签约社；E06/E17当月仅有取消单（有效成交0元），E23直播期间迎来首笔有效订单"
+      }
+    ],
+    "products": [
+      {
+        "id": "P1",
+        "name": "黔阳冰糖橙",
+        "coopId": "COOP_A",
+        "unit": "箱",
+        "e09InitialStock": 5,
+        "e10Origin": "黔阳",
+        "note": "E09/E10核心测试商品，库存边界-5/0/8"
+      },
+      {
+        "id": "P2",
+        "name": "麻阳冰糖橙礼盒",
+        "coopId": "COOP_B",
+        "unit": "箱",
+        "note": "E12改价三款商品样本之一"
+      },
+      {
+        "id": "P3",
+        "name": "湘西高山猕猴桃",
+        "coopId": "COOP_B",
+        "unit": "箱",
+        "note": "E12改价三款商品样本之一"
+      },
+      {
+        "id": "P4",
+        "name": "山南生态蜜柚",
+        "coopId": "COOP_C",
+        "unit": "箱",
+        "note": "E06/E17/E23山南合作社主推商品，支持P1..Pn按^P[1-9]\\d*"
+      }
+    ],
+    "productIdPattern": "^P[1-9]\\d*$",
+    "customers": [
+      {
+        "id": "C1",
+        "name": "陈明远（陈老师A）",
+        "synthetic": true,
+        "note": "E03两位同名陈老师之一，E09/E10合法客户样例"
+      },
+      {
+        "id": "C2",
+        "name": "陈志强（陈老师B）",
+        "synthetic": true,
+        "note": "E03两位同名陈老师之二，E10合法客户样例"
+      },
+      {
+        "id": "C3",
+        "name": "李梅（合成客户）",
+        "synthetic": true,
+        "note": "E15–E24扩展合成客户样例，支持C1..Cn按^C[1-9]\\d*"
+      },
+      {
+        "id": "C999",
+        "name": "不存在客户反例编号",
+        "synthetic": true,
+        "isNegativeTestOnly": true,
+        "note": "E09外键约束反例专用，严禁作为合法客户写入Customer表"
+      }
+    ],
+    "customerIdPattern": "^C([1-9]\\d*|999)$",
+    "tickets": [
+      {
+        "id": "T01",
+        "name": "需求分析与概念建模",
+        "episodes": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05"
+        ],
+        "archiveCategory": "① 需求、E-R图与规范化说明"
+      },
+      {
+        "id": "T02",
+        "name": "关系运算与名单核查",
+        "episodes": [
+          "E06",
+          "E07"
+        ],
+        "archiveCategory": "① 需求、E-R图与规范化说明"
+      },
+      {
+        "id": "T03",
+        "name": "规范化与七表重构",
+        "episodes": [
+          "E11",
+          "E13",
+          "E14"
+        ],
+        "archiveCategory": "② 七表结构和约束"
+      },
+      {
+        "id": "T04",
+        "name": "建库建表与完整性约束",
+        "episodes": [
+          "E08",
+          "E09",
+          "E10"
+        ],
+        "archiveCategory": "② 七表结构和约束"
+      },
+      {
+        "id": "T05",
+        "name": "数据操作与单表查询",
+        "episodes": [
+          "E09",
+          "E12",
+          "E15",
+          "E16"
+        ],
+        "archiveCategory": "③ 增删改查和业务报表"
+      },
+      {
+        "id": "T06",
+        "name": "多表查询与合作社月报",
+        "episodes": [
+          "E15",
+          "E17"
+        ],
+        "archiveCategory": "③ 增删改查和业务报表"
+      },
+      {
+        "id": "T07",
+        "name": "视图、索引与游标结算",
+        "episodes": [
+          "E18",
+          "E19"
+        ],
+        "archiveCategory": "④ 视图、索引、过程与触发器"
+      },
+      {
+        "id": "T08",
+        "subTickets": [
+          "T08A",
+          "T08B"
+        ],
+        "name": "T-SQL编程与下单封装",
+        "episodes": [
+          "E20",
+          "E21",
+          "E22"
+        ],
+        "archiveCategory": "④ 视图、索引、过程与触发器"
+      },
+      {
+        "id": "T08A",
+        "parent": "T08",
+        "name": "T-SQL结算试算（上下）",
+        "episodes": [
+          "E20",
+          "E21"
+        ],
+        "archiveCategory": "④ 视图、索引、过程与触发器"
+      },
+      {
+        "id": "T08B",
+        "parent": "T08",
+        "name": "存储过程与触发器下单封装",
+        "episodes": [
+          "E22"
+        ],
+        "archiveCategory": "④ 视图、索引、过程与触发器"
+      },
+      {
+        "id": "T09",
+        "name": "直播并发抢购与事务控制",
+        "episodes": [
+          "E23"
+        ],
+        "archiveCategory": "⑤ 事务与并发方案"
+      },
+      {
+        "id": "T10",
+        "name": "数据库维护、备份还原与安全交接",
+        "episodes": [
+          "E24"
+        ],
+        "archiveCategory": "⑥ 权限、备份与恢复说明"
+      }
+    ],
+    "stages": [
+      {
+        "id": "stage1",
+        "name": "纸单、冲突台账与概念建模",
+        "prdVersion": "V1.0 接到第一单",
+        "episodes": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05"
+        ],
+        "schemaScope": "原始纸单、三份Excel冲突台账、E-R图与候选关系模式"
+      },
+      {
+        "id": "stage2",
+        "name": "关系代数与演算样本",
+        "prdVersion": "V1.0 接到第一单",
+        "episodes": [
+          "E06",
+          "E07"
+        ],
+        "schemaScope": "三家签约合作社与含取消单的精简样本关系"
+      },
+      {
+        "id": "stage3",
+        "name": "三表试运行库",
+        "prdVersion": "V2.0 试运行",
+        "episodes": [
+          "E08",
+          "E09",
+          "E10"
+        ],
+        "schemaScope": "Product / Customer / Orders 三张试运行表（含E10补产地列）"
+      },
+      {
+        "id": "stage4",
+        "name": "宽表异常与七表规范化重构",
+        "prdVersion": "V2.0 试运行",
+        "episodes": [
+          "E11",
+          "E12",
+          "E13",
+          "E14"
+        ],
+        "schemaScope": "原始宽表对比→独立副本改价→七张核心表定稿（合作社/分类/商品/顾客/订单/订单明细/结算日志）"
+      },
+      {
+        "id": "stage5",
+        "name": "七表查询、编程与并发压测",
+        "prdVersion": "V3.0 直播前夜",
+        "episodes": [
+          "E15",
+          "E16",
+          "E17",
+          "E18",
+          "E19",
+          "E20",
+          "E21",
+          "E22",
+          "E23"
+        ],
+        "schemaScope": "七表体系（按课次取相关子集）覆盖查询、月报、视图索引、游标、T-SQL、过程触发器与双会话并发"
+      },
+      {
+        "id": "stage6",
+        "name": "四表交接与安全维护",
+        "prdVersion": "V4.0 把系统交给下一位",
+        "episodes": [
+          "E24"
+        ],
+        "schemaScope": "按教师最新要求采用 XiangNong_Lab 四表手册版本（Product/Customer/Orders/OrderItem），说明与七表版本衔接"
+      }
+    ]
+  },
+  "storylines": [
+    {
+      "id": "career",
+      "name": "事业线 ·《距离开播还有 100 天》"
+    },
+    {
+      "id": "growth",
+      "name": "成长线 ·《陆工今天休假》"
+    },
+    {
+      "id": "bond",
+      "name": "情感线 ·《这事儿，别写进周报》"
+    },
+    {
+      "id": "value",
+      "name": "价值线 ·《消失的第三家合作社》"
+    }
+  ],
+  "eventNaming": {
+    "pattern": "^EVT_E(0[1-9]|1\\d|2[0-4])_[A-Z0-9_]+$",
+    "examples": [
+      "EVT_E01_WRONG_DOOR_MEETING",
+      "EVT_E02_THREE_FINAL_EXCEL",
+      "EVT_E06_MISSING_COOP_C_LIST",
+      "EVT_E09_NEGATIVE_STOCK_CHECK",
+      "EVT_E12_ONE_YUAN_INCIDENT",
+      "EVT_E17_REPORT_DENOMINATOR_FIX",
+      "EVT_E23_LAST_BOX_CONCURRENCY",
+      "EVT_E24_LU_ON_VACATION_HANDOVER"
+    ],
+    "memoryWritePolicies": [
+      "teacher_confirmed_only",
+      "session_ephemeral",
+      "never_write_memory"
+    ]
+  },
+  "verificationLabels": [
+    {
+      "code": "static_syntax_check",
+      "label": "静态语法核对",
+      "description": "仅核对SQL/T-SQL语法、约束定义与逻辑规范，未在执行引擎中运行"
+    },
+    {
+      "code": "sandbox_computed",
+      "label": "沙盒实算",
+      "description": "在离线浏览器SQLite/sql.js或Python离线沙盒中实际执行并回查，严禁冒充SQL Server实测"
+    },
+    {
+      "code": "teaching_simulation",
+      "label": "教学模拟",
+      "description": "通过前端互动推演、台账回放、锁等待/恢复顺序模拟展示机制与边界，标明模拟依据"
+    },
+    {
+      "code": "sqlserver_verified",
+      "label": "SQL Server正式实测",
+      "description": "在真实目标SQL Server实例与SSMS实际运行并留存版本、脚本与结果证据（本轮AG09禁止连接真实库）"
+    },
+    {
+      "code": "pending_lab_verification",
+      "label": "尚待机房验证",
+      "description": "需在真实机房SQL Server/SSMS环境中完成方言、执行计划、并发锁或备份恢复实测"
+    }
+  ],
+  "evidenceTypes": [
+    {
+      "id": "db_query_result",
+      "name": "数据库回查结果集"
+    },
+    {
+      "id": "db_error_message",
+      "name": "原始数据库错误反馈"
+    },
+    {
+      "id": "rowcount_proof",
+      "name": "受影响行数证明"
+    },
+    {
+      "id": "schema_artifact",
+      "name": "E-R图/关系模式/DDL结构"
+    },
+    {
+      "id": "execution_plan",
+      "name": "查询计划与读写开销对照"
+    },
+    {
+      "id": "transaction_trace",
+      "name": "双会话事务与并发时序记录"
+    },
+    {
+      "id": "backup_restore_receipt",
+      "name": "备份文件与还原库核验回执"
+    },
+    {
+      "id": "permission_matrix",
+      "name": "多角色最小权限核验表"
+    },
+    {
+      "id": "business_explanation",
+      "name": "统计口径与业务解释"
+    },
+    {
+      "id": "risk_and_handover",
+      "name": "未测边界、风险清单与交接回信"
+    }
+  ],
+  "interactionWidgetTypes": [
+    {
+      "id": "excel_version_diff",
+      "primaryEpisodes": [
+        "E02"
+      ],
+      "name": "三份最终版台账覆盖对比与权限判断"
+    },
+    {
+      "id": "entity_field_classifier",
+      "primaryEpisodes": [
+        "E03"
+      ],
+      "name": "纸单字段实体/属性/联系归类"
+    },
+    {
+      "id": "er_to_relation_mapper",
+      "primaryEpisodes": [
+        "E04"
+      ],
+      "name": "E-R图多对多联系转关系模式交互"
+    },
+    {
+      "id": "relational_algebra_stepper",
+      "primaryEpisodes": [
+        "E06"
+      ],
+      "name": "关系代数分步可视化推演器"
+    },
+    {
+      "id": "constraint_contrast_lab",
+      "primaryEpisodes": [
+        "E09"
+      ],
+      "name": "CHECK约束与外键五组写入对照实验台"
+    },
+    {
+      "id": "normalization_workbench",
+      "primaryEpisodes": [
+        "E11",
+        "E13",
+        "E14"
+      ],
+      "name": "宽表异常诊断与1NF→2NF→3NF分解工作台"
+    },
+    {
+      "id": "report_metric_comparator",
+      "primaryEpisodes": [
+        "E17"
+      ],
+      "name": "三家合作社月报统计口径实时对比器"
+    },
+    {
+      "id": "tsql_batch_scope_sim",
+      "primaryEpisodes": [
+        "E21"
+      ],
+      "name": "T-SQL GO批次与局部变量作用域模拟器"
+    },
+    {
+      "id": "concurrency_dual_session",
+      "primaryEpisodes": [
+        "E23"
+      ],
+      "name": "双会话争抢最后一箱并发时序步进器"
+    },
+    {
+      "id": "seven_step_card_flow",
+      "primaryEpisodes": [
+        "E01",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E12",
+        "E15",
+        "E16",
+        "E18",
+        "E19",
+        "E20",
+        "E22",
+        "E24"
+      ],
+      "name": "通用七步教学闭环交互卡片流"
+    }
+  ],
+  "assetPathRules": {
+    "separator": "/",
+    "forbidAbsolutePathRegex": "^([A-Za-z]:[\\\\/]|\\\\\\\\|file://|/)",
+    "courseLocalPrefixes": [
+      "./assets/",
+      "./lab/",
+      "./student/"
+    ],
+    "swarmSharedPrefixes": [
+      "../../art/generated/",
+      "../../audio/",
+      "../../database/",
+      "../../business/"
+    ],
+    "repoReadonlyPrefixes": [
+      "../../../../../public/",
+      "../../../../../src/assets/"
+    ],
+    "note": "所有JSON与Markdown一律使用相对路径与正斜杠，禁止出现盘符绝对路径或本地文件协议前缀"
+  },
+  "lessonStatusEnum": [
+    "未开始",
+    "开发中",
+    "初稿完成",
+    "待审核",
+    "返工中",
+    "已通过内容审核",
+    "已通过交互测试",
+    "待正式集成",
+    "待真实环境验证"
+  ],
+  "episodes": [
+    {
+      "id": "E01",
+      "lessonNo": 1,
+      "week": 1,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "title": "入职与工具准备",
+      "storyTitle": "差一分钟",
+      "chapter": "导论",
+      "tickets": [
+        "T01"
+      ],
+      "sections": [
+        "1.1",
+        "1.2"
+      ],
+      "knowledgeIds": [
+        "K001",
+        "K002"
+      ],
+      "stageId": "stage1",
+      "act": 1
+    },
+    {
+      "id": "E02",
+      "lessonNo": 2,
+      "week": 1,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "title": "数据管理与数据库系统",
+      "storyTitle": "到底听谁的 Excel",
+      "chapter": "1.1–1.3",
+      "tickets": [
+        "T01"
+      ],
+      "sections": [
+        "2.1",
+        "2.2",
+        "2.3"
+      ],
+      "knowledgeIds": [
+        "K003",
+        "K004",
+        "K005",
+        "K006",
+        "K007",
+        "K008",
+        "K009"
+      ],
+      "stageId": "stage1",
+      "act": 1
+    },
+    {
+      "id": "E03",
+      "lessonNo": 3,
+      "week": 2,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "title": "数据模型、实体与联系",
+      "storyTitle": "两位陈老师，五箱橙子",
+      "chapter": "1.4–1.7.4",
+      "tickets": [
+        "T01"
+      ],
+      "sections": [
+        "2.4",
+        "2.5",
+        "2.6",
+        "2.7"
+      ],
+      "knowledgeIds": [
+        "K010",
+        "K011",
+        "K012",
+        "K013",
+        "K014",
+        "K015",
+        "K016",
+        "K017",
+        "K018",
+        "K019",
+        "K020",
+        "K021",
+        "K022",
+        "K023",
+        "K024"
+      ],
+      "stageId": "stage1",
+      "act": 1
+    },
+    {
+      "id": "E04",
+      "lessonNo": 4,
+      "week": 2,
+      "periods": 2,
+      "calendarFormat": "实验",
+      "suggestedRoom": "机房",
+      "title": "实验一 · E-R 图转关系模型",
+      "storyTitle": "你画的是组织架构图吗",
+      "chapter": "第 1 章",
+      "tickets": [
+        "T01"
+      ],
+      "sections": [
+        "8.1"
+      ],
+      "knowledgeIds": [
+        "K171"
+      ],
+      "stageId": "stage1",
+      "act": 1
+    },
+    {
+      "id": "E05",
+      "lessonNo": 5,
+      "week": 3,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "title": "逻辑设计与物理设计",
+      "storyTitle": "陆工的抽屉里有什么",
+      "chapter": "1.7.5、1.8",
+      "tickets": [
+        "T01"
+      ],
+      "sections": [
+        "2.8"
+      ],
+      "knowledgeIds": [
+        "K025"
+      ],
+      "stageId": "stage1",
+      "act": 1
+    },
+    {
+      "id": "E06",
+      "lessonNo": 6,
+      "week": 3,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "title": "关系代数基本与组合运算",
+      "storyTitle": "名单上少了一个人",
+      "chapter": "2.1",
+      "tickets": [
+        "T02"
+      ],
+      "sections": [
+        "3.1",
+        "3.2",
+        "3.3"
+      ],
+      "knowledgeIds": [
+        "K026",
+        "K027",
+        "K028",
+        "K029",
+        "K030",
+        "K031",
+        "K032",
+        "K033",
+        "K034",
+        "K035"
+      ],
+      "stageId": "stage2",
+      "act": 1
+    },
+    {
+      "id": "E07",
+      "lessonNo": 7,
+      "week": 4,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "title": "关系演算、安全性与等价性",
+      "storyTitle": "你确定这两种写法一样吗",
+      "chapter": "2.2、2.3",
+      "tickets": [
+        "T02"
+      ],
+      "sections": [
+        "3.4",
+        "3.5"
+      ],
+      "knowledgeIds": [
+        "K036",
+        "K037",
+        "K038",
+        "K039"
+      ],
+      "stageId": "stage2",
+      "act": 1
+    },
+    {
+      "id": "E08",
+      "lessonNo": 8,
+      "week": 4,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "title": "SQL Server 概述",
+      "storyTitle": "恭喜你，连错库了",
+      "chapter": "第 4 章",
+      "tickets": [
+        "T04"
+      ],
+      "sections": [
+        "5.1"
+      ],
+      "knowledgeIds": [
+        "K060",
+        "K061",
+        "K062",
+        "K063",
+        "K064",
+        "K065",
+        "K066",
+        "K067"
+      ],
+      "stageId": "stage3",
+      "act": 2
+    },
+    {
+      "id": "E09",
+      "lessonNo": 9,
+      "week": 5,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "title": "建库、建表、完整性与数据操作",
+      "storyTitle": "仓库欠我们五箱橙子",
+      "chapter": "第 6 章",
+      "tickets": [
+        "T04",
+        "T05"
+      ],
+      "sections": [
+        "5.2",
+        "5.3",
+        "7.2",
+        "5.4"
+      ],
+      "knowledgeIds": [
+        "K068",
+        "K069",
+        "K070",
+        "K071",
+        "K072",
+        "K073",
+        "K074",
+        "K075",
+        "K076",
+        "K077",
+        "K157",
+        "K158",
+        "K159",
+        "K160",
+        "K161",
+        "K162",
+        "K078",
+        "K079",
+        "K080"
+      ],
+      "stageId": "stage3",
+      "act": 2
+    },
+    {
+      "id": "E10",
+      "lessonNo": 10,
+      "week": 5,
+      "periods": 2,
+      "calendarFormat": "实验",
+      "suggestedRoom": "机房",
+      "title": "实验二 · 创建和管理数据库与表",
+      "storyTitle": "从零开始的建库生活",
+      "chapter": "第 6 章",
+      "tickets": [
+        "T04"
+      ],
+      "sections": [
+        "8.2"
+      ],
+      "knowledgeIds": [
+        "K172"
+      ],
+      "stageId": "stage3",
+      "act": 2
+    },
+    {
+      "id": "E11",
+      "lessonNo": 11,
+      "week": 6,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "title": "设计异常与函数依赖",
+      "storyTitle": "为什么一个电话要改八遍",
+      "chapter": "3.1、3.2",
+      "tickets": [
+        "T03"
+      ],
+      "sections": [
+        "4.1",
+        "4.2"
+      ],
+      "knowledgeIds": [
+        "K040",
+        "K041",
+        "K042",
+        "K043",
+        "K044",
+        "K045",
+        "K046",
+        "K047",
+        "K048",
+        "K049",
+        "K050",
+        "K051"
+      ],
+      "stageId": "stage4",
+      "act": 2
+    },
+    {
+      "id": "E12",
+      "lessonNo": 12,
+      "week": 6,
+      "periods": 2,
+      "calendarFormat": "实验",
+      "suggestedRoom": "机房",
+      "title": "实验三 · 表的数据操作",
+      "storyTitle": "全场一元，老板知道吗",
+      "chapter": "6.9",
+      "tickets": [
+        "T05"
+      ],
+      "sections": [
+        "8.3",
+        "5.4"
+      ],
+      "knowledgeIds": [
+        "K173",
+        "K078",
+        "K079",
+        "K080"
+      ],
+      "stageId": "stage4",
+      "act": 2
+    },
+    {
+      "id": "E13",
+      "lessonNo": 13,
+      "week": 7,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "title": "范式与候选码",
+      "storyTitle": "我们真的要推倒重来吗",
+      "chapter": "3.3",
+      "tickets": [
+        "T03"
+      ],
+      "sections": [
+        "4.3"
+      ],
+      "knowledgeIds": [
+        "K052",
+        "K053",
+        "K054",
+        "K055",
+        "K056"
+      ],
+      "stageId": "stage4",
+      "act": 2
+    },
+    {
+      "id": "E14",
+      "lessonNo": 14,
+      "week": 7,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "title": "模式分解",
+      "storyTitle": "拆散容易，拼回来呢",
+      "chapter": "3.4",
+      "tickets": [
+        "T03"
+      ],
+      "sections": [
+        "4.4"
+      ],
+      "knowledgeIds": [
+        "K057",
+        "K058",
+        "K059"
+      ],
+      "stageId": "stage4",
+      "act": 2
+    },
+    {
+      "id": "E15",
+      "lessonNo": 15,
+      "week": 8,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "title": "简单查询、连接、子查询与统计",
+      "storyTitle": "老周又来要数据了",
+      "chapter": "7.1",
+      "tickets": [
+        "T05",
+        "T06"
+      ],
+      "sections": [
+        "5.5",
+        "5.6"
+      ],
+      "knowledgeIds": [
+        "K081",
+        "K082",
+        "K083",
+        "K084",
+        "K085",
+        "K086",
+        "K087",
+        "K088",
+        "K089",
+        "K090",
+        "K091",
+        "K092",
+        "K093",
+        "K094",
+        "K095",
+        "K096",
+        "K097",
+        "K098",
+        "K099"
+      ],
+      "stageId": "stage5",
+      "act": 3
+    },
+    {
+      "id": "E16",
+      "lessonNo": 16,
+      "week": 8,
+      "periods": 2,
+      "calendarFormat": "实验",
+      "suggestedRoom": "机房",
+      "title": "实验四 · 简单查询",
+      "storyTitle": "这份报表看起来很完美",
+      "chapter": "7.1",
+      "tickets": [
+        "T05"
+      ],
+      "sections": [
+        "8.4"
+      ],
+      "knowledgeIds": [
+        "K174"
+      ],
+      "stageId": "stage5",
+      "act": 3
+    },
+    {
+      "id": "E17",
+      "lessonNo": 17,
+      "week": 9,
+      "periods": 2,
+      "calendarFormat": "实验",
+      "suggestedRoom": "机房",
+      "title": "实验五 · 高级查询",
+      "storyTitle": "消失的第三家合作社",
+      "chapter": "7.1",
+      "tickets": [
+        "T06"
+      ],
+      "sections": [
+        "8.5"
+      ],
+      "knowledgeIds": [
+        "K175"
+      ],
+      "stageId": "stage5",
+      "act": 3,
+      "reviewKnowledgeIds": [
+        "K089",
+        "K090"
+      ],
+      "reviewNote": "K089内连接与K090左外连接在本课回顾，不自动推导为K175先修关系"
+    },
+    {
+      "id": "E18",
+      "lessonNo": 18,
+      "week": 10,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "title": "视图与索引",
+      "storyTitle": "客户还在等那个转圈圈",
+      "chapter": "7.2、7.3",
+      "tickets": [
+        "T07"
+      ],
+      "sections": [
+        "5.7",
+        "5.8"
+      ],
+      "knowledgeIds": [
+        "K100",
+        "K101",
+        "K102",
+        "K103",
+        "K104",
+        "K105",
+        "K106"
+      ],
+      "stageId": "stage5",
+      "act": 3
+    },
+    {
+      "id": "E19",
+      "lessonNo": 19,
+      "week": 11,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "title": "游标",
+      "storyTitle": "每一家，都要算清楚",
+      "chapter": "7.4",
+      "tickets": [
+        "T07"
+      ],
+      "sections": [
+        "5.9"
+      ],
+      "knowledgeIds": [
+        "K107",
+        "K108"
+      ],
+      "stageId": "stage5",
+      "act": 3
+    },
+    {
+      "id": "E20",
+      "lessonNo": 20,
+      "week": 12,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "title": "T-SQL 基础、数据类型与表达式",
+      "storyTitle": "少了一分钱",
+      "chapter": "5.1–5.3",
+      "tickets": [
+        "T08A"
+      ],
+      "sections": [
+        "6.1",
+        "6.2"
+      ],
+      "knowledgeIds": [
+        "K109",
+        "K110",
+        "K111",
+        "K112",
+        "K113",
+        "K114",
+        "K115",
+        "K116",
+        "K117",
+        "K118"
+      ],
+      "stageId": "stage5",
+      "act": 4
+    },
+    {
+      "id": "E21",
+      "lessonNo": 21,
+      "week": 13,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "title": "批处理、控制流与函数",
+      "storyTitle": "岚姐说需求只改一点点",
+      "chapter": "5.4–5.6",
+      "tickets": [
+        "T08A"
+      ],
+      "sections": [
+        "6.3",
+        "6.4"
+      ],
+      "knowledgeIds": [
+        "K119",
+        "K120",
+        "K121",
+        "K122",
+        "K123",
+        "K124",
+        "K125",
+        "K126",
+        "K127",
+        "K128",
+        "K129"
+      ],
+      "stageId": "stage5",
+      "act": 4
+    },
+    {
+      "id": "E22",
+      "lessonNo": 22,
+      "week": 14,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "title": "存储过程与触发器",
+      "storyTitle": "苏瑾的最终测试",
+      "chapter": "8.1、8.2",
+      "tickets": [
+        "T08B"
+      ],
+      "sections": [
+        "6.5",
+        "6.6"
+      ],
+      "knowledgeIds": [
+        "K130",
+        "K131",
+        "K132",
+        "K133",
+        "K134",
+        "K135",
+        "K136",
+        "K137",
+        "K138"
+      ],
+      "stageId": "stage5",
+      "act": 4
+    },
+    {
+      "id": "E23",
+      "lessonNo": 23,
+      "week": 15,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "title": "事务与并发控制",
+      "storyTitle": "最后一箱冰糖橙",
+      "chapter": "8.3",
+      "tickets": [
+        "T09"
+      ],
+      "sections": [
+        "6.7"
+      ],
+      "knowledgeIds": [
+        "K139",
+        "K140",
+        "K141",
+        "K142",
+        "K143"
+      ],
+      "stageId": "stage5",
+      "act": 4
+    },
+    {
+      "id": "E24",
+      "lessonNo": 24,
+      "week": 16,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "title": "数据库维护与安全管理",
+      "storyTitle": "陆工今天休假",
+      "chapter": "第 9、10 章",
+      "tickets": [
+        "T10"
+      ],
+      "sections": [
+        "7.3",
+        "7.1"
+      ],
+      "knowledgeIds": [
+        "K163",
+        "K164",
+        "K165",
+        "K166",
+        "K167",
+        "K168",
+        "K169",
+        "K170",
+        "K144",
+        "K145",
+        "K146",
+        "K147",
+        "K148",
+        "K149",
+        "K150",
+        "K151",
+        "K152",
+        "K153",
+        "K154",
+        "K155",
+        "K156"
+      ],
+      "stageId": "stage6",
+      "act": 5
+    }
+  ],
+  "knowledgePoints": [
+    {
+      "id": "K001",
+      "name": "课程目标与考核构成",
+      "module": 1,
+      "moduleName": "课程导论",
+      "section": "1.1",
+      "sectionTitle": "课程定位、考核方式与学习方法",
+      "ticket": "T01",
+      "prerequisiteName": null
+    },
+    {
+      "id": "K002",
+      "name": "SQL Server 与 SSMS 安装",
+      "module": 1,
+      "moduleName": "课程导论",
+      "section": "1.2",
+      "sectionTitle": "环境准备：SQL Server 与 SSMS 安装",
+      "ticket": "T01",
+      "prerequisiteName": "课程目标与考核构成"
+    },
+    {
+      "id": "K003",
+      "name": "数据",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.1",
+      "sectionTitle": "数据管理技术的发展",
+      "ticket": "T01",
+      "prerequisiteName": null
+    },
+    {
+      "id": "K004",
+      "name": "数据库",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.1",
+      "sectionTitle": "数据管理技术的发展",
+      "ticket": "T01",
+      "prerequisiteName": "数据"
+    },
+    {
+      "id": "K005",
+      "name": "数据库管理系统的定义",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.1",
+      "sectionTitle": "数据管理技术的发展",
+      "ticket": "T01",
+      "prerequisiteName": "数据库"
+    },
+    {
+      "id": "K006",
+      "name": "数据库系统的定义",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.1",
+      "sectionTitle": "数据管理技术的发展",
+      "ticket": "T01",
+      "prerequisiteName": "数据库管理系统的定义"
+    },
+    {
+      "id": "K007",
+      "name": "数据库系统的组成",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.2",
+      "sectionTitle": "数据库系统",
+      "ticket": "T01",
+      "prerequisiteName": "数据库系统的定义"
+    },
+    {
+      "id": "K008",
+      "name": "数据库管理员",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.2",
+      "sectionTitle": "数据库系统",
+      "ticket": "T01",
+      "prerequisiteName": "数据库系统的定义"
+    },
+    {
+      "id": "K009",
+      "name": "DBMS的功能",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.3",
+      "sectionTitle": "数据库管理系统",
+      "ticket": "T01",
+      "prerequisiteName": "数据库管理系统的定义"
+    },
+    {
+      "id": "K010",
+      "name": "数据模型三要素",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.4",
+      "sectionTitle": "数据描述与数据模型",
+      "ticket": "T01",
+      "prerequisiteName": "数据库系统的定义"
+    },
+    {
+      "id": "K011",
+      "name": "概念模型",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.4",
+      "sectionTitle": "数据描述与数据模型",
+      "ticket": "T01",
+      "prerequisiteName": "数据模型三要素"
+    },
+    {
+      "id": "K012",
+      "name": "逻辑模型的定义",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.4",
+      "sectionTitle": "数据描述与数据模型",
+      "ticket": "T01",
+      "prerequisiteName": "概念模型"
+    },
+    {
+      "id": "K013",
+      "name": "物理模型",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.4",
+      "sectionTitle": "数据描述与数据模型",
+      "ticket": "T01",
+      "prerequisiteName": "逻辑模型的定义"
+    },
+    {
+      "id": "K014",
+      "name": "实体与属性",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.5",
+      "sectionTitle": "概念模型与E-R图",
+      "ticket": "T01",
+      "prerequisiteName": "概念模型"
+    },
+    {
+      "id": "K015",
+      "name": "联系类型",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.5",
+      "sectionTitle": "概念模型与E-R图",
+      "ticket": "T01",
+      "prerequisiteName": "实体与属性"
+    },
+    {
+      "id": "K016",
+      "name": "E-R图",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.5",
+      "sectionTitle": "概念模型与E-R图",
+      "ticket": "T01",
+      "prerequisiteName": "联系类型"
+    },
+    {
+      "id": "K017",
+      "name": "层次与网状模型",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.6",
+      "sectionTitle": "逻辑模型",
+      "ticket": "T01",
+      "prerequisiteName": "逻辑模型的定义"
+    },
+    {
+      "id": "K018",
+      "name": "关系模型的定义",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.6",
+      "sectionTitle": "逻辑模型",
+      "ticket": "T01",
+      "prerequisiteName": "逻辑模型的定义"
+    },
+    {
+      "id": "K019",
+      "name": "关系模型的基本术语",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.7",
+      "sectionTitle": "关系模型",
+      "ticket": "T01",
+      "prerequisiteName": "关系模型的定义"
+    },
+    {
+      "id": "K020",
+      "name": "候选码与主码",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.7",
+      "sectionTitle": "关系模型",
+      "ticket": "T01",
+      "prerequisiteName": "关系模型的基本术语"
+    },
+    {
+      "id": "K021",
+      "name": "外码",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.7",
+      "sectionTitle": "关系模型",
+      "ticket": "T01",
+      "prerequisiteName": "候选码与主码"
+    },
+    {
+      "id": "K022",
+      "name": "实体完整性",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.7",
+      "sectionTitle": "关系模型",
+      "ticket": "T01",
+      "prerequisiteName": "候选码与主码"
+    },
+    {
+      "id": "K023",
+      "name": "参照完整性",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.7",
+      "sectionTitle": "关系模型",
+      "ticket": "T01",
+      "prerequisiteName": "外码"
+    },
+    {
+      "id": "K024",
+      "name": "用户定义完整性",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.7",
+      "sectionTitle": "关系模型",
+      "ticket": "T01",
+      "prerequisiteName": "实体完整性"
+    },
+    {
+      "id": "K025",
+      "name": "存储结构与存取方法",
+      "module": 2,
+      "moduleName": "数据库概论",
+      "section": "2.8",
+      "sectionTitle": "数据库设计步骤与物理设计",
+      "ticket": "T01",
+      "prerequisiteName": "物理模型"
+    },
+    {
+      "id": "K026",
+      "name": "并运算",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.1",
+      "sectionTitle": "关系代数的五种基本操作",
+      "ticket": "T02",
+      "prerequisiteName": "关系模型的基本术语"
+    },
+    {
+      "id": "K027",
+      "name": "差运算",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.1",
+      "sectionTitle": "关系代数的五种基本操作",
+      "ticket": "T02",
+      "prerequisiteName": "并运算"
+    },
+    {
+      "id": "K028",
+      "name": "交运算",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.1",
+      "sectionTitle": "关系代数的五种基本操作",
+      "ticket": "T02",
+      "prerequisiteName": "差运算"
+    },
+    {
+      "id": "K029",
+      "name": "笛卡尔积",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.1",
+      "sectionTitle": "关系代数的五种基本操作",
+      "ticket": "T02",
+      "prerequisiteName": "交运算"
+    },
+    {
+      "id": "K030",
+      "name": "投影",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.1",
+      "sectionTitle": "关系代数的五种基本操作",
+      "ticket": "T02",
+      "prerequisiteName": "关系模型的基本术语"
+    },
+    {
+      "id": "K031",
+      "name": "选择",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.1",
+      "sectionTitle": "关系代数的五种基本操作",
+      "ticket": "T02",
+      "prerequisiteName": "关系模型的基本术语"
+    },
+    {
+      "id": "K032",
+      "name": "连接",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.2",
+      "sectionTitle": "关系代数的组合操作",
+      "ticket": "T02",
+      "prerequisiteName": "笛卡尔积"
+    },
+    {
+      "id": "K033",
+      "name": "自然连接",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.2",
+      "sectionTitle": "关系代数的组合操作",
+      "ticket": "T02",
+      "prerequisiteName": "连接"
+    },
+    {
+      "id": "K034",
+      "name": "除运算",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.2",
+      "sectionTitle": "关系代数的组合操作",
+      "ticket": "T02",
+      "prerequisiteName": "投影"
+    },
+    {
+      "id": "K035",
+      "name": "外连接",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.3",
+      "sectionTitle": "扩充的关系代数操作",
+      "ticket": "T02",
+      "prerequisiteName": "自然连接"
+    },
+    {
+      "id": "K036",
+      "name": "元组关系演算",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.4",
+      "sectionTitle": "关系演算",
+      "ticket": "T02",
+      "prerequisiteName": "除运算"
+    },
+    {
+      "id": "K037",
+      "name": "域关系演算",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.4",
+      "sectionTitle": "关系演算",
+      "ticket": "T02",
+      "prerequisiteName": "元组关系演算"
+    },
+    {
+      "id": "K038",
+      "name": "关系运算的安全性",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.5",
+      "sectionTitle": "关系运算的安全性与等价性",
+      "ticket": "T02",
+      "prerequisiteName": "元组关系演算"
+    },
+    {
+      "id": "K039",
+      "name": "关系代数的等价变换",
+      "module": 3,
+      "moduleName": "关系运算",
+      "section": "3.5",
+      "sectionTitle": "关系运算的安全性与等价性",
+      "ticket": "T02",
+      "prerequisiteName": "关系运算的安全性"
+    },
+    {
+      "id": "K040",
+      "name": "数据冗余",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.1",
+      "sectionTitle": "关系模式的设计问题",
+      "ticket": "T03",
+      "prerequisiteName": "关系模型的基本术语"
+    },
+    {
+      "id": "K041",
+      "name": "插入异常",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.1",
+      "sectionTitle": "关系模式的设计问题",
+      "ticket": "T03",
+      "prerequisiteName": "数据冗余"
+    },
+    {
+      "id": "K042",
+      "name": "删除异常",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.1",
+      "sectionTitle": "关系模式的设计问题",
+      "ticket": "T03",
+      "prerequisiteName": "数据冗余"
+    },
+    {
+      "id": "K043",
+      "name": "更新异常",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.1",
+      "sectionTitle": "关系模式的设计问题",
+      "ticket": "T03",
+      "prerequisiteName": "数据冗余"
+    },
+    {
+      "id": "K044",
+      "name": "函数依赖的定义",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.2",
+      "sectionTitle": "函数依赖",
+      "ticket": "T03",
+      "prerequisiteName": "候选码与主码"
+    },
+    {
+      "id": "K045",
+      "name": "完全函数依赖",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.2",
+      "sectionTitle": "函数依赖",
+      "ticket": "T03",
+      "prerequisiteName": "函数依赖的定义"
+    },
+    {
+      "id": "K046",
+      "name": "部分函数依赖",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.2",
+      "sectionTitle": "函数依赖",
+      "ticket": "T03",
+      "prerequisiteName": "完全函数依赖"
+    },
+    {
+      "id": "K047",
+      "name": "传递函数依赖",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.2",
+      "sectionTitle": "函数依赖",
+      "ticket": "T03",
+      "prerequisiteName": "部分函数依赖"
+    },
+    {
+      "id": "K048",
+      "name": "Armstrong公理",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.2",
+      "sectionTitle": "函数依赖",
+      "ticket": "T03",
+      "prerequisiteName": "函数依赖的定义"
+    },
+    {
+      "id": "K049",
+      "name": "属性闭包",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.2",
+      "sectionTitle": "函数依赖",
+      "ticket": "T03",
+      "prerequisiteName": "Armstrong公理"
+    },
+    {
+      "id": "K050",
+      "name": "函数依赖集的最小化",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.2",
+      "sectionTitle": "函数依赖",
+      "ticket": "T03",
+      "prerequisiteName": "属性闭包"
+    },
+    {
+      "id": "K051",
+      "name": "候选码求解",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.2",
+      "sectionTitle": "函数依赖",
+      "ticket": "T03",
+      "prerequisiteName": "属性闭包"
+    },
+    {
+      "id": "K052",
+      "name": "第一范式",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.3",
+      "sectionTitle": "关系模式的范式",
+      "ticket": "T03",
+      "prerequisiteName": "函数依赖的定义"
+    },
+    {
+      "id": "K053",
+      "name": "第二范式",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.3",
+      "sectionTitle": "关系模式的范式",
+      "ticket": "T03",
+      "prerequisiteName": "第一范式"
+    },
+    {
+      "id": "K054",
+      "name": "第三范式",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.3",
+      "sectionTitle": "关系模式的范式",
+      "ticket": "T03",
+      "prerequisiteName": "第二范式"
+    },
+    {
+      "id": "K055",
+      "name": "BCNF",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.3",
+      "sectionTitle": "关系模式的范式",
+      "ticket": "T03",
+      "prerequisiteName": "第三范式"
+    },
+    {
+      "id": "K056",
+      "name": "范式判断流程",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.3",
+      "sectionTitle": "关系模式的范式",
+      "ticket": "T03",
+      "prerequisiteName": "第三范式"
+    },
+    {
+      "id": "K057",
+      "name": "无损连接",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.4",
+      "sectionTitle": "关系模式的分解",
+      "ticket": "T03",
+      "prerequisiteName": "第三范式"
+    },
+    {
+      "id": "K058",
+      "name": "保持函数依赖",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.4",
+      "sectionTitle": "关系模式的分解",
+      "ticket": "T03",
+      "prerequisiteName": "无损连接"
+    },
+    {
+      "id": "K059",
+      "name": "3NF分解算法",
+      "module": 4,
+      "moduleName": "关系模式设计技术",
+      "section": "4.4",
+      "sectionTitle": "关系模式的分解",
+      "ticket": "T03",
+      "prerequisiteName": "保持函数依赖"
+    },
+    {
+      "id": "K060",
+      "name": "SQL Server版本",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.1",
+      "sectionTitle": "SQL Server概述",
+      "ticket": "T04",
+      "prerequisiteName": null
+    },
+    {
+      "id": "K061",
+      "name": "SQL Server服务与组件",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.1",
+      "sectionTitle": "SQL Server概述",
+      "ticket": "T04",
+      "prerequisiteName": "SQL Server版本"
+    },
+    {
+      "id": "K062",
+      "name": "实例",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.1",
+      "sectionTitle": "SQL Server概述",
+      "ticket": "T04",
+      "prerequisiteName": "SQL Server服务与组件"
+    },
+    {
+      "id": "K063",
+      "name": "身份验证模式选择",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.1",
+      "sectionTitle": "SQL Server概述",
+      "ticket": "T04",
+      "prerequisiteName": "实例"
+    },
+    {
+      "id": "K064",
+      "name": "配置管理器",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.1",
+      "sectionTitle": "SQL Server概述",
+      "ticket": "T04",
+      "prerequisiteName": "实例"
+    },
+    {
+      "id": "K065",
+      "name": "SSMS对象资源管理器",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.1",
+      "sectionTitle": "SQL Server概述",
+      "ticket": "T04",
+      "prerequisiteName": "配置管理器"
+    },
+    {
+      "id": "K066",
+      "name": "查询编辑器",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.1",
+      "sectionTitle": "SQL Server概述",
+      "ticket": "T04",
+      "prerequisiteName": "SSMS对象资源管理器"
+    },
+    {
+      "id": "K067",
+      "name": "数据库引擎优化顾问",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.1",
+      "sectionTitle": "SQL Server概述",
+      "ticket": "T04",
+      "prerequisiteName": "查询编辑器"
+    },
+    {
+      "id": "K068",
+      "name": "数据文件与日志文件",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.2",
+      "sectionTitle": "创建和管理数据库",
+      "ticket": "T04",
+      "prerequisiteName": "数据库"
+    },
+    {
+      "id": "K069",
+      "name": "文件组",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.2",
+      "sectionTitle": "创建和管理数据库",
+      "ticket": "T04",
+      "prerequisiteName": "数据文件与日志文件"
+    },
+    {
+      "id": "K070",
+      "name": "系统数据库",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.2",
+      "sectionTitle": "创建和管理数据库",
+      "ticket": "T04",
+      "prerequisiteName": "数据文件与日志文件"
+    },
+    {
+      "id": "K071",
+      "name": "CREATE DATABASE",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.2",
+      "sectionTitle": "创建和管理数据库",
+      "ticket": "T04",
+      "prerequisiteName": "数据文件与日志文件"
+    },
+    {
+      "id": "K072",
+      "name": "ALTER DATABASE",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.2",
+      "sectionTitle": "创建和管理数据库",
+      "ticket": "T04",
+      "prerequisiteName": "CREATE DATABASE"
+    },
+    {
+      "id": "K073",
+      "name": "DROP DATABASE",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.2",
+      "sectionTitle": "创建和管理数据库",
+      "ticket": "T04",
+      "prerequisiteName": "ALTER DATABASE"
+    },
+    {
+      "id": "K074",
+      "name": "列定义与数据类型",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.3",
+      "sectionTitle": "创建和管理表",
+      "ticket": "T04",
+      "prerequisiteName": "CREATE DATABASE"
+    },
+    {
+      "id": "K075",
+      "name": "计算列",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.3",
+      "sectionTitle": "创建和管理表",
+      "ticket": "T04",
+      "prerequisiteName": "列定义与数据类型"
+    },
+    {
+      "id": "K076",
+      "name": "ALTER TABLE",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.3",
+      "sectionTitle": "创建和管理表",
+      "ticket": "T04",
+      "prerequisiteName": "列定义与数据类型"
+    },
+    {
+      "id": "K077",
+      "name": "DROP TABLE",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.3",
+      "sectionTitle": "创建和管理表",
+      "ticket": "T04",
+      "prerequisiteName": "ALTER TABLE"
+    },
+    {
+      "id": "K078",
+      "name": "INSERT语句",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.4",
+      "sectionTitle": "表的数据操作",
+      "ticket": "T05",
+      "prerequisiteName": "列定义与数据类型"
+    },
+    {
+      "id": "K079",
+      "name": "UPDATE语句",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.4",
+      "sectionTitle": "表的数据操作",
+      "ticket": "T05",
+      "prerequisiteName": "INSERT语句"
+    },
+    {
+      "id": "K080",
+      "name": "DELETE语句",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.4",
+      "sectionTitle": "表的数据操作",
+      "ticket": "T05",
+      "prerequisiteName": "UPDATE语句"
+    },
+    {
+      "id": "K081",
+      "name": "SELECT基本结构",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.5",
+      "sectionTitle": "简单查询",
+      "ticket": "T05",
+      "prerequisiteName": "列定义与数据类型"
+    },
+    {
+      "id": "K082",
+      "name": "列别名与计算列",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.5",
+      "sectionTitle": "简单查询",
+      "ticket": "T05",
+      "prerequisiteName": "SELECT基本结构"
+    },
+    {
+      "id": "K083",
+      "name": "WHERE条件筛选",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.5",
+      "sectionTitle": "简单查询",
+      "ticket": "T05",
+      "prerequisiteName": "SELECT基本结构"
+    },
+    {
+      "id": "K084",
+      "name": "DISTINCT去重",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.5",
+      "sectionTitle": "简单查询",
+      "ticket": "T05",
+      "prerequisiteName": "WHERE条件筛选"
+    },
+    {
+      "id": "K085",
+      "name": "ORDER BY排序",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.5",
+      "sectionTitle": "简单查询",
+      "ticket": "T05",
+      "prerequisiteName": "SELECT基本结构"
+    },
+    {
+      "id": "K086",
+      "name": "聚合函数",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.5",
+      "sectionTitle": "简单查询",
+      "ticket": "T05",
+      "prerequisiteName": "SELECT基本结构"
+    },
+    {
+      "id": "K087",
+      "name": "GROUP BY分组",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.5",
+      "sectionTitle": "简单查询",
+      "ticket": "T05",
+      "prerequisiteName": "聚合函数"
+    },
+    {
+      "id": "K088",
+      "name": "HAVING筛选",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.5",
+      "sectionTitle": "简单查询",
+      "ticket": "T05",
+      "prerequisiteName": "GROUP BY分组"
+    },
+    {
+      "id": "K089",
+      "name": "内连接",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.6",
+      "sectionTitle": "高级查询",
+      "ticket": "T06",
+      "prerequisiteName": "SELECT基本结构"
+    },
+    {
+      "id": "K090",
+      "name": "左外连接",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.6",
+      "sectionTitle": "高级查询",
+      "ticket": "T06",
+      "prerequisiteName": "内连接"
+    },
+    {
+      "id": "K091",
+      "name": "右外连接",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.6",
+      "sectionTitle": "高级查询",
+      "ticket": "T06",
+      "prerequisiteName": "左外连接"
+    },
+    {
+      "id": "K092",
+      "name": "自连接",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.6",
+      "sectionTitle": "高级查询",
+      "ticket": "T06",
+      "prerequisiteName": "内连接"
+    },
+    {
+      "id": "K093",
+      "name": "IN子查询",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.6",
+      "sectionTitle": "高级查询",
+      "ticket": "T06",
+      "prerequisiteName": "内连接"
+    },
+    {
+      "id": "K094",
+      "name": "EXISTS子查询",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.6",
+      "sectionTitle": "高级查询",
+      "ticket": "T06",
+      "prerequisiteName": "IN子查询"
+    },
+    {
+      "id": "K095",
+      "name": "比较运算符子查询",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.6",
+      "sectionTitle": "高级查询",
+      "ticket": "T06",
+      "prerequisiteName": "IN子查询"
+    },
+    {
+      "id": "K096",
+      "name": "相关子查询",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.6",
+      "sectionTitle": "高级查询",
+      "ticket": "T06",
+      "prerequisiteName": "EXISTS子查询"
+    },
+    {
+      "id": "K097",
+      "name": "UNION并运算",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.6",
+      "sectionTitle": "高级查询",
+      "ticket": "T06",
+      "prerequisiteName": "SELECT基本结构"
+    },
+    {
+      "id": "K098",
+      "name": "TOP限制行数",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.6",
+      "sectionTitle": "高级查询",
+      "ticket": "T06",
+      "prerequisiteName": "ORDER BY排序"
+    },
+    {
+      "id": "K099",
+      "name": "SELECT INTO生成新表",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.6",
+      "sectionTitle": "高级查询",
+      "ticket": "T06",
+      "prerequisiteName": "SELECT基本结构"
+    },
+    {
+      "id": "K100",
+      "name": "视图的概念",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.7",
+      "sectionTitle": "视图",
+      "ticket": "T07",
+      "prerequisiteName": "SELECT基本结构"
+    },
+    {
+      "id": "K101",
+      "name": "创建视图",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.7",
+      "sectionTitle": "视图",
+      "ticket": "T07",
+      "prerequisiteName": "视图的概念"
+    },
+    {
+      "id": "K102",
+      "name": "更新视图的限制",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.7",
+      "sectionTitle": "视图",
+      "ticket": "T07",
+      "prerequisiteName": "创建视图"
+    },
+    {
+      "id": "K103",
+      "name": "视图的作用",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.7",
+      "sectionTitle": "视图",
+      "ticket": "T07",
+      "prerequisiteName": "视图的概念"
+    },
+    {
+      "id": "K104",
+      "name": "索引的概念与分类",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.8",
+      "sectionTitle": "索引",
+      "ticket": "T07",
+      "prerequisiteName": "视图的作用"
+    },
+    {
+      "id": "K105",
+      "name": "聚集与非聚集索引",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.8",
+      "sectionTitle": "索引",
+      "ticket": "T07",
+      "prerequisiteName": "索引的概念与分类"
+    },
+    {
+      "id": "K106",
+      "name": "创建与删除索引",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.8",
+      "sectionTitle": "索引",
+      "ticket": "T07",
+      "prerequisiteName": "聚集与非聚集索引"
+    },
+    {
+      "id": "K107",
+      "name": "游标的概念与作用",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.9",
+      "sectionTitle": "游标",
+      "ticket": "T07",
+      "prerequisiteName": "SELECT基本结构"
+    },
+    {
+      "id": "K108",
+      "name": "游标的使用步骤",
+      "module": 5,
+      "moduleName": "SQL Server基础及数据库的基本操作",
+      "section": "5.9",
+      "sectionTitle": "游标",
+      "ticket": "T07",
+      "prerequisiteName": "游标的概念与作用"
+    },
+    {
+      "id": "K109",
+      "name": "T-SQL与SQL的区别",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.1",
+      "sectionTitle": "T-SQL基础",
+      "ticket": "T08",
+      "prerequisiteName": "DBMS的功能"
+    },
+    {
+      "id": "K110",
+      "name": "标识符",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.1",
+      "sectionTitle": "T-SQL基础",
+      "ticket": "T08",
+      "prerequisiteName": "T-SQL与SQL的区别"
+    },
+    {
+      "id": "K111",
+      "name": "数据类型",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.1",
+      "sectionTitle": "T-SQL基础",
+      "ticket": "T08",
+      "prerequisiteName": "标识符"
+    },
+    {
+      "id": "K112",
+      "name": "常量",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.1",
+      "sectionTitle": "T-SQL基础",
+      "ticket": "T08",
+      "prerequisiteName": "数据类型"
+    },
+    {
+      "id": "K113",
+      "name": "局部变量",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.1",
+      "sectionTitle": "T-SQL基础",
+      "ticket": "T08",
+      "prerequisiteName": "常量"
+    },
+    {
+      "id": "K114",
+      "name": "全局变量",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.1",
+      "sectionTitle": "T-SQL基础",
+      "ticket": "T08",
+      "prerequisiteName": "局部变量"
+    },
+    {
+      "id": "K115",
+      "name": "算术与比较运算符",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.2",
+      "sectionTitle": "运算符与表达式",
+      "ticket": "T08",
+      "prerequisiteName": "数据类型"
+    },
+    {
+      "id": "K116",
+      "name": "逻辑运算符",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.2",
+      "sectionTitle": "运算符与表达式",
+      "ticket": "T08",
+      "prerequisiteName": "算术与比较运算符"
+    },
+    {
+      "id": "K117",
+      "name": "运算符优先级",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.2",
+      "sectionTitle": "运算符与表达式",
+      "ticket": "T08",
+      "prerequisiteName": "逻辑运算符"
+    },
+    {
+      "id": "K118",
+      "name": "表达式",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.2",
+      "sectionTitle": "运算符与表达式",
+      "ticket": "T08",
+      "prerequisiteName": "运算符优先级"
+    },
+    {
+      "id": "K119",
+      "name": "字符串函数",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.3",
+      "sectionTitle": "函数",
+      "ticket": "T08",
+      "prerequisiteName": "表达式"
+    },
+    {
+      "id": "K120",
+      "name": "日期时间函数",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.3",
+      "sectionTitle": "函数",
+      "ticket": "T08",
+      "prerequisiteName": "字符串函数"
+    },
+    {
+      "id": "K121",
+      "name": "类型转换函数",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.3",
+      "sectionTitle": "函数",
+      "ticket": "T08",
+      "prerequisiteName": "数据类型"
+    },
+    {
+      "id": "K122",
+      "name": "标量函数",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.3",
+      "sectionTitle": "函数",
+      "ticket": "T08",
+      "prerequisiteName": "类型转换函数"
+    },
+    {
+      "id": "K123",
+      "name": "内联表值函数",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.3",
+      "sectionTitle": "函数",
+      "ticket": "T08",
+      "prerequisiteName": "标量函数"
+    },
+    {
+      "id": "K124",
+      "name": "多语句表值函数",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.3",
+      "sectionTitle": "函数",
+      "ticket": "T08",
+      "prerequisiteName": "内联表值函数"
+    },
+    {
+      "id": "K125",
+      "name": "批处理与GO",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.4",
+      "sectionTitle": "批处理与流程控制语句",
+      "ticket": "T08",
+      "prerequisiteName": "局部变量"
+    },
+    {
+      "id": "K126",
+      "name": "BEGIN…END",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.4",
+      "sectionTitle": "批处理与流程控制语句",
+      "ticket": "T08",
+      "prerequisiteName": "批处理与GO"
+    },
+    {
+      "id": "K127",
+      "name": "IF…ELSE",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.4",
+      "sectionTitle": "批处理与流程控制语句",
+      "ticket": "T08",
+      "prerequisiteName": "BEGIN…END"
+    },
+    {
+      "id": "K128",
+      "name": "CASE表达式",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.4",
+      "sectionTitle": "批处理与流程控制语句",
+      "ticket": "T08",
+      "prerequisiteName": "IF…ELSE"
+    },
+    {
+      "id": "K129",
+      "name": "WHILE循环",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.4",
+      "sectionTitle": "批处理与流程控制语句",
+      "ticket": "T08",
+      "prerequisiteName": "IF…ELSE"
+    },
+    {
+      "id": "K130",
+      "name": "存储过程的概念与优点",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.5",
+      "sectionTitle": "存储过程",
+      "ticket": "T08",
+      "prerequisiteName": "批处理与GO"
+    },
+    {
+      "id": "K131",
+      "name": "创建与执行存储过程",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.5",
+      "sectionTitle": "存储过程",
+      "ticket": "T08",
+      "prerequisiteName": "存储过程的概念与优点"
+    },
+    {
+      "id": "K132",
+      "name": "参数与OUTPUT",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.5",
+      "sectionTitle": "存储过程",
+      "ticket": "T08",
+      "prerequisiteName": "创建与执行存储过程"
+    },
+    {
+      "id": "K133",
+      "name": "管理与删除存储过程",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.5",
+      "sectionTitle": "存储过程",
+      "ticket": "T08",
+      "prerequisiteName": "创建与执行存储过程"
+    },
+    {
+      "id": "K134",
+      "name": "触发器的概念",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.6",
+      "sectionTitle": "触发器",
+      "ticket": "T08",
+      "prerequisiteName": "存储过程的概念与优点"
+    },
+    {
+      "id": "K135",
+      "name": "DML触发器",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.6",
+      "sectionTitle": "触发器",
+      "ticket": "T08",
+      "prerequisiteName": "触发器的概念"
+    },
+    {
+      "id": "K136",
+      "name": "DDL触发器",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.6",
+      "sectionTitle": "触发器",
+      "ticket": "T08",
+      "prerequisiteName": "DML触发器"
+    },
+    {
+      "id": "K137",
+      "name": "inserted与deleted表",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.6",
+      "sectionTitle": "触发器",
+      "ticket": "T08",
+      "prerequisiteName": "DML触发器"
+    },
+    {
+      "id": "K138",
+      "name": "触发器综合练习",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.6",
+      "sectionTitle": "触发器",
+      "ticket": "T08",
+      "prerequisiteName": "inserted与deleted表"
+    },
+    {
+      "id": "K139",
+      "name": "事务的ACID特性",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.7",
+      "sectionTitle": "事务",
+      "ticket": "T09",
+      "prerequisiteName": "触发器的概念"
+    },
+    {
+      "id": "K140",
+      "name": "事务语句",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.7",
+      "sectionTitle": "事务",
+      "ticket": "T09",
+      "prerequisiteName": "事务的ACID特性"
+    },
+    {
+      "id": "K141",
+      "name": "并发问题",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.7",
+      "sectionTitle": "事务",
+      "ticket": "T09",
+      "prerequisiteName": "事务语句"
+    },
+    {
+      "id": "K142",
+      "name": "封锁协议",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.7",
+      "sectionTitle": "事务",
+      "ticket": "T09",
+      "prerequisiteName": "并发问题"
+    },
+    {
+      "id": "K143",
+      "name": "隔离级别",
+      "module": 6,
+      "moduleName": "SQL Server编程",
+      "section": "6.7",
+      "sectionTitle": "事务",
+      "ticket": "T09",
+      "prerequisiteName": "封锁协议"
+    },
+    {
+      "id": "K144",
+      "name": "四级安全模型",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.1",
+      "sectionTitle": "数据库的安全管理",
+      "ticket": "T10",
+      "prerequisiteName": "数据库系统的定义"
+    },
+    {
+      "id": "K145",
+      "name": "Windows身份验证",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.1",
+      "sectionTitle": "数据库的安全管理",
+      "ticket": "T10",
+      "prerequisiteName": "四级安全模型"
+    },
+    {
+      "id": "K146",
+      "name": "混合模式",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.1",
+      "sectionTitle": "数据库的安全管理",
+      "ticket": "T10",
+      "prerequisiteName": "Windows身份验证"
+    },
+    {
+      "id": "K147",
+      "name": "创建登录名",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.1",
+      "sectionTitle": "数据库的安全管理",
+      "ticket": "T10",
+      "prerequisiteName": "混合模式"
+    },
+    {
+      "id": "K148",
+      "name": "修改与删除登录名",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.1",
+      "sectionTitle": "数据库的安全管理",
+      "ticket": "T10",
+      "prerequisiteName": "创建登录名"
+    },
+    {
+      "id": "K149",
+      "name": "创建数据库用户",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.1",
+      "sectionTitle": "数据库的安全管理",
+      "ticket": "T10",
+      "prerequisiteName": "创建登录名"
+    },
+    {
+      "id": "K150",
+      "name": "GRANT授权",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.1",
+      "sectionTitle": "数据库的安全管理",
+      "ticket": "T10",
+      "prerequisiteName": "创建数据库用户"
+    },
+    {
+      "id": "K151",
+      "name": "REVOKE收回",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.1",
+      "sectionTitle": "数据库的安全管理",
+      "ticket": "T10",
+      "prerequisiteName": "GRANT授权"
+    },
+    {
+      "id": "K152",
+      "name": "DENY拒绝",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.1",
+      "sectionTitle": "数据库的安全管理",
+      "ticket": "T10",
+      "prerequisiteName": "REVOKE收回"
+    },
+    {
+      "id": "K153",
+      "name": "权限类型",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.1",
+      "sectionTitle": "数据库的安全管理",
+      "ticket": "T10",
+      "prerequisiteName": "GRANT授权"
+    },
+    {
+      "id": "K154",
+      "name": "固定角色",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.1",
+      "sectionTitle": "数据库的安全管理",
+      "ticket": "T10",
+      "prerequisiteName": "创建数据库用户"
+    },
+    {
+      "id": "K155",
+      "name": "自定义角色",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.1",
+      "sectionTitle": "数据库的安全管理",
+      "ticket": "T10",
+      "prerequisiteName": "固定角色"
+    },
+    {
+      "id": "K156",
+      "name": "sa账户与最小权限",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.1",
+      "sectionTitle": "数据库的安全管理",
+      "ticket": "T10",
+      "prerequisiteName": "固定角色"
+    },
+    {
+      "id": "K157",
+      "name": "主键约束",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.2",
+      "sectionTitle": "数据库的完整性实现",
+      "ticket": "T04",
+      "prerequisiteName": "实体完整性"
+    },
+    {
+      "id": "K158",
+      "name": "外键约束",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.2",
+      "sectionTitle": "数据库的完整性实现",
+      "ticket": "T04",
+      "prerequisiteName": "参照完整性"
+    },
+    {
+      "id": "K159",
+      "name": "唯一约束",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.2",
+      "sectionTitle": "数据库的完整性实现",
+      "ticket": "T04",
+      "prerequisiteName": "主键约束"
+    },
+    {
+      "id": "K160",
+      "name": "检查约束",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.2",
+      "sectionTitle": "数据库的完整性实现",
+      "ticket": "T04",
+      "prerequisiteName": "用户定义完整性"
+    },
+    {
+      "id": "K161",
+      "name": "默认约束",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.2",
+      "sectionTitle": "数据库的完整性实现",
+      "ticket": "T04",
+      "prerequisiteName": "检查约束"
+    },
+    {
+      "id": "K162",
+      "name": "非空约束",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.2",
+      "sectionTitle": "数据库的完整性实现",
+      "ticket": "T04",
+      "prerequisiteName": "唯一约束"
+    },
+    {
+      "id": "K163",
+      "name": "恢复模式",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.3",
+      "sectionTitle": "数据库的维护",
+      "ticket": "T10",
+      "prerequisiteName": "数据库"
+    },
+    {
+      "id": "K164",
+      "name": "备份类型",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.3",
+      "sectionTitle": "数据库的维护",
+      "ticket": "T10",
+      "prerequisiteName": "恢复模式"
+    },
+    {
+      "id": "K165",
+      "name": "备份设备",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.3",
+      "sectionTitle": "数据库的维护",
+      "ticket": "T10",
+      "prerequisiteName": "备份类型"
+    },
+    {
+      "id": "K166",
+      "name": "还原顺序与NORECOVERY",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.3",
+      "sectionTitle": "数据库的维护",
+      "ticket": "T10",
+      "prerequisiteName": "备份类型"
+    },
+    {
+      "id": "K167",
+      "name": "分离数据库",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.3",
+      "sectionTitle": "数据库的维护",
+      "ticket": "T10",
+      "prerequisiteName": "数据文件与日志文件"
+    },
+    {
+      "id": "K168",
+      "name": "附加数据库",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.3",
+      "sectionTitle": "数据库的维护",
+      "ticket": "T10",
+      "prerequisiteName": "分离数据库"
+    },
+    {
+      "id": "K169",
+      "name": "数据导出",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.3",
+      "sectionTitle": "数据库的维护",
+      "ticket": "T10",
+      "prerequisiteName": "附加数据库"
+    },
+    {
+      "id": "K170",
+      "name": "数据导入",
+      "module": 7,
+      "moduleName": "数据库保护技术",
+      "section": "7.3",
+      "sectionTitle": "数据库的维护",
+      "ticket": "T10",
+      "prerequisiteName": "数据导出"
+    },
+    {
+      "id": "K171",
+      "name": "E-R图设计步骤",
+      "module": 8,
+      "moduleName": "实验",
+      "section": "8.1",
+      "sectionTitle": "实验一 画E-R图并转换成关系模型",
+      "ticket": "T01",
+      "prerequisiteName": "E-R图"
+    },
+    {
+      "id": "K172",
+      "name": "建库建表完整流程",
+      "module": 8,
+      "moduleName": "实验",
+      "section": "8.2",
+      "sectionTitle": "实验二 创建和管理数据库与表",
+      "ticket": "T04",
+      "prerequisiteName": "CREATE DATABASE"
+    },
+    {
+      "id": "K173",
+      "name": "数据增删改综合练习",
+      "module": 8,
+      "moduleName": "实验",
+      "section": "8.3",
+      "sectionTitle": "实验三 表的数据操作",
+      "ticket": "T05",
+      "prerequisiteName": "DELETE语句"
+    },
+    {
+      "id": "K174",
+      "name": "单表查询综合练习",
+      "module": 8,
+      "moduleName": "实验",
+      "section": "8.4",
+      "sectionTitle": "实验四 简单查询",
+      "ticket": "T05",
+      "prerequisiteName": "HAVING筛选"
+    },
+    {
+      "id": "K175",
+      "name": "多表与子查询综合练习",
+      "module": 8,
+      "moduleName": "实验",
+      "section": "8.5",
+      "sectionTitle": "实验五 高级查询",
+      "ticket": "T06",
+      "prerequisiteName": "EXISTS子查询"
+    }
+  ]
+}

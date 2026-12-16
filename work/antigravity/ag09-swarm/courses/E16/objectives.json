@@ -1,0 +1,48 @@
+{
+  "episodeId": "E16",
+  "summary": "在规范化七表的独立机房练习库中，学生独立编写涵盖投影去重、条件筛选、模糊与空值判别、排序取前项及分组聚集的单表查询，用原始订单明细复核分组结果，准确区分 WHERE 与 HAVING 的执行阶段差异，并明确界定仅查订单单表为何无法列全全部签约合作社。",
+  "objectives": [
+    {
+      "id": "OBJ_E16_01",
+      "title": "精准编写单表筛选、去重与排序查询",
+      "description": "能在商品表与订单表上独立使用 SELECT、DISTINCT、WHERE、BETWEEN、IN、LIKE、IS NULL、ORDER BY 与 TOP（注明与 SQLite LIMIT 的方言差异），完成 10 月已支付订单核对、异常订单定位及待补产地商品排查。",
+      "measurableAction": "在练习库运行单表筛选脚本并核对精确行数：10 月已支付订单 4 笔（300 元）、10 月非已支付异常订单 3 笔、含“橙”商品 4 款、产地为空商品 2 款（P5/P6）、TOP 3 均按价格降序与编号升序稳定输出。",
+      "knowledgeIds": ["K174"],
+      "bloomLevel": "应用",
+      "verificationMethod": "沙盒实算核对返回行数与排序顺序 + 机房 SSMS 独立执行脚本截图留痕",
+      "acceptanceEvidence": [
+        { "evidenceType": "db_query_result", "description": "6 组单表筛选与排序查询的实际结果集及精确行数记录" },
+        { "evidenceType": "business_explanation", "description": "对跨月边界（排除 9 月 O1608）与 BETWEEN 闭区间端点的口头或书面说明" }
+      ],
+      "ideologicalFocus": "核对账目前先查清时间边界与异常订单，不让漏掉的一条条件把上月旧账或取消单混进助农月报。"
+    },
+    {
+      "id": "OBJ_E16_02",
+      "title": "识破 NULL 与聚集函数三类高频反例",
+      "description": "能通过实操对比识破 WHERE col = NULL 恒不命中、LIKE '%橙%' 与 '%冰糖橙%' 匹配范围漂移、以及 COUNT(*) 与 COUNT(col) 对 NULL 计数的差异，并给出正确改写与恢复核查方法。",
+      "measurableAction": "分别运行反例与修正 SQL：证明 Origin = NULL 返回 0 行而 Origin IS NULL 返回 2 行；证明 Product 表 COUNT(*)=6 而 COUNT(Origin)=4、Orders 表 COUNT(*)=8 而 COUNT(DispatchNote)=6。",
+      "knowledgeIds": ["K174"],
+      "bloomLevel": "分析",
+      "verificationMethod": "正反例成对查询输出对照表与错因诊断记录",
+      "acceptanceEvidence": [
+        { "evidenceType": "db_query_result", "description": "NULL 判别与 COUNT(*)/COUNT(col) 差值实算对比结果" },
+        { "evidenceType": "business_explanation", "description": "解释为何用 COUNT(Origin) 统计商品总数会漏计未补产地的 2 款新品" }
+      ],
+      "ideologicalFocus": "数据缺失（NULL）不等于零也不等于空字符串；如实暴露缺失项而非用错算总数掩盖问题。"
+    },
+    {
+      "id": "OBJ_E16_03",
+      "title": "区分 WHERE 与 HAVING 并界定单表统计边界",
+      "description": "能独立编写 GROUP BY 分组汇总查询，分别改变 WHERE 与 HAVING 条件对比“单笔订单金额 >= 100”与“整月合计 >= 100”的结果差异，并结合三家签约合作社名单说明为何单查订单表不能替代全量签约社月报。",
+      "measurableAction": "输出已支付明细 4 笔追核分组结果（COOP_A=100、COOP_B=200）；对比 WHERE OrderAmount>=100（仅 COOP_B=120）与 HAVING SUM(OrderAmount)>=100（COOP_A=100、COOP_B=200）；在汇报单显式标明统计范围仅覆盖已成交 2 社、缺失 COOP_C 待下课多表联查核实。",
+      "knowledgeIds": ["K174"],
+      "bloomLevel": "综合",
+      "verificationMethod": "分组对照实算 + 明细回溯核对 + 月报统计范围声明审核",
+      "acceptanceEvidence": [
+        { "evidenceType": "db_query_result", "description": "GROUP BY、WHERE 与 HAVING 三组对照查询结果与行数" },
+        { "evidenceType": "risk_and_handover", "description": "月报发送前核对回信，写明统计口径仅含已成交社并单列未出现签约社 COOP_C 待 E17 核查" }
+      ],
+      "ideologicalFocus": "数字逐笔对得上不等于口径完整；在点击发送前多核对一遍签约全集，不让报表漂亮的外表遮住零成交合作社。"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "episodeId": "E12",
+  "events": [
+    {
+      "eventId": "EVT_E12_ONE_YUAN_INCIDENT",
+      "title": "测试商城“全场一元”漏写 WHERE 事故与独立副本复原",
+      "storyline": "bond",
+      "firstAppearsIn": "E12",
+      "prerequisiteEvents": [],
+      "triggerCondition": "陈一航修改测试商城 P1 试卖价时漏写 WHERE 条件，或学生在课堂预测/演示中对比无 WHERE 误改截图。",
+      "involvedRoles": [
+        "chen",
+        "tang",
+        "xu",
+        "lu"
+      ],
+      "businessImpact": "三款测试商品价格由 (2,3,4) 全部被改写为 (1,1,1)（影响 3 行）；若未保留现场直接覆写或在生产库发生，将导致大面积资损且难以追溯原价。",
+      "knowledgeIds": [
+        "K079",
+        "K173"
+      ],
+      "followUpEpisodes": [
+        "E13",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "E12 核验完成：已留存测试商城一元购反例并完成先查后改，P1 定向调至 1 元，P2=3 元、P3=4 元未受波及。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "教师跳过 E09–E11 直接进入本课时，由系统注入三款商品价格起点 [2,3,4] 与测试商城截图样本。",
+        "injectedContext": "试运行商城已有 P1 黔阳冰糖橙(2元)、P2 湘西猕猴桃(3元)、P3 炎陵黄桃(4元)三款试卖品，本课专攻安全增删改操作与止损复盘。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E11 老周宽表改八遍电话的争执",
+          "不提及 E10 互换脚本盲测细节"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E12_HANDBOOK_PRICE_CHECKLIST",
+      "title": "值班手册补录《改价与删改前先查四步检查项》",
+      "storyline": "growth",
+      "firstAppearsIn": "E12",
+      "prerequisiteEvents": [
+        "EVT_E12_ONE_YUAN_INCIDENT"
+      ],
+      "triggerCondition": "完成 INSERT/UPDATE/DELETE 全套独立副本实操并通过许岚回信验收后，将教训写入值班手册。",
+      "involvedRoles": [
+        "tang",
+        "chen",
+        "lu",
+        "xu"
+      ],
+      "businessImpact": "将个人一次误操作转化为团队标准化防呆清单（先备份/开事务 → 先 SELECT 核对行数 → 核对 WHERE 主键 → 改后全表回查），直接服务后续上线演练与 E24 接班。",
+      "knowledgeIds": [
+        "K078",
+        "K079",
+        "K080",
+        "K173"
+      ],
+      "followUpEpisodes": [
+        "E13",
+        "E23",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "已向值班手册新增《增删改前四步核查单》，要求所有写操作先用同条件 SELECT 验证行数。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若未经历前课值班手册补写，说明本手册为研发一组日常运维规范，本课新增“数据修改防呆页”。",
+        "injectedContext": "陆工值班手册用于沉淀团队操作规范，所有实习生在实操踩坑或排雷后共同补充。",
+        "suppressJokesOrCallbacks": [
+          "不提前提及 E05 抽屉改期休假单细节"
+        ]
+      }
+    }
+  ]
+}

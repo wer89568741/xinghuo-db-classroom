@@ -1,0 +1,208 @@
+{
+  "episodeId": "E20",
+  "totalMinutes": 90,
+  "bufferMinutes": 5,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节 · 双账单谜案导入、T-SQL 基础与数据类型选型（45 分钟）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E20_01",
+          "title": "灯下两张试算单：差一分与变零",
+          "startMin": 0,
+          "endMin": 6,
+          "durationMinutes": 6,
+          "teachingStep": "opening",
+          "owner": "教师主持 + 两页开场",
+          "classroomAction": "展示两页开场：陆沉把两张对不上账的试算单叠在灯下——10 元优惠分三份合计只剩 9.99 元；陈一航又指着另一张单叫出来：60 元占 100 元的实付比例居然直接算成 0！",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "同样是账对不上，一个是少了一分钱，一个是比例直接归零，这两个问题是一回事吗？"
+          ],
+          "fallbackNote": "跳过 E19 时直接展示两张预置试算单，30 秒入题。"
+        },
+        {
+          "id": "SEG_E20_02",
+          "title": "执行前定格预测：三道直觉陷阱题",
+          "startMin": 6,
+          "endMin": 14,
+          "durationMinutes": 8,
+          "teachingStep": "prediction",
+          "owner": "教师按 F8 定格 + 全班填预测单",
+          "classroomAction": "在写代码前请学生在实验单写下三项预测：① 在 SQL Server 里 `60 / 100` 和 `1 / 3` 等于几；② 10 元平分三份、每份保留两位小数再求和，总和还是 10.00 吗；③ `100.00 - NULL` 和 `N'桥头社-' + NULL` 会输出什么？",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果程序没报任何错误、返回了数字 0 或 9.99，为什么这种静默偏差比直接报错更危险？"
+          ],
+          "fallbackNote": "若全班迅速答对整数除法与 9.99 舍入，立即切入主动识破分支，要求学生写出中间值对比式与业务备选方案。"
+        },
+        {
+          "id": "SEG_E20_03",
+          "title": "T-SQL 基础、标识符、常量与精确数据类型",
+          "startMin": 14,
+          "endMin": 30,
+          "durationMinutes": 16,
+          "teachingStep": "operation",
+          "owner": "教师精讲 + 代码对照",
+          "classroomAction": "结合结算表字段讲解 T-SQL 与标准 SQL 区别（K109）、标识符命名规则（K110）、常量及 `N'...'` Unicode 前缀（K112），重点深剖数据类型（K111）：`INT` 截断、`FLOAT` 二进制浮点误差（0.1+0.2）、`DECIMAL(10,2)` 精确货币、`VARCHAR` vs `NVARCHAR` 中文截断与 `DATETIME2(3)`。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "为什么存商品单价不能图省事用 FLOAT，存中文合作社名最好用 NVARCHAR 配 N 前缀？"
+          ],
+          "fallbackNote": "断网时直接读取本地 lab/01 脚本与互动卡片流讲解。"
+        },
+        {
+          "id": "SEG_E20_04",
+          "title": "局部变量、SET/SELECT 差异与全局变量",
+          "startMin": 30,
+          "endMin": 45,
+          "durationMinutes": 15,
+          "teachingStep": "counterexample",
+          "owner": "教师演示反例 + 学生辨析",
+          "classroomAction": "讲解 `DECLARE` 默认初值 `NULL`（K113），重点对照 `SET` 与 `SELECT` 在查出 0 行（保留旧值引发串单！）与多行（静默覆盖 vs 报 512）时的差异；结合 `@@ROWCOUNT`、`@@ERROR`、`@@VERSION` 说明只读全局变量（K114）为何必须紧跟目标语句立刻捕获。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "上一笔订单把 @amt 赋成 200，这一笔订单号查不到记录，用 SELECT @amt = Amount 赋值后 @amt 会变成多少？"
+          ],
+          "fallbackNote": "时间偏紧时，全局变量完整清单留学生查阅 handbook.md，课堂聚焦 @@ROWCOUNT。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节 · 运算符优先级、双谜案实算对照与尾差请示（45 分钟）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E20_05",
+          "title": "运算符、优先级与 NULL 传染防雷",
+          "startMin": 45,
+          "endMin": 57,
+          "durationMinutes": 12,
+          "teachingStep": "operation",
+          "owner": "教师精讲 + 现场纠错",
+          "classroomAction": "串联算术/比较/逻辑运算符（K115–K116）、运算符优先级（K117）与表达式求值（K118）：拆解 `AND` 优先于 `OR` 漏筛订单的反例，现场加括号修正；演示 `NULL` 参与算术减法与 `+` 拼接导致整项变 `NULL`，用 `COALESCE`/`ISNULL` 修复。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "为什么 `WHERE Status = N'已支付' OR Status = N'已完成' AND Amount >= 100` 会把 20 元的已支付订单也放进来？"
+          ],
+          "fallbackNote": "用离线互动卡片流逐卡展开表达式求值顺序。"
+        },
+        {
+          "id": "SEG_E20_06",
+          "title": "双谜案独立复算：截断归零 vs 9.99 尾差",
+          "startMin": 57,
+          "endMin": 72,
+          "durationMinutes": 15,
+          "teachingStep": "observation",
+          "owner": "学生独立推演与记录",
+          "classroomAction": "学生按实验单完成两组对照试算：① `60 / 100 = 0` vs `CAST(60 AS DECIMAL(10,4)) / 100 = 0.6000`；② 10.00 元三等分逐行两位小数 `3.33 + 3.33 + 3.33 = 9.99`（差 0.01）vs 先求总和再补齐尾差（首项 3.34 或末项 3.34）。分栏标出静态核对/教学模拟与机房 SSMS 待验项。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "修好了 60/100=0 之后，10 元平分三份差 0.01 元的问题能靠换一种数据类型彻底消灭吗？为什么？"
+          ],
+          "fallbackNote": "若机房未连 SQL Server，使用本地互动器 + 手工/沙盒复算表完成并如实标“尚待机房验证”。"
+        },
+        {
+          "id": "SEG_E20_07",
+          "title": "根因区分：技术缺陷与业务口径划界",
+          "startMin": 72,
+          "endMin": 79,
+          "durationMinutes": 7,
+          "teachingStep": "root_cause",
+          "owner": "陆沉引导 + 师生提炼",
+          "classroomAction": "归纳两类误差的本质区别：整数除法截断、FLOAT 误差、NULL 传染、无括号优先级是**纯技术缺陷**，研发立刻修；10 元分三份差 0.01 元的归属（首项/末项/平台承担）是**业务财务口径**，必须书面请示业务方，绝不静默吞掉一分钱。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "如果你悄悄把 0.01 元从第一家合作社扣掉而不写进说明，月底三家合作社对账时会发生什么？"
+          ],
+          "fallbackNote": "对照 handbook.md 速查表完成四项技术护栏与一项业务红线勾画。"
+        },
+        {
+          "id": "SEG_E20_08",
+          "title": "起草尾差确认请示与衔接 E21 钩子",
+          "startMin": 79,
+          "endMin": 85,
+          "durationMinutes": 6,
+          "teachingStep": "business_explanation",
+          "owner": "学生填报回信模板 + 剧情收尾",
+          "classroomAction": "学生完善给许岚的《0.01 元尾差归属确认请示函》，写清两组中间值、技术修复口径与三种尾差备选方案。收尾弹出许岚回复：“尾差口径我找业务方定。退款那边需求只改一点点——整单退、部分退、刚好退完，下回都试一下”（自然衔接 E21）。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "为什么向岚姐请示时不能只问“差一分怎么办”，而要附上中间值表和两到三个具体备选方案？"
+          ],
+          "fallbackNote": "离线使用本地学生模板完成请示草稿提交。"
+        },
+        {
+          "id": "SEG_E20_09",
+          "title": "弹性缓冲、机房核对与答疑收口",
+          "startMin": 85,
+          "endMin": 90,
+          "durationMinutes": 5,
+          "teachingStep": "buffer",
+          "owner": "教师巡场 + 学生自查交付",
+          "classroomAction": "处理机房实操卡点（`DECIMAL(p,s)` 精度与小数位数含义、`SELECT` 忘写别名、`@@ROWCOUNT` 中间插了 `PRINT` 被重置为 0），核对学生记录单是否如实标注验证口径。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "如果在 UPDATE 和读取 @@ROWCOUNT 之间多写了一行 PRINT，@@ROWCOUNT 还会是原来的更新行数吗？"
+          ],
+          "fallbackNote": "若前面环节超时，压缩此缓冲至 1 分钟保障主线与请示模板收尾。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "第一节结束时落后超过 8 分钟，或机房环境准备占用超过 10 分钟。",
+    "cuttableSegments": [
+      "SEG_E20_04 全局变量仅精讲 @@ROWCOUNT，其余列表转手册自查（省 5 分钟）",
+      "SEG_E20_03 日期类型与 VARCHAR 细节精简为 1 张对比表口述（省 4 分钟）",
+      "SEG_E20_09 弹性缓冲压缩至 1 分钟（省 4 分钟）"
+    ],
+    "minimumCorePath": "保底完成：整数除法截断（60/100=0 vs DECIMAL）、10 元三等分 9.99 尾差拆因、FLOAT vs DECIMAL、SET/SELECT 0 行差异、NULL 传染与 AND/OR 优先级，以及给许岚的尾差确认请示要点。",
+    "timeSavedMinutes": 13
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "在线 AI 角色临场点评",
+      "阿里云百炼云端临场语音合成"
+    ],
+    "localSubstitutes": [
+      "本地预览器 seven_step_card_flow 七步试算交互卡片流",
+      "dialogue.json 预写离线提示与三级提示阶梯字幕",
+      "lab/01–04 静态核对脚本与本地单机 SSMS/离线算术复核"
+    ],
+    "continuitySteps": "断网状态下自动保持纯字幕与本地互动卡片流，教师按 F7 静音或按 F8 定格讨论，完整走完 90 分钟双谜案排查与业务请示闭环。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E20_02",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "先别急着运行！请把三道预测写到记录单：60/100 在 T-SQL 里等于几？10 元分三份保留两位相加等于 10 吗？100 - NULL 是 100 还是 NULL？"
+    },
+    {
+      "segmentId": "SEG_E20_04",
+      "allowedActions": [
+        "quiet_F7",
+        "ask_class",
+        "step_back"
+      ],
+      "promptForClass": "看这句 SELECT @amt = Amount FROM Orders WHERE OrderID = '不存在'：如果上一轮 @amt 还是 200，跑完这一句 @amt 变成多少？会造成什么后果？"
+    },
+    {
+      "segmentId": "SEG_E20_06",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "reset_lab",
+        "trigger_ai"
+      ],
+      "promptForClass": "现在两张账单都查清了：请分清哪一个该由我们研发立刻改代码，哪一个必须写清楚备选方案交岚姐找业务方拍板？"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E07",
+  "lessonNo": 7,
+  "week": 4,
+  "title": "关系演算、安全性与等价性",
+  "storyTitle": "你确定这两种写法一样吗",
+  "subtitle": "咖啡赌约与取消单反例：元组/域关系演算、安全值域限定与等价性证伪",
+  "tickets": [
+    "T02"
+  ],
+  "stageId": "stage2",
+  "act": 1,
+  "room": "教室",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K036",
+    "K037",
+    "K038",
+    "K039"
+  ],
+  "reviewKnowledgePoints": [
+    "K027",
+    "K031"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E06"
+    ],
+    "knowledge": [
+      "K027",
+      "K031",
+      "K034"
+    ],
+    "skipEntryNotice": "教师跳过 E06 直接进入本课时，系统自动注入两条在基础样本上结果碰巧一致的回访筛选规则（规则甲：从未下单；规则乙：没有已支付成交）及合成测试社样例卡，无需依赖 E06 现场回忆。"
+  },
+  "roles": [
+    "su",
+    "chen",
+    "tang",
+    "lu",
+    "zhou"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "赌约思辨与反例证伪型",
+  "storyTier": "日常剧情",
+  "environment": {
+    "primaryEngine": "classroom_workshop",
+    "databaseName": "教学关系演算推演样本（Cooperative / OrderRecord_Sample，离线沙盒核对）",
+    "schemaStage": "stage2",
+    "verificationLabels": [
+      "沙盒实算",
+      "教学模拟"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "县助农办需要回访尚无成交记录的签约合作社。测试组收到两份筛选口径——规则甲“从未下过单”与规则乙“没有已支付成交”，在当前只有已支付与无单社的极简样本上碰巧给出了同一张名单。苏瑾让两位新人用关系演算写清范围，并找一条能分出输赢的合成测试记录。",
+    "injectedArtifacts": [
+      "基础样本关系表 Dataset A（含已支付社与无单合成测试社，两规则结果碰巧一致）",
+      "扩展反例样本集 Dataset B（新增仅含一笔已取消订单的合成测试社 COOP_TEST_CANCEL）",
+      "元组/域关系演算与安全性对照推演卡"
+    ],
+    "defaultPriorState": {
+      "baselineDatasetCoops": 3,
+      "counterexampleInjected": false,
+      "coffeeBetRecorded": false,
+      "coopCRealStatusKnown": false
+    }
+  },
+  "studentPackageWhitelist": [
+    "./student-handbook.md",
+    "./student/E07-独立任务单.md",
+    "./student/E07-反例归档与汇报模板.md",
+    "./lab/01-samples-e07.json"
+  ],
+  "teacherOnlyFiles": [
+    "./handbook.md",
+    "./teacher-runbook.md",
+    "./teacher-guide.md",
+    "./teaching-plan.md",
+    "./lab/03-equivalence-and-safety-counterexamples.md",
+    "./lab/02-eval-calculus-e07.mjs"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "episodeId": "E15",
+  "summary": "围绕运营部门与县助农办两份不同分母口径的 2026-10 销售统计需求，学生能够在独立练习库中综合运用单表查询与分组统计（K081–K088）、多表连接与自连接（K089–K092）、四类子查询与并运算（K093–K097）及 SQL Server 专属行限制与建表快照语法（K098–K099），精准识别 NULL 三值逻辑、WHERE/HAVING 顺序与左连接退化陷阱，并给出可核验的双口径统计说明。",
+  "objectives": [
+    {
+      "id": "OBJ_E15_01",
+      "title": "规范编写单表查询、计算列、排序去重并规避 NULL 三值逻辑陷阱",
+      "description": "使用 SELECT、列别名与计算列（Quantity*UnitPrice）、WHERE 筛选、DISTINCT 去重与 ORDER BY 排序核查 2026-10 订单状态，并通过 Orders.Remark 为 NULL 的样本验证 IS NULL 与 = NULL 的截然不同结果。",
+      "measurableAction": "在练习库运行订单明细查询并对比 WHERE Remark = NULL（0行）与 WHERE Remark IS NULL（1行 O1502）的返回行数。",
+      "knowledgeIds": [
+        "K081",
+        "K082",
+        "K083",
+        "K084",
+        "K085"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "对照沙盒回查结果验证 O1501(100元)、O1502(120+80=200元)、O1503(已取消60元) 及 Remark 判空行数。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "订单明细计算列、去重状态清单及 IS NULL vs = NULL 对照回查结果"
+        }
+      ],
+      "ideologicalFocus": "养成先核查数据空值与状态边界的严谨习惯，绝不凭直觉猜测筛选结果。"
+    },
+    {
+      "id": "OBJ_E15_02",
+      "title": "区分聚合函数、GROUP BY 与 WHERE/HAVING 执行顺序",
+      "description": "运用 COUNT(*)、COUNT(col)、SUM、AVG 等聚合函数配合 GROUP BY 按合作社汇总成交额，并通过对比“WHERE 行级过滤 >=100”与“HAVING 组级过滤 >=150”阐明执行时机差异及对 COOP_B 金额（120元 vs 200元）的影响。",
+      "measurableAction": "写出并执行两组对比查询，记录 COUNT(*)=3 与 COUNT(Remark)=2 的差异及 WHERE 与 HAVING 各自留下的合作社总额。",
+      "knowledgeIds": [
+        "K086",
+        "K087",
+        "K088"
+      ],
+      "bloomLevel": "分析",
+      "verificationMethod": "核对 O1502 两行明细（120元与80元）在 WHERE 筛行后丢失 80 元、在 HAVING 筛组后完整保留 200 元的证据。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "WHERE 与 HAVING 过滤结果差异对照记录及聚合函数忽略 NULL 证明"
+        }
+      ],
+      "ideologicalFocus": "理解统计规则顺序决定账目真伪，杜绝因条件放错层级导致助农营收少算。"
+    },
+    {
+      "id": "OBJ_E15_03",
+      "title": "综合运用内连接、左右外连接与自连接追踪全部签约合作社",
+      "description": "对比 INNER JOIN（仅留 2 家已成交社，均额 150 元）、LEFT JOIN 错放 WHERE 退化反例（仍仅 2 行）与正确 LEFT/RIGHT JOIN + COALESCE 补零（留全 3 家社 100/200/0，均额 100 元），并用 Product 自连接完成同分类商品价差两两比对。",
+      "measurableAction": "独立运行四类连接脚本，输出 2 行与 3 行对照结果并写出自连接同分类高价商品对（共 6 对）。",
+      "knowledgeIds": [
+        "K089",
+        "K090",
+        "K091",
+        "K092"
+      ],
+      "bloomLevel": "综合",
+      "verificationMethod": "复算内连接均值 150.00 元与左/右外连接全社均值 100.00 元，并核对自连接返回的 6 对商品组合。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "INNER/LEFT/RIGHT/SELF JOIN 四组查询结果与外连接防退化对照证据"
+        },
+        {
+          "evidenceType": "business_explanation",
+          "description": "运营（分母=2，150元）与县里（分母=3，100元）两套口径分母来源说明书"
+        }
+      ],
+      "ideologicalFocus": "用外连接守住被平均值遮蔽的零成交助农合作社，不让任何一家签约社在帮扶报表中隐身。"
+    },
+    {
+      "id": "OBJ_E15_04",
+      "title": "掌握四类子查询、UNION 合并清单与 SQL Server 专属 TOP / SELECT INTO 语法",
+      "description": "使用 IN/NOT IN（揭示 NULL 污染陷阱）、EXISTS/NOT EXISTS 安全定位零成交社 COOP_C、比较运算符标量子查询筛选超均额订单 O1502、相关子查询逐社核对总额、UNION 合并有成交与待回访全名单，并静态核对 SQL Server 专属 TOP (n) 与 SELECT INTO 月报快照写法。",
+      "measurableAction": "在沙盒实算子查询与 UNION 结果，并完成 SQL Server 专属 TOP (2) 与 SELECT INTO 的静态语法核对及机房验证清单标注。",
+      "knowledgeIds": [
+        "K093",
+        "K094",
+        "K095",
+        "K096",
+        "K097",
+        "K098",
+        "K099"
+      ],
+      "bloomLevel": "综合",
+      "verificationMethod": "验证 NOT EXISTS 返回 {COOP_C}、标量子查询返回 O1502(200>150)、UNION 返回完整 3 社标注清单，以及 T-SQL 方言静态审查通过。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "四类子查询与 UNION 集合合并的沙盒实算结果集"
+        },
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "标注“沙盒实算”与“SQL Server TOP / SELECT INTO 尚待机房验证”的双口径汇报回信"
+        }
+      ],
+      "ideologicalFocus": "严格区分沙盒仿真与生产方言实测边界，坚持只签收已核验过的技术结论。"
+    }
+  ]
+}

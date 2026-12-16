@@ -1,0 +1,901 @@
+{
+  "schemaVersion": "2.0.0",
+  "docId": "AG10-STORY-EPISODE-DRAMA-MATRIX",
+  "updatedAt": "2026-12-15",
+  "owner": "story-audio",
+  "totalEpisodes": 24,
+  "guardrails": {
+    "neverForceMistake": true,
+    "e24LuOnlyEndPhoneCall": true,
+    "noLowAgeOrExcessiveMeme": true,
+    "noTextbookLectureMonologue": true,
+    "maxIntroSeconds": 90
+  },
+  "episodes": [
+    {
+      "episodeId": "E01",
+      "lessonNo": 1,
+      "title": "差一分钟",
+      "courseTitle": "入职与工具准备",
+      "act": "第一幕 · 今天，你是谁？",
+      "tickets": [
+        "T01"
+      ],
+      "knowledgeIds": [
+        "K001",
+        "K002"
+      ],
+      "format": "理论",
+      "recommendedRoom": "教室",
+      "productionTier": "重点剧情",
+      "introBudgetSec": 85,
+      "rhythmType": "RHY_ONBOARDING",
+      "coreConflict": "合作社手写纸条称 9 月 8 日“陈老师”买 5 箱冰糖橙，仓库出库登记写同日 3 箱且“本车已发完”，两张单都没有共同订单号。",
+      "workplacePressure": "老周催着周五给合作社看第一版；许岚要求下班前带着三个还没弄明白的问题来汇报。",
+      "chenTangDynamic": "陈一航热情指路却指去了停车场，两人一起外拉写着“推”的玻璃门，随即约定“别写进周报”；面对纸单陈一航张口想按 5-3 补发两箱，唐悦冷静按住他追问“这两张单是同一单吗”。",
+      "departmentFriction": "合作社口头纸条、仓库实物登记、产品周五催演示三方信息割裂。",
+      "officeHumor": "“我刚从那边过来，那是停车场。”＋“推”字玻璃门保密约定＋值班手册最后一页只有“打我电话”。",
+      "milestoneAchievement": "完成研发一组工位入驻，学会在动手前先识别缺失的业务标识与环境准备。",
+      "earlyDetectionPath": "若学生在陈一航开口前就指出“缺少共同订单号、不能直接 5-3 补发”，陆工当场肯定“眼光比当年第一天的我还稳”，直接进入下一通核实电话的问题清单设计，不强迫学生踩坑。",
+      "dualPerspectiveNote": "选 chen 坐 A 桌、收 tang 首条保密私信；选 tang 坐 B 桌、收 chen 首条保密私信；指错路与差点 5-3 补发始终归属 chen。",
+      "antiSpoilerLocks": [
+        "严禁提前宣布“已经查明是两位陈老师”（须留到 E02 尾声回电揭晓）",
+        "严禁提前提及第三家合作社 C 社或陆工休假"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E02",
+      "lessonNo": 2,
+      "title": "到底听谁的 Excel",
+      "courseTitle": "数据管理与数据库系统",
+      "act": "第一幕 · 今天，你是谁？",
+      "tickets": [
+        "T01"
+      ],
+      "knowledgeIds": [
+        "K003",
+        "K004",
+        "K005",
+        "K006",
+        "K007",
+        "K008",
+        "K009"
+      ],
+      "format": "理论",
+      "recommendedRoom": "教室",
+      "productionTier": "日常剧情",
+      "introBudgetSec": 65,
+      "rhythmType": "RHY_VERSION_TRACE",
+      "coreConflict": "老周转发三份都叫“最终版”的 Excel 进销存台账：合作社改了收货地址，仓库改了发货数量，后保存直接覆盖了前保存。",
+      "workplacePressure": "下班前 45 分钟，三方微信群都在问“到底以哪份为准”，人工比对随时可能发错货。",
+      "chenTangDynamic": "陈一航试图肉眼逐行比对两份表格，唐悦直接把修改时间线拉出来指出“后保存把先改的地址吃掉了”，两人一起梳理为什么单靠文件管理撑不住多人协作。",
+      "departmentFriction": "产品经理老周习惯微信互传 Excel，合作社与仓库各自改本地副本引发版本冲突。",
+      "officeHumor": "文件夹里躺着“最终版”“最终版2”“绝对不改版”，陆工淡淡补一句“这名字我十年前也起过”。",
+      "milestoneAchievement": "用多人改表冲突讲清 DBMS 的存在价值；尾声客户回电证实当天确实有两位陈老师。",
+      "earlyDetectionPath": "若学生一上来就指出“并发写同一文件必然发生覆盖丢失，需要统一数据库管理”，直接请学生定位具体被覆盖的字段并抽象 DBMS 核心能力。",
+      "dualPerspectiveNote": "主角在工位电脑打开三份冲突附件，邻座发来时间线标注协助比对。",
+      "antiSpoilerLocks": [
+        "仅在 E02 尾声客户回电时揭晓“两位陈老师”",
+        "严禁提前剧透 C 社名单缺口"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E03",
+      "lessonNo": 3,
+      "title": "两位陈老师，五箱橙子",
+      "courseTitle": "数据模型、实体与联系",
+      "act": "第一幕 · 今天，你是谁？",
+      "tickets": [
+        "T01"
+      ],
+      "knowledgeIds": [
+        "K010",
+        "K011",
+        "K012",
+        "K013",
+        "K014",
+        "K015",
+        "K016",
+        "K017",
+        "K018",
+        "K019",
+        "K020",
+        "K021",
+        "K022",
+        "K023",
+        "K024"
+      ],
+      "format": "理论",
+      "recommendedRoom": "教室",
+      "productionTier": "普通剧情",
+      "introBudgetSec": 70,
+      "rhythmType": "RHY_DETECTIVE",
+      "coreConflict": "同日有两位“陈老师”各买冰糖橙（3 箱与 2 箱），且次日商品涨价；若不拆分顾客、商品、订单与订单明细，既分不清人又会篡改历史成交价。",
+      "workplacePressure": "老周催着定下第一版业务对象清单，仓库提醒“分车发货事实以出库单为准”。",
+      "chenTangDynamic": "陈一航庆幸自己差点补发错货，主动承担整理单据；唐悦精准追问“今天橙子涨价，昨天的订单总不能跟着涨吧”，引出数量与成交价归属“订单明细”。",
+      "departmentFriction": "仓库老赵强调数据库只能记订单与明细，实际装车批次仍须找仓库核实。",
+      "officeHumor": "陈一航小声念叨“幸亏昨天没顺手补两箱，不然我实习工资第一周就交代在这儿了”。",
+      "milestoneAchievement": "清晰圈定合作社、商品、顾客、订单、订单明细五大核心实体与联系属性。",
+      "earlyDetectionPath": "若学生直接说出“成交单价与购买数量应放在订单与商品的多对多联系（订单明细）上”，陆工直接请学生用涨价反例验证其正确性。",
+      "dualPerspectiveNote": "两位新人分工梳理实体清单，差点补发两箱的旧账归属 chen。",
+      "antiSpoilerLocks": [
+        "严禁提前剧透后续七表中的结算日志细节",
+        "严禁提前剧透 C 社真相"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E04",
+      "lessonNo": 4,
+      "title": "你画的是组织架构图吗",
+      "courseTitle": "实验一 · E-R 图转关系模型",
+      "act": "第一幕 · 今天，你是谁？",
+      "tickets": [
+        "T01"
+      ],
+      "knowledgeIds": [
+        "K171"
+      ],
+      "format": "实验",
+      "recommendedRoom": "机房",
+      "productionTier": "日常剧情",
+      "introBudgetSec": 60,
+      "rhythmType": "RHY_BLUEPRINT_PEER",
+      "coreConflict": "把“合作社→商品→订单”画成简单树形层级后，遇上一张订单同时装“黔阳冰糖橙 + 麻阳蜜桔”的混合订单当场破防。",
+      "workplacePressure": "机房实验课限时交付可落地的关系模式与主外键清单，供同桌交叉读图验漏。",
+      "chenTangDynamic": "陈一航先手快画出一张层层嵌套的草图，唐悦笑着吐槽“你画的是组织架构图吗”，拿混合订单一针见血点破，两人并肩重绘 E-R 图并互审主外键。",
+      "departmentFriction": "业务希望一单买多品（凑包邮），倒逼研发放弃简单一对多偷懒方案。",
+      "officeHumor": "唐悦指着草图调侃“这不像订单模型，倒像咱们公司汇报线”。",
+      "milestoneAchievement": "独立完成 E-R 图转关系模式并标清主外键，首次完成同桌交叉读图评审。",
+      "earlyDetectionPath": "若学生一开始就主动拆出独立的订单明细联系并标出复合主键/外键，苏瑾点头认可并追加检验“能否支持同一订单含两家合作社商品”。",
+      "dualPerspectiveNote": "主角独立绘图后与邻座交换审阅，树形图小乌龙归属 chen 示范样例。",
+      "antiSpoilerLocks": [
+        "不提前剧透 E13–E14 的完整七表范式分解过程"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E05",
+      "lessonNo": 5,
+      "title": "陆工的抽屉里有什么",
+      "courseTitle": "逻辑设计与物理设计",
+      "act": "第一幕 · 今天，你是谁？",
+      "tickets": [
+        "T01"
+      ],
+      "knowledgeIds": [
+        "K025"
+      ],
+      "format": "理论",
+      "recommendedRoom": "教室",
+      "productionTier": "日常剧情",
+      "introBudgetSec": 70,
+      "rhythmType": "RHY_DRAWER_HOOK",
+      "coreConflict": "业务提出“新增商品产地字段”与运维提出“迁移存储磁盘/调整索引方式”同时落地，需要分清逻辑设计与物理设计各自影响的范围。",
+      "workplacePressure": "老周担心改存储方式要重做前端页面，催研发立刻给明确答复。",
+      "chenTangDynamic": "两人帮陆工找旧规范时，意外看到抽屉里改过三次日期的休假单（立志把值班手册补全让陆工安心休假），同时瞥见三家签约合作社名单而旧表里只有两家。",
+      "departmentFriction": "产品把底层存储调整当成业务需求大改，研发需要用三级模式与独立性概念安抚业务。",
+      "officeHumor": "抽屉里的休假单日期从九月划掉改成十一月又改成十二月，两人默契决定偷偷把手册补起来。",
+      "milestoneAchievement": "厘清逻辑变更与物理变更的影响边界；正式埋下“陆工休假”与“第三家合作社”双线核心伏笔。",
+      "earlyDetectionPath": "若学生主动区分“加业务字段影响逻辑层、换存储和索引属物理层不应改业务语义”，陆工请学生直接给老周写一句不超过 30 字的业务答复。",
+      "dualPerspectiveNote": "主角与邻座在陆工抽屉旁发现休假单与三社名单，共同记下备忘。",
+      "antiSpoilerLocks": [
+        "只看到三社名单与旧表两家的数量差，严禁提前说出 C 社当月只有取消单"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E06",
+      "lessonNo": 6,
+      "title": "名单上少了一个人",
+      "courseTitle": "关系代数基本与组合运算",
+      "act": "第一幕 · 今天，你是谁？",
+      "tickets": [
+        "T02"
+      ],
+      "knowledgeIds": [
+        "K026",
+        "K027",
+        "K028",
+        "K029",
+        "K030",
+        "K031",
+        "K032",
+        "K033",
+        "K034",
+        "K035"
+      ],
+      "format": "理论",
+      "recommendedRoom": "教室",
+      "productionTier": "日常剧情",
+      "introBudgetSec": 70,
+      "rhythmType": "RHY_SET_HUNT",
+      "coreConflict": "县助农办要回访“签约但还没成交”的合作社，老周发现运营表里只有桥头和青溪两家；用关系代数选择、投影与差运算一步步找出缺席的第三家（山南社）。",
+      "workplacePressure": "县里下午要拿回访名单，老周急着在过道里催“到底漏了哪一家”。",
+      "chenTangDynamic": "陈一航与唐悦合作拿样本表逐步推演选择、投影与差运算，标出哪一步改变行数、哪一步改变列数；苏瑾在尾声抛下冷峻一问：“没成交，和从没下过单，是一回事吗？”",
+      "departmentFriction": "运营日常表只关注活跃成交社，县助农办关注全覆盖帮扶名单，诉求首次碰撞。",
+      "officeHumor": "老周举着手机满屋转圈：“三家签约怎么报表里少了一家，难道自己长腿跑了？”",
+      "milestoneAchievement": "用关系代数组合运算精准定位缺失的 COOP_C，理解选择与投影对行列的影响。",
+      "earlyDetectionPath": "若学生直接写出“全部签约社投影 − 成交社投影”的差运算表达式，陆工直接追问“选择条件放在连接前还是连接后更省行数”。",
+      "dualPerspectiveNote": "双主角在白板前交替推演运算步骤。",
+      "antiSpoilerLocks": [
+        "严禁提前剧透 C 社当月只有取消单（此时仅知 C 社不在成交集，原因未知）"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E07",
+      "lessonNo": 7,
+      "title": "你确定这两种写法一样吗",
+      "courseTitle": "关系演算、安全性与等价性",
+      "act": "第一幕 · 今天，你是谁？",
+      "tickets": [
+        "T02"
+      ],
+      "knowledgeIds": [
+        "K036",
+        "K037",
+        "K038",
+        "K039"
+      ],
+      "format": "理论",
+      "recommendedRoom": "教室",
+      "productionTier": "日常剧情",
+      "introBudgetSec": 70,
+      "rhythmType": "RHY_WAGER_COUNTEREXAMPLE",
+      "coreConflict": "两套筛选“未成交合作社”的逻辑写法看似一样，实则一句筛“从未下过单”，一句筛“没有有效成交单”；用合成测试社（仅有一笔取消单）一锤证伪等价性。",
+      "workplacePressure": "开发评审前夕，逻辑口径若含混，后续写 SQL 必然埋雷。",
+      "chenTangDynamic": "陈一航与唐悦正式押一杯咖啡对赌两种写法是否等价；苏瑾在一旁推波助澜“先找一条能分出输赢的测试记录”，最终合成取消单反例成为两人珍藏的测试资产。",
+      "departmentFriction": "业务口头说“没成交”往往包含多种状态，测试与研发必须先用形式化逻辑界定边界。",
+      "officeHumor": "一杯咖啡的职场对赌，陈一航输得心服口服，把那张合成测试单折角存进测试集。",
+      "milestoneAchievement": "掌握关系演算安全性与查询等价性判定方法，学会构造反例推翻“看起来差不多”的写法。",
+      "earlyDetectionPath": "若学生主动构造出“有订单但状态为已取消”的反例，苏瑾立刻竖大拇指“这反例直接入测试库”，无需再走错误假设。",
+      "dualPerspectiveNote": "无论选谁，咖啡赌约均发生于两位同桌之间，严禁加入好感度数值。",
+      "antiSpoilerLocks": [
+        "反例只能用“合成测试社”，严禁提前推断或剧透现实中的 C 社当月就是只有取消单！"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E08",
+      "lessonNo": 8,
+      "title": "恭喜你，连错库了",
+      "courseTitle": "SQL Server 概述",
+      "act": "第二幕 · 程序明明能跑啊",
+      "tickets": [
+        "T04"
+      ],
+      "knowledgeIds": [
+        "K060",
+        "K061",
+        "K062",
+        "K063",
+        "K064",
+        "K065",
+        "K066",
+        "K067"
+      ],
+      "format": "理论",
+      "recommendedRoom": "机房",
+      "productionTier": "日常剧情",
+      "introBudgetSec": 65,
+      "rhythmType": "RHY_ENV_MISHAP",
+      "coreConflict": "明明刚执行完建表脚本提示成功，对象资源管理器刷新三次却一片空白——原来窗口默认连在了 master 库而不是个人练习库。",
+      "workplacePressure": "项目进入 V2.0 试运行阶段，首次切入真实 SQL Server 环境，连错库是机房最高频的“第一道坑”。",
+      "chenTangDynamic": "陈一航连错库急得反复刷新，唐悦帮他一眼锁定窗口左下角状态栏库名；两人随后把“实例/版本/库名/架构四步核对”正式写进值班手册。",
+      "departmentFriction": "课堂轻量沙盒与机房 SQL Server / SSMS 环境差异大，必须明确区分教学演示与实操坐标。",
+      "officeHumor": "陆工淡定翻出自己工作第八年在测试机连错库的旧账：“没事，那是那台服务器第一天上班。”",
+      "milestoneAchievement": "熟练定位 SQL Server 实例、目标数据库与查询窗口，固化“先看 USE 再执行”的自检铁律。",
+      "earlyDetectionPath": "若学生在执行前就主动检查下拉库名并写出 USE 个人练习库，陆工赞许“省了我讲第八年糗事的工夫”，直接进入架构与系统库边界对比。",
+      "dualPerspectiveNote": "连错库乌龙始终归属 chen（选 chen 时自查，选 tang 时帮邻座排查）。",
+      "antiSpoilerLocks": [
+        "严禁触碰保护五库，严禁剧透 E09 负库存或 E12 一元购"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E09",
+      "lessonNo": 9,
+      "title": "仓库欠我们五箱橙子",
+      "courseTitle": "建库、建表、完整性与数据操作",
+      "act": "第二幕 · 程序明明能跑啊",
+      "tickets": [
+        "T04",
+        "T05"
+      ],
+      "knowledgeIds": [
+        "K068",
+        "K069",
+        "K070",
+        "K071",
+        "K072",
+        "K073",
+        "K074",
+        "K075",
+        "K076",
+        "K077",
+        "K157",
+        "K158",
+        "K159",
+        "K160",
+        "K161",
+        "K162",
+        "K078",
+        "K079",
+        "K080"
+      ],
+      "format": "理论",
+      "recommendedRoom": "机房",
+      "productionTier": "普通剧情",
+      "introBudgetSec": 80,
+      "rhythmType": "RHY_RED_BLUE_CHECK",
+      "coreConflict": "两位新人只在网页输入框测完就签字“已测通过”，苏瑾绕道走“仓库批量导入”直接灌入库存 `-5` 箱与不存在客户 `C999`；后端无 CHECK 与外键约束时非法数据畅通无阻。",
+      "workplacePressure": "周四下午 4:40 验收评审会，老周等着明天给合作社演示；许岚翻开蓝文件夹把笔停在“都测过了”的“都”字下面。",
+      "chenTangDynamic": "陈一航发起测网页并补失败样例，唐悦测提交按钮并提出“售罄 0 值必须合法”边界；被苏瑾一击破防后两人迅速协同给表加 CHECK(Stock>=0) 与外键，同起点复测 `-5 / 0 / 8` 与 `C999 / C1`。",
+      "departmentFriction": "研发觉得前端拦了就稳，测试坚持数据库必须兜底多入口写入；许岚主动认错并把蓝文件夹划出“可以演示”与“可以上线”两栏。",
+      "officeHumor": "只有在无约束副本确实回查出 -5 后才触发冷幽默：“所以现在是橙子欠我们五箱吗？”＋岚姐一说“呀”，陆工拧紧保温杯。",
+      "milestoneAchievement": "掌握建表、CHECK 约束、外键约束与基础 DML，建立“前端校验不等于数据防线”的工程观。",
+      "earlyDetectionPath": "若学生在苏瑾导入前就提前写出 CHECK(Stock>=0) 与外键并指出“批量导入会绕过前端”，不强迫其先写错，苏瑾直接称赞并在只读无约束对照副本展示反例差异；未回查出 -5 时严禁触发“橙子欠五箱”台词。",
+      "dualPerspectiveNote": "共同签字；chen 发起测输入框并补失败样例，tang 测提交并提 0 值边界。",
+      "antiSpoilerLocks": [
+        "未回查出 -5 前严禁播报“负五箱”结果",
+        "明确说明模拟入口不能证明真实仓库文件已导入"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E10",
+      "lessonNo": 10,
+      "title": "从零开始的建库生活",
+      "courseTitle": "实验二 · 创建和管理数据库与表",
+      "act": "第二幕 · 程序明明能跑啊",
+      "tickets": [
+        "T04"
+      ],
+      "knowledgeIds": [
+        "K172"
+      ],
+      "format": "实验",
+      "recommendedRoom": "机房",
+      "productionTier": "日常剧情",
+      "introBudgetSec": 60,
+      "rhythmType": "RHY_BLIND_HANDOFF",
+      "coreConflict": "自己电脑上能跑通的建表脚本，换到同桌空库一跑就报错（缺顺序、缺依赖或不可重复执行）；且中途新增 Origin='黔阳' 字段要求无损保留原有测试数据。",
+      "workplacePressure": "陆工定下硬规矩：互换脚本盲测时原作者必须闭嘴，卡在哪一步就记哪一步。",
+      "chenTangDynamic": "陈一航与唐悦交换彼此脚本在空库首跑＋同库二跑，第一次体会到“能跑”和“别人也能跑通”之间的巨大差距。",
+      "departmentFriction": "工程交付要求可重复、可迁移，绝不允许“在我电脑上是好的”。",
+      "officeHumor": "原作者坐在旁边想开口指点，被陆工一句“闭嘴，看脚本自己说话”笑着拦住。",
+      "milestoneAchievement": "交付从空库可重复执行的建表与无损加列脚本，写入值班手册“脚本互测规范”。",
+      "earlyDetectionPath": "若学生脚本首次互换即一次跑通且二跑安全无破坏，陆工直接追加验证 `ALTER TABLE` 无损加列与非法数据拦截。",
+      "dualPerspectiveNote": "主角在自己空库跑邻座脚本，同时把自己的脚本交给邻座盲测。",
+      "antiSpoilerLocks": [
+        "不提前剧透 E12 一元购或 E14 七表最终结构"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E11",
+      "lessonNo": 11,
+      "title": "为什么一个电话要改八遍",
+      "courseTitle": "设计异常与函数依赖",
+      "act": "第二幕 · 程序明明能跑啊",
+      "tickets": [
+        "T03"
+      ],
+      "knowledgeIds": [
+        "K040",
+        "K041",
+        "K042",
+        "K043",
+        "K044",
+        "K045",
+        "K046",
+        "K047",
+        "K048",
+        "K049",
+        "K050",
+        "K051"
+      ],
+      "format": "理论",
+      "recommendedRoom": "教室",
+      "productionTier": "普通剧情",
+      "introBudgetSec": 70,
+      "rhythmType": "RHY_PAIN_DIAGNOSIS",
+      "coreConflict": "桥头合作社换了联系电话，老周以为“两分钟搞定”，结果在旧合作社大宽表里该号码重复出现 8 处，人工改漏后留下 3 个互相矛盾的电话。",
+      "workplacePressure": "周三 17:20 下班前老周催着同步新号码，若直接发出去明天仓库就会打错电话。",
+      "chenTangDynamic": "陈一航先接活以为很快，唐悦一口气在宽表里圈出 8 处重复与 3 个矛盾号码；两人一起解剖更新、插入、删除三类异常，提炼出函数依赖。",
+      "departmentFriction": "产品经理觉得改一个字段只要两分钟，研发用真实冗余数据证明“表设计不好，小改动也会变事故”。",
+      "officeHumor": "老周盯着屏幕上八个红圈彻底沉默：“行，我收回‘两分钟够了吧’这句话。”",
+      "milestoneAchievement": "透彻理解数据冗余导致的三类设计异常，能够准确列出业务表中的函数依赖。",
+      "earlyDetectionPath": "若学生一眼指出宽表把合作社、商品、订单混在一起必然导致更新异常，直接引导其写出全部关键函数依赖与码。",
+      "dualPerspectiveNote": "主角与邻座共同对照原始宽表与试运行表圈出冗余点。",
+      "antiSpoilerLocks": [
+        "暂不剧透 E14 最终七表拆分定稿，留到 E13–E14 逐步完成"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E12",
+      "lessonNo": 12,
+      "title": "全场一元，老板知道吗",
+      "courseTitle": "实验三 · 表的数据操作",
+      "act": "第二幕 · 程序明明能跑啊",
+      "tickets": [
+        "T05"
+      ],
+      "knowledgeIds": [
+        "K173",
+        "K078",
+        "K079",
+        "K080"
+      ],
+      "format": "实验",
+      "recommendedRoom": "机房",
+      "productionTier": "重点剧情",
+      "introBudgetSec": 75,
+      "rhythmType": "RHY_INCIDENT_RECOVERY",
+      "coreConflict": "陈一航在测试商城副本调一款试卖商品价格时漏写 `WHERE` 条件，瞬间把全部 3 款商品都改成了 1 元（`3 rows affected`）。",
+      "workplacePressure": "试卖页面正开着准备给老周看，如果直接慌乱覆盖现场，连原价和波及范围都说不清。",
+      "chenTangDynamic": "陈一航瞬间懵住；唐悦一句克制调侃“恭喜，你给全店办了个一元购”稳住空气，立刻截屏保留现场、拉椅子陪他在独立副本恢复并演练“先 SELECT 查范围、再 UPDATE 核对 1 row affected”。",
+      "departmentFriction": "许岚复盘时不追着羞辱，但严令把“先查后改＋核对影响行数”写进团队操作底线。",
+      "officeHumor": "“恭喜，你给全店办了个一元购。”成为后续全学期互相提醒的经典口头禅（仅对上过 E12 的班级生效）。",
+      "milestoneAchievement": "在独立副本安全掌握增删改操作，养成“先查范围、再看影响行数、再回查未改动行”的终身工程习惯。",
+      "earlyDetectionPath": "若学生在实验前就强调“UPDATE/DELETE 必须先用同条件 SELECT 验证范围并检查影响行数”，不强迫学生自己执行漏 WHERE 语句，只通过陈一航的演示副本复盘止损步骤。",
+      "dualPerspectiveNote": "漏写 WHERE 始终归属 chen（选 chen 时直面自查，选 tang 时拉椅子救场并截屏）。",
+      "antiSpoilerLocks": [
+        "明确在独立副本恢复，不提前剧透 E24 日志时间点恢复"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E13",
+      "lessonNo": 13,
+      "title": "我们真的要推倒重来吗",
+      "courseTitle": "范式与候选码",
+      "act": "第二幕 · 程序明明能跑啊",
+      "tickets": [
+        "T03"
+      ],
+      "knowledgeIds": [
+        "K052",
+        "K053",
+        "K054",
+        "K055",
+        "K056"
+      ],
+      "format": "理论",
+      "recommendedRoom": "教室",
+      "productionTier": "日常剧情",
+      "introBudgetSec": 70,
+      "rhythmType": "RHY_DESIGN_DEBATE",
+      "coreConflict": "眼看直播排期逼近，研发内部爆发正面技术分歧：是凑合沿用旧表保进度，还是按范式彻底把合作社、商品、订单和明细拆干净？",
+      "workplacePressure": "距离直播倒计时过半，老周担心重构耽误前端联调。",
+      "chenTangDynamic": "全季最鲜明的一次正面技术交锋：陈一航站“工期派”担心拆表太多来不及，唐悦站“拆表派”坚持不拆表以后每次改号都是坑；两人拿同一笔真实订单现场算改动范围，通过候选码与部分/传递依赖判定达成共识。",
+      "departmentFriction": "工期压力与架构债务的经典博弈，教会学生用客观依赖关系而非情绪争论拍板。",
+      "officeHumor": "陆工端着保温杯当裁判：“别光靠嗓门，拿同一张订单上白板打一架，谁改得少听谁的。”",
+      "milestoneAchievement": "熟练求解候选码、识别部分函数依赖与传递函数依赖，准确判定 1NF/2NF/3NF。",
+      "earlyDetectionPath": "若学生直接点出宽表违反 2NF/3NF 的具体依赖链，陆工直接请学生站在陈一航与唐悦两个立场分别评估改造成本与收益。",
+      "dualPerspectiveNote": "工期顾虑由 chen 提出，坚持 3NF 拆表由 tang 提出，两人对事不对人。",
+      "antiSpoilerLocks": [
+        "留待 E14 完成无损连接验证与七表最终定稿"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E14",
+      "lessonNo": 14,
+      "title": "拆散容易，拼回来呢",
+      "courseTitle": "模式分解",
+      "act": "第二幕 · 程序明明能跑啊",
+      "tickets": [
+        "T03"
+      ],
+      "knowledgeIds": [
+        "K057",
+        "K058",
+        "K059"
+      ],
+      "format": "理论",
+      "recommendedRoom": "机房",
+      "productionTier": "普通剧情",
+      "introBudgetSec": 70,
+      "rhythmType": "RHY_REBUILD_SIGN",
+      "coreConflict": "表是拆开了，但唐悦追问：如果拆掉历史成交价只留商品现价，回连后昨天的账全乱了——如何证明模式分解既无损连接又尽量保持依赖？",
+      "workplacePressure": "V2.0 核心数据结构封版节点，七表定稿后所有后续查询与结算都将以此为准。",
+      "chenTangDynamic": "经历 E13 争论后默契升级：两人用旧测试单做回连对照，确认一箱没丢、历史成交价分毫不差，**首次在七表定稿方案上并肩署名**。",
+      "departmentFriction": "老周终于放心：“只要历史老账能原样拼回来，我支持你们拆成七张表。”",
+      "officeHumor": "陈一航把笔递给唐悦：“这版七表，咱俩名字写一排，谁也别抢功，出事也一起扛。”",
+      "milestoneAchievement": "掌握模式分解的无损连接检验与依赖保持分析，正式定稿湘农鲜达七表架构（合作社/分类/商品/顾客/订单/订单明细/结算日志）。",
+      "earlyDetectionPath": "若学生主动指出“订单明细必须保留成交单价快照才能保证历史订单无损还原”，陆工直接邀请学生用样本自然连接验证无伪元组产生。",
+      "dualPerspectiveNote": "两人共同在七表定稿文档并肩署名。",
+      "antiSpoilerLocks": [
+        "不提前剧透 E17 月报漏社真相"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E15",
+      "lessonNo": 15,
+      "title": "老周又来要数据了",
+      "courseTitle": "简单查询、连接、子查询与统计",
+      "act": "第三幕 · 消失的第三家合作社",
+      "tickets": [
+        "T05",
+        "T06"
+      ],
+      "knowledgeIds": [
+        "K081",
+        "K082",
+        "K083",
+        "K084",
+        "K085",
+        "K086",
+        "K087",
+        "K088",
+        "K089",
+        "K090",
+        "K091",
+        "K092",
+        "K093",
+        "K094",
+        "K095",
+        "K096",
+        "K097",
+        "K098",
+        "K099"
+      ],
+      "format": "理论",
+      "recommendedRoom": "机房",
+      "productionTier": "日常剧情",
+      "introBudgetSec": 70,
+      "rhythmType": "RHY_DUAL_METRIC_SPLIT",
+      "coreConflict": "周五下午 4:50 两封邮件同时到达：运营要“已成交合作社场均销售额”，县助农办要“全部签约合作社月度均额”，老周差点把两个需求合并成一个数报出去。",
+      "workplacePressure": "下班前两方都在催数，运营想要好看业绩，县里要看真实覆盖。",
+      "chenTangDynamic": "两人配合许岚拆解邮件，预判如果只从订单表做聚合，没有有效成交的合作社根本不会出现在结果集里。",
+      "departmentFriction": "运营部与县助农办统计口径正面撞车；许岚红笔圈出“全部”二字，替研发挡下“一数两用”的锅。",
+      "officeHumor": "许岚笑着问老周：“这两个平均数，你打算用哪一个同时回两封邮件呀？”老周立刻改口：“我这就分开写！”",
+      "milestoneAchievement": "打通从单表统计到多表连接、子查询与分组聚合的过渡，建立“写 SQL 前先确认分母”的意识。",
+      "earlyDetectionPath": "若学生直接预判“按订单表 GROUP BY 会丢失零成交合作社，必须以合作社主表为左表”，许岚当场点赞并引出后续实验的精确核验。",
+      "dualPerspectiveNote": "主角和邻座分别对照运营邮件与县里邮件拆解查询条件。",
+      "antiSpoilerLocks": [
+        "此时仅预测“没成交的社可能不出现”，严禁提前剧透 C 社当月只有取消单的真相"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E16",
+      "lessonNo": 16,
+      "title": "这份报表看起来很完美",
+      "courseTitle": "实验四 · 简单查询",
+      "act": "第三幕 · 消失的第三家合作社",
+      "tickets": [
+        "T05"
+      ],
+      "knowledgeIds": [
+        "K174"
+      ],
+      "format": "实验",
+      "recommendedRoom": "机房",
+      "productionTier": "日常剧情",
+      "introBudgetSec": 65,
+      "rhythmType": "RHY_SINGLE_TABLE_TRAP",
+      "coreConflict": "唐悦用单表分组查询做出的月报逐笔对账分毫不差（社均 150 元）、排版工整，正要点发送时被陈一航把三家签约合作社名单拖到屏幕旁边——结果里只有两行。",
+      "workplacePressure": "月报发送倒计时，看似完美的单表报表隐藏着“漏掉零成交合作社”的盲区。",
+      "chenTangDynamic": "角色暖心互换：一向细心的唐悦陷在“账面对得上”的盲区里，平时毛躁的陈一航反而敏锐拦住发送键，提醒她数一数一共几家。",
+      "departmentFriction": "单表订单查询能满足运营看已成交明细，却无法独立回答县里“全签约社覆盖”的诉求。",
+      "officeHumor": "陈一航把三社名单往唐悦屏幕旁边一靠：“先别点发送，数数一共几行？”",
+      "milestoneAchievement": "熟练编写筛选、排序、分组单表查询，清晰区分 `WHERE` 与 `HAVING`，并认清单表查询的能力边界。",
+      "earlyDetectionPath": "若学生在写完单表分组查询后主动指出“单表里查不出没成交的第三家”，陈一航直接笑称“看来今天用不着我拦发送键了”。",
+      "dualPerspectiveNote": "单表月报漏社盲区始终归属 tang（选 tang 时自查，选 chen 时帮邻座拦下）。",
+      "antiSpoilerLocks": [
+        "仍不提前剧透 C 社当月有取消单，留给 E17 外连接实战揭晓"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E17",
+      "lessonNo": 17,
+      "title": "消失的第三家合作社",
+      "courseTitle": "实验五 · 高级查询",
+      "act": "第三幕 · 消失的第三家合作社",
+      "tickets": [
+        "T06"
+      ],
+      "knowledgeIds": [
+        "K175"
+      ],
+      "format": "实验",
+      "recommendedRoom": "机房",
+      "productionTier": "重点剧情",
+      "introBudgetSec": 80,
+      "rhythmType": "RHY_TRUTH_REVERSAL",
+      "coreConflict": "唐悦把内连接改成 `LEFT JOIN`，结果屏幕里依然只有两家合作社！排查发现是 `WHERE o.Status = 'Paid'` 悄悄把右表 `NULL` 与取消单全滤掉了；修好后真相大白：山南社(C)当月并非没下单，而是只有取消单（0 元），三社均值 100 元 vs 已成交两社均值 150 元。",
+      "workplacePressure": "县助农办催交最终口径报告，山南合作社差点因为一份 SQL 写法错过年度助农直播。",
+      "chenTangDynamic": "唐悦盯着两行结果罕见陷入自责，陈一航翻出取消单反例陪她沿着 C 社记录一步步追踪，找到 `ON` 与 `WHERE` 的关键差异，两人联手把山南社找回报表。",
+      "departmentFriction": "用同一张表清楚列明 150 元（已成交两社）与 100 元（全部三社），彻底化解运营与县里的口径之争；老周当场联系山南社，带回“愿意上直播、问要备多少箱”的暖心回电。",
+      "officeHumor": "若班级上过 E07，陈一航顺口提一句“你那杯咖啡我欠到今天”；若跳课直达 E17，则直接把取消单样例称为“附带测试单”，绝不强行套回忆。",
+      "milestoneAchievement": "攻克外连接 `ON` 与 `WHERE` 过滤陷阱，复算 150 元与 100 元双口径，收获全学期最具温度的价值线里程碑。",
+      "earlyDetectionPath": "若学生在写 LEFT JOIN 时直接把状态条件放进 ON 子句或先子查询过滤有效单，一次性查出 A100/B200/C0 三行，陆工直接请其解释“为什么放到 WHERE 会把 C 社误杀”。",
+      "dualPerspectiveNote": "月报漏社归属 tang，协助定位反例归属 chen。",
+      "antiSpoilerLocks": [
+        "C 社当月只有取消单的真相在本课正式揭晓",
+        "严禁提前剧透 E23 C 社首单或直播超卖"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E18",
+      "lessonNo": 18,
+      "title": "客户还在等那个转圈圈",
+      "courseTitle": "视图与索引",
+      "act": "第三幕 · 消失的第三家合作社",
+      "tickets": [
+        "T07"
+      ],
+      "knowledgeIds": [
+        "K100",
+        "K101",
+        "K102",
+        "K103",
+        "K104",
+        "K105",
+        "K106"
+      ],
+      "format": "理论",
+      "recommendedRoom": "机房",
+      "productionTier": "普通剧情",
+      "introBudgetSec": 70,
+      "rhythmType": "RHY_PERF_TRADEOFF",
+      "coreConflict": "山南社确认参播后运营部高频刷汇总报表，页面转圈五遍出不来；建视图封装复杂口径后，还要评估加索引带来的查询提速与录单写入维护代价。",
+      "workplacePressure": "直播前一周 17:05，老周连发消息催“运营还在等那个转圈圈，今晚能不能提速”。",
+      "chenTangDynamic": "陈一航想一口气给每个字段都加上索引，唐悦和陆工提醒“查询快了，录单写入慢了怎么办”，两人同条件对比索引前后查询计划，并严格分开标注实测读数与教学示意。",
+      "departmentFriction": "运营只看查询快慢，录单与仓库关心写入响应，研发必须在读写之间做理性权衡。",
+      "officeHumor": "老周对着转圈的加载图标念叨：“再转下去，冰糖橙都要转成橙汁了。”",
+      "milestoneAchievement": "掌握运营视图封装与索引优化原理，学会用查询计划与写入代价理性评估索引，严格区分实测数据与教学示意。",
+      "earlyDetectionPath": "若学生主动提出“索引不是越多越好，要结合高频查询条件并考虑写入维护开销”，陆工直接请学生设计最小必要索引方案。",
+      "dualPerspectiveNote": "主角在机房视图/索引对比沙盒操作，邻座同步记录实测与示意区分标签。",
+      "antiSpoilerLocks": [
+        "仅知 C 社确认参播，严禁提前剧透 E23 首单或超卖"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E19",
+      "lessonNo": 19,
+      "title": "每一家，都要算清楚",
+      "courseTitle": "游标",
+      "act": "第三幕 · 消失的第三家合作社",
+      "tickets": [
+        "T07"
+      ],
+      "knowledgeIds": [
+        "K107",
+        "K108"
+      ],
+      "format": "理论",
+      "recommendedRoom": "机房",
+      "productionTier": "日常剧情",
+      "introBudgetSec": 65,
+      "rhythmType": "RHY_LINE_BY_LINE_AUDIT",
+      "coreConflict": "一笔混合订单同时装了桥头社和青溪社的商品，顾客中途退了其中一件；需要逐行追踪按合作社拆账的过程，并与集合查询对比优劣。",
+      "workplacePressure": "财务和合作社都要对清每一笔退货该从哪家社账上扣，容不得糊涂账。",
+      "chenTangDynamic": "苏瑾抛出跨社退货测试单，陈一航与唐悦分工用游标逐行跟踪演示拆账流程，同时对比纯集合查询的简洁与高效，把试算样本沉淀为工单 08 的输入。",
+      "departmentFriction": "合作社最在意“退的不是我家的货，可别扣错我的款”，研发用明细级溯源给出定心丸。",
+      "officeHumor": "尾声加班灯下，两人看着一摞试算单轻叹“每一家都算清楚了，可怎么好像总差那么一分钱？”自然引出 E20 悬念。",
+      "milestoneAchievement": "理解游标的声明、打开、提取、关闭与释放完整生命周期，明确何时该用集合查询而非滥用游标。",
+      "earlyDetectionPath": "若学生主动指出“大多数批量结算优先用集合查询，游标仅在必须逐行带状态处理时谨慎使用”，陆工高度认可并请其对照两种写法的执行步骤。",
+      "dualPerspectiveNote": "双主角对照跨社退货单共同完成逐行跟踪表。",
+      "antiSpoilerLocks": [
+        "仅在 E19 结尾留出“一分钱”悬念，具体截断与舍入拆因留到 E20"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E20",
+      "lessonNo": 20,
+      "title": "少了一分钱",
+      "courseTitle": "T-SQL 基础、数据类型与表达式",
+      "act": "第四幕 · 今晚，谁都别说稳了",
+      "tickets": [
+        "T08"
+      ],
+      "knowledgeIds": [
+        "K109",
+        "K110",
+        "K111",
+        "K112",
+        "K113",
+        "K114",
+        "K115",
+        "K116",
+        "K117",
+        "K118"
+      ],
+      "format": "理论",
+      "recommendedRoom": "机房",
+      "productionTier": "日常剧情",
+      "introBudgetSec": 70,
+      "rhythmType": "RHY_PENNY_FORENSICS",
+      "coreConflict": "两张结算试算单同时报警：10 元优惠平分三份得 9.99 元少了 1 分（舍入尾差，须交业务定归属），另一张实付比例直接算成 0（`INT / INT` 整数除法截断）。",
+      "workplacePressure": "财务对账差一分钱都不让过关，老周急问“是系统算错了还是规则没说清”。",
+      "chenTangDynamic": "两人默契分兵：陈一航抓出 `INT / INT` 导致比例归零的代码坑，唐悦厘清 10 元分三份的 0.01 元尾差属于业务分配规则而非代码错误，一起拿出精准的 `DECIMAL` 选型方案。",
+      "departmentFriction": "研发分清“技术 Bug（整数截断）”与“业务口径（尾差归谁）”，不替业务拍板财务规则。",
+      "officeHumor": "陈一航看着屏幕上的 0：“我给合作社算出来的实付比例是零，这要是发出去老周能把我挂在直播间。”",
+      "milestoneAchievement": "掌握 T-SQL 变量、金额精度类型（`DECIMAL` vs 浮点）与整数除法陷阱，完成工单 08A（上）。",
+      "earlyDetectionPath": "若学生一眼看出整数除法会截断为 0 并选用 `DECIMAL(10,2)`，陆工立刻追问“那 10 元分三份多出来的 1 分钱，代码里该直接吞掉还是请业务定规则”。",
+      "dualPerspectiveNote": "主角负责编写试算表达式，邻座核对舍入与截断两种原因归类。",
+      "antiSpoilerLocks": [
+        "不提前剧透 E22 双扣库存或 E23 并发超卖"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E21",
+      "lessonNo": 21,
+      "title": "岚姐说需求只改一点点",
+      "courseTitle": "批处理、控制流与函数",
+      "act": "第四幕 · 今晚，谁都别说稳了",
+      "tickets": [
+        "T08"
+      ],
+      "knowledgeIds": [
+        "K119",
+        "K120",
+        "K121",
+        "K122",
+        "K123",
+        "K124",
+        "K125",
+        "K126",
+        "K127",
+        "K128",
+        "K129"
+      ],
+      "format": "理论",
+      "recommendedRoom": "机房",
+      "productionTier": "日常剧情",
+      "introBudgetSec": 70,
+      "rhythmType": "RHY_REVERSE_QA",
+      "coreConflict": "周四下班前业务说退货规则“只改一点点”，需要区分整单退、部分退与“刚好退完”三边界，同时在 SSMS 验证 `GO` 批处理分隔符前后的局部变量作用域失效。",
+      "workplacePressure": "职场最经典的警报词“需求只改一点点”响起，要求下班前用边界值测透 `CASE` 分支与自定义函数。",
+      "chenTangDynamic": "全季爽感拉满的角色反转：不再是新人被测试挑刺，而是陈一航核出 `GO` 跨批作用域、唐悦抠出“刚好退完”等号边界，两人联手找穿了苏瑾测试清单里的漏测项。",
+      "departmentFriction": "老周口中的“一点点”往往藏着边界条件，研发与测试合力把模糊需求变成精确分支表。",
+      "officeHumor": "苏瑾摘下耳机痛快认输：“刚好退完的等号边界还真让我漏了。行吧，这关算你们赢。”",
+      "milestoneAchievement": "掌握批处理 `GO` 作用域、控制流 `CASE/IF` 与函数封装，首次赢得测试官苏瑾的正面认输。",
+      "earlyDetectionPath": "若学生直接列出 `RefundQty = OrderQty` 等号边界并预测 `GO` 后变量报错，苏瑾当场送上“这关算你们赢”并进入函数封装验收。",
+      "dualPerspectiveNote": "主角与邻座联手审过苏瑾清单，共同收获成长认可。",
+      "antiSpoilerLocks": [
+        "不提前剧透 E22 过程与触发器双扣库存"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E22",
+      "lessonNo": 22,
+      "title": "苏瑾的最终测试",
+      "courseTitle": "存储过程与触发器",
+      "act": "第四幕 · 今晚，谁都别说稳了",
+      "tickets": [
+        "T08"
+      ],
+      "knowledgeIds": [
+        "K130",
+        "K131",
+        "K132",
+        "K133",
+        "K134",
+        "K135",
+        "K136",
+        "K137",
+        "K138"
+      ],
+      "format": "理论",
+      "recommendedRoom": "机房",
+      "productionTier": "普通剧情",
+      "introBudgetSec": 75,
+      "rhythmType": "RHY_INTEGRATION_SPRINT",
+      "coreConflict": "下单联调惊现“下一笔单、库存扣两遍”！原来存储过程和触发器各自扣了一次库存；同时多行明细下单暴露触发器只取单行变量而未按 `inserted` 集合处理的经典大坑。",
+      "workplacePressure": "直播前最后一次功能联调，苏瑾圈出测试单右上角的“起始库存 100 箱”埋下并发伏笔。",
+      "chenTangDynamic": "陈一航与唐悦迅速厘清职责分工——库存扣减只由一处执行，触发器按 `inserted` 集合写结算流水，单笔与多行明细双双通过苏瑾验收。",
+      "departmentFriction": "开发分工若不明确“谁扣库存、谁记流水”，叠加触发器就会造出隐蔽的双重扣减事故。",
+      "officeHumor": "苏瑾敲了敲测试单右上角：“单笔和多行都过了，不错。不过提醒一句，你们测试单写的可是起始库存 100 箱。”",
+      "milestoneAchievement": "掌握存储过程与触发器的协同边界及多行 `inserted` 集合处理，完成工单 08B 下单封装。",
+      "earlyDetectionPath": "核心红线分支：若全班在 E22 主动将起始库存设为 1 箱并提前发现并发超卖风险，系统记录 `early_oversell_detected=true`，下节课 E23 走“彩排副本复现＋暂缓开放抢购＋核对 C 社首单”，绝不强行编造正式直播事故或虚构受害顾客！",
+      "dualPerspectiveNote": "主角调试过程与触发器分工，邻座校验多行 inserted 测试用例。",
+      "antiSpoilerLocks": [
+        "未主动测 1 箱前严禁剧透 E23 会超卖"
+      ],
+      "luStatus": "在岗带教"
+    },
+    {
+      "episodeId": "E23",
+      "lessonNo": 23,
+      "title": "最后一箱冰糖橙",
+      "courseTitle": "事务与并发控制",
+      "act": "第四幕 · 今晚，谁都别说稳了",
+      "tickets": [
+        "T09"
+      ],
+      "knowledgeIds": [
+        "K139",
+        "K140",
+        "K141",
+        "K142",
+        "K143"
+      ],
+      "format": "理论",
+      "recommendedRoom": "机房",
+      "productionTier": "重点剧情",
+      "introBudgetSec": 85,
+      "rhythmType": "RHY_LIVE_CRISIS",
+      "coreConflict": "四线汇合之夜：先迎来山南合作社新一期第一笔有效订单的喜讯；随即另一轮限量抢购（库存 5 箱、起始订单 4 笔）最后 1 箱被两位顾客同时抢中发出双成功通知，并发超卖爆发（或提前发现班级走彩排拦截分支）。",
+      "workplacePressure": "直播夜 20:18 实时突发告警；许岚瞬间收起笑容接起客户解释电话并暂停受影响入口；必须用双会话实测条件扣减（观察 4 笔变 5 笔而非 6 笔）并另做死锁实验。",
+      "chenTangDynamic": "陈一航与唐悦不再慌乱等指令，主动先汇报现场证据、不擅自删单，分工完成双会话并发复测、隔离级别对照与受影响顾客清单核对。",
+      "departmentFriction": "老周一边报喜山南社首单一边焦急协调超卖顾客；许岚坚持“凭复测证据决定恢复范围”，绝不拍脑袋重开入口。",
+      "officeHumor": "陆工拧开深蓝保温杯稳住全组：“这集我值过夜班。”交班前把第一天缺单号的纸单夹回手册，笑着说：“明天我真休假了。”",
+      "milestoneAchievement": "攻克事务 ACID、条件扣减防超卖、隔离级别与死锁实验；四条主线圆满汇合，陆工在岗完成最后一次夜班交接。",
+      "earlyDetectionPath": "若班级在 E22 已主动测试 1 箱提前发现并发漏洞，则本课不发生正式直播超卖受害者，改为“彩排副本双会话复现 5 箱/4 笔起始订单 → 验证条件扣减防超卖 → 核对山南社新一期有效首单 → 陆工安心交班”。",
+      "dualPerspectiveNote": "主角主持双会话并发复测，邻座核对顾客通知与订单数变化（4 笔变 5 笔）。",
+      "antiSpoilerLocks": [
+        "E23 陆工必须在岗协查，严禁写成陆工已休假",
+        "C 社首单与另一轮抢购事故必须明确区分",
+        "严禁提前剧透 E24 客服索要整表"
+      ],
+      "luStatus": "在岗协查并交班（尾声宣布明天休假）"
+    },
+    {
+      "episodeId": "E24",
+      "lessonNo": 24,
+      "title": "陆工今天休假",
+      "courseTitle": "数据库维护与安全管理",
+      "act": "终幕 · 陆工今天休假",
+      "tickets": [
+        "T10"
+      ],
+      "knowledgeIds": [
+        "K163",
+        "K164",
+        "K165",
+        "K166",
+        "K167",
+        "K168",
+        "K169",
+        "K170",
+        "K144",
+        "K145",
+        "K146",
+        "K147",
+        "K148",
+        "K149",
+        "K150",
+        "K151",
+        "K152",
+        "K153",
+        "K154",
+        "K155",
+        "K156"
+      ],
+      "format": "理论",
+      "recommendedRoom": "机房",
+      "productionTier": "重点剧情",
+      "introBudgetSec": 85,
+      "rhythmType": "RHY_SOLO_HANDOVER",
+      "coreConflict": "陆工正式休假（工位留空椅与深蓝保温杯，全课不在场排障）。两位新人独立值班，面对四表练习库 `XiangNong_Lab` 的完整备份、差异备份（李四 O24051=206）、误改事故后的日志时间点恢复（保住王五 O24052=185）以及客服小林索要整张顾客表与改价权的最小权限大考。",
+      "workplacePressure": "许岚下午亲自来接手，想亲眼看备份能把生意带回哪一分钟；苏瑾宣布“等会儿换我照手册做，我在哪一步停住就请你们补哪一步”。",
+      "chenTangDynamic": "两位新人从容分工：不再冲动回滚已提交事故，先留现场、选准时间点、回收客服多余权限并用同一客服账号复测；把数据库已证恢复证据放左边、需找仓库核实的物流放右边；签收后交换虚构私页《这事儿，别写进周报》并把成长写入正式周报。",
+      "departmentFriction": "客服小林急着查配送顺口索要整张顾客表与商品管理权，通过最小权限视图在不耽误查单的前提下守住隐私与价格底线；老周明确“分车发货还得找仓库”。",
+      "officeHumor": "全量签收后接通陆工休假电话：“数据库怎么了？”/“没事，陆工。想问问您回来喝什么咖啡？”/“……保温杯里还有。”＋楼内出门看清“拉”字一次拉开玻璃门。",
+      "milestoneAchievement": "独立完成备份恢复链、时间点救单与最小权限安全演练；苏瑾给出“行吧，这次算你们通关了”，许岚全季首次笑着合上蓝文件夹不加追问。",
+      "earlyDetectionPath": "若手册全部步骤清晰无卡点，苏瑾盲跑直接走 `suPass` 通关；若手册某步有遗漏，苏瑾走 `suPending` 指出卡点允许补写重试，绝不强行给过或强行卡死。",
+      "dualPerspectiveNote": "选 chen 读 tang 写的私页、收 tang 早餐私信；选 tang 读 chen 写的私页、收 chen 米粉店认路私信；双方均完成同等 10 项操作验收。",
+      "antiSpoilerLocks": [
+        "最高红线：E24 陆工严禁在现场、IM 或排障阶段出现，只能在全量交接签收后的结尾电话中出现！",
+        "严格使用四表 XiangNong_Lab（Product/Customer/Orders/OrderItem），绝不恢复七表",
+        "跳课直达 E24 时不强行回忆 E01 推字门或 E12 一元购私有失误"
+      ],
+      "luStatus": "正式休假离岗（仅结尾签收后电话出现）"
+    }
+  ]
+}

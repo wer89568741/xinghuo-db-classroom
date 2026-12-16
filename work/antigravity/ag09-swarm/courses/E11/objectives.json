@@ -1,0 +1,80 @@
+{
+  "episodeId": "E11",
+  "summary": "学生能在 10 行助农原始宽表与试运行三表对照中，准确复现并归因数据冗余引发的更新、插入、删除三类异常，严格依据业务语义写出函数依赖并区分完全/部分/传递依赖，运用 Armstrong 公理计算属性闭包、通过三步法求最小函数依赖集并采用 L/R/LR/N 分类法求解候选码，最终指出本应只维护一次的合作社信息与工程责任边界。",
+  "objectives": [
+    {
+      "id": "OBJ_E11_01",
+      "title": "量化原始宽表冗余并完整复现更新、插入、删除三类设计异常",
+      "description": "对照 RawOrderSheet（10 行 13 列）与 E10 试运行三表，圈出 COOP_A 重复 8 处且残留 3 个冲突电话的更新异常、无订单新社 COOP_D 被主码拦截的插入异常，以及删除 O1110 导致山南合作社联系方式永久丢失的删除异常。",
+      "measurableAction": "在诊断单上圈出 8 处冗余记录与 3 个矛盾电话，写出新社 COOP_D 插入失败原因及删除 O1110 后缺失的 COOP_C 属性清单。",
+      "knowledgeIds": ["K040", "K041", "K042", "K043"],
+      "bloomLevel": "分析",
+      "verificationMethod": "宽表纸面圈注核对 + 规范化工作台三类异常交互复现",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "rowcount_proof",
+          "description": "COOP_A 占 8 行 / 3 个冲突电话（0745-0000001/002/003）、COOP_D 插入受阻、删 O1110 后剩余 9 行且 COOP_C 行数为 0"
+        },
+        {
+          "evidenceType": "business_explanation",
+          "description": "用结构性冗余解释为何不能把改错电话归咎于一线同事粗心，指出合作社信息本应只维护 1 处"
+        }
+      ],
+      "ideologicalFocus": "让一线人员反复修改同一事实必然滋生差错——预防结构性错误是数据库设计者的工程责任，而非把锅甩给业务人员。"
+    },
+    {
+      "id": "OBJ_E11_02",
+      "title": "基于业务语义建立函数依赖并准确区分完全、部分与传递函数依赖",
+      "description": "区分模式语义约束与静态样本巧合（驳斥 CustomerName → CustomerID 与 ProductID → UnitPrice 两大反例），在主码 (OrderID, ProductID) 上完整标出完全依赖（Quantity/UnitPrice）、部分依赖（OrderTime/ProductName 等）与传递依赖（ProductID → CoopID → CoopPhone 等）。",
+      "measurableAction": "绘制 RawOrderSheet 的函数依赖图，按完全/部分/传递三类分组标注，并各用一条数据或业务反例说明为何不能把历史成交价挂在 ProductID 上。",
+      "knowledgeIds": ["K044", "K045", "K046", "K047"],
+      "bloomLevel": "理解",
+      "verificationMethod": "函数依赖图审查 + 反例证伪问答",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "包含完全依赖、部分依赖、传递依赖三类清晰标注的 RawOrderSheet 函数依赖图"
+        },
+        {
+          "evidenceType": "business_explanation",
+          "description": "以 P1 在 O1101–O1106 单价 59 元与 O1107–O1108 单价 55 元为证，说明 UnitPrice 完全依赖于 (OrderID, ProductID)"
+        }
+      ]
+    },
+    {
+      "id": "OBJ_E11_03",
+      "title": "运用 Armstrong 公理推导依赖并精确计算任意属性集合的闭包",
+      "description": "使用自反律、增广律、传递律及合并/分解/伪传递规则推导派生依赖，并通过固定点迭代算法准确算出 {ProductID}+（7 属性）、{OrderID}+（4 属性）与 {OrderID, ProductID}+（13 全属性）。",
+      "measurableAction": "分步写出 {ProductID}+、{OrderID}+ 与 {OrderID, ProductID}+ 的每轮迭代新增属性集合，说明为何单靠 OrderID 或 ProductID 均不能成为超码。",
+      "knowledgeIds": ["K048", "K049"],
+      "bloomLevel": "应用",
+      "verificationMethod": "闭包迭代手算演练 + fd-analyzer.mjs 沙盒对账",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "三组属性闭包的逐轮展开步骤与精确基数（7 / 4 / 13）"
+        }
+      ]
+    },
+    {
+      "id": "OBJ_E11_04",
+      "title": "按三步法求解最小函数依赖集并运用 L/R/LR/N 分类法确定全部候选码",
+      "description": "对含冗余的初始依赖集执行“右部单属性化→消左部多余属性→消冗余依赖”三步收敛至 11 条最小集 Fm；再把 13 个属性分为 L/R/LR/N 四类，证明 (OrderID, ProductID) 为唯一候选码，并在含唯一条码 Barcode 的对照表上求解双候选码。",
+      "measurableAction": "写出从 F_raw 消去左部 OrderID 及 3 条传递冗余依赖的完整过程，列出 L/R/LR/N 四集合，并完成主表唯一候选码与对照表双候选码的闭包证明。",
+      "knowledgeIds": ["K050", "K051"],
+      "bloomLevel": "应用",
+      "verificationMethod": "最小覆盖三步验算单 + 候选码求解互查",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "11 条最小函数依赖集 Fm、L/R/LR/N 分类结果及唯一候选码 (OrderID, ProductID) 与双候选码 {ProductID}/{Barcode} 证明"
+        },
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "提交给研发一组与老周的宽表异常诊断回执，标注需在 E13/E14 拆表解决的冗余清单与唯一维护点"
+        }
+      ],
+      "ideologicalFocus": "用严谨的数学工具（最小覆盖与候选码）代替拍脑袋争执，让后续重构方案经得起同行与业务方检验。"
+    }
+  ]
+}

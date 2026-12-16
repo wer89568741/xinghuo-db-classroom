@@ -1,0 +1,86 @@
+/* 工位壳与快速启动。壁纸和托盘都在本地，放大不挤掉右下角控件。 */
+.desk-symbols{position:absolute;pointer-events:none}
+.d-icon,.d-line{width:1.3em;height:1.3em;flex:none;vertical-align:middle}
+.d-line{width:1.12em;height:1.12em}
+.work-desktop{font-family:"Segoe UI","Microsoft YaHei UI",sans-serif;background:#063668;isolation:isolate;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;width:100%;height:100%;overflow:hidden}
+.desktop-area,.mini-desktop{background:#053464 url("assets/xiangjiang.png") center center/cover no-repeat}
+.desktop-area{position:relative;min-height:0;overflow:hidden}
+.wall-brand{display:flex;position:absolute;align-items:center;gap:.36em;right:4.1%;top:6.5%;color:white;font-weight:650;font-size:clamp(25px,2.35vw,49px);letter-spacing:.09em;text-shadow:0 2px 8px #00204666;user-select:none;pointer-events:none}
+.wall-brand img{width:1.42em;height:1.42em;filter:drop-shadow(0 3px 8px #041c4540)}
+.shortcuts{position:absolute;inset:1.4vh auto 1.4vh .65vw;display:flex;flex-flow:column wrap;gap:.75vh .2em;user-select:none;z-index:1;font-size:clamp(14px,var(--ui),20px)}
+.shortcuts button{display:flex;flex-flow:column;justify-content:center;align-items:center;position:relative;gap:.3em;width:6.6em;min-height:min(6.1em,11.6vh);padding:.26em .15em;line-height:1.27;color:white;text-shadow:0 1px 3px #001022,0 1px 6px #0009;border:1px solid transparent;border-radius:.36em}
+.shortcuts .d-icon{width:min(3.45em,7.45vh);height:min(3.45em,7.45vh);filter:drop-shadow(0 2px 3px #0013334d)}
+.shortcuts button:hover,.shortcuts button.selected{background:#d1ebff2b;border-color:#ffffff3d}
+.shortcuts button.selected{background:#b6e3ff47}
+.shortcuts button:focus-visible{outline:1px dashed white;outline-offset:-2px}
+.badge-dot{position:absolute;top:.12em;right:1.16em;min-width:1.55em;height:1.55em;padding:0 .22em;border-radius:999px;background:#d82622;color:#fff;font-size:.77em;font-weight:600;display:grid;place-items:center;border:1.5px solid #fff;text-shadow:none}
+.frame{position:absolute;width:min(72em,91%);height:min(45em,88%);min-width:24em;min-height:18em;display:grid;grid-template-rows:auto minmax(0,1fr);background:#fff;border:1px solid #172e4845;border-radius:10px;box-shadow:0 8px 22px #10213638;overflow:hidden;container-type:inline-size}
+.frame.frame-shop{width:min(26em,46%);height:min(36em,84%)}
+.frame.max{inset:0!important;width:auto!important;height:auto!important;max-width:none;border-radius:0;border:0}
+.frame.front:not(.max){border-color:#36567470;box-shadow:0 14px 42px #09173162,0 1px 6px #11385833}
+.frame-title{display:flex;align-items:center;gap:0;padding:0 0 0 .75em;background:#eef1f5;user-select:none;cursor:move;color:#2c3642;font-size:.96em}
+.frame-title strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;margin-left:.58em}
+.frame.max .frame-title{cursor:default}
+.frame.front .frame-title{background:#e7eff9;color:#11283c}
+.frame-title button{width:3.05em;height:2.42em;flex:none;display:grid;place-items:center}
+.frame-title button .d-line{width:1em;height:1em}
+.frame-title button:hover{background:#00000012}
+.frame-title button.close:hover{background:#cc2d27;color:white}
+.frame-body{min-height:0;overflow:hidden;position:relative;background:#fff}
+.frame-body:has(> .merchant){overflow:auto}
+/* 拖动区跨过窗口外缘，保留内侧的滚动条和 SSMS 分隔条。 */
+.frame:not(.max){overflow:visible;min-width:min(520px,100vw);min-height:min(320px,65dvh);max-width:100%;max-height:100%}
+.frame.max{min-width:0;min-height:0}
+.frame.frame-shop:not(.max){min-width:min(330px,100vw)}
+.frame:is(.frame-ssms,.frame-mail,.frame-files,.frame-im):not(.max){min-width:min(610px,100vw);min-height:min(380px,65dvh)}
+.frame:not(.max)>.frame-title{border-radius:9px 9px 0 0;overflow:hidden}
+.frame:not(.max)>.frame-body{border-radius:0 0 9px 9px}
+.frame>.frame-title{min-width:0;touch-action:none}
+.frame>[data-edge]{position:absolute;display:block;touch-action:none;user-select:none;z-index:49}
+.frame>[data-edge=n],.frame>[data-edge=s]{left:8px;right:8px;height:10px;cursor:ns-resize}
+.frame>[data-edge=w],.frame>[data-edge=e]{top:8px;bottom:8px;width:10px;cursor:ew-resize}
+.frame>[data-edge^=n]{top:-6px}
+.frame>[data-edge^=s]{bottom:-6px}
+.frame>[data-edge$=w]{left:-6px}
+.frame>[data-edge$=e]{right:-6px}
+.frame>:is([data-edge=ne],[data-edge=sw],[data-edge=nw],[data-edge=se]){width:16px;height:16px;cursor:nwse-resize}
+.frame>:is([data-edge=ne],[data-edge=sw]){cursor:nesw-resize}
+@container (max-width: 910px){
+  .frame-body :is(.im,.book,.mail-app){font-size:min(1em,1.98cqw)}
+  .frame-body .mail-app:not(.wide){grid-template-columns:8.5em 13.5em minmax(0,1fr)}
+  .frame-body .im,.frame-body .book{grid-template-columns:12em minmax(0,1fr)}
+  .frame-body .studio{font-size:min(var(--ui),2.1cqw)}
+}
+.taskbar{z-index:35;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.35em;padding:3px 0;border-top:1px solid #fff;background:linear-gradient(90deg,#eaf3ff,#f4f7fa 47%,#e5f0fb);color:#142334;user-select:none;font-size:clamp(14px,var(--ui),18px)}
+.desk-home,.desk-tray,.pinned{display:flex;align-items:center;gap:.29em;white-space:nowrap;min-width:0}
+.desk-home{padding-left:.72em}
+.desk-tray{justify-self:end}
+.taskbar button{position:relative;display:flex;justify-content:center;align-items:center;gap:.35em;min-width:2.65em;height:2.65em;border-radius:.34em;flex:none;border:1px solid transparent}
+.taskbar button:hover,.taskbar .front,.launch-panel button:hover{background:#ffffffbd;box-shadow:0 1px 3px #14365a15;border-color:#a2b3c225}
+.taskbar button:active .d-icon{transform:scale(.86)}
+.taskbar .d-icon{width:2em;height:2em;transition:transform .1s}
+.taskbar button.running::after{content:"";position:absolute;width:.54em;height:.21em;border-radius:2px;bottom:0;left:50%;transform:translateX(-50%);background:#536679}
+.taskbar button.front::after{width:1.25em;background:#0067c0}
+.taskbar .badge-dot{top:-.09em;right:-.19em}
+.taskbar .home{padding-inline:.4em;font-weight:500}
+.taskbar .home img{width:1.55em;height:1.55em}
+.taskbar .source{font-size:.81em;max-width:12.5em;overflow:hidden;text-overflow:ellipsis}
+.desk-clock{text-align:right;font-size:.85em;line-height:1.28;min-width:5.5em;margin-right:.6em;font-variant-numeric:tabular-nums}
+.taskbar .show-desk{min-width:1.25em}
+.taskbar .show-desk i{width:2px;height:65%;background:#a5b4bf}
+.taskbar .show-desk:hover i{background:#1d465f}
+.launch-panel{position:absolute;bottom:.6em;left:50%;transform:translateX(-50%);background:#f3f7fdef;backdrop-filter:blur(32px);border:1px solid #fff9;border-radius:12px;z-index:46;box-shadow:0 12px 40px #06142d40;overflow:hidden;min-width:min(36em,96vw)}
+.launch-panel header{padding:1.45em 2.1em 1em;font-weight:600}
+.launch-panel>div{display:grid;grid-template-columns:repeat(4,1fr);padding:0 1.25em 1.8em;gap:.6em}
+.launch-panel button{border-radius:6px;padding:.65em .4em;font-size:.96em}
+.launch-panel .d-icon{width:2.6em;height:2.6em;display:block;margin:0 auto .36em}
+.launch-panel footer{display:flex;align-items:center;gap:.4em;padding:.55em 1.45em;background:#dee8f6a6;border-top:1px solid #ccd8e888}
+.launch-panel .avatar{width:2.3em;height:2.3em;border-radius:50%}
+@media(max-width:1120px){
+  .taskbar .pinned{gap:2px}
+  .taskbar button{min-width:2.4em}
+  .desk-home{padding-left:.2em}
+  .taskbar .source{max-width:9em;font-size:.74em}
+}
+@media(max-width:920px){.taskbar .source{display:none}.taskbar .d-icon{width:1.72em;height:1.72em}.taskbar button{min-width:2.2em}.desk-clock{display:none}}
+@media(prefers-reduced-motion:reduce){.taskbar .d-icon{transition:none}}

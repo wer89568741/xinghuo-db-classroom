@@ -1,0 +1,104 @@
+{
+  "episodeId": "E15",
+  "channels": [
+    {
+      "channelId": "CH_E15_TEAM",
+      "type": "project_group",
+      "name": "湘农鲜达·研发一组",
+      "members": [
+        "xu",
+        "lu",
+        "zhou",
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "CH_E15_PAIR",
+      "type": "dm",
+      "name": "A/B 工位搭档私聊",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E15_01",
+      "channelId": "CH_E15_TEAM",
+      "sender": "zhou",
+      "order": 1,
+      "triggerCondition": "ACT_E15_01 开场 1 分钟后（安静排队）",
+      "text": "县里联络员刚才又微信问了一句，说下午例会要用三家合作社的 10 月数据。咱们今天先定清楚口径，别到时候数对不上。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E15_01"
+      }
+    },
+    {
+      "msgId": "IM_E15_02",
+      "channelId": "CH_E15_PAIR",
+      "sender": "chen",
+      "order": 2,
+      "triggerCondition": "ACT_E15_02 学生首次运行 WHERE Remark = NULL 返回 0 行时触发（至多 1 条）",
+      "text": "我也踩这个坑了！O1502 的备注确实是空的，但 SQL 里不能用 = NULL，换成 IS NULL 马上就查出来了。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "你在笔记里圈出一行红字：Remark = NULL 返回 0 行不是没空值，而是三值逻辑 UNKNOWN，必须改写 IS NULL。",
+        "tang": "陈一航小窗发来提醒：我也踩坑了，O1502 的空备注用 = NULL 查不出来，得改 IS NULL！"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E15_02"
+      }
+    },
+    {
+      "msgId": "IM_E15_03",
+      "channelId": "CH_E15_TEAM",
+      "sender": "lu",
+      "order": 3,
+      "triggerCondition": "ACT_E15_03 学生运行 LEFT JOIN 仍只返回 2 行时触发",
+      "text": "盯住 WHERE 那一行：LEFT JOIN 补出来的空状态一碰 WHERE o.Status='已支付' 就被过滤掉了。把筛选条件挪进 ON 或者子查询再试一次。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E15_03"
+      }
+    },
+    {
+      "msgId": "IM_E15_04",
+      "channelId": "CH_E15_PAIR",
+      "sender": "tang",
+      "order": 4,
+      "triggerCondition": "ACT_E15_05 课程收束时触发",
+      "text": "我先把运营要的月报样式排好了，社均 150 元逐笔核对没差一分。明天机房实验四咱们再把单表明细和三社名单对照着过一遍！",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦发来消息：运营那版 150 元的月报草稿我先排好版了，明天实验四咱们再对照签约名单复核一遍。",
+        "tang": "你把排好版的 150 元运营月报草稿存进草稿箱，敲给陈一航：明天机房实验四咱们把单表明细再仔细核一遍。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E15_05"
+      }
+    }
+  ]
+}

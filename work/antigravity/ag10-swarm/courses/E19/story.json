@@ -1,0 +1,182 @@
+{
+  "episodeId": "E19",
+  "storyTitle": "每一家，都要算清楚",
+  "storylines": [
+    "career",
+    "growth",
+    "value"
+  ],
+  "pacingArchetype": "逐行对账与集合架构取舍型",
+  "opening": {
+    "page1": {
+      "title": "每一家，都要算清楚",
+      "episodeBadge": "第 19 集 · 工单 T07 · 游标与分社结算",
+      "sceneSummary": "助农直播临近，运营报表刚跑顺，老周却拿着一笔特殊订单急匆匆走来：顾客在一张订单 O1901 里同时买了两家合作社的水果，还退掉了其中一件。苏瑾摘下一边耳机转过椅子：“钱退给谁，从谁的账上扣，咱们得逐笔算清。”",
+      "hookQuestion": "同一张订单混着两家合作社的货又退了一件，数据库怎么按社逐笔对账——又什么时候该用集合查询替代游标？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": [
+        "zhou",
+        "su",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "animationBeats": [
+        "白色微缩办公室中，老周走到工位递出跨社退货单 O1901（总额 157 元、退货 39 元）",
+        "苏瑾转椅发问：按整单扣还是按明细归社扣？",
+        "镜头推入主角显示器，左侧展开 T-SQL 游标五步面板，右侧展开分社结算对账单"
+      ]
+    },
+    "page2": {
+      "title": "今日任务：游标逐社跟踪 × 集合查询复核",
+      "coreBusinessProblem": "跨社订单退货必须精准追踪到原订单明细与对应合作社，既要掌握 SQL Server 游标五步生命周期与防泄漏规范，也要具备“能用集合操作绝不滥用游标”的架构判断力。",
+      "objectiveBullets": [
+        "核清跨社订单 O1901（COOP_A 118 元、COOP_B 39 元退 39 元得 0 元，净额 118 元）与三社汇总池（净额 265 元）的明细归社口径。",
+        "完整跟踪 SQL Server 游标五步（DECLARE / OPEN / FETCH + WHILE @@FETCH_STATUS=0 / CLOSE / DEALLOCATE）并识破死循环与 16915 残留反例。",
+        "对比集合 GROUP BY / UPDATE 与游标的开销差异，沉淀规范的分社试算样本与待确认退款边界交给工单 08。"
+      ],
+      "keyKPoints": [
+        "K107",
+        "K108"
+      ],
+      "previewArtifacts": [
+        "01-跨社退货样例与集合对账.sql（沙盒实算）",
+        "02-SQLServer游标五步逐社结算模板.sql（静态语法核对/尚待机房验证）",
+        "03-游标三大反例与集合改写对照.sql",
+        "工单 08 结算试算输入样本清单"
+      ],
+      "readyCta": "坐下工作 · 进入分社对账工作台"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E19_01",
+      "title": "第一幕 · 跨社订单退了一件，钱从谁账上扣？",
+      "sceneType": "office_chibi",
+      "location": "研发一组办公室 → 跨社订单明细核查界面",
+      "sevenStepStage": "business_problem",
+      "summary": "老周带来跨两家合作社的订单 O1901（157 元，退 P2 39 元），苏瑾追问归属口径；学生通过 OrderItem → Product → Cooperative 确认必须按明细归社，避免整单混算让合作社账目倒挂。",
+      "cast": [
+        "zhou",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E19_01_1",
+          "visual": "老周展开跨社订单截图：P1 冰糖橙 2×59=118（COOP_A）+ P2 猕猴桃 1×39=39（COOP_B）",
+          "action": "苏瑾指出：订单表 Orders 本身没有 CoopID，合作社归属挂在商品上，退掉 P2 的 39 元只能冲回 COOP_B，COOP_A 的 118 元一分不能少。",
+          "teacherStopHere": true,
+          "classQuestion": "如果有人图省事按整张订单把 157 元记给 COOP_A，再把退货 39 元扣在 COOP_B 头上，虽然总额都是 118，错在哪里？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E19_02",
+      "title": "第二幕 · 游标五步逐社走查与集合查询对账",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 SQL 工作台（游标步进视图 + 集合结果表）",
+      "sevenStepStage": "operation",
+      "summary": "陆工示范用 LOCAL FAST_FORWARD 游标按 COOP_A → COOP_B → COOP_C 逐社走查毛额、退货与净额，拆解五步语法与 @@FETCH_STATUS 退出条件；学生随即用一条集合 GROUP BY 查询交叉验证完全一致。",
+      "cast": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E19_02_1",
+          "visual": "代码区高亮 DECLARE/OPEN/FETCH/WHILE/CLOSE/DEALLOCATE 五步，右侧变量监视器滚动显示 COOP_A→COOP_B→COOP_C→-1",
+          "action": "全班逐行追踪游标指针推进，确认循环前与循环末尾各有一次 FETCH NEXT，结束时成对执行 CLOSE 与 DEALLOCATE。",
+          "teacherStopHere": true,
+          "classQuestion": "每次执行 FETCH NEXT 后，@@FETCH_STATUS 返回 0 和 -1 分别代表什么？为什么循环结束必须既 CLOSE 又 DEALLOCATE？"
+        },
+        {
+          "beatId": "BEAT_E19_02_2",
+          "visual": "下方展示集合查询结果：O1901（A=118, B=0, 净额=118）；全池两单（A=177, B=0, C=88, 净额=265）",
+          "action": "学生在沙盒实算集合查询，确认单条集合 SQL 与游标逐社输出的分社金额完全闭合。",
+          "teacherStopHere": false
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E19_PROACTIVE_SET_FIRST",
+          "label": "学生主动提出汇总类需求直接用集合 GROUP BY 即可，无需写游标",
+          "condition": "在展开游标代码前或刚看完步进时，学生直接指出“按社汇总净额一条 GROUP BY/LEFT JOIN 就能完成，游标太慢”",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "不制造人为失误：陆工与苏瑾当场点赞这一架构直觉，顺势把游标定位为“必须理解原理并用于逐笔外部调用/复杂状态机兜底的工具”，随后把预置三大反例作为代码审查题交给全班挑错排雷。",
+          "reconvergeTo": "ACT_E19_04"
+        },
+        {
+          "branchId": "BR_E19_CURSOR_PITFALL_AUDIT",
+          "label": "通过陈一航的初版游标脚本排查三大经典陷阱",
+          "condition": "沿标准节奏审查未加 LOCAL/漏释放/滥用游标的初版脚本",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "全班一起抓出漏尾 FETCH 死循环、漏 CLOSE/DEALLOCATE 报 16915 与全表逐行 UPDATE 性能瓶颈，修订为“集合为主、游标规范兜底”的交付版本。",
+          "reconvergeTo": "ACT_E19_04"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E19_03",
+      "title": "第三幕 · 三大反例审查与“集合优先”架构拍板",
+      "sceneType": "split_comparison",
+      "location": "双屏对比：缺陷游标代码 vs 集合改写/规范游标",
+      "sevenStepStage": "counterexample",
+      "summary": "苏瑾拿出三段典型反例代码，带领两位新人逐一排查死循环、16915 残留错误和 RBAR 性能陷阱，并用四类业务场景确立“能用集合操作绝不用游标”的团队规范。",
+      "cast": [
+        "su",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E19_03_1",
+          "visual": "左侧三张红标反例卡（死循环 / Msg 16915 / RBAR 10 万次更新），右侧绿标规范修复卡",
+          "action": "对比四类游标（FAST_FORWARD/STATIC/KEYSET/DYNAMIC）的内存与可见性代价，完成 4 个助农场景的架构判别。",
+          "teacherStopHere": true,
+          "classQuestion": "同样是给已结算订单改状态，为什么单条 UPDATE ... WHERE 比游标逐行 UPDATE 快几个数量级？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E19_04",
+      "title": "第四幕 · 交接工单 08 样本与台灯下的“一分钱”悬念",
+      "sceneType": "comic_portrait",
+      "location": "星火邮箱交接 → 傍晚办公室陆工桌前",
+      "sevenStepStage": "business_explanation",
+      "summary": "两位新人提交跨社退货对账单与工单 08 试算样本清单，标明优惠分摊与跨月退款待业务确认；傍晚陆工把两张试算单叠在台灯下，指出最后一行差了一分钱，精准衔接到第 20 课。",
+      "cast": [
+        "lu",
+        "zhou",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E19_04_1",
+          "visual": "星火邮箱回信附上 157→118 分社对账表与待确认边界；切至陆工保温杯旁两张叠在一起的试算单",
+          "action": "陆工轻敲试算单底部：“原价退货算清了，可我刚拿 10 元优惠往三份里试分了一下——你们看，最后一行少了一分钱。”",
+          "teacherStopHere": true,
+          "classQuestion": "10 元平分三份保留两位小数，三份加起来为什么不是 10.00 元？留到下节课我们用 T-SQL 数据类型拆开看。"
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "主角为陈一航时，由“我”先顺手写出一段漏掉 DEALLOCATE 的游标草稿被苏瑾拦下，在唐悦协同核对下用集合查询验平 157→118 并补全规范模板。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "主角为唐悦时，由“我”主导用集合 GROUP BY 先算平跨社净额，并帮隔壁工位陈一航排查出他脚本里的漏释放与 RBAR 性能隐患；陈一航急性子先写游标草稿的归属不变。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

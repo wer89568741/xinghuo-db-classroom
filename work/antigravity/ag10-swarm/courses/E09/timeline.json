@@ -1,0 +1,214 @@
+{
+  "episodeId": "E09",
+  "totalMinutes": 90,
+  "bufferMinutes": 5,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节：建库建表主干规范与 CHECK 约束三组对照",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E09_S1_01",
+          "title": "开场冲突与旁路入口悬念（含跳课前情）",
+          "startMin": 0,
+          "endMin": 6,
+          "durationMinutes": 6,
+          "teachingStep": "business_problem",
+          "owner": "教师主持 + 老周/陈一航/唐悦/苏瑾",
+          "classroomAction": "展示两页动态开场与老周催问；暂停于两位新人签字“网页测试通过”处，提问全班还有哪条写入入口未测试。若学生提前识破页面校验漏洞，平滑切换至提前识破分支直接进入实证。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "两位实习生在网页端测了十一次负数都没通过，他们到底验证了哪一扇门？",
+            "如果仓库走批量导入入口直接写数据库，网页输入框里的校验还会生效吗？"
+          ],
+          "fallbackNote": "跳过E08的班级在此多停30秒展示前情速览卡，不提E08连错库插曲。"
+        },
+        {
+          "id": "E09_S1_02",
+          "title": "建库与建表主干精讲（K068–K077、六约束总览）",
+          "startMin": 6,
+          "endMin": 22,
+          "durationMinutes": 16,
+          "teachingStep": "opening",
+          "owner": "教师精讲 + 陆工技术注释",
+          "classroomAction": "串讲数据文件(.mdf)/日志文件(.ldf)、文件组、四大系统库红线、CREATE/ALTER/DROP DATABASE、三表数据类型与计算列，并对比无约束脚本与加约束脚本展示 PK/FK/UNIQUE/CHECK/DEFAULT/NOT NULL 六类约束定位。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么严禁直接在 master 或 model 系统库里建咱们的商品表和订单表？",
+            "三张表 Product、Customer、Orders 从空库建起，应该先建哪两张、后建哪一张？"
+          ],
+          "fallbackNote": "进度偏紧时将文件组与 ALTER DATABASE 恢复模式压缩为 2 分钟摘要。"
+        },
+        {
+          "id": "E09_S1_03",
+          "title": "读懂 UPDATE 写法与组 1 负库存预测",
+          "startMin": 22,
+          "endMin": 28,
+          "durationMinutes": 6,
+          "teachingStep": "prediction",
+          "owner": "全班书面预测 + 教师抽问",
+          "classroomAction": "聚焦 UPDATE Product SET Stock = -5 WHERE ProductID = 'P1'，指导学生读出目标表、赋值目标与 WHERE 条件，在记录单写下无约束副本与有约束副本的预期执行提示及 P1 回查箱数。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "执行这条 UPDATE 语句后，左侧无约束副本和右侧有约束副本，分别会改动几行？",
+            "如果报错了，我们为什么还要再去 SELECT 回查一遍 P1 的库存？"
+          ],
+          "fallbackNote": "先举手投票统计预测分布，再进入运行，绝不直接揭晓答案。"
+        },
+        {
+          "id": "E09_S1_04",
+          "title": "CHECK 约束三组对照实验（-5 / 0 / 8）",
+          "startMin": 28,
+          "endMin": 45,
+          "durationMinutes": 17,
+          "teachingStep": "operation",
+          "owner": "师生操作 constraint_contrast_lab + 苏瑾/唐悦/陆工点评",
+          "classroomAction": "严格每组复位至干净起点 P1=5，依次跑完组 1（-5 对比拒与过）、组 2（0 辨析 Stock >= 0 与 Stock > 0，演示误写 > 0 误杀售罄反例）、组 3（8 验证正常盘点并澄清 SET 为直接赋值而非 5+8=13）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "唐悦问：如果把规则写成 Stock > 0，那最后一箱冰糖橙卖完时系统会发生什么？",
+            "组 3 执行 SET Stock = 8 后库存变成 8 而不是 13，原因是什么？"
+          ],
+          "fallbackNote": "放大右侧 P1 库存数字卡片，确保教室最后一排看清负号 -5 与数字 0。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节：客户外键对照、反例恢复与许岚分栏决策",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E09_S2_01",
+          "title": "陌生客户 C999 vs 合法客户 C1 外键对照（K158 / K078）",
+          "startMin": 45,
+          "endMin": 60,
+          "durationMinutes": 15,
+          "teachingStep": "counterexample",
+          "owner": "老周补单触发 + 全班预测与实操对照",
+          "classroomAction": "切至订单补录场景，每组从 Customer={C1,C2}、Orders=1..4 起步：先预测再跑组 4（插入 C999，无外键成 5 单含 1 条孤儿单，有外键拒绝仍 4 单 0 孤儿），再跑组 5（插入 C1，两边均成 5 单且归属完整）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "同样是被数据库拒绝，C999 的报错和刚才 -5 的报错有什么本质不同？",
+            "为什么把 C999 改成 C1 之后，我们除了数订单总数，还要再查一次客户归属？"
+          ],
+          "fallbackNote": "并排高亮 Customer 与 Orders 两表，直观展示第 5 单是否出现断链。"
+        },
+        {
+          "id": "E09_S2_02",
+          "title": "典型反例拆解与恢复方案（K076 / K077 / K080）",
+          "startMin": 60,
+          "endMin": 72,
+          "durationMinutes": 12,
+          "teachingStep": "root_cause",
+          "owner": "教师示范 + 陆工排错三步法",
+          "classroomAction": "结合 lab/04-错误反例与恢复.sql 拆解四类高频报错与恢复：已有 -5 脏数据时补加 CHECK 失败（先查脏数据→修正→再加约束）、存在外键时直接 DROP 父表或 DELETE 在用客户 C1 被拦截、读懂 DELETE 与 DROP 区别及改前 SELECT 确认范围。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果表里已经混进了 -5 的脏库存，直接执行 ALTER TABLE ADD CHECK 会成功吗？应该分哪三步修？",
+            "为什么数据库默认不让直接 DELETE 客户 C1？现实业务遇到停用客户通常怎么处理？"
+          ],
+          "fallbackNote": "明确标注 SQL Server 547/3726 错误号属于尚待机房验证项，不冒充实测。"
+        },
+        {
+          "id": "E09_S2_03",
+          "title": "许岚蓝文件夹分栏决策与订单明细迁移检验（R4 / R18）",
+          "startMin": 72,
+          "endMin": 85,
+          "durationMinutes": 13,
+          "teachingStep": "business_explanation",
+          "owner": "许岚追问 + 学生独立填报与口头汇报",
+          "classroomAction": "返回办公室面对许岚蓝文件夹追问，全班 7 分钟完成两栏决策回报（区分写入模拟与真实文件导入、明确左栏可以演示与右栏暂缓上线）；随后 6 分钟完成 R4 独立迁移题（订单明细数量为 0 与商品不存在分别选何种约束）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "五组数据库模拟对照全过了，现在能直接答应老周让仓库明天传正式批量表吗？差哪项证据？",
+            "换成订单明细表：购买数量写成 0 和商品号写成 P999，分别该用 CHECK 还是外键？数量边界能带等号吗？"
+          ],
+          "fallbackNote": "教师根据学生实际完成证据决定是否确认写入本班记忆，绝不越权自动记档。"
+        },
+        {
+          "id": "E09_S2_04",
+          "title": "全课收束、弹性机动与 E10 实验二预告",
+          "startMin": 85,
+          "endMin": 90,
+          "durationMinutes": 5,
+          "teachingStep": "buffer",
+          "owner": "教师收尾 + 苏瑾下集悬念",
+          "classroomAction": "机动消化前序环节遗留追问；对照六类约束口诀收尾，展示苏瑾下集预告“明天换一台空电脑，还能给我演示一遍吗？”，明确 E10 机房实验二需在 SQL Server/SSMS 从空库独立建三表、补产地并交换复跑。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "下节实验二换到同伴的空电脑重新执行你的建表脚本，哪一步最容易先卡住？"
+          ],
+          "fallbackNote": "此 5 分钟兼作整节课缓冲池，可向前吸收讨论超时。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "机房设备开机延迟超过 10 分钟、跨班衔接复习耗时过长或课堂讨论超时导致预计总时长超过 90 分钟时启动。",
+    "cuttableSegments": [
+      "E09_S1_02 中 K069 文件组细节与 K072 ALTER DATABASE 恢复模式细节（压缩 5 分钟，转为课后自读 handbook.md）",
+      "E09_S1_02 中 K075 计算列 PERSISTED 语法展开（压缩 3 分钟，仅保留库存货值计算列概念示意）",
+      "E09_S2_02 中反例 B（删父表）与反例 D（删客户 C1）由分步运行改为口述归纳+总表对照（压缩 7 分钟）"
+    ],
+    "minimumCorePath": "保底 70 分钟必达闭环：开场旁路悬念（4分）→ 三表结构与六约束核心定位（10分）→ CHECK 三组对照 -5/0/8（17分）→ 外键两组对照 C999/C1（15分）→ 反例 C 脏数据清理原则（5分）→ 许岚分栏决策与订单明细 R4 迁移题（14分）→ 预告 E10（5分）。",
+    "timeSavedMinutes": 15
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "阿里云百炼云端 TTS 实时语音合成",
+      "在线大模型临场角色点评"
+    ],
+    "localSubstitutes": [
+      "本地离线预览器内置的 constraint_contrast_lab 五组沙盒实算对照台",
+      "dialogue.json 中全部预写固定台词、口语字幕与三级渐进提示文本",
+      "lab/ 目录下四份离线 T-SQL 脚本与 student/ 下三份本地纸面/电子记录单"
+    ],
+    "continuitySteps": "断网时自动切换为“纯字幕 + 预写三级提示 + 本地离线沙盒实验台”模式，不启动任何本地语音推理模型；若极端情况下无法打开浏览器预览器，教师直接投屏 handbook.md 第 4 节五组对照表与 lab/01–04 脚本，配合白板完成先预测、再揭示回查、后分栏回报的完整七步闭环。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "E09_S1_01",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "skip_to_next"
+      ],
+      "promptForClass": "先别点开电脑。陈一航和唐悦测了十一次网页输入框都拦住了负数，你们觉得现在可以签“测试通过”吗？"
+    },
+    {
+      "segmentId": "E09_S1_04",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "reset_lab",
+        "step_back"
+      ],
+      "promptForClass": "请确认起点已经复位回 P1=5 箱。先在纸上写下你的预测，再看左右两个副本的回查结果。"
+    },
+    {
+      "segmentId": "E09_S2_01",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "reset_lab"
+      ],
+      "promptForClass": "同样是报错拒绝，C999 补单被拦和刚才 -5 库存被拦，数据库分别是在核查什么？"
+    },
+    {
+      "segmentId": "E09_S2_03",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "trigger_ai",
+        "skip_to_next"
+      ],
+      "promptForClass": "许岚已经翻开蓝文件夹了。请用一句话同时讲清：周五能演示什么、仓库批量导单现在能不能上线、还差什么证据？"
+    }
+  ]
+}

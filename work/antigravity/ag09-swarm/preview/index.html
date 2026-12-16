@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星火数科 · 湘农鲜达 | 全学期 24 课课程预览器（AG09）</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">星火</div>
+      <div>
+        <div class="brand-title">星火数科 · 湘农鲜达｜全学期 24 课课程预览器</div>
+        <div class="brand-sub" id="topbar-subtitle">数据库原理与应用（D7310260）· 零外部依赖离线预览</div>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="pill-switch" title="切换学生视图 / 教师控场视图">
+        <button id="btn-view-student" type="button">学生视图</button>
+        <button id="btn-view-teacher" type="button" class="teacher-btn active">教师视图</button>
+      </div>
+
+      <div class="pill-switch" title="切换双主角视角（不改犯错归属）">
+        <button id="btn-hero-chen" type="button" class="active">陈一航 (A座)</button>
+        <button id="btn-hero-tang" type="button" class="tang-btn">唐悦 (B座)</button>
+      </div>
+
+      <button id="btn-quiet" class="ctrl-btn" type="button" title="快捷键 F7：安静模式（静音语音与IM提醒）">🔇 F7 安静</button>
+      <button id="btn-pause" class="ctrl-btn" type="button" title="快捷键 F8：暂停课堂播放与计时">⏸ F8 暂停</button>
+      <button id="btn-skip-recap" class="ctrl-btn" type="button" title="查看本课跳课前情补充与注入现场">⏭ 跳课前情</button>
+      <button id="btn-drop-expired" class="ctrl-btn" type="button" title="模拟重跑/回退，立即丢弃过期消息队列">🗑 丢弃过期队列</button>
+      <button id="btn-art-gallery" class="ctrl-btn" type="button" title="打开全学期专属 16:9 原画画廊（8 张）">🎨 原画画廊 (8)</button>
+      <button id="btn-projector" class="ctrl-btn" type="button" title="切换教室大字投屏字号">🖥 大字投屏</button>
+    </div>
+  </header>
+
+  <div id="isolation-bar" class="isolation-bar teacher">
+    <span id="isolation-text">【教师控场视图】已解锁教师走课单、提问提示阶梯、AI 角色边界与验收核查（切至“学生视图”将严格隐藏教师专用资料）</span>
+    <span id="status-badges">
+      <span class="badge badge-blue" id="badge-loaded-count">扫描课程包中…</span>
+      <span class="badge badge-gray" id="badge-queue-count">待播队列：0</span>
+    </span>
+  </div>
+
+  <nav class="nav-tabs">
+    <div class="tab-list" id="main-tabs">
+      <button class="tab-btn active" data-tab="overview" type="button">① 全学期 24 课总览</button>
+      <button class="tab-btn" data-tab="opening" type="button">② 两页动态开场</button>
+      <button class="tab-btn" data-tab="story" type="button">③ 剧情与角色对话</button>
+      <button class="tab-btn" data-tab="comms" type="button">④ 星火邮箱 &amp; IM</button>
+      <button class="tab-btn" data-tab="widget" type="button">⑤ 课内特色交互</button>
+      <button class="tab-btn" data-tab="ops" type="button">⑥ 90分钟走课 &amp; 验收</button>
+    </div>
+
+    <div class="lesson-quick-picker">
+      <label for="quick-lesson-select" style="font-size:12px;color:var(--text-muted);font-weight:600;">当前课次：</label>
+      <select id="quick-lesson-select"></select>
+      <button id="btn-refresh-courses" class="btn btn-sm" type="button" title="重新扫描磁盘 courses/E01..E24">↻ 刷新扫描</button>
+    </div>
+  </nav>
+
+  <main class="main-wrap" id="app-root">
+    <div class="card">正在加载全学期 24 课数据与公共标准……</div>
+  </main>
+
+  <div id="modal-root"></div>
+
+  <div id="pause-overlay" class="pause-overlay hidden">
+    <div style="font-size:44px;">⏸</div>
+    <h2 style="margin:0;">课堂已暂停（F8）</h2>
+    <p style="margin:0;max-width:520px;color:#cbd5e1;">已暂停自动对白播报、计时与互动回放。班级档案与当前实验现场已安全保留，随时可恢复授课。</p>
+    <button id="btn-resume-pause" class="btn btn-primary" type="button" style="font-size:16px;padding:10px 22px;">▶ 恢复授课（F8）</button>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

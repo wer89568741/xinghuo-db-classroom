@@ -1,0 +1,79 @@
+{
+  "episodeId": "E18",
+  "criteria": [
+    {
+      "id": "ACC_E18_01",
+      "category": "db_result",
+      "description": "正确创建并核验 vw_CoopMonthlySales（返回三社 100/200/0 元）与脱敏视图 vw_CoopOrderMasked，证实基表变动实时同步至视图。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "运行离线沙盒核对视图返回行与基表联动，并静态核对 T-SQL 语法"
+    },
+    {
+      "id": "ACC_E18_02",
+      "category": "db_result",
+      "description": "在相同数据与筛选条件下，验证建索引前后与 SARGable 改写前后返回结果集 100% 一致（3 笔 2026-10 已支付订单合计 300 元）。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "对照无索引、建索引与半开区间改写三组查询返回行"
+    },
+    {
+      "id": "ACC_E18_03",
+      "category": "business_evidence",
+      "description": "准确解释聚合/多表视图更新限制（4406/4405）、WITH CHECK OPTION 保护机制、聚集/非聚集/覆盖索引区别及三大索引失效反例。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "核对学生记录单中的反例归因与改写 SQL"
+    },
+    {
+      "id": "ACC_E18_04",
+      "category": "risk_statement",
+      "description": "明确分开标注沙盒等价实算、教学示意逻辑读与待机房 SQL Server 实测，并给出拒绝全列盲目建索引的写入代价说明。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "检查星火邮箱回信中的读写权衡结论与口径标注"
+    },
+    {
+      "id": "ACC_E18_05",
+      "category": "handover_artifact",
+      "description": "提交结构规范的视图与索引建议单，明确列出需在机房 SQL Server 开启 SET STATISTICS IO ON 补验的实测项。",
+      "verificationLabel": "尚待机房验证",
+      "mustPass": true,
+      "checkMethod": "检查学生任务单与待机房实测清单"
+    }
+  ],
+  "deliverables": [
+    { "id": "DEL_E18_01", "name": "第18课视图与索引实操任务书", "audience": "student", "required": true, "relativePath": "./student/任务书.md" },
+    { "id": "DEL_E18_02", "name": "视图边界与索引计划对照记录单", "audience": "student", "required": true, "relativePath": "./student/视图边界与索引计划对照记录单.md" },
+    { "id": "DEL_E18_03", "name": "运营优化与索引保留建议回信模板", "audience": "student", "required": true, "relativePath": "./student/运营优化回信模板.md" },
+    { "id": "DEL_E18_04", "name": "第18课值班手册", "audience": "class", "required": true, "relativePath": "./handbook.md" },
+    { "id": "DEL_E18_05", "name": "第18课教师专用走课单（严禁分发学生）", "audience": "teacher", "required": true, "relativePath": "./teacher-runbook.md" }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student/任务书.md",
+      "./student/视图边界与索引计划对照记录单.md",
+      "./student/运营优化回信模板.md",
+      "./student/E18-运营慢查询原脚本-待排查.sql"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-runbook.md",
+      "./lab/01-七表样本与运营视图.sql",
+      "./lab/02-索引创建与失效改写.sql",
+      "./lab/counterexamples-and-recovery.md"
+    ],
+    "forbiddenInStudent": [
+      "teacher-runbook",
+      "教师走课单",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

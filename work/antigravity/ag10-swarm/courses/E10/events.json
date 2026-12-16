@@ -1,0 +1,120 @@
+{
+  "episodeId": "E10",
+  "events": [
+    {
+      "eventId": "EVT_E10_THREE_TABLE_FROM_SCRATCH",
+      "title": "从空库按依赖顺序建成三表并无损增补产地列",
+      "storyline": "career",
+      "firstAppearsIn": "E10",
+      "prerequisiteEvents": [
+        "EVT_E09_NEGATIVE_STOCK_CHECK",
+        "EVT_E09_ORPHAN_ORDER_C999"
+      ],
+      "triggerCondition": "完成环境只读核对、空库按序建立 Product/Customer/Orders（1/2/4 行，P1=5），并执行 ALTER TABLE 增加 Origin 列且回填 N'黔阳' 后回查无损",
+      "involvedRoles": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "湘农鲜达试运行库首次摆脱临时演示快照，具备从空库重建与无损字段演进的基础工程能力。",
+      "knowledgeIds": [
+        "K172"
+      ],
+      "followUpEpisodes": [
+        "E11",
+        "E14",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E10 完成三表试运行库从空库搭建（1/2/4 行，P1=5），并保留存量数据通过 ALTER TABLE 补齐产地列为“黔阳”。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当本班跳过 E08 或 E09 直接进入 E10 实验二时启用",
+        "injectedContext": "直接提供试运行三表的需求规格书与约束清单（Product 需 Stock>=0，Orders 需引用 Customer），无需依赖前两课的口头剧情铺垫。",
+        "suppressJokesOrCallbacks": [
+          "E08 连错库刷新三次的往事",
+          "E09 陈一航与唐悦第十一遍点提交的签字梗"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E10_PEER_REPLAY_AND_IDEMPOTENCY",
+      "title": "同桌异库盲跑与本人同库幂等再跑双重验收通过",
+      "storyline": "growth",
+      "firstAppearsIn": "E10",
+      "prerequisiteEvents": [
+        "EVT_E10_THREE_TABLE_FROM_SCRATCH"
+      ],
+      "triggerCondition": "完成同桌在另一空库盲跑记录、修订脚本并实现同库二次执行零报错且行数仍为 1/2/4、P1 仍为 5 箱且产地为“黔阳”",
+      "involvedRoles": [
+        "lu",
+        "su",
+        "chen",
+        "tang",
+        "xu"
+      ],
+      "businessImpact": "两位新人首次不再依赖陆工口头救场，建立“可移植（异库首跑）+ 可重跑（同库幂等）”的交接标准，写入研发一组值班手册。",
+      "knowledgeIds": [
+        "K172"
+      ],
+      "followUpEpisodes": [
+        "E14",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E10 通过脚本互换盲跑与同库幂等再跑（两次回查均为 1/2/4 行、P1=5、Origin='黔阳'），确立脚本可交接标准。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当直接跳入第二节互换复跑环节时启用",
+        "injectedContext": "直接提供 v1.0 含典型缺列/无幂等守卫问题的对照脚本样本，从异库首跑排错切入。",
+        "suppressJokesOrCallbacks": [
+          "未在第一节发生的本班个人具体报错台词"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E10_ORDERITEM_MIGRATION_AND_E11_HOOK",
+      "title": "个人独立迁移 OrderItem 与合作社换号伏笔",
+      "storyline": "bond",
+      "firstAppearsIn": "E10",
+      "prerequisiteEvents": [
+        "EVT_E10_PEER_REPLAY_AND_IDEMPOTENCY"
+      ],
+      "triggerCondition": "完成末尾 15 分钟个人独立 OrderItem 迁移（验证合法行、Quantity=0 与 ProductID='P999'），提交交接回信并触发合作社换号消息",
+      "involvedRoles": [
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "验证学生把建表与约束能力独立迁移到新业务表的掌握度，并自然衔接 E11 合作社旧宽表电话改八遍的规范化难题。",
+      "knowledgeIds": [
+        "K172"
+      ],
+      "followUpEpisodes": [
+        "E11",
+        "E13",
+        "E14"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班已完成 E10 订单明细个人迁移任务并记录沙盒/机房验证边界，已收到合作社更换联系电话的新业务线索。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当仅单独抽取末尾 OrderItem 迁移题练习时启用",
+        "injectedContext": "提供已建好并验证通过的三表基线（Product P1=5/黔阳、Customer C1/C2、Orders 1..4），直接开展 OrderItem 独立设计与双反例验证。",
+        "suppressJokesOrCallbacks": [
+          "合作社前期纸单编号的具体历史细节"
+        ]
+      }
+    }
+  ]
+}

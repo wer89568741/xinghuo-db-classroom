@@ -1,0 +1,173 @@
+{
+  "episodeId": "E18",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E18_01",
+      "actId": "act_01",
+      "speaker": "zhou",
+      "emotion": "urgent",
+      "text": "山南社答应上直播了！运营刚刷新了三遍新报表还在转圈，合作社也等着看自己的订单——到底出来了吗？",
+      "spokenText": "山南社答应上直播了！运营刚刷新了三遍新报表还在转圈，合作社也等着看自己的订单，到底出来了吗？",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E18_02",
+      "actId": "act_01",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "先别急着把七张底表全敞开。逻辑封装和安全边界交给视图，查得慢不慢交给执行计划和索引，两件事分开看。",
+      "spokenText": "先别急着把七张底表全敞开。逻辑封装和安全边界交给视图，查得慢不慢交给执行计划和索引，两件事分开看。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E18_03",
+      "actId": "act_02",
+      "speaker": "su",
+      "emotion": "playful_sharp",
+      "text": "视图写得挺清爽。那我直接对着月报汇总视图改一下 C 社成交额，或者把单表视图里的商品改成一块钱，看看会怎样？",
+      "spokenText": "视图写得挺清爽。那我直接对着月报汇总视图改一下 C 社成交额，或者把单表视图里的商品改成一块钱，看看会怎样？",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E18_04",
+      "actId": "act_03",
+      "speaker": "lu",
+      "emotion": "teaching",
+      "text": "一张表里正文只能按一种顺序排，这就是聚集索引；书前面的检字表可以做好几套，就是非聚集索引。先核对建前后查出来的行数完全一样，再看读页数。",
+      "spokenText": "一张表里正文只能按一种顺序排，这就是聚集索引；书前面的检字表可以做好几套，就是非聚集索引。先核对建前后查出来的行数完全一样，再看读页数。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E18_05",
+      "actId": "act_04",
+      "speaker": "chen",
+      "emotion": "eager",
+      "text": "索引这么管用，干脆把订单表和商品表每一列都建上索引，直播那天肯定飞快！",
+      "spokenText": "索引这么管用，干脆把订单表和商品表每一列都建上索引，直播那天肯定飞快！",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "索引这么管用，干脆把订单表和商品表每一列都建上索引，直播那天肯定飞快！",
+        "tang": "唐悦你看，索引这么管用，干脆把订单表和商品表每一列都建上索引，直播那天肯定飞快——哎，陆工怎么又拧保温杯了？"
+      }
+    },
+    {
+      "id": "DLG_E18_06",
+      "actId": "act_04",
+      "speaker": "su",
+      "emotion": "analytical",
+      "text": "不止写入变慢。你刚给 OrderTime 建了索引，可报表里写的是 YEAR(OrderTime) = 2026，执行计划根本没走你的索引。",
+      "spokenText": "不止写入变慢。你刚给下单时间建了索引，可报表里写的是用年份函数包住下单时间等于二零二六，执行计划根本没走你的索引。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E18_07",
+      "actId": "act_04",
+      "speaker": "zhou",
+      "emotion": "relieved_next",
+      "text": "报表终于不转圈了！不过三家社又来问了：一笔跨两家社的订单退了一件，钱该从谁账上扣？明天的结算单你们可得算清楚。",
+      "spokenText": "报表终于不转圈了！不过三家社又来问了：一笔跨两家社的订单退了一件，钱该从谁账上扣？明天的结算单你们可得算清楚。",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": true
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E18_01",
+      "label": "问陆工：普通视图能替代索引提速吗？",
+      "targetRole": "lu",
+      "promptTemplate": "结合视图定义与执行计划，引导学生区分逻辑封装与物理查找加速，不直接背书。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "视图查询与原 SELECT 的等价访问路径",
+      "offlineFallbackText": "先看看视图里存的是“查询语句”还是“查出来的结果表”。每次查普通视图都会展开原 SQL，扫多少页还是多少页。"
+    },
+    {
+      "triggerId": "TRG_E18_02",
+      "label": "问苏瑾：为什么加了索引还是全表扫描？",
+      "targetRole": "su",
+      "promptTemplate": "针对学生提供的 WHERE 条件（如列上套函数或前导通配符），按三级提示引导发现非 SARGable 写法。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "3 类索引失效改写前后对照表",
+      "offlineFallbackText": "你把索引列包进函数或前面加了百分号，B+ 树就没法按目录前缀定位了。试着让索引列单独站在比较符号左边。"
+    },
+    {
+      "triggerId": "TRG_E18_03",
+      "label": "问老周：合作社看对账视图需要哪些字段？",
+      "targetRole": "zhou",
+      "promptTemplate": "站在合作社与运营业务视角说明对账必需列，配合界定脱敏视图范围。",
+      "allowedHintLevels": [1],
+      "expectedEvidenceRef": "vw_CoopOrderMasked 字段清单",
+      "offlineFallbackText": "合作社只关心自家商品卖了哪几单、数量、成交价和订单状态，不需要知道买家的完整手机号和住址。"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "七表已定稿、运营高频报表慢查询现状、视图概念与更新限制、聚集/非聚集/覆盖索引与读写权衡原则"
+      ],
+      "doesNotKnowYet": [
+        "第19课跨社退货的具体结算金额边界、第23课直播夜最后一箱并发事故"
+      ],
+      "allowedFocus": "执行计划读写分析、聚集与非聚集索引选型、实测与示意口径区分",
+      "forbiddenActions": [
+        "不编造 SQL Server 实测逻辑读或毫秒数",
+        "不替学生直接写出完整索引 DDL 解答"
+      ],
+      "hintLadder": [
+        "建完索引先核对返回行数有没有变化，再看查询条件里的列顺序和索引键顺序一致吗？",
+        "想想查询计划里的 Clustered Index Scan 和 Index Seek 区别，以及 Key Lookup 是怎么产生的。",
+        "尝试在 Orders 上按高频过滤列 (Status, OrderTime) 建复合索引，并用 INCLUDE 带上查询所需的 CustomerID。"
+      ]
+    },
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "视图不可更新的 4405/4406 边界、WITH CHECK OPTION 拦截规则、非 SARGable 三类索引失效反例"
+      ],
+      "doesNotKnowYet": [
+        "学生在真实 SQL Server 机房尚未运行的 STATISTICS IO 实测输出"
+      ],
+      "allowedFocus": "视图更新越界测试、索引失效反例、未实测边界把关",
+      "forbiddenActions": [
+        "不得把 SQLite EXPLAIN QUERY PLAN 或教学示意数字标成 SQL Server 实测通过",
+        "不替学生修改慢查询"
+      ],
+      "hintLadder": [
+        "你建的索引列是 OrderTime，可你 WHERE 里比较的到底是谁？",
+        "检查有没有对索引列套用 YEAR/MONTH 函数、前导百分号 LIKE 或字符串与数字混比。",
+        "把 YEAR(OrderTime)=2026 AND MONTH(OrderTime)=10 改写为 OrderTime >= '2026-10-01' AND OrderTime < '2026-11-01'。"
+      ]
+    },
+    {
+      "roleId": "zhou",
+      "knowsInThisEpisode": [
+        "C 社已同意参加直播、运营刷新报表慢、合作社想核对自家订单、下集将出现跨两社退货结算诉求"
+      ],
+      "doesNotKnowYet": [
+        "聚集索引 B+ 树底层页结构、SQL Server 4405/4406 错误码或 SARGable 术语"
+      ],
+      "allowedFocus": "提出运营响应体验、合作社对账字段需求以及直播下单不能变慢的业务约束",
+      "forbiddenActions": [
+        "不得化身数据库理论教师讲索引页分裂或 T-SQL 语法"
+      ],
+      "hintLadder": [
+        "运营急着看三家合作社的成交进度，但前端顾客下单可千万不能跟着卡顿。",
+        "合作社只想核对自家商品的订单数和金额，不需要看到客户隐私信息。",
+        "把哪些索引值得留、哪些只是模拟推演待机房复核，清清楚楚回信给我。"
+      ]
+    }
+  ]
+}

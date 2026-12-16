@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E23",
+  "lessonNo": 23,
+  "week": 15,
+  "title": "事务与并发控制",
+  "storyTitle": "最后一箱冰糖橙",
+  "subtitle": "直播只剩一箱，能接几单？四条主线正式汇合",
+  "tickets": [
+    "T09"
+  ],
+  "stageId": "stage5",
+  "act": 4,
+  "room": "机房",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "chapter": "8.3",
+  "sections": [
+    "6.7"
+  ],
+  "knowledgePoints": [
+    "K139",
+    "K140",
+    "K141",
+    "K142",
+    "K143"
+  ],
+  "reviewKnowledgePoints": [
+    "K130",
+    "K135",
+    "K160"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E17",
+      "E22"
+    ],
+    "knowledge": [
+      "K130",
+      "K135",
+      "K160"
+    ],
+    "skipEntryNotice": "跳过前置课次直接进入 E23 时，系统自动注入七表直播前夜标准快照：包含山南合作社（COOP_C）2026-12 直播期首笔有效订单 O23001，以及桥头合作社（COOP_A）商品 P1 黔阳冰糖橙剩余 1 箱的并发测试起点，不引用未经历班级的历史玩笑。"
+  },
+  "roles": [
+    "xu",
+    "lu",
+    "su",
+    "zhou",
+    "chen",
+    "tang",
+    "coop_c_rep",
+    "system"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "高并发应急止损与双分支压测验证型",
+  "storylinesConverged": [
+    "career",
+    "growth",
+    "bond",
+    "value"
+  ],
+  "luStatusInEpisode": "on_duty_assisting",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_Stage5_E23Lab",
+    "schemaStage": "stage5",
+    "verificationLabels": [
+      "静态语法核对",
+      "沙盒实算",
+      "教学模拟",
+      "尚待机房验证"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false,
+    "labNotice": "本课涉及双会话真并发、锁等待、SQL Server 四种事务隔离级别与 1205 死锁检测；预览器提供离线教学模拟与算术校验，真实双会话并发与 1205 报错须在机房 SQL Server 与 SSMS 独立练习库中实测，严禁冒充 SQL Server 正式实测。"
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "湘农鲜达七表体系与下单存储过程已通过常规 100 箱库存单线程及宽松并发校验；2026-12 助农直播期山南合作社（COOP_C）刚迎来首笔有效订单 O23001，随后桥头合作社 P1 黔阳冰糖橙进入仅剩 1 箱的并发抢购边界检验。",
+    "injectedArtifacts": [
+      "七表直播期合成起点脚本（./lab/01-初始化七表并发起点.sql）",
+      "COOP_C 首笔有效订单 O23001 确认单（与 E17 2026-10 月报零成交分属不同会计期间）",
+      "P1 最后一箱双会话并发对照推演场景（interactions.json）"
+    ],
+    "defaultPriorState": {
+      "coopCFirstPaidOrderId": "O23001",
+      "coopCFirstPaidPeriod": "2026-12",
+      "p1InitialStock": 1,
+      "p2DeadlockInitialStock": 5,
+      "luOnDuty": true,
+      "e22ProactiveCatch": false
+    }
+  }
+}

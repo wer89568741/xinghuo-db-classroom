@@ -1,0 +1,707 @@
+{
+  "browser": "msedge",
+  "timestamp": "2026-12-15T14:30:20.117Z",
+  "matrix": [
+    {
+      "label": "2560x1300@100% file",
+      "w": 2560,
+      "h": 1300,
+      "dpr": 1,
+      "results": {
+        "chen": {
+          "first": {
+            "frames": 431,
+            "avgMs": 7.53,
+            "avgFps": 132.8,
+            "p95Ms": 11.5,
+            "maxMs": 246,
+            "jankCount": 10,
+            "jankPoints": [
+              {
+                "atMs": 246,
+                "dtMs": 246
+              },
+              {
+                "atMs": 465,
+                "dtMs": 215.4
+              },
+              {
+                "atMs": 511,
+                "dtMs": 46.2
+              },
+              {
+                "atMs": 642,
+                "dtMs": 126.9
+              },
+              {
+                "atMs": 831,
+                "dtMs": 176.9
+              },
+              {
+                "atMs": 888,
+                "dtMs": 57.7
+              },
+              {
+                "atMs": 1046,
+                "dtMs": 146.2
+              },
+              {
+                "atMs": 1100,
+                "dtMs": 53.7
+              },
+              {
+                "atMs": 1708,
+                "dtMs": 88.4
+              },
+              {
+                "atMs": 1869,
+                "dtMs": 150
+              }
+            ]
+          },
+          "exit": {
+            "frames": 129,
+            "avgMs": 7.63,
+            "avgFps": 131,
+            "p95Ms": 19.2,
+            "maxMs": 142.3,
+            "jankCount": 4,
+            "jankPoints": [
+              {
+                "atMs": 423,
+                "dtMs": 38.3
+              },
+              {
+                "atMs": 569,
+                "dtMs": 142.3
+              },
+              {
+                "atMs": 788,
+                "dtMs": 96.1
+              },
+              {
+                "atMs": 908,
+                "dtMs": 88.5
+              }
+            ]
+          },
+          "quick": {
+            "frames": 123,
+            "avgMs": 5.97,
+            "avgFps": 167.4,
+            "p95Ms": 15.3,
+            "maxMs": 57.8,
+            "jankCount": 2,
+            "jankPoints": [
+              {
+                "atMs": 35,
+                "dtMs": 34.5
+              },
+              {
+                "atMs": 342,
+                "dtMs": 57.8
+              }
+            ]
+          }
+        },
+        "tang": {
+          "first": {
+            "frames": 611,
+            "avgMs": 5.19,
+            "avgFps": 192.8,
+            "p95Ms": 11.5,
+            "maxMs": 46.2,
+            "jankCount": 3,
+            "jankPoints": [
+              {
+                "atMs": 46,
+                "dtMs": 46.2
+              },
+              {
+                "atMs": 577,
+                "dtMs": 42.3
+              },
+              {
+                "atMs": 812,
+                "dtMs": 38.6
+              }
+            ]
+          },
+          "exit": {
+            "frames": 159,
+            "avgMs": 6.75,
+            "avgFps": 148.2,
+            "p95Ms": 15.3,
+            "maxMs": 84.6,
+            "jankCount": 3,
+            "jankPoints": [
+              {
+                "atMs": 50,
+                "dtMs": 50.1
+              },
+              {
+                "atMs": 842,
+                "dtMs": 42.3
+              },
+              {
+                "atMs": 946,
+                "dtMs": 84.6
+              }
+            ]
+          },
+          "quick": {
+            "frames": 133,
+            "avgMs": 5.58,
+            "avgFps": 179.2,
+            "p95Ms": 15.3,
+            "maxMs": 19.2,
+            "jankCount": 0,
+            "jankPoints": []
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "label": "1920x1080@100% file",
+      "w": 1920,
+      "h": 1080,
+      "dpr": 1,
+      "results": {
+        "chen": {
+          "first": {
+            "frames": 621,
+            "avgMs": 5.08,
+            "avgFps": 196.9,
+            "p95Ms": 7.8,
+            "maxMs": 150.1,
+            "jankCount": 3,
+            "jankPoints": [
+              {
+                "atMs": 150,
+                "dtMs": 150.1
+              },
+              {
+                "atMs": 1596,
+                "dtMs": 69.2
+              },
+              {
+                "atMs": 1839,
+                "dtMs": 92.4
+              }
+            ]
+          },
+          "exit": {
+            "frames": 167,
+            "avgMs": 6.24,
+            "avgFps": 160.2,
+            "p95Ms": 15.4,
+            "maxMs": 61.5,
+            "jankCount": 4,
+            "jankPoints": [
+              {
+                "atMs": 62,
+                "dtMs": 61.5
+              },
+              {
+                "atMs": 862,
+                "dtMs": 42.2
+              },
+              {
+                "atMs": 912,
+                "dtMs": 50.1
+              },
+              {
+                "atMs": 950,
+                "dtMs": 38.4
+              }
+            ]
+          },
+          "quick": {
+            "frames": 144,
+            "avgMs": 5.02,
+            "avgFps": 199.1,
+            "p95Ms": 11.5,
+            "maxMs": 26.8,
+            "jankCount": 0,
+            "jankPoints": []
+          }
+        },
+        "tang": {
+          "first": {
+            "frames": 694,
+            "avgMs": 4.58,
+            "avgFps": 218.4,
+            "p95Ms": 7.7,
+            "maxMs": 57.7,
+            "jankCount": 2,
+            "jankPoints": [
+              {
+                "atMs": 58,
+                "dtMs": 57.7
+              },
+              {
+                "atMs": 127,
+                "dtMs": 34.6
+              }
+            ]
+          },
+          "exit": {
+            "frames": 210,
+            "avgMs": 5,
+            "avgFps": 200,
+            "p95Ms": 7.8,
+            "maxMs": 34.6,
+            "jankCount": 1,
+            "jankPoints": [
+              {
+                "atMs": 773,
+                "dtMs": 34.6
+              }
+            ]
+          },
+          "quick": {
+            "frames": 156,
+            "avgMs": 4.76,
+            "avgFps": 210.2,
+            "p95Ms": 11.5,
+            "maxMs": 23,
+            "jankCount": 0,
+            "jankPoints": []
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "label": "1920x1080@125% http",
+      "w": 1536,
+      "h": 864,
+      "dpr": 1.25,
+      "results": {
+        "chen": {
+          "first": {
+            "frames": 738,
+            "avgMs": 4.33,
+            "avgFps": 230.9,
+            "p95Ms": 4,
+            "maxMs": 196.3,
+            "jankCount": 1,
+            "jankPoints": [
+              {
+                "atMs": 196,
+                "dtMs": 196.3
+              }
+            ]
+          },
+          "exit": {
+            "frames": 218,
+            "avgMs": 4.66,
+            "avgFps": 214.7,
+            "p95Ms": 7.7,
+            "maxMs": 46.2,
+            "jankCount": 1,
+            "jankPoints": [
+              {
+                "atMs": 473,
+                "dtMs": 46.2
+              }
+            ]
+          },
+          "quick": {
+            "frames": 169,
+            "avgMs": 4.3,
+            "avgFps": 232.5,
+            "p95Ms": 7.7,
+            "maxMs": 27.2,
+            "jankCount": 0,
+            "jankPoints": []
+          }
+        },
+        "tang": {
+          "first": {
+            "frames": 772,
+            "avgMs": 4.14,
+            "avgFps": 241.5,
+            "p95Ms": 4,
+            "maxMs": 77,
+            "jankCount": 1,
+            "jankPoints": [
+              {
+                "atMs": 77,
+                "dtMs": 77
+              }
+            ]
+          },
+          "exit": {
+            "frames": 245,
+            "avgMs": 4.29,
+            "avgFps": 233.3,
+            "p95Ms": 7.7,
+            "maxMs": 30.8,
+            "jankCount": 0,
+            "jankPoints": []
+          },
+          "quick": {
+            "frames": 176,
+            "avgMs": 4.24,
+            "avgFps": 235.9,
+            "p95Ms": 7.7,
+            "maxMs": 23.1,
+            "jankCount": 0,
+            "jankPoints": []
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "label": "1920x1080@150% file",
+      "w": 1280,
+      "h": 720,
+      "dpr": 1.5,
+      "results": {
+        "chen": {
+          "first": {
+            "frames": 738,
+            "avgMs": 4.26,
+            "avgFps": 234.6,
+            "p95Ms": 4,
+            "maxMs": 146.1,
+            "jankCount": 1,
+            "jankPoints": [
+              {
+                "atMs": 146,
+                "dtMs": 146.1
+              }
+            ]
+          },
+          "exit": {
+            "frames": 240,
+            "avgMs": 4.28,
+            "avgFps": 233.7,
+            "p95Ms": 7.6,
+            "maxMs": 45.9,
+            "jankCount": 1,
+            "jankPoints": [
+              {
+                "atMs": 46,
+                "dtMs": 45.9
+              }
+            ]
+          },
+          "quick": {
+            "frames": 175,
+            "avgMs": 4.13,
+            "avgFps": 241.9,
+            "p95Ms": 7.6,
+            "maxMs": 19.5,
+            "jankCount": 0,
+            "jankPoints": []
+          }
+        },
+        "tang": {
+          "first": {
+            "frames": 802,
+            "avgMs": 3.98,
+            "avgFps": 251.5,
+            "p95Ms": 4,
+            "maxMs": 69.2,
+            "jankCount": 1,
+            "jankPoints": [
+              {
+                "atMs": 69,
+                "dtMs": 69.2
+              }
+            ]
+          },
+          "exit": {
+            "frames": 254,
+            "avgMs": 4.13,
+            "avgFps": 241.9,
+            "p95Ms": 4.1,
+            "maxMs": 30.9,
+            "jankCount": 0,
+            "jankPoints": []
+          },
+          "quick": {
+            "frames": 186,
+            "avgMs": 4.01,
+            "avgFps": 249.3,
+            "p95Ms": 4,
+            "maxMs": 22.9,
+            "jankCount": 0,
+            "jankPoints": []
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "label": "1366x768@100% http",
+      "w": 1366,
+      "h": 768,
+      "dpr": 1,
+      "results": {
+        "chen": {
+          "first": {
+            "frames": 711,
+            "avgMs": 4.52,
+            "avgFps": 221.4,
+            "p95Ms": 7.6,
+            "maxMs": 207.7,
+            "jankCount": 2,
+            "jankPoints": [
+              {
+                "atMs": 208,
+                "dtMs": 207.7
+              },
+              {
+                "atMs": 804,
+                "dtMs": 46.2
+              }
+            ]
+          },
+          "exit": {
+            "frames": 234,
+            "avgMs": 4.39,
+            "avgFps": 227.9,
+            "p95Ms": 7.7,
+            "maxMs": 46,
+            "jankCount": 1,
+            "jankPoints": [
+              {
+                "atMs": 46,
+                "dtMs": 46
+              }
+            ]
+          },
+          "quick": {
+            "frames": 174,
+            "avgMs": 4.16,
+            "avgFps": 240.7,
+            "p95Ms": 7.6,
+            "maxMs": 23.2,
+            "jankCount": 0,
+            "jankPoints": []
+          }
+        },
+        "tang": {
+          "first": {
+            "frames": 806,
+            "avgMs": 3.95,
+            "avgFps": 253.4,
+            "p95Ms": 4,
+            "maxMs": 61.6,
+            "jankCount": 1,
+            "jankPoints": [
+              {
+                "atMs": 62,
+                "dtMs": 61.6
+              }
+            ]
+          },
+          "exit": {
+            "frames": 241,
+            "avgMs": 4.39,
+            "avgFps": 227.9,
+            "p95Ms": 7.7,
+            "maxMs": 34.5,
+            "jankCount": 1,
+            "jankPoints": [
+              {
+                "atMs": 35,
+                "dtMs": 34.5
+              }
+            ]
+          },
+          "quick": {
+            "frames": 170,
+            "avgMs": 4.34,
+            "avgFps": 230.2,
+            "p95Ms": 4.1,
+            "maxMs": 42.4,
+            "jankCount": 1,
+            "jankPoints": [
+              {
+                "atMs": 696,
+                "dtMs": 42.4
+              }
+            ]
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "label": "1024x768@100% file",
+      "w": 1024,
+      "h": 768,
+      "dpr": 1,
+      "results": {
+        "chen": {
+          "first": {
+            "frames": 720,
+            "avgMs": 4.37,
+            "avgFps": 228.6,
+            "p95Ms": 4.1,
+            "maxMs": 149.8,
+            "jankCount": 2,
+            "jankPoints": [
+              {
+                "atMs": 150,
+                "dtMs": 149.8
+              },
+              {
+                "atMs": 731,
+                "dtMs": 46.2
+              }
+            ]
+          },
+          "exit": {
+            "frames": 235,
+            "avgMs": 4.32,
+            "avgFps": 231.5,
+            "p95Ms": 7.6,
+            "maxMs": 34.5,
+            "jankCount": 1,
+            "jankPoints": [
+              {
+                "atMs": 35,
+                "dtMs": 34.5
+              }
+            ]
+          },
+          "quick": {
+            "frames": 175,
+            "avgMs": 4.11,
+            "avgFps": 243.3,
+            "p95Ms": 4,
+            "maxMs": 19.2,
+            "jankCount": 0,
+            "jankPoints": []
+          }
+        },
+        "tang": {
+          "first": {
+            "frames": 777,
+            "avgMs": 4.12,
+            "avgFps": 242.8,
+            "p95Ms": 4,
+            "maxMs": 80.8,
+            "jankCount": 2,
+            "jankPoints": [
+              {
+                "atMs": 81,
+                "dtMs": 80.8
+              },
+              {
+                "atMs": 408,
+                "dtMs": 80.8
+              }
+            ]
+          },
+          "exit": {
+            "frames": 246,
+            "avgMs": 4.33,
+            "avgFps": 230.9,
+            "p95Ms": 4.1,
+            "maxMs": 42.4,
+            "jankCount": 1,
+            "jankPoints": [
+              {
+                "atMs": 42,
+                "dtMs": 42.4
+              }
+            ]
+          },
+          "quick": {
+            "frames": 182,
+            "avgMs": 4.06,
+            "avgFps": 246.4,
+            "p95Ms": 4,
+            "maxMs": 19.1,
+            "jankCount": 0,
+            "jankPoints": []
+          }
+        }
+      },
+      "errors": []
+    }
+  ],
+  "controls": {
+    "f8FreezeMidShoulderMs": 535.2,
+    "f8ResumeAdvancedToMs": 797.4,
+    "f7QuietKeepsMotion": true,
+    "escSkipClean": true,
+    "alt3JumpCancelClean": true,
+    "errors": []
+  },
+  "windowStates": [
+    {
+      "hero": "chen",
+      "preset": "empty",
+      "openedMatch": true,
+      "boundsMatch": true,
+      "draftMatch": true,
+      "resultMatch": true
+    },
+    {
+      "hero": "chen",
+      "preset": "ssms-nonmax",
+      "openedMatch": true,
+      "boundsMatch": true,
+      "draftMatch": true,
+      "resultMatch": true
+    },
+    {
+      "hero": "chen",
+      "preset": "ssms-resized-moved",
+      "openedMatch": true,
+      "boundsMatch": true,
+      "draftMatch": true,
+      "resultMatch": true
+    },
+    {
+      "hero": "chen",
+      "preset": "ssms-max-result",
+      "openedMatch": true,
+      "boundsMatch": true,
+      "draftMatch": true,
+      "resultMatch": true
+    },
+    {
+      "hero": "tang",
+      "preset": "empty",
+      "openedMatch": true,
+      "boundsMatch": true,
+      "draftMatch": true,
+      "resultMatch": true
+    },
+    {
+      "hero": "tang",
+      "preset": "ssms-nonmax",
+      "openedMatch": true,
+      "boundsMatch": true,
+      "draftMatch": true,
+      "resultMatch": true
+    },
+    {
+      "hero": "tang",
+      "preset": "ssms-resized-moved",
+      "openedMatch": true,
+      "boundsMatch": true,
+      "draftMatch": true,
+      "resultMatch": true
+    },
+    {
+      "hero": "tang",
+      "preset": "ssms-max-result",
+      "openedMatch": true,
+      "boundsMatch": true,
+      "draftMatch": true,
+      "resultMatch": true
+    }
+  ],
+  "errors": []
+}

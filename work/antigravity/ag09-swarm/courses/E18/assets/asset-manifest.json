@@ -1,0 +1,15 @@
+{
+  "episodeId": "E18",
+  "schemaVersion": "1.0.0",
+  "reuseStrategy": "本课为普通剧情课，复用常驻白色微缩办公室背景、核心角色立绘与虚拟桌面壁纸；语音采用纯字幕默认降级，预留阿里云百炼 TTS 音色配置。",
+  "visualAssets": [
+    { "id": "AST_E18_OFFICE", "usage": "第1/4幕常驻研发一组办公室背景", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/office.jpg" },
+    { "id": "AST_E18_WALLPAPER", "usage": "主角虚拟电脑壁纸", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/xiangjiang.png" },
+    { "id": "AST_E18_ZHOU", "usage": "老周连环语音催单与结算收尾立绘", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg" },
+    { "id": "AST_E18_LU", "usage": "陆工讲解执行计划与读写权衡立绘", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg" },
+    { "id": "AST_E18_SU", "usage": "苏瑾抛出视图更新与索引失效反例立绘", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg" },
+    { "id": "AST_E18_CHEN", "usage": "陈一航正式立绘", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg" },
+    { "id": "AST_E18_TANG", "usage": "唐悦正式立绘", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg" }
+  ],
+  "audioAssets": []
+}

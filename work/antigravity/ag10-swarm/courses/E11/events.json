@@ -1,0 +1,81 @@
+{
+  "episodeId": "E11",
+  "events": [
+    {
+      "eventId": "EVT_E11_PHONE_EIGHT_TIMES",
+      "title": "改一个合作社电话要改八遍：宽表三类异常曝光",
+      "storyline": "career",
+      "firstAppearsIn": "E11",
+      "prerequisiteEvents": ["EVT_E10_SCRIPT_SWAP"],
+      "triggerCondition": "学生在 RawOrderSheet（10 行宽表）中定位 COOP_A 重复 8 处与 3 个冲突电话，复现更新/插入/删除三类异常，并提交函数依赖诊断单经教师确认。",
+      "involvedRoles": ["zhou", "tang", "chen", "lu", "coop_a_rep"],
+      "businessImpact": "揭示旧宽表把合作社信息重复塞进 8 行订单明细是导致三个矛盾电话的根源，确立“结构性冗余必须通过规范化设计根治，不能让一线人员背锅”的共识，推动 E13/E14 七表重构。",
+      "knowledgeIds": ["K040", "K041", "K042", "K043", "K044", "K045", "K046", "K047", "K048", "K049", "K050", "K051"],
+      "followUpEpisodes": ["E13", "E14"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E11 对照 10 行原始宽表查明桥头合作社重复 8 处、残留 3 个冲突电话的根因在于部分依赖与传递依赖（ProductID → CoopID → CoopPhone），已交付 11 条最小函数依赖集与唯一候选码 (OrderID, ProductID) 诊断报告。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当教师跳过 E10 直接进入 E11 时，系统自动补发 E10 试运行三表结构卡（Product/Customer/Orders）与 10 行原始宽表样本。",
+        "injectedContext": "背景补述：试运行三表已就绪，但合作社和分类信息仍停留在旧版订单宽表里；今天因桥头合作社换号触发宽表结构诊断。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E10 互换脚本时原作者不许开口的卡点细节",
+          "不提及 E09 负库存 −5 箱与客户 C999 边界攻防"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E11_MINIMAL_FD_HANDBOOK",
+      "title": "值班手册补录“宽表异常诊断与最小函数依赖核查单”",
+      "storyline": "growth",
+      "firstAppearsIn": "E11",
+      "prerequisiteEvents": ["EVT_E11_PHONE_EIGHT_TIMES"],
+      "triggerCondition": "学生完成最小覆盖 Fm（11 条）与候选码求解，并在汇报单中圈出“本应只维护一次的合作社信息”，经教师确认写入值班手册。",
+      "involvedRoles": ["tang", "chen", "lu"],
+      "businessImpact": "为 E13 范式判定与 E14 模式分解提供唯一公认的最小函数依赖真源，避免拆表争执沦为凭感觉拍脑袋。",
+      "knowledgeIds": ["K048", "K049", "K050", "K051"],
+      "followUpEpisodes": ["E13", "E14", "E24"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班已在值班手册登记 RawOrderSheet 的 11 条最小函数依赖集与候选码 (OrderID, ProductID)，明确 CoopID → CoopName, CoopPhone 须独立维护一次。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "跳课进入时值班手册以独立“函数依赖与异常排查卡”形式打开。",
+        "injectedContext": "提示全班：值班手册记录团队排查出的结构隐患与函数依赖真源，供下一阶段拆表直接引用。",
+        "suppressJokesOrCallbacks": [
+          "不引用前序课次的手册旧笔记内容"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E11_PRICE_CHANGE_TEASER",
+      "title": "拆表未定稿之际老周催改一款商品试卖价（衔接 E12）",
+      "storyline": "career",
+      "firstAppearsIn": "E11",
+      "prerequisiteEvents": ["EVT_E11_PHONE_EIGHT_TIMES"],
+      "triggerCondition": "诊断回执提交后课尾触发，老周急着要求先调一款商品的试卖价，平滑衔接到 E12 实验三（严禁在 E11 剧透陈一航在 E12 漏写 WHERE 导致全场一元事故）。",
+      "involvedRoles": ["zhou", "chen", "tang"],
+      "businessImpact": "体现真实研发中“老债还没还完、新需求已经催到工位”的节奏，自然引出 E12 在独立副本上练习精准数据操作的重要性。",
+      "knowledgeIds": ["K040", "K043"],
+      "followUpEpisodes": ["E12", "E13"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E11 课尾收到老周关于调整一款商品试卖价的临时请求，拆表改造排至 E13，先进入 E12 独立副本数据操作演练。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若直接跳入 E12，E12 使用自带独立三款商品副本，无需回溯本课铺垫。",
+        "injectedContext": "跳课模式下直接聚焦当前课任务，不追述未经历的催价桥段。",
+        "suppressJokesOrCallbacks": [
+          "严禁在 E11 提前剧透 E12 全场一元误改价事件"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "episodeId": "E08",
+  "storyTitle": "恭喜你，连错库了",
+  "storylines": [
+    "career",
+    "growth",
+    "bond"
+  ],
+  "pacingArchetype": "日常剧情 · 环境诊断排错与值班手册沉淀",
+  "opening": {
+    "page1": {
+      "title": "第 08 集 · 恭喜你，连错库了",
+      "episodeBadge": "第 4 周 · 工单 T04 · 第二幕开篇《程序明明能跑啊》",
+      "sceneSummary": "「湘农鲜达」进入 V2.0 试运行阶段。陈一航刚自信地宣布第一张商品表已经建好，邻座唐悦在 SSMS 里连点三次刷新却依旧是一片空白。陆工端着磕痕保温杯刚想打趣，苏瑾顺手翻出了他工作第八年误连系统库的陈年往事。",
+      "hookQuestion": "两个查询窗口里的数据库名字一模一样，为什么一个人看得见商品表，另一个人刷新三次还是一片空白？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": [
+        "chen",
+        "tang",
+        "lu",
+        "su"
+      ],
+      "animationBeats": [
+        "白色微缩办公室 A/B 桌亮起工单 04 气泡，切入陈一航得意与唐悦皱眉立绘",
+        "陆工刚笑出声就被苏瑾翻出第八年把表建进 master 的旧事，默默拧紧保温杯盖",
+        "画面暂停，邀请全班先用直觉猜测双窗口差异根源"
+      ]
+    },
+    "page2": {
+      "title": "本课排查清单 · 动手前先看清自己连在哪里",
+      "coreBusinessProblem": "在 SQL Server 与 SSMS 首次上手阶段，如何快速辨清版本、服务、默认/命名实例、身份验证、配置管理器与四大系统库红线，避免把表建进错误实例、污染 master 系统库或混淆课堂沙盒与机房环境？",
+      "objectiveBullets": [
+        "读懂 SQL Server 版本、服务、实例隔离机制、身份验证模式与配置管理器排错入口（K060–K064）",
+        "熟练使用 SSMS 对象资源管理器、状态栏与只读四项元数据查询定位实例、库名与架构（K065–K066）",
+        "完成 5 组脱敏双窗口排错归因、厘清 DTA 边界（K067），并把动手前四步检查补写进陆工值班手册"
+      ],
+      "keyKPoints": [
+        "K060",
+        "K061",
+        "K062",
+        "K063",
+        "K064",
+        "K065",
+        "K066",
+        "K067"
+      ],
+      "previewArtifacts": [
+        "五组脱敏双窗口连接对比快照（lab/connection-snapshots.json）",
+        "动手前只读四项环境身份核对 SQL（lab/01-环境身份四项核对.sql）",
+        "研发一组值班手册动手前核对页模板"
+      ],
+      "readyCta": "推镜进入主角电脑 · 打开双窗口脱敏连接对照面板"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E08_01",
+      "title": "第一幕：刷新三遍还是空的？",
+      "sceneType": "comic_portrait",
+      "location": "星火数科研发一组 · 前排双工位与陆工工位",
+      "sevenStepStage": "business_problem",
+      "summary": "陈一航宣布商品表建好，唐悦连刷三次却一片空白；陆工刚想打趣被苏瑾揭出工作第八年误落 master 的老底，随即把“先读窗口标题与四项连接信息”交给全班排查。",
+      "cast": [
+        "chen",
+        "tang",
+        "lu",
+        "su"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E08_01_1",
+          "visual": "A/B 桌立绘：陈一航举手比赞，唐悦指着空白对象树皱眉",
+          "action": "陈一航坚称已经在 XiangNong_Try 建好 Product 表；唐悦回应自己也在同名库下刷新三次，表列表依然空空如也。",
+          "teacherStopHere": true,
+          "classQuestion": "先停在这里猜一猜：两个窗口数据库同名，为什么一边有表、另一边什么都看不见？"
+        },
+        {
+          "beatId": "BEAT_E08_01_2",
+          "visual": "立绘切换至陆工端保温杯与苏瑾摘耳机补刀",
+          "action": "苏瑾提了一句陆工工作第八年误把表建进系统库 master 的往事，陆工笑着拧紧杯盖认账，带全班进入双窗口连接核对。",
+          "teacherStopHere": false
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E08_PROACTIVE_DIAGNOSIS",
+          "label": "学生提前识破实例/系统库/沙盒隔离根源",
+          "condition": "教师暂停提问时，学生已主动指出可能连在不同 SQL Server 实例、误停在 master 或把网页沙盒当成了 SSMS",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆工立刻称赞全班比自己工作第八年清醒得多，跳过盲目试错，直接请全班用四项诊断清单逐组验证五份脱敏快照并补写值班手册。",
+          "reconvergeTo": "ACT_E08_02"
+        },
+        {
+          "branchId": "BR_E08_GUIDED_DISCOVERY",
+          "label": "常规排查引导路线",
+          "condition": "学生初判为界面卡顿、刷新太慢或权限丢失",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "陆工提醒不要靠反复点刷新碰运气，引导全班打开两份脱敏窗口状态栏逐项对照实例、库名与架构。",
+          "reconvergeTo": "ACT_E08_02"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E08_02",
+      "title": "第二幕：拆解 SQL Server 的四层门牌号",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 · 架构示意与配置管理器排查视图",
+      "sevenStepStage": "operation",
+      "summary": "在主角电脑上逐层展开 SQL Server 版本、服务进程、默认与命名实例、认证方式及配置管理器排错入口，并对照只读四项环境核对 SQL 辨清四大系统库禁区。",
+      "cast": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E08_02_1",
+          "visual": "主机→实例→系统库/用户库→架构→表五级门牌结构图",
+          "action": "陆工借写字楼门牌类比讲透实例隔离与四大系统库（master/model/msdb/tempdb）禁区，带读 lab/01-环境身份四项核对.sql。",
+          "teacherStopHere": true,
+          "classQuestion": "如果刚装好机房 SSMS 连不上命名实例，应该打开哪个系统工具查服务和端口？"
+        },
+        {
+          "beatId": "BEAT_E08_02_2",
+          "visual": "配置管理器服务与 TCP/IP 协议教学模拟卡",
+          "action": "演练“服务未启动 / Browser 未开 / TCP/IP 禁用”的排查顺序，同时区分浏览器离线沙盒与机房 SSMS 实机。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E08_03",
+      "title": "第三幕：五组双窗口排错实战与手册补页",
+      "sceneType": "split_comparison",
+      "location": "主角电脑 · 双窗口脱敏对比面板与值班手册",
+      "sevenStepStage": "counterexample",
+      "summary": "全班逐一攻破五组脱敏快照（不同实例、误落 master、跨架构 staging vs dbo、沙盒混用、对齐成功），厘清 DTA 仅用于后续性能调优，并将“动手前四步检查”写入值班手册。",
+      "cast": [
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E08_03_1",
+          "visual": "并排高亮 windowA 与 windowB 的四项状态栏差异字段",
+          "action": "逐组找出冲突字段：案例 1 暴露 XN_DEV_01 vs SQLEXPRESS；案例 2 暴露 master 污染；案例 3 暴露 staging 架构；案例 4 暴露浏览器沙盒与 SSMS 隔离。",
+          "teacherStopHere": true,
+          "classQuestion": "有同学想用数据库引擎优化顾问（DTA）自动修好连错库，这可行吗？DTA 真正该在哪一阶段用？"
+        },
+        {
+          "beatId": "BEAT_E08_03_2",
+          "visual": "值班手册插页落笔，切回白色办公室两人同步看见 dbo.Product",
+          "action": "全班提交脱敏连接核对单并把四步核对口诀写进值班手册。收尾时陈一航与唐悦终于在同一个练习库看见同一张 dbo.Product，并在网页端测试负库存后同时勾选了“库存校验通过”（为 E09 埋下导火索）。",
+          "teacherStopHere": false
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "全班代入陈一航视角操作 A 桌电脑，从“我明明建好了，怎么你那边看不见”出发核查自己窗口的实例与库名；唐悦在邻座 B 桌冷静报出刷新结果与差异字段。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "全班代入唐悦视角操作 B 桌电脑，面对陈一航宣称建好的表连刷三次仍为空，主动比对两份状态栏找出实例与架构落点差异；角色性格与事件归属保持完全不变。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

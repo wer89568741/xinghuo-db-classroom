@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>视觉方案 A · 晨光湘江（暖白日系国漫校园职场风）— 星火数科全平台</title>
+  <style>
+    :root {
+      --bg-paper: #fbf7ef;
+      --bg-cream: #f4ecde;
+      --surface-glass: rgba(255, 252, 245, 0.84);
+      --surface-solid: #fffdf8;
+      --ink-primary: #15283c;
+      --ink-secondary: #43576d;
+      --ink-muted: #6e8195;
+      --accent-sun: #f08a24;
+      --accent-sun-soft: #fff0db;
+      --accent-teal: #117a65;
+      --accent-teal-soft: #e2f5f0;
+      --border-warm: rgba(21, 40, 60, 0.12);
+      --shadow-soft: 0 18px 42px rgba(34, 48, 66, 0.12);
+      --font-sans: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 方案切换与导览顶栏 */
+    .concept-ribbon {
+      position: fixed;
+      top: 16px;
+      right: 24px;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background: rgba(255, 253, 248, 0.92);
+      border: 1px solid var(--border-warm);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(21, 40, 60, 0.10);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .concept-ribbon a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .concept-ribbon a.active {
+      background: var(--accent-sun);
+      color: #fff;
+    }
+
+    /* ==================== 场景 1：课程启动页（暖白晨光风） ==================== */
+    .stage {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 56px 40px;
+      background: linear-gradient(120deg, #fffcf6 0%, #f9f1e2 52%, #efe4cf 100%);
+    }
+
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .stage-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.42;
+      filter: saturate(1.06) brightness(1.06);
+    }
+    .stage-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        95deg,
+        rgba(251, 247, 239, 0.96) 0%,
+        rgba(251, 247, 239, 0.88) 44%,
+        rgba(251, 247, 239, 0.28) 76%,
+        rgba(255, 245, 224, 0.16) 100%
+      );
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-warm);
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 4px 14px rgba(21, 40, 60, 0.06);
+    }
+    .brand-pill img { width: 22px; height: 22px; }
+
+    .tag-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      border: 1px solid rgba(17, 122, 101, 0.22);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(420px, 540px) 1fr;
+      gap: 48px;
+      align-items: center;
+      margin: auto 0;
+      padding: 20px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-sun);
+      margin-bottom: 12px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--accent-sun);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(36px, 4.2vw, 54px);
+      line-height: 1.16;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+    .lead {
+      margin: 0 0 28px;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    /* 严格 5 入口：暖白卡片式主菜单 */
+    .menu-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 440px;
+    }
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border-warm);
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      color: var(--ink-primary);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(21, 40, 60, 0.06);
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .menu-btn:hover {
+      transform: translateX(6px);
+      border-color: var(--accent-sun);
+      box-shadow: 0 10px 24px rgba(240, 138, 36, 0.16);
+    }
+    .menu-btn.primary {
+      background: linear-gradient(135deg, #ff9d3b 0%, #e57a17 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 12px 28px rgba(229, 122, 23, 0.28);
+    }
+    .menu-btn span.sub {
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.78;
+    }
+
+    /* 右侧国漫双主角立绘卡（E24 严禁陆工出场） */
+    .visual-showcase {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 20px;
+    }
+    .portrait-card {
+      position: relative;
+      width: clamp(220px, 21vw, 290px);
+      aspect-ratio: 3 / 4;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #fff;
+      border: 4px solid #fffdf8;
+      box-shadow: var(--shadow-soft);
+    }
+    .portrait-card.offset {
+      transform: translateY(22px);
+    }
+    .portrait-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+    }
+    .portrait-label {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 253, 248, 0.90);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: flex;
+      justify-content: space-between;
+    }
+    .portrait-label span { color: var(--ink-muted); font-weight: 500; }
+
+    .footer-meta {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border-warm);
+      padding-top: 16px;
+    }
+
+    /* ==================== 场景 2：Esc 教师暂停控制台预览 ==================== */
+    .console-preview {
+      position: relative;
+      min-height: 92vh;
+      padding: 64px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(rgba(244, 236, 222, 0.86), rgba(244, 236, 222, 0.90)),
+        url("/assets/e24/office.jpg") center / cover no-repeat;
+    }
+    .esc-dialog {
+      width: min(920px, 100%);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      padding: 36px;
+      border-radius: 26px;
+      background: rgba(255, 253, 248, 0.94);
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 28px 64px rgba(21, 40, 60, 0.18);
+      backdrop-filter: blur(16px);
+    }
+    .esc-dialog h2 {
+      margin: 6px 0 6px;
+      font-size: 28px;
+    }
+    .esc-note {
+      margin: 0 0 22px;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+    .esc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .esc-btn {
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-size: 16px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .esc-btn.full { grid-column: 1 / -1; }
+    .esc-btn.primary {
+      background: var(--accent-sun);
+      color: #fff;
+      border-color: transparent;
+    }
+    .esc-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+    }
+    .kbd-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(21, 40, 60, 0.12);
+      font-size: 14px;
+    }
+    .kbd-row:last-child { border-bottom: 0; }
+    .kbd {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid var(--border-warm);
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .esc-dialog { grid-template-columns: 1fr; }
+      .visual-showcase { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="concept-ribbon" aria-label="视觉方案导航">
+    <span>方案 A · 晨光湘江</span>
+    <a href="#launch" class="active">启动页</a>
+    <a href="#esc">Esc 控制台</a>
+  </nav>
+
+  <!-- 1. 课程启动页 -->
+  <section id="launch" class="stage">
+    <div class="stage-bg">
+      <img src="/assets/e24/epilogue.png" onerror="this.onerror=null;this.src='../../../../../public/e24/assets/epilogue.png'" alt="星火数科晨光玻璃门" />
+    </div>
+
+    <header class="topbar">
+      <div class="brand-pill">
+        <img src="/assets/e24/spark.svg" onerror="this.onerror=null;this.src='../../../../../public/e24/assets/spark.svg'" alt="星火数科" />
+        <span>星火数科 · 交互式教学平台</span>
+      </div>
+      <span class="tag-chip">数据库原理与应用 · 第 24 课</span>
+    </header>
+
+    <main class="hero-grid">
+      <div>
+        <div class="eyebrow">CONCEPT A · MORNING CAMPUS</div>
+        <h1>陆工今天休假</h1>
+        <p class="lead">
+          晨光穿过星火数科玻璃门。今天没有技术导师坐镇，陈一航与唐悦将独立守住湘农鲜达的助农订单与库存防线。
+        </p>
+
+        <div class="menu-stack" role="menu" aria-label="课程启动主菜单">
+          <button class="menu-btn primary" type="button">
+            <span>开始授课</span><span class="sub">从两页正式开场进入</span>
+          </button>
+          <button class="menu-btn" type="button">
+            <span>继续授课</span><span class="sub">上次停在 · 办公室工位</span>
+          </button>
+          <button class="menu-btn" type="button">
+            <span>教学准备</span><span class="sub">资料 · 环境检测 · 预演</span>
+          </button>
+          <button class="menu-btn" type="button">
+            <span>系统设置</span><span class="sub">缩放 · 语音 · 投影对比</span>
+          </button>
+          <button class="menu-btn" type="button">
+            <span>返回大厅</span><span class="sub">切换课次或课程</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="visual-showcase" aria-label="本课出场主角立绘（陆工休假不出镜）">
+        <figure class="portrait-card" style="margin:0;">
+          <img src="/assets/e24/portrait-chen.jpg" onerror="this.onerror=null;this.src='../../../../../public/e24/assets/portrait-chen.jpg'" alt="陈一航定稿立绘" />
+          <figcaption class="portrait-label">陈一航 <span>实习生 · 前排A桌</span></figcaption>
+        </figure>
+        <figure class="portrait-card offset" style="margin:0;">
+          <img src="/assets/e24/portrait-tang.jpg" onerror="this.onerror=null;this.src='../../../../../public/e24/assets/portrait-tang.jpg'" alt="唐悦定稿立绘" />
+          <figcaption class="portrait-label">唐悦 <span>实习生 · 前排B桌</span></figcaption>
+        </figure>
+      </div>
+    </main>
+
+    <footer class="footer-meta">
+      <span>当前实验环境：模拟数据库（安全沙盒已就绪） · 班级存档独立</span>
+      <span>方案 A 特征：暖纸白底 + 晨光橙点缀 + 日系校园轻盈感（强光投影暗部较轻，易略显泛白）</span>
+    </footer>
+  </section>
+
+  <!-- 2. Esc 教师暂停控制台 -->
+  <section id="esc" class="console-preview">
+    <div class="esc-dialog">
+      <div>
+        <div class="eyebrow">PAUSED · 课堂已暂停</div>
+        <h2>教师控制台</h2>
+        <p class="esc-note">第 24 课《陆工今天休假》 · 当前阶段：办公室工位 · 语音与计时已暂停</p>
+
+        <div class="esc-actions">
+          <button class="esc-btn primary full" type="button">继续上课（Esc）</button>
+          <button class="esc-btn" type="button">静音 / 恢复语音（F7）</button>
+          <button class="esc-btn" type="button">定格画面讲评（F8）</button>
+          <button class="esc-btn" type="button">章节跳转</button>
+          <button class="esc-btn" type="button">教学资料与参考</button>
+          <button class="esc-btn full" type="button">保存进度并返回启动页</button>
+        </div>
+      </div>
+
+      <aside class="esc-side">
+        <div>
+          <strong style="font-size:15px;">课堂快捷键</strong>
+          <div class="kbd-row"><span>暂停 / 呼出控制台</span><span class="kbd">Esc</span></div>
+          <div class="kbd-row"><span>一键安静（静音/停播）</span><span class="kbd">F7</span></div>
+          <div class="kbd-row"><span>一键定格（冻结画面）</span><span class="kbd">F8</span></div>
+          <div class="kbd-row"><span>备用呼出控制台</span><span class="kbd">Alt + M</span></div>
+        </div>
+        <p style="margin:16px 0 0; font-size:13px; color:var(--ink-muted); line-height:1.6;">
+          提示：方案 A 的暖白控制台在暗教室下亮度较高，与白底办公室叠加时层次区分偏弱。
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        document.querySelectorAll('img[data-asset]').forEach(function (img) {
+          img.onerror = function () {
+            if (!img.dataset.fallbackTried) {
+              img.dataset.fallbackTried = '1';
+              img.src = '/assets/e24/' + img.dataset.asset;
+            }
+          };
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

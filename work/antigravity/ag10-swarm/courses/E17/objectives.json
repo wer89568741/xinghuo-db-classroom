@@ -1,0 +1,68 @@
+{
+  "episodeId": "E17",
+  "summary": "围绕「湘农鲜达」2026 年 10 月合作社月报漏行事件，综合运用多表外连接、CTE/派生表、空值补零与子查询，找回零成交的山南合作社（COOP_C），独立复算并解释 150 元与 100 元两种统计口径的业务边界，形成可核验的更正月报与零成交回访名单。",
+  "objectives": [
+    {
+      "id": "OBJ_E17_01",
+      "title": "定位内连接与外连接 WHERE 过滤导致漏行的 SQL 执行机理",
+      "description": "在七表精简月报库与两表投影中，复现 INNER JOIN 仅返回两行（150 元）及 LEFT JOIN 将右表条件放在 WHERE 子句导致外连接退化的现象，并依据 SQL 逻辑执行顺序指出 COOP_C 被过滤的具体环节。",
+      "measurableAction": "提交两条可运行的对照查询及记录表，准确写出返回行数（2 行）、缺失对象（COOP_C）及 WHERE 淘汰已取消/NULL 行的机理说明。",
+      "knowledgeIds": ["K175"],
+      "reviewKnowledgeIds": ["K089", "K090"],
+      "bloomLevel": "分析",
+      "verificationMethod": "对照 lab/02 与 lab/03 查询输出及学生口径对比记录表",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "内连接与 LEFT JOIN+WHERE 反例均返回 2 行（COOP_A=100、COOP_B=200），缺失 COOP_C"
+        },
+        {
+          "evidenceType": "business_explanation",
+          "description": "明确查出 COOP_C 当月仅有 1 笔 60 元已取消单 O1703，并解释 WHERE 与 ON 执行先后差异"
+        }
+      ],
+      "ideologicalFocus": "破除“代码没报错、账面能对上就一定没错”的惯性思维，养成对照业务全集校验结果行数的职业习惯。"
+    },
+    {
+      "id": "OBJ_E17_02",
+      "title": "编写正确的全量签约社月报查询并规避多表聚合与 NULL 均值陷阱",
+      "description": "采用 CTE/派生表先筛当月已支付明细后 LEFT JOIN（或等价相关子查询/条件聚合）并配合 COALESCE/ISNULL 补零，准确输出三社 100、200、0 元及 100 元全量社均，同时用 NOT EXISTS 子查询单独列出零成交回访名单。",
+      "measurableAction": "在练习库运行通过三社全量月报查询、双口径汇总查询与零成交子查询，且换用交叉测试集（A=122、B=0、C=207）时无需改代码即可得到正确结果。",
+      "knowledgeIds": ["K175"],
+      "reviewKnowledgeIds": ["K090"],
+      "bloomLevel": "综合",
+      "verificationMethod": "使用主测试集与迁移交叉集（alternateOrders）双重回查验证",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "主集严格返回 COOP_A=100.00、COOP_B=200.00、COOP_C=0.00（非 NULL），全量社均=100.00"
+        },
+        {
+          "evidenceType": "rowcount_proof",
+          "description": "结果集行数严格等于签约合作社全集（3 行），零成交回访名单唯一命中 COOP_C（1 行）"
+        }
+      ],
+      "ideologicalFocus": "以严谨的数据工程方法保障每一家合作社都被平等看见，避免技术写法疏漏造成弱势合作社从统计视野中“被消失”。"
+    },
+    {
+      "id": "OBJ_E17_03",
+      "title": "阐述统计口径对业务决策与助农资源分配的直接影响",
+      "description": "正面回应许岚“150 元和 100 元到底哪个对？县里要看哪一群人？”的追问，为两个数字写明分母、过滤条件、遗漏对象与适用场景，并说明为何单给一个平均数仍不足以支撑县里帮扶决策。",
+      "measurableAction": "完成《县里月报说明》回信草稿，分栏列清运营口径（分母=2，150 元）与县里口径（分母=3，100 元），单列山南合作社零成交回访建议，并把月报核对规则补充进值班手册。",
+      "knowledgeIds": ["K175"],
+      "bloomLevel": "评价",
+      "verificationMethod": "审阅学生提交的《县里月报说明》与口头汇报口径完整性",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "business_explanation",
+          "description": "准确区分 150 元（已成交 2 社均值）与 100 元（全部签约 3 社均值）各自回答的业务问题"
+        },
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "单列 COOP_C 零成交回访名单，标明 2026-10 会计期间边界及当前验证口径（沙盒实算/尚待机房验证）"
+        }
+      ],
+      "ideologicalFocus": "数据统计诚信与公共服务责任：绝不为让平均数更“好看”而隐去零成交对象，把真实短板转化为助农帮扶的起点。"
+    }
+  ]
+}

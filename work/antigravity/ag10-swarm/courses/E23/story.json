@@ -1,0 +1,265 @@
+{
+  "episodeId": "E23",
+  "storyTitle": "最后一箱冰糖橙",
+  "storylines": [
+    "career",
+    "growth",
+    "bond",
+    "value"
+  ],
+  "pacingArchetype": "四线汇合·高并发应急止损与双分支压测验证型",
+  "opening": {
+    "page1": {
+      "title": "第 23 集 · 最后一箱冰糖橙",
+      "episodeBadge": "E23 · 工单 T09 · 四线汇合 · 直播夜",
+      "sceneSummary": "离助农直播倒计时归零，山南合作社（COOP_C）终于迎来 2026-12 本期首笔有效订单 O23001。大屏刚亮起绿灯，桥头合作社 P1 黔阳冰糖橙的抢购倒数到了最后 1 箱——两份“抢购成功”的通知几乎在同一秒弹了出来。",
+      "hookQuestion": "库存只剩 1 箱，两位顾客同时看到“下单成功”，眼下第一秒先停什么、留什么证据、谁来接手？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": [
+        "xu",
+        "lu",
+        "su",
+        "zhou",
+        "chen",
+        "tang"
+      ],
+      "animationBeats": [
+        "直播后台流水跳出 COOP_C 首单 O23001 已支付绿标，老周在工位过道举起手机报喜",
+        "下一秒 P1 抢购监控亮起两条同秒成功通知，库存余额归零而成交数跳至 2",
+        "许岚收起笑容合上蓝文件夹，陆工拧开保温杯盖稳住现场：“这集我值过夜班。”",
+        "画面定格，主角工位显示器推镜交由全班接手决策"
+      ]
+    },
+    "page2": {
+      "title": "本课核心业务问题与可检验学习目标",
+      "coreBusinessProblem": "单线程 100 箱测试全过、库存非负 CHECK 约束也在，为何剩最后 1 箱时双会话同时下单仍会卖出两单？如何用事务与条件扣减守住唯一成交，并避开隔离级别误区与死锁？",
+      "objectiveBullets": [
+        "解释 ACID 四特性在下单扣库存流程中的业务底线，辨析“库存归零”不等于“未超卖”",
+        "用显式事务 + 条件扣减 UPDATE ... WHERE Stock >= 1 + @@ROWCOUNT 核验将双会话抢购收敛为严格 1 单",
+        "对比 SQL Server 四种隔离级别对脏读、不可重复读、幻读的拦截边界与锁代价",
+        "在独立实验组复现双会话交叉加锁死锁（1205）并以统一按主键升序加锁消除死锁",
+        "按本班分支向许岚提交可核验的恢复建议与受影响顾客处置清单（彩排提前拦截不虚构受害者）"
+      ],
+      "keyKPoints": [
+        "K139",
+        "K140",
+        "K141",
+        "K142",
+        "K143"
+      ],
+      "previewArtifacts": [
+        "双会话争抢最后一箱并发时序步进器（先读后改 vs 条件扣减 vs 先锁后读）",
+        "SQL Server 四种隔离级别对照推演面板",
+        "独立死锁实验组（P1/P2 交叉加锁与 1205 牺牲者回滚）",
+        "T09 双会话实验记录单与恢复建议回信模板"
+      ],
+      "readyCta": "进入主角电脑，先保全现场并作出你的预测"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E23_01",
+      "title": "第一幕 · C 社首单绿灯与最后一箱告警",
+      "sceneType": "comic_portrait",
+      "location": "星火数科研发一组办公室（全员在岗，含陆工坐镇）",
+      "sevenStepStage": "business_problem",
+      "summary": "四条主线正式汇合：COOP_C 山南合作社 2026-12 直播期首笔有效订单 O23001 到账；随后进入 P1 最后一箱抢购边界。根据本班是否提前识破 1 箱并发风险，剧情自然分叉至彩排提前拦截路线或直播现场应急路线。",
+      "cast": [
+        "zhou",
+        "coop_c_rep",
+        "xu",
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B_E23_01_01",
+          "visual": "老周站在办公室右下方入口展示山南合作社确认消息，后台显示订单 O23001（COOP_C、P4 山南生态蜜柚、已支付）",
+          "action": "确认 COOP_C 新一期首单有效入账，说明该笔 2026-12 订单与上期 2026-10 月报零成交分属不同期间，历史报表无需回改。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "B_E23_01_02",
+          "visual": "许岚站到工位中轴，收起平日温和的笑意；陆工在后排左侧工位拧开保温杯盖，神色沉稳",
+          "action": "聚焦 P1 黔阳冰糖橙只剩最后 1 箱时两名顾客同时发起下单请求的冲突现场，由全班决定暂停范围与现场保全动作。",
+          "teacherStopHere": true,
+          "classQuestion": "先不写 SQL：眼下应该暂停全商城还是定向暂停 P1 抢购入口？原始订单和两条通知能不能删？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E23_PROACTIVE_REHEARSAL",
+          "label": "彩排压测提前拦截路线（无正式受害者）",
+          "condition": "全班在 E22 已主动指出“100 箱通过不能证明 1 箱并发安全”，或在本课开场即点破先读后改超卖漏洞",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "苏瑾在彩排副本复现 1 箱双成功通知，许岚拍板暂缓开放 P1 限量抢购入口直至复测通过；正式直播照常核对 COOP_C 首单 O23001，绝不虚构任何正式线上受害顾客或补偿事件。",
+          "reconvergeTo": "ACT_E23_02"
+        },
+        {
+          "branchId": "BR_E23_LIVE_INCIDENT",
+          "label": "直播现场应急止损路线（保全原单与双通知）",
+          "condition": "沿常规直播进度推进，P1 最后一箱抢购轮次在合成顾客 C1、C2 间出现两条成功通知",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "许岚立即暂停 P1 抢购入口并保全原订单及两条通知，安排陆工在岗协助排查、苏瑾准备测试副本复测、老周准备逐一联系受影响顾客，绝不允许为了账面好看擅自删单。",
+          "reconvergeTo": "ACT_E23_02"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E23_02",
+      "title": "第二幕 · 先预测：1 箱库存如何被卖出两单",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑（双会话时序对比与星火 IM）",
+      "sevenStepStage": "prediction",
+      "summary": "两位新人自发分工——一人保留现场证据，一人核对账目明细。全班在揭晓答案前先预测：S1、S2 两个会话都读到 Stock = 1 后各自把库存写成 0 并插入订单，数据库里会留下什么结果？",
+      "cast": [
+        "chen",
+        "tang",
+        "lu",
+        "su"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B_E23_02_01",
+          "visual": "主角电脑左侧展示先读后改代码，右侧双会话步进器隐藏结论卡片",
+          "action": "全班在实验记录单写下预测：最终库存是多少箱？成功订单是多少单？CHECK (Stock >= 0) 会报错吗？",
+          "teacherStopHere": true,
+          "classQuestion": "我们已经加过 CHECK (Stock >= 0)，为什么两个会话都写 SET Stock = 0 时检查约束完全没拦住？"
+        },
+        {
+          "beatId": "B_E23_02_02",
+          "visual": "步进器逐帧高亮 S1 读 1、S2 读 1、S1 写 0 提交、S2 覆盖写 0 提交",
+          "action": "揭晓丢失修改现象：库存虽为 0（未触碰非负约束），但 Orders 表写入了 2 笔成功单、发出了 2 条成功通知；引出事务 ACID 四要素（K139）。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E23_03",
+      "title": "第三幕 · 事务条件扣减与三证复测",
+      "sceneType": "split_comparison",
+      "location": "主角电脑（双查询窗口对照）",
+      "sevenStepStage": "operation",
+      "summary": "在独立测试副本中将“先读后改”改造为显式事务 + 原子条件扣减 UPDATE dbo.Product SET Stock = Stock - 1 WHERE ProductID = 'P1' AND Stock >= 1，并用 @@ROWCOUNT = 1 决定插入订单还是回滚。",
+      "cast": [
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B_E23_03_01",
+          "visual": "并排对比会话 S1 与 S2 执行同一条条件扣减语句时的行级排他锁（X 锁）等待状态",
+          "action": "运行条件扣减方案：S1 抢先拿到行锁扣减成功（@@ROWCOUNT = 1），S2 等待 S1 提交后重新评估 WHERE Stock >= 1，发现库存已为 0 返回 @@ROWCOUNT = 0 并执行 ROLLBACK。",
+          "teacherStopHere": true,
+          "classQuestion": "同样是库存归零，哪三项证据摆在一起才能向许岚证明这次复测只成交了一单？"
+        },
+        {
+          "beatId": "B_E23_03_02",
+          "visual": "回查结果并排显示：P1 Stock = 0、P1 成功订单 = 1、成功通知 = 1；同步对比 WITH (UPDLOCK, ROWLOCK) 先锁后读方案",
+          "action": "确认三证完全一致，理解共享锁（S 锁）、排他锁（X 锁）与更新锁（U 锁）在并发控制中的核心作用（K140、K142）。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E23_04",
+      "title": "第四幕 · 四种隔离级别刻度尺对照",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑（隔离级别交互推演工作台）",
+      "sevenStepStage": "counterexample",
+      "summary": "苏瑾提出追问：除了丢更新，如果直播期间后台正在统计订单总数和核对库存，不同事务隔离级别下会读出什么离谱数字？全班用统一样本（库存 5 箱、订单 4 单）横评 SQL Server 四种隔离级别。",
+      "cast": [
+        "su",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B_E23_04_01",
+          "visual": "刻度尺依次滑过 READ UNCOMMITTED → READ COMMITTED → REPEATABLE READ → SERIALIZABLE",
+          "action": "在同一套 A 写入、B 连续四次读取（两次 COUNT 订单、两次 SELECT 库存）的时序下，逐档揭露脏读、不可重复读、幻读的消失边界及范围锁阻塞代价（K141、K143）。",
+          "teacherStopHere": true,
+          "classQuestion": "SQL Server 默认隔离级别是 READ COMMITTED，它能挡住哪类读异常、挡不住哪两类？为什么不干脆全库开 SERIALIZABLE？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E23_05",
+      "title": "第五幕 · 独立死锁实验组与 1205 破局",
+      "sceneType": "split_comparison",
+      "location": "机房双会话独立副本（初态 P1=5 箱、P2=5 箱）",
+      "sevenStepStage": "root_cause",
+      "summary": "陆工提醒：加锁能防超卖，但如果两个业务流程加锁顺序相反就会互相卡死。全班在独立测试初态中复现双会话交叉更新 P1、P2 触发 SQL Server 1205 死锁牺牲者回滚，并用“统一按 ProductID 升序加锁”根治死锁。",
+      "cast": [
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B_E23_05_01",
+          "visual": "锁等待环路图亮红：会话 A 持 P1 等 P2，会话 B 持 P2 等 P1，系统检测到环路后回滚低代价牺牲者（错误 1205）",
+          "action": "观察死锁触发与自动检测回滚，明确教学中固定会话 B 为演示牺牲者，但真实 SQL Server 依据回滚日志代价与 DEADLOCK_PRIORITY 裁决。",
+          "teacherStopHere": true,
+          "classQuestion": "如果两笔混合订单都要同时扣 P1 和 P2，怎么改写语句顺序才能彻底杜绝循环等待？"
+        },
+        {
+          "beatId": "B_E23_05_02",
+          "visual": "两会话均按 P1 → P2 升序加锁，队列顺畅释放，两事务依次提交（P1=3、P2=3 或单步对照各扣 1）",
+          "action": "将“多行更新严格按主键升序访问”和“事务保持短小、通知置于提交之后”写入值班手册 T09 条目（K142）。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E23_06",
+      "title": "第六幕 · 恢复决策拍板与陆工交班预演",
+      "sceneType": "comic_portrait",
+      "location": "星火数科研发一组办公室（陆工在岗收尾）",
+      "sevenStepStage": "business_explanation",
+      "summary": "两位实习生先完整汇报复测证据再分工配合：许岚按本班分支敲定恢复节奏与客户处置；陆工全程在岗协助核查完毕，交班前把第一天的折纸单夹进值班手册，说“明天我真休假了”，正式把舞台交给明天的 E24 终幕。",
+      "cast": [
+        "xu",
+        "lu",
+        "su",
+        "zhou",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B_E23_06_01",
+          "visual": "许岚翻开蓝文件夹核对回信：已验证副本结果、原订单核查状态、对外说明与待跟进清单分栏清晰",
+          "action": "核验“测试副本只成交 1 单”与“正式恢复开放”之间的差距：线上事故路线须核清原单与 C1/C2 处置后由老周逐一联系，证据不足则保持暂停；彩排拦截路线则核实放行条件与 C 社首单无异常。",
+          "teacherStopHere": true,
+          "classQuestion": "为什么测试副本已经跑通了只成交一单，许岚还要多问一句原订单与两位顾客的跟进安排？"
+        },
+        {
+          "beatId": "B_E23_06_02",
+          "visual": "陆工站起身，把第一天折过的桥头合作社纸单夹进厚了一大截的值班手册，拍了拍手册封面",
+          "action": "陆工在岗完成最后一次核查，微笑着收好保温杯：“这一版写得很清楚。明天我真休假了，真遇到事儿，记得先看手册再打电话。”四条主线在此正式交汇。",
+          "teacherStopHere": false
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "我（陈一航）先稳住双会话测试副本与复现脚本，邻座唐悦同步帮我核对订单账目与通知条数；曾经爱喊“肯定没问题”的我，这次主动先报影响了多少行、还有哪项待机房实测。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "我（唐悦）先核清原订单、库存余额和成功通知三本账，邻座陈一航同步搭好独立测试副本帮我复现双会话并发；两人一静一动，把恢复前提分栏写进给许岚的汇报里。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

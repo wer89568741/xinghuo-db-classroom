@@ -1,0 +1,65 @@
+{
+  "episodeId": "E07",
+  "summary": "围绕“从来没下单（规则甲）”与“没有已支付成交（规则乙）”能否互换的业务争论，训练学生用元组关系演算（K036）与域关系演算（K037）精确刻画筛选条件，判别并修正无限结果集的不安全表达式（K038），运用关系代数等价变换法则识别合法等价改写，并通过构造“仅有取消单的合成测试社”反例严密推翻表面等价性（K039），同时守住“绝不凭假设推断真实合作社情况”的数据实证底线。",
+  "objectives": [
+    {
+      "id": "OBJ_E07_01",
+      "title": "用元组关系演算与域关系演算准确转写两条业务回访规则",
+      "description": "针对“从未下过单的签约社”与“没有已支付成交单的签约社”两类业务口径，能够分别写出语法规范的元组关系演算（TRC）与域关系演算（DRC）表达式，指明量词范围及状态过滤谓词的精确差别。",
+      "measurableAction": "在工作单上并排写出规则甲与规则乙的 TRC 与 DRC 表达式，并标注造成两条规则语义分歧的关键谓词（u.Status = '已支付'）。",
+      "knowledgeIds": [
+        "K036",
+        "K037"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "对照离线演算脚本 lab/02-eval-calculus-e07.mjs 的实算输出与课堂板演互评，核查自由变量、约束量词与状态谓词是否准确。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "正确写出规则甲与规则乙各自的元组关系演算（t、u）与域关系演算（cid、cname、st）表达式，变量作用域与谓词对应无误。"
+        }
+      ],
+      "ideologicalFocus": "严谨精确的表达态度：一字之差的口径在业务筛选中决定谁能进入帮扶名单，形式化语言训练的是把模糊口语变成无歧义规则的能力。"
+    },
+    {
+      "id": "OBJ_E07_02",
+      "title": "识别不安全关系演算表达式并通过限定取值范围修正为安全表达",
+      "description": "理解关系运算安全性（Safety）的数学与工程含义，能说明为何缺失正向关系约束（如省略 Cooperative(t) 直接写否定式）会产生无限无意义元组，并能将不安全表达式改写为有界安全表达式。",
+      "measurableAction": "在 3 组含否定或析取的演算表达式中准确判定安全性，写出至少 2 个可能落入不安全结果的越界虚拟元组，并补全范围限定谓词。",
+      "knowledgeIds": [
+        "K038"
+      ],
+      "bloomLevel": "分析",
+      "verificationMethod": "课堂安全性判别快测与学生任务单核验：检查是否清晰写出“有限活动域 dom(P)”约束与修正后表达式。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "business_explanation",
+          "description": "清晰阐述不安全表达式产生无限结果集的根源，并给出补加 Cooperative(t) 范围限定后的安全表达式。"
+        }
+      ],
+      "ideologicalFocus": "系统边界意识：没有取值边界的否定条件既无法在计算机上终止求值，也会在业务里把无关对象拉入名单，安全边界是可靠系统的前提。"
+    },
+    {
+      "id": "OBJ_E07_03",
+      "title": "应用关系代数等价变换并用“仅有取消单”合成反例证伪伪等价规则",
+      "description": "掌握选择串接/下推、投影串接、连接交换结合等常用关系代数等价变换法则；理解“样本结果偶合不能证明普遍等价，单一合法反例即可推翻等价性”，构造仅有一笔已取消订单的合成测试社使规则甲与规则乙结果分叉，并将反例严谨归档入值班手册而不对真实 COOP_C 做无依据臆测。",
+      "measurableAction": "运行或手工推演 Dataset A 与 Dataset B 的入选集合对比（规则甲 1 行 vs 规则乙 2 行），完成 2 道代数等价变换化简，并在手册模板中写清“反例仅证伪口径等价，真实业务待月报核查”。",
+      "knowledgeIds": [
+        "K039"
+      ],
+      "bloomLevel": "评价",
+      "verificationMethod": "离线沙盒脚本 lab/02-eval-calculus-e07.mjs 实算验证与值班手册反例记录核查。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "在 Dataset B 上得出规则甲返回 {COOP_TEST_ZERO}（1 行）、规则乙返回 {COOP_TEST_ZERO, COOP_TEST_CANCEL}（2 行）的精确分叉结果。"
+        },
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "将取消单反例按规范写入手册测试集，并明确声明当前尚未查看真实 COOP_C 月度全量订单，严禁提前推断其真实经营状态。"
+        }
+      ],
+      "ideologicalFocus": "科学实证精神：不拿偶然样本的巧合当普遍真理，也不拿逻辑假设替代真实调查；用反例验证规则，用实测数据判断现实。"
+    }
+  ]
+}

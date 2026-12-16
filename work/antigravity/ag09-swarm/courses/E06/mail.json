@@ -1,0 +1,98 @@
+{
+  "episodeId": "E06",
+  "inbox": [
+    {
+      "mailId": "MAIL_E06_01",
+      "from": "zhou",
+      "to": ["chen", "tang"],
+      "cc": ["xu", "lu"],
+      "subject": "【急】请核准黔阳县在售清单与尚未成交签约社回访名单",
+      "timestamp": "第3周 周三 09:05",
+      "priority": "urgent",
+      "triggerCondition": "进入 E06 桌面或完成两页开场后立即显示于星火邮箱收件箱",
+      "body": "一航、唐悦：\n\n刚接到县助农办联络员的电话，今天下午要安排回访尚未成交的签约合作社，同时核对一份黔阳县的在售商品清单。\n\n我从运营后台导了一份近期已支付订单表（OrderPaid），连着商品表拉出来一看，只有 COOP_A（桥头合作社）和 COOP_B（青溪合作社）两家。可咱们签约通讯录（Cooperative）上清清楚楚签了三家，第三家负责人赵明辉怎么凭空不见了？\n\n附件是三张原始导出表（均已脱敏为教学样本）。麻烦你们用关系运算帮我核准两件事：\n1. 列出【黔阳县】当前【在售】的商品清单（别把已下架的混进去，也别张冠李戴）；\n2. 找回名单里漏掉的零成交签约社，并告诉我到底是在哪一步运算里把它弄丢的，回头好给县里和岚姐交代清楚。\n\n——老周",
+      "attachments": [
+        {
+          "id": "ATT_E06_COOP",
+          "name": "cooperative.csv（签约合作社通讯录 · 3行）",
+          "fileType": "csv",
+          "relativePath": "./lab/cooperative.csv",
+          "summary": "记录全部 3 家已签约合作社（COOP_A 黔阳县、COOP_B 麻阳县、COOP_C 通道县）及负责人与签约日期。"
+        },
+        {
+          "id": "ATT_E06_PROD",
+          "name": "product.csv（平台登记商品表 · 6行）",
+          "fileType": "csv",
+          "relativePath": "./lab/product.csv",
+          "summary": "记录 6 款商品（P1–P6），含所属合作社、品类、单价与在售/已下架状态（其中 P5 已下架，P4 属于 COOP_C 且在售）。"
+        },
+        {
+          "id": "ATT_E06_ORDER",
+          "name": "order_paid.csv（近期已支付成交表 · 4行）",
+          "fileType": "csv",
+          "relativePath": "./lab/order_paid.csv",
+          "summary": "运营部导出的 4 条已支付成交记录（ORD_01..ORD_04），仅涉及 P1、P2、P3，不含 COOP_C。"
+        }
+      ]
+    },
+    {
+      "mailId": "MAIL_E06_02",
+      "from": "county_officer",
+      "to": ["zhou"],
+      "cc": ["xu"],
+      "subject": "转发：助农专场品类覆盖摸底补充需求",
+      "timestamp": "第3周 周三 09:40",
+      "priority": "normal",
+      "triggerCondition": "进入第 2 节（SEG_E06_08 除运算环节）时到达，可由教师手动触发展示",
+      "body": "周经理您好：\n\n除上述回访名单外，县助农专场还计划挑选同时具备【柑橘】和【鲜果】两大主推在售品类的合作社作为联合示范点。请顺便帮我们核对哪些签约社同时满足这两个在售品类要求，也方便我们对缺品类的合作社做定向扶持。\n\n——县助农办联络员",
+      "attachments": [
+        {
+          "id": "ATT_E06_REQCAT",
+          "name": "req_category.csv（主推核心品类集合 · 2行）",
+          "fileType": "csv",
+          "relativePath": "./lab/req_category.csv",
+          "summary": "包含柑橘、鲜果 2 个核心品类，用于与在售品类表执行除运算 ÷。"
+        }
+      ]
+    }
+  ],
+  "replyTemplate": {
+    "to": ["zhou"],
+    "cc": ["xu", "lu", "su"],
+    "subjectTemplate": "回复：黔阳县在售商品清单、零成交签约社回访名单及漏行核查说明（T02-E06）",
+    "requiredSections": [
+      "名单一：黔阳县在售商品核准清单（含过滤条件与每步行数变化）",
+      "名单二：零成交签约合作社回访名单（含 COOP_C 联络项与差运算/左外连接双验证）",
+      "漏行归因：明确指出 COOP_C 在哪一步运算消失、为何从订单表出发无法找全",
+      "附加摸底：全覆盖两大主推品类的合作社名单与缺口说明（除运算结果）",
+      "边界声明：本核查仅基于已支付成交样本，尚未区分“未下单”与“仅有取消单”"
+    ],
+    "samplePrompts": [
+      "请写明每一步运算后的合作社编号集合（例如 {COOP_A, COOP_B, COOP_C} → {COOP_A, COOP_B} → {COOP_C}）。",
+      "请补充一句给老周的口径提醒：回答县里前，不要把“已支付表无记录”直接表述成“历史上从未下过单”。"
+    ],
+    "acceptanceChecks": [
+      "黔阳县在售清单准确列出 P1（黔阳冰糖橙，48元）与 P6（黔阳高山黄桃，58元），未混入已下架的 P5",
+      "零成交回访名单准确找回 COOP_C（山南合作社，通道县，负责人赵明辉）",
+      "明确标出 Product ⋈ OrderPaid 为悬浮元组 P4(COOP_C) 消失的精确步骤",
+      "准确标注全覆盖柑橘与鲜果的合作社为 COOP_A、COOP_B，COOP_C 缺鲜果品类",
+      "末尾诚实记录苏瑾提出的待确认边界，不提前臆断山南社是否曾有取消单"
+    ]
+  },
+  "openItemsTracking": [
+    {
+      "itemId": "OPEN_E06_01",
+      "description": "核实“没成交（无已支付订单）”与“从来没人下过单”两条回访筛选规则是否在所有数据集上等价",
+      "owner": "苏瑾 + 陈一航 + 唐悦",
+      "status": "后续课次处理",
+      "nextStep": "在 E07 用关系演算写出两条规则的限定范围表达式，并构造“只有取消单”的测试反例检验等价性。"
+    },
+    {
+      "itemId": "OPEN_E06_02",
+      "description": "待真实业务库与十月月报数据就绪后，用 SQL LEFT JOIN 正式复核三家签约合作社的月度成交金额与社均口径",
+      "owner": "研发一组（工单 T06）",
+      "status": "后续课次处理",
+      "nextStep": "在 E15–E17 正式落表查询，区分已成交社均与全部签约社均，不以本课试运营初期样本金额替代正式月报。"
+    }
+  ]
+}

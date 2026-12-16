@@ -1,0 +1,135 @@
+{
+  "episodeId": "E09",
+  "channels": [
+    {
+      "channelId": "CH_E09_PROJECT",
+      "type": "project_group",
+      "name": "湘农鲜达 · 试运行交付群",
+      "members": [
+        "xu",
+        "lu",
+        "su",
+        "zhou",
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "CH_E09_NEIGHBOR_DM",
+      "type": "dm",
+      "name": "实习生邻座私聊",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E09_01",
+      "channelId": "CH_E09_PROJECT",
+      "sender": "zhou",
+      "order": 1,
+      "triggerCondition": "进入主角电脑打开试运行库时触发",
+      "text": "桥头合作社刚又发微信催了，问周五演示能不能顺带让仓库传第一批库存表。我等你们核验完就回电话！",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E09_01"
+      }
+    },
+    {
+      "msgId": "IM_E09_02",
+      "channelId": "CH_E09_PROJECT",
+      "sender": "su",
+      "order": 2,
+      "triggerCondition": "组 1 无约束副本写入 -5 后首次回查出现负库存时触发",
+      "text": "看右侧回查值：P1 现在是 -5 箱。绕过网页输入框以后，没加 CHECK 约束的表直接照单全收了。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E09_02"
+      }
+    },
+    {
+      "msgId": "IM_E09_03",
+      "channelId": "CH_E09_NEIGHBOR_DM",
+      "sender": "tang",
+      "order": 3,
+      "triggerCondition": "组 1 有约束副本成功拦截 -5 后准备进入组 2 时触发",
+      "text": "等等，刚才差点随手把条件写成 Stock > 0 了——要是最后一箱橙子卖空变成 0，咱们是不是还得倒贴一箱回来？快拿 0 试一下。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦发来私信：“等等，刚才差点随手写成 Stock > 0 了——要是最后一箱卖完库存归 0，系统不就报错了吗？快拿 0 试一下。”",
+        "tang": "陈一航敲了敲桌面发来消息：“还好你提醒了 0 这个边界！要是写成 Stock > 0，卖完最后一箱可就卡住了，快跑一下 0 和 8 看看。”"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E09_02"
+      }
+    },
+    {
+      "msgId": "IM_E09_04",
+      "channelId": "CH_E09_PROJECT",
+      "sender": "lu",
+      "order": 4,
+      "triggerCondition": "组 3 执行 UPDATE Product SET Stock = 8 WHERE ProductID = 'P1' 前后触发",
+      "text": "顺手核对一眼：这条 UPDATE 右边写的是 SET Stock = 8，不是 Stock + 8。回查箱数应该是 8 而不是 13，顺便看看末尾的 WHERE 锁住了哪一行。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E09_02"
+      }
+    },
+    {
+      "msgId": "IM_E09_05",
+      "channelId": "CH_E09_PROJECT",
+      "sender": "zhou",
+      "order": 5,
+      "triggerCondition": "进入第二节组 4 外键实验时触发",
+      "text": "急单补充：刚收到合作社的第 5 单，客户号写的 C999，麻烦先补进 Orders 表里！",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E09_03"
+      }
+    },
+    {
+      "msgId": "IM_E09_06",
+      "channelId": "CH_E09_PROJECT",
+      "sender": "xu",
+      "order": 6,
+      "triggerCondition": "五组对照全部完成、准备回到办公室评审时触发",
+      "text": "五组对照证据整理好后，把“可以演示”和“可以上线”分开写两栏发我邮箱。没测完真实导入文件之前，先别在群里给老周打包票。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E09_04"
+      }
+    }
+  ]
+}

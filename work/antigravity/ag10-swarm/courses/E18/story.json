@@ -1,0 +1,152 @@
+{
+  "episodeId": "E18",
+  "storyTitle": "客户还在等那个转圈圈",
+  "storylines": ["career", "value"],
+  "pacingArchetype": "性能权衡与读写对比型",
+  "opening": {
+    "page1": {
+      "title": "第 18 课 · 客户还在等那个转圈圈",
+      "episodeBadge": "第三幕 · 工单 T07 · 直播前夜调优",
+      "sceneSummary": "山南合作社确认参加助农直播后，运营反复刷新新版三社月报，页面却一直转圈。老周发来一条又一条短语音，最后只剩一句：“出来了吗？”与此同时，合作社也想自己查看订单，却绝不能看到顾客的完整手机号。",
+      "hookQuestion": "怎样既让运营和合作社查得快、看得安全，又不把前面正在抢购下单的顾客拖慢？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": ["zhou", "lu", "chen", "tang"],
+      "animationBeats": [
+        "画面切入研发一组工位，老周头像弹出连环语音催单气泡",
+        "右侧模拟运营后台出现加载转圈图标与“40行多表SQL反复手贴”困境"
+      ]
+    },
+    "page2": {
+      "title": "本课核心难题与可检验目标",
+      "coreBusinessProblem": "直播筹备期高频查询既繁琐又慢、直接暴露基表有隐私风险；而盲目堆砌索引又会拖慢直播下单写入。我们需要用视图封装与精准索引在安全、读快与写稳之间拿出可验证的平衡方案。",
+      "objectiveBullets": [
+        "基于七表创建运营汇总视图 vw_CoopMonthlySales 与合作社脱敏视图 vw_CoopOrderMasked，证实视图随基表实时变化",
+        "准确判断聚合/多表视图的更新限制（4406/4405）并用 WITH CHECK OPTION 守住单表视图修改边界",
+        "区分聚集、非聚集、唯一与覆盖索引，在返回行完全一致的前提下对比查询计划与读写代价",
+        "改写列上套函数、前导通配符、隐式转换三类索引失效查询，分开标注沙盒实算、教学示意与待机房实测"
+      ],
+      "keyKPoints": ["K100", "K101", "K102", "K103", "K104", "K105", "K106"],
+      "previewArtifacts": [
+        "2 个规范视图 + 2 个精准非聚集索引 DDL",
+        "3 类非 SARGable 慢查询改写前后对照表",
+        "给老周与陆工的读写权衡索引保留建议信"
+      ],
+      "readyCta": "坐到工位前，开始视图封装与查询计划诊断"
+    }
+  },
+  "acts": [
+    {
+      "actId": "act_01",
+      "title": "第 1 幕 · 老周连环催单与“视图不是数据拷贝”",
+      "sceneType": "office_chibi",
+      "location": "研发一组办公室",
+      "sevenStepStage": "business_problem",
+      "summary": "C 社答应上直播，运营反复刷新报表转圈，老周顺口要求把整套订单和顾客表也开放给合作社查账。陆工提醒先用视图把复杂逻辑和敏感列隔开，再看性能瓶颈在哪。",
+      "cast": ["zhou", "lu", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "b18_01",
+          "visual": "老周在办公室入口举着手机催单，主角电脑星火邮箱弹出工单 T07 任务",
+          "action": "学生对比直接开放基表 vs 封装脱敏/汇总视图，预测视图是否冗余存数据",
+          "teacherStopHere": true,
+          "classQuestion": "建了运营视图以后，既隐藏了客户完整手机号，又省去重写 40 行 JOIN——但查询会自动变快吗？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "br_18_01_proactive",
+          "label": "学生主动指出普通视图不缓存数据、不会自动加速",
+          "condition": "全班在预测阶段直接指出普通视图每次查询仍会展开执行底层 SELECT，加速需靠物理索引",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆工笑着拧开保温杯赞许：“抓到要害了！视图管的是逻辑封装和安全边界，下面先把视图安全边界测稳，再拿执行计划看索引怎么提速。”",
+          "reconvergeTo": "act_02"
+        },
+        {
+          "branchId": "br_18_01_common",
+          "label": "学生误以为建了视图就自带缓存加速",
+          "condition": "部分学生认为把复杂查询建成视图就能直接变快",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "陆工不急着否定，请学生在沙盒对比查视图与查原 SQL 的计划，亲眼验证普通视图展开后访问路径完全相同。",
+          "reconvergeTo": "act_02"
+        }
+      ]
+    },
+    {
+      "actId": "act_02",
+      "title": "第 2 幕 · 封装运营视图与苏瑾的更新限制反例",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 · SQL 工作台",
+      "sevenStepStage": "counterexample",
+      "summary": "两位新人建好 vw_CoopMonthlySales（3行：100/200/0元）与 vw_CoopOrderMasked。运营随口问能不能直接在汇总视图上把 C 社改成 200 元；苏瑾顺手再甩出单表视图漏加 WITH CHECK OPTION 把商品改“消失”的反例。",
+      "cast": ["su", "chen", "tang", "lu"],
+      "plotBeats": [
+        {
+          "beatId": "b18_02",
+          "visual": "左侧展示三条视图 UPDATE 尝试，右侧标注 4406/4405 限制与 WITH CHECK OPTION 拦截",
+          "action": "学生核验视图只读边界，用 WITH CHECK OPTION 给单表管理视图加锁",
+          "teacherStopHere": true,
+          "classQuestion": "为什么聚合视图与多表跨基表更新必须被拒绝？单表视图什么时候必须加 WITH CHECK OPTION？"
+        }
+      ]
+    },
+    {
+      "actId": "act_03",
+      "title": "第 3 幕 · 聚集/非聚集/覆盖索引与相同条件计划对比",
+      "sceneType": "split_comparison",
+      "location": "主角电脑 · 执行计划对照屏",
+      "sevenStepStage": "observation",
+      "summary": "陆工带教聚集索引与非聚集索引区别，师生为 Orders(Status, OrderTime) 建复合覆盖索引（INCLUDE CustomerID）及 OrderItem(ProductID) 外键索引，先核对结果集零变化，再分开记录沙盒等价、教学示意逻辑读（620→12页）与机房待实测项。",
+      "cast": ["lu", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "b18_03",
+          "visual": "左右并排：无索引 Clustered Index Scan（教学示意 620 逻辑读）vs 有覆盖索引 Index Seek（教学示意 12 逻辑读），顶部醒目标注“结果集 100% 一致”",
+          "action": "学生辨析 Index Seek、Index Scan 与 Key Lookup，并明确区分实测与示意标签",
+          "teacherStopHere": true,
+          "classQuestion": "为什么给 Orders 建了复合索引还要加 INCLUDE (CustomerID)？它省掉了什么额外开销？"
+        }
+      ]
+    },
+    {
+      "actId": "act_04",
+      "title": "第 4 幕 · 三大索引失效反例与“录单同事也会等”的权衡",
+      "sceneType": "comic_portrait",
+      "location": "研发一组工位复盘",
+      "sevenStepStage": "business_explanation",
+      "summary": "苏瑾展示刚建完索引却仍全表扫描的 3 条“失效 SQL”（YEAR(OrderTime)、LIKE '%橙'、隐式转换），陈一航一度想给所有列都建上索引；陆工反问“直播高峰每秒涌进新单时，谁在替这 10 棵索引树买单？”最终两人交出精简 2 索引的读写平衡方案，引出 E19 跨社结算单。",
+      "cast": ["su", "lu", "zhou", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "b18_04",
+          "visual": "三组非 SARGable 反例改写对照 + 读写代价天平图",
+          "action": "学生完成 3 组慢查询改写并向老周提交《运营视图与索引保留建议信》",
+          "teacherStopHere": true,
+          "classQuestion": "只看运营查报表变快，却拖慢了仓库和顾客录单，这算合格的优化吗？你的保留清单怎么定？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "br_18_04_proactive",
+          "label": "学生主动反对全列建索引并提出高频两索引方案",
+          "condition": "在讨论建索引方案时，学生提前指出每多建一个非聚集索引都会增加 INSERT/UPDATE 维护成本与空间占用",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆工把索引保留评审表直接交给学生主笔，请全班用 SARGable 改写和读写代价清单说服老周接受克制而精准的 2 索引方案。",
+          "reconvergeTo": "act_04"
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "A 桌署名陈一航；陈一航热衷提速想多建几个索引，唐悦提醒先核对写入代价与三社返回行是否一致。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "B 桌署名唐悦；隔壁陈一航提议把常用列全加上索引，唐悦拉着他一起看录单写入成本并核对 SARGable 改写。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

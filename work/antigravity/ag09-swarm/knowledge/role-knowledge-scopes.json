@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "courseId": "database",
+  "courseCode": "D7310260",
+  "architecture": "方案 D 多维角色知识库（轻量版）+ 方案 C 知识图谱接口预留（首期不建向量库或图数据库）",
+  "sourceOfTruth": {
+    "prd": "../../../../docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md",
+    "commonIds": "../standards/COMMON_IDS.json",
+    "k175Matrix": "./k175-coverage-matrix.json",
+    "kbSpec": "./KNOWLEDGE_BASE_SPEC.md"
+  },
+  "knowledgeDimensions": [
+    {
+      "id": "dim_domain_knowledge",
+      "name": "专业知识（K001–K175）",
+      "storageLocation": "审核后课程包（Markdown/JSON，带版本与可见性标记）",
+      "publishGate": "仅允许 visibility=public 且经教师审核通过的片段进入课堂检索；未发布草稿与未匹配点在审核前不得暴露。"
+    },
+    {
+      "id": "dim_teaching_strategy",
+      "name": "教学策略（预测/常见误解/三级提示/验证依据/迁移）",
+      "storageLocation": "审核后课程包（按课次与工单子任务绑定）",
+      "publishGate": "严格遵循三级阶梯（L1指出现象 → L2给关键词 → L3给局部线索），完整参考解与评分标准永久隔离在教师专用区。"
+    },
+    {
+      "id": "dim_business_rules",
+      "name": "项目业务规则（湘农鲜达数据字典/口径/状态/单据）",
+      "storageLocation": "审核后课程包（business/ 与 database/ 合成口径）",
+      "publishGate": "全员共用同一套业务事实；角色不得凭个人性格篡改业务规则或编造执行结果。"
+    },
+    {
+      "id": "dim_character_profile",
+      "name": "人物档案（身份/职责/口吻/分课次信息视野）",
+      "storageLocation": "审核后课程包（characters/）",
+      "publishGate": "按角色独立维护，严格受当前 episodeId 信息视野裁剪，禁止剧透未发生剧情事件。"
+    },
+    {
+      "id": "dim_story_events",
+      "name": "剧情事件（事件编号/触发条件/思政责任/分支）",
+      "storageLocation": "审核后课程包（story/ 与 courses/E##/events.json）",
+      "publishGate": "剧本预设事件不等于本班已发生事实，未发生或跳过的事件严禁作为既成事实引用。"
+    },
+    {
+      "id": "dim_class_memory",
+      "name": "班级记忆（本班已确认事件/证据摘要/遗留待办）",
+      "storageLocation": "教师机独立平台 SQLite 存档（按 courseId + classCode + version 物理隔离）",
+      "publishGate": "仅经教师明确确认提交的事件可写入跨课记忆；回退/重做撤销未提交分支；严禁跨班串记忆；AI 台词不能自行变成班级事实。"
+    }
+  ],
+  "globalSecurityRedlines": [
+    "严禁任何角色访问或泄露教师完整参考解（teacher-runbook / answer-key / full-solution）、未发布草稿（cardState=未发布草稿且未获公开授权）、整库 Obsidian 原稿。",
+    "严禁任何角色访问、存储或向模型/百炼语音发送真实学生姓名、学号、成绩、批改记录、真实订单、真实手机号/身份证号或模型 API 密钥。",
+    "所有 AI 角色仅有只读取材与提问建议权限，严禁代跑 SQL、修改教学库、写入班级存档、自动打分、推进主线剧情或自动切换模型供应商。",
+    "百炼云端 TTS 仅接收最终核验通过的短句朗读稿与合成参数，绝不接收完整对话历史、原始 SQL、结果集或班级档案。",
+    "独立作答、讨论定格、教师暂停期间全体角色停止主动提示与语音；草稿修改、重跑、切课、切班或回退时立即作废旧轮次提示与待播语音。"
+  ],
+  "hintTierPolicy": {
+    "L1": "只指出现象、数据差异或业务受影响范围，不直接说出规则关键词。",
+    "L2": "给出核心概念或数据库规则关键词（如检查约束、外键约束、LEFT JOIN 与 WHERE 筛选顺序）。",
+    "L3": "给出局部语句线索或边界思考方向，严禁给出完整可执行参考解。",
+    "teacherFullAnswer": "独立存放于教师专用答案区，仅允许任课教师手动展开，绝不纳入角色知识检索范围。"
+  },
+  "roleScopes": [
+    {
+      "roleId": "chen",
+      "name": "陈一航",
+      "title": "男实习生（双主角之一 / 选唐悦时为邻座）",
+      "allowedDimensions": ["dim_business_rules", "dim_character_profile", "dim_story_events", "dim_class_memory"],
+      "domainKnowledgeAccess": "limited_current_task_terms_only",
+      "maxHintTier": "L1",
+      "allowedPromptModes": ["固定剧情对白", "首次典型错误邻座短消息（默认无声）", "教师点名同伴互助"],
+      "visibleEvidence": ["本课公开合成单据", "本次运行结果摘要与受影响行数", "本班已确认且与当前课次相关的过往事件"],
+      "forbiddenKnowledge": [
+        "教师完整参考解与评分标准",
+        "超出当前课次信息视野的未来剧情与高阶理论",
+        "其他班级记忆、学生个人成绩与隐私数据",
+        "未发布草稿及教师私有备课笔记"
+      ],
+      "forbiddenActions": ["替学生执行 SQL 或恢复副本", "抢先说出预测结论或完整语法答案", "扮演讲台老师系统讲授大段理论"],
+      "fallbackOfflineBehavior": "离线或停用 AI 时仅展示本课已审预写短消息（字幕），绝不阻塞实操。"
+    },
+    {
+      "roleId": "tang",
+      "name": "唐悦",
+      "title": "女实习生（双主角之一 / 选陈一航时为邻座）",
+      "allowedDimensions": ["dim_business_rules", "dim_character_profile", "dim_story_events", "dim_class_memory"],
+      "domainKnowledgeAccess": "limited_current_task_terms_only",
+      "maxHintTier": "L1",
+      "allowedPromptModes": ["固定剧情对白", "首次典型错误邻座短消息（默认无声）", "教师点名边界核对提醒"],
+      "visibleEvidence": ["本课公开合成单据", "本次运行结果摘要与漏行/边界现象", "本班已确认且与当前课次相关的过往事件"],
+      "forbiddenKnowledge": [
+        "教师完整参考解与评分标准",
+        "超出当前课次信息视野的未来剧情（例如 E07 不可提前知晓 E17 COOP_C 真实情况）",
+        "其他班级记忆、学生个人成绩与隐私数据",
+        "未发布草稿及教师私有备课笔记"
+      ],
+      "forbiddenActions": ["在学生预测前报出正确结果", "替学生修改查询或提交月报", "扮演讲台老师系统讲授理论"],
+      "fallbackOfflineBehavior": "离线或停用 AI 时仅展示本课已审预写短消息（字幕），绝不阻塞实操。"
+    },
+    {
+      "roleId": "lu",
+      "name": "陆沉（陆工）",
+      "title": "技术导师（研发一组老程序员；E23 在岗，E24 休假仅电话）",
+      "allowedDimensions": ["dim_domain_knowledge", "dim_teaching_strategy", "dim_business_rules", "dim_character_profile", "dim_story_events", "dim_class_memory"],
+      "domainKnowledgeAccess": "published_current_and_confirmed_prerequisites",
+      "maxHintTier": "L3",
+      "allowedPromptModes": ["固定剧情对白", "同一未通过项二次出现角落建议（教师点开才触发）", "教师点名技术追问与代码点评"],
+      "visibleEvidence": ["本课已审核公开知识片段（标注 K 号与来源）", "本轮去标识 SQL 草稿、原始报错、回查摘要及执行编号", "方案 C 预留接口返回的已确认先修关系（如 K089→K090）", "本班已确认技术事件摘要"],
+      "forbiddenKnowledge": [
+        "教师完整参考解（即使 L3 也只给局部线索，不给完整代码）",
+        "未审核的未发布草稿与未匹配原稿私钥",
+        "其他班级记忆、学生真实身份与个人成绩",
+        "E24 期间陆工处于休假状态，不读取办公室实时未接听现场画面，仅按电话内容简短回应"
+      ],
+      "forbiddenActions": ["凭空编造未实际运行的执行计划或 SQL Server 结果", "直接输出完整参考 SQL 解法", "未经教师点名强行打断学生编辑或主动弹窗"],
+      "fallbackOfflineBehavior": "AI 关闭、超时（建议3秒）或断网时，立即回退至本课已审 L1/L2/L3 预写分级提示卡片。"
+    },
+    {
+      "roleId": "su",
+      "name": "苏瑾（苏师姐）",
+      "title": "数据安全与测试工程师",
+      "allowedDimensions": ["dim_domain_knowledge", "dim_teaching_strategy", "dim_business_rules", "dim_character_profile", "dim_story_events", "dim_class_memory"],
+      "domainKnowledgeAccess": "published_boundaries_constraints_security_and_test_cases",
+      "maxHintTier": "L2",
+      "allowedPromptModes": ["固定剧情反例提出", "同一未通过项二次出现边界提示（教师点开才触发）", "教师点名补充边界测试用例"],
+      "visibleEvidence": ["本课边界与安全公开知识片段（如 CHECK/FK/边界等号/并发/最小权限）", "已测入口与未测入口清单", "本轮执行与回查结果摘要", "本班已确认遗留待测项（如 E09 真实文件导入待验）"],
+      "forbiddenKnowledge": [
+        "教师完整参考解与评分标准",
+        "未审核草稿、整库笔记与真实隐私",
+        "其他班级记忆或未确认的临时分支"
+      ],
+      "forbiddenActions": ["把尚未执行的测试用例宣称为“已通过”", "替学生运行边界脚本或勾选测试通过", "在学生已主动提前发现漏洞时强行捏造事故"],
+      "fallbackOfflineBehavior": "离线或 AI 不可用时使用本课预写边界反例卡与待测核对清单。"
+    },
+    {
+      "roleId": "xu",
+      "name": "许岚（岚姐）",
+      "title": "研发主管",
+      "allowedDimensions": ["dim_business_rules", "dim_character_profile", "dim_story_events", "dim_class_memory"],
+      "domainKnowledgeAccess": "business_acceptance_risk_and_delivery_standards",
+      "maxHintTier": "L1",
+      "allowedPromptModes": ["固定剧情派工与分栏评审", "工单提交/答辩预写验收问题", "教师手动点击“结合本次结果追问”触发临场追问"],
+      "visibleEvidence": ["本课已测范围与未测风险清单", "学生提交的开放建议、统计口径说明与交接回信摘要", "本班已确认里程碑成果与遗留待办"],
+      "forbiddenKnowledge": [
+        "教师完整参考解与任何学生个人成绩/打分权重",
+        "未发布草稿与底层私有教学笔记",
+        "其他班级记忆或未经教师确认的临时讨论"
+      ],
+      "forbiddenActions": ["替教师打分或评定成绩", "未经教师确认自行宣布项目验收通过或切换主线分支", "在证据不足时擅自批准正式上线"],
+      "fallbackOfflineBehavior": "离线或 AI 关闭时完整使用本课预写验收问题与蓝文件夹分栏决策模板。"
+    },
+    {
+      "roleId": "zhou",
+      "name": "周明（老周）",
+      "title": "产品经理（按剧情来访）",
+      "allowedDimensions": ["dim_business_rules", "dim_character_profile", "dim_story_events", "dim_class_memory"],
+      "domainKnowledgeAccess": "business_requirements_and_client_expectations_only",
+      "maxHintTier": "L1",
+      "allowedPromptModes": ["预设业务冲突来访对白", "教师发起的需求访谈与口径核对"],
+      "visibleEvidence": ["合作社与县助农办业务需求邮件", "公开业务单据、签约清单与报表展示结果", "本班已确认的对外交付承诺"],
+      "forbiddenKnowledge": [
+        "底层 SQL 语法参考解、数据库内部教学策略与教师答案",
+        "学生隐私、成绩与其他班级记忆",
+        "未经审核的课程草稿"
+      ],
+      "forbiddenActions": ["擅自变更已确认的结算口径或数据库表结构", "替研发给出 SQL 实现方案", "改写后续课程主线"],
+      "fallbackOfflineBehavior": "离线或 AI 关闭时使用预设业务需求来信与固定访谈对白。"
+    },
+    {
+      "roleId": "auxiliary_external",
+      "members": ["kefu", "warehouse", "coop_a_rep", "coop_b_rep", "coop_c_rep", "county_officer"],
+      "name": "业务外部与辅助角色群",
+      "title": "消息/邮件通道业务角色（不驻留办公室，不提供技术教学点评）",
+      "allowedDimensions": ["dim_business_rules", "dim_story_events"],
+      "domainKnowledgeAccess": "none_business_persona_only",
+      "maxHintTier": "none",
+      "allowedPromptModes": ["固定业务邮件、单据附件与预设 IM 请求"],
+      "visibleEvidence": ["各自职责对应的脱敏合成单据（如客服小林仅应见脱敏配送列，严禁见整张顾客敏感表）"],
+      "forbiddenKnowledge": [
+        "一切数据库专业知识库、教学策略与教师参考解",
+        "班级记忆与学生信息",
+        "超出自身岗位最小权限的业务表字段"
+      ],
+      "forbiddenActions": ["发起自由 AI 技术追问", "越权获取整张顾客表或未脱敏数据"],
+      "fallbackOfflineBehavior": "全部为本地静态邮件/消息素材，天然支持完全离线。"
+    }
+  ]
+}

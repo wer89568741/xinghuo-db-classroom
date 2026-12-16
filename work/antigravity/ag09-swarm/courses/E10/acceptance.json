@@ -1,0 +1,100 @@
+{
+  "episodeId": "E10",
+  "criteria": [
+    {
+      "id": "ACC_E10_01",
+      "category": "db_result",
+      "description": "从空库按依赖顺序建好 Product、Customer、Orders 三表并写入合法基线（1 / 2 / 4 行，P1 库存 5），验证先写订单后写客户被外键拒绝，且 -5/0/8 与 C999/C1 边界符合预期。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核对离线沙盒与个人练习库建表脚本、行数统计与边界错误反馈"
+    },
+    {
+      "id": "ACC_E10_02",
+      "category": "db_result",
+      "description": "保留原有数据执行 ALTER TABLE 增加 Origin 列并回填“黔阳”，改前改后三表行数均为 1 / 2 / 4 且 P1 库存保持 5。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核对改前（缺列）、加列未回填（NULL）与回填后（黔阳）的三态快照回查"
+    },
+    {
+      "id": "ACC_E10_03",
+      "category": "handover_artifact",
+      "description": "完成同桌另一空库首跑（验证可移植性）与本人同库幂等再跑（验证不丢不重），两次运行后均查得 1 / 2 / 4 行、P1 库存 5 且产地为“黔阳”。",
+      "verificationLabel": "尚待机房验证",
+      "mustPass": true,
+      "checkMethod": "核查异库首跑卡点与修订记录、同库再跑回查证据，并分列沙盒实算与机房 SQL Server 验证状态"
+    },
+    {
+      "id": "ACC_E10_04",
+      "category": "business_evidence",
+      "description": "在个人独立副本完成 OrderItem 迁移建表，验证合法样例 (1,'P1',2) 成功，Quantity=0 与 ProductID='P999' 均被正确拒绝，并能用业务语言解释为何库存 >= 0 而购买量 > 0。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "审查学生独立提交的 OrderItem DDL、三组回查结果与业务解释"
+    },
+    {
+      "id": "ACC_E10_05",
+      "category": "risk_statement",
+      "description": "交接记录严格区分“沙盒实算”与“机房 SQL Server 实测”，脱敏记录实例与库代号，不以大屏示范替代个人报告。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对交接回信中的环境声明、待验项列表与隐私脱敏检查"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E10_01",
+      "name": "实验二学生任务书",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E10-学生实验任务书.md"
+    },
+    {
+      "id": "DEL_E10_02",
+      "name": "异库首跑与同库复跑记录单",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E10-异库首跑与同库复跑记录单.md"
+    },
+    {
+      "id": "DEL_E10_03",
+      "name": "实验二交接与订单明细迁移模板",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E10-实验二交接与订单明细迁移模板.md"
+    },
+    {
+      "id": "DEL_E10_04",
+      "name": "教师专用走课单与 OrderItem 参考解",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student/E10-学生实验任务书.md",
+      "./student/E10-异库首跑与同库复跑记录单.md",
+      "./student/E10-实验二交接与订单明细迁移模板.md",
+      "./lab/00-机房环境与空库核对.sql"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-runbook.md",
+      "./lab/04-订单明细个人迁移参考与反例.sql"
+    ],
+    "forbiddenInStudent": [
+      "教师走课单",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "标准答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E03",
+  "lessonNo": 3,
+  "week": 2,
+  "title": "数据模型、实体与联系",
+  "storyTitle": "两位陈老师，五箱橙子",
+  "subtitle": "从同名纸单拆出顾客、商品、订单与订单明细，守住主外码、历史成交价与三类完整性防线",
+  "tickets": [
+    "T01"
+  ],
+  "stageId": "stage1",
+  "act": 1,
+  "room": "教室",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K010",
+    "K011",
+    "K012",
+    "K013",
+    "K014",
+    "K015",
+    "K016",
+    "K017",
+    "K018",
+    "K019",
+    "K020",
+    "K021",
+    "K022",
+    "K023",
+    "K024"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E02"
+    ],
+    "knowledge": [
+      "K003",
+      "K004",
+      "K005"
+    ],
+    "skipEntryNotice": "支持独立跳过 E01/E02 直接进入 E03：开场自动加载 1 分钟两位陈老师双纸单速览卡（5 箱接单 vs 3 箱实发、今日冰糖橙 55→59 元调价），不依赖前序班级记忆。"
+  },
+  "roles": [
+    "chen",
+    "tang",
+    "zhou",
+    "lu",
+    "xu",
+    "warehouse"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "普通剧情 · 实体拆解与完整性守门型",
+  "environment": {
+    "primaryEngine": "classroom_workshop",
+    "databaseName": "XiangNong_Stage1_EntityModel",
+    "schemaStage": "stage1",
+    "verificationLabels": [
+      "教学模拟"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "9 月 8 日桥头合作社（COOP_A）两张无编号纸单均写着收货人“陈老师”和“黔阳冰糖橙”，接单记 5 箱（当时活动价 55 元/箱）、仓库记 3 箱且备注“本车已发完”。回电刚证实同一天有两位同名陈老师下单，且次日该商品已涨价至 59 元/箱。",
+    "injectedArtifacts": [
+      "9 月 8 日两位同名陈老师无编号双纸单速览卡",
+      "黔阳冰糖橙昨日活动价（55元）与今日目录价（59元）对照便签"
+    ],
+    "defaultPriorState": {
+      "coopId": "COOP_A",
+      "productId": "P1",
+      "yesterdayPrice": 55,
+      "todayPrice": 59,
+      "twoTeacherChensConfirmed": true,
+      "suppressPriorCourseCallbacks": true
+    },
+    "quickRecap30s": "老周回电证实 9 月 8 日同一天有两位同名“陈老师”（C1 陈明远 5 箱、C2 陈志强 3 箱）买过黔阳冰糖橙，且今日目录价刚从 55 元涨至 59 元。本课将两张无号纸单拆为顾客/商品/订单/订单明细四表，算清 440 vs 472 元的 32 元历史价偏差，并用主外码与三类完整性拦住异常数据。"
+  },
+  "studentPackageWhitelist": [
+    "student-handbook.md",
+    "student/task-sheet.md",
+    "student/practice-log.md",
+    "student/submission-template.md",
+    "lab/paper-slips-raw.json",
+    "lab/counterexamples.md"
+  ],
+  "teacherOnlyFiles": [
+    "handbook.md",
+    "teaching-plan.md",
+    "teacher-runbook.md",
+    "teacher-guide.md",
+    "acceptance.json",
+    "animation-storyboard.md",
+    "HANDOFF.md",
+    "lab/verify-entities-and-price.mjs",
+    "tests/verify-e03.mjs"
+  ],
+  "offlineFallback": {
+    "supported": true,
+    "audioFallback": "断网或无音频时自动切换本地字幕与角色对白卡片，不阻塞实体归类与算账演练。",
+    "labFallback": "本课为教室理论课，100% 离线运行；直接加载 lab/paper-slips-raw.json 与 entity_field_classifier 工作台，板书亦可完整推演 440 vs 472 元算术与 4 组完整性守门反例。",
+    "localEntryFiles": [
+      "lab/paper-slips-raw.json",
+      "lab/counterexamples.md",
+      "student-handbook.md"
+    ]
+  },
+  "pacing90Min": {
+    "format": "教室理论课（45+45 分钟弹性节奏，无每幕硬性倒计时）",
+    "hardCountdownPerAct": false,
+    "f7MuteSupported": true,
+    "f8FullFreezeSupported": true,
+    "normalRoute": "第1节（0-45分）：两位陈老师悬念导入、数据模型三要素与三层抽象（K010–K013）、四实体拆单与 55→59 元历史价 32 元算账（K014–K016）；第2节（45-90分）：关系模型术语与主外码（K017–K021）、三类完整性 4 组守门反例（K022–K024）与未证不补发物流边界收尾。",
+    "simplifiedRoute": "基础薄弱班重点抓牢“为什么成交价放 OrderItem 不放 Product”与“三类完整性各举一个纸单反例”，层次/网状模型用 3 分钟对比图点透即可。",
+    "extendedRoute": "进度较快班追问：若同一笔订单里顾客先买 2 箱、下午追加同款 1 箱，(OrderID, ProductID) 复合主码会发生什么？引导提前思考代理主键与业务规则。",
+    "compressedRoute": "时间不足时把层次/网状模型对比压缩为口头 2 分钟点睛，保底完成四表拆分、32 元涨价反例、主外码标注与 3 项待查物流事实清单。"
+  },
+  "memoryAnchor": {
+    "uniqueBusinessConflict": "9 月 8 日两位同名“陈老师”（C1 陈明远、C2 陈志强）买同款黔阳冰糖橙，纸单缺编号导致串单；次日商品由 55 元涨至 59 元，若未在订单明细冻结历史成交价，昨日 8 箱老账会被误算成 472 元（多算 32 元），且仓库“本车已发完”仍不能直接证明该补发 2 箱。",
+    "coreCounterexamples": [
+      "用姓名“陈老师”当主码导致 C1/C2 同名串单",
+      "不记录历史成交价直接引用商品现价，导致昨日两单由 440 元暴涨至 472 元（凭空多收 32 元）",
+      "三类完整性违规：NULL/重复主码（实体）、C999 无主订单（参照）、Quantity=-2（用户定义）"
+    ],
+    "oneSentenceHook": "同名靠编号（主码）分人，涨价靠明细（成交价）锁账，异常靠三类完整性守门，物流靠实证不瞎补发。"
+  }
+}

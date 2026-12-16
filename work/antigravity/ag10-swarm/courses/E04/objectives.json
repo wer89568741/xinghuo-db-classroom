@@ -1,0 +1,64 @@
+{
+  "episodeId": "E04",
+  "summary": "围绕湘农鲜达“一单多品、跨合作社混合订单”场景，完成从业务单据抽象实体与联系、标注基数与联系属性、将 E-R 图准确转换为带主外键的关系模式，并通过同桌互读核验表达能力与模型边界。",
+  "objectives": [
+    {
+      "id": "OBJ_E04_01",
+      "title": "绘制含多对多联系的业务 E-R 图",
+      "description": "针对合作社、商品、顾客、订单四类核心业务实体，独立绘制符合规范的 E-R 图，准确标注 1:N 与 M:N 联系基数，并将数量（Quantity）与成交单价（UnitPrice）标注为“订单-商品”联系的属性，纠正上下级组织架构图误区。",
+      "measurableAction": "在机房绘图工具中产出个人 E-R 图，完整标明 4 个实体、3 个联系（供货 1:N、下单 1:N、包含 M:N）及联系属性，无层级从属错连。",
+      "knowledgeIds": [
+        "K171"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "对照标准实体与联系清单逐项核对 E-R 图基数标注与属性归属（静态语法核对 + 教学模拟）。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "个人绘制的湘农鲜达 E-R 图，清晰展示 Cooperative、Product、Customer、Orders 实体及 Orders-Product 的 M:N 联系属性。"
+        }
+      ],
+      "ideologicalFocus": "实事求是地还原助农供应链中多社供货、同单混装的真实业务关系，不凭主观直觉强行套用僵化层级。"
+    },
+    {
+      "id": "OBJ_E04_02",
+      "title": "按规则转换为带主外键的五表关系模式",
+      "description": "掌握实体及 1:N、M:N 联系向关系模型的转换步骤：1:N 联系将一端主码合入多端作外码，M:N 联系独立转换为关联表 OrderItem，将两端主码组合为主码并分别设为外码，同时携带联系属性。",
+      "measurableAction": "写出 Cooperative、Product、Customer、Orders、OrderItem 五张关系模式，明确标出每张表的 PK、FK 及参照关系。",
+      "knowledgeIds": [
+        "K171"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "在互动映射器与实验记录表中验证五张关系模式的 PK/FK 完整性与参照闭合（静态语法核对）。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "标注完整 PK、FK 及参照目标的五表关系模式清单，其中 OrderItem 主码为 (OrderID, ProductID) 并保留 Quantity 与 UnitPrice。"
+        }
+      ],
+      "ideologicalFocus": "用严谨的主码与外码契约守护助农订单每一箱果品的归属与历史账目可追溯性。"
+    },
+    {
+      "id": "OBJ_E04_03",
+      "title": "用重复列反例完成同桌互读验算并诚实单列多批发货边界",
+      "description": "对比“订单表硬塞商品1/商品2重复列”等错误转换方案的致命缺陷，与同桌交换五表关系模式，依据样例数据准确读回“一单多品（O0401 历史总额 371 元，区别于现价 391 元）”与“一品多单（P1 两单合计 8 箱）”；同时识别五表/七表核心范围不能独立表达“一单拆两车多批发货”，将其单列为扩展说明。",
+      "measurableAction": "完成同桌互检记录表（还原 O0401 总额 371 元与 P1 合计 8 箱，写出至少 1 条重复列反例缺陷），并在实验回信中单列“多批发货扩展说明（Shipment/ShipmentItem 思路）与当前人工核对途径”。",
+      "knowledgeIds": [
+        "K171"
+      ],
+      "bloomLevel": "分析与评价",
+      "verificationMethod": "同桌交叉读图验算 + 重复列反例诊断 + 多批发货边界说明核查（教学模拟）",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "business_explanation",
+          "description": "同桌互检记录表中准确还原 O0401 历史总额 371 元（区别于现价误算 391 元）与 P1 两单合计 8 箱的回溯过程。"
+        },
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "实验回信中明确区分“当前五表模式能回答”与“多批发货需另建扩展或向仓库核实”两类事实，绝不夸大模型覆盖能力。"
+        }
+      ],
+      "ideologicalFocus": "通过同伴互审发现表达盲区，并诚实界定技术方案的能力边界，为助农合作社与仓库对账留下可靠交接。"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "episodeId": "E15",
+  "primaryWidget": {
+    "widgetId": "WIDGET_E15_QUERY_SEVEN_STEP",
+    "widgetType": "e15_multi_query_sandbox",
+    "title": "E15 · 双口径月报多表查询与聚合实时沙盒（K081–K099）",
+    "description": "紧扣 2026-10 试运行七表样本（COOP_A=100、COOP_B=200、COOP_C 仅取消单 60），支持实时切换筛选阈值、JOIN 类型、WHERE/HAVING 条件与双分母口径，动态复算单表查询、NULL 三值逻辑、INNER/LEFT/RIGHT/SELF JOIN、IN/EXISTS/标量/相关子查询、UNION，并对照 SQL Server 专属 TOP/SELECT INTO。",
+    "executionMode": "[沙盒实时计算]",
+    "verificationLabel": "[沙盒实时计算]",
+    "episodeBinding": {
+      "episodeId": "E15",
+      "lessonTitle": "简单查询、连接、子查询与统计 · 老周又来要数据了",
+      "dataSource": "E15/interactions.json（2026-10 试运行七表 3社/4品/3单/4明细快照）",
+      "knowledgeIds": [
+        "K081", "K082", "K083", "K084", "K085", "K086", "K087", "K088",
+        "K089", "K090", "K091", "K092", "K093", "K094", "K095", "K096",
+        "K097", "K098", "K099"
+      ],
+      "sourceBanner": "已加载 E15 本课专属数据（2026-10 试运行 3 社 4 品 3 单：COOP_A=100、COOP_B=200、COOP_C=取消单60；运营均150元 vs 县里均100元）"
+    },
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "cards": [
+        {
+          "step": 1,
+          "title": "业务问题：老周的两封邮件能共用一个平均数吗？",
+          "prompt": "对比运营部（已成交合作社平均销售额）与县助农办（全部签约合作社销售情况）的用词差异，先用基础 SELECT、计算列 Quantity*UnitPrice、DISTINCT 与 ORDER BY 摸清 2026-10 的 3 笔订单明细（K081/K082/K084/K085）。",
+          "optionsOrAction": [
+            "A. 都是算社均销售额，先用已支付订单算出一个数发给两边",
+            "B. 统计对象与分母不同：运营分母是已成交社，县里分母是全部 3 家签约社，必须分开查"
+          ],
+          "revealEvidence": "2026-10 共 3 笔订单：O1501(COOP_A, 已支付, 100元)、O1502(COOP_B, 已支付, 120+80=200元, Remark=NULL)、O1503(COOP_C, 已取消, 60元)。",
+          "counterexample": "若直接拿已支付订单总额 300÷2=150 元回复县里，会让零成交的山南合作社 COOP_C 在帮扶报表中彻底隐身。",
+          "businessTakeaway": "写 SQL 前先定业务分母；同一份底层数据在不同口径下会产出含义完全不同的指标。"
+        },
+        {
+          "step": 2,
+          "title": "执行前预测：NULL 判空与单表零成交社命运",
+          "prompt": "运行前定格预测：① 对 Remark 为空的 O1502 执行 WHERE Remark = NULL 返回几行？② COUNT(*) 与 COUNT(Remark) 结果相同吗？③ 只查已支付订单分组，COOP_C 会显示 0 还是消失？（K083/K086）",
+          "optionsOrAction": [
+            "预测 1：WHERE Remark = NULL 返回 0 行（因 UNKNOWN），改 IS NULL 返回 1 行 O1502",
+            "预测 2：COUNT(*) = 3，COUNT(Remark) = 2（聚合函数自动忽略 NULL）",
+            "预测 3：单查已支付订单时 COOP_C 无匹配行，会直接消失而非显示 0"
+          ],
+          "revealEvidence": "沙盒实算结果：Remark = NULL → 0 行；Remark IS NULL → 1 行（O1502）；COUNT(*) = 3，COUNT(Remark) = 2。",
+          "counterexample": "把 NULL 当普通空字符串用 = NULL 或 <> '正常发货' 筛选，都会悄悄漏掉 Remark 为 NULL 的订单 O1502！",
+          "businessTakeaway": "SQL 采用 TRUE/FALSE/UNKNOWN 三值逻辑，判空必须用 IS NULL / IS NOT NULL。"
+        },
+        {
+          "step": 3,
+          "title": "操作验证：GROUP BY 与 WHERE vs HAVING 执行顺序",
+          "prompt": "青溪合作社（COOP_B）的 O1502 包含两行明细：P2=120 元、P3=80 元（合计 200 元）。分别运行 WHERE LineAmount >= 100 与 HAVING SUM(LineAmount) >= 150，观察各自算出的青溪社金额（K087/K088）。",
+          "optionsOrAction": [
+            "执行组 A（行级筛选）：WHERE oi.Quantity * oi.UnitPrice >= 100 再 GROUP BY CoopID",
+            "执行组 B（组级筛选）：先 GROUP BY CoopID 求和，再 HAVING SUM(oi.Quantity * oi.UnitPrice) >= 150"
+          ],
+          "revealEvidence": "组 A 中 80 元的 P3 行在分组前被删掉，COOP_B 错误缩水为 120 元（同时还留下了 COOP_A=100）；组 B 完整保留 120+80=200 元并筛出达标社 COOP_B=200。",
+          "counterexample": "把“整月合计满 150 元”错写成 WHERE 单行过滤，会静默截断小额明细行，造成助农合作社少结算 80 元。",
+          "businessTakeaway": "牢记执行顺序：WHERE 在分组前筛“单行”，HAVING 在分组后筛“汇总组”。"
+        },
+        {
+          "step": 4,
+          "title": "观察结果：内连接与单表查询为何只能算出 150 元",
+          "prompt": "运行 Cooperative INNER JOIN Product/OrderItem/Orders（Status='已支付'），对照结果行数与三社签约名单，确认内连接为何天然产出 150.00 元（K089）。",
+          "optionsOrAction": [
+            "运行 INNER JOIN 汇总各社已支付金额并计算 AVG",
+            "核对返回行数（2 行）与签约全集（3 家）的差额"
+          ],
+          "revealEvidence": "INNER JOIN 仅返回 COOP_A=100.00、COOP_B=200.00（共 2 行），AVG = (100+200)/2 = 150.00 元；COOP_C 因无已支付订单被自然过滤。",
+          "counterexample": "若把内连接结果直接发给县助农办，报表上看不出还有第三家签约社存在。",
+          "businessTakeaway": "INNER JOIN 只保留两边都匹配成功的交集，适合回答“有成交的合作社表现如何”，不能回答“全部签约社覆盖情况”。"
+        },
+        {
+          "step": 5,
+          "title": "对照反例：LEFT JOIN 退化陷阱 + RIGHT/SELF JOIN",
+          "prompt": "对比两组左外连接：① 错把 o.Status='已支付' 写在 WHERE；② 把条件移入 ON 或先过滤已支付子查询再用 COALESCE 补零；同时演练等价 RIGHT JOIN 与 Product 自连接同分类比价（K090/K091/K092）。",
+          "optionsOrAction": [
+            "反例：Cooperative LEFT JOIN ... WHERE o.Status = '已支付'（观察为何又变回 2 行）",
+            "修复：Cooperative LEFT JOIN 已支付子查询 + COALESCE(Total, 0)（观察返回 3 行：100/200/0，均 100 元）",
+            "拓展：RIGHT JOIN 等价改写 & Product 自连接 p1.Price > p2.Price（6 对商品组合）"
+          ],
+          "revealEvidence": "反例仅返回 2 行（退化为内连接）；修复后返回 3 行：COOP_A=100、COOP_B=200、COOP_C=0，全社均额 = 300/3 = 100.00 元；Product 自连接返回 6 对有序高价组合。",
+          "counterexample": "写对了 LEFT JOIN 却在 WHERE 里筛选右表非空值，会让左外连接补出的 NULL 行被无情清除，白写一次外连接。",
+          "businessTakeaway": "外连接保护主表全集时，右表业务筛选条件必须放在 ON 或先在子查询中过滤，再用 COALESCE/ISNULL 显式补零。"
+        },
+        {
+          "step": 6,
+          "title": "原因分析：四类子查询、UNION 与 SQL Server 专属方言边界",
+          "prompt": "对比 NOT IN 遇 NULL 变空集反例与 NOT EXISTS 安全定位 COOP_C；用标量子查询找超均额订单 O1502（200>150）；用相关子查询与 UNION 拼全名单；静态核对 SQL Server 专属 TOP (2) 与 SELECT INTO（K093–K099）。",
+          "optionsOrAction": [
+            "对比 IN/NOT IN（含 NULL 反例返回 0 行） vs NOT EXISTS（精准返回 COOP_C）",
+            "运行标量比较子查询（返回 O1502=200）+ 相关子查询（逐社 100/200/0）+ UNION 全名单（3 行）",
+            "静态核对 T-SQL 专属语法：SELECT TOP (2) 与 SELECT ... INTO dbo.MonthlyReportSnapshot_202610"
+          ],
+          "revealEvidence": "沙盒实算：NOT EXISTS 返回 {COOP_C}、标量子查询返回 O1502(200)、相关子查询与 LEFT JOIN 完全一致(100/200/0)、UNION 合并输出 3 行带状态标签；T-SQL TOP/SELECT INTO 标注【静态语法核对 / 尚待机房验证】。",
+          "counterexample": "在 NOT IN 子查询中若存在任一 NULL 值，整个条件恒不为 TRUE，会导致零成交回访名单意外为空！",
+          "businessTakeaway": "查缺失集合首选 NOT EXISTS 或防退化 LEFT JOIN；严格区分离线沙盒实算与 SQL Server 机房方言实测。"
+        },
+        {
+          "step": 7,
+          "title": "业务解释：分栏写清 150 元与 100 元并附零成交名单",
+          "prompt": "回到老周与许岚的邮件要求，整理《双口径统计说明》：运营口径写清 150 元（分母=2），县里口径写清 100 元（分母=3）并单列 COOP_C 零成交待核名单，衔接 E16/E17 实操复核。",
+          "optionsOrAction": [
+            "填写运营口径栏（2 社成交，均 150 元，适用效率评估）",
+            "填写县助农办口径栏（3 社签约，均 100 元，附 COOP_C 零成交待核名单）",
+            "勾选实验验证口径边界（沙盒实算 vs 尚待机房验证）"
+          ],
+          "revealEvidence": "两套口径数字 100% 闭合且互不混淆：总成交额均为 300 元，差异源于分母 2 与 3 以及是否纳入零成交社 COOP_C。",
+          "counterexample": "只报全社平均 100 元却不附零成交名单，县里仍无法判断是三家各卖 100 元还是两家卖 300 元、一家卖 0 元。",
+          "businessTakeaway": "有温度的数据工程不仅要算对 SQL，更要让每个数字带着分母、对象和名单说话。"
+        }
+      ],
+      "datasetSnapshot": {
+        "reportMonth": "2026-10",
+        "totalPaidAmount": 300,
+        "soldCoopCount": 2,
+        "allSignedCoopCount": 3,
+        "soldCoopAverage": 150,
+        "allSignedCoopAverage": 100,
+        "zeroPaidCoops": [
+          "COOP_C"
+        ],
+        "whereVsHavingCoopB": {
+          "whereLineGe100": 120,
+          "havingSumGe150": 200
+        },
+        "selfJoinHigherPricePairs": 6
+      }
+    },
+    "steps": [
+      {
+        "stepId": "STEP_E15_01",
+        "title": "基础单表与 NULL 判空对照（K081–K085）",
+        "prompt": "核对 3 笔订单明细并验证 WHERE Remark = NULL（0行）与 IS NULL（1行 O1502）。",
+        "expectedOutcome": "确认 O1501=100、O1502=200(NULL备注)、O1503=已取消60，理解三值逻辑。"
+      },
+      {
+        "stepId": "STEP_E15_02",
+        "title": "聚合、分组与 WHERE vs HAVING（K086–K088）",
+        "prompt": "对比 COUNT(*) 与 COUNT(Remark)，并比较 WHERE 行筛选与 HAVING 组筛选对 COOP_B 的影响。",
+        "expectedOutcome": "验证 COUNT(*)=3 vs COUNT(Remark)=2；WHERE 误扣 80 元得 120，HAVING 保留完整 200。"
+      },
+      {
+        "stepId": "STEP_E15_03",
+        "title": "四类连接与左连接防退化（K089–K092）",
+        "prompt": "依次运行 INNER JOIN、错误 WHERE 左连接、正确 LEFT/RIGHT JOIN 补零与 Product 自连接。",
+        "expectedOutcome": "内连接 2 行均 150 元；错放 WHERE 退化为 2 行；正确外连接 3 行（100/200/0）均 100 元；自连接 6 对。"
+      },
+      {
+        "stepId": "STEP_E15_04",
+        "title": "四类子查询、UNION 与 T-SQL 专属方言核对（K093–K099）",
+        "prompt": "对比 NOT IN 含 NULL 陷阱与 NOT EXISTS，执行标量/相关子查询、UNION，静态核对 TOP (2) 与 SELECT INTO。",
+        "expectedOutcome": "NOT EXISTS 返回 COOP_C；标量子查询返回 O1502；UNION 返回完整 3 社；T-SQL 语法标注尚待机房验证。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VAL_E15_01",
+        "description": "运营口径（分母=2）社均必须为 150.00 元，县里口径（分母=3）全社均必须为 100.00 元。",
+        "checkType": "numeric_closure",
+        "expected": {
+          "soldCoopAverage": 150,
+          "allSignedCoopAverage": 100
+        }
+      },
+      {
+        "ruleId": "VAL_E15_02",
+        "description": "WHERE Remark = NULL 必须返回 0 行，IS NULL 返回 1 行（O1502）；COUNT(*)=3 且 COUNT(Remark)=2。",
+        "checkType": "null_three_valued_logic",
+        "expected": {
+          "eqNullRows": 0,
+          "isNullRows": 1,
+          "countStar": 3,
+          "countRemark": 2
+        }
+      },
+      {
+        "ruleId": "VAL_E15_03",
+        "description": "WHERE 行级过滤 >=100 使 COOP_B 缩水为 120，HAVING 组级过滤 >=150 完整保留 COOP_B=200。",
+        "checkType": "where_vs_having",
+        "expected": {
+          "whereCoopB": 120,
+          "havingCoopB": 200
+        }
+      },
+      {
+        "ruleId": "VAL_E15_04",
+        "description": "NOT EXISTS 准确返回零成交合作社 [COOP_C]，Product 同分类高价自连接返回 6 对组合。",
+        "checkType": "set_and_count",
+        "expected": {
+          "zeroPaidCoops": [
+            "COOP_C"
+          ],
+          "selfJoinPairs": 6
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E15_01",
+        "title": "反例一：WHERE Remark = NULL 与 NOT IN 含 NULL 导致静默空集",
+        "wrongAssumption": "在 SQL 中 NULL 可以像普通值一样用 = 或 <>（NOT IN）直接比较。",
+        "observedFailure": "WHERE Remark = NULL 返回 0 行（漏掉 O1502）；CoopID NOT IN ('COOP_A','COOP_B',NULL) 返回 0 行（漏掉 COOP_C）。",
+        "rootCause": "任何值与 NULL 做等值或不等值比较结果均为 UNKNOWN，WHERE 只放行 TRUE。"
+      },
+      {
+        "id": "CE_E15_02",
+        "title": "反例二：把整月合计过滤错写成 WHERE 行级过滤",
+        "wrongAssumption": "只要条件都写在 WHERE 里，就能筛出销售额达标的合作社。",
+        "observedFailure": "O1502 中 80 元的猕猴桃明细被提前筛除，导致青溪合作社总额从 200 元错算成 120 元。",
+        "rootCause": "WHERE 在 GROUP BY 分组之前执行（按行过滤），组级汇总条件必须写在 HAVING 中。"
+      },
+      {
+        "id": "CE_E15_03",
+        "title": "反例三：LEFT JOIN 后仍在 WHERE 中过滤右表状态导致退化",
+        "wrongAssumption": "只要写了 LEFT JOIN，左表所有签约合作社就一定会保留在结果里。",
+        "observedFailure": "加上 WHERE o.Status = '已支付' 后，COOP_C 再次从结果集消失，返回行数从 3 行退化为 2 行。",
+        "rootCause": "左外连接生成的右表 NULL 行在后续 WHERE 阶段不满足 Status='已支付' 而被滤除；应将条件移入 ON 或先在子查询过滤。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "在练习库重新执行 lab/01-七表2026-10试运行起点.sql（或点击工作台“重置卡片进度”），恢复至干净 3 社/4 品/3 单基准状态。",
+      "verificationAfterRecovery": "回查 Cooperative=3 行、Product=4 行、Orders=3 行、OrderItem=4 行且总已支付金额=300 元。"
+    }
+  },
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

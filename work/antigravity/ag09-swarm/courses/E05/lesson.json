@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E05",
+  "lessonNo": 5,
+  "week": 3,
+  "title": "逻辑设计与物理设计",
+  "storyTitle": "陆工的抽屉里有什么",
+  "subtitle": "换个存储位置，会改掉合作社的订单吗？",
+  "tickets": ["T01"],
+  "stageId": "stage1",
+  "act": 1,
+  "room": "教室",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": ["K025"],
+  "reviewKnowledgePoints": ["K012", "K013"],
+  "prerequisites": {
+    "episodes": ["E04"],
+    "knowledge": ["K012", "K013", "K171"],
+    "skipEntryNotice": "跳过 E04 直接进入本课时，系统自动注入一份已定稿的初始关系模式草图（合作社/商品/顾客/订单/订单明细）、一笔历史订单样例 ORD-1001 及六条待评估变更申请，不强行回忆 E04 绘图过程。"
+  },
+  "roles": ["lu", "su", "chen", "tang", "zhou"],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "抽屉伏笔推演型",
+  "environment": {
+    "primaryEngine": "classroom_workshop",
+    "databaseName": "XiangNong_Stage1_Conceptual",
+    "schemaStage": "stage1",
+    "verificationLabels": ["教学模拟"],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "研发一组已完成湘农鲜达首版关系模式草图。老周既担心换存储位置会改乱订单，又发来六条“调整数据库”的申请，要求先说清哪些变更必须重新向合作社确认。",
+    "injectedArtifacts": [
+      "初始关系模式参考草图（合作社/商品/顾客/订单/订单明细，标明只读示范来源）",
+      "历史订单基准样例 ORD-1001（桥头合作社黔阳冰糖橙 5 箱，历史成交单价 48 元，总额 240 元）",
+      "六条待分类变更申请清单（CHG-01 至 CHG-06）",
+      "三家签约合作社清单与旧运营报表对照样本（供课尾悬念导入 E06）"
+    ],
+    "defaultPriorState": {
+      "erSchemaReady": true,
+      "sampleOrderId": "ORD-1001",
+      "sampleOrderTotal": 240,
+      "signedCoopCount": 3,
+      "oldReportCoopCount": 2,
+      "coopCStatusKnown": false
+    }
+  }
+}

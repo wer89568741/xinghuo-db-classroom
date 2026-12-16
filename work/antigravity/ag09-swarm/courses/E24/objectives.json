@@ -1,0 +1,74 @@
+{
+  "episodeId": "E24",
+  "summary": "学生能围绕四表练习库 XiangNong_Lab 独立完成完整、差异与事务日志备份及另库按时点还原，用四库业务数据核验恢复边界；能区分备份还原与分离附加、导入导出的适用场景；能用四级安全模型、自定义角色、脱敏视图与 GRANT/REVOKE/DENY 验证最小权限原则，并向同事交付可复核的值班交接材料。",
+  "objectives": [
+    {
+      "id": "OBJ_E24_01",
+      "title": "区分三种恢复模式并建立完整/差异/日志备份基线",
+      "description": "准确辨析 SIMPLE、FULL、BULK_LOGGED 三种恢复模式对事务日志备份和时点恢复的支持边界，规范使用备份设备与独立文件名完成完整备份、差异备份和事务日志备份。",
+      "measurableAction": "在模拟推演或机房 SSMS 中把原库设为完整恢复模式，依次生成完整备份（3单/4明细/155库存）、李四下单后差异备份（4单/6明细/152库存）及两次日志备份，并核对备份集基线与磁盘文件属性。",
+      "knowledgeIds": ["K163", "K164", "K165"],
+      "bloomLevel": "应用",
+      "verificationMethod": "对照备份历史基线（CheckpointLSN/DifferentialBaseGUID）与文件字节数/修改时间记录单",
+      "acceptanceEvidence": [
+        { "evidenceType": "backup_restore_receipt", "description": "记录 .bak 与 .trn 文件名、大小、时间及对应备份类型与基线关系" },
+        { "evidenceType": "business_explanation", "description": "说明为何删除 SSMS 目标行不会删除磁盘原文件，以及差异备份为何不需逐份累加" }
+      ],
+      "ideologicalFocus": "只看到点过“确定”或看到磁盘文件不等于业务安全，工程师必须用可核验的恢复结果对合作社和客户负责。"
+    },
+    {
+      "id": "OBJ_E24_02",
+      "title": "掌握另库还原顺序、NORECOVERY/RECOVERY 与 STOPAT 时间点恢复",
+      "description": "保留事故原库在线供复查，通过物理文件重定位（MOVE）另库还原至 _Full、_Diff、_Time，正确运用 NORECOVERY 与 RECOVERY 衔接差异与连续日志链，并依据本机服务器时钟精确停在误改价之前。",
+      "measurableAction": "在四库对比中核验 XiangNong_Lab（5单/148库存/全1元）、_Full（3单/155库存/原价）、_Diff（4单/152库存/原价）与 _Time（5单/148库存/原价，含李四206元与王五185元），并在推演台排查 3117/3118/4305/4326/4327/1834 等典型错误。",
+      "knowledgeIds": ["K166"],
+      "bloomLevel": "分析",
+      "verificationMethod": "四库对比回查记录与 12 组恢复顺序推演校核",
+      "acceptanceEvidence": [
+        { "evidenceType": "db_query_result", "description": "四库订单数、明细数、库存总数、商品售价及 O24051/O24052 金额逐项闭环" },
+        { "evidenceType": "db_error_message", "description": "能对 3117、3118、4305、4326、4327、1834 给出成因与修复顺序" }
+      ],
+      "ideologicalFocus": "面对线上误改价事故，优先保全现场、另库验证再决策，避免盲目覆盖造成二次丢失。"
+    },
+    {
+      "id": "OBJ_E24_03",
+      "title": "辨析分离/附加与数据导入/导出的适用边界",
+      "description": "说明分离数据库、附加数据库与部分数据导入/导出各自的使用前提和局限，明确解释为何表级导入导出不能替代带日志链与完整约束的整库容灾恢复。",
+      "measurableAction": "在值班手册迁移对照场景中，针对“停机搬迁文件”“交换单张对账表”“误改价回溯到上一分钟”三类需求分别选出正确手段并指出风险。",
+      "knowledgeIds": ["K167", "K168", "K169", "K170"],
+      "bloomLevel": "评价",
+      "verificationMethod": "场景判定题与值班手册对照记录",
+      "acceptanceEvidence": [
+        { "evidenceType": "business_explanation", "description": "准确写出分离附加需离线且无日志链、导入导出易丢约束/权限/事务一致性" }
+      ],
+      "ideologicalFocus": "根据业务连续性要求选择合适的运维方案，不以省事的局部拷贝冒充合规容灾。"
+    },
+    {
+      "id": "OBJ_E24_04",
+      "title": "运用四级安全模型与最小权限原则设计脱敏访问与权限回收",
+      "description": "理解 SQL Server 四级安全模型、Windows 与混合身份验证模式，区分服务器级登录名（Login）与数据库级用户（User）、固定角色（如 db_datareader）与自定义角色（kefu_role），掌握 GRANT/REVOKE/DENY、sa 最小权限原则及同连接 REVERT 验证法。",
+      "measurableAction": "针对客服索要整张 Customer 表的需求，设计脱敏视图 vw_DeliveryLookup（仅订单号、状态、城市、脱敏电话），核对 xn_kefu（允许视图、查底表报 229、改订单报 229）、xn_audit（db_datareader 可查全表但删明细报 229）与 REVOKE 后同一身份复查报 229 的前后证据。",
+      "knowledgeIds": ["K144", "K145", "K146", "K147", "K148", "K149", "K150", "K151", "K152", "K153", "K154", "K155", "K156"],
+      "bloomLevel": "分析",
+      "verificationMethod": "多角色权限验证矩阵核对与 229 拒绝语义解释",
+      "acceptanceEvidence": [
+        { "evidenceType": "permission_matrix", "description": "完整填写 xn_kefu（回收前/后）与 xn_audit 在视图、顾客表、写入操作上的允许/拒绝结果" },
+        { "evidenceType": "risk_and_handover", "description": "说明为何“整库只读”仍不等于最小权限，以及为何禁止在日常业务直接使用 sa 账户" }
+      ],
+      "ideologicalFocus": "完成工作最少需要哪些信息？在便利客服查询的同时守住客户隐私与数据安全底线。"
+    },
+    {
+      "id": "OBJ_E24_05",
+      "title": "完成换手验收、首尾纸单边界说明与六项工程成果交接",
+      "description": "对照入职第一天的两张纸单，用四表可查证据与明确边界完成值班交接回信：只签收已核实部分，将四表范围外的分社结算与分车物流核实明确落到责任人和下一步。",
+      "measurableAction": "在换手验收中记录接手人首个卡点并修订值班手册，提交含“可演示与上线边界”“首日纸单缺口”“仓库物流责任方”“未验项跟进”的规范交接回信并归档学期六项成果索引。",
+      "knowledgeIds": ["K166", "K156"],
+      "bloomLevel": "综合",
+      "verificationMethod": "值班交接回信六要素核验与换手记录检查",
+      "acceptanceEvidence": [
+        { "evidenceType": "risk_and_handover", "description": "分栏写明“可证实范围”与“待仓库/后续核实范围”，明确未解决事项责任人" }
+      ],
+      "ideologicalFocus": "实事求是地交代“系统能证明什么、还有什么未知”，让下一位同事不靠电话也能安全接班。"
+    }
+  ]
+}

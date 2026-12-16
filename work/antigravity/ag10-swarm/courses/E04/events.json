@@ -1,0 +1,121 @@
+{
+  "episodeId": "E04",
+  "events": [
+    {
+      "eventId": "EVT_E04_ER_MIXED_ORDER",
+      "title": "白板“组织架构图”争议与混合订单破局",
+      "storyline": "career",
+      "firstAppearsIn": "E04",
+      "prerequisiteEvents": [
+        "EVT_E03_ENTITY_SPLIT"
+      ],
+      "triggerCondition": "展示陈一航自上而下层级图后，结合 O0401 跨两家合作社混合订单完成 M:N 联系识别",
+      "involvedRoles": [
+        "chen",
+        "tang",
+        "lu"
+      ],
+      "businessImpact": "团队放弃按部门上下级思维建表的错误直觉，确立实体-联系网状视角，确保一笔订单可自由组合多家合作社的多种生鲜商品。",
+      "knowledgeIds": [
+        "K171"
+      ],
+      "followUpEpisodes": [
+        "E05",
+        "E10",
+        "E14"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在实验一以 O0401 混合订单推翻树状层级图，确立了订单与商品之间的 M:N 联系（含数量与成交单价属性）。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当班级跳过 E03 直接进入 E04 时",
+        "injectedContext": "自动提供背景摘要卡：两位同名“陈老师”已分配编号 C1（陈明远）与 C2（陈志强），且历史成交单价需独立保存，直接从 O0401 混合订单切入 E-R 建模。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E01 门口拉错玻璃门的私信约定",
+          "不提及 E02 三份最终版 Excel 覆盖细节",
+          "不引用未经历的 E03 补发纸条现场台词"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E04_ORDERITEM_BRIDGE_MODEL",
+      "title": "独立拆出 OrderItem 关联表并完成同桌互读",
+      "storyline": "growth",
+      "firstAppearsIn": "E04",
+      "prerequisiteEvents": [
+        "EVT_E04_ER_MIXED_ORDER"
+      ],
+      "triggerCondition": "排除订单表塞重复列反例后，完成五表关系模式 PK/FK 转换并通过同桌互读验证一单多品与一品多单",
+      "involvedRoles": [
+        "chen",
+        "tang",
+        "lu"
+      ],
+      "businessImpact": "形成湘农鲜达首版可对账的五表关系模式（Cooperative/Product/Customer/Orders/OrderItem），支持单笔跨社混单核算（O0401=371元）与同商品跨单汇总（P1=8箱），为后续 E10 建表与 E14 七表规范化奠定核心骨架。",
+      "knowledgeIds": [
+        "K171"
+      ],
+      "followUpEpisodes": [
+        "E05",
+        "E10",
+        "E13",
+        "E14"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班已完成五表关系模式转换，确立 OrderItem 复合主码 (OrderID, ProductID) 与双外码参照，并通过同桌互读核验。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当后续课次（如 E05/E10/E14）跳过 E04 进入时",
+        "injectedContext": "向后续课次注入只读基准产物：五表关系模式清单（含 OrderItem 复合主码与 UnitPrice 字段），标明为标准示例而非本班实绘产物。",
+        "suppressJokesOrCallbacks": [
+          "不提及“组织架构图”玩笑",
+          "不虚构本班已做过重复列错图"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E04_MULTIBATCH_BOUNDARY_NOTE",
+      "title": "将“多批发货”单列为七表之外的扩展记录",
+      "storyline": "value",
+      "firstAppearsIn": "E04",
+      "prerequisiteEvents": [
+        "EVT_E04_ORDERITEM_BRIDGE_MODEL"
+      ],
+      "triggerCondition": "同桌互检指出五表无法记录 O0401 中 5 箱橙子拆成首车 3 箱与次车 2 箱分批发运，并将该边界写入交付说明",
+      "involvedRoles": [
+        "tang",
+        "chen",
+        "lu",
+        "zhou"
+      ],
+      "businessImpact": "明确数据模型的能力边界：首期核心表负责精准记录“订了什么、各几箱、按什么成交价、归哪家合作社”，分批出库与物流签收暂列为扩展表讨论项并需另向仓库核实，呼应 E01 悬念并为 E24 终幕交接埋下诚实边界基准。",
+      "knowledgeIds": [
+        "K171"
+      ],
+      "followUpEpisodes": [
+        "E05",
+        "E14",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在实验一回信中单列“多批发货（Shipment/ShipmentItem）”为七表外扩展说明，确认物流分批需另向仓库核对。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当班级跳过 E01 直接进入 E04 时",
+        "injectedContext": "直接以 O0401 中 P1 订购 5 箱、仓库首车发 3 箱且次车待发 2 箱作为独立边界案例，不依赖 E01 纸条前情即可完整讨论。",
+        "suppressJokesOrCallbacks": [
+          "不回扣 E01 接单纸条与仓库登记本的具体争执对话"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E15",
+  "lessonNo": 15,
+  "week": 8,
+  "title": "简单查询、连接、子查询与统计",
+  "storyTitle": "老周又来要数据了",
+  "subtitle": "跨工单 T05/T06 · 从单表统计到多表连接、子查询与双口径月报分母",
+  "tickets": [
+    "T05",
+    "T06"
+  ],
+  "stageId": "stage5",
+  "act": 3,
+  "room": "机房",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K081",
+    "K082",
+    "K083",
+    "K084",
+    "K085",
+    "K086",
+    "K087",
+    "K088",
+    "K089",
+    "K090",
+    "K091",
+    "K092",
+    "K093",
+    "K094",
+    "K095",
+    "K096",
+    "K097",
+    "K098",
+    "K099"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E14"
+    ],
+    "knowledge": [
+      "K057",
+      "K058",
+      "K059"
+    ],
+    "skipEntryNotice": "教师跳过 E05/E06/E14 直接进入 E15 时，自动注入已定稿的七表试运行数据副本（2026-10 样本：COOP_A=100、COOP_B=200、COOP_C 仅取消单 60）、三社签约名单及运营/县里两封来信，并自动隐藏“第5集抽屉名单”等往期回忆。"
+  },
+  "roles": [
+    "zhou",
+    "xu",
+    "chen",
+    "tang",
+    "lu"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "双口径需求拆解型",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_Stage5_QueryLab",
+    "schemaStage": "stage5",
+    "verificationLabels": [
+      "[沙盒实时计算]",
+      "[教学模拟与预设推演]",
+      "[SQL Server 真实执行(待实机接入)]"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "studentPackageWhitelist": [
+    "./student-handbook.md",
+    "./student/任务书.md",
+    "./student/双口径查询实操记录单.md",
+    "./student/给老周的双口径统计说明模板.md",
+    "./lab/01-七表2026-10试运行起点.sql"
+  ],
+  "teacherOnlyFiles": [
+    "./handbook.md",
+    "./teacher-guide.md",
+    "./teacher-runbook.md",
+    "./lab/02-简单查询连接子查询与反例实算.sql",
+    "./lab/03-TSQL专属语法TOP与SELECT_INTO对照.sql"
+  ],
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "七表结构已定稿进入第三幕试运行。老周收到两封统计来信：运营想知道“已成交合作社平均销售额”，县助农办想知道“全部签约合作社销售情况”。老周打算用一个数字回复两封信，许岚圈出县里来信中的“全部”二字，要求用查询与统计证据写清两套口径与分母。",
+    "injectedArtifacts": [
+      "运营部门月度效率询问邮件（关注已成交社均值）",
+      "县助农办 2026-10 助农月报需求邮件（要求覆盖全部签约合作社）",
+      "湘农鲜达七表 2026-10 合成测试库快照（COOP_A=100、COOP_B=200、COOP_C=取消单60）",
+      "三家签约合作社原始名单（COOP_A/COOP_B/COOP_C）"
+    ],
+    "defaultPriorState": {
+      "reportMonth": "2026-10",
+      "signedCoopCount": 3,
+      "paidCoopCount": 2,
+      "totalPaidAmount": 300,
+      "soldCoopAverage": 150,
+      "allSignedCoopAverage": 100
+    }
+  }
+}

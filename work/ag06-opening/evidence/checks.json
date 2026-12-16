@@ -1,0 +1,110 @@
+[
+  {
+    "browser": "msedge 158.0.4370.33",
+    "view": [
+      1920,
+      1080,
+      1920,
+      1080
+    ],
+    "cover": {
+      "page": 1,
+      "time": 13.000500000000441,
+      "paused": false,
+      "quiet": false,
+      "holding": true
+    },
+    "goals": {
+      "page": 2,
+      "time": 8.972199999999766,
+      "paused": false,
+      "quiet": false,
+      "holding": true
+    },
+    "pause1": 0.3563000000000001,
+    "pause2": 3.0828999999998055,
+    "counts": [
+      781,
+      327
+    ],
+    "meanDrawsPerTimelineSecond": [
+      64,
+      43
+    ],
+    "offline": true,
+    "projectionTextMatches": true,
+    "errors": []
+  },
+  {
+    "browser": "chrome 157.0.8103.79",
+    "view": [
+      1366,
+      768,
+      1366,
+      768
+    ],
+    "cover": {
+      "page": 1,
+      "time": 13.002200000000045,
+      "paused": false,
+      "quiet": false,
+      "holding": true
+    },
+    "goals": {
+      "page": 2,
+      "time": 8.559299999999833,
+      "paused": false,
+      "quiet": false,
+      "holding": true
+    },
+    "pause1": 0.35619999999999985,
+    "pause2": 3.08629999999981,
+    "counts": [
+      759,
+      475
+    ],
+    "meanDrawsPerTimelineSecond": [
+      62,
+      63
+    ],
+    "offline": true,
+    "projectionTextMatches": true,
+    "errors": []
+  },
+  {
+    "browser": "msedge 158.0.4370.33",
+    "view": [
+      1024,
+      768,
+      1024,
+      768
+    ],
+    "cover": {
+      "page": 1,
+      "time": 13.002600000000182,
+      "paused": false,
+      "quiet": false,
+      "holding": true
+    },
+    "goals": {
+      "page": 2,
+      "time": 8.439699999999995,
+      "paused": false,
+      "quiet": false,
+      "holding": true
+    },
+    "pause1": 0.35229999999999995,
+    "pause2": 3.0807999999999915,
+    "counts": [
+      720,
+      481
+    ],
+    "meanDrawsPerTimelineSecond": [
+      59,
+      64
+    ],
+    "offline": true,
+    "projectionTextMatches": true,
+    "errors": []
+  }
+]

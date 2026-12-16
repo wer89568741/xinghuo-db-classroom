@@ -1,0 +1,99 @@
+{
+  "episodeId": "E07",
+  "criteria": [
+    {
+      "id": "ACC_E07_01",
+      "category": "db_result",
+      "description": "准确写出规则甲（从未下单）与规则乙（无已支付成交）的元组关系演算（K036）与域关系演算（K037）表达式，并通过离线脚本 lab/02-eval-calculus-e07.mjs 核对 Dataset A（均 1 行）与 Dataset B（规则甲 1 行 vs 规则乙 2 行）输出闭合。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "运行 node work/antigravity/ag10-swarm/courses/E07/lab/02-eval-calculus-e07.mjs 并比对学生任务单书写结果。"
+    },
+    {
+      "id": "ACC_E07_02",
+      "category": "business_evidence",
+      "description": "准确识别无范围限定否定表达式的不安全性（K038），列举至少 2 个越界虚拟元组说明无限结果集根源，并补全 Cooperative(t) 正谓词限定修正为安全表达式。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核验学生任务单安全性判别栏与修正后表达式是否具备有限活动域约束。"
+    },
+    {
+      "id": "ACC_E07_03",
+      "category": "business_evidence",
+      "description": "掌握关系代数选择下推等合法等价变换法则（K039），并利用“仅有取消单”的合成测试社 COOP_TEST_CANCEL 严密证明规则甲与规则乙不等价。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核对 Dataset B 反例记录表及选择下推中间行数对照结果。"
+    },
+    {
+      "id": "ACC_E07_04",
+      "category": "risk_statement",
+      "description": "将“仅有取消单”测试反例归档入值班手册时，明确写出“本反例仅用于证伪规则等价性，在查看完整月度订单前绝不对真实山南合作社（COOP_C）做无依据推断”。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对 student/E07-反例归档与汇报模板.md 中的证据边界声明栏。"
+    },
+    {
+      "id": "ACC_E07_05",
+      "category": "handover_artifact",
+      "description": "完成面向测试师姐苏瑾的回信草稿与手册边界条目，清楚注明反例数据来源、触发条件及后续月报核查衔接点。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核验 student/E07-反例归档与汇报模板.md 必填栏目完整度与零隐私泄露。"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E07_01",
+      "name": "E07 独立任务单（TRC/DRC 转写、安全性判别与反例记录）",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E07-独立任务单.md"
+    },
+    {
+      "id": "DEL_E07_02",
+      "name": "E07 反例归档与汇报模板（给苏瑾与值班手册）",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student/E07-反例归档与汇报模板.md"
+    },
+    {
+      "id": "DEL_E07_03",
+      "name": "E07 教师专用走课单与应急指南",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student-handbook.md",
+      "./student/E07-独立任务单.md",
+      "./student/E07-反例归档与汇报模板.md",
+      "./lab/01-samples-e07.json"
+    ],
+    "teacherOnlyFiles": [
+      "./handbook.md",
+      "./teacher-runbook.md",
+      "./teacher-guide.md",
+      "./teaching-plan.md",
+      "./lab/03-equivalence-and-safety-counterexamples.md",
+      "./lab/02-eval-calculus-e07.mjs"
+    ],
+    "forbiddenInStudent": [
+      "teacher-runbook",
+      "教师走课单",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "标准答案",
+      "评分细则答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

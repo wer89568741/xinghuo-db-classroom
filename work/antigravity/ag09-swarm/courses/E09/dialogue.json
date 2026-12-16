@@ -1,0 +1,301 @@
+{
+  "episodeId": "E09",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E09_01",
+      "actId": "ACT_E09_01",
+      "speaker": "zhou",
+      "emotion": "urgent",
+      "text": "周五就要开团了，桥头合作社还等着我回电话。仓库明天能直接把批量表导进系统了吗？",
+      "spokenText": "周五就要开团了，桥头合作社还等着我回电话。仓库明天能直接把批量表导进系统了吗？",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E09_02",
+      "actId": "ACT_E09_01",
+      "speaker": "chen",
+      "emotion": "confident",
+      "text": "放心吧周哥，我试了十遍，库存填个负数，网页根本不让过。",
+      "spokenText": "放心吧周哥，我试了十遍，库存填个负数，网页根本不让过。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "（我低头看了一眼清单）放心吧周哥，我刚才试了十遍，库存填负数网页根本不让过。",
+        "tang": "陈一航抢先拍了拍清单：“放心吧周哥，我试了十遍，库存填负数网页根本不让过。”"
+      }
+    },
+    {
+      "id": "DLG_E09_03",
+      "actId": "ACT_E09_01",
+      "speaker": "tang",
+      "emotion": "confident",
+      "text": "第十一遍我点的提交，也拦住了。测试清单我俩都签字通过了。",
+      "spokenText": "第十一遍我点的提交，也拦住了。测试清单我俩都签字通过了。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "唐悦晃了晃手里的签字笔接话：“第十一遍我点的提交，也拦住了。清单我俩都签了。”",
+        "tang": "（我顺手把测试清单递过去）第十一遍是我点的提交，也拦住了，清单已经签好字了。"
+      }
+    },
+    {
+      "id": "DLG_E09_04",
+      "actId": "ACT_E09_01",
+      "speaker": "su",
+      "emotion": "teasing_sharp",
+      "text": "你俩守了半天正门。那我走仓库批量导入这条路直接往表里写，算不算过关？",
+      "spokenText": "你俩守了半天正门。那我走仓库批量导入这条路直接往表里写，算不算过关？",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E09_05",
+      "actId": "ACT_E09_01",
+      "speaker": "su",
+      "emotion": "approving",
+      "text": "反应挺快，没等我拆台就想到仓库批量入口了。不过老周和岚姐要看的是实测证据，进副本把有无约束的对照跑出来吧。",
+      "spokenText": "反应挺快，没等我拆台就想到仓库批量入口了。不过老周和岚姐要看的是实测证据，进副本把有无约束的对照跑出来吧。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E09_06",
+      "actId": "ACT_E09_02",
+      "speaker": "chen",
+      "emotion": "shocked",
+      "text": "等等……无约束副本真把 P1 改成了 -5？所以现在是橙子欠咱们五箱？",
+      "spokenText": "等等，无约束副本真把 P 一号商品改成了负五箱？所以现在是橙子欠咱们五箱？",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E09_07",
+      "actId": "ACT_E09_02",
+      "speaker": "lu",
+      "emotion": "deadpan_humor",
+      "text": "我以前也碰上过一回。仓库师傅半夜打电话问我，负的那几箱到底往哪儿搬。给库存列补一道 CHECK (Stock >= 0)，回查再看一眼是不是稳稳停在 5。",
+      "spokenText": "我以前也碰上过一回。仓库师傅半夜打电话问我，负的那几箱到底往哪儿搬。给库存列补一道检查库存是否大于等于零的约束，回查再看一眼是不是稳稳停在五箱。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E09_08",
+      "actId": "ACT_E09_02",
+      "speaker": "tang",
+      "emotion": "curious_sharp",
+      "text": "等一下，如果约束写成大于零，那最后一箱冰糖橙卖完了，咱们是不是还得自己买一箱回来凑数？把 0 和 8 都试一遍吧。",
+      "spokenText": "等一下，如果约束写成大于零，那最后一箱冰糖橙卖完了，咱们是不是还得自己买一箱回来凑数？把零和八都试一遍吧。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E09_09",
+      "actId": "ACT_E09_03",
+      "speaker": "zhou",
+      "emotion": "hurried",
+      "text": "对了，合作社刚让我紧急补录第 5 单，客户编号写的是 C999，你们顺手帮我插进 Orders 表吧。",
+      "spokenText": "对了，合作社刚让我紧急补录第五单，客户编号写的是 C 九九九，你们顺手帮我插进订单表吧。",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E09_10",
+      "actId": "ACT_E09_03",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "先别急着点执行。这次报错和刚才的负五箱是一回事吗？一个是检查本行数值范围，另一个得去客户表里找找有没有这个人。",
+      "spokenText": "先别急着点执行。这次报错和刚才的负五箱是一回事吗？一个是检查本行数值范围，另一个得去客户表里找找有没有这个人。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E09_11",
+      "actId": "ACT_E09_04",
+      "speaker": "xu",
+      "emotion": "smiling_probing",
+      "text": "我听说清单上本来勾了“测试通过”，现在数据库两关又跑通了。那我明天就能让仓库把正式单据直接导上来了呀？",
+      "spokenText": "我听说清单上本来勾了测试通过，现在数据库两关又跑通了。那我明天就能让仓库把正式单据直接导上来了呀？",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E09_12",
+      "actId": "ACT_E09_04",
+      "speaker": "su",
+      "emotion": "calm_strict",
+      "text": "我补一句：数据库里的 CHECK 和外键两关算过了，但咱们刚才跑的是单条 SQL 写入模拟，仓库真实导入文件还没导过一次。",
+      "spokenText": "我补一句：数据库里的检查约束和外键两关算过了，但咱们刚才跑的是单条 SQL 写入模拟，仓库真实导入文件还没导过一次。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E09_13",
+      "actId": "ACT_E09_04",
+      "speaker": "xu",
+      "emotion": "decisive_warm",
+      "text": "（接过电话）周经理，周五照常给合作社演示。批量导入还有真实文件一项没验完，先别让仓库传正式单据，下午四点前我回您电话。（挂断，划开蓝文件夹两栏）我先认个错，上次只说“周五给客户看”，没把“可以演示”和“可以上线”分成两栏。苏瑾找份样本，你们俩下午三点半拿复测结果来找我。",
+      "spokenText": "周经理，周五照常给合作社演示。批量导入还有真实文件一项没验完，先别让仓库传正式单据，下午四点前我回您电话。我先认个错，上次只说周五给客户看，没把可以演示和可以上线分成两栏。苏瑾找份样本，你们俩下午三点半拿复测结果来找我。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E09_14",
+      "actId": "ACT_E09_04",
+      "speaker": "su",
+      "emotion": "playful_challenge",
+      "text": "对了，今天是在配好的副本里跑的。明天换一台空电脑，你们还能从零建表再给我演示一遍吗？",
+      "spokenText": "对了，今天是在配好的副本里跑的。明天换一台空电脑，你们还能从零建表再给我演示一遍吗？",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": false
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E09_LU_EXPLAIN_CONSTRAINT",
+      "label": "请陆工解释这次报错原因",
+      "targetRole": "lu",
+      "promptTemplate": "结合当前副本执行的 SQL（{{sql}}）与回查结果（{{evidenceSummary}}），按提示层级 {{hintLevel}} 引导全班分辨 CHECK 约束与外键约束的区别，不要直接给出完整答案。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "constraint_contrast_lab.activeCase",
+      "offlineFallbackText": "先别背名词。看看这条语句改的是商品表自己的库存数值，还是往订单表写了一个需要去客户表对账的编号？对照回查表再说一遍。"
+    },
+    {
+      "triggerId": "TRG_E09_SU_BOUNDARY_TEST",
+      "label": "请苏瑾再给一个边界测试用例",
+      "targetRole": "su",
+      "promptTemplate": "针对当前已测完的用例（{{completedCases}}），站在测试工程师角度提出一个尚未覆盖的边界值或异常导入场景（如 0 值边界、非法编码或脏数据后补约束），标记为待测，不得替学生宣布通过。",
+      "allowedHintLevels": [
+        1,
+        2
+      ],
+      "expectedEvidenceRef": "constraint_contrast_lab.completedCases",
+      "offlineFallbackText": "只拦住 -5 只能说明它够严，不能说明它没误杀正常业务。把 0 填进去试试，卖完最后一箱的时候系统会不会把正常售罄也当错误拦掉？"
+    },
+    {
+      "triggerId": "TRG_E09_XU_REVIEW_SCOPE",
+      "label": "请许岚追问上线与演示范围",
+      "targetRole": "xu",
+      "promptTemplate": "根据学生提交的两栏汇报草稿（{{studentProposal}}）与已测证据（{{evidenceSummary}}），追问他们有没有混淆写入模拟和真实批量文件导入，并要求明确待验证风险与回复客户口径。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "mail.replyDraft",
+      "offlineFallbackText": "你们说数据库两关都过了，那我明天让仓库直接传 Excel 导单没问题了吧？先翻一下你们刚才跑的到底是一条 SQL 模拟，还是仓库的真实批量文件。"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "E09 三表试运行库结构（Product/Customer/Orders）与统一初始起点（P1=5、C1/C2、Orders=1..4）",
+        "K068–K077 建库建表规范、K157–K162 六大约束以及 K078–K080 增删改基础读法",
+        "SQLite 沙盒与 SQL Server 机房环境的方言差异"
+      ],
+      "doesNotKnowYet": [
+        "E12 漏写 WHERE 导致的全店一元购事故",
+        "E14 规范化七表最终定稿细节",
+        "E17 C 社当月取消单报表分母争议与 E23 直播最后一箱超卖"
+      ],
+      "allowedFocus": "引导学生读懂报错对象、区分本表范围检查与跨表外键参照、强调先查后改与脏数据清理步骤",
+      "forbiddenActions": [
+        "直接替学生写出整段完整建表或修复 SQL 并跳过预测",
+        "代学生点击执行按钮或修改测试副本数据",
+        "将 SQLite 沙盒结果宣称为 SQL Server 正式实测"
+      ],
+      "hintLadder": [
+        "先看回查表格里的真实数据：哪一条记录在现实仓库或发货场景里根本说不通？",
+        "判断一下：这条规则是检查当前列自身的取值范围，还是需要跨去另一张表确认这个人是否存在？",
+        "限制单列数值范围用 CHECK（注意 0 是否合法）；核对跨表客户存在性用 FOREIGN KEY ... REFERENCES。"
+      ]
+    },
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "前端页面已拦截负库存，但仓库批量导入走旁路写入入口",
+        "五组边界用例（-5 / 0 / 8 / C999 / C1）的设计目的与正反双向验证原则",
+        "单条语句写入模拟不等同于真实文件批量导入测试"
+      ],
+      "doesNotKnowYet": [
+        "E10 两位新人互换脚本复跑时具体卡在哪一行",
+        "E21 自己测试清单漏掉刚好退完等号分支的后续反转"
+      ],
+      "allowedFocus": "提出旁路入口与边界值反例、严守“未实测项标为待测”的验收底线",
+      "forbiddenActions": [
+        "替学生执行测试用例或提前宣告真实文件导入已通过",
+        "变成讲长篇数据库概念课的理论老师",
+        "强迫已提前识破漏洞的学生假装没发现"
+      ],
+      "hintLadder": [
+        "你刚才只测了网页输入框，如果数据绕过页面从批量接口进来呢？",
+        "拦住非法输入只完成了一半，边界值 0 和合法客户 C1 有没有被误伤？",
+        "单条 SQL 模拟通过只能签“数据库约束已验”，真实样本文件还没导入前不能勾“可上线”。"
+      ]
+    },
+    {
+      "roleId": "xu",
+      "knowsInThisEpisode": [
+        "老周答应了桥头合作社周五看试运行演示",
+        "此前任务沟通中未将“周五演示”与“正式上线开放导单”分栏写清",
+        "本班当前已提交的五组对照测试证据与待验证风险"
+      ],
+      "doesNotKnowYet": [
+        "E12 之后的新事故及 E17 县里月报具体数字",
+        "学生个人线下成绩或未写入系统的私下讨论"
+      ],
+      "allowedFocus": "追问对外承诺边界、要求分清可以演示与可以上线、明确责任与下一步回电时间",
+      "forbiddenActions": [
+        "替任课教师打分或越权判定课程考核通过",
+        "无视学生提供的完整证据强行否决或强行放行",
+        "脱离业务证据讲空泛大道理"
+      ],
+      "hintLadder": [
+        "如果我现在给合作社回电话，哪一句话是你们手头数据能百分百撑住的？",
+        "把“周五给客户演示”和“让仓库明天直接传正式单据”分开看，哪一项还缺实测证据？",
+        "在蓝文件夹两栏里分别写明：已验结论、剩余风险，以及你们几点能把真实样本复测结果交给我。"
+      ]
+    },
+    {
+      "roleId": "zhou",
+      "knowsInThisEpisode": [
+        "周五开团演示排期紧张，桥头合作社正等回复",
+        "合作社临时发来第 5 单补录请求，单据上写着客户号 C999"
+      ],
+      "doesNotKnowYet": [
+        "数据库底层 CHECK 与 FOREIGN KEY 的具体 T-SQL 语法实现",
+        "后续 E17 三社月报与 E23 直播并发抢购"
+      ],
+      "allowedFocus": "代表合作社与交付节奏提出真实业务诉求，推动技术团队用听得懂的业务语言说明风险",
+      "forbiddenActions": [
+        "擅自修改数据库约束或越权改写业务表结构",
+        "替技术角色讲解数据库理论定义",
+        "捏造未经核实的客户编号 C999 真实存在"
+      ],
+      "hintLadder": [
+        "合作社下午就要安排备货，我得给个准话：周五还能不能按计划演示？",
+        "第 5 单的客户 C999 要是硬塞进订单表，回头打包发货时我们该联系谁收货？",
+        "只要你们说明白为什么正式导单要等下午复测完，我就能照实跟合作社解释清楚。"
+      ]
+    }
+  ]
+}

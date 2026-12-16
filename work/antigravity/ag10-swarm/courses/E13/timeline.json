@@ -1,0 +1,252 @@
+{
+  "episodeId": "E13",
+  "totalMinutes": 90,
+  "bufferMinutes": 6,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节：争议落地、1NF核查、候选码求解与2NF拆解",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E13_01",
+          "title": "两页动态开场：保工期还是彻底拆表",
+          "startMin": 0,
+          "endMin": 5,
+          "durationMinutes": 5,
+          "teachingStep": "opening",
+          "owner": "教师 + 系统播映",
+          "classroomAction": "播放 E13 两页动态开场，呈现陈一航担心推倒重做耽误直播工期、唐悦拒绝让仓库继续改八遍电话的工位争执，明确本课目标与工单 T03 交付物。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "临近直播交付，如果你是研发主管许岚，你会支持小陈的“先加主键凑合”，还是小唐的“立即拆表”？依据是什么？"
+          ],
+          "fallbackNote": "若跳过 E11/E12，直接以开场页2的两份草图对比切入，不展开往期细节。"
+        },
+        {
+          "id": "SEG_E13_02",
+          "title": "业务问题与 1NF 原子性核查（K052）",
+          "startMin": 5,
+          "endMin": 13,
+          "durationMinutes": 8,
+          "teachingStep": "business_problem",
+          "owner": "教师主导 + 全班速查",
+          "classroomAction": "展示老周发来的混合订单 O1301（同时买 2 箱黔阳冰糖橙与 1 箱麻阳冰糖橙礼盒）。先给出把两件商品挤在同一个单元格的反例表，说明为何违反第一范式（1NF），再展开为 14 列原子化的 RawOrderSheet（10行样本）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果一格里同时写“P1×2箱; P2×1箱”，仓库统计今日冰糖橙总销量时 SQL 怎么写？",
+            "把多品拆成多行后满足了 1NF，表里的麻烦就解决了吗？"
+          ],
+          "fallbackNote": "断网时直接在投影展示本地静态 1NF 反例对照表。"
+        },
+        {
+          "id": "SEG_E13_03",
+          "title": "执行前预测与候选码求解（K051/K056）",
+          "startMin": 13,
+          "endMin": 21,
+          "durationMinutes": 8,
+          "teachingStep": "prediction",
+          "owner": "学生独立预测 + 教师板书",
+          "classroomAction": "定格预测题：把订单号、商品号、合作社号一起做成联合主键，或者加一个自增行号 RowID，合作社电话是不是就只需改一次？随后带学生用 L/LR/R 分类法与属性闭包验证 RawOrderSheet 的唯一候选码为 (OrderID, ProductID)，圈出 2 个主属性与 12 个非主属性。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "单靠 OrderID 能确定 Quantity 和 UnitPrice 吗？请用混合订单 O1301 的两行举反例。",
+            "加一个自增 RowID 当主键，真的能把 COOP_A 的 8 行电话变成 1 行吗？"
+          ],
+          "fallbackNote": "若全班有学生提前指出候选码为 (OrderID, ProductID) 且加长主键无效，立刻走 proactiveCatch 分支请其上台解释闭包证明。"
+        },
+        {
+          "id": "SEG_E13_04",
+          "title": "交互拆表第一轮：抓部分依赖升至 2NF（K053）",
+          "startMin": 21,
+          "endMin": 33,
+          "durationMinutes": 12,
+          "teachingStep": "operation",
+          "owner": "师生联动 + 规范化工作台",
+          "classroomAction": "在 preview 规范化工作台逐条核验 6 组函数依赖，标红仅依赖 OrderID 或仅依赖 ProductID 的部分函数依赖；将宽表拆为 2NF 三表（OrderItem、OrderWithCustomer、ProductWithCoop），重点确认 Quantity 与 UnitPrice 完全依赖复合码。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么 ProductName 只依赖 ProductID 而不依赖 OrderID？这属于哪类函数依赖？",
+            "OrderItem 里的 UnitPrice（55元）能不能删掉，以后去商品表查现价（59元）？"
+          ],
+          "fallbackNote": "教室无学生机时由教师大屏操作工作台，学生在纸质诊断工作纸同步连线。"
+        },
+        {
+          "id": "SEG_E13_05",
+          "title": "观察 2NF 结果：为什么改电话仍不止一次",
+          "startMin": 33,
+          "endMin": 45,
+          "durationMinutes": 12,
+          "teachingStep": "observation",
+          "owner": "学生观察 + 邻座互核",
+          "classroomAction": "学生观察 2NF 阶段数据：虽然每笔订单明细清爽了，但在 OrderWithCustomer 表里顾客 C1 下了 4 笔单（改电话仍改 4 处），在 ProductWithCoop 表里如果 COOP_A 卖多款商品改电话仍改多处、且删掉山南社唯一商品 P4 仍会丢掉 COOP_C 的联系方式。由此自然引出第二节的传递依赖。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "已经满足 2NF 了，为什么陈明远（C1）改一次手机号还是要改 4 行？",
+            "删掉山南合作社最后一款商品 P4 时，ProductWithCoop 里还找得到山南社电话吗？"
+          ],
+          "fallbackNote": "课间休息前留一个悬念问题写在黑板：2NF 消除了对码的部分依赖，那非主属性之间的依赖链怎么拆？"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节：3NF消传递依赖、BCNF辨析、两稿打擂与分工交接",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E13_06",
+          "title": "对照反例与 3NF 拆解：斩断传递依赖链（K054）",
+          "startMin": 45,
+          "endMin": 57,
+          "durationMinutes": 12,
+          "teachingStep": "counterexample",
+          "owner": "教师引导 + 互动对比",
+          "classroomAction": "对照 2NF 半成品反例，圈出三条传递函数依赖链：OrderID→CustomerID→(CustomerName,CustomerPhone)、ProductID→CoopID→(CoopName,CoopPhone)、ProductID→CategoryID→CategoryName。执行 3NF 拆解得到 6 张核心业务表（Cooperative、Category、Product、Customer、Orders、OrderItem）并说明为 E14 预留的 SettlementLog 结算日志，复算更新/插入/删除三类异常全部归零。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么把 Cooperative 拆独立之后，新签的 COOP_D 即使一单都没卖也能立刻建档？",
+            "拆成 3NF 之后，要查 O1301 的完整收货单和合作社电话，多了什么成本？这值不值得？"
+          ],
+          "fallbackNote": "突出“拆表消冗余”与“多表连接代价”的真实权衡，回应陈一航的工期关切。"
+        },
+        {
+          "id": "SEG_E13_07",
+          "title": "原因分析与进阶辨析：BCNF 边界与四步判断法（K055/K056）",
+          "startMin": 57,
+          "endMin": 67,
+          "durationMinutes": 10,
+          "teachingStep": "root_cause",
+          "owner": "教师精讲 + 当堂小测",
+          "classroomAction": "引入湘农冷链专仓分配表 CoopWarehouseDispatch(County, CategoryID, WarehouseID)，推导其双候选码 (County, CategoryID) 与 (County, WarehouseID)，全属性皆为主属性故满足 3NF，但 WarehouseID → CategoryID 的决定因素非超码故不满足 BCNF。随后总结 K056 四步范式判断流程，学生独立完成工作纸上的 3 道快测判定。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "既然这张冷链专仓表连一个非主属性都没有，为什么改某个冷库的专管品类还是要改多行？",
+            "把 1NF、2NF、3NF、BCNF 四道关卡浓缩成一句话检查顺序，第一步永远是什么？"
+          ],
+          "fallbackNote": "若时间偏紧，保留冷链专仓表核心反例，将学生工作纸第 3 题转为课后自查。"
+        },
+        {
+          "id": "SEG_E13_08",
+          "title": "业务解释与两稿终审打擂：向许岚写评审回信",
+          "startMin": 67,
+          "endMin": 77,
+          "durationMinutes": 10,
+          "teachingStep": "business_explanation",
+          "owner": "小组代表发言 + 邮箱模拟",
+          "classroomAction": "回到同一笔订单 O1301（149元）与 10 行宽表，量化对照陈一航保守稿与唐悦规范稿的改动范围（COOP_A 电话 8行→1行，C1 电话 6行→4行→1行，保留历史成交价 UnitPrice）。明确回应许岚：不是“推倒重写整个系统”，而是保留订单号/客户号/历史成交价等核心字段，有边界地拆出合作社、分类与商品独立表，并列出“拆完后能否无损拼回 O1301”移交 E14 验证。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "哪些旧字段可以原样保留，哪些关系必须拆开？怎么跟老板解释这不会拖垮直播工期？"
+          ],
+          "fallbackNote": "点 1–2 名学生朗读回信要点，教师对照验收三项检查表当场核对。"
+        },
+        {
+          "id": "SEG_E13_09",
+          "title": "情感线收束与值班手册更新：分工约定",
+          "startMin": 77,
+          "endMin": 84,
+          "durationMinutes": 7,
+          "teachingStep": "handover_summary",
+          "owner": "系统剧情 + 全班记录",
+          "classroomAction": "收束剧情：陈一航不再执着硬塞宽表，主动把自己的 O1301 测试单发给唐悦，约定“你负责拆，我来想办法证明一箱都没丢”，自然衔接 E14《模式分解》。全班在值班手册补录《范式判定四步自查卡》。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "陈一航说“证明一箱都没丢”，下节课机房里我们要靠哪两条性质去证明拆表没拼坏？"
+          ],
+          "fallbackNote": "顺带确认班级跨课记忆节点（教师手动确认是否记录本班达成的拆表共识）。"
+        },
+        {
+          "id": "SEG_E13_10",
+          "title": "机动缓冲与独立工作纸收尾答疑",
+          "startMin": 84,
+          "endMin": 90,
+          "durationMinutes": 6,
+          "teachingStep": "buffer",
+          "owner": "教师巡场答疑",
+          "classroomAction": "回收或抽查学生《候选码与范式诊断工作纸》，针对常见混淆点（超码与候选码区别、主属性判断、BCNF 决定因素必须含码）集中答疑，并预告 E14 机房回连实操准备。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "还有哪一条函数依赖大家分不清是部分依赖还是传递依赖？"
+          ],
+          "fallbackNote": "若前面环节超时，本 6 分钟机动缓冲直接吸收延误，确保准点下课。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "当第 1 节结束超过第 48 分钟，或第 2 节进入 SEG_E13_07 时剩余时间不足 28 分钟时触发精简方案。",
+    "cuttableSegments": [
+      "SEG_E13_07 中学生当堂做 3 道快测题缩减为讲透冷链专仓 1 个经典反例（省 4 分钟）",
+      "SEG_E13_08 缩减为仅 1 位代表口头汇报回信三要点（省 3 分钟）",
+      "SEG_E13_10 缓冲段压缩至 3 分钟用于收尾预告（省 3 分钟）"
+    ],
+    "minimumCorePath": "保底必须完整走完：O1301 与 1NF 核查 → 唯一候选码 (OrderID, ProductID) 闭包求解 → 1NF→2NF→3NF 逐步拆表与改电话 8行→1行对照 → 冷链专仓 BCNF 一句话辨析 → 陈唐分工引出 E14。",
+    "timeSavedMinutes": 10
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "云端 AI 角色临场追问",
+      "阿里云百炼流式语音合成"
+    ],
+    "localSubstitutes": [
+      "本地预览器 preview/widgets.js（normalization_workbench 纯前端离线运行）",
+      "本课预写离线提示与三级提示阶梯（dialogue.json.teacherPromptTriggers[].offlineFallbackText）",
+      "本地 lab/ 静态 Markdown/JSON 数据对比表与纸质 student/ 诊断工作纸"
+    ],
+    "continuitySteps": "断网时按 F7 切至纯字幕或仅本地模式，直接在离线浏览器打开本课规范化工作台演示 1NF→2NF→3NF 拆表对比，教师按 teacher-runbook.md 的三级追问脚本口头控场，整节 90 分钟课程零阻塞完成。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E13_01",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "skip_to_next"
+      ],
+      "promptForClass": "陈一航担心重做耽误直播，唐悦拒绝继续改八遍电话——你认为现在应该“微调凑合”还是“规范拆表”？"
+    },
+    {
+      "segmentId": "SEG_E13_03",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "step_back"
+      ],
+      "promptForClass": "先投票预测：把 (OrderID, ProductID, CoopID) 一起做联合主键，能不能消除改八遍电话的问题？"
+    },
+    {
+      "segmentId": "SEG_E13_04",
+      "allowedActions": [
+        "pause_F8",
+        "reset_lab",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "切到 2NF 后，为什么 OrderItem.UnitPrice 必须留下而不能只靠商品表里的现价？"
+    },
+    {
+      "segmentId": "SEG_E13_06",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "trigger_ai",
+        "reset_lab"
+      ],
+      "promptForClass": "对照 2NF 和 3NF：改动 COOP_A 与 C1 电话时，各自需要改几行？删掉山南社唯一订单 O1308 会发生什么？"
+    },
+    {
+      "segmentId": "SEG_E13_07",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "step_back"
+      ],
+      "promptForClass": "冷链专仓分配表没有非主属性，却依然存在更新异常，请指出违规的函数依赖和它的决定因素。"
+    }
+  ]
+}

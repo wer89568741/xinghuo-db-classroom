@@ -1,0 +1,363 @@
+{
+  "episodeId": "E14",
+  "primaryWidget": {
+    "widgetId": "WDG_E14_DECOMPOSITION_LAB",
+    "widgetType": "decomposition_lossless_lab",
+    "title": "E14 · 模式分解无损回连、依赖保持与七表定稿工作台",
+    "description": "围绕 O1401 历史订单（149.00 元闭环）与 R(OrderID, CoopID, CategoryName) 虚假元组反例，交互检验无损连接性（K057）、保持函数依赖（K058）与 3NF 合成算法（K059），完成新旧版本对照并定稿完整七表。",
+    "executionMode": "[沙盒实时计算]",
+    "verificationLabel": "[沙盒实时计算]",
+    "episodeBinding": {
+      "episodeId": "E14",
+      "lessonTitle": "模式分解 · 拆散容易，拼回来呢",
+      "dataSource": "E14/interactions.json & E14/lab/seven-table-dataset.json（O1401/O1402 与七表定稿样本）",
+      "knowledgeIds": [
+        "K057",
+        "K058",
+        "K059"
+      ],
+      "sourceBanner": "已加载 E14 本课专属数据（O1401 历史成交 149.00 元 vs 现价 157.00 元、R(OrderID, CoopID, CategoryName) 2→4 行虚假元组反例与完整七表定稿）",
+      "forbidCrossEpisodeLabels": [
+        "已自动加载 E13",
+        "E13实盘",
+        "E13 实盘",
+        "E13/interactions.json"
+      ]
+    },
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "wideTableRows": [
+        {
+          "OrderID": "O1401",
+          "ProductID": "P1",
+          "OrderTime": "2026-10-08 10:00:00",
+          "CustomerID": "C1",
+          "CustomerName": "陈明远",
+          "ProductName": "黔阳冰糖橙",
+          "CategoryID": "FR",
+          "CategoryName": "鲜果",
+          "CoopID": "COOP_A",
+          "CoopName": "桥头合作社",
+          "CoopPhone": "0745-0000001",
+          "Quantity": 2,
+          "UnitPrice": 55,
+          "CurrentPrice": 59
+        },
+        {
+          "OrderID": "O1401",
+          "ProductID": "P2",
+          "OrderTime": "2026-10-08 10:00:00",
+          "CustomerID": "C1",
+          "CustomerName": "陈明远",
+          "ProductName": "湘西猕猴桃",
+          "CategoryID": "FR",
+          "CategoryName": "鲜果",
+          "CoopID": "COOP_B",
+          "CoopName": "青溪合作社",
+          "CoopPhone": "0745-0000002",
+          "Quantity": 1,
+          "UnitPrice": 39,
+          "CurrentPrice": 39
+        },
+        {
+          "OrderID": "O1402",
+          "ProductID": "P3",
+          "OrderTime": "2026-10-09 11:30:00",
+          "CustomerID": "C2",
+          "CustomerName": "陈志强",
+          "ProductName": "安化黑茶",
+          "CategoryID": "TE",
+          "CategoryName": "茶叶",
+          "CoopID": "COOP_C",
+          "CoopName": "山南合作社",
+          "CoopPhone": "0745-0000003",
+          "Quantity": 1,
+          "UnitPrice": 88,
+          "CurrentPrice": 88
+        }
+      ],
+      "anomalies": [
+        {
+          "type": "update",
+          "demoAction": "错误拆表 R1(OrderID, CategoryName) ⋈ R2(CoopID, CategoryName) 自然连接",
+          "issue": "原本 2 行记录膨胀为 4 行，生成 (O1401, COOP_B, 鲜果) 与 (O1402, COOP_A, 鲜果) 两条虚假跨社元组（违反 K057 无损连接）。"
+        },
+        {
+          "type": "delete",
+          "demoAction": "拆表时删除 OrderItem.UnitPrice 改用 Product.Price 回连计算 O1401",
+          "issue": "P1 现价 59 元覆盖昨日活动价 55 元，O1401 总额从 149.00 元篡改为 157.00 元（偏差 +8.00 元，破坏 K058 历史成交价依赖）。"
+        },
+        {
+          "type": "insert",
+          "demoAction": "仅按 BCNF 硬拆 ShipRule(County, CoopID, WarehouseCode) 为 (CoopID, County) 与 (CoopID, WarehouseCode)",
+          "issue": "虽然无损但跨表割裂了 (County, WarehouseCode) → CoopID 依赖，无法在单表内检验（揭示 K058 与 K059 3NF 合成算法的工程价值）。"
+        }
+      ],
+      "fds": [
+        {
+          "lhs": [
+            "OrderID",
+            "ProductID"
+          ],
+          "rhs": [
+            "Quantity",
+            "UnitPrice"
+          ],
+          "kind": "full_dependency",
+          "targetTable": "OrderItem"
+        },
+        {
+          "lhs": [
+            "OrderID"
+          ],
+          "rhs": [
+            "CustomerID",
+            "OrderTime",
+            "Status"
+          ],
+          "kind": "partial_from_order",
+          "targetTable": "Orders"
+        },
+        {
+          "lhs": [
+            "CustomerID"
+          ],
+          "rhs": [
+            "Name",
+            "Phone",
+            "Address",
+            "City"
+          ],
+          "kind": "transitive_from_order",
+          "targetTable": "Customer"
+        },
+        {
+          "lhs": [
+            "ProductID"
+          ],
+          "rhs": [
+            "ProductName",
+            "CoopID",
+            "CategoryID",
+            "Origin",
+            "Price",
+            "Stock"
+          ],
+          "kind": "partial_from_product",
+          "targetTable": "Product"
+        },
+        {
+          "lhs": [
+            "CategoryID"
+          ],
+          "rhs": [
+            "CategoryName"
+          ],
+          "kind": "transitive_from_product",
+          "targetTable": "Category"
+        },
+        {
+          "lhs": [
+            "CoopID"
+          ],
+          "rhs": [
+            "CoopName",
+            "County",
+            "ContactPhone"
+          ],
+          "kind": "transitive_from_product",
+          "targetTable": "Cooperative"
+        }
+      ],
+      "stages": [
+        {
+          "nf": "1NF",
+          "title": "旧版原始宽表 RawOrderSheet（未分解）",
+          "tables": [
+            "RawOrderSheet(OrderID, ProductID, OrderTime, CustomerID, CustomerName, ProductName, CategoryID, CategoryName, CoopID, CoopName, CoopPhone, Quantity, UnitPrice)"
+          ],
+          "lossless": true,
+          "dependencyPreserving": true,
+          "issueNote": "虽在同一张表，但存在严重部分依赖与传递依赖（更新/插入/删除三大异常）。"
+        },
+        {
+          "nf": "2NF",
+          "title": "消除部分依赖中间态（仍含合作社与分类传递依赖）",
+          "tables": [
+            "OrderItem(OrderID, ProductID, Quantity, UnitPrice)",
+            "Orders_With_Cust(OrderID, OrderTime, CustomerID, CustomerName, CustomerPhone)",
+            "Product_With_Coop_Cat(ProductID, ProductName, CategoryID, CategoryName, CoopID, CoopName, CoopPhone, Price, Stock)"
+          ],
+          "lossless": true,
+          "dependencyPreserving": true,
+          "issueNote": "已守住 (OrderID, ProductID)→Quantity, UnitPrice，但合作社与分类信息仍随商品重复。"
+        },
+        {
+          "nf": "3NF",
+          "title": "3NF 合成算法定稿完整七表（无损 + 保持全部依赖 + 分社结算日志）",
+          "tables": [
+            "Cooperative(CoopID[PK], CoopName, County, ContactPhone)",
+            "Category(CategoryID[PK], CategoryName[UNIQUE])",
+            "Product(ProductID[PK], ProductName, CoopID[FK], CategoryID[FK], Origin, Price, Stock)",
+            "Customer(CustomerID[PK], Name, Phone, Address, City)",
+            "Orders(OrderID[PK], CustomerID[FK], OrderTime, Status)",
+            "OrderItem(OrderID[PK,FK], ProductID[PK,FK], Quantity, UnitPrice)",
+            "SettlementLog(LogID[PK], OrderID[FK], CoopID[FK], LogType, Amount, LoggedAt)"
+          ],
+          "lossless": true,
+          "dependencyPreserving": true,
+          "issueNote": "O1401 自然连接回拼精确还原 2 行明细与 149.00 元（= COOP_A 110.00 + COOP_B 39.00），0 条虚假元组。"
+        }
+      ],
+      "losslessCounterexample": {
+        "relation": "R(OrderID, CoopID, CategoryName)",
+        "originalRows": [
+          {
+            "OrderID": "O1401",
+            "CoopID": "COOP_A",
+            "CategoryName": "鲜果"
+          },
+          {
+            "OrderID": "O1402",
+            "CoopID": "COOP_B",
+            "CategoryName": "鲜果"
+          }
+        ],
+        "lossySplit": [
+          "R1(OrderID, CategoryName)",
+          "R2(CoopID, CategoryName)"
+        ],
+        "joinedRowCount": 4,
+        "spuriousRows": [
+          {
+            "OrderID": "O1401",
+            "CoopID": "COOP_B",
+            "CategoryName": "鲜果"
+          },
+          {
+            "OrderID": "O1402",
+            "CoopID": "COOP_A",
+            "CategoryName": "鲜果"
+          }
+        ],
+        "reason": "R1 ∩ R2 = {CategoryName}，既不能决定 OrderID 也不能决定 CoopID，导致笛卡尔式错配生成 2 条虚假元组。"
+      },
+      "rejoinProof": {
+        "orderId": "O1401",
+        "expectedItemRows": 2,
+        "expectedHistoricalTotal": 149,
+        "wrongCurrentPriceTotal": 157,
+        "priceDrift": 8,
+        "settlementLogSum": 149,
+        "o1402Total": 88,
+        "allOrdersTotal": 237
+      }
+    },
+    "steps": [
+      {
+        "stepId": "STEP_01_PRICE_ALERT",
+        "title": "核对历史价冲突（149 元 vs 157 元）",
+        "prompt": "对比 O1401 用历史 UnitPrice（55 元）与今日 Product.Price（59 元）回连的金额差异。",
+        "expectedOutcome": "历史成交总额严格为 149.00 元，误用现价将多算 8.00 元并与 SettlementLog 冲突。"
+      },
+      {
+        "stepId": "STEP_02_SPURIOUS_JOIN",
+        "title": "复现 2→4 行虚假元组反例（K057）",
+        "prompt": "按非码公共属性 CategoryName 拆分 2 行记录并做自然连接，检查公共属性是否满足交集定理。",
+        "expectedOutcome": "自然连接生成 4 行含 2 条虚假跨社记录，证实非超码交集导致有损连接。"
+      },
+      {
+        "stepId": "STEP_03_FD_AND_3NF",
+        "title": "检验依赖保持并走通 3NF 分解算法（K058 / K059）",
+        "prompt": "按“最小依赖集 → 左部合并 → 补全候选码子模式”三步推导 6 组核心依赖在七表中的单表落位。",
+        "expectedOutcome": "全部 6 组核心函数依赖均在单表内可检，且原候选码 (OrderID, ProductID) 完整落于 OrderItem。"
+      },
+      {
+        "stepId": "STEP_04_SIGN_SEVEN_TABLES",
+        "title": "定稿完整七表与新旧映射对照",
+        "prompt": "核对七表自然连接精确还原 O1401/O1402（0 虚假元组、149+88=237 元），确认多批发货仍列七表之外。",
+        "expectedOutcome": "完成旧版（三表/宽表）↔ 新版七表迁移对照并联合署名提交。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "RULE_E14_01",
+        "description": "有损分解 R1(OrderID, CategoryName) ⋈ R2(CoopID, CategoryName) 必须精确复现 2 行→4 行（2 条虚假元组）",
+        "checkType": "lossy_join_spurious_count",
+        "expected": {
+          "originalRows": 2,
+          "joinedRows": 4,
+          "spuriousRows": 2
+        }
+      },
+      {
+        "ruleId": "RULE_E14_02",
+        "description": "完整七表包含 7 张规范表，且对 O1401 自然连接回拼精确等于 2 行、149.00 元，与 SettlementLog 一致",
+        "checkType": "seven_table_rejoin_closure",
+        "expected": {
+          "tableCount": 7,
+          "o1401Rows": 2,
+          "o1401Total": 149,
+          "wrongCurrentPriceTotal": 157,
+          "settlementLogSum": 149
+        }
+      },
+      {
+        "ruleId": "RULE_E14_03",
+        "description": "原宽表 6 组核心函数依赖须全部保持于七表各自单表内部（K058）且原候选码完整保留（K059）",
+        "checkType": "fd_preservation_and_key_check",
+        "expected": {
+          "preservedFdCount": 6,
+          "candidateKeyPreservedIn": "OrderItem"
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E14_01",
+        "title": "按非码列 CategoryName 拆表引发虚假元组（有损连接）",
+        "wrongAssumption": "以为拆表时只要没有删掉任何字段和记录，再自然连接就一定能 100% 拼回原表。",
+        "observedFailure": "2 行原始记录 (O1401, COOP_A, 鲜果) 与 (O1402, COOP_B, 鲜果) 自然连接后变成 4 行，凭空编造 2 条错误跨社归属记录。",
+        "rootCause": "公共属性 CategoryName 既不是 R1 的超码也不是 R2 的超码，违反无损连接充要条件（K057）。"
+      },
+      {
+        "id": "CE_E14_02",
+        "title": "删除 OrderItem.UnitPrice 改用今日商品现价回连",
+        "wrongAssumption": "以为商品表已有 Price 字段，订单明细里再存 UnitPrice 属于冗余应当删去。",
+        "observedFailure": "次日 P1 冰糖橙从 55 元调至 59 元后，回连算出 O1401 = 157.00 元，与实付和结算日志 149.00 元相差 8.00 元。",
+        "rootCause": "混淆了 ProductID → Price（当前标价）与 (OrderID, ProductID) → UnitPrice（历史成交快照）两条不同函数依赖（K058）。"
+      },
+      {
+        "id": "CE_E14_03",
+        "title": "无损却丢失跨属性函数依赖（ShipRule 硬拆 BCNF 反例）",
+        "wrongAssumption": "只要满足无损连接，拆得越细（硬拆至 BCNF）就一定没有副作用。",
+        "observedFailure": "将 ShipRule(County, CoopID, WarehouseCode) 拆为 (CoopID, County) 与 (CoopID, WarehouseCode) 后，虽然交集 CoopID 保证无损，但 (County, WarehouseCode) → CoopID 无法在任一子表单独校验。",
+        "rootCause": "BCNF 分解不总能同时保持函数依赖，工程上需借助 3NF 合成算法在无损与保依赖之间取得兼得平衡（K058/K059）。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "点击工作台“重置分解视图”恢复至 1NF 原始宽表与 O1401/O1402 初始样本状态，不改变班级档案。",
+      "verificationAfterRecovery": "确认原始宽表恢复为 3 行明细、O1401 基准总额显示 149.00 元、三个反例演示均可重新触发。"
+    }
+  },
+  "auxiliaryWidgets": [
+    {
+      "widgetId": "WDG_E14_OLD_NEW_MAP",
+      "title": "旧版三表/宽表 ↔ 定稿七表迁移对照卡",
+      "purpose": "直观对照 Stage 3 三表（Product/Customer/Orders）升级至 Stage 4 完整七表的字段演进与历史单价保留原则。"
+    }
+  ],
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

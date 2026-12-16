@@ -1,0 +1,119 @@
+{
+  "episodeId": "E01",
+  "events": [
+    {
+      "eventId": "EVT_E01_WRONG_DOOR_MEETING",
+      "title": "转角指错路与拉错“推”字玻璃门的秘密约定",
+      "storyline": "bond",
+      "firstAppearsIn": "E01",
+      "prerequisiteEvents": [],
+      "triggerCondition": "完成序章选角并通过玻璃门入职前台登记，教师确认本班已选定陈一航或唐悦视角。",
+      "involvedRoles": [
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "确立本班全学期固定主角视角与邻座搭档关系（不改变后续犯错归属），为情感线《这事儿，别写进周报》及 E24 终幕楼内“拉”门出门埋下首尾呼应。",
+      "knowledgeIds": [
+        "K001"
+      ],
+      "followUpEpisodes": [
+        "E12",
+        "E17",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班选定 {{heroName}} 视角入职研发一组，与邻座约定把拉错玻璃门的糗事瞒出周报。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若教师在后续课次跳课进入且本班尚未经历 E01 序章，或跳过了 E01 门口动画",
+        "injectedContext": "默认两位实习生已同日入职研发一组并相邻落座，保留所选视角与搭档称呼。",
+        "suppressJokesOrCallbacks": [
+          "禁止在未经历 E01 门口戏的班级强行提及“指错停车场”或“拉错玻璃门”的私下玩笑"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E01_PAPER_SLIP_THREE_QUESTIONS",
+      "title": "桥头合作社 5 箱 vs 仓库 3 箱纸单核查与三问归档",
+      "storyline": "career",
+      "firstAppearsIn": "E01",
+      "prerequisiteEvents": [],
+      "triggerCondition": "全班完成两张纸单证据圈选、区分已知事实与未证实假设，并向许岚提交三个必须核实的问题（无论全班初次是否提前识破，最终均形成三问待确认清单）。",
+      "involvedRoles": [
+        "chen",
+        "tang",
+        "xu",
+        "lu",
+        "zhou",
+        "coop_a_rep",
+        "warehouse"
+      ],
+      "businessImpact": "避免在缺乏共同订单号与批次签收证据的情况下盲目补发 2 箱或草率结单；这份三问清单被许岚收进蓝文件夹最上页，并在 E02、E03 与 E24 终幕反复回看。",
+      "knowledgeIds": [
+        "K001"
+      ],
+      "followUpEpisodes": [
+        "E02",
+        "E03",
+        "E04",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E01 暂缓补发桥头合作社 2 箱橙子，并向许岚提交了围绕单号、分车批次与签收凭据的三个核实问题。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "教师跳过 E01 直接进入 E02 或 E03 时",
+        "injectedContext": "自动注入桥头合作社 5 箱接单纸条与仓库 3 箱发货登记摘要作为前情素材，标明“已暂缓补发、待业务回电确认”。",
+        "suppressJokesOrCallbacks": [
+          "不引用学生当时在 E01 举手表决的具体票数或初次误选分支"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E01_HANDBOOK_CALL_ME_AND_CONN_BASELINE",
+      "title": "领取值班手册末页“打我电话”与首次连接辨认基线",
+      "storyline": "growth",
+      "firstAppearsIn": "E01",
+      "prerequisiteEvents": [
+        "EVT_E01_PAPER_SLIP_THREE_QUESTIONS"
+      ],
+      "triggerCondition": "完成台账覆盖推演、SSMS 首次连接四类反例辨认，并由陆工交接《研发一组值班手册》起点。",
+      "involvedRoles": [
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "确立“动手前先核对服务器名与 DB_NAME()、绝不在 master 建业务表、截图先脱敏”的工位守则，开启全学期把空白值班手册补写成可独立交接手册的成长主线（E24 陆工休假验收）。",
+      "knowledgeIds": [
+        "K001",
+        "K002"
+      ],
+      "followUpEpisodes": [
+        "E05",
+        "E08",
+        "E10",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班领到陆工末页写着“打我电话”的值班手册，并完成 SSMS 首次连接三列辨认（真实机房连接待 E08 实测补验）。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "教师跳过 E01 直接进入 E05、E08 或 E24 时",
+        "injectedContext": "默认值班手册起点已发放且包含“动手前先核对实例与 DB_NAME()”的提醒，无需重播 E01 陆工连错库长对话。",
+        "suppressJokesOrCallbacks": [
+          "若跳过 E01 且未上 E08，不默认学生已听过“陆工工作第八年连错库”的调侃"
+        ]
+      }
+    }
+  ]
+}

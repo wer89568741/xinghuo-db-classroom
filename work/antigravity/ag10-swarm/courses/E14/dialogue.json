@@ -1,0 +1,257 @@
+{
+  "episodeId": "E14",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E14_01",
+      "actId": "ACT_E14_01",
+      "speaker": "tang",
+      "emotion": "sharp",
+      "text": "两份方案我都并排贴好了。先看 O1401 这笔旧单：昨天活动价冰糖橙 55 元买了 2 箱、猕猴桃 39 元买了 1 箱，实付 149 元。要是拆表图省事只留商品表的今日现价 59 元，拼回去就成了 157 元——昨天买橙子的人同意吗？",
+      "spokenText": "两份方案我都并排贴好了。先看一四零一这笔旧单：昨天活动价冰糖橙五十五元买了两箱、猕猴桃三十九元买了一箱，实付一百四十九元。要是拆表图省事只留商品表的今日现价五十九元，拼回去就成了一百五十七元，昨天买橙子的人同意吗？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "唐悦把两份方案并排贴在屏幕边，指着 O1401 问我：“要是按今天 59 元的现价去拼昨天的单，149 元变成 157 元，买家同意吗？”",
+        "tang": "我把两份方案并排贴好，拿红笔圈出 O1401 的 149 元：“要是按今天 59 元的商品现价拼回去，账单涨成 157 元，昨天买橙子的人同意吗？”"
+      }
+    },
+    {
+      "id": "DLG_E14_02",
+      "actId": "ACT_E14_01",
+      "speaker": "chen",
+      "emotion": "serious",
+      "text": "肯定不同意，那 8 块钱差额谁都解释不清！所以我昨晚专门写了个测试单来帮你把关——拆散容易，拼回来不仅历史价一分不能歪，连行数都必须严丝合缝，一箱不能丢，也不能多出假记录。",
+      "spokenText": "肯定不同意，那八块钱差额谁都解释不清！所以我昨晚专门写了个测试单来帮你把关，拆散容易，拼回来不仅历史价一分不能歪，连行数都必须严丝合缝，一箱不能丢，也不能多出假记录。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "我把测试单推过去：“肯定不同意，差出 8 块钱谁都赔不起。你负责拆，我来跑回连，保证一箱不丢也不多出假记录。”",
+        "tang": "陈一航把昨晚整理好的测试单推过来，难得一脸认真：“肯定不同意，差 8 块钱解释不清。我拿样本跑回连，保证一箱不丢也不多出假行。”"
+      }
+    },
+    {
+      "id": "DLG_E14_03",
+      "actId": "ACT_E14_02",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "先别急着对七张大表动手。我给你们拿了个只有 2 行的极简样本：O1401 买了桥头社的鲜果，O1402 买了青溪社的鲜果。如果按“鲜果”这个分类名拆成两张小表再做自然连接，猜猜拼回来是几行？",
+      "spokenText": "先别急着对七张大表动手。我给你们拿了个只有两行的极简样本：一四零一买了桥头社的鲜果，一四零二买了青溪社的鲜果。如果按鲜果这个分类名拆成两张小表再做自然连接，猜猜拼回来是几行？",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E14_04",
+      "actId": "ACT_E14_02",
+      "speaker": "chen",
+      "emotion": "flustered",
+      "text": "好家伙，2 行拼完直接炸成 4 行！系统凭空编出 O1401 归青溪社、O1402 归桥头社两条假记录——原来这就是书上说的有损连接产生虚假元组！",
+      "spokenText": "好家伙，两行拼完直接炸成四行！系统凭空编出一四零一归青溪社、一四零二归桥头社两条假记录，原来这就是有损连接产生虚假元组！",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E14_05",
+      "actId": "ACT_E14_02",
+      "speaker": "lu",
+      "emotion": "deadpan",
+      "text": "记住两条硬标准：第一，二元拆表交集列必须能函数决定其中一张表的其余列，多元拆表上 Chase 表格验证；第二，今天这笔测试单拼对了，只能证明当前样本没露馅，真正给未来全部订单托底的，是函数依赖上的无损证明。",
+      "spokenText": "记住两条硬标准：第一，二元拆表交集列必须能函数决定其中一张表的其余列，多元拆表用追逐法表格验证；第二，今天这笔测试单拼对了，只能证明当前样本没露馅，真正给未来全部订单托底的，是函数依赖上的无损证明。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E14_06",
+      "actId": "ACT_E14_03",
+      "speaker": "tang",
+      "emotion": "thinking",
+      "text": "我拿 3NF 分解算法从最小函数依赖集重新走了一遍：合作社、商品分类、商品、顾客、订单、订单明细这六张表把全部关键依赖一个不落地收进了各自单表，再加上按合作社对账的结算日志 SettlementLog，正好定稿为七张核心表。",
+      "spokenText": "我拿第三范式分解算法从最小函数依赖集重新走了一遍：合作社、商品分类、商品、顾客、订单、订单明细这六张表把全部关键依赖一个不落地收进了各自单表，再加上按合作社对账的结算日志表，正好定稿为七张核心表。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E14_07",
+      "actId": "ACT_E14_03",
+      "speaker": "chen",
+      "emotion": "relieved",
+      "text": "我这边离线回连也全跑绿了！O1401 拼回 2 条明细，合计 149 元，跟 SettlementLog 里桥头社 110 元加青溪社 39 元分毫不差；O1402 拼回 88 元；桥头社以后再换电话，也只要改 Cooperative 表那 1 行！",
+      "spokenText": "我这边离线回连也全跑绿了！一四零一拼回两条明细，合计一百四十九元，跟结算日志里桥头社一百一十元加青溪社三十九元分毫不差；一四零二拼回八十八元；桥头社以后再换电话，也只要改合作社表那一行！",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E14_08",
+      "actId": "ACT_E14_04",
+      "speaker": "lu",
+      "emotion": "proud",
+      "text": "行，旧版三表和宽表的迁移对照也补齐了，多批发货继续单列在七表边界之外。这份定稿设计你们俩一起署名，存进项目归档吧。",
+      "spokenText": "行，旧版三表和宽表的迁移对照也补齐了，多批发货继续单列在七表边界之外。这份定稿设计你们俩一起署名，存进项目归档吧。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E14_09",
+      "actId": "ACT_E14_04",
+      "speaker": "tang",
+      "emotion": "warm",
+      "text": "第一次在同一份正式设计文档上并排署名啊。说好了，改价先查范围、拆表先证无损，这两条谁都不许忘。",
+      "spokenText": "第一次在同一份正式设计文档上并排署名啊。说好了，改价先查范围、拆表先证无损，这两条谁都不许忘。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "唐悦把签好名的七表蓝图往我桌边推了推，眉眼带笑：“第一次在同一份正式设计上并排署名，拆表先证无损，以后可别偷懒。”",
+        "tang": "我在设计文档落款签完名字，笑着把笔递给陈一航：“第一次并排署名，说好了，拆表先证无损，以后谁都不许偷懒。”"
+      }
+    },
+    {
+      "id": "DLG_E14_10",
+      "actId": "ACT_E14_04",
+      "speaker": "zhou",
+      "emotion": "urgent",
+      "text": "太好了，七表刚定稿我就赶来沾光了！刚收到两封急件：运营和县里都要看本月合作社销售月报，我把三家签约合作社名单当附件转给你们了，麻烦帮我算一个平均数，我顺手把两封信一块儿回了！",
+      "spokenText": "太好了，七表刚定稿我就赶来沾光了！刚收到两封急件：运营和县里都要看本月合作社销售月报，我把三家签约合作社名单当附件转给你们了，麻烦帮我算一个平均数，我顺手把两封信一块儿回了！",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": false
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E14_LOSSLESS_DIAGNOSIS",
+      "label": "请陆工追问虚假元组产生原因",
+      "targetRole": "lu",
+      "promptTemplate": "结合 R(OrderID, CoopID, CategoryName) 拆成两表后自然连接由 2 行变 4 行的现象，引导学生用交集定理检查公共属性 CategoryName，不直接替学生写证明全文。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "R1 ∩ R2 = {CategoryName}，既不能决定 OrderID 也不能决定 CoopID，故违反二元无损连接充要条件。",
+      "offlineFallbackText": "先看这两张子表靠哪一列拼在一起——CategoryName。同一个“鲜果”分类下有两家合作社也有两张订单，它能唯一决定哪边吗？"
+    },
+    {
+      "triggerId": "TRG_E14_PRICE_DEPENDENCY",
+      "label": "请唐悦用 O1401 反问历史成交价依赖",
+      "targetRole": "tang",
+      "promptTemplate": "以唐悦干练务实的同事口吻，拿 O1401 昨日 149 元与现价 157 元的 8 元差额，提醒学生区分 ProductID→Price 与 (OrderID, ProductID)→UnitPrice 两条不同依赖。",
+      "allowedHintLevels": [
+        1,
+        2
+      ],
+      "expectedEvidenceRef": "O1401 历史总额 2×55+1×39=149 元，用现价 59 元回连变成 157 元，多算 8 元且与 SettlementLog 149 元冲突。",
+      "offlineFallbackText": "你拿今天商品表里的 59 元去乘昨天的 2 箱橙子，149 元立马变 157 元，多出来那 8 块钱结算日志可不认。想想看，历史成交价到底归谁决定？"
+    },
+    {
+      "triggerId": "TRG_E14_3NF_KEY_CHECK",
+      "label": "请陆工检查 3NF 算法第三步",
+      "targetRole": "lu",
+      "promptTemplate": "针对学生在 3NF 合成算法中容易遗漏“检查是否包含原关系候选码，不含则补入候选码子模式”的步骤，给出一句精准点拨。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "3NF 分解算法前两步仅保证保持函数依赖，第三步补全含原候选码子表才严格保证无损连接。",
+      "offlineFallbackText": "按最小函数依赖集左部建完子表，只保证了依赖没丢；动手收尾前务必多问一句：这些子表里，有没有哪一张完整包含原宽表的候选码？"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "tang",
+      "knowsInThisEpisode": [
+        "E11 宽表八处重复改电话异常与 E13 的 1NF/2NF/3NF 候选码判定",
+        "O1401（P1 2箱×55元 + P2 1箱×39元 = 149元；现价误算 157元）与 O1402（P3 1件×88元 = 88元）七表回连核验结果",
+        "定稿完整七表结构及首次与陈一航共同署名的节点"
+      ],
+      "doesNotKnowYet": [
+        "E15 运营与县里双统计分母争执的最终 SQL 写法",
+        "E17 山南合作社当月仅有取消单导致月报零成交的事实",
+        "E23 直播夜最后一箱并发超卖与 E24 陆工休假"
+      ],
+      "allowedFocus": "守住数据结构严谨性与历史账目口径，以敏锐务实的同事身份跟学生一起核对依赖保持和 149 元回连，不变成照本宣科的老师。",
+      "forbiddenActions": [
+        "直接输出完整 3NF 分解作业解答供学生照抄",
+        "替学生执行 SQL 或修改数据库",
+        "剧透 E15–E24 尚未发生的月报漏社或并发事故"
+      ],
+      "hintLadder": [
+        "现象追问：你把两张子表自然连接回去之后，先数行数有没有多出假记录，再核对 O1401 总额是不是严格等于 149 元。",
+        "概念方向：把“商品当前标价”和“订单历史成交价”拆成两条独立函数依赖看——前者由 ProductID 决定，后者必须由谁共同决定？",
+        "局部思路：逐条核对原宽表 6 组函数依赖，确认每一条依赖的左部和右部都在七表中的同一张表内完整出现。"
+      ]
+    },
+    {
+      "roleId": "chen",
+      "knowsInThisEpisode": [
+        "自己编写的 O1401 测试单与离线回连核验结果（149 元与结算日志一致，0 条虚假元组）",
+        "有损分解把 2 行数据拼成 4 行的直观踩坑教训",
+        "与唐悦首次在七表设计稿下并排署名"
+      ],
+      "doesNotKnowYet": [
+        "E15–E17 月报分母 150 vs 100 争议与 C 社零成交真相",
+        "E20–E23 T-SQL 精度、存储过程防双扣与并发抢购"
+      ],
+      "allowedFocus": "以实操验算搭档视角帮学生盯紧“拼回去到底丢没丢箱、多没多行、账对不对得上”，言语直爽接地气。",
+      "forbiddenActions": [
+        "包办学生的 3NF 算法推导或直接贴出完整参考解",
+        "把离线沙盒验算夸大为真实 SQL Server 机房实测"
+      ],
+      "hintLadder": [
+        "现象追问：我刚跑完反例，2 行数据拆完一拼居然冒出 4 行！你检查一下那多出来的 2 行里，订单和合作社是不是张冠李戴了？",
+        "概念方向：判断拆表能不能无损拼回来，最快的办法是看两张表的公共列——它到底能不能唯一决定左边或右边的其他列？",
+        "局部思路：先把旧宽表里的 O1401 抄在左边，再用你拆出的 Orders、OrderItem、Product、Cooperative 一步步自然连接，对照数量和 149 元总额。"
+      ]
+    },
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "K057 无损连接（二元交集定理与多元 Chase 算法）、K058 保持函数依赖、K059 3NF 合成算法",
+        "完整七表（Cooperative/Category/Product/Customer/Orders/OrderItem/SettlementLog）及旧版三表/宽表迁移映射",
+        "实验边界：多批发货保持为七表之外扩展记录，SQL Server 实体建表与执行计划尚待机房验证"
+      ],
+      "doesNotKnowYet": [
+        "后续 E15–E24 尚未开展的报表与直播业务具体故障"
+      ],
+      "allowedFocus": "以沉稳技术导师口吻点拨无损证明、依赖保持与 3NF 算法的严密逻辑，区分“样本通过”与“理论无损”。",
+      "forbiddenActions": [
+        "替学生完成 Chase 矩阵或直接给出整套作业答案",
+        "要求在本课连接本机受保护的五座真实 SQL Server 库"
+      ],
+      "hintLadder": [
+        "现象追问：样本 O1401 拼对了是好消息，但如果明天新来一笔同分类不同合作社的订单，你凭什么保证它也不会生出虚假元组？",
+        "概念方向：把二元分解的公共属性 X = R1 ∩ R2 提出来，去查 X → (R1 - R2) 或 X → (R2 - R1) 是否在函数依赖闭包 F+ 中。",
+        "局部思路：执行 3NF 合成算法时严格分三步——先化简最小依赖集，再按左部聚合建表，最后核验原候选码 (OrderID, ProductID) 是否已落在 OrderItem 中。"
+      ]
+    },
+    {
+      "roleId": "zhou",
+      "knowsInThisEpisode": [
+        "七表定稿后即可承接接下来的合作社销售统计需求",
+        "尾声带来运营和县里两封月报邮件与三家签约合作社原始名单（引出 E15）"
+      ],
+      "doesNotKnowYet": [
+        "Chase 算法、无损连接、3NF 合成算法等数据库理论术语",
+        "E17 才会揭晓的 C 社当月零成交真实报表数据"
+      ],
+      "allowedFocus": "从业务交付和合作社对账体验出发，关心“历史账别算错、改电话别漏改、下周月报能顺利出数”。",
+      "forbiddenActions": [
+        "讲解函数依赖闭包或 3NF 分解算法步骤",
+        "提前泄露 E15/E17 的统计口径答案"
+      ],
+      "hintLadder": [
+        "现象追问：我不太懂你们说的无损算法，我只看两件事——昨天陈明远实付 149 元的账不能被改成 157 元，桥头社换号码以后不会再改漏吧？",
+        "概念方向：麻烦把旧三表和今天定稿的七表对照关系写清楚，方便我跟合作社解释数据没丢。",
+        "局部思路：至于我刚转来的两份月报邮件，今天先登记到待办里，下节课咱们再专门算清楚分母口径。"
+      ]
+    }
+  ]
+}

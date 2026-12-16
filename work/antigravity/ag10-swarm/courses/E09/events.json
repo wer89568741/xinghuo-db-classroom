@@ -1,0 +1,129 @@
+{
+  "episodeId": "E09",
+  "events": [
+    {
+      "eventId": "EVT_E09_NEGATIVE_STOCK_CHECK",
+      "title": "旁路导入负库存反例与 CHECK (Stock >= 0) 边界核验",
+      "storyline": "career",
+      "firstAppearsIn": "E09",
+      "prerequisiteEvents": [],
+      "triggerCondition": "完成商品 P1（起始 5 箱）在无约束与有 CHECK 副本中的 -5、0、8 三组边界对照并回查核实",
+      "involvedRoles": [
+        "su",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "证实仅靠网页输入框校验无法拦截仓库批量导入等旁路写入，必须在数据库底层落盘 CHECK (Stock >= 0) 约束，同时保留售罄库存 0 的合法业务状态。",
+      "knowledgeIds": [
+        "K074",
+        "K076",
+        "K160",
+        "K079"
+      ],
+      "followUpEpisodes": [
+        "E10",
+        "E12",
+        "E23"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E09 通过五组对照验证了 CHECK (Stock >= 0)（拒 -5 仍留 5，放行 0 与 8），明确了前端校验不能替代数据库底层约束。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当教学班跳过 E08 直接进入 E09 时启用",
+        "injectedContext": "默认展示已连妥的独立试运行副本起点（Product: P1=5；Customer: C1/C2；Orders: 1..4），并交代两位实习生刚测完网页端输入框校验。",
+        "suppressJokesOrCallbacks": [
+          "E08 陈一航连错库刷新三次仍是一片空白的调侃",
+          "E08 陆工工作第八年连错实例的往事"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E09_ORPHAN_ORDER_C999",
+      "title": "陌生客户 C999 补单拦截与合法客户 C1 外键对照",
+      "storyline": "growth",
+      "firstAppearsIn": "E09",
+      "prerequisiteEvents": [
+        "EVT_E09_NEGATIVE_STOCK_CHECK"
+      ],
+      "triggerCondition": "完成老周补录第 5 单中 C999（被外键拒绝、仍为 4 单且 0 孤儿）与 C1（通过、共 5 单）的对照回查",
+      "involvedRoles": [
+        "zhou",
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "杜绝找不到收货人的孤儿订单进入试运行库，建立跨表参照完整性（FOREIGN KEY）与本表范围检查（CHECK）的清晰分工，并明确父子表建删顺序。",
+      "knowledgeIds": [
+        "K077",
+        "K157",
+        "K158",
+        "K078",
+        "K080"
+      ],
+      "followUpEpisodes": [
+        "E10",
+        "E14"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E09 对照验证了客户外键（拒 C999 仍为 4 单 0 孤儿，放行 C1 共 5 单），分清了本表检查与跨表外键的职责边界。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当教学班直接跳转至第二节外键实验或跳过 E08 时启用",
+        "injectedContext": "直接提供已就绪的 Customer(C1, C2) 与 Orders(1..4) 干净基线表，强调 C1/C2 为脱敏合成客户，直接从老周第 5 单补录请求切入。",
+        "suppressJokesOrCallbacks": [
+          "E03 两位同名陈老师纸单对账的具体互动细节（若未上过 E03 则仅将 C1/C2 视作已建档客户）"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E09_TWO_COLUMN_DECISION",
+      "title": "许岚蓝文件夹分栏决策：可以演示 vs 可以上线",
+      "storyline": "career",
+      "firstAppearsIn": "E09",
+      "prerequisiteEvents": [
+        "EVT_E09_NEGATIVE_STOCK_CHECK",
+        "EVT_E09_ORPHAN_ORDER_C999"
+      ],
+      "triggerCondition": "全班完成许岚两栏回报，明确单条 SQL 写入模拟不能替代仓库真实批量文件导入，教师确认本班实际结论后记录",
+      "involvedRoles": [
+        "xu",
+        "su",
+        "zhou",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "许岚将模糊的“周五给客户看”正式拆为“可以演示”与“可以上线”两栏，周五照常向合作社演示，仓库正式批量导单暂缓至真实样本复测通过后开放。",
+      "knowledgeIds": [
+        "K158",
+        "K160",
+        "K071",
+        "K076"
+      ],
+      "followUpEpisodes": [
+        "E10",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "数据库约束已复测（CHECK 与外键五组对照通过），真实仓库批量文件导入待验；许岚蓝文件夹已启用“可以演示”与“可以上线”两栏记录。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当本班未完整走完前序 E01–E08 剧情直接进入 E09 评审时启用",
+        "injectedContext": "说明许岚此前仅约定周五向合作社展示试运行版，此次通过五组对照首次建立两栏评审规范，后续课次（E10、E24）将沿用该分栏标准。",
+        "suppressJokesOrCallbacks": [
+          "未在本班发生的旧工单承诺口头禅"
+        ]
+      }
+    }
+  ]
+}

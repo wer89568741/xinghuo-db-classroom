@@ -1,0 +1,69 @@
+{
+  "datasetId": "LAB_E01_EXCEL_OVERWRITE",
+  "episodeId": "E01",
+  "verificationLabel": "教学模拟",
+  "fileName": "桥头合作社.xlsx",
+  "scenarioSummary": "合作社与仓库各自打开同一份旧 Excel 副本进行修改并先后保存，用于教室演示数据冗余不一致与静默覆盖（丢失更新），引出 DBMS 的四项管理职责。",
+  "timelineStates": [
+    {
+      "version": 0,
+      "timestamp": "09:10",
+      "actor": "system",
+      "action": "共享文件夹中的原始副本",
+      "rows": [
+        { "rowNo": 1, "productId": "P1", "productName": "冰糖橙", "orderedBoxes": 5 },
+        { "rowNo": 2, "productId": "P1", "productName": "冰糖橙", "orderedBoxes": 2 }
+      ],
+      "anomalyObserved": "同一商品 P1 的名称在两行重复填写；此时总订购量 5 + 2 = 7 箱。"
+    },
+    {
+      "version": 1,
+      "timestamp": "09:15",
+      "actor": "chen",
+      "action": "陈一航把第 1 行品名补全为“黔阳冰糖橙”并点击保存（未改第 2 行）",
+      "rows": [
+        { "rowNo": 1, "productId": "P1", "productName": "黔阳冰糖橙", "orderedBoxes": 5 },
+        { "rowNo": 2, "productId": "P1", "productName": "冰糖橙", "orderedBoxes": 2 }
+      ],
+      "anomalyObserved": "同一商品编号 P1 在同一张表里同时存在“黔阳冰糖橙”和“冰糖橙”两个名字（修改不一致）。"
+    },
+    {
+      "version": 2,
+      "timestamp": "09:18",
+      "actor": "tang",
+      "action": "唐悦基于 09:10 打开的旧副本，把第 2 行订购量从 2 箱改为 4 箱并覆盖保存",
+      "rows": [
+        { "rowNo": 1, "productId": "P1", "productName": "冰糖橙", "orderedBoxes": 5 },
+        { "rowNo": 2, "productId": "P1", "productName": "冰糖橙", "orderedBoxes": 4 }
+      ],
+      "anomalyObserved": "第 2 行数量更新为 4 箱（合计 5 + 4 = 9 箱），但第 1 行陈一航刚补全的“黔阳”二字被静默覆盖回“冰糖橙”，系统未给出任何冲突提示。"
+    }
+  ],
+  "diffSummary": {
+    "lostUpdateRowNo": 1,
+    "lostUpdateColumn": "productName",
+    "lostValue": "黔阳冰糖橙",
+    "overwrittenBackTo": "冰糖橙",
+    "retainedChangeRowNo": 2,
+    "retainedChangeColumn": "orderedBoxes",
+    "retainedNewValue": 4
+  },
+  "dbmsFourDutiesMapping": [
+    {
+      "duty": "统一存储",
+      "explanation": "把商品基本信息独立存放一份，让两笔记录通过商品号 P1 引用同一条商品记录，避免改名漏改。"
+    },
+    {
+      "duty": "并发控制",
+      "explanation": "多人同时读写同一数据时协调写入顺序或加锁保护，防止旧副本静默覆盖已提交修改。"
+    },
+    {
+      "duty": "完整性约束",
+      "explanation": "按业务规则自动拦截非法值（如负库存、不存在的客户编号），不依赖人工肉眼检查。"
+    },
+    {
+      "duty": "故障恢复",
+      "explanation": "写入过程中遭遇断电或程序崩溃时，依托事务日志恢复到一致状态，不留半截脏账。"
+    }
+  ]
+}

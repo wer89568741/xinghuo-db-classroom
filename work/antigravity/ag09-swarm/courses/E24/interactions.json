@@ -1,0 +1,125 @@
+{
+  "episodeId": "E24",
+  "primaryWidget": {
+    "widgetId": "WDG_E24_HANDOVER_DRILL",
+    "widgetType": "seven_step_card_flow",
+    "title": "第 24 课综合交互：四库对比核验 × 12 组恢复顺序推演 × 最小权限矩阵",
+    "description": "面向 AG09 轻量预览器的 E24 离线互动流（完整虚拟桌面与网页 SSMS 实连请使用 AG06 正式程序 public/e24/index.html）。本交互严格基于四表 XiangNong_Lab 手册数据，覆盖七步闭环卡片、四库数值核对、恢复顺序推演与最小权限对比。",
+    "verificationLabel": "教学模拟",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "schemaEdition": "XiangNong_Lab 四表手册版（Product / Customer / Orders / OrderItem）",
+      "ag06FormalEntry": "../../../../../public/e24/index.html",
+      "cards": [
+        {
+          "step": "business_problem",
+          "title": "1. 业务问题 · 陆工休假独立值班",
+          "prompt": "合作社追问：如果此刻硬盘损坏，昨晚的备份能救回今天的订单吗？同时客服小林来索要整张 Customer 表查配送。今天我们要拿出哪两类硬证据？",
+          "optionsOrAction": "梳理今日双重底线：备份可用必须“另库还原 + 业务账回查”，客服查配送必须“最小权限 + 回收复查”。",
+          "revealEvidence": "初始基线 XiangNong_Lab：4 款商品（P1 59元/40箱、P2 39元/60箱、P3 88元/20箱、P4 68元/35箱），3 位合成客户（张三/李四/王五），3 笔历史订单、4 条明细、总库存 155。",
+          "counterexample": "仅凭“点过备份确定”或“磁盘里有 .bak 文件”就向合作社口头承诺万无一失。",
+          "businessTakeaway": "未做另库还原核查的备份不能作为对外承诺依据。"
+        },
+        {
+          "step": "prediction",
+          "title": "2. 学生预测 · 完整备份 vs 差异备份 vs 事务日志",
+          "prompt": "顺序发生：完整备份(3单/155库存) → 李四下单 O24051(206元，变4单/152库存) → 差异备份 → 日志1 → 王五下单 O24052(185元，变5单/148库存)并记下本机时间 → 误改全店1元 → 日志2。请预测：仅还完整、完整+差异、时间点还原分别能找回谁？",
+          "optionsOrAction": "在执行四库对比前，先逐库预测订单数、明细数、库存总数、售价以及是否含李四/王五订单。",
+          "revealEvidence": "_Full：3单/4明细/155库存/原价（缺李四、王五）；_Diff：4单/6明细/152库存/原价（有李四206元、缺王五）；事故原库：5单/8明细/148库存/全1元；_Time：5单/8明细/148库存/原价（李四206元与王五185元俱全）。",
+          "counterexample": "误用差异备份直接覆盖原库，虽然恢复了商品原价，却永久丢失了王五已成交的 185 元订单。",
+          "businessTakeaway": "只有完整恢复模式（FULL）配合连续事务日志与本机 STOPAT，才能兼顾“恢复原价”与“零丢正常订单”。"
+        },
+        {
+          "step": "operation",
+          "title": "3. 操作验证 · 另库还原顺序与文件重定位",
+          "prompt": "要从完整备份 + 差异备份 + 日志1 + 日志2 另库还原至 XiangNong_Lab_Time，每一步恢复状态与物理文件应如何设置？",
+          "optionsOrAction": "核对序列：Full(NORECOVERY) → Diff(NORECOVERY) → Log1(NORECOVERY) → Log2(RECOVERY, STOPAT=<05本机时间>)；且“文件”页勾选重定位指向 _Time.mdf / _Time_log.ldf，取消 REPLACE 与尾日志。",
+          "revealEvidence": "前 3 步保持 RESTORING 状态允许连续前滚，最后一步 RECOVERY 联机并在目标秒精准截断误改价事务。",
+          "counterexample": "第一步误选 RECOVERY 导致后续报消息 3117；未修改物理文件名导致报消息 1834 占用冲突；单独还原差异报消息 3118。",
+          "businessTakeaway": "生产纠错优先“保留事故原库 + 另库重定位还原”，绝不盲目 REPLACE 覆盖现场。"
+        },
+        {
+          "step": "observation",
+          "title": "4. 观察结果 · 四库对比闭环矩阵（07-四库对比.sql）",
+          "prompt": "对照四张表在四个并行联机数据库中的实际数值，哪一行证明了时间点恢复既救回原价又保住全部 5 笔订单？",
+          "optionsOrAction": "逐列核查订单数、明细数、库存总数、4 商品售价（59/39/88/68 vs 1/1/1/1）及 O24052 明细合计 3×39 + 1×68 = 185 元。",
+          "revealEvidence": "XiangNong_Lab_Time 同时满足：Orders=5、OrderItem=8、SUM(Stock)=148、Price=(59,39,88,68)、O24051=206元、O24052=185元。",
+          "counterexample": "只核对订单总数 5 笔而不查商品表 Price 列，就会漏掉事故原库中售价仍为 1 元的致命问题。",
+          "businessTakeaway": "恢复验收必须同时核对订单、明细、库存与价格多维一致性。"
+        },
+        {
+          "step": "counterexample",
+          "title": "5. 对照反例 · 恢复模式陷阱与迁移方式辨析",
+          "prompt": "在大容量日志模式（BULK_LOGGED）下，14:00–16:00 的日志 L4 包含 14:15 批量最小日志导入，15:20 发生误改价。能否在 L4 段内 STOPAT 15:19？另：能否用“导出四张表 CSV”替代整库备份？",
+          "optionsOrAction": "对照 4327 规则与迁移方式对照表（备份还原 vs 分离附加 vs 导入导出）做出判断。",
+          "revealEvidence": "BULK_LOGGED 遇到含最小日志变更的段禁止段内 STOPAT（报 4327），最多退回 L3 末尾 14:00；部分数据导入/导出丢失约束、视图、权限与时间点状态，不能替代整库备份还原；分离/附加需离线且无日志链。",
+          "counterexample": "误以为 4326 失败勾选了 RECOVERY 就会自动联机（实测仍停在 RESTORING）；误以为差异②必须先还差异①（同基线差异无需累加）。",
+          "businessTakeaway": "不同恢复模式和迁移手段各有硬边界，选错会在真实故障时付出数据丢失代价。"
+        },
+        {
+          "step": "root_cause",
+          "title": "6. 原因分析 · 四级安全模型与最小权限 6 步实证",
+          "prompt": "为什么不能把整张 Customer 表发给客服，也不能直接给客服授予 db_datareader 固定角色？",
+          "optionsOrAction": "对照教师演示 08 的 6 步结果：创建脱敏视图 vw_DeliveryLookup（订单号、状态、城市、脱敏电话）并仅对自定义角色 kefu_role 授 SELECT。",
+          "revealEvidence": "① xn_kefu 查视图允许；② 查 Customer 报 229；③ 试改 Orders 报 229；④ xn_audit（db_datareader）可读全表 3 行完整电话（说明只读≠最小权限）但删明细报 229；⑤ REVOKE 后同一身份 xn_kefu 复查视图报 229；⑥ 同连接 REVERT 回到原身份且无未结事务。",
+          "counterexample": "授予整库只读（db_datareader）或日常业务直连 sa 账户，导致客服可见所有客户明文电话；回收权限后不拿同一身份复测或忘记 REVERT。",
+          "businessTakeaway": "最小权限 = 仅暴露完成当前职责必需的列和行，并可验证授权与回收闭环。"
+        },
+        {
+          "step": "business_explanation",
+          "title": "7. 业务解释 · 首尾呼应与诚实交接",
+          "prompt": "对照入职第一天的两张纸单（桥头社 5 箱 vs 仓库实发 3 箱、本车已发完），今天交付的四表系统和值班手册能证明什么、不能证明什么？",
+          "optionsOrAction": "在值班交接回信中分栏写清：已证事实（O24051/O24052 金额、库存、脱敏边界）vs 未知待办（分车物流交仓库凭出库签收单核实、分社结算流水另核、机房实机待个人复测）。",
+          "revealEvidence": "证据齐备则许岚合上蓝文件夹、拨通休假中陆工电话（“保温杯里还有”）；缺项则走部分交接并登记责任人与下一步。",
+          "counterexample": "把“模拟推演通过”写成“机房 SQL Server 已实测”，或用四表订单数据硬猜“剩下两箱已经发完”。",
+          "businessTakeaway": "合格的数据库工程师既能用证据兜底业务，也敢于把系统边界之外的未知事项交代清楚。"
+        }
+      ],
+      "fourDbMatrix": [
+        { "db": "XiangNong_Lab", "role": "事故原库（保留现场）", "orders": 5, "items": 8, "totalStock": 148, "prices": [1, 1, 1, 1], "hasO24051": true, "hasO24052": true },
+        { "db": "XiangNong_Lab_Full", "role": "仅完整备份还原", "orders": 3, "items": 4, "totalStock": 155, "prices": [59, 39, 88, 68], "hasO24051": false, "hasO24052": false },
+        { "db": "XiangNong_Lab_Diff", "role": "完整 + 差异还原", "orders": 4, "items": 6, "totalStock": 152, "prices": [59, 39, 88, 68], "hasO24051": true, "hasO24052": false },
+        { "db": "XiangNong_Lab_Time", "role": "时间点 STOPAT 还原", "orders": 5, "items": 8, "totalStock": 148, "prices": [59, 39, 88, 68], "hasO24051": true, "hasO24052": true }
+      ],
+      "permissionMatrix": [
+        { "identity": "xn_kefu（回收前）", "role": "kefu_role", "vw_DeliveryLookup": "允许（4列脱敏）", "Customer": "拒绝（消息229）", "writeOp": "拒绝（消息229）" },
+        { "identity": "xn_audit", "role": "db_datareader", "vw_DeliveryLookup": "允许", "Customer": "允许（全表3行明文）", "writeOp": "拒绝（消息229）" },
+        { "identity": "xn_kefu（REVOKE后）", "role": "kefu_role", "vw_DeliveryLookup": "拒绝（消息229）", "Customer": "拒绝（消息229）", "writeOp": "拒绝（消息229）" }
+      ]
+    },
+    "steps": [
+      { "stepId": "S1", "title": "接班预测与基线确认", "prompt": "确认四表初始 3 单 / 4 明细 / 155 库存并预测单靠完整备份的风险", "expectedOutcome": "指出仅完整备份会丢失当日新单" },
+      { "stepId": "S2", "title": "完整 + 差异另库还原核对", "prompt": "比对 _Full（3/4/155）与 _Diff（4/6/152），理解 NORECOVERY 与 MOVE", "expectedOutcome": "验证 O24051（206元）仅存在于原库与 _Diff" },
+      { "stepId": "S3", "title": "日志链与 STOPAT 四库闭环", "prompt": "核对 O24052（185元）与 06 一元事故后的 _Time 四库对比", "expectedOutcome": "证明 _Time 同时找回原价与王五订单" },
+      { "stepId": "S4", "title": "最小权限与交接回信", "prompt": "核对 6 步权限验证表与首日纸单物流边界", "expectedOutcome": "明确脱敏视图、229 拒绝、REVOKE/REVERT 及仓库待核事项" }
+    ],
+    "validationRules": [
+      { "ruleId": "VR_E24_01", "description": "四库对比中 _Time 必须为 5 单、8 明细、148 库存且四款商品均为原价（59/39/88/68）", "checkType": "exact_matrix_match", "expected": { "orders": 5, "items": 8, "totalStock": 148, "o24051": 206, "o24052": 185 } },
+      { "ruleId": "VR_E24_02", "description": "恢复序列首步必须为完整备份（防 3118），中途步骤必须 NORECOVERY（防 3117），末步 RECOVERY", "checkType": "restore_chain_rule", "expected": ["D:NORECOVERY", "I:NORECOVERY", "L:NORECOVERY", "L:RECOVERY+STOPAT"] },
+      { "ruleId": "VR_E24_03", "description": "最小权限验证须覆盖授权查视图成功、查底表 229、改单 229 及 REVOKE 后同身份复查 229", "checkType": "permission_audit", "expected": { "allowedViewBefore": true, "deniedBaseTableCode": 229, "deniedAfterRevokeCode": 229 } }
+    ],
+    "counterexamples": [
+      { "id": "CE_E24_3118", "title": "跳过完整基线单独还原差异备份", "wrongAssumption": "差异备份文件里已有最新订单，直接还原差异就能建出新库", "observedFailure": "SQL Server 报错消息 3118（数据库不存在，无法用差异/日志单独新建）", "rootCause": "差异备份仅含自最近常规完整备份以来的改动区，必须先还原匹配基线的完整备份" },
+      { "id": "CE_E24_3117", "title": "还原完整备份时提前勾选 RECOVERY", "wrongAssumption": "每还原一步都要让库联机看看数据对不对", "observedFailure": "接续差异或日志时报错消息 3117（没有文件可前滚）", "rootCause": "WITH RECOVERY 会完成回滚并使库联机关闭前滚链；中途必须保持 NORECOVERY" },
+      { "id": "CE_E24_4327", "title": "在大容量日志模式最小日志段内指定 STOPAT", "wrongAssumption": "只要支持事务日志备份，任何模式下都能精确停到任意一分钟", "observedFailure": "报错消息 4327（日志含大容量最小日志更改，不能在段内做时点恢复）", "rootCause": "BULK_LOGGED 模式对大容量操作只记录区分配而非逐行明细，无法段内截断" },
+      { "id": "CE_E24_229", "title": "将 db_datareader 等同于最小权限或回收后未同身份复测", "wrongAssumption": "只读角色不能改数据，直接发给客服查配送就安全了", "observedFailure": "xn_audit 读出 Customer 全表全部客户明文手机号；而授权视图给 kefu_role 后底表返回 229 才符合最小权限", "rootCause": "最小权限须同时限制写入权限与不必要的敏感列/行读取权限" }
+    ],
+    "recoveryGuide": {
+      "resetAction": "在 AG09 预览器中点击“重置本课互动”；在 AG06 正式课件中切路径 C 开新一轮演练（严禁覆盖或删除本机受保护的 XiangNong_Lab* 五库）。",
+      "verificationAfterRecovery": "确认起点恢复为 3 订单 / 4 明细 / 155 库存与 4 商品原价（59/39/88/68），再重新按七步闭环核验。"
+    }
+  },
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

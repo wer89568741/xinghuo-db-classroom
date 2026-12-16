@@ -1,0 +1,99 @@
+{
+  "episodeId": "E02",
+  "criteria": [
+    {
+      "id": "ACC_E02_01",
+      "category": "business_evidence",
+      "description": "准确还原 09:10（v1）→ 09:15（v2）→ 09:18（v3）分叉保存过程，定位 G2 地址覆盖、C2/C3 电话冗余冲突、H2 越权改价（58→50）与 A3:I3 整行误删，并复核账面从 394 元跌至 150 元（差额 244 元闭合）。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "运行 lab/compare-versions.mjs 离线复核并与版本对比交互勾选结果对照"
+    },
+    {
+      "id": "ACC_E02_02",
+      "category": "business_evidence",
+      "description": "以同一份桥头合作社台账为锚点，准确举例区分数据（K003）、数据库（K004）、DBMS（K005）、数据库系统（K006）、系统组成（K007）与 DBA（K008），不把 Excel 文件本身混同为 DBMS。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对学生实操记录表第三部分六概念实例与区分要点"
+    },
+    {
+      "id": "ACC_E02_03",
+      "category": "risk_statement",
+      "description": "完成 4 道岗位权限归属判断，输出覆盖运营、仓库、DBA、主管与实习生五类岗位的最小权限清单，准确映射到 K009 的并发控制、集中低冗余、完整性、安全性与故障恢复能力。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核查互动区 4 题权限校验记录与提交模板第二部分权限清单"
+    },
+    {
+      "id": "ACC_E02_04",
+      "category": "handover_artifact",
+      "description": "向研发主管许岚提交包含版本差异、权限清单、4 项待业务确认值（不擅自拍板）及 150 字以上 DBMS 引入论证的回复草稿，并将冲突排查四步法补写进值班手册。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "检查星火邮箱模拟回信三要素与 student/submission-template.md 完成度"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E02_01",
+      "name": "独立学生任务书（E02）",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/task-sheet.md"
+    },
+    {
+      "id": "DEL_E02_02",
+      "name": "学生实操记录表（预测、差异取证、六概念与权限判断）",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/practice-log.md"
+    },
+    {
+      "id": "DEL_E02_03",
+      "name": "给许岚的成果提交模板（差异、权限、待确认项与150字论证）",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/submission-template.md"
+    },
+    {
+      "id": "DEL_E02_04",
+      "name": "研发一组值班手册 · E02 分册（冲突排查四步法与权限基线）",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student-handbook.md"
+    },
+    {
+      "id": "DEL_E02_05",
+      "name": "教师专用走课单（严格隔离，严禁分发至学生包）",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student/task-sheet.md",
+      "./student/practice-log.md",
+      "./student/submission-template.md"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-runbook.md",
+      "./lab/counterexamples.md"
+    ],
+    "forbiddenInStudent": [
+      "teacher-runbook",
+      "教师走课单",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "参考答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

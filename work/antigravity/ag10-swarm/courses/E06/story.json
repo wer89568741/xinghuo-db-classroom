@@ -1,0 +1,215 @@
+{
+  "episodeId": "E06",
+  "storyTitle": "名单上少了一个人",
+  "storylines": ["value", "career", "growth"],
+  "pacingArchetype": "推理核账与集合推演型（日常剧情·纸牌卡片+可视化步进）",
+  "opening": {
+    "page1": {
+      "title": "名单上少了一个人",
+      "episodeBadge": "E06 · 工单 T02 · 关系代数",
+      "sceneSummary": "周三一早，老周举着手机冲进白色微缩办公室。县助农办要回访还没成交的签约合作社，可老周把运营成交表翻了三遍，只看到桥头社和青溪社。通讯录上明明签了三家，第三位负责人赵明辉的名字去哪儿了？",
+      "hookQuestion": "只从运营部的成交订单表出发，能把没卖出货的合作社找全吗？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": ["zhou", "chen", "tang"],
+      "animationBeats": [
+        "Q版老周在办公室入口挥舞手机，气泡弹出“县里急要回访名单”",
+        "镜头平推至主角工位桌面，左侧并排展开 E05 抽屉签约通讯录（3行），右侧展开运营成交表（仅见2家）",
+        "红色虚线高亮通讯录第 3 行 COOP_C（山南合作社·赵明辉），右侧对应行呈现空白问号"
+      ]
+    },
+    "page2": {
+      "title": "工单 T02 · 用关系代数追踪消失的合作社",
+      "coreBusinessProblem": "帮老周核准两份名单：① 指定县（黔阳县）的在售商品清单；② 尚未有有效成交记录的签约合作社回访名单，并指明到底是哪一步运算让 COOP_C 从视野里消失。",
+      "objectiveBullets": [
+        "用选择 σ、投影 π 与自然连接 ⋈ 提取黔阳县在售商品，并识破笛卡尔积 × 错配反例",
+        "定位 Product ⋈ OrderPaid 丢弃悬浮元组 P4(COOP_C) 的节点，用差运算 AllCoops − DealCoops 找回 COOP_C",
+        "完成并 ∪ 复原、交 ∩ 等价验证、除 ÷ 全品类筛选与左外连接 ⟕ 保留 NULL 对照"
+      ],
+      "keyKPoints": ["K026", "K027", "K028", "K029", "K030", "K031", "K032", "K033", "K034", "K035"],
+      "previewArtifacts": [
+        "签约合作社通讯录 Cooperative（3行）",
+        "平台登记商品表 Product（6行，含已下架 P5）",
+        "近期已支付订单表 OrderPaid（4行）",
+        "纸面集合卡片与关系代数分步推演器"
+      ],
+      "readyCta": "接手老周两份清单，开始分步集合推演"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E06_01",
+      "title": "老周急电：三家签约社怎么只剩两家",
+      "sceneType": "office_chibi",
+      "location": "星火数科研发一组 · 白色微缩办公室与主角工位",
+      "sevenStepStage": "business_problem",
+      "summary": "老周带来县助农办的回访需求，展示运营成交表只有 COOP_A 和 COOP_B；陈一航翻出 E05 留下的三家签约通讯录，发现 COOP_C 山南合作社不见了。",
+      "cast": ["zhou", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E06_01_1",
+          "visual": "老周停在入口过道，桌面弹出星火邮箱新邮件通知与三张合成数据附件。",
+          "action": "老周说明县助农办要先联系尚未成交的签约社了解困难，顺便要一份黔阳县的在售商品清单。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E06_01_2",
+          "visual": "左侧弹出签约通讯录（3行：COOP_A/COOP_B/COOP_C），右侧弹出已支付订单表（4行：仅关联 P1/P2/P3）。",
+          "action": "陈一航把两份表并排打开，发现通讯录第 3 位负责人赵明辉（通道县山南合作社）在运营表里毫无踪影。",
+          "teacherStopHere": true,
+          "classQuestion": "先别急着动手：看看商品表 Product，山南合作社的 P4 山南生态蜜柚目前是在售还是下架？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E06_02",
+      "title": "停下来预测：从订单表出发能找到漏掉的人吗",
+      "sceneType": "split_comparison",
+      "location": "主角虚拟电脑 · 关系代数分步推演器（预测页）",
+      "sevenStepStage": "prediction",
+      "summary": "陈一航提出直接顺着订单表连商品表查，唐悦提出质疑；教师暂停画面交由全班预测，并设置提前识破分支承接直接想到用签约全集做差的班级。",
+      "cast": ["chen", "tang", "lu"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E06_02_1",
+          "visual": "界面高亮 OrderPaid（4行）与 Product（6行），推演按钮处于待解锁的预测锁定态。",
+          "action": "全班对“从订单表出发能否找全零成交合作社”进行举手表决并陈述理由。",
+          "teacherStopHere": true,
+          "classQuestion": "如果沿着 OrderPaid 往下连，能把没卖出一箱货的 COOP_C 查出来吗？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E06_PROACTIVE_SET_DIFF",
+          "label": "学生提前识破：必须先取签约社全集再减有成交集合",
+          "condition": "全班在预测阶段即指出订单表里根本没有 COOP_C，主张先保留 Cooperative 全集再做差运算或左外连接。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆工肯定全班的直觉，不强制学生先走弯路犯错；改为邀请学生作为“验证官”直接用推演器复现老周旧运营表的漏行位置，并对照检查笛卡尔积与差运算反写两个测试反例，确保每位同学都能说出背后的集合原理。",
+          "reconvergeTo": "ACT_E06_03"
+        },
+        {
+          "branchId": "BR_E06_ORDER_FIRST_TRY",
+          "label": "学生顺着订单表尝试查询后亲眼目睹漏行",
+          "condition": "部分学生认为可以从订单表连回商品表或合作社表直接筛选金额为零的记录。",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "推演器在测试沙盒中如实跑出 Product ⋈ OrderPaid 的 4 行与投影后的 2 行 {COOP_A, COOP_B}，COOP_C 彻底隐身；学生借此直观看到自然连接丢弃悬浮元组的真实后果。",
+          "reconvergeTo": "ACT_E06_03"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E06_03",
+      "title": "任务一实操：选县、选在售、自然连接与笛卡尔积警报",
+      "sceneType": "virtual_pc",
+      "location": "主角虚拟电脑 · 关系代数分步推演器（任务一）",
+      "sevenStepStage": "operation",
+      "summary": "学生通过纸面集合卡片与步进器分步完成黔阳县在售商品推演（σ→σ→⋈→π），并触发笛卡尔积 15 行错配反例直观理解连接条件。",
+      "cast": ["chen", "tang", "lu"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E06_03_1",
+          "visual": "步骤条依次点亮 σ_{County='黔阳县'} (3→1行) 与 σ_{SaleStatus='在售'} (6→5行，P5 灰显移出)。",
+          "action": "学生核对黔阳县仅保留 COOP_A，在售商品剔除了已下架的 P5 黔阳早熟脐橙。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E06_03_2",
+          "visual": "切换反例开关演示 Cooperative × 在售Product：表格骤增至 15 行，10 条错配行亮起橙色告警。",
+          "action": "全班一眼识破“桥头合作社卖山南生态蜜柚”的荒谬行，随后切回自然连接 ⋈ 与投影 π，精确收敛为 2 行（P1、P6）。",
+          "teacherStopHere": true,
+          "classQuestion": "同样匹配出 2 行，等值连接 ⋈_θ 和自然连接 ⋈ 的表头列数为什么不一样？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E06_04",
+      "title": "任务二破案：锁定 COOP_C 消失步骤与差运算找回",
+      "sceneType": "split_comparison",
+      "location": "主角虚拟电脑 · 关系代数分步推演器（任务二）",
+      "sevenStepStage": "observation",
+      "summary": "逐步对照 AllCoops、SoldProducts、DealCoops 与差运算结果，精准锁定自然连接丢弃悬浮元组 P4 的瞬间，并演示反写差运算与并相容性报错。",
+      "cast": ["zhou", "chen", "tang", "lu"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E06_04_1",
+          "visual": "Product(6行) 与 OrderPaid(4行) 自然连接后，右侧“消失编号追踪栏”弹出红色标签：P4(COOP_C)、P5、P6 成为悬浮元组被丢弃，COOP_C 首次完全退出结果集。",
+          "action": "投影 π_{CoopID} 将 4 条成交行去重为 2 行 {COOP_A, COOP_B}；学生确认 COOP_C 不是在去重时消失，而是在自然连接时就已经丢了。",
+          "teacherStopHere": true,
+          "classQuestion": "现在把 AllCoops = {COOP_A, COOP_B, COOP_C} 和 DealCoops = {COOP_A, COOP_B} 摆在桌上，该用什么运算把 COOP_C 找回来？"
+        },
+        {
+          "beatId": "BEAT_E06_04_2",
+          "visual": "先演示反例 DealCoops − AllCoops = ∅（0行），再翻转顺序执行 AllCoops − DealCoops = {COOP_C}（1行），回连 Cooperative 亮出通道县山南合作社赵明辉。",
+          "action": "学生记录正反差运算对照，同时测试 Cooperative − OrderPaid 触发的“目数不等、违反并相容性”拦截提示。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E06_05",
+      "title": "组合运算与外连接：并/交/除闭环与左外连接保留 NULL",
+      "sceneType": "virtual_pc",
+      "location": "主角虚拟电脑 · 关系代数扩展工作区",
+      "sevenStepStage": "root_cause",
+      "summary": "用并运算复原三社全集，用两次差运算验证交运算；再用除运算筛选全覆盖两大品类的合作社，最后用左外连接保留悬浮元组 COOP_C（右侧补 NULL）形成方法论闭环。",
+      "cast": ["lu", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E06_05_1",
+          "visual": "屏幕上并排展示 DealCoops ∪ ZeroDealCoops = AllCoops(3行) 与 AllCoops ∩ DealCoops = AllCoops − (AllCoops − DealCoops)。",
+          "action": "全班用纸牌验证集合闭合，理清五种基本运算与组合运算的派生关系。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E06_05_2",
+          "visual": "象集卡片展开：COOP_A={柑橘,鲜果}、COOP_B={柑橘,鲜果}、COOP_C={柑橘}；除运算结果亮出 {COOP_A, COOP_B}。",
+          "action": "学生完成 SupplyCat ÷ ReqCategory，指出山南合作社目前只覆盖了柑橘品类，缺乏鲜果品类。",
+          "teacherStopHere": true,
+          "classQuestion": "除了先算差集再回连，如果老周想在一张表里同时看清三家合作社的成交单数和零成交社，哪种扩展连接能保留 COOP_C？"
+        },
+        {
+          "beatId": "BEAT_E06_05_3",
+          "visual": "Cooperative ⟕ CoopSalesSummary 展开 3 行，COOP_C 右侧 OrderCount 与 TotalAmount 显示清晰高亮的 NULL 标签。",
+          "action": "全班对比自然连接（2行丢 COOP_C）与左外连接（3行保留 COOP_C 并补 NULL），把“找缺失对象必须以全集为起点”写入值班手册。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E06_06",
+      "title": "交付回信与苏瑾反问：没成交和没下单是一回事吗",
+      "sceneType": "comic_portrait",
+      "location": "星火数科研发一组 · 工位交接",
+      "sevenStepStage": "business_explanation",
+      "summary": "实习生把两份核准名单与消失步骤说明回复老周；苏瑾路过瞥见回信措辞，摘下一边耳机抛出直指 E07 的关键反问。",
+      "cast": ["zhou", "chen", "tang", "su", "xu"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E06_06_1",
+          "visual": "星火邮箱发出核准回信，附件含两份核准名单与每步编号变化表，老周松了一口气准备回电县助农办。",
+          "action": "许岚点头确认“先把起点集合写清，再报给县里”；学生向老周口头复述是哪一步丢了 COOP_C。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E06_06_2",
+          "visual": "正常比例立绘切出：苏瑾单手摘下颈挂耳机的一侧，目光停在屏幕上的“零成交”三个字。",
+          "action": "苏瑾抛出课尾钩子：“你们证明了山南社不在已支付表里。可我问一句——‘没成交’，跟‘从来没人下过单’，是一回事吗？”画面定格，留待 E07 验证。",
+          "teacherStopHere": true,
+          "classQuestion": "别急着猜山南社到底有没有过订单——想想下节课我们要怎么构造一个最小样例，检验这两句话是不是一回事？"
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "选择陈一航视角时，默认由“我（陈一航）”先顺手想从订单表往下连，邻座唐悦递过 E05 签约通讯录提醒先核对全集；若全班提前想到用差运算，则由“我”直接拿签约清单带头推演，唐悦负责复核每一步消失的编号。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "选择唐悦视角时，邻座陈一航正准备顺着老周的订单表直接筛，由“我（唐悦）”把三家签约通讯录拍在桌面上指出人数对不上；两条路线中“陈一航偏急性试探、唐悦偏核对分母与全集”的性格归属严格保持不变。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

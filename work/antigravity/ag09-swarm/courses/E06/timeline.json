@@ -1,0 +1,228 @@
+{
+  "episodeId": "E06",
+  "totalMinutes": 90,
+  "bufferMinutes": 8,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第 1 节（45 分钟）· 名单对不上：基本运算、自然连接丢行与差运算找回 COOP_C",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E06_01",
+          "title": "两页开场与业务冲突：三家签约社为何名单只剩两家",
+          "startMin": 0,
+          "endMin": 5,
+          "durationMinutes": 5,
+          "teachingStep": "opening",
+          "owner": "教师 + 剧情画面（老周/陈一航/唐悦）",
+          "classroomAction": "播放 E06 两页开场，对比 E05 抽屉签约清单（COOP_A/COOP_B/COOP_C）与老周运营表（仅 COOP_A/COOP_B），明确县助农办急需回访尚未成交的签约社。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "县里要联系还没成交的合作社，老周的运营表里为什么找不到第三位负责人赵明辉？"
+          ]
+        },
+        {
+          "id": "SEG_E06_02",
+          "title": "拆解三张教学样本关系表与两项核查任务",
+          "startMin": 5,
+          "endMin": 11,
+          "durationMinutes": 6,
+          "teachingStep": "business_problem",
+          "owner": "教师 + 全班",
+          "classroomAction": "展示 Cooperative(3行)、Product(6行，含已下架P5)、OrderPaid(4行) 样本表并分发纸面集合卡片，明确任务一（查黔阳县在售商品）与任务二（找回零成交签约社）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "三张表各自记录哪一类事实？山南合作社 COOP_C 的商品 P4 在商品表里是“在售”吗？"
+          ]
+        },
+        {
+          "id": "SEG_E06_03",
+          "title": "全班停顿预测：从订单表出发能否找全零成交社",
+          "startMin": 11,
+          "endMin": 16,
+          "durationMinutes": 5,
+          "teachingStep": "prediction",
+          "owner": "全班举手/口头表决（教师暂停 F8）",
+          "classroomAction": "教师按 F8 暂停剧情，组织全班预测“从 OrderPaid 表出发查，能找全没卖出货的合作社吗？”，收集两派理由；若学生直接指出需要用签约全集相减，走不强迫犯错承接分支并请其上台领推。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果只给你 OrderPaid 和 Product 两张表，不管你怎么筛选，结果里可能出现 COOP_C 吗？为什么？"
+          ]
+        },
+        {
+          "id": "SEG_E06_04",
+          "title": "任务一推演：选择 σ、连接 ⋈_θ/⋈、投影 π 与笛卡尔积 × 反例",
+          "startMin": 16,
+          "endMin": 28,
+          "durationMinutes": 12,
+          "teachingStep": "operation",
+          "owner": "学生纸牌分组推演 + 预览器步进核对",
+          "classroomAction": "学生分步执行 σ_{County='黔阳县'}(Cooperative)(3→1行)、σ_{SaleStatus='在售'}(Product)(6→5行，滤除P5)、自然连接 ⋈(2行10列 vs 等值连接11列) 与 π 投影(2行5列：P1、P6)；穿插演示漏写连接条件做 Cooperative×在售Product 暴涨至 15 行的错配反例。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "同样是连接，等值连接和自然连接的结果列数差在哪一列？",
+            "为什么把 3 行合作社和 5 行在售商品直接做笛卡尔积，会出现“桥头合作社卖山南蜜柚”？"
+          ]
+        },
+        {
+          "id": "SEG_E06_05",
+          "title": "任务二核心：追踪 COOP_C 消失节点与差运算找回",
+          "startMin": 28,
+          "endMin": 39,
+          "durationMinutes": 11,
+          "teachingStep": "observation",
+          "owner": "学生纸牌推演 + 预览器高亮消失编号",
+          "classroomAction": "步进追踪 Product(6行) ⋈ OrderPaid(4行) → 4行，点名确认 P4(COOP_C) 作为悬浮元组在这一步被自然连接丢弃；投影 π_{CoopID} 去重得 DealCoops={COOP_A,COOP_B}(2行)；最后用 AllCoops − DealCoops = {COOP_C}(1行) 找回山南合作社并回连通讯录。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "COOP_C 是在投影去重那一步消失的，还是更早就消失了？证据在哪？",
+            "为什么只有引入 Cooperative 全集做差运算，COOP_C 才重新回到视野里？"
+          ]
+        },
+        {
+          "id": "SEG_E06_06",
+          "title": "反例纠偏：差运算反写空集与并相容性报错恢复",
+          "startMin": 39,
+          "endMin": 45,
+          "durationMinutes": 6,
+          "teachingStep": "counterexample",
+          "owner": "教师演示反例 + 全班诊断恢复",
+          "classroomAction": "演示两个高频误操作：① 差运算顺序写反 DealCoops − AllCoops = ∅(0行)；② 直接用 Cooperative(5列) − OrderPaid(7列) 违反并相容性报错。引导学生复原正确顺序与投影对齐。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "两份名单相减，把有成交社放前面为什么会得到空集？这说明差运算满足交换律吗？"
+          ]
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第 2 节（45 分钟）· 组合与扩充运算全貌：并/交/除/外连接与两份名单交付",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E06_07",
+          "title": "并运算 ∪ 闭合复原与交运算 ∩ 等价式推导",
+          "startMin": 45,
+          "endMin": 55,
+          "durationMinutes": 10,
+          "teachingStep": "root_cause",
+          "owner": "教师精讲 + 学生板演验算",
+          "classroomAction": "用 DealCoops ∪ ZeroDealCoops = {COOP_A,COOP_B,COOP_C} 核验名单不重不漏；写出交运算 AllCoops ∩ DealCoops = {COOP_A,COOP_B} 并现场推导 R ∩ S = R − (R − S)，点明五种基本运算 {∪, −, ×, π, σ} 的完备性与组合运算的派生关系。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "既然交运算能用两次差运算表达，为什么关系代数把并、差、笛卡尔积、投影、选择合称五种基本运算？"
+          ]
+        },
+        {
+          "id": "SEG_E06_08",
+          "title": "除运算 ÷ 专项推演：筛选全覆盖两大品类的合作社",
+          "startMin": 55,
+          "endMin": 65,
+          "durationMinutes": 10,
+          "teachingStep": "operation",
+          "owner": "教师引导象集法 + 学生分组验算",
+          "classroomAction": "切入助农专场品类筛选问题：从在售商品投影得 SupplyCat(CoopID, Category)(5行)，与 ReqCategory={柑橘, 鲜果}(2行) 做除运算 SupplyCat ÷ ReqCategory；逐社写出象集得出 {COOP_A, COOP_B}，并用基本运算等价式核验 COOP_C 缺“鲜果”。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "题目里出现“全部/所有主推品类”时，为什么单靠一次选择 σ 写不出来，而要用到除运算 ÷？"
+          ],
+          "fallbackNote": "进度落后时可只保留象集法手算 5 分钟，基本运算展开式留作课后延伸阅读。"
+        },
+        {
+          "id": "SEG_E06_09",
+          "title": "扩充运算外连接 ⟕/⟖/⟗ 与价值线复盘",
+          "startMin": 65,
+          "endMin": 74,
+          "durationMinutes": 9,
+          "teachingStep": "business_explanation",
+          "owner": "教师 + 全班对比讨论",
+          "classroomAction": "展示 Cooperative ⋈ CoopSalesSummary(2行丢 COOP_C) 与左外连接 Cooperative ⟕ CoopSalesSummary(3行，COOP_C 右侧补 NULL) 的并排对比，简要辨析右外连接 ⟖ 与全外连接 ⟗；呼应课程思政追问“起点集合决定了谁不会被遗忘”。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "自然连接和左外连接都能跑出结果，如果县里要找最需要帮扶的零成交社，选错连接方式会让谁被跳过？"
+          ]
+        },
+        {
+          "id": "SEG_E06_10",
+          "title": "成果回传与下集伏笔：两份核准名单 + 苏瑾课尾追问",
+          "startMin": 74,
+          "endMin": 82,
+          "durationMinutes": 8,
+          "teachingStep": "handover_summary",
+          "owner": "学生独立填写 + 教师验收展示 + 剧情收束",
+          "classroomAction": "学生独立完成《两份核准名单与缺失步骤汇报单》并拟定回复老周的星火邮件（含缺失节点说明与值班手册规则补录）；播放课尾剧情：苏瑾反问“没成交，跟从来没人下过单，是一回事吗？”，明确本课暂不臆断山南社是否曾有取消单，自然引出 E07。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "我们今天证明了 COOP_C 不在已支付样本表里，但能打包票说“从来没人给山南社下过单”吗？"
+          ]
+        },
+        {
+          "id": "SEG_E06_11",
+          "title": "机动缓冲、同桌互核与课堂收尾",
+          "startMin": 82,
+          "endMin": 90,
+          "durationMinutes": 8,
+          "teachingStep": "buffer",
+          "owner": "教师巡堂 + 同桌互查",
+          "classroomAction": "同桌交换纸面推演单核对每步编号集合与除运算象集；教师集中解答高频误区（投影去重 vs 选择减行、差运算顺序）；记录本班已确认事件至值班手册并回收纸牌。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "检查同桌的推演单：每一步后面是否都标明了行数变化和被滤掉的具体编号？"
+          ]
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "当第 1 节结束时任务二差运算尚未完成，或全班在除运算推导耗时超过预期、总进度落后 10 分钟以上时启动精简方案。",
+    "cuttableSegments": [
+      "SEG_E06_08 中除运算的基本运算展开式 π_X(R)−π_X((π_X(R)×S)−R) 推导（保留象集直观法，节省 5 分钟）",
+      "SEG_E06_09 中右外连接 ⟖ 与全外连接 ⟗ 的多例展开（聚焦左外连接 ⟕ 对比自然连接，节省 3 分钟）",
+      "SEG_E06_11 缓冲环节压缩至 2 分钟（节省 6 分钟）"
+    ],
+    "minimumCorePath": "必须完整保留：任务一（σ+⋈+π 及笛卡尔积 15 行反例）→ 任务二（定位 Product⋈OrderPaid 丢弃 COOP_C + 差运算 AllCoops−DealCoops 找回 + 反写空集反例）→ 左外连接保留 NULL 对照 → 苏瑾课尾追问衔接 E07。",
+    "timeSavedMinutes": 14
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "联网大模型临场角色点评",
+      "阿里云百炼云端临场语音合成"
+    ],
+    "localSubstitutes": [
+      "纸面关系集合卡片（Cooperative/Product/OrderPaid/ReqCategory 四叠实体卡片）",
+      "本地离线课程预览器（preview/serve.mjs）内置关系代数分步推演器",
+      "本课预写静态对白字幕与三级离线提示卡（dialogue.json）",
+      "本地离线 Node.js 沙盒验算脚本（lab/relational-algebra-engine.mjs）"
+    ],
+    "continuitySteps": "断网时自动切换为纯字幕与预写提示，教师使用本地预览器或黑板磁贴+纸面关系卡片完成全部七步推演，不依赖任何外部网络、云端模型或真实 SQL Server 即可完整讲完 90 分钟。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E06_03",
+      "allowedActions": ["pause_F8", "quiet_F7", "ask_class"],
+      "promptForClass": "请全班举手表决：只从 OrderPaid 订单表出发，能不能找全尚未成交的签约合作社？请给出一条具体理由。"
+    },
+    {
+      "segmentId": "SEG_E06_04",
+      "allowedActions": ["pause_F8", "step_back", "reset_lab", "trigger_ai"],
+      "promptForClass": "看这 15 行笛卡尔积结果：哪一条记录明显违背业务事实？要加上什么条件才能把它变成真正的连接？"
+    },
+    {
+      "segmentId": "SEG_E06_05",
+      "allowedActions": ["pause_F8", "ask_class", "trigger_ai", "step_back"],
+      "promptForClass": "停在这一步！COOP_C 的山南生态蜜柚 P4 明明在售，为什么在 Product ⋈ OrderPaid 之后彻底消失了？"
+    },
+    {
+      "segmentId": "SEG_E06_08",
+      "allowedActions": ["pause_F8", "ask_class", "skip_to_next"],
+      "promptForClass": "对照三家合作社的在售品类象集：哪两家同时覆盖了柑橘和鲜果？山南合作社缺了哪一类？"
+    },
+    {
+      "segmentId": "SEG_E06_10",
+      "allowedActions": ["pause_F8", "quiet_F7", "ask_class", "trigger_ai"],
+      "promptForClass": "听完苏瑾的追问：今天我们拿到的证据能证明“山南社没在已支付表里”，但能直接写“从来没人下过单”吗？"
+    }
+  ]
+}

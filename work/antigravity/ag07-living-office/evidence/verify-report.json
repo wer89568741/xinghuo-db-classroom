@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-12-15T08:24:58.570Z",
+  "checks": [
+    {
+      "name": "experience_1920x1080",
+      "pass": true,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "experience_1366x768",
+      "pass": true,
+      "canvas": {
+        "x": 0.328125,
+        "y": 0,
+        "width": 1365.328125,
+        "height": 767.984375
+      }
+    },
+    {
+      "name": "experience_1024x768",
+      "pass": true,
+      "canvas": {
+        "x": 0,
+        "y": 96,
+        "width": 1024,
+        "height": 576
+      }
+    }
+  ],
+  "errors": [],
+  "summary": "ALL CHECKS PASSED"
+}

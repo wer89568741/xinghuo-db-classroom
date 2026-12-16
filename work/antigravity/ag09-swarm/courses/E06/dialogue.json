@@ -1,0 +1,229 @@
+{
+  "episodeId": "E06",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E06_01",
+      "actId": "ACT_E06_01",
+      "speaker": "zhou",
+      "emotion": "urgent",
+      "text": "救急救急！县助农办下午要挨个回访还没开张的签约合作社，顺带还要一份黔阳县的在售商品单。我从运营后台导了半天，怎么只导出桥头和青溪两家？咱们不是签了三家吗？",
+      "spokenText": "救急救急！县助农办下午要挨个回访还没开张的签约合作社，顺带还要一份黔阳县的在售商品单。我从运营后台导了半天，怎么只导出桥头和青溪两家？咱们不是签了三家吗？",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E06_02",
+      "actId": "ACT_E06_01",
+      "speaker": "chen",
+      "emotion": "curious",
+      "text": "三家都在通讯录里写着呢——第三家是通道县的山南合作社，负责人赵明辉，COOP_C。我刚才瞄了一眼商品表，他们家那款山南生态蜜柚 P4 明明还是“在售”状态啊。",
+      "spokenText": "三家都在通讯录里写着呢，第三家是通道县的山南合作社，负责人赵明辉，编号 C 社。我刚才瞄了一眼商品表，他们家那款山南生态蜜柚 P4 明明还是在售状态啊。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "我刚把通讯录拉出来核了一遍：第三家是通道县的山南合作社，负责人赵明辉，COOP_C。商品表里他们的山南生态蜜柚 P4 明明也在售，老周你表里怎么少了一行？",
+        "tang": "陈一航把通讯录往我桌边一推：“第三家山南合作社 COOP_C 明明签了约，P4 生态蜜柚也在售，怎么运营表里连影子都没有？”"
+      }
+    },
+    {
+      "id": "DLG_E06_03",
+      "actId": "ACT_E06_02",
+      "speaker": "tang",
+      "emotion": "thoughtful",
+      "text": "老周这张运营表，是从已支付订单表 OrderPaid 开始拉的吧？要是某家合作社一单还没成交，顺着订单表往下查，它打一开始就不在表里呀。",
+      "spokenText": "老周这张运营表，是从已支付订单表开始拉的吧？要是某家合作社一单还没成交，顺着订单表往下查，它打一开始就不在表里呀。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "隔壁唐悦敲了敲我屏幕上的 OrderPaid 表头：“你再看看你准备从哪张表起手。订单表里根本没有它的单号，顺着连过去能凭空变出来吗？”",
+        "tang": "我指着老周发来的已支付订单表提醒他：“别急着从订单表往下连。没卖过货的合作社，在这张表里压根没出现过，怎么筛都不会冒出来的。”"
+      }
+    },
+    {
+      "id": "DLG_E06_04",
+      "actId": "ACT_E06_03",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "先别急着猜，把三张小表摊到桌面上一步步走一遍。记得每走一步，把剩下几行、少了谁记在旁边——别忘了试试不写连接条件直接硬拼，看看画面有多热闹。",
+      "spokenText": "先别急着猜，把三张小表摊到桌面上一步步走一遍。记得每走一步，把剩下几行、少了谁记在旁边，别忘了试试不写连接条件直接硬拼，看看画面有多热闹。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E06_05",
+      "actId": "ACT_E06_04",
+      "speaker": "chen",
+      "emotion": "surprised",
+      "text": "破案了！不是最后去重把山南社弄丢的——在商品表和已支付订单表做自然连接那一秒，P4 找不到任何匹配的订单号，直接掉出去了！",
+      "spokenText": "破案了！不是最后去重把山南社弄丢的，在商品表和已支付订单表做自然连接那一秒，P4 找不到任何匹配的订单号，直接掉出去了！",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E06_06",
+      "actId": "ACT_E06_04",
+      "speaker": "lu",
+      "emotion": "amused",
+      "text": "嗯，找到掉队的路口就行。刚才还有人问两份名单相减是不是谁在前都行——来，把有成交的两家放减号左边减三家试试，看看还剩啥。",
+      "spokenText": "嗯，找到掉队的路口就行。刚才还有人问两份名单相减是不是谁在前都行，来，把有成交的两家放减号左边减三家试试，看看还剩啥。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E06_07",
+      "actId": "ACT_E06_05",
+      "speaker": "tang",
+      "emotion": "confident",
+      "text": "用签约社全集减去有成交集合，剩下的就是 COOP_C；再用并运算加回去，三家严丝合缝。要是换成左外连接，山南社也能稳稳留在表里，右边干干净净标着空值 NULL。",
+      "spokenText": "用签约社全集减去有成交集合，剩下的就是 C 社；再用并运算加回去，三家严丝合缝。要是换成左外连接，山南社也能稳稳留在表里，右边干干净净标着空值。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E06_08",
+      "actId": "ACT_E06_06",
+      "speaker": "zhou",
+      "emotion": "relieved",
+      "text": "太好了！黔阳县在售两款清清楚楚，山南合作社赵明辉的联络项也找回来了。我这就拿这两份名单给县助农办回电话，说山南社还没开张，赶紧安排人去帮一把！",
+      "spokenText": "太好了！黔阳县在售两款清清楚楚，山南合作社赵明辉的联络项也找回来了。我这就拿这两份名单给县助农办回电话，说山南社还没开张，赶紧安排人去帮一把！",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E06_09",
+      "actId": "ACT_E06_06",
+      "speaker": "xu",
+      "emotion": "calm",
+      "text": "回电话之前，先把两份名单怎么算出来的、从哪个集合起步写进回信。县里看的不只是最后那个名字，还得知道我们没把别家也漏掉。",
+      "spokenText": "回电话之前，先把两份名单怎么算出来的、从哪个集合起步写进回信。县里看的不只是最后那个名字，还得知道我们没把别家也漏掉。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E06_10",
+      "actId": "ACT_E06_06",
+      "speaker": "su",
+      "emotion": "sharp",
+      "text": "慢着，老周先别把话说太满。你们今天只证明了山南社不在“已支付成交表”里。可我问一句——“没成交”，跟“从来没人下过单”，是一回事吗？",
+      "spokenText": "慢着，老周先别把话说太满。你们今天只证明了山南社不在已支付成交表里。可我问一句，没成交，跟从来没人下过单，是一回事吗？",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E06_LU_JOIN_TRACE",
+      "label": "请陆工点评：COOP_C 到底在哪一步消失",
+      "targetRole": "lu",
+      "promptTemplate": "结合当前关系代数推演步骤的输入输出行数，只观察不直接报出答案，追问学生 P4 是在选择、自然连接还是投影哪一步找不到匹配行的。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "interactions.primaryWidget.config.steps[STEP_06_NAT_JOIN_ORDERS]",
+      "offlineFallbackText": "陆工拧开保温杯喝了一口：“先别往后翻。对照一下商品表和已支付订单表，P4 这个商品编号在订单表里出现过几次？自然连接遇到配不上对的行会怎么处理？”"
+    },
+    {
+      "triggerId": "TRG_E06_LU_CARTESIAN_WARN",
+      "label": "请陆工点评：为什么笛卡尔积变成 15 行",
+      "targetRole": "lu",
+      "promptTemplate": "基于 Cooperative(3行) 与在售 Product(5行) 做笛卡尔积得到 15 行的观察结果，引导学生自己圈出一行违背归属事实的错配记录并指出缺少的连接条件。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "interactions.primaryWidget.counterexamples[CE_E06_CARTESIAN]",
+      "offlineFallbackText": "陆工指着第 4 行笑了一声：“你看这一行写着桥头合作社卖山南生态蜜柚。三行乘五行刚好十五行——咱们少给它定哪条对齐规矩了？”"
+    },
+    {
+      "triggerId": "TRG_E06_SU_BOUNDARY_CHECK",
+      "label": "请苏瑾追问：差运算反写与外连接边界",
+      "targetRole": "su",
+      "promptTemplate": "针对学生给出的差运算或外连接结论，提出一个边界反例追问（例如差运算顺序互换、或者已支付表缺席是否等于从未下单），绝不剧透 E17 的真实月报情况。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "interactions.primaryWidget.counterexamples[CE_E06_REVERSE_DIFF]",
+      "offlineFallbackText": "苏瑾摘下一边耳机：“差运算写反了直接变空集，那谁来证明不是真的一家都没漏？还有，今天只查了已支付表，没成交就一定没人下过单吗？”"
+    },
+    {
+      "triggerId": "TRG_E06_XU_DELIVERY_REVIEW",
+      "label": "请许岚验收：回复老周的两份名单是否合格",
+      "targetRole": "xu",
+      "promptTemplate": "站在研发主管视角审核学生回复老周的两份名单，追问起点集合、消失节点归因以及未核实边界是否交代清楚，不替教师打分。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "mail.replyTemplate.acceptanceChecks",
+      "offlineFallbackText": "许岚把笔停在回信草稿的“零成交”三个字下面：“名单是对上了。给县里看之前，能不能补一句——这个结果只覆盖了已支付样本表，未支付或取消单留待下一轮核查？”"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "三家签约合作社通讯录（COOP_A/COOP_B/COOP_C）及各自县区",
+        "Product(6行含已下架P5) 与 OrderPaid(4行) 试运营初期样本数据",
+        "关系代数十类运算（K026–K035）及悬浮元组、并相容性、象集判别原理"
+      ],
+      "doesNotKnowYet": [
+        "E07 两位新人押咖啡的具体测试反例记录",
+        "E17 十月真实月报中 C 社仅有 60 元取消单、A 100 元 / B 200 元 / C 0 元的正式统计事实",
+        "E23 直播夜 C 社首单与最后一箱并发事故"
+      ],
+      "allowedFocus": "按现象→关键词→局部提示三阶梯引导学生自己追踪每步行数变化与悬浮元组去向，绝不直接报出完整关系代数表达式标准答案。",
+      "forbiddenActions": [
+        "禁止直接替学生写出完整终极表达式答案",
+        "禁止替教师给学生打分或代替点击下一步",
+        "禁止提前剧透 E07 咖啡赌约或 E17 真实月报数据"
+      ],
+      "hintLadder": [
+        "一级（现象追问）：先数一数这一步进去几行、出来几行？是哪个编号悄悄不见了？",
+        "二级（关键词提示）：想找“在全集里有、在成交集合里没有”的对象，回忆一下哪种基本集合运算专门求“属于左表但不属于右表”？",
+        "三级（局部结构提示）：先把两张表各自投影到同一列 CoopID 满足并相容性，再把签约社全集放在减号左侧。"
+      ]
+    },
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "本课样本中 OrderPaid 只包含已支付订单的业务口径边界",
+        "差运算不可交换、笛卡尔积错配、并相容性校验等测试反例"
+      ],
+      "doesNotKnowYet": [
+        "E17 十月真实月报里 COOP_C 是否真的存在取消单（在 E06 仅作为方法论反问提出）",
+        "E09 仓库批量导入负库存与 C999 客户事件"
+      ],
+      "allowedFocus": "挑刺与反例核查：专门盯住学生忽略的边界（反写差运算、误用笛卡尔积、混淆没成交与没下单），所有未执行用例必须标明“待测”。",
+      "forbiddenActions": [
+        "禁止声称尚未推演的表达式已经验证通过",
+        "禁止在 E06 提前透露 E17 山南社十月仅有取消单的剧情结果",
+        "禁止替学生修改推演步骤或直接给出满分结论"
+      ],
+      "hintLadder": [
+        "一级（现象追问）：如果你把减号两边对调一下，结果变成空集，这说明什么？",
+        "二级（关键词提示）：检查一下参与集合运算的两张表，列数和列含义是不是“并相容”的？",
+        "三级（局部结构提示）：先用 π_{CoopID} 把左右两边都缩成单列合作社编号，再核对“已支付表里没有”与“全量订单表里没有”是不是同一回事。"
+      ]
+    },
+    {
+      "roleId": "xu",
+      "knowsInThisEpisode": [
+        "县助农办回访零成交合作社的业务背景与时间节点",
+        "团队需要在交付前写清统计起点、缺失步骤归因与未核实边界"
+      ],
+      "doesNotKnowYet": [
+        "后续 E09 上线评审、E17 月报分母争议与 E23 直播事故"
+      ],
+      "allowedFocus": "从业务交付与责任边界把关，追问两份名单的起点集合、谁会受遗漏影响、以及回信里是否区分了已证实与待确认事项。",
+      "forbiddenActions": [
+        "禁止代替教师宣布个人作业验收通过或打分",
+        "禁止绕过数据证据直接替老周口头拍板"
+      ],
+      "hintLadder": [
+        "一级（现象追问）：老周如果直接拿着两家人的运营表给县里回电话，哪家合作社会失去这次回访机会？",
+        "二级（关键词提示）：在回信里把“黔阳县在售清单”和“零成交回访名单”分成两份写清，并标注各自的数据起点。",
+        "三级（局部结构提示）：附上 COOP_C 消失的具体步骤说明，并在末尾单列一条“仅核查已支付样本，未下单与取消单区别留待下轮核验”。"
+      ]
+    }
+  ]
+}

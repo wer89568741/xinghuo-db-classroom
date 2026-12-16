@@ -1,0 +1,243 @@
+{
+  "episodeId": "E02",
+  "storyTitle": "到底听谁的 Excel",
+  "storylines": [
+    "career",
+    "growth",
+    "bond"
+  ],
+  "pacingArchetype": "日常剧情 · 冲突溯源与不强迫犯错双轨推演",
+  "opening": {
+    "page1": {
+      "title": "到底听谁的 Excel",
+      "episodeBadge": "第 02 次课 · E02 · 工单 T01 · 教室 90 分钟",
+      "sceneSummary": "入职第二天上午 09:22，星火数科研发一组办公室刚飘起咖啡香，产品经理老周一口气发来三份都叫“最终版”的桥头合作社进销存表格。有人改了地址，有人改了数量，新旧文件各对一半，群里谁也不敢点覆盖。",
+      "hookQuestion": "09:15 改地址、09:18 改数量，两个人都点了保存——三份“最终版”，今天到底留哪份？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": [
+        "zhou",
+        "tang",
+        "chen"
+      ],
+      "animationBeats": [
+        "00:00-00:04 极简白色微缩办公室清晨静止机位，主角显示器橙叶壁纸微亮，浮现 09:22 时间标。",
+        "00:04-00:10 右下角老周头像连续弹出三枚带时间戳的 Excel 附件卡片（09:10 / 09:15 / 09:18）错位叠压。",
+        "00:10-00:16 定格剧集标题《到底听谁的 Excel》，提供“进入学习目标”与“跳课 1 分钟前情速览”双按钮。"
+      ]
+    },
+    "page2": {
+      "title": "今天下班前，我们要交出什么证据？",
+      "coreBusinessProblem": "桥头合作社订单从纸单升级为微信群传 Excel 后，反而因多人基于同一旧底表并行修改导致地址丢失、电话打架、单价误改与草稿整行消失，急需查清差异并论证为何必须转向数据库管理系统（DBMS）。",
+      "objectiveBullets": [
+        "用同一份进销存台账，分清数据、数据库、DBMS、数据库系统（及组成）与 DBA/使用者（K003–K008）。",
+        "还原 09:10 / 09:15 / 09:18 三次保存过程，精准圈出被覆盖丢失、冗余不一致、越权修改与误删的单元格。",
+        "制定运营、仓库、DBA、主管与实习生岗位权限边界，给许岚回信附版本差异、权限清单与 4 项待业务确认值（K009）。"
+      ],
+      "keyKPoints": [
+        "K003",
+        "K004",
+        "K005",
+        "K006",
+        "K007",
+        "K008",
+        "K009"
+      ],
+      "previewArtifacts": [
+        "三份“最终版”单元格差异核查表",
+        "湘农鲜达岗位数据权限边界清单",
+        "给研发主管许岚的验收回信与值班手册第 1 页补写稿"
+      ],
+      "readyCta": "坐下工作 · 打开星火邮箱"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E02_01",
+      "title": "一封带着三份“最终版”的急件",
+      "sceneType": "office_chibi",
+      "location": "星火数科研发一组办公室 → 主角工位电脑",
+      "sevenStepStage": "business_problem",
+      "summary": "老周把 09:10、09:15、09:18 三份同源 Excel 一并打包发进星火邮箱，催问研发一组该听哪一份。陈一航与唐悦围绕“是不是该以最新保存时间为准”产生初步讨论，教师顺势接管电脑。",
+      "cast": [
+        "zhou",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E02_01_01",
+          "visual": "办公室右下入口出现老周来访提示气泡，邮箱角标亮起未读红点。",
+          "action": "老周发来急件，同时附上三份文件名都带“最终版”的进销存表，称合作社和仓库各说各的。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E02_01_02",
+          "visual": "约 1 秒推镜进入主角电脑虚拟桌面，星火邮箱展开三份附件列表。",
+          "action": "陈一航瞄了一眼时间戳 09:18，顺口问是不是直接按最新保存的发给仓库；唐悦按下鼠标提醒先别急着覆盖。",
+          "teacherStopHere": true,
+          "classQuestion": "09:15 改地址、09:18 改数量，两个人都点了保存——现在直接按最新的 09:18 发车，行不行？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E02_PROACTIVE_CATCH",
+          "label": "学生提前识破并发覆盖（不强迫犯错分支）",
+          "condition": "全班在预测阶段即指出 v2 与 v3 均基于 09:10 旧底表分叉修改，任选一份都会丢掉另一半改动。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "绝不强迫学生选错闯祸。唐悦与陈一航立刻认可全班判断，把任务焦点无缝切换为“精准审计取证”：逐格核出具体丢失的地址、隐藏的电话冲突、越权单价与整行消失的林老师草稿。",
+          "reconvergeTo": "ACT_E02_02"
+        },
+        {
+          "branchId": "BR_E02_INTUITIVE_PICK",
+          "label": "部分学生倾向采用 v3（最新时间）或 v2（最新地址）",
+          "condition": "课堂投票出现支持直接采用 v3 或 v2 的意见分歧。",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "教师不立即判错，保留各方预测观点作为待验证假设，直接打开三版时间轴回放，用真实单元格对比结果让学生亲眼看见直接覆盖的后果。",
+          "reconvergeTo": "ACT_E02_02"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E02_02",
+      "title": "时间轴回放：09:18 究竟盖掉了什么？",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 · 台账版本对比互动器",
+      "sevenStepStage": "operation",
+      "summary": "全班步进回放 09:10 → 09:15 → 09:18 三次保存，亲手圈出 G2 地址覆盖、E2/I2 数量分歧、C2/C3 电话冲突、H2 单价越权改为 50 元及 A3:I3 整行误删五处铁证，并复核账面从 394 元骤降至 150 元。",
+      "cast": [
+        "chen",
+        "tang",
+        "warehouse"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E02_02_01",
+          "visual": "excel_version_diff 组件展开三版并排表格，时间轴滑块依次点亮 09:10、09:15、09:18。",
+          "action": "学生逐步回放，发现 v2 与 v3 都以 v1（09:10）为起点，09:18 的保存静默覆盖了 09:15 的新地址“梅溪湖路66号”。",
+          "teacherStopHere": true,
+          "classQuestion": "再往下看第 2 行和单价列——除了地址被盖回旧址，仓库 09:18 那次保存还顺手惹出了哪两件麻烦？"
+        },
+        {
+          "beatId": "BEAT_E02_02_02",
+          "visual": "差异汇总卡片亮起红框，标出 H2（58→50）、A3:I3（林老师 2 箱消失）及 v2 的 C2/C3 电话打架。",
+          "action": "离线算术复核显示账面合计从 394 元跌到 150 元，师生共同列出 4 项不能替业务方拍板的待确认项。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E02_03",
+      "title": "改个文件名叫“绝不改版”行不行？",
+      "sceneType": "split_comparison",
+      "location": "主角电脑 · 反例对照面板",
+      "sevenStepStage": "counterexample",
+      "summary": "老周在 IM 里提议“以后大家统一把文件名规范好，叫 v4_定稿_绝不改.xlsx 行不行？”全班借四连反例拆穿人工约定和单份覆盖的局限，凝练出并发覆盖、重复冗余、权限失控三大病根。",
+      "cast": [
+        "zhou",
+        "tang",
+        "chen"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E02_03_01",
+          "visual": "右侧弹出老周 IM 提议气泡，左侧分屏呈现四张反例对比卡。",
+          "action": "学生用本课刚刚核出的并发覆盖与越权改价证据，反驳“只靠改文件名或手工合并就能治本”的直觉。",
+          "teacherStopHere": true,
+          "classQuestion": "文件命名再规范，能拦住仓库打开文件把 H2 单价改成 50 元，或者把第 3 行误删吗？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E02_04",
+      "title": "陆工把台账拆成六个概念与五道闸门",
+      "sceneType": "comic_portrait",
+      "location": "研发一组工位 · 陆工带教对话",
+      "sevenStepStage": "root_cause",
+      "summary": "陆工拧开保温杯盖，不念教科书定义，直接指着屏幕上这份桥头合作社台账，带全班认清数据、数据库、DBMS、数据库系统与 DBA，并通过 4 道岗位权限判断题把三大病根连到 DBMS 五大核心能力。",
+      "cast": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E02_04_01",
+          "visual": "桌面轻度压暗，右侧滑入陆工立绘，左侧保留三版台账缩略图作为指认锚点。",
+          "action": "陆工逐一将单元格符号、集中共享数据集合、SQL Server 软件、整套运行体系和自己的 DBA 职责对应到 K003–K008。",
+          "teacherStopHere": true,
+          "classQuestion": "如果把仓库、运营、DBA 和实习生放进同一套数据库系统，每类人各自应该有哪些权限、严禁碰什么？"
+        },
+        {
+          "beatId": "BEAT_E02_04_02",
+          "visual": "切回虚拟桌面权限判断面板，逐题核对 4 道岗位权限题并连线 K009 五大能力。",
+          "action": "全班完成岗位权限最小边界划定，明确由 DBMS 提供并发控制、低冗余共享、完整性、安全性与故障恢复。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E02_05",
+      "title": "给许岚的验收回信与值班手册第一页",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 · 星火邮箱与值班手册",
+      "sevenStepStage": "business_explanation",
+      "summary": "全班在星火邮箱起草并发送包含版本差异、岗位权限清单与 4 项待业务确认值的回复。许岚笑着合上蓝文件夹前，抛出一句关于“50 家合作社同时改表”与“受影响的人”的追问，随后本课规程正式写入研发一组值班手册。",
+      "cast": [
+        "xu",
+        "chen",
+        "tang",
+        "lu"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E02_05_01",
+          "visual": "星火邮箱回复窗口列出三项验收检查勾选条，提交后弹出许岚立绘追问气泡。",
+          "action": "全班提交带证据的回复邮件，用业务视角解释如果不拦截 v3，陈老师、林老师与桥头合作社将分别遭受什么损失。",
+          "teacherStopHere": true,
+          "classQuestion": "如果今天只做人工合并应付过去，等三个月后直播 50 家合作社同时接单发货，还会出什么事？"
+        },
+        {
+          "beatId": "BEAT_E02_05_02",
+          "visual": "值班手册文档窗口翻过原本空白的“打我电话”页，新增“冲突排查四步法与岗位权限基线”。",
+          "action": "全班将排查规范沉淀进值班手册，完成成长线第一次实质性接棒。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E02_06",
+      "title": "尾声钩子：同一天有两位陈老师",
+      "sceneType": "phone_call",
+      "location": "主角电脑 · 星火 IM 与双纸单特写",
+      "sevenStepStage": "business_explanation",
+      "summary": "下班前，老周打完回访电话发来一条颠覆性消息：桥头合作社证实 9 月 8 日同一天竟然有两位都叫“陈老师”的顾客买了冰糖橙！唐悦把两张纸并排放下，引出下节课 E03 的实体与唯一标识悬念。",
+      "cast": [
+        "zhou",
+        "tang",
+        "chen"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E02_06_01",
+          "visual": "星火 IM 弹出老周回电确认气泡，随后画面切至两张同名“陈老师”单据并排特写，唐悦立绘出镜。",
+          "action": "老周确认 9 月 8 日有两位陈老师下单；唐悦轻点两张单据问出下课核心悬念：“现在还敢用名字对账吗？”",
+          "teacherStopHere": true,
+          "classQuestion": "哪怕换上了数据库，如果表里只记‘陈老师’不记编号，明天还会不会对错账？"
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "选陈一航为主角时，第一人称工位为 A 桌；看到 09:18 时间戳时容易先产生“按最新文件走快一点”的直觉，隔壁 B 桌的唐悦负责及时按住鼠标提醒先比对差异，并在尾声并排放下两张陈老师纸单。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "选唐悦为主角时，第一人称工位为 B 桌；隔壁 A 桌的陈一航主动提议是不是按 09:18 最新版发给仓库，由主角牵头拉出三份台账逐格核对并在尾声发出“还敢用名字对账吗”的追问。两位角色的性格与冲动/严谨归属始终保持不变。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

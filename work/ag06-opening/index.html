@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>陆工休假的一天 · 第 24 课 · 星火数科</title>
+<link rel="icon" href="./assets/spark.svg">
+<link rel="stylesheet" href="./screen.css">
+</head>
+<body>
+<main id="stage" aria-label="星火数科第 24 课动画">
+  <canvas id="film" width="1920" height="1080" aria-label="课题与学习目标" aria-describedby="transcript"></canvas>
+  <section id="transcript" class="sr" aria-live="polite"></section>
+  <div id="loading"><img src="./assets/spark.svg" alt="">星火数科</div>
+  <nav id="controls" aria-label="教师控制">
+    <button data-cmd="prev" aria-label="上一页" title="上一页 · ←"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <output id="counter">1 / 2</output>
+    <button data-cmd="next" title="下一页 · 空格 / →"><span>查看今日任务</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button data-cmd="skip" title="跳过本页动画 · S / End"><svg viewBox="0 0 24 24"><path d="M5 5l11 7L5 19zM19 5v14"/></svg>跳过</button>
+    <button data-cmd="replay" title="重播本页 · R / Home"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>重播</button>
+    <button data-cmd="quiet" title="安静 · F7" aria-pressed="false">安静 <kbd>F7</kbd></button>
+    <button data-cmd="pause" title="暂停 / 继续 · F8" aria-pressed="false"><span>暂停</span> <kbd>F8</kbd></button>
+    <button data-cmd="full" aria-label="全屏" title="全屏 · F"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+  </nav>
+  <button id="toggle" aria-label="显示或隐藏教师控制栏" title="教师控制 · 点击画面"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+  <button id="state" hidden></button>
+</main>
+<script src="./eye.js"></script>
+<script src="./actors.js"></script>
+<script src="./shots.js"></script>
+<script src="./cover.js"></script><script src="./folder.js"></script>
+<script src="./player.js"></script>
+</body>
+</html>
+

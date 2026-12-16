@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "owner": "d-art-anim",
+  "engine": {
+    "provider": "aliyun_bailian",
+    "providerName": "阿里云百炼云端 TTS",
+    "region": "cn-beijing",
+    "model": "qwen-audio-3.1-tts-flash",
+    "runtimeLocalTtsAllowed": false,
+    "paidApiCalledInAg09": false,
+    "referenceConfig": "public/e24/voices.js",
+    "referenceIndex": "public/e24/voice-index.js",
+    "pregenToolReference": "work/antigravity/ag06/pregen-voice.mjs"
+  },
+  "teacherModes": [
+    { "id": "subtitle_only", "label": "仅字幕", "allowCachedWav": false, "allowLiveTts": false },
+    { "id": "cached_only", "label": "只播已有音频（离线默认）", "allowCachedWav": true, "allowLiveTts": false },
+    { "id": "cached_and_live_tts", "label": "已有音频与临场配音", "allowCachedWav": true, "allowLiveTts": true }
+  ],
+  "fallbackPolicy": {
+    "cacheMatchKeys": ["line", "voice", "model", "rate"],
+    "liveCommentTimeoutMs": 3000,
+    "ttsFirstChunkTimeoutMs": 2000,
+    "onOfflineOrTimeout": "fallback_to_pure_subtitle_without_local_tts",
+    "onTeacherInterrupt": "stop_player_clear_queue_abort_request_discard_stale"
+  },
+  "castVoices": {
+    "xu": { "name": "许岚", "short": "岚姐", "ttsPreset": "bailian_xu_calm_lead", "speaker": "许玉远", "voice": "xuyuyuan_v3.1", "backupSpeaker": "谢舒柔", "backupVoice": "xieshurou_v3.1", "rate": 0.97 },
+    "lu": { "name": "陆沉", "short": "陆工", "ttsPreset": "bailian_lu_steady_mentor", "speaker": "龙橙", "voice": "longcheng_v3.1", "backupSpeaker": "龙楠", "backupVoice": "longnan_v3.1", "rate": 0.95 },
+    "su": { "name": "苏瑾", "short": "苏师姐", "ttsPreset": "bailian_su_sharp_qa", "speaker": "叶知晴", "voice": "yezhiqing_v3.1", "backupSpeaker": "白清岚", "backupVoice": "baiqinglan_v3.1", "rate": 1.04 },
+    "tang": { "name": "唐悦", "short": "唐悦", "ttsPreset": "bailian_tang_youth_female", "speaker": "徐小俏", "voice": "xuxiaoqiao_v3.1", "backupSpeaker": "夏小晨", "backupVoice": "xiaxiaochen_v3.1", "rate": 1.03 },
+    "chen": { "name": "陈一航", "short": "陈一航", "ttsPreset": "bailian_chen_youth_male", "speaker": "安明远", "voice": "anmingyuan_v3.1", "backupSpeaker": "龙邵", "backupVoice": "longshao_v3.1", "rate": 1.02 },
+    "zhou": { "name": "周明", "short": "老周", "ttsPreset": "bailian_zhou_product_pm", "speaker": "龙泽", "voice": "longze_v3.1", "backupSpeaker": "龙硕", "backupVoice": "longshuo_v3.1", "rate": 1.05 },
+    "kefu": { "name": "林晓", "short": "客服小林", "ttsPreset": "bailian_kefu_service", "speaker": "于小云", "voice": "yuxiaoyun_v3.1", "backupSpeaker": "叶清禾", "backupVoice": "yeqinghe_v3.1", "rate": 1.02 }
+  },
+  "pronunciationRules": [
+    { "screenPattern": "CHECK (Stock >= 0)", "spokenForm": "检查库存是否大于等于零" },
+    { "screenPattern": "-5", "spokenForm": "负五" },
+    { "screenPattern": "C999", "spokenForm": "客户 C 九九九" },
+    { "screenPattern": "P1", "spokenForm": "商品 P 一" },
+    { "screenPattern": "COOP_C", "spokenForm": "C 社" },
+    { "screenPattern": "LEFT JOIN", "spokenForm": "左连接" },
+    { "screenPattern": "3 rows affected", "spokenForm": "影响了三行" },
+    { "screenPattern": "1 row affected", "spokenForm": "只影响了一行" },
+    { "screenPattern": "GO", "spokenForm": "批处理分隔符" },
+    { "screenPattern": "NORECOVERY", "spokenForm": "不恢复模式" }
+  ],
+  "summary": {
+    "totalCues": 80,
+    "cachedReadyCount": 23,
+    "plannedSubtitleFallbackCount": 57,
+    "coveredEpisodes": 24
+  },
+  "cues": [
+    { "cueId": "e01_chen_point", "episodeId": "E01", "speakerId": "chen", "priority": "P0", "sceneTrigger": "序章转角初遇", "screenText": "前台？顺着这边走。", "spokenScript": "前台？顺着这边走。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e01_tang_parking", "episodeId": "E01", "speakerId": "tang", "priority": "P0", "sceneTrigger": "序章转角初遇", "screenText": "我刚从那边过来。那是停车场。", "spokenScript": "我刚从那边过来。那是停车场。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e01_tang_door_secret", "episodeId": "E01", "speakerId": "tang", "priority": "P0", "sceneTrigger": "拉错玻璃门（选陈一航视角）", "screenText": "这事儿，咱俩谁也别写进周报啊。", "spokenScript": "这事儿，咱俩谁也别写进周报啊。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e01_chen_door_secret", "episodeId": "E01", "speakerId": "chen", "priority": "P0", "sceneTrigger": "拉错玻璃门（选唐悦视角）", "screenText": "这事儿，咱俩谁也别写进周报啊。", "spokenScript": "这事儿，咱俩谁也别写进周报啊。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e01_xu_handoff", "episodeId": "E01", "speakerId": "xu", "priority": "P0", "sceneTrigger": "研发一组入职交接", "screenText": "周五给合作社看第一版。下班前，你们俩来找我，带上三个还没弄明白的问题。", "spokenScript": "周五给合作社看第一版。下班前，你们俩来找我，带上三个还没弄明白的问题。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e01_lu_first_case", "episodeId": "E01", "speakerId": "lu", "priority": "P0", "sceneTrigger": "首张纸单悬念", "screenText": "合作社说还差两箱，仓库说发完了。先别发货，下一通电话，你们打算问什么？", "spokenScript": "合作社说还差两箱，仓库说发完了。先别发货，下一通电话，你们打算问什么？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e02_zhou_three_excel", "episodeId": "E02", "speakerId": "zhou", "priority": "P2", "sceneTrigger": "三份最终版附件到达", "screenText": "合作社刚改完地址，仓库又改了数量，三份最终版我都转给你们了，到底留哪份？", "spokenScript": "合作社刚改完地址，仓库又改了数量，三份最终版我都转给你们了，到底留哪份？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e02_tang_overwrite", "episodeId": "E02", "speakerId": "tang", "priority": "P2", "sceneTrigger": "发现后保存覆盖前保存", "screenText": "两个人都点了保存，结果先改的地址直接被盖掉了。现在还敢靠复制表格对账吗？", "spokenScript": "两个人都点了保存，结果先改的地址直接被盖掉了。现在还敢靠复制表格对账吗？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e03_chen_two_chens", "episodeId": "E03", "speakerId": "chen", "priority": "P1", "sceneTrigger": "回电证实两位陈老师", "screenText": "同一天有两位陈老师买冰糖橙？好险，我差点真把补发单发出去了。", "spokenScript": "同一天有两位陈老师买冰糖橙？好险，我差点真把补发单发出去了。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e03_tang_price_lock", "episodeId": "E03", "speakerId": "tang", "priority": "P1", "sceneTrigger": "讨论成交价归属", "screenText": "同一款橙子今天涨价，昨天订单上的成交价总不能也跟着一起变吧？", "spokenScript": "同一款橙子今天涨价，昨天订单上的成交价总不能也跟着一起变吧？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e04_tang_mixed_order", "episodeId": "E04", "speakerId": "tang", "priority": "P2", "sceneTrigger": "白板混合水果订单发问", "screenText": "你画的是组织架构图吗？一张订单里装了两种水果，数量应该写在哪儿？", "spokenScript": "你画的是组织架构图吗？一张订单里装了两种水果，数量应该写在哪儿？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e05_lu_storage_split", "episodeId": "E05", "speakerId": "lu", "priority": "P2", "sceneTrigger": "区分逻辑与物理设计", "screenText": "换个存储位置或者调个索引，不该改掉订单的业务含义。哪项要找合作社确认，先分清。", "spokenScript": "换个存储位置或者调个索引，不该改掉订单的业务含义。哪项要找合作社确认，先分清。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e06_zhou_missing_coop", "episodeId": "E06", "speakerId": "zhou", "priority": "P2", "sceneTrigger": "核准三社签约名单", "screenText": "签约清单明明有三家合作社，县里要回访还没成交的那家，怎么运营表里只有两家？", "spokenScript": "签约清单明明有三家合作社，县里要回访还没成交的那家，怎么运营表里只有两家？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e07_su_coffee_bet", "episodeId": "E07", "speakerId": "su", "priority": "P2", "sceneTrigger": "咖啡赌约抛出反例挑战", "screenText": "从没下过单，和没有有效成交，可不是一回事。先找一条能分出输赢的测试记录吧。", "spokenScript": "从没下过单，和没有有效成交，可不是一回事。先找一条能分出输赢的测试记录吧。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e08_lu_wrong_db", "episodeId": "E08", "speakerId": "lu", "priority": "P2", "sceneTrigger": "刷新三次找不到表", "screenText": "先别急着重跑。两位先把各自查询窗口的标题栏和当前库名大声读一遍。", "spokenScript": "先别急着重跑。两位先把各自查询窗口的标题栏和当前库名大声读一遍。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e09_su_bypass_import", "episodeId": "E09", "speakerId": "su", "priority": "P1", "sceneTrigger": "切换仓库批量导入入口", "screenText": "你们守着网页输入框，要是我从仓库批量导入送进来呢？", "spokenScript": "你们守着网页输入框，要是我从仓库批量导入送进来呢？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e09_su_neg_five", "episodeId": "E09", "speakerId": "su", "priority": "P1", "sceneTrigger": "后台显示 -5 箱", "screenText": "库存成了负五箱。所以现在是橙子欠我们五箱吗？", "spokenScript": "库存成了负五箱。所以现在是橙子欠我们五箱吗？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e09_lu_check_vs_fk", "episodeId": "E09", "speakerId": "lu", "priority": "P1", "sceneTrigger": "老周补录 C999 订单", "screenText": "先看清楚。客户 C999 这回是数值不合适，还是客户表里根本找不到这个人？", "spokenScript": "先看清楚。客户 C 九九九 这回是数值不合适，还是客户表里根本找不到这个人？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e09_xu_demo_vs_prod", "episodeId": "E09", "speakerId": "xu", "priority": "P1", "sceneTrigger": "区分可以演示与可以上线", "screenText": "数据库约束复测过了呀？那真实仓库文件导入也测过了吗？我把可以演示和可以上线分成两栏记。", "spokenScript": "数据库约束复测过了呀？那真实仓库文件导入也测过了吗？我把可以演示和可以上线分成两栏记。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e10_lu_swap_scripts", "episodeId": "E10", "speakerId": "lu", "priority": "P2", "sceneTrigger": "互换建表脚本验证", "screenText": "今天把你们俩的脚本换着跑，原作者先别开口，看看换一台空电脑卡在哪一步。", "spokenScript": "今天把你们俩的脚本换着跑，原作者先别开口，看看换一台空电脑卡在哪一步。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e11_zhou_two_minutes", "episodeId": "E11", "speakerId": "zhou", "priority": "P1", "sceneTrigger": "合作社来电换电话", "screenText": "桥头合作社换联系电话了，就改一个号码，两分钟够了吧？", "spokenScript": "桥头合作社换联系电话了，就改一个号码，两分钟够了吧？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e11_tang_eight_places", "episodeId": "E11", "speakerId": "tang", "priority": "P1", "sceneTrigger": "圈出宽表八处重复号码", "screenText": "老周，同一家合作社在旧宽表里留了三个不同号码，我一口气圈出了八处。", "spokenScript": "老周，同一家合作社在旧宽表里留了三个不同号码，我一口气圈出了八处。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e12_chen_accident", "episodeId": "E12", "speakerId": "chen", "priority": "P0", "sceneTrigger": "误改三款商品价格", "screenText": "等等……我就想调一款试卖价，怎么测试商城三款全变成一元了？", "spokenScript": "等等……我就想调一款试卖价，怎么测试商城三款全变成一元了？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e12_tang_one_yuan", "episodeId": "E12", "speakerId": "tang", "priority": "P0", "sceneTrigger": "截屏留证并拉椅抢修", "screenText": "恭喜，你给全店办了个一元购。图我截好了，先保留现场，看动了几行。", "spokenScript": "恭喜，你给全店办了个一元购。图我截好了，先保留现场，看动了几行。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e12_tang_check_first", "episodeId": "E12", "speakerId": "tang", "priority": "P0", "sceneTrigger": "先查后改提示", "screenText": "回独立副本复位，改价之前先查范围，再核对只影响了一行和其他两款原价。", "spokenScript": "回独立副本复位，改价之前先查范围，再核对只影响了一行和其他两款原价。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e12_xu_review_range", "episodeId": "E12", "speakerId": "xu", "priority": "P0", "sceneTrigger": "事故复盘验收", "screenText": "出了问题先留现场再核对范围，这点做得对。把改价检查项写进手册，下次别再漏筛选条件。", "spokenScript": "出了问题先留现场再核对范围，这点做得对。把改价检查项写进手册，下次别再漏筛选条件。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e13_chen_schedule_worry", "episodeId": "E13", "speakerId": "chen", "priority": "P2", "sceneTrigger": "重构争议", "screenText": "推倒重来拆成这么多张表，万一赶不上直播排期怎么办？", "spokenScript": "推倒重来拆成这么多张表，万一赶不上直播排期怎么办？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e13_tang_keep_3nf", "episodeId": "E13", "speakerId": "tang", "priority": "P2", "sceneTrigger": "坚持规范化拆表", "screenText": "不拆表，仓库每次改一个电话都要改八遍。拿同一笔订单比一比改动范围吧。", "spokenScript": "不拆表，仓库每次改一个电话都要改八遍。拿同一笔订单比一比改动范围吧。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e14_tang_lossless", "episodeId": "E14", "speakerId": "tang", "priority": "P1", "sceneTrigger": "检验历史成交价回连", "screenText": "拆散容易，拼回来呢？拿今天的商品现价回连，昨天买橙子的人能同意吗？", "spokenScript": "拆散容易，拼回来呢？拿今天的商品现价回连，昨天买橙子的人能同意吗？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e14_chen_cosign", "episodeId": "E14", "speakerId": "chen", "priority": "P1", "sceneTrigger": "七表回连验证通过首次联署", "screenText": "旧测试单全拼回来了，一箱没丢，历史成交价也对得上。这版七表，咱俩一起署名。", "spokenScript": "旧测试单全拼回来了，一箱没丢，历史成交价也对得上。这版七表，咱俩一起署名。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e15_xu_circle_all", "episodeId": "E15", "speakerId": "xu", "priority": "P2", "sceneTrigger": "圈出县里来信中的全部二字", "screenText": "运营要的是已成交合作社，县里写的是全部签约社。老周，这两个平均数能混着用呀？", "spokenScript": "运营要的是已成交合作社，县里写的是全部签约社。老周，这两个平均数能混着用呀？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e16_chen_stop_send", "episodeId": "E16", "speakerId": "chen", "priority": "P2", "sceneTrigger": "月报发送前拖入签约清单", "screenText": "先别急着点发送。我把三家签约合作社名单放你报表旁边了，数一数一共有几行？", "spokenScript": "先别急着点发送。我把三家签约合作社名单放你报表旁边了，数一数一共有几行？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e17_chen_third_coop", "episodeId": "E17", "speakerId": "chen", "priority": "P0", "sceneTrigger": "点出报表只有两家", "screenText": "社均一百五十元看着挺好看。不过，那家没开张的第三家合作社，今天请假了？", "spokenScript": "社均一百五十元看着挺好看。不过，那家没开张的第三家合作社，今天请假了？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e17_tang_left_join_trap", "episodeId": "E17", "speakerId": "tang", "priority": "P0", "sceneTrigger": "改左连接后仍只剩两行", "screenText": "不对啊，我都换成左连接了，怎么屏幕里还是只有两家？", "spokenScript": "不对啊，我都换成左连接了，怎么屏幕里还是只有两家？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e17_lu_trace_cancel", "episodeId": "E17", "speakerId": "lu", "priority": "P0", "sceneTrigger": "引导追踪取消单消失位置", "screenText": "沿着 C 社那张取消单往下看。加了右表状态筛选之后，它在哪一步被挡在门外了？", "spokenScript": "沿着 C 社那张取消单往下看。加了右表状态筛选之后，它在哪一步被挡在门外了？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e17_chen_coffee_echo", "episodeId": "E17", "speakerId": "chen", "priority": "P0", "sceneTrigger": "回扣第七课咖啡约定", "screenText": "第七课那张只有取消单的测试记录真派上用场了。你那杯咖啡，我好像欠到今天。", "spokenScript": "第七课那张只有取消单的测试记录真派上用场了。你那杯咖啡，我好像欠到今天。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e17_xu_two_averages", "episodeId": "E17", "speakerId": "xu", "priority": "P0", "sceneTrigger": "追问 150 元与 100 元口径", "screenText": "一百五十元和一百元都能算出来。哪一个能告诉县里，还有多少合作社一箱都没卖出去？", "spokenScript": "一百五十元和一百元都能算出来。哪一个能告诉县里，还有多少合作社一箱都没卖出去？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e17_zhou_call_coop_c", "episodeId": "E17", "speakerId": "zhou", "priority": "P0", "sceneTrigger": "联系山南合作社准备直播", "screenText": "山南合作社刚回消息了，他们愿意上直播，还问咱们这期要准备多少箱。", "spokenScript": "山南合作社刚回消息了，他们愿意上直播，还问咱们这期要准备多少箱。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e18_zhou_spinner", "episodeId": "E18", "speakerId": "zhou", "priority": "P1", "sceneTrigger": "催问报表加载慢", "screenText": "运营那边刷了五遍还在转圈圈，直播前报表还能再快点出来吗？", "spokenScript": "运营那边刷了五遍还在转圈圈，直播前报表还能再快点出来吗？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e18_lu_index_tradeoff", "episodeId": "E18", "speakerId": "lu", "priority": "P1", "sceneTrigger": "提示索引写入代价与实测口径", "screenText": "查询读得少了，也别忘了请录单写入的同事试一试。实测读数和课堂示意一定要分开标。", "spokenScript": "查询读得少了，也别忘了请录单写入的同事试一试。实测读数和课堂示意一定要分开标。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e19_su_cross_coop_refund", "episodeId": "E19", "speakerId": "su", "priority": "P2", "sceneTrigger": "跨两家社订单退货", "screenText": "一张订单装了两家合作社的货，现在退了其中一件。每一分钱都得追到原明细，从谁账上扣？", "spokenScript": "一张订单装了两家合作社的货，现在退了其中一件。每一分钱都得追到原明细，从谁账上扣？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e20_lu_one_cent", "episodeId": "E20", "speakerId": "lu", "priority": "P2", "sceneTrigger": "两张试算单差一分钱与比例归零", "screenText": "十元平分三份怎么只分出九块九毛九？另一组比例怎么直接算成零了？把截断和舍入分开查。", "spokenScript": "十元平分三份怎么只分出九块九毛九？另一组比例怎么直接算成零了？把截断和舍入分开查。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e21_su_you_win", "episodeId": "E21", "speakerId": "su", "priority": "P2", "sceneTrigger": "新人发现恰好退完漏测边界", "screenText": "刚好退完的等号边界还真让我漏了。行吧，这关算你们赢，顺便把跨批次变量也测一测。", "spokenScript": "刚好退完的等号边界还真让我漏了。行吧，这关算你们赢，顺便把跨批次变量也测一测。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e22_su_double_deduct", "episodeId": "E22", "speakerId": "su", "priority": "P1", "sceneTrigger": "发现过程与触发器重复扣库存", "screenText": "就下了一次单，怎么库存扣了两遍？存储过程和触发器，到底谁负责扣库存、谁记流水？", "spokenScript": "就下了一次单，怎么库存扣了两遍？存储过程和触发器，到底谁负责扣库存、谁记流水？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e22_su_hundred_boxes", "episodeId": "E22", "speakerId": "su", "priority": "P1", "sceneTrigger": "圈出起始库存 100 箱伏笔", "screenText": "单笔和多行都过了，不错。不过提醒一句，你们测试单右上角写的可是起始库存一百箱。", "spokenScript": "单笔和多行都过了，不错。不过提醒一句，你们测试单右上角写的可是起始库存一百箱。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e23_zhou_coop_c_first", "episodeId": "E23", "speakerId": "zhou", "priority": "P0", "sceneTrigger": "山南合作社首单到账与随后超卖", "screenText": "山南合作社本期第一笔有效订单到账了！等等——最后一箱怎么给两位顾客都发了抢购成功？", "spokenScript": "山南合作社本期第一笔有效订单到账了！等等——最后一箱怎么给两位顾客都发了抢购成功？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e23_lu_night_shift", "episodeId": "E23", "speakerId": "lu", "priority": "P0", "sceneTrigger": "陆工在岗协助排查", "screenText": "这集我值过夜班。先别删订单，把两个会话读到库存等于一的顺序一步步复现出来。", "spokenScript": "这集我值过夜班。先别删订单，把两个会话读到库存等于一的顺序一步步复现出来。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e23_xu_pause_entry", "episodeId": "E23", "speakerId": "xu", "priority": "P0", "sceneTrigger": "许岚果断暂停受影响抢购入口", "screenText": "先暂停受影响的抢购入口，客户那边我来说明。两位先汇报现场证据，再决定恢复条件。", "spokenScript": "先暂停受影响的抢购入口，客户那边我来说明。两位先汇报现场证据，再决定恢复条件。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e23_su_retest_one", "episodeId": "E23", "speakerId": "su", "priority": "P0", "sceneTrigger": "双会话复测只成交一单", "screenText": "条件扣减加事务提交之后，我再双开抢最后一箱——只成交一单，另一单安全提示售罄。", "spokenScript": "条件扣减加事务提交之后，我再双开抢最后一箱——只成交一单，另一单安全提示售罄。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e23_lu_tomorrow_leave", "episodeId": "E23", "speakerId": "lu", "priority": "P0", "sceneTrigger": "交班前把首课纸单夹进手册", "screenText": "复测证据和顾客跟进清单都齐了。第一天的纸单我夹回手册里，明天我真休假了。", "spokenScript": "复测证据和顾客跟进清单都齐了。第一天的纸单我夹回手册里，明天我真休假了。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "e24_xu_first_day_q", "episodeId": "E24", "speakerId": "xu", "priority": "P0", "sceneTrigger": "终幕合上蓝文件夹", "screenText": "今天换我问。要是明天再来两个实习生，第一天，你们会带他们做什么？", "spokenScript": "今天换我问。要是明天再来两个实习生，第一天，你们会带他们做什么？", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e24_tang_show_way", "episodeId": "E24", "speakerId": "tang", "priority": "P0", "sceneTrigger": "终幕呼应第一天认路", "screenText": "先带他们认路。", "spokenScript": "先带他们认路。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e24_chen_skip_way", "episodeId": "E24", "speakerId": "chen", "priority": "P0", "sceneTrigger": "终幕幽默接梗", "screenText": "这个环节我就不负责了。", "spokenScript": "这个环节我就不负责了。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e24_xu_both_lead", "episodeId": "E24", "speakerId": "xu", "priority": "P0", "sceneTrigger": "终幕交接认可", "screenText": "行。技术交接，你俩一起带。", "spokenScript": "行。技术交接，你俩一起带。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e24_tang_coffee_secret", "episodeId": "E24", "speakerId": "tang", "priority": "P0", "sceneTrigger": "递无糖咖啡回扣周报梗", "screenText": "顺手。别写进周报啊。", "spokenScript": "顺手。别写进周报啊。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e24_chen_write_report", "episodeId": "E24", "speakerId": "chen", "priority": "P0", "sceneTrigger": "终幕私信（选陈一航）", "screenText": "第一周，差点没把门推开。最后一周，别人已经能接手咱们的项目了。这回，写进周报吧。", "spokenScript": "第一周，差点没把门推开。最后一周，别人已经能接手咱们的项目了。这回，写进周报吧。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+    { "cueId": "e24_tang_write_report", "episodeId": "E24", "speakerId": "tang", "priority": "P0", "sceneTrigger": "终幕私信（选唐悦）", "screenText": "第一周，差点没把门推开。最后一周，别人已经能接手咱们的项目了。这回，写进周报吧。", "spokenScript": "第一周，差点没把门推开。最后一周，别人已经能接手咱们的项目了。这回，写进周报吧。", "status": "planned_subtitle_fallback", "fileExists": false, "cachedWavPath": null, "interruptible": true },
+
+    { "cueId": "tangStart", "episodeId": "E24", "speakerId": "tang", "priority": "P0", "sceneTrigger": "E24开场后进入工位（已有WAV）", "screenText": "陆工这回真休上假了。杯子还在，人走了。岚姐刚发的邮件，你敢先点开吗？", "spokenScript": "陆工这回真休上假了。杯子还在，人走了。岚姐刚发的邮件，你敢先点开吗？", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/tangStart.wav", "interruptible": true },
+    { "cueId": "chenStart", "episodeId": "E24", "speakerId": "chen", "priority": "P0", "sceneTrigger": "E24开场后进入工位（已有WAV）", "screenText": "保温杯还在，我差点把问题发给陆工。今天咱俩值班，先看岚姐那封邮件吧。", "spokenScript": "保温杯还在，我差点把问题发给陆工。今天咱俩值班，先看岚姐那封邮件吧。", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/chenStart.wav", "interruptible": true },
+    { "cueId": "xuStart", "episodeId": "E24", "speakerId": "xu", "priority": "P0", "sceneTrigger": "E24派工交接（已有WAV）", "screenText": "今天你们值班。我下午来接手，想亲眼看看，这份备份能把生意带回哪一分钟。", "spokenScript": "今天你们值班。我下午来接手，想亲眼看看，这份备份能把生意带回哪一分钟。", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/xuStart.wav", "interruptible": true },
+    { "cueId": "suStart", "episodeId": "E24", "speakerId": "su", "priority": "P0", "sceneTrigger": "E24照手册接班规则（已有WAV）", "screenText": "等会儿换我照手册做。你们只能在旁边看，我在哪一步停住，就请你们补哪一步。", "spokenScript": "等会儿换我照手册做。你们只能在旁边看，我在哪一步停住，就请你们补哪一步。", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/suStart.wav", "interruptible": true },
+    { "cueId": "zhouStart", "episodeId": "E24", "speakerId": "zhou", "priority": "P0", "sceneTrigger": "E24明确物流核查边界（已有WAV）", "screenText": "合作社问的是哪一单、结给谁。至于分了几车，我还得找仓库。", "spokenScript": "合作社问的是哪一单、结给谁。至于分了几车，我还得找仓库。", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/zhouStart.wav", "interruptible": true },
+    { "cueId": "kefuStart", "episodeId": "E24", "speakerId": "kefu", "priority": "P0", "sceneTrigger": "E24客服查配送诉求（已有WAV）", "screenText": "我只想帮客户查一单配送。需要我报哪几个信息？", "spokenScript": "我只想帮客户查一单配送。需要我报哪几个信息？", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/kefuStart.wav", "interruptible": true },
+    { "cueId": "tangDiff", "episodeId": "E24", "speakerId": "tang", "priority": "P0", "sceneTrigger": "E24差异备份探讨（已有WAV）", "screenText": "多一笔订单就把整库再背一遍？要不问问，有没有只记变化的办法？", "spokenScript": "多一笔订单就把整库再背一遍？要不问问，有没有只记变化的办法？", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/tangDiff.wav", "interruptible": true },
+    { "cueId": "chenDiff", "episodeId": "E24", "speakerId": "chen", "priority": "P0", "sceneTrigger": "E24差异备份探讨（已有WAV）", "screenText": "再备一整份肯定稳。等一下，要是一天多两万单呢？", "spokenScript": "再备一整份肯定稳。等一下，要是一天多两万单呢？", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/chenDiff.wav", "interruptible": true },
+    { "cueId": "xuProof", "episodeId": "E24", "speakerId": "xu", "priority": "P0", "sceneTrigger": "E24空库还原核验（已有WAV）", "screenText": "文件我看见了。换个空库，你能把刚才那笔生意找回来吗？", "spokenScript": "文件我看见了。换个空库，你能把刚才那笔生意找回来吗？", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/xuProof.wav", "interruptible": true },
+    { "cueId": "suProof", "episodeId": "E24", "speakerId": "su", "priority": "P0", "sceneTrigger": "E24双副本对比验证（已有WAV）", "screenText": "我会把两个副本排在一起看。同一个单号，哪边有、哪边没有？", "spokenScript": "我会把两个副本排在一起看。同一个单号，哪边有、哪边没有？", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/suProof.wav", "interruptible": true },
+    { "cueId": "xuIncident", "episodeId": "E24", "speakerId": "xu", "priority": "P0", "sceneTrigger": "E24误改事故留现场（已有WAV）", "screenText": "先保留现场。客户那边我来解释，你们告诉我，哪一笔正常订单必须留下？", "spokenScript": "先保留现场。客户那边我来解释，你们告诉我，哪一笔正常订单必须留下？", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/xuIncident.wav", "interruptible": true },
+    { "cueId": "suIncident", "episodeId": "E24", "speakerId": "su", "priority": "P0", "sceneTrigger": "E24时间点选择追问（已有WAV）", "screenText": "别急着点确定。你选的那个时刻，是下单前，还是提交后？", "spokenScript": "别急着点确定。你选的那个时刻，是下单前，还是提交后？", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/suIncident.wav", "interruptible": true },
+    { "cueId": "tangIncident", "episodeId": "E24", "speakerId": "tang", "priority": "P0", "sceneTrigger": "E24回扣一元购查成交价（已有WAV）", "screenText": "上次的一元购截图还在我周报里。这回先看成交价，有没有跟着一起变。", "spokenScript": "上次的一元购截图还在我周报里。这回先看成交价，有没有跟着一起变。", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/tangIncident.wav", "interruptible": true },
+    { "cueId": "chenIncident", "episodeId": "E24", "speakerId": "chen", "priority": "P0", "sceneTrigger": "E24已提交不能直接回滚（已有WAV）", "screenText": "我差点又想点回滚。这次已经提交了，咱们先留住事故现场。", "spokenScript": "我差点又想点回滚。这次已经提交了，咱们先留住事故现场。", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/chenIncident.wav", "interruptible": true },
+    { "cueId": "xuAccess", "episodeId": "E24", "speakerId": "xu", "priority": "P0", "sceneTrigger": "E24最小权限追问（已有WAV）", "screenText": "先问一句，查配送的人，为什么能改商品价格？他真正需要看见什么？", "spokenScript": "先问一句，查配送的人，为什么能改商品价格？他真正需要看见什么？", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/xuAccess.wav", "interruptible": true },
+    { "cueId": "suAccess", "episodeId": "E24", "speakerId": "su", "priority": "P0", "sceneTrigger": "E24回收权限后复测（已有WAV）", "screenText": "回收完别换人。还用刚才那位客服，再点一次。", "spokenScript": "回收完别换人。还用刚才那位客服，再点一次。", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/suAccess.wav", "interruptible": true },
+    { "cueId": "suEnd", "episodeId": "E24", "speakerId": "su", "priority": "P0", "sceneTrigger": "E24独立接班分列证据（已有WAV）", "screenText": "我照着手册接班。恢复的证据放左边，等仓库回话的放右边，别混在一起。", "spokenScript": "我照着手册接班。恢复的证据放左边，等仓库回话的放右边，别混在一起。", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/suEnd.wav", "interruptible": true },
+    { "cueId": "suPass", "episodeId": "E24", "speakerId": "su", "priority": "P0", "sceneTrigger": "E24交接通关（已有WAV）", "screenText": "行吧，这次算你们通关了。", "spokenScript": "行吧，这次算你们通关了。", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/suPass.wav", "interruptible": true },
+    { "cueId": "suPending", "episodeId": "E24", "speakerId": "su", "priority": "P0", "sceneTrigger": "E24手册卡点补写分支（已有WAV）", "screenText": "你看，我照着这句走，到这儿就不知道该点哪儿了。", "spokenScript": "你看，我照着这句走，到这儿就不知道该点哪儿了。", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/suPending.wav", "interruptible": true },
+    { "cueId": "luCall", "episodeId": "E24", "speakerId": "lu", "priority": "P0", "sceneTrigger": "E24终幕陆工休假电话第1句（已有WAV）", "screenText": "数据库怎么了？", "spokenScript": "数据库怎么了？", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/luCall.wav", "interruptible": true },
+    { "cueId": "chenCall", "episodeId": "E24", "speakerId": "chen", "priority": "P0", "sceneTrigger": "E24终幕回电（选陈一航，已有WAV）", "screenText": "没事，陆工。想问问您回来喝什么咖啡？", "spokenScript": "没事，陆工。想问问您回来喝什么咖啡？", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/chenCall.wav", "interruptible": true },
+    { "cueId": "tangCall", "episodeId": "E24", "speakerId": "tang", "priority": "P0", "sceneTrigger": "E24终幕回电（选唐悦，已有WAV）", "screenText": "没事，陆工。想问问您回来喝什么咖啡？", "spokenScript": "没事，陆工。想问问您回来喝什么咖啡？", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/tangCall.wav", "interruptible": true },
+    { "cueId": "luCup", "episodeId": "E24", "speakerId": "lu", "priority": "P0", "sceneTrigger": "E24终幕陆工保温杯名台词（已有WAV）", "screenText": "……保温杯里还有。", "spokenScript": "保温杯里还有。", "status": "cached_ready", "fileExists": true, "cachedWavPath": "public/e24/voice/luCup.wav", "interruptible": true }
+  ]
+}

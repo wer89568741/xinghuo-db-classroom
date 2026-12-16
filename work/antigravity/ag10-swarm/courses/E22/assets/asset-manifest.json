@@ -1,0 +1,105 @@
+{
+  "episodeId": "E22",
+  "schemaVersion": "1.0.0",
+  "description": "E22《存储过程与触发器（苏瑾的最终测试）》标准化资产清单。全部相对路径经核验真实存在。",
+  "reusedAssets": [
+    {
+      "assetId": "AST_E22_OFFICE_BG",
+      "kind": "background",
+      "usage": "白色微缩常驻办公室主背景（研发一组直播前封板联调场景）",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E22_PORTRAIT_SU",
+      "kind": "portrait",
+      "usage": "苏瑾立绘：抛出双扣异常、多行 O2201 挑战与 100 箱测试单",
+      "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E22_PORTRAIT_LU",
+      "kind": "portrait",
+      "usage": "陆沉立绘：职责划界、OUTPUT 参数与语句级 inserted 原理指导",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E22_PORTRAIT_XU",
+      "kind": "portrait",
+      "usage": "许岚立绘：封板 DDL 护栏要求与测试覆盖边界签收",
+      "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E22_PORTRAIT_CHEN",
+      "kind": "portrait",
+      "usage": "陈一航立绘：双主角视角与存储过程重构分工",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E22_PORTRAIT_TANG",
+      "kind": "portrait",
+      "usage": "唐悦立绘：双主角视角与多行三方对账分工",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E22_AVATARS",
+      "kind": "avatar_set",
+      "usage": "星火 IM 与邮箱头像（苏瑾/陆沉/许岚/陈一航/唐悦）",
+      "relativePaths": [
+        "../../../../../../public/e24/assets/avatar-su.jpg",
+        "../../../../../../public/e24/assets/avatar-lu.jpg",
+        "../../../../../../public/e24/assets/avatar-xu.jpg",
+        "../../../../../../public/e24/assets/avatar-chen.jpg",
+        "../../../../../../public/e24/assets/avatar-tang.jpg"
+      ],
+      "status": "reused_verified"
+    }
+  ],
+  "localCourseFiles": [
+    {
+      "assetId": "LAB_E22_INIT",
+      "kind": "sql_script",
+      "relativePath": "../lab/01-初始化七表下单起点.sql",
+      "verificationLabel": "静态语法核对"
+    },
+    {
+      "assetId": "LAB_E22_ANTIPATTERN",
+      "kind": "sql_script",
+      "relativePath": "../lab/02-反例-双扣库存与单行触发器.sql",
+      "verificationLabel": "静态语法核对"
+    },
+    {
+      "assetId": "LAB_E22_FIX",
+      "kind": "sql_script",
+      "relativePath": "../lab/03-修复-下单存储过程与集合触发器.sql",
+      "verificationLabel": "静态语法核对"
+    },
+    {
+      "assetId": "LAB_E22_DDL",
+      "kind": "sql_script",
+      "relativePath": "../lab/04-DDL触发器防直播前误删表.sql",
+      "verificationLabel": "静态语法核对"
+    },
+    {
+      "assetId": "LAB_E22_STOCK100",
+      "kind": "sql_script",
+      "relativePath": "../lab/05-百箱双窗测试与边界记录.sql",
+      "verificationLabel": "静态语法核对"
+    },
+    {
+      "assetId": "LAB_E22_MATH",
+      "kind": "offline_verifier",
+      "relativePath": "../lab/verify-e22-math.mjs",
+      "verificationLabel": "沙盒实算"
+    }
+  ],
+  "voicePolicy": {
+    "provider": "aliyun_bailian_tts_only",
+    "localTtsForbidden": true,
+    "offlineBehavior": "仅字幕 + 预写固定台词文本，不发起任何云端合成请求"
+  }
+}

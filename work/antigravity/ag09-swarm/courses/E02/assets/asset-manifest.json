@@ -1,0 +1,135 @@
+{
+  "episodeId": "E02",
+  "manifestVersion": "1.0.0",
+  "pathBaseNote": "所有 relativePath 均以本文件所在目录（courses/E02/assets/）为基准，使用正斜杠相对路径指向仓库已有资产，零盘符绝对路径。",
+  "reusedAssets": [
+    {
+      "assetId": "bg-office-main",
+      "kind": "background",
+      "usage": "开场第 1 页与常驻极简白色微缩办公室背景",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "logo-spark",
+      "kind": "icon",
+      "usage": "星火数科桌面与邮箱角标",
+      "relativePath": "../../../../../../public/e24/assets/spark.svg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "avatar-zhou",
+      "kind": "avatar",
+      "usage": "邮箱与 IM 产品经理老周头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-zhou.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "avatar-xu",
+      "kind": "avatar",
+      "usage": "邮箱与 IM 研发主管许岚头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-xu.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "avatar-lu",
+      "kind": "avatar",
+      "usage": "IM 技术导师陆工头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-lu.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "avatar-chen",
+      "kind": "avatar",
+      "usage": "主角/邻座陈一航头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-chen.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "avatar-tang",
+      "kind": "avatar",
+      "usage": "主角/邻座唐悦头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-tang.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "portrait-zhou",
+      "kind": "portrait",
+      "usage": "老周正式对话立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "portrait-xu",
+      "kind": "portrait",
+      "usage": "许岚验收追问立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "portrait-lu",
+      "kind": "portrait",
+      "usage": "陆工概念拆解立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "portrait-chen",
+      "kind": "portrait",
+      "usage": "陈一航正式对话立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "portrait-tang",
+      "kind": "portrait",
+      "usage": "唐悦拦截与尾声双纸单立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "seat-chen",
+      "kind": "chibi_seat",
+      "usage": "办公室前排 A 桌陈一航工位",
+      "relativePath": "../../../../../../public/e24/assets/seat-chen.png",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "seat-tang",
+      "kind": "chibi_seat",
+      "usage": "办公室前排 B 桌唐悦工位",
+      "relativePath": "../../../../../../public/e24/assets/seat-tang.png",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "seat-xu",
+      "kind": "chibi_seat",
+      "usage": "办公室后排右侧主管许岚工位",
+      "relativePath": "../../../../../../public/e24/assets/seat-xu.png",
+      "status": "reused_existing"
+    }
+  ],
+  "plannedNewAssets": [
+    {
+      "assetId": "e02-cover-excel-clash",
+      "kind": "illustration",
+      "usage": "开场第 1 页三份带时间戳 Excel 错位叠压主视觉",
+      "fallbackStrategy": "当前预览器通过纯 CSS 卡片与表格时间轴动态渲染，不阻塞上课",
+      "status": "planned_optional"
+    },
+    {
+      "assetId": "e02-epilogue-two-chens",
+      "kind": "keyframe",
+      "usage": "尾声两张同名陈老师纸单并排放下特写",
+      "fallbackStrategy": "当前使用前端双单据文字卡片配合 portrait-tang.jpg 呈现",
+      "status": "planned_optional"
+    },
+    {
+      "assetId": "e02-voice-fixed-pack",
+      "kind": "bailian_tts_audio",
+      "usage": "阿里云百炼预合成的 8 条 E02 固定短句语音（零本地语音推理）",
+      "fallbackStrategy": "默认支持仅字幕模式离线完整授课",
+      "status": "planned_optional"
+    }
+  ]
+}

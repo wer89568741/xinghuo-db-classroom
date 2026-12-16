@@ -1,0 +1,244 @@
+{
+  "episodeId": "E01",
+  "totalMinutes": 90,
+  "bufferMinutes": 6,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第 1 节：序章入职、首单证据缺口与课程全景（K001）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E01_01",
+          "title": "序章《差一分钟》与全班选角定格",
+          "startMin": 0,
+          "endMin": 8,
+          "durationMinutes": 8,
+          "teachingStep": "opening",
+          "owner": "教师主导 + 全班举手表决",
+          "classroomAction": "播放或文字围读序章：08:56 早高峰撞见、指错路、全班无倒计时举手选定陈一航或唐悦视角、并肩拉错“推”字玻璃门、08:59 前台领临时工牌、由许岚领进研发一组认识陆工与苏瑾并切入白色微缩办公室。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "今天全班决定从谁的视角入职研发一组？选定后另一位同学不会消失，而是坐隔壁工位一起干活。",
+            "刚进研发一组，哪四位同事分别负责主管决策、技术带教、边界测试与客户产品对接？"
+          ],
+          "fallbackNote": "若教师选择跳过序章动画，保留 1 分钟选角与 1 句入职摘要，直接进入工位电脑与纸单。"
+        },
+        {
+          "id": "SEG_E01_02",
+          "title": "拆开折过的纸单：5 箱接单与 3 箱发货",
+          "startMin": 8,
+          "endMin": 14,
+          "durationMinutes": 6,
+          "teachingStep": "business_problem",
+          "owner": "教师大屏展示 + 角色固定对白",
+          "classroomAction": "打开主角电脑与星火邮箱工单 T01，并排展开桥头合作社手写接单纸条（5 箱）与仓库发货登记（3 箱·本车已发完）。触发陈一航准备按“5减3等于2”直接补发与唐悦拦住追问“是不是同一单”的剧情停顿。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "合作社写着 5 箱，仓库写着 3 箱，表面确实差 2 箱——如果你是今天值班的新人，你敢现在就点确认补发吗？"
+          ],
+          "fallbackNote": "断网或无投影动画时，直接使用板书或纸质打印两张对照单据朗读。"
+        },
+        {
+          "id": "SEG_E01_03",
+          "title": "全班预测表决与纸单证据缺口圈选",
+          "startMin": 14,
+          "endMin": 20,
+          "durationMinutes": 6,
+          "teachingStep": "prediction",
+          "owner": "全班举手预测 + 教师代选",
+          "classroomAction": "在“立即补发 2 箱 / 按已发完结单 / 暂缓处理先核对”三项中先预测表决；学生口头指出并由教师大屏圈选两单缺失共同订单号、“本车已发完”语义歧义及同名收货人“陈老师”风险。若全班直接选中“暂缓先核对”，立即走主动识破分支，绝不强迫误选补发。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果只允许再问合作社或仓库一句话，你最先问哪一句？",
+            "仓库写着“本车已发完”，这四个字能证明整张订单全部发完了吗？"
+          ],
+          "fallbackNote": "若全班意见一致偏慎重，由教师用卡片快速对比另外两个选项的风险反例，3 分钟内收束。"
+        },
+        {
+          "id": "SEG_E01_04",
+          "title": "小组撰写三问清单与许岚回信草稿",
+          "startMin": 20,
+          "endMin": 32,
+          "durationMinutes": 12,
+          "teachingStep": "operation",
+          "owner": "学生同桌讨论 + 独立填写任务单",
+          "classroomAction": "同桌 2 人对照 student/E01-独立任务单.md，分别写出 1 条纸单可证实的已知事实、1 条未经证实的假设、1 个建议补记的关键字段，并起草回复许岚的三个必问核实问题；抽取 2 组同学口头汇报并由大屏汇总。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "把“5 箱是合作社写的”和“客户确实只收到 3 箱”放在一起，哪一句是已知事实，哪一句其实是未经证实的假设？",
+            "如果今天下班前把这三个问题交到许岚的蓝文件夹里，它们分别能帮团队防住什么损失？"
+          ],
+          "fallbackNote": "大班人数多时，抽取前后排各 1 组口头复核，其余学生用星火回信模板自查。"
+        },
+        {
+          "id": "SEG_E01_05",
+          "title": "课程路线图与考核交付标准（K001）",
+          "startMin": 32,
+          "endMin": 45,
+          "durationMinutes": 13,
+          "teachingStep": "business_explanation",
+          "owner": "教师精讲 + 互动答疑",
+          "classroomAction": "结合“湘农鲜达”100 天助农项目日历，讲清全学期 24 次课 / 48 学时（理论 38 + 实验 10；建议 8 次教室 + 16 次机房）、6 大知识模块学时分布（8+6+16+8+6+4=48）与 10 张工单推进路径；明确“独立做、换机跑、说得清”三项交付底线及期末闭卷综合题占 40% 的考核构成。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么这门课要求提交 .sql 脚本让同桌在空库里从头跑一遍，而不仅看你电脑上截的一张成功图？"
+          ],
+          "fallbackNote": "课间休息前定格 48 学时分布图，提醒下节课聚焦“用 Excel 行不行”与“首次连接怎么看”。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第 2 节：台账覆盖推演、SSMS 首次连接辨认与值班交接（K001 + K002）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E01_06",
+          "title": "台账覆盖教学模拟与 DBMS 四大职责",
+          "startMin": 45,
+          "endMin": 55,
+          "durationMinutes": 10,
+          "teachingStep": "counterexample",
+          "owner": "教师大屏步进演示 + 学生观察",
+          "classroomAction": "在预览器交互卡片中步进重演「桥头合作社.xlsx」三态（原始两行 P1 冰糖橙 → 小陈改第 1 行品名为“黔阳冰糖橙”并保存 → 小唐基于旧副本改第 2 行数量为 4 箱并覆盖保存），先让学生预测“谁的改动丢了”，再揭示“黔阳”二字被静默覆盖及同一商品号出现两个名称的问题，顺势引出 DBMS 的统一存储、并发控制、完整性约束、故障恢复四大职责。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "两个人都点了保存、电脑也没报错，为什么小陈改好的品名最后还是消失了？",
+            "如果只把商品名称统一存在一张商品表里，以后改名还需要同时翻两行甚至八行吗？"
+          ],
+          "fallbackNote": "无大屏交互时，教师在黑板画出 2 行 4 列小表，用不同颜色粉笔演示覆盖。"
+        },
+        {
+          "id": "SEG_E01_07",
+          "title": "SQL Server 引擎 vs SSMS 与首次连接三列解读（K002）",
+          "startMin": 55,
+          "endMin": 68,
+          "durationMinutes": 13,
+          "teachingStep": "root_cause",
+          "owner": "教师讲解 + 脱敏截图对照",
+          "classroomAction": "用“后厨仓库（SQL Server 数据库引擎服务）”与“前台操作面板（SSMS 客户端）”的比喻讲清安装组件区别；大屏展示标准首次连接检查脚本 `SELECT @@SERVERNAME AS ServerName, @@VERSION AS SqlVersion, DB_NAME() AS CurrentDb;` 的脱敏样例输出，逐列讲清服务器实例名、引擎版本号与当前活动库名的本质区别，点明默认进入 `master` 系统库绝不可直接建业务表，并明确当前为“静态语法核对 + 教学模拟”，真实本机/机房实测标注为“尚待机房验证”。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "执行完首次连接查询，屏幕里出现了 Microsoft SQL Server 2019 字样，它能证明你现在连在个人练习库里吗？",
+            "如果 DB_NAME() 返回的是 master，此时直接新建商品表会带来什么隐患？"
+          ],
+          "fallbackNote": "教室无 SQL Server 服务时严禁现场强连外网或本机真实业务库，统一用 lab/03-ssms-first-connection-samples.json 脱敏样例讲解。"
+        },
+        {
+          "id": "SEG_E01_08",
+          "title": "SSMS 首次连接四类反例辨认与环境人工登记",
+          "startMin": 68,
+          "endMin": 78,
+          "durationMinutes": 10,
+          "teachingStep": "observation",
+          "owner": "学生辨认作答 + 教师核对",
+          "classroomAction": "逐一展示 4 组脱敏反例卡片（① 把 @@VERSION 当库名；② 停留在 master 系统库直接建表；③ 只装了 SSMS 但未装/未启动数据库引擎导致连接失败；④ 截图直接露出真实登录账号与密码），学生判断错误点与修复动作，并在个人任务单中如实登记本机/机房四项环境状态（待验 / 已人工核对 / 暂不具备条件）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么陆工说自己“工作第八年还连错过库”，把“核对 DB_NAME()”写进开工前第一步到底防什么？",
+            "提交连接证据截图给老师前，哪三类敏感信息必须先遮挡或脱敏？"
+          ],
+          "fallbackNote": "若学生普遍尚未在个人电脑安装软件，将四项登记为“待验（留至机房 E08 实测）”，强调不造假登记。"
+        },
+        {
+          "id": "SEG_E01_09",
+          "title": "值班手册交接、秘密周报伏笔与课后三项准备",
+          "startMin": 78,
+          "endMin": 84,
+          "durationMinutes": 6,
+          "teachingStep": "handover_summary",
+          "owner": "教师收尾 + 剧情钩子呈现",
+          "classroomAction": "呈现邻座第一条秘密私信“门的事儿，说好了啊”与陆工递来的《研发一组值班手册》（最后一页仅写着“打我电话”）；布置下次课（E02《到底听谁的 Excel》）前的三项轻量准备：1. 课后按需核对本机环境或记录待机房补验；2. 150 字短文对比数据库与 Excel；3. 预习教材 1.1 数据管理技术三个阶段。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "如果这学期结束时要让陆工放心休一次假，今天我们能往值班手册第一页写下哪两条最实在的防错提醒？"
+          ],
+          "fallbackNote": "允许教师一键跳过私信彩蛋直接收束课后任务。"
+        },
+        {
+          "id": "SEG_E01_10",
+          "title": "课堂弹性缓冲、现场答疑与安装疑问收口",
+          "startMin": 84,
+          "endMin": 90,
+          "durationMinutes": 6,
+          "teachingStep": "buffer",
+          "owner": "教师机动控场",
+          "classroomAction": "用于吸收全班选角讨论、纸单三问发言超时或教室多媒体切换耗时；若有富余时间，解答学生个人笔记本电脑安装 SQL Server Express / Developer 与 SSMS 的常见问题（系统位数、磁盘空间、仅作课后安装指引，不占正文进度）。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "关于课程考核比例、机房上机安排或个人电脑安装工具包，现在还有哪些不清楚的地方？"
+          ],
+          "fallbackNote": "若前面环节已吃掉缓冲时间，本段压缩至 1 分钟口头收口，确保准点下课。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "第 1 节结束时已超过 45 分钟，或第 2 节开始 25 分钟后仍未进入首次连接反例辨认环节。",
+    "cuttableSegments": [
+      "SEG_E01_01：跳过序章完整分镜朗读，仅保留选角与 1 句入职摘要（可省 5 分钟）",
+      "SEG_E01_04：将全班 2 组现场汇报压缩为 1 组示范，其余转为课后对照模板自查（可省 4 分钟）",
+      "SEG_E01_08：将 4 组连接反例精简为最核心的 2 组（版本号 vs 库名、master 误建表），其余 2 组留入值班手册自读（可省 4 分钟）",
+      "SEG_E01_10：压缩弹性缓冲时间至 1 分钟（可省 5 分钟）"
+    ],
+    "minimumCorePath": "选角摘要（3分）→ 两张纸单找缺口与三问（18分）→ 课程地图与考核（12分）→ 台账覆盖重演与DBMS四职责（10分）→ SQL Server与SSMS首次连接三列核心辨认（18分）→ 值班手册收尾与作业（5分），共 66 分钟保底跑通核心 K001–K002。",
+    "timeSavedMinutes": 18
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "阿里云百炼云端临场语音合成",
+      "按需调用文本大模型的角色临场追问",
+      "外网下载安装包实时演示"
+    ],
+    "localSubstitutes": [
+      "全部剧情台词改用本地 dialogue.json 字幕逐句展示（或仅播随课本地音频）",
+      "角色提示直接读取 dialogue.json 中预设的 offlineFallbackText 与三级提示阶梯",
+      "纸单、台账覆盖三步推演与 SSMS 首次连接四组脱敏样本全部由本地 JSON 与 preview/widgets.js 离线渲染"
+    ],
+    "continuitySteps": "断网或教室电脑无法联网时，教师保持浏览器打开本地 preview 服务（或直接打开本地打印任务单与 lab/*.json 脱敏样本），按 F7 切至安静/仅字幕模式继续按 45+45 节拍授课；学生个人环境连接实测一律登记为“待验（留至机房 E08 补验）”，不影响本课 K001–K002 全部目标达成。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E01_01",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "skip_to_next"
+      ],
+      "promptForClass": "请全班举手决定本班主角视角（陈一航或唐悦），提醒另一人将坐在隔壁并肩合作。"
+    },
+    {
+      "segmentId": "SEG_E01_03",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "step_back"
+      ],
+      "promptForClass": "停在纸单对照页：不急着公布答案，先让全班就“是否直接补发 2 箱”表决并说出纸面缺失的证据。"
+    },
+    {
+      "segmentId": "SEG_E01_06",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "reset_lab"
+      ],
+      "promptForClass": "在点击“小唐覆盖旧副本”前先暂停，请全班预测两行数据各自会变成什么。"
+    },
+    {
+      "segmentId": "SEG_E01_08",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "trigger_ai",
+        "reset_lab"
+      ],
+      "promptForClass": "逐张出示脱敏连接截图样本，请学生先指认 @@VERSION 与 DB_NAME()，再确认为什么不能在 master 建表。"
+    }
+  ]
+}

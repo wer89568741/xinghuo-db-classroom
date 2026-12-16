@@ -1,0 +1,89 @@
+{
+  "episodeId": "E07",
+  "schemaVersion": "1.0.0",
+  "styleReference": "../../../art/ART_STYLE_BIBLE.md",
+  "offlineReady": true,
+  "assets": [
+    {
+      "assetId": "AST_E07_SCN_OFFICE_CHIBI",
+      "category": "background",
+      "usage": "Marvis 极简白色 2.5 头身常驻办公室轻俯视底图（日常剧情主背景）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/office.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E07_SCN_HANDOFF",
+      "category": "background",
+      "usage": "开场 page1 与测试组评审正式对话背景",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/handoff.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/handoff.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E07_PORTRAIT_SU",
+      "category": "portrait",
+      "usage": "苏瑾正常比例半身定妆立绘（主导反例证伪与安全性评审）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-su.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E07_PORTRAIT_CHEN",
+      "category": "portrait",
+      "usage": "陈一航正常比例半身定妆立绘（发起咖啡赌约与省略范围反例）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-chen.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E07_PORTRAIT_TANG",
+      "category": "portrait",
+      "usage": "唐悦正常比例半身定妆立绘（迎战咖啡赌约与构造取消单测试社）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-tang.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E07_PORTRAIT_LU",
+      "category": "portrait",
+      "usage": "陆沉正常比例半身定妆立绘（点拨选择下推优化与下发 E08 相近库名预告）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-lu.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E07_PORTRAIT_ZHOU",
+      "category": "portrait",
+      "usage": "周明正常比例半身定妆立绘（确认回访业务口径与试运行排期）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-zhou.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E07_AVATAR_SU",
+      "category": "avatar",
+      "usage": "星火邮箱与工作群测试师姐头像",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/avatar-su.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/avatar-su.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E07_BRAND_SPARK",
+      "category": "icon",
+      "usage": "星火工单与系统界面品牌标识",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/spark.svg",
+      "courseRelativePath": "../../../../../public/spark.svg",
+      "verifiedExists": true
+    }
+  ]
+}

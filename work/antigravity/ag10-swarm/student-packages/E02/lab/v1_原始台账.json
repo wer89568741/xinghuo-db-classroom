@@ -1,0 +1,50 @@
+{
+  "versionId": "v1",
+  "filename": "湘农鲜达_进销存_最终版.xlsx",
+  "sampleFile": "lab/v1_原始台账.csv",
+  "savedAt": "09:10",
+  "baseVersionId": null,
+  "editor": "陆沉（陆工 · 初始底表导出）",
+  "editorRole": "lu",
+  "verificationMode": "教学模拟 / 离线算术复核",
+  "summary": "09:10 导出的上午进销存初始底表，含桥头合作社两条合成订单草稿。",
+  "columns": [
+    { "col": "A", "key": "record_hint", "label": "记录说明" },
+    { "col": "B", "key": "coop_name", "label": "合作社" },
+    { "col": "C", "key": "coop_phone", "label": "合作社电话" },
+    { "col": "D", "key": "item_name", "label": "商品名称" },
+    { "col": "E", "key": "qty_boxes", "label": "数量（箱）" },
+    { "col": "F", "key": "receiver_name", "label": "收货人" },
+    { "col": "G", "key": "shipping_address", "label": "收货地址" },
+    { "col": "H", "key": "unit_price_yuan", "label": "单价（元/箱）" },
+    { "col": "I", "key": "note", "label": "备注" }
+  ],
+  "rows": [
+    {
+      "rowNumber": 2,
+      "record_id": "R01",
+      "record_hint": "09-08 陈老师单",
+      "coop_name": "桥头合作社",
+      "coop_phone": "模拟专线-0101",
+      "item_name": "黔阳冰糖橙",
+      "qty_boxes": 5,
+      "receiver_name": "陈老师",
+      "shipping_address": "麓山南路18号",
+      "unit_price_yuan": 58,
+      "note": "合作社已接单"
+    },
+    {
+      "rowNumber": 3,
+      "record_id": "R02",
+      "record_hint": "09-08 待发草稿",
+      "coop_name": "桥头合作社",
+      "coop_phone": "模拟专线-0101",
+      "item_name": "黔阳冰糖橙礼盒",
+      "qty_boxes": 2,
+      "receiver_name": "林老师",
+      "shipping_address": "橘子洲街道9号",
+      "unit_price_yuan": 52,
+      "note": "待下午确认"
+    }
+  ]
+}

@@ -1,0 +1,1388 @@
+{
+  "generatedAt": "2026-12-15T10:49:45.064Z",
+  "totalPackages": 24,
+  "passedPackages": 24,
+  "failedPackages": 0,
+  "ag10P1006Checks": [
+    {
+      "ep": "E02",
+      "file": "lab/v1_原始台账.csv",
+      "ok": true
+    },
+    {
+      "ep": "E02",
+      "file": "lab/v2_合作社改地址.csv",
+      "ok": true
+    },
+    {
+      "ep": "E02",
+      "file": "lab/v3_仓库改数量_最终版.csv",
+      "ok": true
+    },
+    {
+      "ep": "E02",
+      "file": "student-handbook.md",
+      "ok": true
+    },
+    {
+      "ep": "E03",
+      "file": "lab/paper-slips-raw.json",
+      "ok": true
+    },
+    {
+      "ep": "E03",
+      "file": "student-handbook.md",
+      "ok": true
+    },
+    {
+      "ep": "E06",
+      "file": "student-handbook.md",
+      "ok": true
+    },
+    {
+      "ep": "E11",
+      "file": "student-handbook.md",
+      "ok": true
+    },
+    {
+      "ep": "E13",
+      "file": "lab/01-宽表合成样例与1NF反例.json",
+      "ok": true
+    }
+  ],
+  "packages": [
+    {
+      "ep": "E01",
+      "title": "入职与工具准备",
+      "isSqlLab": true,
+      "includedCount": 9,
+      "includedFiles": [
+        "README.md",
+        "lab/01-paper-slips-sample.json",
+        "lab/02-excel-overwrite-demo.json",
+        "lab/03-ssms-first-connection-samples.json",
+        "lab/04-first-connection-check.sql",
+        "lab/README.md",
+        "student-handbook.md",
+        "student/E01-三问回信模板.md",
+        "student/E01-独立任务单.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E01-student-package.zip",
+      "zipBytes": 19261,
+      "totalLinksChecked": 14,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E02",
+      "title": "数据管理与数据库系统",
+      "isSqlLab": false,
+      "includedCount": 13,
+      "includedFiles": [
+        "README.md",
+        "lab/compare-versions.mjs",
+        "lab/counterexamples.md",
+        "lab/v1_原始台账.csv",
+        "lab/v1_原始台账.json",
+        "lab/v2_合作社改地址.csv",
+        "lab/v2_合作社改地址.json",
+        "lab/v3_仓库改数量_最终版.csv",
+        "lab/v3_仓库改数量_最终版.json",
+        "student-handbook.md",
+        "student/practice-log.md",
+        "student/submission-template.md",
+        "student/task-sheet.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [],
+      "zipFile": "E02-student-package.zip",
+      "zipBytes": 24373,
+      "totalLinksChecked": 25,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E03",
+      "title": "数据模型、实体与联系",
+      "isSqlLab": false,
+      "includedCount": 8,
+      "includedFiles": [
+        "README.md",
+        "lab/counterexamples.md",
+        "lab/paper-slips-raw.json",
+        "lab/verify-entities-and-price.mjs",
+        "student-handbook.md",
+        "student/practice-log.md",
+        "student/submission-template.md",
+        "student/task-sheet.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [],
+      "zipFile": "E03-student-package.zip",
+      "zipBytes": 17295,
+      "totalLinksChecked": 12,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E04",
+      "title": "实验一 · E-R 图转关系模型",
+      "isSqlLab": false,
+      "includedCount": 6,
+      "includedFiles": [
+        "README.md",
+        "lab/mixed-order-sample.json",
+        "lab/schema-mapping-check.mjs",
+        "student-handbook.md",
+        "student/同桌互检与关系模式记录表.md",
+        "student/实验一-E-R图转关系模型指导书.md"
+      ],
+      "excludedCount": 7,
+      "excludedTeacherFiles": [
+        {
+          "file": "lab/correct-relation-schemas.json",
+          "reason": "命中教师专用文件黑名单"
+        },
+        {
+          "file": "lab/wrong-models-counterexamples.md",
+          "reason": "命中教师专用文件黑名单"
+        },
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [],
+      "zipFile": "E04-student-package.zip",
+      "zipBytes": 14945,
+      "totalLinksChecked": 5,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E05",
+      "title": "逻辑设计与物理设计",
+      "isSqlLab": false,
+      "includedCount": 9,
+      "includedFiles": [
+        "README.md",
+        "lab/change-requests-brief-e05.json",
+        "lab/change-requests-e05.json",
+        "lab/coop-signing-vs-report-e05.json",
+        "lab/evaluate-changes.mjs",
+        "student-handbook.md",
+        "student/E05-值班手册变更说明页模板.md",
+        "student/E05-学生任务书.md",
+        "student/E05-逻辑与物理变更分类记录单.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [],
+      "zipFile": "E05-student-package.zip",
+      "zipBytes": 17362,
+      "totalLinksChecked": 10,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E06",
+      "title": "关系代数基本与组合运算",
+      "isSqlLab": false,
+      "includedCount": 12,
+      "includedFiles": [
+        "README.md",
+        "lab/cooperative.csv",
+        "lab/counterexamples.md",
+        "lab/order_paid.csv",
+        "lab/product.csv",
+        "lab/relational-algebra-engine.mjs",
+        "lab/relations-e06.json",
+        "lab/req_category.csv",
+        "student-handbook.md",
+        "student/两份名单汇报模板.md",
+        "student/任务书与关系集合卡片.md",
+        "student/关系代数分步推演记录单.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [],
+      "zipFile": "E06-student-package.zip",
+      "zipBytes": 22151,
+      "totalLinksChecked": 24,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E07",
+      "title": "关系演算、安全性与等价性",
+      "isSqlLab": false,
+      "includedCount": 7,
+      "includedFiles": [
+        "README.md",
+        "lab/01-samples-e07.json",
+        "lab/02-eval-calculus-e07.mjs",
+        "lab/03-equivalence-and-safety-counterexamples.md",
+        "student-handbook.md",
+        "student/E07-反例归档与汇报模板.md",
+        "student/E07-独立任务单.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [],
+      "zipFile": "E07-student-package.zip",
+      "zipBytes": 14226,
+      "totalLinksChecked": 8,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E08",
+      "title": "SQL Server 概述",
+      "isSqlLab": true,
+      "includedCount": 9,
+      "includedFiles": [
+        "README.md",
+        "lab/01-环境身份四项核对.sql",
+        "lab/02-连错库与跨架构反例诊断.sql",
+        "lab/connection-snapshots.json",
+        "lab/env-diagnostic-sim.mjs",
+        "student-handbook.md",
+        "student/E08-值班手册动手前核对页模板.md",
+        "student/E08-学生任务书.md",
+        "student/E08-脱敏连接核对记录单.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E08-student-package.zip",
+      "zipBytes": 21833,
+      "totalLinksChecked": 16,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E09",
+      "title": "建库、建表、完整性与数据操作",
+      "isSqlLab": true,
+      "includedCount": 9,
+      "includedFiles": [
+        "README.md",
+        "lab/01-无约束反例.sql",
+        "lab/02-加约束建表.sql",
+        "lab/03-五组边界验证.sql",
+        "lab/04-错误反例与恢复.sql",
+        "student-handbook.md",
+        "student/E09-学生任务书.md",
+        "student/E09-许岚分栏决策回报模板.md",
+        "student/E09-边界预测与实操记录单.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [
+        "剔除教师/内部导航行: - 教学实施与教师指南：[teaching-plan.md](./teaching-plan.md) ｜ [teache",
+        "改写教师视角措辞: 必须向学生明确交底"
+      ],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E09-student-package.zip",
+      "zipBytes": 30782,
+      "totalLinksChecked": 20,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E10",
+      "title": "实验二 · 创建和管理数据库与表",
+      "isSqlLab": true,
+      "includedCount": 9,
+      "includedFiles": [
+        "README.md",
+        "lab/00-机房环境与空库核对.sql",
+        "lab/01-从空库建三表与合法基线.sql",
+        "lab/02-保留数据增产地列与边界验算.sql",
+        "lab/03-交换脚本反例与同库幂等复跑.sql",
+        "student-handbook.md",
+        "student/E10-学生实验任务书.md",
+        "student/E10-实验二交接与订单明细迁移模板.md",
+        "student/E10-异库首跑与同库复跑记录单.md"
+      ],
+      "excludedCount": 6,
+      "excludedTeacherFiles": [
+        {
+          "file": "lab/04-订单明细个人迁移参考与反例.sql",
+          "reason": "命中教师专用文件黑名单"
+        },
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E10-student-package.zip",
+      "zipBytes": 21023,
+      "totalLinksChecked": 9,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E11",
+      "title": "设计异常与函数依赖",
+      "isSqlLab": false,
+      "includedCount": 9,
+      "includedFiles": [
+        "README.md",
+        "lab/counterexamples.md",
+        "lab/fd-analyzer.mjs",
+        "lab/raw-wide-table-e11.json",
+        "lab/raw_order_sheet.csv",
+        "student-handbook.md",
+        "student/任务书与原始宽表样本.md",
+        "student/宽表诊断汇报模板.md",
+        "student/异常诊断与函数依赖记录单.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 1,
+      "strippedNotes": [],
+      "sqlSources": [],
+      "zipFile": "E11-student-package.zip",
+      "zipBytes": 20481,
+      "totalLinksChecked": 19,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E12",
+      "title": "实验三 · 表的数据操作",
+      "isSqlLab": true,
+      "includedCount": 9,
+      "includedFiles": [
+        "README.md",
+        "lab/01-起点初始化与先查核验.sql",
+        "lab/02-无WHERE误改反例与回滚恢复.sql",
+        "lab/03-增删改定向实操与回查验证.sql",
+        "lab/04-常见反例与SQLite差异说明.md",
+        "student-handbook.md",
+        "student/E12-增删改预测与实操记录单.md",
+        "student/E12-学生任务书.md",
+        "student/E12-许岚事故说明与修复回信模板.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E12-student-package.zip",
+      "zipBytes": 18771,
+      "totalLinksChecked": 12,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E13",
+      "title": "范式与候选码",
+      "isSqlLab": true,
+      "includedCount": 8,
+      "includedFiles": [
+        "README.md",
+        "lab/01-宽表合成样例与1NF反例.json",
+        "lab/02-函数依赖集与候选码推导.md",
+        "lab/03-1NF-2NF-3NF逐步分解与反例对照.sql",
+        "student-handbook.md",
+        "student/任务书.md",
+        "student/候选码与范式诊断工作纸.md",
+        "student/许岚重构评审回信模板.md"
+      ],
+      "excludedCount": 6,
+      "excludedTeacherFiles": [
+        {
+          "file": "lab/04-BCNF冷链专仓反例辨析.md",
+          "reason": "命中教师专用文件黑名单"
+        },
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E13-student-package.zip",
+      "zipBytes": 20058,
+      "totalLinksChecked": 12,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E14",
+      "title": "模式分解",
+      "isSqlLab": true,
+      "includedCount": 7,
+      "includedFiles": [
+        "README.md",
+        "lab/01-七表定稿与回连校验.sql",
+        "lab/lossless-join-verifier.mjs",
+        "lab/seven-table-dataset.json",
+        "student-handbook.md",
+        "student/E14-模式分解与七表回连实操单.md",
+        "student/七表定稿新旧对照与联合署名回信模板.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E14-student-package.zip",
+      "zipBytes": 19878,
+      "totalLinksChecked": 6,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E15",
+      "title": "简单查询、连接、子查询与统计",
+      "isSqlLab": true,
+      "includedCount": 7,
+      "includedFiles": [
+        "README.md",
+        "lab/01-七表2026-10试运行起点.sql",
+        "lab/03-TSQL专属语法TOP与SELECT_INTO对照.sql",
+        "student-handbook.md",
+        "student/任务书.md",
+        "student/双口径查询实操记录单.md",
+        "student/给老周的双口径统计说明模板.md"
+      ],
+      "excludedCount": 6,
+      "excludedTeacherFiles": [
+        {
+          "file": "lab/02-简单查询连接子查询与反例实算.sql",
+          "reason": "命中教师专用文件黑名单"
+        },
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E15-student-package.zip",
+      "zipBytes": 15800,
+      "totalLinksChecked": 12,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E16",
+      "title": "实验四 · 简单查询",
+      "isSqlLab": true,
+      "includedCount": 7,
+      "includedFiles": [
+        "README.md",
+        "lab/01-初始化七表与E16单表样本.sql",
+        "lab/signed-coops-readonly.json",
+        "student-handbook.md",
+        "student/任务书.md",
+        "student/单表查询实操记录单.md",
+        "student/月报核对回信模板.md"
+      ],
+      "excludedCount": 6,
+      "excludedTeacherFiles": [
+        {
+          "file": "lab/02-单表查询标准参考与反例对照.sql",
+          "reason": "命中教师专用文件黑名单"
+        },
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E16-student-package.zip",
+      "zipBytes": 15913,
+      "totalLinksChecked": 10,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E17",
+      "title": "实验五 · 高级查询",
+      "isSqlLab": true,
+      "includedCount": 12,
+      "includedFiles": [
+        "README.md",
+        "lab/01-初始化数据.sql",
+        "lab/02-内连接150元对比.sql",
+        "lab/03-外连接WHERE过滤陷阱反例.sql",
+        "lab/04-正确外连接与子查询100元口径.sql",
+        "lab/05-核对脚本.sql",
+        "lab/synthetic-dataset.json",
+        "student-handbook.md",
+        "student/2026-10-签约名单与合成订单快照.json",
+        "student/县里月报说明模板.md",
+        "student/口径对比记录表.md",
+        "student/实验五-学生独立实验指导书.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E17-student-package.zip",
+      "zipBytes": 35883,
+      "totalLinksChecked": 13,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E18",
+      "title": "视图与索引",
+      "isSqlLab": true,
+      "includedCount": 10,
+      "includedFiles": [
+        "README.md",
+        "lab/01-七表样本与运营视图.sql",
+        "lab/02-索引创建与失效改写.sql",
+        "lab/counterexamples-and-recovery.md",
+        "lab/verify-e18-sandbox.py",
+        "student-handbook.md",
+        "student/E18-运营慢查询原脚本-待排查.sql",
+        "student/任务书.md",
+        "student/视图边界与索引计划对照记录单.md",
+        "student/运营优化回信模板.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [
+        "改写教师视角措辞: 不含完整教师参考解答"
+      ],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E18-student-package.zip",
+      "zipBytes": 25433,
+      "totalLinksChecked": 11,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E19",
+      "title": "游标",
+      "isSqlLab": true,
+      "includedCount": 6,
+      "includedFiles": [
+        "README.md",
+        "lab/01-跨社退货样例与集合对账.sql",
+        "lab/02-SQLServer游标五步逐社结算模板.sql",
+        "student-handbook.md",
+        "student/E19-学生任务书与对账工作纸.md",
+        "student/E19-工单08试算样本与交接回信模板.md"
+      ],
+      "excludedCount": 6,
+      "excludedTeacherFiles": [
+        {
+          "file": "lab/03-游标三大反例与集合改写对照.sql",
+          "reason": "命中教师专用文件黑名单"
+        },
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E19-student-package.zip",
+      "zipBytes": 12925,
+      "totalLinksChecked": 6,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E20",
+      "title": "T-SQL 基础、数据类型与表达式",
+      "isSqlLab": true,
+      "includedCount": 11,
+      "includedFiles": [
+        "README.md",
+        "lab/01-整数除法与货币浮点精度对照.sql",
+        "lab/02-字符截断与日期时间类型核对.sql",
+        "lab/03-变量赋值差异与全局变量核对.sql",
+        "lab/04-运算符优先级与NULL防护对照.sql",
+        "lab/README.md",
+        "student-handbook.md",
+        "student/E20-两张异常试算单-待排查.sql",
+        "student/E20-学生独立实验单.md",
+        "student/E20-截断与尾差中间值试算记录单.md",
+        "student/E20-给许岚的0.01元尾差归属请示模板.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 1,
+      "strippedNotes": [],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E20-student-package.zip",
+      "zipBytes": 25963,
+      "totalLinksChecked": 17,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E21",
+      "title": "批处理、控制流与函数",
+      "isSqlLab": true,
+      "includedCount": 11,
+      "includedFiles": [
+        "README.md",
+        "lab/01-批处理GO与变量作用域反例与修复.sql",
+        "lab/02-控制流漏BEGIN_END与CASE边界反例.sql",
+        "lab/03-内置函数与三类自定义函数核对.sql",
+        "lab/04-WHILE循环边界与集合写法对照.sql",
+        "lab/README.md",
+        "student-handbook.md",
+        "student/E21-学生独立实验单.md",
+        "student/E21-苏瑾初版退款脚本v1-待排查.sql",
+        "student/E21-苏瑾脚本漏测排查报告模板.md",
+        "student/E21-边界预测与SSMS复核记录表.md"
+      ],
+      "excludedCount": 5,
+      "excludedTeacherFiles": [
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E21-student-package.zip",
+      "zipBytes": 29844,
+      "totalLinksChecked": 18,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E22",
+      "title": "存储过程与触发器",
+      "isSqlLab": true,
+      "includedCount": 9,
+      "includedFiles": [
+        "README.md",
+        "lab/01-初始化七表下单起点.sql",
+        "lab/02-反例-双扣库存与单行触发器.sql",
+        "lab/05-百箱双窗测试与边界记录.sql",
+        "lab/verify-e22-math.mjs",
+        "student-handbook.md",
+        "student/E22-存储过程与触发器实验记录单.md",
+        "student/E22-学生任务书.md",
+        "student/E22-测试覆盖边界与交接声明模板.md"
+      ],
+      "excludedCount": 7,
+      "excludedTeacherFiles": [
+        {
+          "file": "lab/03-修复-下单存储过程与集合触发器.sql",
+          "reason": "命中教师专用文件黑名单"
+        },
+        {
+          "file": "lab/04-DDL触发器防直播前误删表.sql",
+          "reason": "命中教师专用文件黑名单"
+        },
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [
+        "改写教师视角措辞: 不含完整教师参考解答"
+      ],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E22-student-package.zip",
+      "zipBytes": 23332,
+      "totalLinksChecked": 12,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E23",
+      "title": "事务与并发控制",
+      "isSqlLab": true,
+      "includedCount": 9,
+      "includedFiles": [
+        "README.md",
+        "lab/01-初始化七表并发起点.sql",
+        "lab/02-双会话丢失修改复现.sql",
+        "lab/04-隔离级别对照演练.sql",
+        "lab/verify-e23-math.mjs",
+        "student-handbook.md",
+        "student/E23-双会话并发实验记录单.md",
+        "student/E23-学生任务书.md",
+        "student/E23-恢复建议与复盘汇报模板.md"
+      ],
+      "excludedCount": 7,
+      "excludedTeacherFiles": [
+        {
+          "file": "lab/03-条件扣减与事务修复.sql",
+          "reason": "命中教师专用文件黑名单"
+        },
+        {
+          "file": "lab/05-死锁双会话复现与修复.sql",
+          "reason": "命中教师专用文件黑名单"
+        },
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [
+        "改写教师视角措辞: 不含完整教师参考解答"
+      ],
+      "sqlSources": [
+        "ag10-swarm"
+      ],
+      "zipFile": "E23-student-package.zip",
+      "zipBytes": 28165,
+      "totalLinksChecked": 13,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    },
+    {
+      "ep": "E24",
+      "title": "数据库维护与安全管理",
+      "isSqlLab": true,
+      "includedCount": 15,
+      "includedFiles": [
+        "README.md",
+        "lab/00-检查环境.sql",
+        "lab/01-建表与初始化.sql",
+        "lab/02-李四下单.sql",
+        "lab/03-两库对比.sql",
+        "lab/04-三库对比.sql",
+        "lab/05-王五下单并记录时间.sql",
+        "lab/06-仅限练习库模拟误改价.sql",
+        "lab/07-四库对比.sql",
+        "lab/counterexamples-and-recovery.md",
+        "lab/four-table-reference.json",
+        "student-handbook.md",
+        "student/任务书.md",
+        "student/值班交接回信模板.md",
+        "student/四库对比与恢复实操记录单.md"
+      ],
+      "excludedCount": 8,
+      "excludedTeacherFiles": [
+        {
+          "file": "lab/ag06-script-map.md",
+          "reason": "命中教师专用文件黑名单"
+        },
+        {
+          "file": "teaching-plan.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "teacher-runbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "handbook.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "acceptance.json",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "animation-storyboard.md",
+          "reason": "教师/内部文件，严格隔离"
+        },
+        {
+          "file": "lab/08-教师权限管理演示.sql",
+          "reason": "E24 教师专用演示脚本（严格禁入学生包）"
+        },
+        {
+          "file": "lab/99-教师专用清理.sql",
+          "reason": "E24 教师专用清理脚本（严格禁入学生包）"
+        }
+      ],
+      "rewrittenHandbookLinks": 0,
+      "strippedNotes": [
+        "改写教师视角措辞: 按任课教师确认采用",
+        "改写教师视角措辞: 本课采用教师拍板的",
+        "改写教师视角措辞: 配合教师演示理解",
+        "改写教师视角措辞: 不含完整教师演练解答"
+      ],
+      "sqlSources": [
+        "public-e24-readonly"
+      ],
+      "zipFile": "E24-student-package.zip",
+      "zipBytes": 28299,
+      "totalLinksChecked": 16,
+      "brokenLinks": [],
+      "missingOrEmpty": [],
+      "leaks": [],
+      "e24Checks": [],
+      "status": "PASS"
+    }
+  ]
+}

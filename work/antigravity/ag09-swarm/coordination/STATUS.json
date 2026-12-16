@@ -1,0 +1,626 @@
+{
+  "project": "星火数科·实习生的一学期（数据库篇）AG09 全学期课程研发蜂群",
+  "workspaceRoot": "work/antigravity/ag09-swarm",
+  "baseline": {
+    "branch": "main",
+    "commit": "68dc696",
+    "sourceOfTruth": {
+      "prd": "docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md",
+      "courseMapping": "docs/星火数科_启动评审/课程与工单映射.json",
+      "semesterDesign": "src/demo/semester.ts"
+    }
+  },
+  "updatedAt": "2026-12-15T17:27:00+08:00",
+  "updatedBy": "coord-ops",
+  "statusEnum": [
+    "未开始",
+    "开发中",
+    "初稿完成",
+    "待审核",
+    "返工中",
+    "已通过内容审核",
+    "已通过交互测试",
+    "待正式集成",
+    "待真实环境验证"
+  ],
+  "summary": {
+    "totalCourses": 24,
+    "totalPeriods": 48,
+    "calendarFormatSplit": {
+      "理论": 38,
+      "实验": 10
+    },
+    "recommendedRoomSplit": {
+      "教室": 8,
+      "机房": 16
+    },
+    "totalTickets": 10,
+    "totalKnowledgePoints": 175,
+    "courseStatusCounts": {
+      "未开始": 0,
+      "开发中": 0,
+      "初稿完成": 0,
+      "待审核": 0,
+      "返工中": 0,
+      "已通过内容审核": 24,
+      "已通过交互测试": 0,
+      "待正式集成": 0,
+      "待真实环境验证": 0
+    }
+  },
+  "workstreams": {
+    "coordination": {
+      "owner": "coord-ops",
+      "paths": [
+        "coordination/BOARD.md",
+        "coordination/STATUS.json",
+        "coordination/DECISIONS.md",
+        "coordination/ISSUES.md",
+        "HANDOFF.md"
+      ],
+      "status": "待正式集成",
+      "notes": "AG09 终审收官同步完成（#132）：24/24 课与 7/7 公共基线 100% 过审，0 未决 P0/P1，终版总交接已落盘。"
+    },
+    "standards": {
+      "owner": "a-arch",
+      "paths": [
+        "standards/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "qa-verifier 独立审核 PASS（#30，P0=0/P1=0/P2=1），审单见 qa/reviews/A-group-baseline-review.md。"
+    },
+    "curriculumAndKnowledge": {
+      "owner": "a-curriculum",
+      "paths": [
+        "curriculum/",
+        "business/",
+        "knowledge/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "qa-verifier 独立审核 PASS（#82，A 组 4/4 交叉一致性全通）；#128 已交付全学期收口清单 curriculum/PENDING_INTEGRATION_AND_FIELD_VERIFICATION.md。"
+    },
+    "storyAndCharacters": {
+      "owner": "a-story-cast",
+      "paths": [
+        "story/",
+        "characters/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "qa-verifier 独立审核 PASS（#62，P0=0/P1=0/P2=0），审单见 qa/reviews/A-group-baseline-review.md。"
+    },
+    "databaseArchitecture": {
+      "owner": "a-db-architect",
+      "paths": [
+        "database/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "qa-verifier 独立审核 PASS（#62，P0=0/P1=0/P2=1，verify_math.py 7/7 通过且 sqlServerTouched: false），审单见 qa/reviews/A-group-baseline-review.md。"
+    },
+    "artAnimationAudio": {
+      "owner": "d-art-anim",
+      "paths": [
+        "art/",
+        "animation/",
+        "audio/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "qa-verifier 独立审核 PASS（#70）；8/8 张专属国漫 16:9 原画已落盘并由美术总监实图验收 8/8 PASS，GENERATED_LOG.json 已刷新（#109）。"
+    },
+    "preview": {
+      "owner": "dev-preview",
+      "paths": [
+        "preview/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "qa-verifier 独立审核 PASS（#70）；v1.1 升级挂接 8/8 专属原画画廊、E13 10 行载荷与扩展只读白名单并通过 smoke-preview 101/101 PASS（#104）。"
+    },
+    "qaTooling": {
+      "owner": "qa-tooling",
+      "paths": [
+        "tests/",
+        "qa/automation/",
+        "reports/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "qa-verifier 独立复核 PASS（#120）且终版四项全量回归退出码 0（#132）：24/24 PASS（175/175 K）、预览器冒烟 101/101 PASS、context.py check OK、零越界修改。"
+    },
+    "qaVerifier": {
+      "owner": "qa-verifier",
+      "paths": [
+        "qa/reviews/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "名下 7/7 公共基线与工程模块 + 5/5 课（E02/E09/E17/E22/E23）100% PASS 清仓（#127）。"
+    },
+    "qaVerifierBatch2": {
+      "owner": "qa-verifier-2",
+      "paths": [
+        "qa/reviews-batch2/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "名下 8/8 课（E01/E06/E11/E12/E13/E15/E16/E24）100% PASS 清仓（#130）。"
+    },
+    "qaVerifierBatch3": {
+      "owner": "qa-verifier-3",
+      "paths": [
+        "qa/reviews-batch3/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "名下 6/6 课（E04/E14/E18/E19/E20/E21）100% PASS 清仓（#129）。"
+    },
+    "qaVerifierBatch4": {
+      "owner": "b-course-e09",
+      "paths": [
+        "qa/reviews-batch4/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "兼任 Verifier-4 审结 E10 PASS（#89），清仓完成。"
+    },
+    "qaVerifierBatch5": {
+      "owner": "a-curriculum",
+      "paths": [
+        "qa/reviews-batch5/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "兼任 Verifier-5 审结 E08 PASS（#91），清仓完成。"
+    },
+    "qaVerifierBatch6": {
+      "owner": "b-course-e02",
+      "paths": [
+        "qa/reviews-batch6/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "兼任 Verifier-6 审结 E05 第 2 轮 PASS（#110），清仓完成。"
+    },
+    "qaVerifierBatch7": {
+      "owner": "a-story-cast",
+      "paths": [
+        "qa/reviews-batch7/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "兼任 Verifier-7 审结 E07 PASS（#99），清仓完成。"
+    },
+    "qaVerifierBatch8": {
+      "owner": "b-course-e01",
+      "paths": [
+        "qa/reviews-batch8/"
+      ],
+      "status": "已通过内容审核",
+      "notes": "兼任 Verifier-8 审结 E03 PASS（#97），清仓完成。"
+    }
+  },
+  "courses": [
+    {
+      "id": "E01",
+      "session": 1,
+      "week": 1,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "入职与工具准备",
+      "tickets": ["T01"],
+      "knowledgeRange": "K001–K002",
+      "recommendedRoom": "教室",
+      "stage": "stage1",
+      "owner": "b-course-e01",
+      "batch": 2,
+      "status": "已通过内容审核",
+      "path": "courses/E01",
+      "reviewFile": "qa/reviews-batch2/E01-review.md",
+      "notes": "qa-verifier-2 第 1 轮独立审核 PASS（#61，P0=0/P1=0/P2=3），审单见 qa/reviews-batch2/E01-review.md。"
+    },
+    {
+      "id": "E02",
+      "session": 2,
+      "week": 1,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "数据管理与数据库系统",
+      "tickets": ["T01"],
+      "knowledgeRange": "K003–K009",
+      "recommendedRoom": "教室",
+      "stage": "stage1",
+      "owner": "b-course-e02",
+      "batch": 1,
+      "status": "已通过内容审核",
+      "path": "courses/E02",
+      "reviewFile": "qa/reviews/E02-review.md",
+      "notes": "qa-verifier 第 2 轮复核 PASS（#62，P0=0/P1=0/P2=0），DEF-E02-01 与 2 项 P2 全清零，审单见 qa/reviews/E02-review.md。"
+    },
+    {
+      "id": "E03",
+      "session": 3,
+      "week": 2,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "数据模型、实体与联系",
+      "tickets": ["T01"],
+      "knowledgeRange": "K010–K024",
+      "recommendedRoom": "教室",
+      "stage": "stage1",
+      "owner": "b-course-e02",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E03",
+      "reviewFile": "qa/reviews-batch8/E03-review.md",
+      "notes": "b-course-e01（Verifier-8）第 1 轮独立审核 PASS（#97，P0=0/P1=0/P2=3），审单见 qa/reviews-batch8/E03-review.md。"
+    },
+    {
+      "id": "E04",
+      "session": 4,
+      "week": 2,
+      "periods": 2,
+      "calendarFormat": "实验",
+      "title": "实验一 · E-R 图转关系模型",
+      "tickets": ["T01"],
+      "knowledgeRange": "K171",
+      "recommendedRoom": "机房",
+      "stage": "stage1",
+      "owner": "b-course-e04",
+      "batch": 2,
+      "status": "已通过内容审核",
+      "path": "courses/E04",
+      "reviewFile": "qa/reviews-batch3/E04-review.md",
+      "notes": "qa-verifier-3 第 1 轮独立审核 PASS（#66，P0=0/P1=0/P2=3，smoke-preview 62/62 通过），审单见 qa/reviews-batch3/E04-review.md。"
+    },
+    {
+      "id": "E05",
+      "session": 5,
+      "week": 3,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "逻辑设计与物理设计",
+      "tickets": ["T01"],
+      "knowledgeRange": "K025",
+      "recommendedRoom": "教室",
+      "stage": "stage1",
+      "owner": "a-story-cast",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E05",
+      "reviewFile": "qa/reviews-batch6/E05-review.md",
+      "notes": "b-course-e02（Verifier-6）第 2 轮复核 PASS（#110，P0=0/P1=0/P2=0，DEF-E05-01 清零），审单见 qa/reviews-batch6/E05-review.md。"
+    },
+    {
+      "id": "E06",
+      "session": 6,
+      "week": 3,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "关系代数基本与组合运算",
+      "tickets": ["T02"],
+      "knowledgeRange": "K026–K035",
+      "recommendedRoom": "教室",
+      "stage": "stage2",
+      "owner": "b-course-e06",
+      "batch": 1,
+      "status": "已通过内容审核",
+      "path": "courses/E06",
+      "reviewFile": "qa/reviews-batch2/E06-review.md",
+      "notes": "qa-verifier-2 第 1 轮独立审核 PASS（#64，P0=0/P1=0/P2=1），审单见 qa/reviews-batch2/E06-review.md。"
+    },
+    {
+      "id": "E07",
+      "session": 7,
+      "week": 4,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "关系演算、安全性与等价性",
+      "tickets": ["T02"],
+      "knowledgeRange": "K036–K039",
+      "recommendedRoom": "教室",
+      "stage": "stage2",
+      "owner": "b-course-e01",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E07",
+      "reviewFile": "qa/reviews-batch7/E07-review.md",
+      "notes": "a-story-cast（Verifier-7）第 1 轮独立审核 PASS（#99，P0=0/P1=0/P2=1，已验证 E07-P0-01 清零），审单见 qa/reviews-batch7/E07-review.md。"
+    },
+    {
+      "id": "E08",
+      "session": 8,
+      "week": 4,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "SQL Server 概述",
+      "tickets": ["T04"],
+      "knowledgeRange": "K060–K067",
+      "recommendedRoom": "机房",
+      "stage": "stage3",
+      "owner": "b-course-e09",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E08",
+      "reviewFile": "qa/reviews-batch5/E08-review.md",
+      "notes": "a-curriculum（Verifier-5）第 1 轮独立审核 PASS（#91，P0=0/P1=0/P2=2），审单见 qa/reviews-batch5/E08-review.md。"
+    },
+    {
+      "id": "E09",
+      "session": 9,
+      "week": 5,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "建库、建表、完整性与数据操作",
+      "tickets": ["T04", "T05"],
+      "knowledgeRange": "K068–K077、K157–K162、K078–K080",
+      "recommendedRoom": "机房",
+      "stage": "stage3",
+      "owner": "b-course-e09",
+      "batch": 1,
+      "status": "已通过内容审核",
+      "path": "courses/E09",
+      "reviewFile": "qa/reviews/E09-review.md",
+      "notes": "qa-verifier 第 1 轮独立审核 PASS（#46，P0=0/P1=0/P2=2），审单见 qa/reviews/E09-review.md。"
+    },
+    {
+      "id": "E10",
+      "session": 10,
+      "week": 5,
+      "periods": 2,
+      "calendarFormat": "实验",
+      "title": "实验二 · 创建和管理数据库与表",
+      "tickets": ["T04"],
+      "knowledgeRange": "K172",
+      "recommendedRoom": "机房",
+      "stage": "stage3",
+      "owner": "a-db-architect",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E10",
+      "reviewFile": "qa/reviews-batch4/E10-review.md",
+      "notes": "b-course-e09（Verifier-4）第 1 轮独立审核 PASS（#89，P0=0/P1=0/P2=2），审单见 qa/reviews-batch4/E10-review.md。"
+    },
+    {
+      "id": "E11",
+      "session": 11,
+      "week": 6,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "设计异常与函数依赖",
+      "tickets": ["T03"],
+      "knowledgeRange": "K040–K051",
+      "recommendedRoom": "教室",
+      "stage": "stage4",
+      "owner": "b-course-e06",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E11",
+      "reviewFile": "qa/reviews-batch2/E11-review.md",
+      "notes": "qa-verifier-2 第 1 轮独立审核 PASS（#113，P0=0/P1=0/P2=2），审单见 qa/reviews-batch2/E11-review.md。"
+    },
+    {
+      "id": "E12",
+      "session": 12,
+      "week": 6,
+      "periods": 2,
+      "calendarFormat": "实验",
+      "title": "实验三 · 表的数据操作",
+      "tickets": ["T05"],
+      "knowledgeRange": "K173、K078–K080",
+      "recommendedRoom": "机房",
+      "stage": "stage4",
+      "owner": "dev-preview",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E12",
+      "reviewFile": "qa/reviews-batch2/E12-review.md",
+      "notes": "qa-verifier-2 第 1 轮独立审核 PASS（#102，P0=0/P1=0/P2=3），审单见 qa/reviews-batch2/E12-review.md。"
+    },
+    {
+      "id": "E13",
+      "session": 13,
+      "week": 7,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "范式与候选码",
+      "tickets": ["T03"],
+      "knowledgeRange": "K052–K056",
+      "recommendedRoom": "教室",
+      "stage": "stage4",
+      "owner": "b-course-e13",
+      "batch": 2,
+      "status": "已通过内容审核",
+      "path": "courses/E13",
+      "reviewFile": "qa/reviews-batch2/E13-review.md",
+      "notes": "qa-verifier-2 第 1 轮独立审核 PASS（#71，P0=0/P1=0/P2=1），审单见 qa/reviews-batch2/E13-review.md。"
+    },
+    {
+      "id": "E14",
+      "session": 14,
+      "week": 7,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "模式分解",
+      "tickets": ["T03"],
+      "knowledgeRange": "K057–K059",
+      "recommendedRoom": "机房",
+      "stage": "stage4",
+      "owner": "b-course-e04",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E14",
+      "reviewFile": "qa/reviews-batch3/E14-review.md",
+      "notes": "qa-verifier-3 第 1 轮独立审核 PASS（#100，P0=0/P1=0/P2=3），审单见 qa/reviews-batch3/E14-review.md。"
+    },
+    {
+      "id": "E15",
+      "session": 15,
+      "week": 8,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "简单查询、连接、子查询与统计",
+      "tickets": ["T05", "T06"],
+      "knowledgeRange": "K081–K088、K089–K099",
+      "recommendedRoom": "机房",
+      "stage": "stage5",
+      "owner": "b-course-e13",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E15",
+      "reviewFile": "qa/reviews-batch2/E15-review.md",
+      "notes": "qa-verifier-2 第 1 轮独立审核 PASS（#108，P0=0/P1=0/P2=2），审单见 qa/reviews-batch2/E15-review.md。"
+    },
+    {
+      "id": "E16",
+      "session": 16,
+      "week": 8,
+      "periods": 2,
+      "calendarFormat": "实验",
+      "title": "实验四 · 简单查询",
+      "tickets": ["T05"],
+      "knowledgeRange": "K174",
+      "recommendedRoom": "机房",
+      "stage": "stage5",
+      "owner": "d-art-anim",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E16",
+      "reviewFile": "qa/reviews-batch2/E16-review.md",
+      "notes": "qa-verifier-2 第 1 轮独立审核 PASS（#130，P0=0/P1=0/P2=2），审单见 qa/reviews-batch2/E16-review.md。"
+    },
+    {
+      "id": "E17",
+      "session": 17,
+      "week": 9,
+      "periods": 2,
+      "calendarFormat": "实验",
+      "title": "实验五 · 高级查询",
+      "tickets": ["T06"],
+      "knowledgeRange": "K175（同课回顾 K089、K090）",
+      "recommendedRoom": "机房",
+      "stage": "stage5",
+      "owner": "b-course-e17",
+      "batch": 1,
+      "status": "已通过内容审核",
+      "path": "courses/E17",
+      "reviewFile": "qa/reviews/E17-review.md",
+      "notes": "qa-verifier 第 2 轮复审 PASS（#127，P0=0/P1=0/P2=0，全部缺陷清零），审单见 qa/reviews/E17-review.md。"
+    },
+    {
+      "id": "E18",
+      "session": 18,
+      "week": 10,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "视图与索引",
+      "tickets": ["T07"],
+      "knowledgeRange": "K100–K106",
+      "recommendedRoom": "机房",
+      "stage": "stage5",
+      "owner": "a-arch",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E18",
+      "reviewFile": "qa/reviews-batch3/E18-review.md",
+      "notes": "qa-verifier-3 第 2 轮复核 PASS（#125，P0=0/P1=0/P2=0，全部缺陷清零），审单见 qa/reviews-batch3/E18-review.md。"
+    },
+    {
+      "id": "E19",
+      "session": 19,
+      "week": 11,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "游标",
+      "tickets": ["T07"],
+      "knowledgeRange": "K107–K108",
+      "recommendedRoom": "机房",
+      "stage": "stage5",
+      "owner": "a-db-architect",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E19",
+      "reviewFile": "qa/reviews-batch3/E19-review.md",
+      "notes": "qa-verifier-3 第 2 轮复核 PASS（#129，P0=0/P1=0/P2=0，全部缺陷清零），审单见 qa/reviews-batch3/E19-review.md。"
+    },
+    {
+      "id": "E20",
+      "session": 20,
+      "week": 12,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "T-SQL 基础、数据类型与表达式",
+      "tickets": ["T08A"],
+      "knowledgeRange": "K109–K118",
+      "recommendedRoom": "机房",
+      "stage": "stage5",
+      "owner": "b-course-e21",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E20",
+      "reviewFile": "qa/reviews-batch3/E20-review.md",
+      "notes": "qa-verifier-3 第 1 轮独立审核 PASS（#118，P0=0/P1=0/P2=3），审单见 qa/reviews-batch3/E20-review.md。"
+    },
+    {
+      "id": "E21",
+      "session": 21,
+      "week": 13,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "批处理、控制流与函数",
+      "tickets": ["T08A"],
+      "knowledgeRange": "K119–K129",
+      "recommendedRoom": "机房",
+      "stage": "stage5",
+      "owner": "b-course-e21",
+      "batch": 2,
+      "status": "已通过内容审核",
+      "path": "courses/E21",
+      "reviewFile": "qa/reviews-batch3/E21-review.md",
+      "notes": "qa-verifier-3 第 2 轮复核 PASS（#114，P0=0/P1=0/P2=0，全部缺陷清零），审单见 qa/reviews-batch3/E21-review.md。"
+    },
+    {
+      "id": "E22",
+      "session": 22,
+      "week": 14,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "存储过程与触发器",
+      "tickets": ["T08B"],
+      "knowledgeRange": "K130–K138",
+      "recommendedRoom": "机房",
+      "stage": "stage5",
+      "owner": "b-course-e23",
+      "batch": 3,
+      "status": "已通过内容审核",
+      "path": "courses/E22",
+      "reviewFile": "qa/reviews/E22-review.md",
+      "notes": "qa-verifier 第 1 轮独立审核 PASS（#117，P0=0/P1=0/P2=3），审单见 qa/reviews/E22-review.md。"
+    },
+    {
+      "id": "E23",
+      "session": 23,
+      "week": 15,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "事务与并发控制",
+      "tickets": ["T09"],
+      "knowledgeRange": "K139–K143",
+      "recommendedRoom": "机房",
+      "stage": "stage5",
+      "owner": "b-course-e23",
+      "batch": 1,
+      "status": "已通过内容审核",
+      "path": "courses/E23",
+      "reviewFile": "qa/reviews/E23-review.md",
+      "notes": "qa-verifier 第 1 轮独立审核 PASS（#65，P0=0/P1=0/P2=1），审单见 qa/reviews/E23-review.md。"
+    },
+    {
+      "id": "E24",
+      "session": 24,
+      "week": 16,
+      "periods": 2,
+      "calendarFormat": "理论",
+      "title": "数据库维护与安全管理",
+      "tickets": ["T10"],
+      "knowledgeRange": "K163–K170、K144–K156",
+      "recommendedRoom": "机房",
+      "stage": "stage6",
+      "owner": "a-arch",
+      "batch": 2,
+      "status": "已通过内容审核",
+      "path": "courses/E24",
+      "reviewFile": "qa/reviews-batch2/E24-review.md",
+      "notes": "qa-verifier-2 第 1 轮独立审核 PASS（#83，P0=0/P1=0/P2=1，严格四表 XiangNong_Lab 与零覆写 AG06），审单见 qa/reviews-batch2/E24-review.md。"
+    }
+  ]
+}

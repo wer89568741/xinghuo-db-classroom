@@ -1,0 +1,1560 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "owner": "d-art-anim",
+  "courseId": "database",
+  "projectId": "xiangnong",
+  "playerProtocol": {
+    "referenceAdapter": "work/ag06-opening/正式课件接入.md",
+    "referenceEngine": "work/ag06-opening/index.html",
+    "designCanvas": { "width": 1920, "height": 1080, "safeMarginPct": 5, "fallbackAspect": "4:3" },
+    "unifiedCommands": ["prev", "next", "skip", "replay", "quiet", "pause", "full"],
+    "teacherControlRedlines": {
+      "noAutoAdvance": true,
+      "f7QuietModeSupported": true,
+      "f8FullPauseSupported": true,
+      "reducedMotionStaticEndframe": true,
+      "silentReadableRequired": true
+    },
+    "productionTiers": {
+      "key_drama": ["E01", "E12", "E17", "E23", "E24"],
+      "standard_drama": ["E03", "E09", "E11", "E14", "E18", "E22"],
+      "daily_office": ["E02", "E04", "E05", "E06", "E07", "E08", "E10", "E13", "E15", "E16", "E19", "E20", "E21"]
+    }
+  },
+  "openings": [
+    {
+      "episodeId": "E01",
+      "lessonNo": 1,
+      "week": 1,
+      "act": 1,
+      "stageId": "stage1",
+      "title": "入职与工具准备",
+      "storyTitle": "差一分钟",
+      "tickets": ["T01"],
+      "knowledgeIds": ["K001", "K002"],
+      "suggestedRoom": "教室",
+      "productionTier": "key_drama",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 12.0,
+        "visualMode": "modern_urban_donghua",
+        "composition": "16:9 横屏对称双人定格：长沙早高峰园区玻璃门外，左侧陈一航刚伸手指向停车场，右侧唐悦忍笑望向他，脚边散落两份同款报到通知，下沿 20% 留白排字",
+        "colorMood": "清晨金橘天光 #FFB35B 与墨蓝建筑玻璃 #122F49 碰撞，青春通勤明快感",
+        "castPlacement": [
+          { "roleId": "chen", "position": "left_third", "proportion": "adult_donghua", "pose": "伸手指错路、略慌不服气", "prop": "斜挎包、报到通知" },
+          { "roleId": "tang", "position": "right_third", "proportion": "adult_donghua", "pose": "顺着手指看去忍俊不禁", "prop": "透明证件套、报到通知" }
+        ],
+        "cameraMovement": "0-2.5s 湘江晨光微推 → 2.5-6.5s 复用 e01-act1 跑向园区转角碰撞剪辑 → 6.5-10.0s 玻璃门前双人定格微风吹动纸角 → 10.0-12.0s 左侧片名笔锋揭开定格",
+        "animationBeats": [
+          { "t": "0.0-2.5s", "action": "湘江清晨天光过渡至手机 08:56 报到提醒" },
+          { "t": "2.5-6.5s", "action": "陈一航与唐悦分头赶路并在转角轻碰，通知纸角微扬" },
+          { "t": "6.5-9.8s", "action": "双人同框定格，发丝与纸角柔和律动，弹出选角悬念提示" },
+          { "t": "9.8-12.0s", "action": "主标题《差一分钟》与工单 T01 徽标落位，保持低频待机" }
+        ],
+        "formalCopy": {
+          "kicker": "第 01 课 · 工单 T01 · 湘农鲜达 V1.0",
+          "mainTitle": "差一分钟",
+          "subtitle": "入职与工具准备 · 桥头合作社的橙子，要不要补发？",
+          "hookLine": "合作社记 5 箱，仓库说 3 箱已发完。下一通电话，你打算先问哪一句？"
+        },
+        "reusableAssets": ["public/e24/assets/xiangjiang.png", "public/e24/assets/glass-door.jpg", "public/media/e01-act1.mp4", "public/e24/assets/portrait-chen.jpg", "public/e24/assets/portrait-tang.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["08:56 报到时钟", "玻璃门“推”字标识", "双人姓名与“今天，你是谁？”", "接单 5 箱 vs 发货 3 箱对比卡"]
+      },
+      "page2_goals": {
+        "durationSec": 6.5,
+        "carrierStyle": "许岚宝蓝文件夹翻开装订入职单（#285E9B + #FFFDF5）",
+        "castPlacement": [
+          { "roleId": "xu", "position": "right_edge", "proportion": "adult_donghua", "pose": "手持宝蓝文件夹温和微笑交办", "prop": "蓝文件夹、对折纸单" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.8s", "action": "宝蓝色夹页横向滑入并绕装订边翻开，露出纸白任务单" },
+          { "t": "1.8-4.8s", "action": "三条可检验目标与 K001/K002 徽章自上而下依次显现" },
+          { "t": "4.8-6.5s", "action": "许岚点头定格，停留在“由教师手动进入办公室”状态" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K001", "objective": "能对照接单纸条与发货登记找出至少 1 处无法被纸条证明的事实缺口，并列出回电话前必须核实的 3 个问题", "proof": "纸单疑问批注与三问回信清单" },
+          { "knowledgeId": "K002", "objective": "能辨认 SSMS 首次连接查询输出的版本号与当前数据库名，明确教室演示与机房个人连接复验的边界", "proof": "连接结果辨认记录与机房补验清单" }
+        ],
+        "preClassPredictionPrompt": "接单 5 箱、发货 3 箱，现在就补发两箱，你敢点确认吗？",
+        "handoverCta": "进入研发一组 · 选角并打开第一封工单"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "first"
+      }
+    },
+    {
+      "episodeId": "E02",
+      "lessonNo": 2,
+      "week": 1,
+      "act": 1,
+      "stageId": "stage1",
+      "title": "数据管理与数据库系统",
+      "storyTitle": "到底听谁的 Excel",
+      "tickets": ["T01"],
+      "knowledgeIds": ["K003", "K004", "K005", "K006", "K007", "K008", "K009"],
+      "suggestedRoom": "教室",
+      "productionTier": "daily_office",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "左 40% 片名与三份“最终版”文件时间戳竖排卡片，右 60% 桌面台账冲突近景（三层表格高亮格与纸单便利贴）",
+        "colorMood": "暖白桌面 #F7F5F0 与琥珀冲突高亮 #D97706、告警红 #DC2626 形成清晰审阅焦点",
+        "castPlacement": [
+          { "roleId": "zhou", "position": "top_right_badge", "proportion": "avatar_card", "pose": "语音/邮件来电浮卡", "prop": "三份同名附件" },
+          { "roleId": "tang", "position": "bottom_right_subtle", "proportion": "adult_donghua", "pose": "侧身对照两个版本单元格", "prop": "便签本" }
+        ],
+        "cameraMovement": "0-3.0s 桌面台账近景缓慢右移聚焦冲突单元格 → 3.0-6.5s 三份最终版文件卡片依次叠压弹出 → 6.5-9.5s 左侧标题落定",
+        "animationBeats": [
+          { "t": "0.0-2.8s", "action": "镜头扫过三张叠压的台账表格，两处覆盖格交替闪烁琥珀色框" },
+          { "t": "2.8-6.2s", "action": "老周邮件浮卡划入，先后标出 v1 原始、v2 改地址、v3 改数量最终版" },
+          { "t": "6.2-9.5s", "action": "主标题《到底听谁的 Excel》定格，留白呈现预测悬念" }
+        ],
+        "formalCopy": {
+          "kicker": "第 02 课 · 工单 T01 · 数据库概论",
+          "mainTitle": "到底听谁的 Excel",
+          "subtitle": "数据管理与数据库系统 · 三份最终版，留哪份？",
+          "hookLine": "合作社改了地址，仓库改了数量，两个人都点了保存——为什么最后只剩一半是对的？"
+        },
+        "reusableAssets": ["work/ag06-opening/assets/desk.jpg", "public/e24/assets/avatar-zhou.jpg", "public/e24/assets/portrait-tang.jpg"],
+        "plannedSceneAsset": "work/antigravity/ag09-swarm/art/generated/e02_excel_chaos_desk.png",
+        "silentReadableAnchors": ["三份文件名带时间戳标签", "地址覆盖与数量变更红框高亮", "老周发件人头像徽章"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "研发一组工单核查纸（纸白 #FFFDF5 + 强调蓝 #105680 边栏）",
+        "castPlacement": [
+          { "roleId": "tang", "position": "right_edge", "proportion": "adult_donghua", "pose": "手持核对清单", "prop": "便签" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "台账差异卡片收拢为左侧清单栏，右页展开今日任务" },
+          { "t": "1.5-4.2s", "action": "三条可检验目标逐条滑入并点亮对应 K003–K009 编号" },
+          { "t": "4.2-5.5s", "action": "静止停留待教师进入工位对比工具" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K003-K006", "objective": "能用同一份湘农鲜达冲突台账，分别举出数据、数据库、DBMS 与数据库系统的具体实例", "proof": "四概念业务对照表" },
+          { "knowledgeId": "K007-K009", "objective": "能准确指出两次保存中被覆盖的单元格，并说明 DBMS 的并发控制、权限管理与恢复机制分别防住哪类事故", "proof": "版本覆盖还原记录与职责清单" }
+        ],
+        "preClassPredictionPrompt": "两个人都点了保存，地址和数量就都改好了吗？",
+        "handoverCta": "打开主角电脑 · 回放三份最终版冲突"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E03",
+      "lessonNo": 3,
+      "week": 2,
+      "act": 1,
+      "stageId": "stage1",
+      "title": "数据模型、实体与联系",
+      "storyTitle": "两位陈老师，五箱橙子",
+      "tickets": ["T01"],
+      "knowledgeIds": ["K010", "K011", "K012", "K013", "K014", "K015", "K016", "K017", "K018", "K019", "K020", "K021", "K022", "K023", "K024"],
+      "suggestedRoom": "教室",
+      "productionTier": "standard_drama",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 10.0,
+        "visualMode": "modern_urban_donghua",
+        "composition": "中景分屏：中间并排摊开首课两张同名“陈老师”纸单，左侧陈一航拿着准备补发的便利贴欲言又止，右侧唐悦指着单据空白的订单号位置",
+        "colorMood": "柔和纸白与暖橙光影，强调细节核查的清晰节奏",
+        "castPlacement": [
+          { "roleId": "chen", "position": "left_quarter", "proportion": "adult_donghua", "pose": "收起准备补发的纸条", "prop": "补发便签" },
+          { "roleId": "tang", "position": "right_quarter", "proportion": "adult_donghua", "pose": "点出两张单据缺少共同订单号", "prop": "荧光笔" }
+        ],
+        "cameraMovement": "0-3.5s 回看 E01 两张纸单并排推近 → 3.5-7.0s 两位陈老师姓名高亮并分裂为 C1/C2 实体轮廓 → 7.0-10.0s 双人立绘收帧定格",
+        "animationBeats": [
+          { "t": "0.0-3.2s", "action": "两张纸单从画面两侧滑入并排，高亮相邻的“收货人陈老师”" },
+          { "t": "3.2-6.8s", "action": "老周回电摘要条闪现“同一天有两位陈老师”，姓名框拆分为独立编号框" },
+          { "t": "6.8-10.0s", "action": "主标题《两位陈老师，五箱橙子》浮现定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 03 课 · 工单 T01 · 概念与关系模型",
+          "mainTitle": "两位陈老师，五箱橙子",
+          "subtitle": "数据模型、实体与联系 · 两位同名顾客，订单怎么认？",
+          "hookLine": "同一款橙子今天涨了价，昨天那笔订单上的成交价也要跟着变吗？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-chen.jpg", "public/e24/assets/portrait-tang.jpg", "public/e24/assets/avatar-zhou.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["两位“陈老师”同名冲突标红", "单号缺失虚线框", "今日现价 vs 昨日成交价对比标签"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "实体-属性-联系分栏核对纸",
+        "castPlacement": [
+          { "roleId": "chen", "position": "right_edge", "proportion": "adult_donghua", "pose": "对照单据标注主码外码", "prop": "草图纸" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "四张实体卡（顾客/商品/订单/明细）折入左列" },
+          { "t": "1.5-4.3s", "action": "三条可检验目标绑定 K010–K024 依次展开" },
+          { "t": "4.3-5.5s", "action": "静态停留待教师开课" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K010-K016", "objective": "能从原始纸单准确拆分顾客、商品、订单与订单明细，说明数量与历史成交价各自归属的位置", "proof": "字段归属草图与成交价锁定说明" },
+          { "knowledgeId": "K018-K024", "objective": "能用主码与外码还原两位同名陈老师的购买记录，并指明“本车已发完”仍缺少的物流证据", "proof": "编号还原记录与仓库待追问项清单" }
+        ],
+        "preClassPredictionPrompt": "如果只保留顾客姓名和商品现价，昨天哪两件事就再也说不清了？",
+        "handoverCta": "进入工位 · 拆解纸单实体与属性"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E04",
+      "lessonNo": 4,
+      "week": 2,
+      "act": 1,
+      "stageId": "stage1",
+      "title": "实验一 · E-R 图转关系模型",
+      "storyTitle": "你画的是组织架构图吗",
+      "tickets": ["T01"],
+      "knowledgeIds": ["K171"],
+      "suggestedRoom": "机房",
+      "productionTier": "daily_office",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "玻璃白板居中占画幅 65%，白板上树形层级箭头被暖橙色圆圈圈出争议点，左下切入唐悦与陈一航对视辩论半身框",
+        "colorMood": "清爽玻璃白板蓝白基调 + 柑橘暖橙标记线条",
+        "castPlacement": [
+          { "roleId": "chen", "position": "bottom_left", "proportion": "adult_donghua", "pose": "挠头看自己画的上下级树图", "prop": "蓝马克笔" },
+          { "roleId": "tang", "position": "bottom_right", "proportion": "adult_donghua", "pose": "指着混合水果订单反问", "prop": "混合订单便签" }
+        ],
+        "cameraMovement": "0-3.5s 玻璃白板全景缓慢推向订单-商品连线 → 3.5-7.0s 树形连线变换为多对多菱形联系示意 → 7.0-9.5s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.2s", "action": "白板呈现从上往下的合作社-商品-订单连线" },
+          { "t": "3.2-6.5s", "action": "一笔包含冰糖橙与猕猴桃的混合订单卡滑入，交叉连线亮起" },
+          { "t": "6.5-9.5s", "action": "主标题《你画的是组织架构图吗》与实验一徽章定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 04 课 · 实验一 · 工单 T01",
+          "mainTitle": "你画的是组织架构图吗",
+          "subtitle": "E-R 图转关系模型 · 一张订单里装了两种水果",
+          "hookLine": "订单和商品之间如果只画一条线，每种水果各买了几箱应该写在哪儿？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-chen.jpg", "public/e24/assets/portrait-tang.jpg"],
+        "plannedSceneAsset": "work/antigravity/ag09-swarm/art/generated/e04_er_whiteboard.png",
+        "silentReadableAnchors": ["一单两果示意图", "M:N 多对多问号高亮", "实验一机房实操标识"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "机房实验一交付验收单",
+        "castPlacement": [
+          { "roleId": "tang", "position": "right_edge", "proportion": "adult_donghua", "pose": "展示关系模式标键范例框架", "prop": "白板笔" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.6s", "action": "E-R 菱形图标折叠为目标页左栏" },
+          { "t": "1.6-4.4s", "action": "实验一三步验收要求（绘联系→转关系→同桌反向读图）显现" },
+          { "t": "4.4-5.5s", "action": "停留等待教师切入绘图与映射工作台" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K171", "objective": "能独立绘制涵盖顾客、合作社、商品与订单的 E-R 图并标明 1:N / M:N 联系基数", "proof": "个人 E-R 图文件" },
+          { "knowledgeId": "K171", "objective": "能将多对多联系转换为独立订单明细关系模式并标注主外键，经同桌反向读出“一单多品”与“一品多单”", "proof": "关系模式清单与同桌交叉读图签核" }
+        ],
+        "preClassPredictionPrompt": "再给同一张订单加两种水果，怎样从你的图上读出各买了几箱？",
+        "handoverCta": "进入机房工作台 · 开启 E-R 转关系映射"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E05",
+      "lessonNo": 5,
+      "week": 3,
+      "act": 1,
+      "stageId": "stage1",
+      "title": "逻辑设计与物理设计",
+      "storyTitle": "陆工的抽屉里有什么",
+      "tickets": ["T01"],
+      "knowledgeIds": ["K025"],
+      "suggestedRoom": "教室",
+      "productionTier": "daily_office",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.0,
+        "visualMode": "office_chibi_establishing",
+        "composition": "常驻白色微缩办公室局部推进至陆工工位侧视角，画面右侧浮现陆工与苏瑾简短立绘切镜及三张改过日期的休假单意象卡",
+        "colorMood": "干净微缩白与深蓝保温杯稳重色调，引出成长线《陆工今天休假》伏笔",
+        "castPlacement": [
+          { "roleId": "lu", "position": "left_back_desk", "proportion": "chibi_2_5_then_portrait", "pose": "稳坐工位拧保温杯", "prop": "深蓝保温杯、抽屉休假单" },
+          { "roleId": "su", "position": "mid_back_desk", "proportion": "adult_donghua_inset", "pose": "摘下一边耳机爆料往事", "prop": "颈挂耳机" }
+        ],
+        "cameraMovement": "0-3.0s 白色办公室轻俯视缓推向陆工桌角保温杯 → 3.0-6.5s 抽屉里改过日期的休假单与三社签约清单卡掠过 → 6.5-9.0s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.0s", "action": "微缩办公室全景中高亮陆工工位深蓝保温杯与桌边手册" },
+          { "t": "3.0-6.2s", "action": "逻辑结构卡片（字段/键）与物理存储卡片（文件/索引）双层错位展开" },
+          { "t": "6.2-9.0s", "action": "主标题《陆工的抽屉里有什么》定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 05 课 · 工单 T01 · 成长线伏笔",
+          "mainTitle": "陆工的抽屉里有什么",
+          "subtitle": "逻辑设计与物理设计 · 换个存储位置，会改掉订单吗？",
+          "hookLine": "同样叫“调整数据库”，哪一种改动必须先向合作社重新确认？"
+        },
+        "reusableAssets": ["public/e24/assets/office.jpg", "work/antigravity/ag07-living-office/src/assets/props/prop-lu_thermos.png", "public/e24/assets/portrait-lu.jpg", "public/e24/assets/portrait-su.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["逻辑层 vs 物理层分层示意卡", "改过日期的休假单图标", "值班手册新增页标记"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "值班手册变更评估单",
+        "castPlacement": [
+          { "roleId": "lu", "position": "right_edge", "proportion": "adult_donghua", "pose": "手持深蓝保温杯沉稳提示", "prop": "深蓝保温杯" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "手册书签滑入展开逻辑/物理双列核对表" },
+          { "t": "1.5-4.3s", "action": "K025 目标与数据独立性验收条目依次亮起" },
+          { "t": "4.3-5.5s", "action": "停留等待教师切入课堂推演" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K025", "objective": "能将给定的数据库变更需求准确划分为逻辑设计变更与物理设计变更，并分别指明受影响对象", "proof": "逻辑/物理变更分类矩阵" },
+          { "knowledgeId": "K025", "objective": "能用一笔旧订单证明物理存储与索引调整不会改变业务含义，并列出必须找业务方确认的变更清单", "proof": "值班手册设计说明页" }
+        ],
+        "preClassPredictionPrompt": "只调整了索引位置，老周需要收到一份新的订单说明吗？为什么？",
+        "handoverCta": "打开值班手册 · 核对两类设计变更"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E06",
+      "lessonNo": 6,
+      "week": 3,
+      "act": 1,
+      "stageId": "stage2",
+      "title": "关系代数基本与组合运算",
+      "storyTitle": "名单上少了一个人",
+      "tickets": ["T02"],
+      "knowledgeIds": ["K026", "K027", "K028", "K029", "K030", "K031", "K032", "K033", "K034", "K035"],
+      "suggestedRoom": "教室",
+      "productionTier": "daily_office",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "左侧签约三社通讯录卡片（COOP_A/B/C），右侧运营成交表仅剩两行（COOP_A/B），中央以虚线差集箭头指向消失的第三家 COOP_C",
+        "colorMood": "清爽冷蓝与琥珀缺失高亮，铺垫价值线《消失的第三家合作社》第一颗种子",
+        "castPlacement": [
+          { "roleId": "zhou", "position": "left_inset", "proportion": "adult_donghua", "pose": "手持电话核对县里回访名单", "prop": "手机、签约清单" },
+          { "roleId": "chen", "position": "right_inset", "proportion": "adult_donghua", "pose": "对照两份名单逐行圈编号", "prop": "草稿纸" }
+        ],
+        "cameraMovement": "0-3.2s 两份清单左右推入并排 → 3.2-6.8s A/B 编号逐一连线配对，COOP_C 孤立高亮 → 6.8-9.5s 标题与 σ/π/⋈/− 符号浮现定格",
+        "animationBeats": [
+          { "t": "0.0-3.0s", "action": "三家签约社编号卡（COOP_A、COOP_B、COOP_C）依次落位" },
+          { "t": "3.0-6.5s", "action": "运营表只匹配到两家，COOP_C 位置浮现虚线轮廓与差运算标识" },
+          { "t": "6.5-9.5s", "action": "主标题《名单上少了一个人》定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 06 课 · 工单 T02 · 关系运算",
+          "mainTitle": "名单上少了一个人",
+          "subtitle": "关系代数基本与组合运算 · 找出零成交的签约合作社",
+          "hookLine": "如果直接从订单表出发去查，能找全那家还没卖出过货的合作社吗？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-zhou.jpg", "public/e24/assets/portrait-chen.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["3 家签约社 vs 2 家成交社对比", "COOP_C 缺失高亮", "σ / π / ⋈ / − 集合算子徽章"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "关系代数推演工单纸",
+        "castPlacement": [
+          { "roleId": "zhou", "position": "right_edge", "proportion": "adult_donghua", "pose": "等待核准后的回访名单", "prop": "回访清单" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "全集减去成交集的韦恩图图标落定左栏" },
+          { "t": "1.5-4.3s", "action": "K026–K035 目标与逐步编号集合验收条目显现" },
+          { "t": "4.3-5.5s", "action": "静待教师启动关系代数步进器" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K026-K033", "objective": "能组合运用选择、投影、连接与差运算写出“找出零成交签约社”的关系代数表达式", "proof": "关系代数表达式与中间步骤清单" },
+          { "knowledgeId": "K027,K035", "objective": "能逐步骤列出每一步运算后的编号集合变化，明确指出 COOP_C 是在哪一步消失又如何从全集找回", "proof": "两份核准名单与编号轨迹记录" }
+        ],
+        "preClassPredictionPrompt": "第一步就没出现在订单表里的合作社，最后必须从哪份名单里找回来？",
+        "handoverCta": "打开推演器 · 逐步追踪集合编号"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E07",
+      "lessonNo": 7,
+      "week": 4,
+      "act": 1,
+      "stageId": "stage2",
+      "title": "关系演算、安全性与等价性",
+      "storyTitle": "你确定这两种写法一样吗",
+      "tickets": ["T02"],
+      "knowledgeIds": ["K036", "K037", "K038", "K039"],
+      "suggestedRoom": "教室",
+      "productionTier": "daily_office",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "左右并列两张看似输出一致的筛选规则卡，中间悬停一杯咖啡约定图标，右侧苏瑾单手摘下耳机抛出“只有取消单”测试样本卡",
+        "colorMood": "轻快冷白 + 咖啡暖棕 + 苏瑾墨绿点缀",
+        "castPlacement": [
+          { "roleId": "su", "position": "right_third", "proportion": "adult_donghua", "pose": "摘耳机微笑抛出反例挑战", "prop": "测试单卡片" },
+          { "roleId": "chen", "position": "left_badge", "proportion": "avatar_card", "pose": "IM 赌咖啡气泡", "prop": "咖啡图标" },
+          { "roleId": "tang", "position": "left_badge_2", "proportion": "avatar_card", "pose": "IM 接招气泡", "prop": "咖啡图标" }
+        ],
+        "cameraMovement": "0-3.2s 两份规则卡在样本 1 上同步亮绿 → 3.2-6.8s 插入“仅含取消单测试社”卡片，两侧结果瞬间分叉 → 6.8-9.5s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.0s", "action": "规则 A（从没下单）与规则 B（没有成交）在默认样本上得出相同名单" },
+          { "t": "3.0-6.5s", "action": "苏瑾滑入一条状态为“已取消”的测试单，两条规则输出立刻一有一无" },
+          { "t": "6.5-9.5s", "action": "主标题《你确定这两种写法一样吗》定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 07 课 · 工单 T02 · 咖啡赌约伏笔",
+          "mainTitle": "你确定这两种写法一样吗",
+          "subtitle": "关系演算、安全性与等价性 · 反例如何推翻等价判断",
+          "hookLine": "“从没下过单”和“没有有效成交”，在所有数据上真的是一回事吗？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-su.jpg", "public/e24/assets/avatar-chen.jpg", "public/e24/assets/avatar-tang.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["规则 A vs 规则 B 并排对照", "“仅取消单”测试样本分叉高亮", "一杯咖啡伏笔图标"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "测试反例核验单",
+        "castPlacement": [
+          { "roleId": "su", "position": "right_edge", "proportion": "adult_donghua", "pose": "手扶耳机等待反例提交", "prop": "测试清单" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "安全范围边界框与反例标签展开" },
+          { "t": "1.5-4.3s", "action": "K036–K039 目标逐条亮起（强调不提前剧透 E17 真实业务数据）" },
+          { "t": "4.3-5.5s", "action": "静止停留待教师切入工位" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K036-K038", "objective": "能用带有限取值范围的安全关系演算表达式分别描述“从没下单”与“没有成交”两条规则", "proof": "安全演算表达式记录" },
+          { "knowledgeId": "K039", "objective": "能构造“仅含取消单”的测试社反例，实证推翻两条规则的普遍等价性并写入值班手册", "proof": "反例对比表与手册反例条目" }
+        ],
+        "preClassPredictionPrompt": "在现有样例上结果完全相同，就能断定两条筛选规则等价吗？",
+        "handoverCta": "打开测试单 · 验证咖啡赌约反例"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E08",
+      "lessonNo": 8,
+      "week": 4,
+      "act": 2,
+      "stageId": "stage3",
+      "title": "SQL Server 概述",
+      "storyTitle": "恭喜你，连错库了",
+      "tickets": ["T04"],
+      "knowledgeIds": ["K060", "K061", "K062", "K063", "K064", "K065", "K066", "K067"],
+      "suggestedRoom": "机房",
+      "productionTier": "daily_office",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "前景并列两个几乎一模一样的 SSMS 查询窗口顶栏（仅实例名/当前库下拉框有一处细微差异），右侧陆工笑着提醒先读标题栏",
+        "colorMood": "专业深墨蓝工具栏 #122F49 与温暖办公白形成清晰工位感",
+        "castPlacement": [
+          { "roleId": "lu", "position": "right_third", "proportion": "adult_donghua", "pose": "一手扶眼镜一手指向窗口顶栏", "prop": "深蓝保温杯" },
+          { "roleId": "tang", "position": "left_inset", "proportion": "avatar_card", "pose": "刷新三次仍是一片空白的吐槽气泡", "prop": "空对象树" }
+        ],
+        "cameraMovement": "0-3.2s 镜头扫过两个相似的数据库连接栏 → 3.2-6.8s 放大框选“实例名 / master vs 个人练习库 / dbo架构”三项差异 → 6.8-9.5s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.0s", "action": "左侧窗口显示“命令已成功完成”，右侧窗口刷新后列表为空" },
+          { "t": "3.0-6.5s", "action": "陆工圈出顶部连接串与当前库下拉框，标出系统库与练习库分界" },
+          { "t": "6.5-9.5s", "action": "主标题《恭喜你，连错库了》定格（进入第二幕 V2.0 试运行）" }
+        ],
+        "formalCopy": {
+          "kicker": "第 08 课 · 第二幕开启 · 工单 T04",
+          "mainTitle": "恭喜你，连错库了",
+          "subtitle": "SQL Server 概述 · 同事怎么没看到我建的表？",
+          "hookLine": "两个查询窗口里的库名看起来一样，就一定连在同一个数据库上吗？"
+        },
+        "reusableAssets": ["work/ag06-opening/assets/desk.jpg", "public/e24/assets/portrait-lu.jpg", "public/e24/assets/avatar-tang.jpg", "public/e24/assets/avatar-chen.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["窗口 A 与窗口 B 标题栏对比红框", "实例名 / 当前库 / 架构三检查项", "沙盒与机房 SSMS 环境区分徽章"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "动手前连接环境核对单",
+        "castPlacement": [
+          { "roleId": "lu", "position": "right_edge", "proportion": "adult_donghua", "pose": "展示值班手册连接自检表", "prop": "深蓝保温杯" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "环境核对四要素图标（实例/版本/库名/架构）展开" },
+          { "t": "1.5-4.3s", "action": "K060–K067 目标与脱敏记录验收标准依次浮现" },
+          { "t": "4.3-5.5s", "action": "停留等待教师进入机房环境检查" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K060-K064", "objective": "能在 SSMS 中独立连接个人练习库，准确读出实例名、SQL Server 版本、当前数据库名与表所属架构", "proof": "脱敏连接信息核对记录" },
+          { "knowledgeId": "K065-K067", "objective": "能逐项对比两组连接差异，区分系统数据库与个人练习库，并补全值班手册的操作前自检步骤", "proof": "双窗口差异说明与手册补充条目" }
+        ],
+        "preClassPredictionPrompt": "同桌明明建好了表，你刷新三次却找不到，最先该把哪几项信息放在一起对照？",
+        "handoverCta": "打开 SSMS 核对面板 · 检查当前连接"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E09",
+      "lessonNo": 9,
+      "week": 5,
+      "act": 2,
+      "stageId": "stage3",
+      "title": "建库、建表、完整性与数据操作",
+      "storyTitle": "仓库欠我们五箱橙子",
+      "tickets": ["T04", "T05"],
+      "knowledgeIds": ["K068", "K069", "K070", "K071", "K072", "K073", "K074", "K075", "K076", "K077", "K157", "K158", "K159", "K160", "K161", "K162", "K078", "K079", "K080"],
+      "suggestedRoom": "机房",
+      "productionTier": "standard_drama",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 10.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "背景为湘农鲜达生鲜冷链仓橙子货箱与异常红标库存看板，右侧苏瑾挑眉摘下耳机，右下角叠加 P1 库存 5箱 → -5箱 与客户 C999 警示标签",
+        "colorMood": "柑橘暖橙与冷链青蓝基底上，以警示红 #DC2626 精准聚焦负库存荒诞反差",
+        "castPlacement": [
+          { "roleId": "su", "position": "right_third", "proportion": "adult_donghua", "pose": "反例猎手微笑，手指指向批量导入入口", "prop": "颈挂耳机、导入清单" },
+          { "roleId": "xu", "position": "top_left_card", "proportion": "avatar_card", "pose": "蓝文件夹分栏提示“可以演示 vs 可以上线”", "prop": "蓝文件夹" }
+        ],
+        "cameraMovement": "0-3.5s 生鲜仓实物橙箱特写缓拉 → 3.5-7.2s 批量导入绕过网页校验，数字面板从 5 骤跌至 -5 亮红 → 7.2-10.5s 苏瑾立绘与主标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.0s", "action": "网页表单输入 -5 显示绿色已拦截提示，清单短暂勾选“通过”" },
+          { "t": "3.0-6.5s", "action": "苏瑾切入“仓库批量导入”侧门，P1 黔阳冰糖橙库存骤变 -5 箱并伴红框警示" },
+          { "t": "6.5-8.5s", "action": "老周再抛客户 C999 补单请求，触发第二道红标警报" },
+          { "t": "8.5-10.5s", "action": "主标题《仓库欠我们五箱橙子》定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 09 课 · 工单 T04 / T05 · 重大业务事故 #1",
+          "mainTitle": "仓库欠我们五箱橙子",
+          "subtitle": "建库、建表、完整性与数据操作 · 仓库批量导单能开放了吗？",
+          "hookLine": "网页输入框已经挡住负数了，仓库换个后台导入入口，数据库还能守得住吗？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-su.jpg", "public/e24/assets/portrait-xu.jpg", "public/e24/assets/avatar-zhou.jpg"],
+        "plannedSceneAsset": "work/antigravity/ag09-swarm/art/generated/e09_warehouse_negative_stock.png",
+        "silentReadableAnchors": ["网页拦阻 vs 批量导入绕过双路径图", "P1 库存 5 → -5 红标", "C999 客户不存在警报条"]
+      },
+      "page2_goals": {
+        "durationSec": 6.0,
+        "carrierStyle": "许岚评审双栏卡（可以演示 | 可以上线）",
+        "castPlacement": [
+          { "roleId": "xu", "position": "right_edge", "proportion": "adult_donghua", "pose": "翻开宝蓝文件夹等待证据", "prop": "蓝文件夹" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.6s", "action": "许岚宝蓝评审表滑入，首次分成“可以演示”与“可以上线”两栏" },
+          { "t": "1.6-4.8s", "action": "CHECK 边界（-5/0/8）与 FK 归属（C999/C1）五组验证目标依次点亮" },
+          { "t": "4.8-6.0s", "action": "停留待教师进入约束对照实验台" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K157-K160", "objective": "能在有无 CHECK 约束的对照副本中分别试写库存 -5、0、8，说明 0 允许而 -5 被拒的业务边界", "proof": "五组边界写入与回查对比结果" },
+          { "knowledgeId": "K158,K078-K080", "objective": "能用 C999 与 C1 验证外键约束对订单归属的保护，并区分“沙盒模拟写入”与“真实仓库文件导入”的开放条件", "proof": "外键报错证据与分栏开放建议回信" }
+        ],
+        "preClassPredictionPrompt": "库存等于 0 和库存等于 -5 各会发生什么？哪次写入才能真正证明约束生效？",
+        "handoverCta": "进入主角电脑 · 启动五组约束边界实测"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "drama"
+      }
+    },
+    {
+      "episodeId": "E10",
+      "lessonNo": 10,
+      "week": 5,
+      "act": 2,
+      "stageId": "stage3",
+      "title": "实验二 · 创建和管理数据库与表",
+      "storyTitle": "从零开始的建库生活",
+      "tickets": ["T04"],
+      "knowledgeIds": ["K172"],
+      "suggestedRoom": "机房",
+      "productionTier": "daily_office",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.0,
+        "visualMode": "modern_urban_donghua",
+        "composition": "左右双屏脚本互换视角：中间陆工将两份 SQL 脚本交叉推向彼此，下方标注“原作者禁言·换人空库首跑与同库重跑”规则条",
+        "colorMood": "明净实验室青蓝与纸白卡片",
+        "castPlacement": [
+          { "roleId": "lu", "position": "center_right", "proportion": "adult_donghua", "pose": "笑看两人互换建表脚本", "prop": "深蓝保温杯" },
+          { "roleId": "tang", "position": "left_inset", "proportion": "avatar_card", "pose": "遇到建表顺序报错的标注", "prop": "报错行号" }
+        ],
+        "cameraMovement": "0-3.0s 桌面两份脚本图标左右交叉交换 → 3.0-6.2s 三张试运行表（Product/Customer/Orders）顺序卡高亮外键依赖 → 6.2-9.0s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.0s", "action": "陈一航与唐悦的脚本文件卡沿弧线互换工位" },
+          { "t": "3.0-6.0s", "action": "空库先建 Orders 触发外键依赖红框，随即高亮正确建表顺序与保留旧数据加产地列" },
+          { "t": "6.0-9.0s", "action": "主标题《从零开始的建库生活》定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 10 课 · 实验二 · 工单 T04",
+          "mainTitle": "从零开始的建库生活",
+          "subtitle": "创建和管理数据库与表 · 请把试运行库交给下一位同事",
+          "hookLine": "客户表还是空的，先写订单能成功吗？换台空电脑，你的脚本能一次跑通并重复执行吗？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-lu.jpg", "public/e24/assets/avatar-tang.jpg", "public/e24/assets/avatar-su.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["脚本互换交叉箭头", "三表 1/2/4 行与 P1 5箱产地黔阳核验锚点", "空库首跑 + 同库重跑双徽标"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "实验二互测交接核验单",
+        "castPlacement": [
+          { "roleId": "su", "position": "right_edge", "proportion": "adult_donghua", "pose": "手持二次重跑核对清单", "prop": "验收清单" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "“首跑通过 + 幂等复跑 + 保留旧数据加列”三徽章入场" },
+          { "t": "1.5-4.3s", "action": "K172 实操目标与沙盒/机房分列记录要求展开" },
+          { "t": "4.3-5.5s", "action": "停留等待教师切入机房实验" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K172", "objective": "能从空库独立创建商品、客户、订单三张试运行表并保留既有数据为商品表新增“产地”列", "proof": "可重复执行建表与 ALTER 脚本" },
+          { "knowledgeId": "K172", "objective": "能与同桌互换脚本完成空库首跑与同库再跑，两次均核对三表 1/2/4 行且 P1 保持 5 箱、产地为黔阳", "proof": "互测卡点记录与两次复跑核验表" }
+        ],
+        "preClassPredictionPrompt": "同一个脚本在同库再跑一次后，哪几项证据能证明既没丢旧数据、也没重复插入？",
+        "handoverCta": "打开机房工作台 · 编写可复跑建表脚本"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E11",
+      "lessonNo": 11,
+      "week": 6,
+      "act": 2,
+      "stageId": "stage4",
+      "title": "设计异常与函数依赖",
+      "storyTitle": "为什么一个电话要改八遍",
+      "tickets": ["T03"],
+      "knowledgeIds": ["K040", "K041", "K042", "K043", "K044", "K045", "K046", "K047", "K048", "K049", "K050", "K051"],
+      "suggestedRoom": "教室",
+      "productionTier": "standard_drama",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "中央展开一张高密度合作社原始宽表，同一家合作社的 8 处电话栏位相继被珊瑚红圆圈圈出且出现 3 个互相矛盾的旧号码；右侧唐悦举笔无奈指向屏幕",
+        "colorMood": "纸白表底与珊瑚红圈注形成鲜明冗余视觉压迫感",
+        "castPlacement": [
+          { "roleId": "tang", "position": "right_third", "proportion": "adult_donghua", "pose": "圈出宽表八处重复电话", "prop": "红笔、宽表打印稿" },
+          { "roleId": "zhou", "position": "top_left_card", "proportion": "avatar_card", "pose": "来电说改个电话只要两分钟", "prop": "手机" }
+        ],
+        "cameraMovement": "0-3.2s 宽表横向滚动，相同合作社名与不同电话号码逐行标红 → 3.2-6.8s 插入/删除/更新三类异常标签依次弹射 → 6.8-9.5s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.2s", "action": "宽表中桥头合作社电话被改掉两行后，其余六行仍留旧号，矛盾标红" },
+          { "t": "3.2-6.6s", "action": "演示“删掉最后一条商品记录连带丢失合作社电话”的删除异常动画" },
+          { "t": "6.6-9.5s", "action": "主标题《为什么一个电话要改八遍》定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 11 课 · 工单 T03 · 规范化起点",
+          "mainTitle": "为什么一个电话要改八遍",
+          "subtitle": "设计异常与函数依赖 · 同一家合作社为何留下三个号码？",
+          "hookLine": "老周说改个联系电话只要两分钟，为什么唐悦在旧宽表里一口气圈出了八处？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-tang.jpg", "public/e24/assets/avatar-zhou.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["宽表 8 处红圈与 3 个冲突号码", "插入/删除/更新三异常徽章", "CoopID → CoopPhone 依赖箭头"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "宽表冗余诊断单",
+        "castPlacement": [
+          { "roleId": "tang", "position": "right_edge", "proportion": "adult_donghua", "pose": "展开函数依赖分析草图", "prop": "便签本" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "三类异常图标折叠至左侧诊断栏" },
+          { "t": "1.5-4.3s", "action": "K040–K051 目标与函数依赖书写标准展开" },
+          { "t": "4.3-5.5s", "action": "静待教师打开规范化工作台" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K040-K043", "objective": "能在原始宽表上具体复现数据冗余及插入、删除、更新三类异常，指明受影响的一线业务人员", "proof": "宽表三类异常标注记录" },
+          { "knowledgeId": "K044-K051", "objective": "能写出解释该异常的函数依赖关系并求得候选码，标出本应只需维护一次的核心属性", "proof": "函数依赖图与候选码求解说明" }
+        ],
+        "preClassPredictionPrompt": "删除一家合作社的最后一条商品记录，会不会连合作社联系电话一起删丢？",
+        "handoverCta": "打开规范化工作台 · 诊断原始宽表"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E12",
+      "lessonNo": 12,
+      "week": 6,
+      "act": 2,
+      "stageId": "stage4",
+      "title": "实验三 · 表的数据操作",
+      "storyTitle": "全场一元，老板知道吗",
+      "tickets": ["T05"],
+      "knowledgeIds": ["K173", "K078", "K079", "K080"],
+      "suggestedRoom": "机房",
+      "productionTier": "key_drama",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 11.0,
+        "visualMode": "modern_urban_donghua",
+        "composition": "午后暖阳工位双人关键帧：显示器三张水果商品卡价格齐刷刷标红跳成 ¥1.00，左侧陈一航惊愕抬手离键，右侧唐悦拉椅凑近指屏并截留现场",
+        "colorMood": "午后斜阳暖金与三行红标告警 #DC2626 形成戏剧喜剧张力，突出互相救场氛围",
+        "castPlacement": [
+          { "roleId": "chen", "position": "left_third", "proportion": "adult_donghua", "pose": "双手离键错愕愣住", "prop": "工位键盘" },
+          { "roleId": "tang", "position": "right_third", "proportion": "adult_donghua", "pose": "拉椅凑近指着受影响行数，举手机留证", "prop": "手机截图" }
+        ],
+        "cameraMovement": "0-3.2s 后台三款商品原价展示 → 3.2-6.2s 缺少 WHERE 的 UPDATE 落下，三张价格卡依次翻牌红标 ¥1.00 与 3 rows affected → 6.2-11.0s 切入双人抢修定格与标题",
+        "animationBeats": [
+          { "t": "0.0-2.8s", "action": "测试商城 P1/P2/P3 三款水果显示正常售价，目标仅为调整一款试卖价" },
+          { "t": "2.8-5.8s", "action": "无 WHERE 条件语句触发，三款商品齐闪红标 ¥1.00，底部跳出 3 rows affected" },
+          { "t": "5.8-8.8s", "action": "唐悦咔嚓截屏并拉过椅子“先保留现场，看动了几行”" },
+          { "t": "8.8-11.0s", "action": "主标题《全场一元，老板知道吗》定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 12 课 · 实验三 · 工单 T05 · 重大业务事故 #2",
+          "mainTitle": "全场一元，老板知道吗",
+          "subtitle": "表的数据操作 · 只改一款，怎么全店都成了一元？",
+          "hookLine": "语句显示“执行成功”却影响了 3 行，能直接向商家报喜吗？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-chen.jpg", "public/e24/assets/portrait-tang.jpg", "public/e24/assets/portrait-xu.jpg"],
+        "plannedSceneAsset": "work/antigravity/ag09-swarm/art/generated/e12_one_yuan_flash_alert.png",
+        "silentReadableAnchors": ["三款商品价格齐变 ¥1.00 红标", "3 rows affected 红色大号警示", "“先保留现场·副本复位·先查后改”三步徽标"]
+      },
+      "page2_goals": {
+        "durationSec": 6.0,
+        "carrierStyle": "实验三事故复原与改价核查单",
+        "castPlacement": [
+          { "roleId": "xu", "position": "right_edge", "proportion": "adult_donghua", "pose": "收起笑容等待复盘证据", "prop": "蓝文件夹" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.6s", "action": "“保留现场 / 副本复位 / 先查后改 / 核对行数”四步图标滑入" },
+          { "t": "1.6-4.8s", "action": "K173 与 K078–K080 可检验目标依次点亮" },
+          { "t": "4.8-6.0s", "action": "静待教师启动独立副本抢修实验" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K173,K079", "objective": "能在独立副本中保留误改现场、通过回滚或复位恢复原价，并先 SELECT 核对范围再执行定向 UPDATE", "proof": "修复前后三款商品价格对照表" },
+          { "knowledgeId": "K078-K080", "objective": "能同时用目标编号、受影响行数（1 row affected）与其余两款未变原价三项证据证明未扩大改动", "proof": "个人增删改脚本与值班手册改价检查项" }
+        ],
+        "preClassPredictionPrompt": "如果改价前忘了记下原价，还能靠什么证据证明其余两款商品没有被顺手改错？",
+        "handoverCta": "打开独立练习副本 · 抢修“一元购”现场"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "drama"
+      }
+    },
+    {
+      "episodeId": "E13",
+      "lessonNo": 13,
+      "week": 7,
+      "act": 2,
+      "stageId": "stage4",
+      "title": "范式与候选码",
+      "storyTitle": "我们真的要推倒重来吗",
+      "tickets": ["T03"],
+      "knowledgeIds": ["K052", "K053", "K054", "K055", "K056"],
+      "suggestedRoom": "教室",
+      "productionTier": "daily_office",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "左右对峙分屏构图：左侧陈一航手持“快速修补旧表”草图，右侧唐悦手持“按 3NF 彻底拆表”草图，中间是一张同一笔订单的修改影响对比条",
+        "colorMood": "冷静理性蓝灰与珊瑚红双线对撞，表现业务工期与数据质量的真实权衡",
+        "castPlacement": [
+          { "roleId": "chen", "position": "left_third", "proportion": "adult_donghua", "pose": "认真担忧赶不上直播排期", "prop": "旧表修补草图" },
+          { "roleId": "tang", "position": "right_third", "proportion": "adult_donghua", "pose": "坚持不再让仓库改八遍电话", "prop": "3NF 拆表草图" }
+        ],
+        "cameraMovement": "0-3.2s 左右两份草图分别推进展示 → 3.2-6.8s 中央逐级展开 1NF→2NF→3NF 阶梯标尺 → 6.8-9.5s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.2s", "action": "两份设计草图并排铺开，同一笔订单在左侧标出多处传递依赖" },
+          { "t": "3.2-6.6s", "action": "部分依赖与传递依赖箭头分别亮起琥珀警告色" },
+          { "t": "6.6-9.5s", "action": "主标题《我们真的要推倒重来吗》定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 13 课 · 工单 T03 · 规范化决策",
+          "mainTitle": "我们真的要推倒重来吗",
+          "subtitle": "范式与候选码 · 旧表里还有哪些字段能保留？",
+          "hookLine": "把订单号和商品号拼成一个更长的主键，就能消除反复修改合作社电话的问题吗？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-chen.jpg", "public/e24/assets/portrait-tang.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["两份草图左右分屏对照", "部分依赖 / 传递依赖标红箭头", "1NF→2NF→3NF 判定阶梯"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "范式评审对照表",
+        "castPlacement": [
+          { "roleId": "tang", "position": "right_edge", "proportion": "adult_donghua", "pose": "对比两种设计的改动范围", "prop": "评审表" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "1NF / 2NF / 3NF / BCNF 徽标自上而下排列" },
+          { "t": "1.5-4.3s", "action": "K052–K056 目标与历史字段保留判定要求依次显现" },
+          { "t": "4.3-5.5s", "action": "静待教师展开拆表推演" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K052-K055", "objective": "能求出候选码，准确识别部分函数依赖与传递函数依赖并判定表结构所处范式级别", "proof": "候选码与范式逐级判定单" },
+          { "knowledgeId": "K056", "objective": "能用同一笔订单对比两份草图的修改波及范围，列出必须拆开的关系及必须保留的历史成交价字段", "proof": "两份草图利弊对比与保留字段清单" }
+        ],
+        "preClassPredictionPrompt": "换一个更长的复合主键，能解决合作社电话要改八遍的问题吗？",
+        "handoverCta": "打开工作台 · 检验部分与传递依赖"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E14",
+      "lessonNo": 14,
+      "week": 7,
+      "act": 2,
+      "stageId": "stage4",
+      "title": "模式分解",
+      "storyTitle": "拆散容易，拼回来呢",
+      "tickets": ["T03"],
+      "knowledgeIds": ["K057", "K058", "K059"],
+      "suggestedRoom": "机房",
+      "productionTier": "standard_drama",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "桌面俯拍七表蓝图与首课旧纸单并排展开，两侧以回连动画检验拼回结果是否多出伪元组或丢掉历史成交价",
+        "colorMood": "宝蓝蓝图 #285E9B 与纸白暖光交融，见证双人首次共同署名",
+        "castPlacement": [
+          { "roleId": "tang", "position": "left_inset", "proportion": "adult_donghua", "pose": "负责拆表结构", "prop": "七表蓝图" },
+          { "roleId": "chen", "position": "right_inset", "proportion": "adult_donghua", "pose": "拿旧测试单核验一箱未丢", "prop": "测试订单" }
+        ],
+        "cameraMovement": "0-3.2s 宽表拆分为七张核心表模块 → 3.2-6.8s 七表沿主外键回连拼回旧订单，标红对比“今日现价 vs 历史成交价” → 6.8-9.5s 双人联署与标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.2s", "action": "七张核心表卡（合作社/分类/商品/顾客/订单/订单明细/结算日志）整齐落位" },
+          { "t": "3.2-6.6s", "action": "旧订单样本执行自然连接回拼，验证行数无增无漏、成交价准确还原" },
+          { "t": "6.6-9.5s", "action": "主标题《拆散容易，拼回来呢》定格（第二幕收官）" }
+        ],
+        "formalCopy": {
+          "kicker": "第 14 课 · 工单 T03 · 七表定稿",
+          "mainTitle": "拆散容易，拼回来呢",
+          "subtitle": "模式分解 · 证明昨天那笔订单还能无损拼回来",
+          "hookLine": "拿今天的商品价格去回连昨天的订单，昨天买橙子的顾客同意吗？"
+        },
+        "reusableAssets": ["work/ag06-opening/assets/desk.jpg", "public/e24/assets/portrait-tang.jpg", "public/e24/assets/portrait-chen.jpg"],
+        "plannedSceneAsset": "work/antigravity/ag09-swarm/art/generated/e14_seven_table_blueprint.png",
+        "silentReadableAnchors": ["七张核心表结构总览卡片", "无损连接 / 依赖保持双核验徽章", "旧单回拼零误差勾号"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "七表定稿联署核验单",
+        "castPlacement": [
+          { "roleId": "chen", "position": "right_edge", "proportion": "adult_donghua", "pose": "核对回连行数", "prop": "核验清单" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "无损连接检验矩阵图标滑入左侧" },
+          { "t": "1.5-4.3s", "action": "K057–K059 目标与七表正式签核条目依次亮起" },
+          { "t": "4.3-5.5s", "action": "停留待教师启动回连核验" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K057-K058", "objective": "能用键与函数依赖判定分解是否满足无损连接，并在练习库回连样本检查有无伪元组或漏行", "proof": "回连结果集对照与无损判定依据" },
+          { "knowledgeId": "K059", "objective": "能说明原有函数依赖的保持情况，确认湘农鲜达七表定稿并留存新旧结构对照表", "proof": "七表定稿设计稿与新旧对照记录" }
+        ],
+        "preClassPredictionPrompt": "这一笔旧单拼对了，就能证明所有订单都一定拼得对吗？还要看什么理论依据？",
+        "handoverCta": "打开练习库 · 验证七表无损回连"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E15",
+      "lessonNo": 15,
+      "week": 8,
+      "act": 3,
+      "stageId": "stage5",
+      "title": "简单查询、连接、子查询与统计",
+      "storyTitle": "老周又来要数据了",
+      "tickets": ["T05", "T06"],
+      "knowledgeIds": ["K081", "K082", "K083", "K084", "K085", "K086", "K087", "K088", "K089", "K090", "K091", "K092", "K093", "K094", "K095", "K096", "K097", "K098", "K099"],
+      "suggestedRoom": "机房",
+      "productionTier": "daily_office",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "并排展示两封邮件（左：运营要“已成交社均值”；右：县助农办要“全部签约社销售情况”），许岚红笔精准圈出右信中的“全部”二字",
+        "colorMood": "清晰蓝白邮件界面 + 宝蓝文件夹权威感 + 琥珀红圈焦点",
+        "castPlacement": [
+          { "roleId": "xu", "position": "right_third", "proportion": "adult_donghua", "pose": "笔尖停在“全部”二字下方微笑追问", "prop": "蓝文件夹、钢笔" },
+          { "roleId": "zhou", "position": "left_badge", "proportion": "avatar_card", "pose": "想用一个平均数同时回两封信", "prop": "两封邮件" }
+        ],
+        "cameraMovement": "0-3.2s 两封来信并排滑入 → 3.2-6.6s 许岚红圈套住“全部”二字，分母出现“2 vs 3”悬念符号 → 6.6-9.5s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.0s", "action": "运营邮件与县助农办邮件左右并列，顶部显示相同“月度销售均额”标题" },
+          { "t": "3.0-6.4s", "action": "钢笔轨迹圈出“全部签约社”，下方分母栏裂变为两个问号" },
+          { "t": "6.4-9.5s", "action": "主标题《老周又来要数据了》定格（第三幕 V3.0 查询统计开启）" }
+        ],
+        "formalCopy": {
+          "kicker": "第 15 课 · 第三幕开启 · 工单 T05 / T06",
+          "mainTitle": "老周又来要数据了",
+          "subtitle": "简单查询、连接、子查询与统计 · 运营和县里能共用一个平均数吗？",
+          "hookLine": "县里来信只多加了“全部”两个字，原本从已支付订单出发的查询哪一步就必须重想？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-xu.jpg", "public/e24/assets/avatar-zhou.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["两封邮件并排对照", "红圈高亮“全部”二字", "两种统计对象分母问号"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "双口径统计需求核对单",
+        "castPlacement": [
+          { "roleId": "xu", "position": "right_edge", "proportion": "adult_donghua", "pose": "持夹核验两份统计口径", "prop": "蓝文件夹" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "连接与子查询双路径图标入场" },
+          { "t": "1.5-4.3s", "action": "K081–K099 核心目标与双分母来源说明条目依次显现" },
+          { "t": "4.3-5.5s", "action": "静待教师打开七表查询环境" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K081-K094", "objective": "能用多表连接与子查询分别筛出已支付订单关联的成交合作社与全部签约合作社名单", "proof": "两类名单查询脚本与结果" },
+          { "knowledgeId": "K095-K099", "objective": "能为运营与县里两封来信分别写明统计对象、分母来源与潜在遗漏对象，拒绝混用同一平均数", "proof": "双统计口径说明文档" }
+        ],
+        "preClassPredictionPrompt": "直接从已支付订单表出发做汇总，零成交的合作社会出现在结果里吗？",
+        "handoverCta": "打开 SQL 工作台 · 核对两封来信统计口径"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E16",
+      "lessonNo": 16,
+      "week": 8,
+      "act": 3,
+      "stageId": "stage5",
+      "title": "实验四 · 简单查询",
+      "storyTitle": "这份报表看起来很完美",
+      "tickets": ["T05"],
+      "knowledgeIds": ["K174"],
+      "suggestedRoom": "机房",
+      "productionTier": "daily_office",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.0,
+        "visualMode": "modern_urban_donghua",
+        "composition": "主屏展示一张排版极其整洁的月报（已支付明细逐笔相符），鼠标光标悬停在“发送”按钮上方瞬间，左侧 IM 弹窗拖入三家签约社名单",
+        "colorMood": "精致月报白蓝与突然切入的 IM 暖橙提示气泡形成悬念急刹",
+        "castPlacement": [
+          { "roleId": "tang", "position": "right_third", "proportion": "adult_donghua", "pose": "手悬鼠标准备发送月报", "prop": "月报界面" },
+          { "roleId": "chen", "position": "left_badge", "proportion": "avatar_card", "pose": "默默拖入三家签约社清单", "prop": "签约社名单" }
+        ],
+        "cameraMovement": "0-3.2s 精美月报向上轻推，鼠标靠近“发送”键 → 3.2-6.5s 三社名单从左侧滑入并排对照，鼠标及时停住 → 6.5-9.0s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.0s", "action": "单表分组与已支付明细核对全部绿勾，界面提示“可发送”" },
+          { "t": "3.0-6.2s", "action": "陈一航通过项目 IM 发来三社签约清单，报表旁出现“2 行 vs 3 家”反差" },
+          { "t": "6.2-9.0s", "action": "主标题《这份报表看起来很完美》定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 16 课 · 实验四 · 工单 T05",
+          "mainTitle": "这份报表看起来很完美",
+          "subtitle": "实验四 · 简单查询 · 月报发送前先核对订单明细与分组范围",
+          "hookLine": "先过滤单笔订单再分组（WHERE），和分组汇总后再筛选（HAVING），留下的数据一定相同吗？"
+        },
+        "reusableAssets": ["work/ag06-opening/assets/reach.jpg", "public/e24/assets/portrait-tang.jpg", "public/e24/assets/avatar-chen.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["光标悬停在“发送”前的急刹", "WHERE vs HAVING 执行时序对比图", "单表查询边界提示标签"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "实验四单表查询核对单",
+        "castPlacement": [
+          { "roleId": "tang", "position": "right_edge", "proportion": "adult_donghua", "pose": "对比明细行与分组汇总值", "prop": "查询脚本" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "WHERE → GROUP BY → HAVING → ORDER BY 流水线展开" },
+          { "t": "1.5-4.3s", "action": "K174 实验目标与统计边界自证条目亮起" },
+          { "t": "4.3-5.5s", "action": "静待教师切入机房单表实验" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K174", "objective": "能独立编写含筛选、排序、分组的单表查询，分别改变 WHERE 与 HAVING 条件并解释结果差异", "proof": "单表查询脚本与双条件结果对照" },
+          { "knowledgeId": "K174", "objective": "能从分组合计反查原始订单明细核准数字，并明确说明为何只查订单表无法列全三家签约社", "proof": "明细复核记录与统计范围声明" }
+        ],
+        "preClassPredictionPrompt": "“单笔订单金额过百”和“合作社整月合计过百”，两个条件分别该放在查询的哪一步？",
+        "handoverCta": "打开机房 SQL 工作台 · 核对月报明细"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E17",
+      "lessonNo": 17,
+      "week": 9,
+      "act": 3,
+      "stageId": "stage5",
+      "title": "实验五 · 高级查询",
+      "storyTitle": "消失的第三家合作社",
+      "tickets": ["T06"],
+      "knowledgeIds": ["K175"],
+      "reviewKnowledgeIds": ["K089", "K090"],
+      "suggestedRoom": "机房",
+      "productionTier": "key_drama",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 11.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "湘南丘陵助农果园三组鲜果箱（两封一敞）作电影化背景，前景右侧展开“150 元 vs 100 元”双分母对照条与第 7 课咖啡反例卡回扣",
+        "colorMood": "晨雾青翠与暖橘果香交织，以克制温润的思政光影托起“谁被统计口径藏起来了”的核心命题",
+        "castPlacement": [
+          { "roleId": "tang", "position": "left_third", "proportion": "adult_donghua", "pose": "看到 LEFT JOIN 仍只剩两行时一愣", "prop": "月报草稿" },
+          { "roleId": "chen", "position": "right_third", "proportion": "adult_donghua", "pose": "翻出 E07 取消单反例轻声提醒", "prop": "E07 测试单" }
+        ],
+        "cameraMovement": "0-3.5s 湘南果园晨雾慢推至第三只未封口果箱 → 3.5-7.5s 切入月报数字卡片 A=100、B=200、C=0 与 150 元 / 100 元对照 → 7.5-11.5s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.5s", "action": "三组合作社果箱中，右侧山南社果箱处于静谧等待光影下" },
+          { "t": "3.5-7.0s", "action": "演示 LEFT JOIN 后在 WHERE 写 Status='PAID' 把 COOP_C 再次过滤消失的瞬间" },
+          { "t": "7.0-9.5s", "action": "右侧浮现三社 100/200/0 元与两种社均 150 元（÷2）vs 100 元（÷3）" },
+          { "t": "9.5-11.5s", "action": "主标题《消失的第三家合作社》与实验五徽章定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 17 课 · 实验五 · 工单 T06 · 重大业务事故 #3 · 价值线高潮",
+          "mainTitle": "消失的第三家合作社",
+          "subtitle": "实验五 · 高级查询 · 月报漏了哪家合作社？",
+          "hookLine": "明明已经改成 LEFT JOIN 了，为什么山南合作社还是从月报里不见了？"
+        },
+        "reusableAssets": ["public/e24/assets/xiangjiang.png", "public/e24/assets/portrait-tang.jpg", "public/e24/assets/portrait-chen.jpg", "public/e24/assets/avatar-zhou.jpg"],
+        "plannedSceneAsset": "work/antigravity/ag09-swarm/art/generated/e17_missing_third_coop.png",
+        "silentReadableAnchors": ["三社 100 / 200 / 0 元对比条", "150 元（÷2）vs 100 元（÷3）双分母高亮", "COOP_C 取消单被 WHERE 吞掉的追踪红箭"]
+      },
+      "page2_goals": {
+        "durationSec": 6.0,
+        "carrierStyle": "实验五统计诚信与口径复核单",
+        "castPlacement": [
+          { "roleId": "xu", "position": "right_edge", "proportion": "adult_donghua", "pose": "追问两个平均数各自回答什么问题", "prop": "蓝文件夹" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.6s", "action": "A 100 / B 200 / C 0 数据徽标落位左侧" },
+          { "t": "1.6-4.8s", "action": "K175 综合查询目标（附回顾 K089/K090 说明）依次展开" },
+          { "t": "4.8-6.0s", "action": "静待教师启动三社月报口径对比器" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K175", "objective": "能用多表外连接与子查询找回仅有取消单的 COOP_C，输出三社 100、200、0 元完整月报", "proof": "更正后多表查询脚本与三行结果集" },
+          { "knowledgeId": "K175", "objective": "能清晰解释社均 150 元（已成交 2 社口径）与 100 元（全部签约 3 社口径）各自回答的业务问题及对帮扶资源流向的影响", "proof": "更正月报与零成交回访名单" }
+        ],
+        "preClassPredictionPrompt": "改成左连接后，再在 WHERE 中限定右表订单状态为已支付，还能保留全部三家合作社吗？",
+        "handoverCta": "打开月报对比器 · 找回第三家合作社"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "drama"
+      }
+    },
+    {
+      "episodeId": "E18",
+      "lessonNo": 18,
+      "week": 10,
+      "act": 3,
+      "stageId": "stage5",
+      "title": "视图与索引",
+      "storyTitle": "客户还在等那个转圈圈",
+      "tickets": ["T07"],
+      "knowledgeIds": ["K100", "K101", "K102", "K103", "K104", "K105", "K106"],
+      "suggestedRoom": "机房",
+      "productionTier": "standard_drama",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "左侧老周 IM 连环催问气泡与加载转圈图标，右侧并排展示“全表扫描”与“索引查找”两张执行计划对比卡片",
+        "colorMood": "深夜备战冷蓝 + 加载进度琥珀黄 + 索引加速青绿对比",
+        "castPlacement": [
+          { "roleId": "zhou", "position": "left_third", "proportion": "adult_donghua", "pose": "紧盯手机焦急等报表刷新", "prop": "手机" },
+          { "roleId": "lu", "position": "right_third", "proportion": "adult_donghua", "pose": "冷静比对两份查询计划与写入代价", "prop": "保温杯" }
+        ],
+        "cameraMovement": "0-3.2s 报表界面缓慢转圈，老周消息连续弹出 → 3.2-6.8s 切出视图封装与索引前后读页开销对比条 → 6.8-9.5s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.0s", "action": "C 社同意参与直播的喜讯后，报表刷新圈圈卡顿转动" },
+          { "t": "3.0-6.5s", "action": "左侧表扫描长条缩短为索引查找短条，右侧同时弹出“写入维护成本”提示" },
+          { "t": "6.5-9.5s", "action": "主标题《客户还在等那个转圈圈》定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 18 课 · 工单 T07 · 直播前性能备战",
+          "mainTitle": "客户还在等那个转圈圈",
+          "subtitle": "视图与索引 · 直播前，运营报表还能再快点吗？",
+          "hookLine": "看到一次查询变快了，就能直接断定加这个索引一定划算吗？"
+        },
+        "reusableAssets": ["work/ag06-opening/assets/desk.jpg", "public/e24/assets/portrait-zhou.jpg", "public/e24/assets/portrait-lu.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["报表加载转圈 vs 索引优化对比条", "读收益与写代价天平图标", "实测读数与教学示意区分标签"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "查询优化与视图评审单",
+        "castPlacement": [
+          { "roleId": "lu", "position": "right_edge", "proportion": "adult_donghua", "pose": "提示区分实测与示意耗时", "prop": "保温杯" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "视图封装与索引 B+ 树图标滑入左栏" },
+          { "t": "1.5-4.3s", "action": "K100–K106 目标与相同返回行核验要求展开" },
+          { "t": "4.3-5.5s", "action": "停留等待教师切入实验" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K100-K102", "objective": "能将常用运营报表封装为视图，确保与原多表查询返回结果集完全一致", "proof": "运营视图脚本与一致性核验记录" },
+          { "knowledgeId": "K103-K106", "objective": "能在相同数据与筛选条件下对比索引调整前后的查询计划与读写开销，严格区分机房实测读数与课堂示意", "proof": "查询计划对照表与索引取舍建议" }
+        ],
+        "preClassPredictionPrompt": "查询读得更少了，为什么还要请负责录单写入的同事也来试一试？",
+        "handoverCta": "进入主角电脑 · 对比视图与索引计划"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E19",
+      "lessonNo": 19,
+      "week": 11,
+      "act": 3,
+      "stageId": "stage5",
+      "title": "游标",
+      "storyTitle": "每一家，都要算清楚",
+      "tickets": ["T07"],
+      "knowledgeIds": ["K107", "K108"],
+      "suggestedRoom": "机房",
+      "productionTier": "daily_office",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.0,
+        "visualMode": "modern_urban_donghua",
+        "composition": "一张跨两家合作社的混合订单展开两条明细行（A 社冰糖橙正常 + B 社猕猴桃退货），游标指针逐行下移扫描，右侧苏瑾要求逐笔追到原明细",
+        "colorMood": "清爽浅灰白底 + 强调青蓝逐行游标光带",
+        "castPlacement": [
+          { "roleId": "su", "position": "right_third", "proportion": "adult_donghua", "pose": "点出跨社退货的归属风险", "prop": "退货明细单" },
+          { "roleId": "zhou", "position": "left_badge", "proportion": "avatar_card", "pose": "转来合作社对账诉求", "prop": "结算单" }
+        ],
+        "cameraMovement": "0-3.2s 混合订单明细展开，高亮游标指针逐行扫描 → 3.2-6.4s 整单结算与按明细结算金额分叉对比 → 6.4-9.0s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.0s", "action": "同一订单下分属 COOP_A 与 COOP_B 的两条明细行清晰高亮" },
+          { "t": "3.0-6.2s", "action": "游标指针逐社取数，并与集合查询汇总结果并排校验" },
+          { "t": "6.2-9.0s", "action": "主标题《每一家，都要算清楚》定格（第三幕收官）" }
+        ],
+        "formalCopy": {
+          "kicker": "第 19 课 · 工单 T07 · 跨社结算核对",
+          "mainTitle": "每一家，都要算清楚",
+          "subtitle": "游标 · 跨两家合作社的订单退了一件，货款怎么扣？",
+          "hookLine": "一张订单装了两家合作社的货，如果按整单给一家结算，另一家的货款会去哪儿？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-su.jpg", "public/e24/assets/avatar-zhou.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["跨社两行明细归属色标", "游标逐行指针 vs 集合汇总对比", "每分钱追到原明细提示条"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "分社试算与游标追踪单",
+        "castPlacement": [
+          { "roleId": "su", "position": "right_edge", "proportion": "adult_donghua", "pose": "核验游标开关与释放步骤", "prop": "测试单" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "DECLARE → OPEN → FETCH → CLOSE → DEALLOCATE 周期条显现" },
+          { "t": "1.5-4.3s", "action": "K107–K108 目标与工单 T08 试算样本交接要求亮起" },
+          { "t": "4.3-5.5s", "action": "静待教师切入工位演示" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K107-K108", "objective": "能跟踪游标声明、打开、逐行提取与释放流程，并用集合查询复核跨社订单的分社结算金额", "proof": "游标逐行轨迹与集合对照表" },
+          { "knowledgeId": "K108", "objective": "能按明细定位退货扣款归属合作社，标出退款边界待确认项作为工单 T08 的输入样本", "proof": "分社试算样本与待确认清单" }
+        ],
+        "preClassPredictionPrompt": "同一张订单含两家合作社商品，哪一行记录才能最终决定退款从谁的账上扣？",
+        "handoverCta": "打开结算对照台 · 追踪游标与集合查询"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E20",
+      "lessonNo": 20,
+      "week": 12,
+      "act": 4,
+      "stageId": "stage5",
+      "title": "T-SQL 基础、数据类型与表达式",
+      "storyTitle": "少了一分钱",
+      "tickets": ["T08A"],
+      "knowledgeIds": ["K109", "K110", "K111", "K112", "K113", "K114", "K115", "K116", "K117", "K118"],
+      "suggestedRoom": "机房",
+      "productionTier": "daily_office",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "台灯柔光下并排叠放两张结算试算单：左单 10 元平分三份合计 9.99 元（红圈“差 0.01”），右单整数除法实付比例赫然归零（红圈“0”）",
+        "colorMood": "墨蓝台面 + 温暖台灯光斑 + 精细金额对齐数字排版",
+        "castPlacement": [
+          { "roleId": "lu", "position": "left_third", "proportion": "adult_donghua", "pose": "把两张试算单叠在一起对齐金额列", "prop": "两张试算单" },
+          { "roleId": "chen", "position": "right_badge", "proportion": "avatar_card", "pose": "惊讶发现比例算成零", "prop": "放大镜图标" }
+        ],
+        "cameraMovement": "0-3.2s 两张金额列对齐推近 → 3.2-6.6s 9.99 vs 10.00 与 0 vs 0.33 两组差异相继亮红 → 6.6-9.5s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.0s", "action": "10.00 元优惠平分三行：3.33 + 3.33 + 3.33 = 9.99，最后 0.01 元悬空" },
+          { "t": "3.0-6.4s", "action": "第二组表达式 1/3 在整数类型下直接截断为 0，与 DECIMAL 精算结果形成对比" },
+          { "t": "6.4-9.5s", "action": "主标题《少了一分钱》定格（第四幕开启）" }
+        ],
+        "formalCopy": {
+          "kicker": "第 20 课 · 第四幕开启 · 工单 T08A（上）",
+          "mainTitle": "少了一分钱",
+          "subtitle": "T-SQL 基础、数据类型与表达式 · 十元优惠的最后一分钱去哪了？",
+          "hookLine": "十块钱平分三份各留两位小数，加起来还是十块钱吗？为什么另一组比例直接算成了零？"
+        },
+        "reusableAssets": ["work/ag06-opening/assets/desk.jpg", "public/e24/assets/portrait-lu.jpg", "public/e24/assets/avatar-chen.jpg", "public/e24/assets/avatar-xu.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["3.33×3 = 9.99 尾差 0.01 高亮", "整数除法 1/3 = 0 截断警示", "DECIMAL 定点金额规范标识"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "T-SQL 金额精度试算核验单",
+        "castPlacement": [
+          { "roleId": "xu", "position": "right_edge", "proportion": "adult_donghua", "pose": "要求把尾差归属交给业务方确认", "prop": "蓝文件夹" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "“截断归零”与“舍入尾差”双诊断卡展开" },
+          { "t": "1.5-4.3s", "action": "K109–K118 目标与业务确认交接要求显现" },
+          { "t": "4.3-5.5s", "action": "停留待教师进入 T-SQL 试算" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K109-K115", "objective": "能用 T-SQL 对比整数除法与 DECIMAL 定点小数运算，精准区分“截断归零”与“舍入尾差”两类成因", "proof": "两组试算中间值与合计对照表" },
+          { "knowledgeId": "K116-K118", "objective": "能对比逐行舍入与先求和后舍入的结果，并把 0.01 元尾差归属形成业务确认项提交许岚", "proof": "尾差分析与业务确认单" }
+        ],
+        "preClassPredictionPrompt": "“比例算成零”和“总额差一分钱”，怎么通过打印中间结果把两种原因彻底分清？",
+        "handoverCta": "进入主角电脑 · 运行 T-SQL 金额试算"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E21",
+      "lessonNo": 21,
+      "week": 13,
+      "act": 4,
+      "stageId": "stage5",
+      "title": "批处理、控制流与函数",
+      "storyTitle": "岚姐说需求只改一点点",
+      "tickets": ["T08A"],
+      "knowledgeIds": ["K119", "K120", "K121", "K122", "K123", "K124", "K125", "K126", "K127", "K128", "K129"],
+      "suggestedRoom": "机房",
+      "productionTier": "daily_office",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 9.5,
+        "visualMode": "modern_urban_donghua",
+        "composition": "左侧苏瑾把自己的测试清单推给两位新人，中央呈现“整单退 / 部分退 / 恰好退完(=)”边界断点与 GO 批次作用域隔离红线",
+        "colorMood": "测试墨绿与代码墨蓝交错，展现实习生首次反帮师姐挑出漏测项的成长高光",
+        "castPlacement": [
+          { "roleId": "su", "position": "right_third", "proportion": "adult_donghua", "pose": "摘下耳机爽快认输“这关算你们赢”", "prop": "耳机、测试清单" },
+          { "roleId": "chen", "position": "left_badge", "proportion": "avatar_card", "pose": "圈出缺失的等号边界", "prop": "边界用例" }
+        ],
+        "cameraMovement": "0-3.2s 三分支条件轨道展开，光标落在“退款额 = 实付额”空缺处 → 3.2-6.6s 插入 GO 分隔线，下方变量立刻变灰报错 → 6.6-9.5s 标题定格",
+        "animationBeats": [
+          { "t": "0.0-3.0s", "action": "CASE 分支列出 < 与 > 条件，恰好等于（=）的临界点闪出琥珀警报" },
+          { "t": "3.0-6.4s", "action": "横贯画面的 GO 批处理分割线落下，跨批次局部变量触发作用域提示" },
+          { "t": "6.4-9.5s", "action": "主标题《岚姐说需求只改一点点》定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 21 课 · 工单 T08A（下） · 成长线里程碑",
+          "mainTitle": "岚姐说需求只改一点点",
+          "subtitle": "批处理、控制流与函数 · 刚好退完，应该走哪条分支？",
+          "hookLine": "同一个局部变量为什么中间加了一行 GO 就突然读不到了？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-su.jpg", "public/e24/assets/avatar-chen.jpg", "public/e24/assets/avatar-tang.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["refund = paid 等号临界高亮", "GO 批次分隔线与作用域边界", "尚待机房验证 GO 实测标注"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "边界测试与批处理验证单",
+        "castPlacement": [
+          { "roleId": "su", "position": "right_edge", "proportion": "adult_donghua", "pose": "邀请新人提交补测清单", "prop": "补测表" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "CASE 分支与 GO 作用域双任务卡入场" },
+          { "t": "1.5-4.3s", "action": "K119–K129 目标与机房实测标注要求依次显现" },
+          { "t": "4.3-5.5s", "action": "停留等待教师打开 GO 作用域模拟器" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K120-K129", "objective": "能用 CASE 控制流与自定义函数覆盖整单退、部分退与恰好退完三类边界并补齐测试清单", "proof": "三类边界试算结果与补测建议" },
+          { "knowledgeId": "K119", "objective": "能验证并解释 T-SQL 局部变量在 GO 批处理前后的作用域隔离规则（注明模拟演示与 SSMS 机房实测边界）", "proof": "跨批次报错复现与作用域说明" }
+        ],
+        "preClassPredictionPrompt": "退款金额恰好等于实付金额时，如果分支条件漏写了等号，系统会把它算成什么状态？",
+        "handoverCta": "打开批处理模拟器 · 校验边界与 GO 作用域"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E22",
+      "lessonNo": 22,
+      "week": 14,
+      "act": 4,
+      "stageId": "stage5",
+      "title": "存储过程与触发器",
+      "storyTitle": "苏瑾的最终测试",
+      "tickets": ["T08B"],
+      "knowledgeIds": ["K130", "K131", "K132", "K133", "K134", "K135", "K136", "K137", "K138"],
+      "suggestedRoom": "机房",
+      "productionTier": "standard_drama",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 10.0,
+        "visualMode": "modern_urban_donghua",
+        "composition": "左侧存储过程与触发器双模块同时向库存箭头扣减（标红“重复扣减×2”），右侧苏瑾圈出测试单右上角“起始库存 100 箱”为 E23 埋下并发伏笔",
+        "colorMood": "紧凑研发蓝灰与警示红箭，营造“单测全绿却藏着并发隐患”的决战前夜氛围",
+        "castPlacement": [
+          { "roleId": "su", "position": "right_third", "proportion": "adult_donghua", "pose": "红笔圈出“起始库存 100 箱”", "prop": "最终测试单" },
+          { "roleId": "lu", "position": "left_inset", "proportion": "adult_donghua", "pose": "确认存储过程与触发器职责分工", "prop": "深蓝保温杯" }
+        ],
+        "cameraMovement": "0-3.5s 单笔下单同时触发两道扣库存红线 → 3.5-7.0s 多行明细集合写入验证单处扣减变绿 → 7.0-10.0s 镜头聚焦测试单右上角“起始库存 100 箱”伏笔定格",
+        "animationBeats": [
+          { "t": "0.0-3.2s", "action": "一次下单 2 箱，存储过程扣 2 箱、触发器又扣 2 箱，流水出现两条异常扣减" },
+          { "t": "3.2-6.8s", "action": "职责厘清（过程负责下单扣减、触发器仅记审计流水），多行明细一次提交核验通过" },
+          { "t": "6.8-10.0s", "action": "右上角“起始库存 100 箱”亮起微妙琥珀圈，主标题《苏瑾的最终测试》定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 22 课 · 工单 T08B · 决战前夜",
+          "mainTitle": "苏瑾的最终测试",
+          "subtitle": "存储过程与触发器 · 一次下单，为什么扣了两次库存？",
+          "hookLine": "一条语句同时写入两行订单明细，SQL Server 的触发器是按每行触发一次，还是整条语句触发一次？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-su.jpg", "public/e24/assets/portrait-lu.jpg"],
+        "plannedSceneAsset": null,
+        "silentReadableAnchors": ["双重扣减红箭警告", "多行明细 INSERTED 集合汇总示意", "“起始库存 100 箱”未验并发伏笔标注"]
+      },
+      "page2_goals": {
+        "durationSec": 5.5,
+        "carrierStyle": "下单封装与未验并发声明单",
+        "castPlacement": [
+          { "roleId": "lu", "position": "right_edge", "proportion": "adult_donghua", "pose": "提示列明已覆盖与未验证边界", "prop": "保温杯" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.5s", "action": "过程/触发器职责拆分框入场" },
+          { "t": "1.5-4.3s", "action": "K130–K138 目标与多行订单验收标准展开" },
+          { "t": "4.3-5.5s", "action": "静待教师进入机房封装实验" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K130-K135", "objective": "能明确区分存储过程与触发器的职责边界，消除重复扣减并确保每笔商品只扣减一次库存", "proof": "重构后的过程与触发器脚本" },
+          { "knowledgeId": "K136-K138", "objective": "能用单行与多行订单明细同时核对库存差额、结算与审计流水，并如实列明“100箱起点尚未验证最后一箱并发”", "proof": "单行/多行复核记录与未验并发声明" }
+        ],
+        "preClassPredictionPrompt": "把两条订单明细放进同一条 INSERT 语句提交，怎么证明两条都正确汇总、且每条只扣了一次？",
+        "handoverCta": "打开封装工作台 · 核查过程与触发器"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "daily"
+      }
+    },
+    {
+      "episodeId": "E23",
+      "lessonNo": 23,
+      "week": 15,
+      "act": 4,
+      "stageId": "stage5",
+      "title": "事务与并发控制",
+      "storyTitle": "最后一箱冰糖橙",
+      "tickets": ["T09"],
+      "knowledgeIds": ["K139", "K140", "K141", "K142", "K143"],
+      "suggestedRoom": "机房",
+      "productionTier": "key_drama",
+      "interfaceMode": "ag09_unified_two_page_player",
+      "page1_cover": {
+        "durationSec": 12.0,
+        "visualMode": "modern_urban_donghua",
+        "composition": "直播夜电影化主视觉：前景温暖环灯下的最后一只冰糖橙礼盒，背景深墨蓝大屏两道数据流（T1/T2）同时撞向“剩余 1 箱”节点激起警示红环；右侧许岚收起笑容果断接管",
+        "colorMood": "墨蓝直播夜 #122F49 + 暖金补光 #FFB35B + 危红超卖警报 #DC2626，四条主线全学期最高潮汇合",
+        "castPlacement": [
+          { "roleId": "xu", "position": "right_third", "proportion": "adult_donghua", "pose": "收起笑容严肃定格，决定暂停抢购入口", "prop": "蓝文件夹" },
+          { "roleId": "lu", "position": "left_back_badge", "proportion": "avatar_card", "pose": "全程在岗协助核查（拧开杯盖）", "prop": "深蓝保温杯" },
+          { "roleId": "zhou", "position": "bottom_left_badge", "proportion": "avatar_card", "pose": "通报 C 社首笔有效订单到账及随后超卖预警", "prop": "手机" }
+        ],
+        "cameraMovement": "0-3.2s 山南社首单成交暖金闪亮 → 3.2-7.5s 倒计时“仅剩 1 箱”，T1/T2 双轨并发汇入同一库存格弹出双“抢购成功”红框 → 7.5-12.0s 许岚定格与片名展开",
+        "animationBeats": [
+          { "t": "0.0-3.0s", "action": "屏幕亮起“COOP_C 山南合作社本期首笔有效订单已成单”青绿捷报" },
+          { "t": "3.0-6.8s", "action": "抢购只剩最后 1 箱，会话 T1 与 T2 同时读到 Stock=1，双双弹出“抢购成功”通知" },
+          { "t": "6.8-9.5s", "action": "许岚叫停受影响入口，陆工在岗协助排查、苏瑾准备双会话复测（支持 E22 提前发现走彩排分支）" },
+          { "t": "9.5-12.0s", "action": "主标题《最后一箱冰糖橙》定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 23 课 · 工单 T09 · 重大业务事故 #4 · 四线汇合高潮",
+          "mainTitle": "最后一箱冰糖橙",
+          "subtitle": "事务与并发控制 · 直播只剩一箱，能接几单？",
+          "hookLine": "两个会话同时读到库存等于 1，哪一步完成之后才能向顾客发出“抢购成功”？"
+        },
+        "reusableAssets": ["public/e24/assets/handoff.jpg", "public/e24/assets/portrait-xu.jpg", "public/e24/assets/portrait-lu.jpg", "public/e24/assets/portrait-su.jpg", "public/e24/assets/avatar-zhou.jpg"],
+        "plannedSceneAsset": "work/antigravity/ag09-swarm/art/generated/e23_live_stream_last_box.png",
+        "silentReadableAnchors": ["C 社首单绿标捷报", "库存 = 1 却弹出两条成功通知红警", "T1 / T2 双会话时序碰撞轨", "陆工本课仍在岗状态徽章"]
+      },
+      "page2_goals": {
+        "durationSec": 6.0,
+        "carrierStyle": "直播夜事故处置与并发复测单",
+        "castPlacement": [
+          { "roleId": "xu", "position": "right_edge", "proportion": "adult_donghua", "pose": "要求新人先汇报现场再分工", "prop": "蓝文件夹" }
+        ],
+        "animationBeats": [
+          { "t": "0.0-1.6s", "action": "“保留现场 / 并发复现 / 事务原子扣减 / 顾客处置”四步处置链显现" },
+          { "t": "1.6-4.8s", "action": "K139–K143 可检验目标及死锁独立实验要求依次点亮" },
+          { "t": "4.8-6.0s", "action": "静待教师启动双会话并发步进器（不设限时倒计时）" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K139-K142", "objective": "能用双会话复现最后一箱超卖，并通过事务内条件扣减与受影响行数判断复测“只成交一单”，另独立观察死锁现象", "proof": "双会话并发时序记录与单成单复测证据" },
+          { "knowledgeId": "K143", "objective": "能按顺序给出“允许通知顾客成功”的事务提交证据链，并向许岚提交暂停范围、恢复依据与受影响顾客跟进清单", "proof": "事故处置报告与恢复建议" }
+        ],
+        "preClassPredictionPrompt": "两个会话都读到库存为 1，究竟在数据库完成哪一步之后，才敢告诉顾客抢到了最后一箱？",
+        "handoverCta": "打开并发步进器 · 复现并修复最后一箱超卖"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_NORMAL_OFFICE",
+        "onDuty": ["chen", "tang", "lu", "su", "xu"],
+        "onLeave": [],
+        "ag08Route": "drama"
+      }
+    },
+    {
+      "episodeId": "E24",
+      "lessonNo": 24,
+      "week": 16,
+      "act": 5,
+      "stageId": "stage6",
+      "title": "数据库维护与安全管理",
+      "storyTitle": "陆工今天休假",
+      "tickets": ["T10"],
+      "knowledgeIds": ["K163", "K164", "K165", "K166", "K167", "K168", "K169", "K170", "K144", "K145", "K146", "K147", "K148", "K149", "K150", "K151", "K152", "K153", "K154", "K155", "K156"],
+      "suggestedRoom": "机房",
+      "productionTier": "key_drama",
+      "interfaceMode": "reuse_ag06_opening_adapter",
+      "ag06AdapterSpec": {
+        "doNotReimplement": true,
+        "entryHtml": "work/ag06-opening/index.html",
+        "integrationGuide": "work/ag06-opening/正式课件接入.md",
+        "designSpec": "work/ag06-opening/人物美术与动画设计规范.md",
+        "mountStrategy": "复用单个同源 iframe 挂载 work/ag06-opening/index.html，等待 frame.contentWindow.opening.ready，同步 host 选角（chen/tang 顺序）与 F7/F8 状态，第二页点击“去工位”捕获 openingend 切入办公室第 1 幕，退出后调用 opening.stop() 卸载。",
+        "strictRedlines": [
+          "开场两页严禁出现陆工本人、剪影、头像、立绘、画中画、对白或语音；仅以空椅、熄灭显示器、深蓝保温杯与“陆工 今日休假”便签间接交代",
+          "保留 AG06 既有 12.25s 封面（湘江清晨→陈一航奔楼→空椅便签→唐悦开屏眼神→行楷片名）与 7.55s 目标页（三人群像→许岚蓝文件夹翻开三项目标）",
+          "严禁在 AG09 重复开发第二套 E24 开场动画；E24 业务库严格对齐四表 XiangNong_Lab（Product/Customer/Orders/OrderItem）手册口径"
+        ]
+      },
+      "page1_cover": {
+        "durationSec": 12.25,
+        "visualMode": "modern_urban_donghua",
+        "composition": "直接复用 AG06 封面：湘江晨光 → 陈一航奔楼 → 陆工空椅与“今日休假”便签 → 唐悦点击开机与眼神特写 → 左侧行楷片名、右侧唐悦晨光半身近景",
+        "colorMood": "墨蓝 #122F49、文件夹蓝 #285E9B、纸白 #FFFDF5、晨光橙 #FFB35B、强调蓝 #105680",
+        "castPlacement": [
+          { "roleId": "chen", "position": "sequence_run", "proportion": "adult_donghua", "pose": "奔向办公楼逐帧动画", "prop": "斜挎包、牛皮纸袋" },
+          { "roleId": "tang", "position": "right_foreground", "proportion": "adult_donghua", "pose": "点击开机、瞳孔聚焦、晨光停步马尾微摆", "prop": "高马尾珊瑚红发带" }
+        ],
+        "cameraMovement": "直接由 work/ag06-opening/cover.js 与 shots.js 驱动（见 AG06 时间轴 0-12.25s）",
+        "animationBeats": [
+          { "t": "0.00-1.65s", "action": "湘江清晨、晨鸟振翅、桥上车灯引向园区" },
+          { "t": "1.65-4.31s", "action": "陈一航奔向办公楼（64 帧逐帧序列）" },
+          { "t": "4.31-6.62s", "action": "空椅、熄灭显示器、深蓝保温杯与受风便签“陆工 今日休假”" },
+          { "t": "6.62-9.39s", "action": "唐悦食指按下鼠标、B 桌亮屏、角膜反光与眨眼聚焦" },
+          { "t": "9.39-12.25s", "action": "唐悦晨光停步，行楷片名逐字斜向揭开定格" }
+        ],
+        "formalCopy": {
+          "kicker": "第 24 课 · 终幕 · 工单 T10 · 复用 AG06 既有开场",
+          "mainTitle": "陆工今天休假",
+          "subtitle": "数据库维护与安全管理 · 谁来接班？",
+          "hookLine": "保温杯还在，人休假了。今天，换成同事照着你的手册来接手。"
+        },
+        "reusableAssets": ["work/ag06-opening/index.html", "work/ag06-opening/assets/morning.png", "work/ag06-opening/assets/desk.jpg", "work/ag06-opening/assets/reach.jpg", "work/ag06-opening/assets/press.jpg", "work/ag06-opening/assets/eye.jpg", "work/ag06-opening/assets/ink.png"],
+        "plannedSceneAsset": "work/antigravity/ag09-swarm/art/generated/e24_glass_door_pull_epilogue.png",
+        "silentReadableAnchors": ["“陆工 今日休假”便签与空椅", "行楷主片名", "零陆工本人出镜合规校验"]
+      },
+      "page2_goals": {
+        "durationSec": 7.55,
+        "carrierStyle": "复用 AG06 许岚宝蓝文件夹翻开交班装订纸（数据/时间点/权限三图标）",
+        "castPlacement": [
+          { "roleId": "xu", "position": "right_foreground", "proportion": "adult_donghua", "pose": "向两位新人致意并翻开蓝文件夹", "prop": "宝蓝文件夹" }
+        ],
+        "animationBeats": [
+          { "t": "0.00-2.85s", "action": "蓝色前景掠过，三人群像序列推进至蓝文件夹铆钉" },
+          { "t": "2.85-7.55s", "action": "封皮绕装订侧翻开，备份/时间点恢复/最小权限三项目标依次显现" }
+        ],
+        "verifiableObjectives": [
+          { "knowledgeId": "K163-K170", "objective": "能由接班同事按值班手册在独立环境恢复 XiangNong_Lab 练习库，按完整备份→差异备份→日志时间点（NORECOVERY/STOPAT）找回订单并核对账目", "proof": "恢复回执与订单/库存/结算核验记录" },
+          { "knowledgeId": "K144-K156", "objective": "能用不同岗位身份验证最小权限与视图脱敏，确保客服小林仅见配送必要字段且不可改价，并明确哪些物流事实仍需问仓库", "proof": "多角色权限核验表、补完后的值班手册与签收清单" }
+        ],
+        "preClassPredictionPrompt": "恢复成功的提示弹出来了，怎么证明订单没丢、客服也只看到了完成工作最少需要的字段？",
+        "handoverCta": "捕获 openingend · 进入陆工休假的研发一组办公室"
+      },
+      "officeTransitionLink": {
+        "ag07Preset": "PRESET_LESSON_24_LU_LEAVE",
+        "onDuty": ["chen", "tang", "su", "xu"],
+        "onLeave": ["lu"],
+        "ag08Route": "drama"
+      }
+    }
+  ]
+}

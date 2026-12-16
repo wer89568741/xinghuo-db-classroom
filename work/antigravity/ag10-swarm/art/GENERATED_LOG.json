@@ -1,0 +1,263 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "owner": "d-art-anim",
+  "targetDirectory": "work/antigravity/ag09-swarm/art/generated/",
+  "generationExecutionReport": {
+    "attemptedSubagent": "image-generator",
+    "environmentStatus": "completed_via_coordinator_image_generator",
+    "generatedBy": "coordinator（内置 Google Nano Banana 3 / image-generator，严格按本日志提示词与参考锚点批量生成）",
+    "visualQaBy": "d-art-anim（逐张实图审阅核验）",
+    "externalPaidApiUsed": false,
+    "generatedCount": 8,
+    "verifiedPassCount": 8,
+    "queuedReadyCount": 0,
+    "priorityCount": 6,
+    "fallbackStrategy": "8 张（6 张 P0 优先 + 2 张 P1 扩展）原创现代都市国漫关键帧已全部落盘并通过美术总监逐张实图验收，可直接由预览器与课程包离线加载；保留 fallbackReusableAsset 字段供极简低配降级。"
+  },
+  "assets": [
+    {
+      "id": "GEN_E02_01",
+      "priority": "P0",
+      "fileName": "e02_excel_chaos_desk.png",
+      "relativePath": "work/antigravity/ag09-swarm/art/generated/e02_excel_chaos_desk.png",
+      "status": "generated_and_verified",
+      "fileExists": true,
+      "fileSizeBytes": 1716176,
+      "visualQaStatus": "PASS",
+      "visualQaNotes": "实图审阅通过：16:9 构图清爽，三层错位表格窗口与琥珀/珊瑚红冲突格清晰可辨，纸单、双色便利贴、红笔与奶油杯细节与现代都市国漫赛璐珞质感一致，零乱码文字、零水印，下沿排字留白充足。",
+      "episodeId": "E02",
+      "shotId": "SHOT-E02-01",
+      "usage": "E02《到底听谁的 Excel》封面开场与三份最终版台账冲突情境引入主视觉",
+      "aspectRatio": "16:9",
+      "targetResolution": "1920x1080",
+      "styleReferencePaths": [
+        "work/ag06-opening/assets/desk.jpg",
+        "public/e24/assets/handoff.jpg"
+      ],
+      "characterAnchors": [],
+      "fallbackReusableAsset": "work/ag06-opening/assets/desk.jpg",
+      "promptZh": "高品质现代都市国漫风格背景插画，16:9横屏，明亮的现代中国科技公司工位桌面3/4俯拍特写。居中一台深灰窄边框显示器屏幕亮着，叠放着三层错位排布的电子表格窗口色块，其中两处冲突单元格泛出醒目的暖琥珀色与珊瑚红对比高亮（画面内仅保留抽象表格色块，不出现任何可读文字或乱码）。键盘旁散落着对折的牛皮纸与白纸手写货单、几张翘起边角的黄色与浅蓝色便利贴、一支红笔、半杯奶油陶瓷咖啡杯。清晨窗格阳光斜射在暖白桌面上，留下利落干净的赛璐珞明暗投影，下沿预留20%干净桌面空间供后期排字。禁止人物入镜、禁止Q版元素、禁止可读汉字英文乱码、禁止水印与品牌标识。",
+      "promptEn": "High-quality modern Chinese urban anime (donghua) background illustration, 16:9 widescreen, 3/4 overhead close-up of a bright contemporary Chinese tech office desk. A sleek dark-bezel monitor in the center displays three overlapping spreadsheet window silhouettes with glowing amber and coral-red highlighted conflicting grid cells (clean abstract geometric cells only, strictly no readable letters, numbers, or gibberish text). Scattered beside the keyboard are folded paper delivery slips, curled yellow and pale-blue sticky notes, a red ballpoint pen, and a cream ceramic coffee mug. Crisp morning window sunlight casts diagonal shadows across the warm-white desk surface, with clean cel-shaded linework and fresh urban daylight color grading. Leave the bottom 20% clean for UI lettering overlay. No characters, no chibi proportions, no text, no logos, no watermarks.",
+      "negativePrompt": "readable text, gibberish letters, Chinese characters, watermarks, logos, chibi proportions, dark horror lighting, messy photorealistic clutter, low resolution, deformed monitor bezel",
+      "acceptanceCriteria": [
+        "16:9 构图完整，三层叠压表格与纸单冲突氛围一眼可读",
+        "画风与 desk.jpg / handoff.jpg 的明快现代国漫赛璐珞质感一致",
+        "画面内零可读乱码文字、零水印，底部留白满足教室后排标题排版"
+      ]
+    },
+    {
+      "id": "GEN_E04_01",
+      "priority": "P0",
+      "fileName": "e04_er_whiteboard.png",
+      "relativePath": "work/antigravity/ag09-swarm/art/generated/e04_er_whiteboard.png",
+      "status": "generated_and_verified",
+      "fileExists": true,
+      "fileSizeBytes": 1815708,
+      "visualQaStatus": "PASS",
+      "visualQaNotes": "实图审阅通过：玻璃白板上的矩形实体框、菱形联系框与橙/蓝/黑多向连线极度契合 E-R 建模场景，橘子小图标与磁性便签自然点题，背景现代科技办公室采光明净，零乱码文字与水印。",
+      "episodeId": "E04",
+      "shotId": "SHOT-E04-01",
+      "usage": "E04《你画的是组织架构图吗》实验一开场与 E-R 建模白板争议情境视觉",
+      "aspectRatio": "16:9",
+      "targetResolution": "1920x1080",
+      "styleReferencePaths": [
+        "public/e24/assets/handoff.jpg",
+        "work/ag06-opening/assets/morning.png"
+      ],
+      "characterAnchors": [],
+      "fallbackReusableAsset": "public/e24/assets/handoff.jpg",
+      "promptZh": "高品质现代都市国漫风格室内场景插画，16:9横屏，中国本土科技公司开放会议室的通透玻璃白板中景。白板表面用蓝色、黑色和暖橙色马克笔画着清晰的矩形框、菱形联系框与多条交叉连线，旁边贴着代表冰糖橙、果篮和发货箱的小型彩色磁性贴图与便签，呈现“多对多联系”的头脑风暴草图感（所有框内仅用极简几何横线或水果图标示意，绝不出现可读文字与乱码）。白板槽内整齐放着红蓝黑三支白板笔和板擦；透过玻璃边缘可虚化看见明亮的白色现代办公室与窗外长沙初秋绿树天光。画面清爽透亮、线条利落，左侧与下方留出排字安全区。禁止人物、禁止文字乱码、禁止水印。",
+      "promptEn": "High-quality modern Chinese urban anime (donghua) interior scene illustration, 16:9 widescreen, medium shot of a sleek glass whiteboard in a sunlit contemporary Chinese tech company meeting area. Drawn cleanly on the glass board with blue, charcoal, and warm-orange dry-erase markers are neat diagram rectangles, diamond connector shapes, and intersecting relationship lines, accompanied by small colorful magnets and sticky notes with tiny citrus-fruit icon sketches representing mixed-fruit orders (purely geometric lines and simple fruit icons only, strictly no readable text or gibberish). Three markers and an eraser sit on the aluminum tray. Softly blurred behind the glass are minimalist white office desks and autumn morning greenery outside the window. Crisp cel-shaded anime linework, fresh daylight palette, clean safe margins for UI overlay. No characters, no readable text, no watermarks.",
+      "negativePrompt": "readable text, gibberish characters, messy illegible scribbles, dark classroom, chalk dust, chibi style, logos, watermarks",
+      "acceptanceCriteria": [
+        "白板上矩形-菱形-矩形的 E-R 概念草图结构视觉辨识度高",
+        "无任何乱码字符，色调与星火数科明亮白色科技办公空间一致",
+        "留白区域适合叠加 E04 开场片名与任务卡片"
+      ]
+    },
+    {
+      "id": "GEN_E09_01",
+      "priority": "P0",
+      "fileName": "e09_warehouse_negative_stock.png",
+      "relativePath": "work/antigravity/ag09-swarm/art/generated/e09_warehouse_negative_stock.png",
+      "status": "generated_and_verified",
+      "fileExists": true,
+      "fileSizeBytes": 2321444,
+      "visualQaStatus": "PASS",
+      "visualQaNotes": "实图审阅通过：左侧成堆柑橘纸箱与前景敞口木箱鲜亮冰糖橙与右侧仓库终端“跌破零线红色柱状图 + 警示三角”形成强烈实物/数据割裂反差，光影洁净现代，零快递商标与乱码文字。",
+      "episodeId": "E09",
+      "shotId": "SHOT-E09-01",
+      "usage": "E09《仓库欠我们五箱橙子》负库存业务场景引入与实物/数据割裂警示视觉",
+      "aspectRatio": "16:9",
+      "targetResolution": "1920x1080",
+      "styleReferencePaths": [
+        "public/e24/assets/xiangjiang.png",
+        "public/e24/assets/handoff.jpg"
+      ],
+      "characterAnchors": [],
+      "fallbackReusableAsset": "public/e24/assets/handoff.jpg",
+      "promptZh": "高品质现代都市国漫风格概念场景插画，16:9横屏，湘农鲜达助农生鲜冷链集配仓内部广角镜头。左侧与中景整齐堆叠着印有简约柑橘图案的牛皮纸包装箱和木托盘，最前方一只敞开的货箱里露出饱满鲜亮的黔阳冰糖橙与嫩绿橙叶，沐浴在仓库高窗洒下的清亮晨光中；右侧货架旁立着一台工业手持终端与半透明悬浮感冷蓝色数字看板剪影，看板边缘泛出醒目的警示红色光带与向下跌落的柱状缺口图形，象征“实物货箱仍在、系统库存却异常跌破零线”的强烈反差（看板仅用抽象图表色块和红色警报感叹号图标，绝不出现乱码文字）。现代国漫利落线稿、暖橙与冷蓝红光高级对比。禁止人物、禁止乱码文字、禁止真实快递品牌标识。",
+      "promptEn": "High-quality modern Chinese urban anime (donghua) concept scene illustration, 16:9 widescreen, wide interior shot of a clean agricultural fresh-produce fulfillment warehouse. On the left and center, neatly stacked kraft shipping boxes with simple citrus leaf motifs rest on wooden pallets; one open crate in the foreground reveals glossy golden-orange sweet oranges with fresh green leaves catching crisp daylight from high warehouse windows. On the right beside steel shelving stands a logistics terminal casting a subtle sleek translucent slate-blue inventory panel graphic accented with a vivid warning-red alert strip and a dipping bar-chart silhouette symbolizing impossible negative inventory (purely abstract UI bars and an exclamation badge, strictly no readable letters, digits, or gibberish). Crisp donghua cel-shading, warm citrus orange versus cool slate-blue and alert-red contrast. No characters, no text, no real logistics brands, no watermarks.",
+      "negativePrompt": "readable text, numbers, gibberish letters, real courier logos, dirty grimy warehouse, sci-fi cyberpunk neon clutter, characters, chibi style, watermarks",
+      "acceptanceCriteria": [
+        "清晰呈现“实物冰糖橙货箱”与“数据异常红标警报”的视觉对撞",
+        "画面干净现代，符合助农生鲜直供项目调性，无违和赛博朋克元素",
+        "零乱码文字，零真实物流品牌商标"
+      ]
+    },
+    {
+      "id": "GEN_E12_01",
+      "priority": "P0",
+      "fileName": "e12_one_yuan_flash_alert.png",
+      "relativePath": "work/antigravity/ag09-swarm/art/generated/e12_one_yuan_flash_alert.png",
+      "status": "generated_and_verified",
+      "fileExists": true,
+      "fileSizeBytes": 2170222,
+      "visualQaStatus": "PASS",
+      "visualQaNotes": "实图审阅高分通过：陈一航（短翘黑发、右耳小银圈、灰蓝炭黑拼色连帽外套+白抽绳）与唐悦（高黑马尾、珊瑚红发圈长飘带、银耳钉、米杏双排扣短风衣+白半高领）正常成人比例与定稿立绘高度一致，绝无 Q 化或换装；右侧显示器三张柑橘卡片底部红标警报一眼可读，双人微表情自然体现闯祸后携手抢修默契，零乱码文字（陈脸颊含一枚极细微紧张汗珠，自然不突兀）。",
+      "episodeId": "E12",
+      "shotId": "SHOT-E12-01",
+      "usage": "E12《全场一元，老板知道吗》重大业务事故定格与双人抢修关键帧",
+      "aspectRatio": "16:9",
+      "targetResolution": "1920x1080",
+      "styleReferencePaths": [
+        "public/e24/assets/portrait-chen.jpg",
+        "public/e24/assets/portrait-tang.jpg",
+        "public/e24/assets/handoff.jpg"
+      ],
+      "characterAnchors": [
+        "chen: 短翘黑发、右耳小银圈耳钉、灰蓝与炭黑拼色拉链连帽外套（白抽绳）、白T恤，正常成人比例",
+        "tang: 黑色高马尾配珊瑚红发圈长飘带、银耳饰、浅米杏色短款双排扣风衣外套、白半高领，正常成人比例"
+      ],
+      "fallbackReusableAsset": "public/e24/assets/handoff.jpg",
+      "promptZh": "高品质现代都市国漫关键帧插画，16:9横屏，正常成人比例人物，严格保持所附陈一航与唐悦定稿五官、发型与服装。明亮的现代研发办公室内，午后温暖斜阳穿过落地窗。前景右侧是略微倾斜角度的深灰电脑显示器，屏幕画面呈现三张并排的水果商品卡片价格栏全部泛出刺眼的警示红光（仅抽象卡片与红色横条，无乱码文字）。左侧陈一航（短翘黑发、右耳银钉、灰蓝炭黑拼色连帽拉链外套带白抽绳、白T恤）坐在工位椅上微微后仰，双手悬离键盘、睁大眼睛一脸错愕懊恼；右侧唐悦（黑高马尾、珊瑚红发圈飘带、浅米杏色短款双排扣风衣、白半高领）把滑轮椅凑到他身旁，身体微倾一手轻指屏幕、另一手拿着手机，神情兼具紧张与哭笑不得的克制吐槽感。两人互动自然有默契，现代都市国漫利落赛璐珞线稿与清透光影。禁止Q版比例、禁止改脸换装、禁止可读文字乱码、禁止夸张动漫汗滴或 Q 化表情符号。",
+      "promptEn": "High-quality modern Chinese urban anime (donghua) keyframe illustration, 16:9 widescreen, realistic adult anime proportions strictly matching the reference designs of Chen Yihang and Tang Yue. Inside a bright modern tech office with late-afternoon sunlight streaming through tall windows. In the foreground right sits an angled dark-bezel desktop monitor glowing with three side-by-side e-commerce fruit product cards whose price banners are all flashing alert-red (clean abstract UI cards and red bars only, strictly no readable text or gibberish). On the left, Chen Yihang (short spiky black hair, small silver right-ear hoop, blue-grey and charcoal color-blocked zip hoodie with white drawstrings over white tee) leans back slightly in his office chair, hands lifted off the keyboard in startled realization. Beside him on the right, Tang Yue (high black ponytail with coral-red scrunchie and long ribbon tails, silver ear studs, cropped beige double-breasted trench jacket over white mock-neck) rolls her chair close, leaning in to point calmly toward the monitor while holding her phone with a wry, half-amused yet focused expression. Crisp modern donghua cel-shading, natural workplace camaraderie, clean bottom margin for subtitles. No chibi proportions, no face or outfit alterations, no readable text, no cartoon sweat-drops, no watermarks.",
+      "negativePrompt": "chibi, deformed hands, altered outfits, wrong hair color, missing coral ribbon, readable text, gibberish UI text, exaggerated manga sweat drops, dark gloomy office, watermarks",
+      "acceptanceCriteria": [
+        "陈一航与唐悦五官、发型、服装颜色与定稿立绘 100% 一致，绝无 Q 化或换装",
+        "双人空间位置符合前排 A/B 桌邻座关系，氛围体现“闯祸后立刻一起排查”的默契而非羞辱",
+        "显示器内三张红标卡片清晰可读意象且零乱码文字"
+      ]
+    },
+    {
+      "id": "GEN_E17_01",
+      "priority": "P0",
+      "fileName": "e17_missing_third_coop.png",
+      "relativePath": "work/antigravity/ag09-swarm/art/generated/e17_missing_third_coop.png",
+      "status": "generated_and_verified",
+      "fileExists": true,
+      "fileSizeBytes": 2143269,
+      "visualQaStatus": "PASS",
+      "visualQaNotes": "实图审阅高分通过：湘南梯田果园晨雾与朝阳清透动人，前景木台左侧两组已封箱贴标、右侧第三箱蜜柚与冰糖橙敞开待运，搭配空白记账本与色标筹码，精准具象化三家签约合作社的思政隐喻，零乱码文字与刻板悲情滤镜。",
+      "episodeId": "E17",
+      "shotId": "SHOT-E17-01",
+      "usage": "E17《消失的第三家合作社》价值线核心视觉与三家合作社对照意象",
+      "aspectRatio": "16:9",
+      "targetResolution": "1920x1080",
+      "styleReferencePaths": [
+        "public/e24/assets/xiangjiang.png",
+        "work/ag06-opening/assets/morning.png"
+      ],
+      "characterAnchors": [],
+      "fallbackReusableAsset": "public/e24/assets/xiangjiang.png",
+      "promptZh": "高品质现代都市国漫风景与静物结合插画，16:9横屏，湘南丘陵助农柑橘果园的清晨宽幅视野。远景是层叠青翠的湖南丘陵梯田果林与淡淡山雾，金橘色晨曦刚刚漫过山脊；中前景一处整洁的乡村合作社简易木质打包台面上，并排摆放着三组助农鲜果礼箱：左侧第一组与中间第二组已经封箱贴好亮色发货封条，最右侧第三组山南生态蜜柚与冰糖橙礼箱依然敞着箱盖静静等待启运，旁边放着一只翻开的牛皮纸记录本和三枚彩色木质地标筹码（其中两枚亮起暖色、第三枚处于清晨微凉阴影中）。画面充满温润的现实主义青春国漫电影感，以静物对比直观传达“三家签约合作社中，有一家尚未被看见”的叙事张力。禁止人物、禁止乱码文字、禁止夸张哀伤灰暗滤镜、禁止水印。",
+      "promptEn": "High-quality modern Chinese urban anime (donghua) cinematic landscape and still-life illustration, 16:9 widescreen, morning view of terraced citrus orchards in the rolling hills of southern Hunan, China. Mist drifts softly over lush green hillsides as warm golden dawn light breaks over the ridge. In the foreground on a clean wooden rural cooperative packing table sit three distinct groups of fresh fruit shipping crates side by side: the left and center stacks are neatly sealed and tagged ready for dispatch, while the third crate on the right—filled with fresh pomelos and golden oranges—remains open and quietly waiting in cool morning shade beside a blank kraft ledger notebook and three colored wooden marker tokens (two in warm sunlight, the third in quiet shade). Poetic, grounded modern donghua film aesthetic, crisp clean painting with luminous daylight and atmospheric depth, generous negative space at top-left for title overlay. No characters, no readable text, no gloomy depressing filter, no watermarks.",
+      "negativePrompt": "readable text, Chinese characters, watermarks, gloomy dark filter, dilapidated poverty stereotypes, characters, chibi style, photorealistic stock photo look",
+      "acceptanceCriteria": [
+        "画面三组果箱的“两明一暗/两封一待”隐喻精准对应 A/B/C 三家合作社（100/200/0 元）",
+        "整体光明温暖、尊重助农群体，避免刻板悲情画风",
+        "与 xiangjiang.png 保持一致的清透国漫电影色彩体系，零乱码文字"
+      ]
+    },
+    {
+      "id": "GEN_E23_01",
+      "priority": "P0",
+      "fileName": "e23_live_stream_last_box.png",
+      "relativePath": "work/antigravity/ag09-swarm/art/generated/e23_live_stream_last_box.png",
+      "status": "generated_and_verified",
+      "fileExists": true,
+      "fileSizeBytes": 1713153,
+      "visualQaStatus": "PASS",
+      "visualQaNotes": "实图审阅高分通过：暖金环灯聚焦居中最后一只冰糖橙精品礼盒，背景深墨蓝监控屏上青蓝与暖金双路并发脉冲光束精准对撞入警示红环，窗外点缀长沙湘江夜景轮廓，冷暖对比极富电影张力，零乱码数字与水印。",
+      "episodeId": "E23",
+      "shotId": "SHOT-E23-01",
+      "usage": "E23《最后一箱冰糖橙》助农直播高并发抢购与超卖临界时刻关键帧",
+      "aspectRatio": "16:9",
+      "targetResolution": "1920x1080",
+      "styleReferencePaths": [
+        "public/e24/assets/xiangjiang.png",
+        "public/e24/assets/handoff.jpg"
+      ],
+      "characterAnchors": [],
+      "fallbackReusableAsset": "public/e24/assets/handoff.jpg",
+      "promptZh": "高品质现代都市国漫电影化关键帧插画，16:9横屏，助农直播夜后台监控大屏与实体礼盒交汇的紧张特写。前景中央是一只被温暖环形补光灯照亮的精品冰糖橙礼盒，盒边点缀新鲜带叶冰糖橙，呈现“直播间仅剩最后一箱”的焦点质感；背景虚化呈现夜晚灯火通明的现代数据大屏墙与两道分别从左右两侧疾速汇向屏幕中心节点的亮蓝色与暖橙色数据脉冲轨迹，在汇合点激起一圈克制的警示红色高亮环，传达“两个并发请求同时冲向最后一件库存”的瞬间张力。深墨蓝夜色基调与暖金直播光、警示红点形成高级电影冷暖对撞，画风克制专业，无浮夸科幻全息乱码。禁止人物、禁止可读文字与数字乱码、禁止水印。",
+      "promptEn": "High-quality modern Chinese urban anime (donghua) cinematic keyframe illustration, 16:9 widescreen, dramatic live-commerce broadcast night control room and product centerpiece. In the foreground center, a single premium gift box of golden Hunan sweet oranges with fresh green leaves sits under a warm studio ring light, emphasizing the singular last remaining box. Behind it in crisp depth-of-field, a dark slate-blue operations monitoring screen wall displays two sleek luminous data streams—one cool cyan-blue from the left and one warm amber from the right—converging simultaneously onto a single central node ringed with a sharp alert-red highlight, visually conveying two concurrent transactions racing for the last item. Refined ink-blue night atmosphere contrasting with warm studio gold and crisp alert red, clean modern donghua cel-shading, restrained professional visual language. Strictly no readable text, digits, gibberish UI, characters, sci-fi holograms, or watermarks.",
+      "negativePrompt": "readable text, digits, Chinese characters, cyberpunk holograms, cluttered HUD, characters, chibi style, watermarks, low contrast muddy dark image",
+      "acceptanceCriteria": [
+        "视觉焦点清晰传达“最后一箱冰糖橙”与“双路并发汇合冲突”双重含义",
+        "色彩严格契合墨蓝 #122F49、晨光橙 #FFB35B、危红 #DC2626 体系",
+        "无任何乱码数字/文字，确保 E23 并发步进界面或封面片名可清晰叠加"
+      ]
+    },
+    {
+      "id": "GEN_E14_01",
+      "priority": "P1",
+      "fileName": "e14_seven_table_blueprint.png",
+      "relativePath": "work/antigravity/ag09-swarm/art/generated/e14_seven_table_blueprint.png",
+      "status": "generated_and_verified",
+      "fileExists": true,
+      "fileSizeBytes": 1599620,
+      "visualQaStatus": "PASS",
+      "visualQaNotes": "实图审阅通过：蓝图上精确呈现 7 个规整互联模块（严格呼应七表定稿），左侧并排放着对折旧纸单与灰蓝、珊瑚红两支签字笔，精准象征陈一航与唐悦首次联署，画面干净零乱码文字。",
+      "episodeId": "E14",
+      "shotId": "SHOT-E14-01",
+      "usage": "E14《拆散容易，拼回来呢》七表规范化定稿与双人首次联合署名视觉概念图",
+      "aspectRatio": "16:9",
+      "targetResolution": "1920x1080",
+      "styleReferencePaths": [
+        "work/ag06-opening/assets/desk.jpg",
+        "public/e24/assets/handoff.jpg"
+      ],
+      "characterAnchors": [],
+      "fallbackReusableAsset": "work/ag06-opening/assets/desk.jpg",
+      "promptZh": "高品质现代都市国漫静物插画，16:9横屏，研发工位桌面微俯拍。浅暖白桌面上平整铺开一张带有宝蓝色装订边与网格线的关系模式蓝图，图面上以干净的七个规整卡片模块和连线排布，左侧并排放着第一课那张对折过的旧手写纸单与两支不同颜色的签字笔（蓝灰笔身与珊瑚红笔身），象征陈一航与唐悦首次在同一份七表设计稿下联合署名。柔和午后窗光洒在纸面，干净克制、无任何可读文字乱码与水印。",
+      "promptEn": "High-quality modern Chinese urban anime (donghua) still-life illustration, 16:9 widescreen, slight overhead view of a clean warm-white tech office desk. Spread neatly across the desk is a crisp architectural-style schema blueprint sheet bordered in royal blue, displaying seven orderly interconnected modular table blocks (clean geometric grid lines only, no readable text). Beside it on the left lies an old folded paper order slip from day one alongside two resting gel pens—one slate-blue and one coral-red—symbolizing two interns signing off together on the finalized schema. Soft afternoon window light, crisp cel-shaded linework, no text, no characters, no watermarks.",
+      "negativePrompt": "readable text, gibberish letters, cluttered desk, characters, chibi style, watermarks",
+      "acceptanceCriteria": [
+        "七个结构化模块与旧纸单、双色签字笔呼应清晰",
+        "色调契合文件夹蓝 #285E9B 与纸白 #FFFDF5，零乱码文字"
+      ]
+    },
+    {
+      "id": "GEN_E24_01",
+      "priority": "P1",
+      "fileName": "e24_glass_door_pull_epilogue.png",
+      "relativePath": "work/antigravity/ag09-swarm/art/generated/e24_glass_door_pull_epilogue.png",
+      "status": "generated_and_verified",
+      "fileExists": true,
+      "fileSizeBytes": 2203879,
+      "visualQaStatus": "PASS",
+      "visualQaNotes": "实图审阅高分通过：楼内平视双开玻璃门对称居中，暖金黄昏逆光与门外梧桐园区广场通透温暖，与 E01 清晨门外进门构成完美对称机位呼应，两根竖把手中央留白极佳适合前端叠加“拉”字，严格无人物、无乱码文字。",
+      "episodeId": "E24",
+      "shotId": "SHOT-E24-01",
+      "usage": "E24《陆工今天休假》终幕从楼内望向科技园玻璃门（出门“拉”）的同机位情感收尾背景",
+      "aspectRatio": "16:9",
+      "targetResolution": "1920x1080",
+      "styleReferencePaths": [
+        "public/e24/assets/glass-door.jpg",
+        "public/e24/assets/xiangjiang.png"
+      ],
+      "characterAnchors": [],
+      "fallbackReusableAsset": "public/e24/assets/glass-door.jpg",
+      "promptZh": "高品质现代都市国漫电影化空镜，16:9横屏，从星火数科科技园写字楼明亮大厅内部向外平视同一扇双开玻璃门。与初见清晨相反，门外是长沙初冬晴朗温暖的黄昏金光，梧桐枝影与园区广场在玻璃幕墙外柔和延展。双开玻璃门中间两根金属竖把手对称居中，门玻璃中心留出干净透明区域供后期叠加“拉”字贴标（图内绝不绘制文字）。大厅地面映出修长的暖橙金色逆光倒影，宁静通透、充满学期圆满收尾的电影余韵。禁止人物、禁止文字乱码、禁止水印。",
+      "promptEn": "High-quality modern Chinese urban anime (donghua) cinematic establishing shot, 16:9 widescreen, eye-level interior view from inside the sleek glass lobby of a contemporary Chinese tech park looking outward through double glass entrance doors. Outside, warm golden sunset light of a clear Changsha evening illuminates sycamore trees and the open plaza beyond. Two symmetrical vertical brushed-steel door handles anchor the center of the glass doors, with clean clear glass space left between them for later UI typography overlay (strictly no painted text inside the image). Long golden reflections stretch across the polished pale lobby floor. Serene, luminous, filmic graduation-like closure mood, matching the visual language of glass-door.jpg. No characters, no readable text, no watermarks.",
+      "negativePrompt": "readable text, Chinese characters, watermarks, night rain, dark moody lighting, characters, chibi style",
+      "acceptanceCriteria": [
+        "与 public/e24/assets/glass-door.jpg 形成清晰的“楼外清晨进门”到“楼内黄昏出门”对称机位呼应",
+        "门玻璃中央留白适合前端清晰排字“拉”，绝无 AI 乱码文字",
+        "画面不含任何人物（严格遵守 E24 收尾空镜/双路线叠加规范）"
+      ]
+    }
+  ]
+}

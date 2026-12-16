@@ -1,0 +1,1700 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "courseId": "database",
+  "courseCode": "D7310260",
+  "courseName": "数据库原理与应用",
+  "projectId": "xiangnong",
+  "projectName": "星火数科 · 湘农鲜达（实习生的一学期 · 数据库篇）",
+  "sourceOfTruth": {
+    "courseMapping": "../../../../docs/星火数科_启动评审/课程与工单映射.json",
+    "courseCrosswalk": "../../../../docs/星火数科_启动评审/课程与工单对照.md",
+    "prd": "../../../../docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md",
+    "semesterDesignRef": "../../../../src/demo/semester.ts",
+    "commonIds": "../standards/COMMON_IDS.json"
+  },
+  "summary": {
+    "totalSessions": 24,
+    "totalPeriods": 48,
+    "calendarFormatStats": {
+      "theorySessions": 19,
+      "theoryPeriods": 38,
+      "labSessions": 5,
+      "labPeriods": 10,
+      "labSessionDetails": [
+        {
+          "episodeId": "E04",
+          "title": "实验一 · E-R 图转关系模型",
+          "syllabusLabNumber": 2,
+          "requirement": "选修"
+        },
+        {
+          "episodeId": "E10",
+          "title": "实验二 · 创建和管理数据库与表",
+          "syllabusLabNumber": 3,
+          "requirement": "必修"
+        },
+        {
+          "episodeId": "E12",
+          "title": "实验三 · 表的数据操作",
+          "syllabusLabNumber": 4,
+          "requirement": "必修"
+        },
+        {
+          "episodeId": "E16",
+          "title": "实验四 · 简单查询",
+          "syllabusLabNumber": 5,
+          "requirement": "必修"
+        },
+        {
+          "episodeId": "E17",
+          "title": "实验五 · 高级查询",
+          "syllabusLabNumber": 6,
+          "requirement": "选修"
+        }
+      ],
+      "note": "严格保留原教学日历与大纲统计口径（3学分，理论38学时、实验10学时；五次课内实验分别对应大纲项目2/3/4/5/6），与建议授课场地口径完全独立，严禁混淆。"
+    },
+    "suggestedRoomStats": {
+      "classroomSessions": 8,
+      "computerLabSessions": 16,
+      "classroomEpisodes": ["E01", "E02", "E03", "E05", "E06", "E07", "E11", "E13"],
+      "computerLabEpisodes": ["E04", "E08", "E09", "E10", "E12", "E14", "E15", "E16", "E17", "E18", "E19", "E20", "E21", "E22", "E23", "E24"],
+      "note": "建议场地按课堂推演与上机实操需要安排（8次教室、16次机房），不改变教学日历中的理论/实验学时统计。"
+    },
+    "totalStages": 6,
+    "totalTickets": 10,
+    "ticketSubdivisions": ["T08A", "T08B"],
+    "crossTicketEpisodes": ["E09", "E15"],
+    "totalModules": 8,
+    "totalSections": 43,
+    "totalKnowledgePoints": 175
+  },
+  "portfolioDeliverables": [
+    {
+      "id": "PORTFOLIO_01",
+      "index": 1,
+      "name": "① 需求、E-R图与规范化说明",
+      "sourceEpisodes": ["E01", "E02", "E03", "E04", "E05", "E11", "E13", "E14"],
+      "relatedTickets": ["T01", "T02", "T03"],
+      "requiredRecordFields": ["起始条件", "验证方式", "结论", "适用环境", "课堂示范与个人作业区分标记"]
+    },
+    {
+      "id": "PORTFOLIO_02",
+      "index": 2,
+      "name": "② 七表结构和约束",
+      "sourceEpisodes": ["E08", "E09", "E10", "E14"],
+      "relatedTickets": ["T04", "T03"],
+      "requiredRecordFields": ["起始条件", "验证方式", "结论", "适用环境", "课堂示范与个人作业区分标记"]
+    },
+    {
+      "id": "PORTFOLIO_03",
+      "index": 3,
+      "name": "③ 增删改查和业务报表",
+      "sourceEpisodes": ["E06", "E07", "E12", "E15", "E16", "E17"],
+      "relatedTickets": ["T02", "T05", "T06"],
+      "requiredRecordFields": ["起始条件", "验证方式", "结论", "适用环境", "课堂示范与个人作业区分标记"]
+    },
+    {
+      "id": "PORTFOLIO_04",
+      "index": 4,
+      "name": "④ 视图、索引、过程与触发器",
+      "sourceEpisodes": ["E18", "E19", "E20", "E21", "E22"],
+      "relatedTickets": ["T07", "T08"],
+      "requiredRecordFields": ["起始条件", "验证方式", "结论", "适用环境", "课堂示范与个人作业区分标记"]
+    },
+    {
+      "id": "PORTFOLIO_05",
+      "index": 5,
+      "name": "⑤ 事务与并发方案",
+      "sourceEpisodes": ["E23"],
+      "relatedTickets": ["T09"],
+      "requiredRecordFields": ["起始条件", "验证方式", "结论", "适用环境", "课堂示范与个人作业区分标记"]
+    },
+    {
+      "id": "PORTFOLIO_06",
+      "index": 6,
+      "name": "⑥ 权限、备份与恢复说明",
+      "sourceEpisodes": ["E24"],
+      "relatedTickets": ["T10"],
+      "requiredRecordFields": ["起始条件", "验证方式", "结论", "适用环境", "课堂示范与个人作业区分标记", "E24四表XiangNong_Lab与前序七表版本衔接说明"]
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage1",
+      "name": "纸单、冲突台账与概念建模",
+      "prdVersion": "V1.0 接到第一单",
+      "episodes": ["E01", "E02", "E03", "E04", "E05"],
+      "tickets": ["T01"],
+      "schemaScope": "原始纸单、三份Excel冲突台账、E-R图与候选关系模式",
+      "coreGoal": "从手工纸单缺单号与多人Excel覆盖混乱出发，建立数据库系统意识，掌握概念建模、关系模型与逻辑/物理设计边界。",
+      "milestoneDeliverable": "需求三问回信、版本差异与权限清单、个人E-R图及关系模式（标PK/FK）、值班手册变更影响页。"
+    },
+    {
+      "id": "stage2",
+      "name": "关系代数与演算样本",
+      "prdVersion": "V1.0 接到第一单",
+      "episodes": ["E06", "E07"],
+      "tickets": ["T02"],
+      "schemaScope": "三家签约合作社（COOP_A/COOP_B/COOP_C）与含取消单的精简样本关系",
+      "coreGoal": "掌握关系代数集合运算与关系演算安全性、等价性反证，为后续SQL查询口径与边界意识打牢数学根基。",
+      "milestoneDeliverable": "某县在售商品与零成交合作社差运算推演名单、“仅有取消单”反例测试卡。"
+    },
+    {
+      "id": "stage3",
+      "name": "三表试运行库",
+      "prdVersion": "V2.0 试运行",
+      "episodes": ["E08", "E09", "E10"],
+      "tickets": ["T04", "T05"],
+      "schemaScope": "Product / Customer / Orders 三张试运行表（P1起始库存5箱、边界-5/0/8、客户C1/C2与C999、E10 1/2/4行+补产地列）",
+      "coreGoal": "落实先试建再优化路线：熟悉SSMS实例与库定位，落地DDL建表与六类完整性约束，并交付可异库复跑的个人脚本。",
+      "milestoneDeliverable": "脱敏连接核查表、E09五组双副本约束验证与许岚分栏决策回信、E10个人可复跑建表脚本与订单明细迁移设计。"
+    },
+    {
+      "id": "stage4",
+      "name": "宽表异常与七表规范化重构",
+      "prdVersion": "V2.0 试运行",
+      "episodes": ["E11", "E12", "E13", "E14"],
+      "tickets": ["T03", "T05"],
+      "schemaScope": "原始宽表对比（E11）→ 独立副本改价与恢复（E12）→ 七张核心表定稿（E13–E14：合作社/分类/商品/顾客/订单/订单明细/结算日志）",
+      "coreGoal": "由一处改电话需改八遍触发规范化重构，掌握函数依赖、范式判定与无损模式分解；同时在独立副本中建立DML安全操作闭环。",
+      "milestoneDeliverable": "宽表三类异常与函数依赖图、E12误改恢复证据与改价检查项、七表正式设计定稿与无损回连验证报告。"
+    },
+    {
+      "id": "stage5",
+      "name": "七表查询、编程与并发压测",
+      "prdVersion": "V3.0 直播前夜",
+      "episodes": ["E15", "E16", "E17", "E18", "E19", "E20", "E21", "E22", "E23"],
+      "tickets": ["T05", "T06", "T07", "T08", "T09"],
+      "ticketSubdivisions": ["T08A", "T08B"],
+      "schemaScope": "七表体系（按课次取相关子集）覆盖单表/多表查询、三社月报（100/200/0→150 vs 100）、视图索引、游标、T-SQL 08A/08B 与双会话并发抢购",
+      "coreGoal": "贯通统计口径诚信、性能读写权衡、T-SQL精确计算与批处理边界、过程触发器职责单一化及事务并发控制。",
+      "milestoneDeliverable": "三社更正月报与零成交回访名单、运营视图与索引计划对照、08A试算函数与边界补测清单、08B下单封装、09双会话复测与死锁报告。"
+    },
+    {
+      "id": "stage6",
+      "name": "四表交接与安全维护",
+      "prdVersion": "V4.0 把系统交给下一位",
+      "episodes": ["E24"],
+      "tickets": ["T10"],
+      "schemaScope": "按教师最新要求采用 XiangNong_Lab 四表手册版本（Product/Customer/Orders/OrderItem），明确与前序七表版本衔接对照",
+      "coreGoal": "掌握恢复模式、备份还原链与四级安全最小权限模型，检验值班手册能否支撑同事独立接班并完成全学期六项成果归档。",
+      "milestoneDeliverable": "备份还原次序核验记录、分身份最小权限测试表、研发一组独立值班手册与全学期六项工程成果归档包。"
+    }
+  ],
+  "lessons": [
+    {
+      "episodeId": "E01",
+      "lessonNo": 1,
+      "week": 1,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "入职与工具准备",
+      "storyTitle": "差一分钟",
+      "chapter": "导论",
+      "storyTier": "重点剧情",
+      "act": 1,
+      "stageId": "stage1",
+      "prdVersion": "V1.0 接到第一单",
+      "tickets": ["T01"],
+      "ticketParts": ["T01"],
+      "isCrossTicket": false,
+      "sections": ["1.1", "1.2"],
+      "knowledgeIds": ["K001", "K002"],
+      "reviewKnowledgeIds": [],
+      "prerequisites": {
+        "recommendedEpisodes": [],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "发放折过的桥头合作社接单纸条（5箱）与仓库发货登记（3箱、本车已发完）合成样例，零前置即可直接开课。"
+      },
+      "roles": ["chen", "tang", "xu", "lu", "warehouse"],
+      "coreObjectives": [
+        "能结合课程考核构成与学期六项成果要求，说明「湘农鲜达」从手工单据到可交接数据库系统的完整交付目标（K001）。",
+        "能区分纸单中的已证实事实、未经证实假设与缺失字段，列出补发前必须向业务方核实的三个具体问题（K001）。",
+        "能辨认 SQL Server 与 SSMS 首次连接后的服务器实例、版本号与当前数据库名称，并记录个人连接测试项（K002）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：入职报到与双主角选角（8分钟）→ 课程定位、考核构成与六项成果介绍（10分钟）→ 收到桥头合作社5箱接单纸条与3箱发货登记，全班预测能否直接补发2箱并圈出事实、假设与证据缺口（27分钟）。",
+        "section2_45min": "45–90分钟：预演手工台账覆盖冲突阐明数据库价值（15分钟）→ SQL Server 与 SSMS 安装架构及首次查询窗口要素讲解（18分钟）→ 撰写给许岚的三问回信并登记机房补验清单（12分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "桥头合作社接单纸条记5箱、仓库发货登记记3箱且注“本车已发完”，陈一航准备立刻补发2箱。",
+          "prediction": "接单5箱、发货3箱，能否直接向仓库下达补发2箱指令？",
+          "action": "在工位电脑比对两张原始纸单，逐项拆出已证实事实、假设与缺失字段，并辨认 SSMS 首次查询连接要素。",
+          "observation": "两张纸单缺少共同订单编号且收货人仅写“陈老师”，既无法证实是否同一订单，也无法排除分批装车。",
+          "counterExample": "若凭“5-3=2”盲目补发，遇到同日两位陈老师或第二车已发时将导致错发与账实不符。",
+          "rootCause": "手工纸单缺少唯一主标识与结构化关联字段，导致业务事实无法跨环节互证。",
+          "businessExplanation": "向许岚回信明确暂缓补发，列出单号关联、收货人区分、分批物流三个核实问题，并留存个人连接测试单待机房复验。"
+        },
+        "behindScheduleAndOffline": "进度落后时压缩序章旁白，保住纸单三问拆分与 SSMS 连接辨识；断网时全程采用离线纸单卡片与预置字幕。"
+      },
+      "featuredInteraction": {
+        "widgetType": "seven_step_card_flow",
+        "title": "原始纸单事实、假设与证据缺口批注流",
+        "summary": "对照接单纸条与发货登记，区分已证实事实、隐含假设与待核字段，生成给许岚的三个问题回信。"
+      },
+      "verificationLabels": ["教学模拟", "尚待机房验证"],
+      "businessDeliverables": ["给许岚的三个待核实问题回信", "纸单事实/假设/缺口批注表", "个人 SQL Server/SSMS 连接测试记录（待机房补验）"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_01",
+        "classEvidence": "全班确认暂缓无依据补发及三问清单",
+        "individualEvidence": "个人单据批注单与本机/机房环境核验记录",
+        "boundaryNote": "纸单无法单独证实分批发货事实；机房实机安装连接留待机房实测。"
+      },
+      "calendarAssignment": "明确助农平台的交付目标，记录连接环境与测试结果。"
+    },
+    {
+      "episodeId": "E02",
+      "lessonNo": 2,
+      "week": 1,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "数据管理与数据库系统",
+      "storyTitle": "到底听谁的 Excel",
+      "chapter": "1.1–1.3",
+      "storyTier": "日常剧情",
+      "act": 1,
+      "stageId": "stage1",
+      "prdVersion": "V1.0 接到第一单",
+      "tickets": ["T01"],
+      "ticketParts": ["T01"],
+      "isCrossTicket": false,
+      "sections": ["2.1", "2.2", "2.3"],
+      "knowledgeIds": ["K003", "K004", "K005", "K006", "K007", "K008", "K009"],
+      "reviewKnowledgeIds": [],
+      "prerequisites": {
+        "recommendedEpisodes": ["E01"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接提供老周连发的三份“最终版”Excel 进销存台账（09:10原表、09:15改地址版、09:18改数量版）及桥头合作社背景卡。"
+      },
+      "roles": ["zhou", "tang", "chen", "xu", "lu", "warehouse", "coop_a_rep"],
+      "coreObjectives": [
+        "能以同一份进销存台账为例，准确区分数据、数据库、DBMS、数据库系统与 DBA 的概念与职责（K003–K008）。",
+        "能还原 09:10/09:15/09:18 多人修改覆盖过程，精准定位被覆盖的单元格并解释文件管理的冗余、并发与权限缺陷（K003–K005）。",
+        "能对应说明 DBMS 的并发控制、权限管理、完整性保护与故障恢复功能如何避免台账冲突（K009）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：老周连发三份“最终版”Excel 引出冲突（8分钟）→ 全班预测“两人都点了保存是否同时生效”并步进回放 09:10/09:15/09:18 覆盖过程（22分钟）→ 围绕台账实例界定数据、数据库、DBMS 与数据库系统（15分钟）。",
+        "section2_45min": "45–90分钟：拆解数据库系统组成与 DBA 职责，完成合作社/仓库/研发权限判断（20分钟）→ 对应归纳 DBMS 核心功能（15分钟）→ 撰写版本差异与权限清单回信并引出“两位陈老师”回电伏笔（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "老周发来三份“最终版”进销存表，合作社改了收货地址，仓库改了发货数量，两份新文件各对一半。",
+          "prediction": "合作社和仓库都点了保存，地址和数量就都已经同时更新到最新版本里了吗？",
+          "action": "按 09:10、09:15、09:18 顺序比对三份副本单元格差异，并为不同岗位划定可编辑列与读写权限。",
+          "observation": "09:18 仓库基于 09:10 旧副本保存数量后，09:15 合作社更新的新地址被静默覆盖丢失。",
+          "counterExample": "直接采用最新时间戳文件会发往旧地址，采用前一版则会发错箱数。",
+          "rootCause": "多人传递电子表格属于文件管理阶段，缺少集中数据源、并发控制与列级权限保护。",
+          "businessExplanation": "向老周与许岚提交版本差异表、权限建议清单，并明确标出仍需业务方最终拍板的地址与数量。"
+        },
+        "behindScheduleAndOffline": "进度落后时将概念讲授融入时间线案例对照，确保覆盖定位与权限清单完整；断网时使用本地预览器离线版本回放组件。"
+      },
+      "featuredInteraction": {
+        "widgetType": "excel_version_diff",
+        "title": "三份“最终版”台账覆盖对比与权限判断台",
+        "summary": "回放 09:10/09:15/09:18 多人修改时间线，高亮被覆盖单元格并完成岗位读写权限判断。"
+      },
+      "verificationLabels": ["教学模拟"],
+      "businessDeliverables": ["三份台账版本差异定位单", "合作社/仓库/运营读写权限清单", "仍需业务方二次确认的字段清单"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_01",
+        "classEvidence": "全班定位被覆盖单元格并完成 DBMS 功能映射",
+        "individualEvidence": "个人概念实例对照表与权限风险分析回信",
+        "boundaryNote": "冲突字段的真实业务值须交合作社与仓库确认，研发不得擅自拍板。"
+      },
+      "calendarAssignment": "用多人修改同一份进销存表的冲突解释为什么要用 DBMS。"
+    },
+    {
+      "episodeId": "E03",
+      "lessonNo": 3,
+      "week": 2,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "数据模型、实体与联系",
+      "storyTitle": "两位陈老师，五箱橙子",
+      "chapter": "1.4–1.7.4",
+      "storyTier": "普通剧情",
+      "act": 1,
+      "stageId": "stage1",
+      "prdVersion": "V1.0 接到第一单",
+      "tickets": ["T01"],
+      "ticketParts": ["T01"],
+      "isCrossTicket": false,
+      "sections": ["2.4", "2.5", "2.6", "2.7"],
+      "knowledgeIds": ["K010", "K011", "K012", "K013", "K014", "K015", "K016", "K017", "K018", "K019", "K020", "K021", "K022", "K023", "K024"],
+      "reviewKnowledgeIds": [],
+      "prerequisites": {
+        "recommendedEpisodes": ["E01", "E02"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接出示同日两位“陈老师”（C1 陈明远、C2 陈志强）两笔购橙纸单及商品调价情景卡片。"
+      },
+      "roles": ["chen", "tang", "zhou", "warehouse"],
+      "coreObjectives": [
+        "能阐述数据模型三要素与概念/逻辑/物理三层模型职责，对比层次、网状与关系模型特点（K010–K013, K017–K018）。",
+        "能从混杂纸单中准确抽取顾客、商品、订单、订单明细实体及联系类型，说明数量与历史成交单价为何必须归属订单明细（K014–K016）。",
+        "能运用关系模型术语、候选码/主码/外码与实体、参照、用户定义三类完整性，按编号还原两位同名陈老师的订单（K019–K024）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：回电证实同日有两位陈老师且橙子今日涨价（8分钟）→ 数据模型三要素与三层抽象精讲（12分钟）→ 全班预测“橙子涨价后昨天订单单价是否跟着变”，动手将纸单字段归类至顾客/商品/订单/订单明细（25分钟）。",
+        "section2_45min": "45–90分钟：实体联系类型（1:1、1:N、M:N）与 E-R 图基本符号精讲（15分钟）→ 关系模型术语、主外码与三类完整性结合两笔陈老师订单落地（20分钟）→ 输出字段归属草图与待查物流事实清单（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "两位“陈老师”同日下单，两张纸单缺共同单号且商品今日涨价，无法分辨谁的订单少发及按哪天单价算账。",
+          "prediction": "如果系统只存商品当前单价、不单独记录成交价，今天橙子涨价后昨天的订单金额会不会跟着变？",
+          "action": "在字段归类台将客户编号、姓名、商品号、现价、单号、数量、成交价分别归属顾客、商品、订单与订单明细。",
+          "observation": "唯有赋予唯一客户编号（C1/C2）和订单编号、并把数量和历史成交价放在订单明细中，才能准确还原每一笔购买。",
+          "counterExample": "以姓名作主键会让两位陈老师发生实体冲突；只存商品现价会篡改历史成交账目。",
+          "rootCause": "混淆了实体固有属性与联系快照属性，缺少实体完整性与参照完整性标识。",
+          "businessExplanation": "交出字段归属草图，按订单编号向仓库复核，明确暂缓无依据补发并单列批次/签收等待查物流事实。"
+        },
+        "behindScheduleAndOffline": "进度落后时精简层次/网状模型历史对比，重点保住字段归属、历史成交价辨析与三类完整性；断网时用纸面分类卡或离线归类组件。"
+      },
+      "featuredInteraction": {
+        "widgetType": "entity_field_classifier",
+        "title": "纸单字段实体、属性与联系归类工作台",
+        "summary": "将混杂纸单字段分派到顾客、商品、订单与订单明细，验证两位同名陈老师与商品涨价反例。"
+      },
+      "verificationLabels": ["教学模拟"],
+      "businessDeliverables": ["顾客/商品/订单/订单明细字段归属草图", "主外码与三类完整性规则初稿", "待向仓库追问的批次与签收事实清单"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_01",
+        "classEvidence": "两笔同名陈老师订单编号还原与历史成交价归属定论",
+        "individualEvidence": "个人字段归属卡与三类完整性举例说明",
+        "boundaryNote": "“本车已发完”仍缺乏批次号与签收凭证，物流分批事实单列待查。"
+      },
+      "calendarAssignment": "圈出合作社、商品、订单，说明数量和成交价应记录在哪。"
+    },
+    {
+      "episodeId": "E04",
+      "lessonNo": 4,
+      "week": 2,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "实验",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": 2,
+      "labRequirement": "选修",
+      "title": "实验一 · E-R 图转关系模型",
+      "storyTitle": "你画的是组织架构图吗",
+      "chapter": "第 1 章",
+      "storyTier": "日常剧情",
+      "act": 1,
+      "stageId": "stage1",
+      "prdVersion": "V1.0 接到第一单",
+      "tickets": ["T01"],
+      "ticketParts": ["T01"],
+      "isCrossTicket": false,
+      "sections": ["8.1"],
+      "knowledgeIds": ["K171"],
+      "reviewKnowledgeIds": ["K014", "K015", "K016", "K019", "K020", "K021"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E03"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接发放一笔混合水果订单（同单含 P1 黔阳冰糖橙与 P4 山南生态蜜柚）业务需求单与实体清单。"
+      },
+      "roles": ["tang", "chen", "lu"],
+      "coreObjectives": [
+        "能按规范步骤独立绘制涵盖合作社、商品、顾客、订单及基数的 E-R 图，准确表达订单与商品的 M:N 联系（K171, 回顾 K014–K016）。",
+        "能将 E-R 图准确转换为关系模式，将 M:N 联系拆为独立关系模式并清晰标注主码（PK）与外码（FK）（K171, 回顾 K020–K021）。",
+        "能通过同桌反向读图核验一单多品与一品多单，并在末段15分钟独立写出多批发货的扩展模型说明（K171）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：陈一航把实体画成树状组织架构图，唐悦拿混合水果订单发问（8分钟）→ 全班预测“只连一条线时数量写在哪”并明确实验一（大纲项目2·选修）转换规则（12分钟）→ 学生独立绘制混合订单 E-R 图并标基数（25分钟）。",
+        "section2_45min": "45–90分钟：独立将 E-R 图转换为关系模式并标主外键（15分钟）→ 同桌互换图纸反向读出“一单多品/一品多单”找漏洞（15分钟）→ 末段15分钟独立迁移：说明若同一订单分两车发货，现有模型缺什么并补充扩展说明（15分钟）。",
+        "sevenStepFlow": {
+          "businessProblem": "一笔混合订单同时装了两种水果，陈一航画的树状架构图无法表达一单多品与一品多单，也放不下购买箱数。",
+          "prediction": "订单和商品之间只画一条连线，每种水果各买了几箱应该写在哪一张表里？",
+          "action": "在绘图工具与关系映射台标出实体、M:N 基数和联系属性，转换为含订单明细表的关系模式及 PK/FK。",
+          "observation": "拆出独立的订单明细关系模式并标注双外码（及主码）后，可无歧义读回任意混合订单的品种、数量与成交价。",
+          "counterExample": "把商品号塞进订单表导致一单仅能买一品；把订单号塞进商品表导致商品不能复购。",
+          "rootCause": "用上下级树状思维替代了网状实体联系模型，遗漏了 M:N 联系必须转为独立关系模式的规则。",
+          "businessExplanation": "提交个人 E-R 图、关系模式（含 PK/FK）、同桌读图核验单及“多批发货属七表范围外扩展”的说明。"
+        },
+        "behindScheduleAndOffline": "进度落后时保留独立画图、关系转换与同桌读图核验，多批发货扩展改为结构化要点；断网时使用本地离线预览器组件或纸笔完成。"
+      },
+      "featuredInteraction": {
+        "widgetType": "er_to_relation_mapper",
+        "title": "E-R 图多对多联系转关系模式交互台",
+        "summary": "配置实体联系基数与联系属性，自动检视关系模式及 PK/FK，并用混合订单样例反向验证。"
+      },
+      "verificationLabels": ["教学模拟"],
+      "businessDeliverables": ["个人 E-R 图与联系基数标注", "转换后的关系模式清单（标明 PK/FK）", "同桌读图检验记录与多批发货扩展说明"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_01",
+        "classEvidence": "混合订单 M:N 拆分示范与常见误区复盘",
+        "individualEvidence": "实验一独立个人成果（大屏示范图严禁替代个人提交）",
+        "boundaryNote": "K171 本地卡名未匹配，题面以技术校订版教案与大纲项目2实验任务书为准；多批发货记作七表范围外扩展。"
+      },
+      "calendarAssignment": "独立画 E-R 图，交付关系模式并标出主外键。"
+    },
+    {
+      "episodeId": "E05",
+      "lessonNo": 5,
+      "week": 3,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "逻辑设计与物理设计",
+      "storyTitle": "陆工的抽屉里有什么",
+      "chapter": "1.7.5、1.8",
+      "storyTier": "日常剧情",
+      "act": 1,
+      "stageId": "stage1",
+      "prdVersion": "V1.0 接到第一单",
+      "tickets": ["T01"],
+      "ticketParts": ["T01"],
+      "isCrossTicket": false,
+      "sections": ["2.8"],
+      "knowledgeIds": ["K025"],
+      "reviewKnowledgeIds": ["K012", "K013"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E04"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接提供已定稿的初始关系模式草图及六条典型变更申请（含改订单字段与迁存储/加索引）。"
+      },
+      "roles": ["lu", "su", "chen", "tang", "zhou"],
+      "coreObjectives": [
+        "能掌握数据库设计完整步骤，准确区分逻辑设计变更（字段、表、键、约束）与物理设计变更（存储结构、文件位置、索引与存取方法）（K025, 回顾 K012–K013）。",
+        "能以一笔既有订单为例，解释物理存储调整为何不改变业务数据语义，辨别哪些变更必须重新向合作社确认（K025）。",
+        "能为研发一组值班手册撰写一页数据设计变更说明与业务确认清单（K025）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：陆工抽屉里的改期休假单引出“帮陆工补手册”（10分钟）→ 全班预测“同样叫调整数据库，改字段与迁存储/调索引哪项需要找老周和合作社重新确认”（10分钟）→ 精讲数据库设计步骤、物理存储结构与常见存取方法（25分钟）。",
+        "section2_45min": "45–90分钟：对照 E04 关系模式将模拟变更请求分类为逻辑/物理设计并标注受影响组件（20分钟）→ 以历史订单推演逻辑独立性与物理独立性边界（15分钟）→ 补写值班手册设计说明页，同步露出“签约3家、旧表只见2家”清单线索（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "老周担心数据库换磁盘或调索引会把订单改乱，同时又提出增改订单字段，研发需清晰交代两类变更的影响。",
+          "prediction": "只调整索引或数据文件存储路径后，是否需要给老周和合作社发一份新的订单业务说明？",
+          "action": "对照关系模式逐项标注字段、键、索引与数据文件各自所属层次，并用一笔旧订单模拟两类变更后的表现。",
+          "observation": "调整索引与存储文件属于物理设计，改变访问速度与存放位置而不改订单业务含义；增删改业务字段属于逻辑设计，须业务确认。",
+          "counterExample": "未经业务确认直接删改逻辑字段会导致旧单据口径断裂；把物理迁移当成业务改版则会制造不必要的沟通恐慌。",
+          "rootCause": "未区分逻辑模式与内模式（物理存储）的独立性边界。",
+          "businessExplanation": "为值班手册补录一页逻辑/物理设计变更说明与业务确认项，并留存三家合作社签约清单供 E06 核查。"
+        },
+        "behindScheduleAndOffline": "进度落后时精简底层磁盘块结构细节，聚焦逻辑 vs 物理变更判定与手册页撰写；断网时离线推演即可。"
+      },
+      "featuredInteraction": {
+        "widgetType": "seven_step_card_flow",
+        "title": "逻辑设计 vs 物理设计变更影响评估卡片流",
+        "summary": "逐条判定变更请求所属层次，检查是否影响旧订单语义及是否需要向业务方确认。"
+      },
+      "verificationLabels": ["教学模拟"],
+      "businessDeliverables": ["值班手册·逻辑与物理变更说明页", "需向业务方确认的变更清单"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_01",
+        "classEvidence": "逻辑/物理独立性边界共识与旧订单不变性论证",
+        "individualEvidence": "个人变更分类卡与手册补写页",
+        "boundaryNote": "本课仅呈现三家签约社清单与旧报表的数量差异，尚不提前揭示 COOP_C 具体订单状态。"
+      },
+      "calendarAssignment": "比较调整业务字段和调整存储方式分别会影响什么。"
+    },
+    {
+      "episodeId": "E06",
+      "lessonNo": 6,
+      "week": 3,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "关系代数基本与组合运算",
+      "storyTitle": "名单上少了一个人",
+      "chapter": "2.1",
+      "storyTier": "日常剧情",
+      "act": 1,
+      "stageId": "stage2",
+      "prdVersion": "V1.0 接到第一单",
+      "tickets": ["T02"],
+      "ticketParts": ["T02"],
+      "isCrossTicket": false,
+      "sections": ["3.1", "3.2", "3.3"],
+      "knowledgeIds": ["K026", "K027", "K028", "K029", "K030", "K031", "K032", "K033", "K034", "K035"],
+      "reviewKnowledgeIds": ["K019"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E05"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接发放三家签约合作社清单（COOP_A 桥头、COOP_B 青溪、COOP_C 山南）、商品样本表与当期有效成交样本表。"
+      },
+      "roles": ["zhou", "chen", "tang", "su", "county_officer"],
+      "coreObjectives": [
+        "能掌握关系代数五种基本运算及交运算（σ、π、∪、−、∩、×），准确判断每一步对行数与列数的影响（K026–K031）。",
+        "能掌握连接、自然连接、除运算与外连接语义，用样本表推演某县在售商品与有成交合作社名单（K032–K035）。",
+        "能运用“签约社全集 − 有成交社集合”差运算找回零成交的 COOP_C，指明哪一步运算让编号消失（K027, K031–K035）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：县里要回访尚未成交的签约社，签约3家而运营表仅2家，全班预测“从订单表出发查能否找全零成交社”（10分钟）→ 精讲并、差、交、笛卡尔积、投影、选择六项基础运算并用样本表逐步核对元组数（35分钟）。",
+        "section2_45min": "45–90分钟：精讲连接、自然连接、除运算与外连接（20分钟）→ 在推演台分步执行“选某县在售商品 → 连接得出有成交社 → 签约社全集做差找回 COOP_C”，对比误用笛卡尔积与漏做差运算反例（15分钟）→ 回传两份名单并由苏瑾抛出“没成交与没下单是否一样”悬念（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "县助农办需回访尚未成交的合作社，签约清单有 COOP_A、COOP_B、COOP_C 三家，老周运营表却只列出前两家。",
+          "prediction": "从订单表开始做选择、投影和连接，能不能找全还没卖出货的合作社？",
+          "action": "分步推演 σ（筛选某县在售商品）、π（投影合作社编号）、⋈（连接有效成交订单）、−（签约全集减有成交集合）。",
+          "observation": "自然连接在匹配环节直接丢弃了无成交记录的 COOP_C；必须以签约全集为起点做差运算（或外连接）才能找回 COOP_C。",
+          "counterExample": "漏加连接条件做笛卡尔积会产生无意义组合膨胀；漏做差运算导致零成交合作社被永久忽略。",
+          "rootCause": "查询主集合选错（以成交子集代替签约全集），且未区分自然连接与差/外连接的集合保留范围。",
+          "businessExplanation": "向老周提交“有成交社名单”与“待回访零成交社名单”，并逐步骤标明 COOP_C 在哪一步消失及如何找回。"
+        },
+        "behindScheduleAndOffline": "进度落后时将除运算压缩为典型例题精讲，确保 σ、π、⋈、− 四步找回 COOP_C 完整演练；断网时使用离线推演器或实体卡片。"
+      },
+      "featuredInteraction": {
+        "widgetType": "relational_algebra_stepper",
+        "title": "关系代数分步可视化推演器",
+        "summary": "逐步执行选择 σ、投影 π、连接 ⋈、差 − 与外连接，实时观察行数变化并定位 COOP_C 消失与找回步骤。"
+      },
+      "verificationLabels": ["教学模拟"],
+      "businessDeliverables": ["指定县在售商品推演步骤表", "有成交社与零成交社（COOP_C）两份核准名单", "编号消失环节标注说明"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_03",
+        "classEvidence": "全班推演出 COOP_C 差运算集合与行数变化链",
+        "individualEvidence": "个人关系代数分步推演记录单",
+        "boundaryNote": "本课只核对集合差异找回 COOP_C，不提前对 COOP_C 是否有取消单下结论。"
+      },
+      "calendarAssignment": "用样本表推演某县在售商品名单，指出哪一步改变行数。"
+    },
+    {
+      "episodeId": "E07",
+      "lessonNo": 7,
+      "week": 4,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "关系演算、安全性与等价性",
+      "storyTitle": "你确定这两种写法一样吗",
+      "chapter": "2.2、2.3",
+      "storyTier": "日常剧情",
+      "act": 1,
+      "stageId": "stage2",
+      "prdVersion": "V1.0 接到第一单",
+      "tickets": ["T02"],
+      "ticketParts": ["T02"],
+      "isCrossTicket": false,
+      "sections": ["3.4", "3.5"],
+      "knowledgeIds": ["K036", "K037", "K038", "K039"],
+      "reviewKnowledgeIds": ["K027", "K031"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E06"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接提供两条表面结果一致的回访筛选规则（规则甲：从未下过单；规则乙：没有已支付成交单）与测试样本卡。"
+      },
+      "roles": ["su", "chen", "tang"],
+      "coreObjectives": [
+        "能读懂并写出限定取值范围的元组关系演算与域关系演算查询表达式（K036–K037）。",
+        "能解释关系运算安全性的含义，识别未限定值域导致无限结果集的不安全表达式（K038）。",
+        "能理解关系代数等价变换原则，并通过构造“仅有取消单”反例科学证伪两条筛选规则的等价性（K039）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：两条回访规则在现有样本上碰巧结果一致，陈一航与唐悦各押一杯咖啡，全班预测“从没下单”和“没有成交”在所有数据上是否相同（10分钟）→ 精讲元组关系演算、域关系演算与安全性限定（35分钟）。",
+        "section2_45min": "45–90分钟：精讲关系代数等价变换法则及等价性证明/反例证伪思路（20分钟）→ 构造“测试社仅有一笔已取消订单”的反例，带入两条规则观察入选结果分叉（15分钟）→ 把反例录入值班手册并说明暂不凭此推断 COOP_C 实情（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "两条筛选规则在极简样例上得出同一名单，两位新人争执能否互换，苏瑾要求拿反例说话。",
+          "prediction": "在当前样本上两条规则结果完全一致，能证明它们在任意业务数据上都等价吗？",
+          "action": "写出两条规则的安全关系演算表达式，向测试单加入“仅有一笔取消订单”的测试社并切换状态比对。",
+          "observation": "规则甲（从未下单）剔除了仅有取消单的测试社，规则乙（无已支付成交）仍保留该社，单一合法反例即可推翻等价性。",
+          "counterExample": "未限定自由变量取值域的否定式属于不安全表达式，可能返回无限非业务元组。",
+          "rootCause": "将局部样例的偶然巧合当成普遍等价，忽略了订单状态维度和关系演算安全性约束。",
+          "businessExplanation": "将“仅有取消单”反例正式记入值班手册测试库，严谨注明真实业务状态留待后续月报核查。"
+        },
+        "behindScheduleAndOffline": "进度落后时精简域关系演算形式记号，重点保住安全性边界与取消单反例证伪；断网时用离线反例卡片完成。"
+      },
+      "featuredInteraction": {
+        "widgetType": "seven_step_card_flow",
+        "title": "关系演算安全性检查与取消单反例证伪流",
+        "summary": "切换测试社的订单状态（无单/仅取消单/已支付单），实时验证两条规则何时分叉及表达式安全性。"
+      },
+      "verificationLabels": ["教学模拟"],
+      "businessDeliverables": ["两条回访规则的安全演算表达式对照单", "值班手册·“仅有取消单”反例测试记录"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_03",
+        "classEvidence": "用取消单反例证伪两条规则等价性并归档手册",
+        "individualEvidence": "个人安全性判别与反例构造说明",
+        "boundaryNote": "严格遵守剧情信息视野：本课反例仅为逻辑储备，绝不提前推断或剧透 COOP_C 当月真实订单情况。"
+      },
+      "calendarAssignment": "比较两种筛选写法，给出能证明或推翻等价性的样例。"
+    },
+    {
+      "episodeId": "E08",
+      "lessonNo": 8,
+      "week": 4,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "SQL Server 概述",
+      "storyTitle": "恭喜你，连错库了",
+      "chapter": "第 4 章",
+      "storyTier": "日常剧情",
+      "act": 2,
+      "stageId": "stage3",
+      "prdVersion": "V2.0 试运行",
+      "tickets": ["T04"],
+      "ticketParts": ["T04"],
+      "isCrossTicket": false,
+      "sections": ["5.1"],
+      "knowledgeIds": ["K060", "K061", "K062", "K063", "K064", "K065", "K066", "K067"],
+      "reviewKnowledgeIds": ["K002"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E07"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接发放脱敏双窗口连接信息卡片与 SSMS 对象资源管理器对照图，零依赖进入环境识别演练。"
+      },
+      "roles": ["lu", "chen", "tang", "su"],
+      "coreObjectives": [
+        "能说明 SQL Server 版本差异、核心服务与组件、默认/命名实例概念及 Windows/混合身份验证模式选择（K060–K063）。",
+        "能熟练辨认配置管理器、SSMS 对象资源管理器、查询编辑器窗口定位信息并了解优化顾问作用（K064–K067）。",
+        "能对照两个窗口的连接要素排查“建表后同事看不见”问题，区分系统库、个人练习库与课堂沙盒环境（K062, K065–K066）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：陈一航说建好商品表，唐悦刷新三次一片空白；全班预测“两个窗口里库同名就一定查到同一张表吗”（10分钟）→ 精讲 SQL Server 版本、服务组件、实例与身份验证模式（20分钟）→ 精讲配置管理器、SSMS 对象资源管理器与查询编辑器（15分钟）。",
+        "section2_45min": "45–90分钟：对照双窗口核验服务器实例、版本、身份、当前库（警惕误写 master）与架构名 dbo（25分钟）→ 对比课堂沙盒与机房 SSMS 环境边界（10分钟）→ 提交脱敏连接记录，在值班手册补写“操作前环境四查”（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "试运行演示前陈一航建完表，唐悦刷新三次仍为空白，两人找不到彼此的对象。",
+          "prediction": "两个查询窗口标题里都有同名数据库，执行的 SQL 就一定落在同一张表上吗？",
+          "action": "逐项比对两个窗口的服务器实例名、登录身份、当前数据库下拉框与对象架构名，区分系统库与个人练习库。",
+          "observation": "一方连接到了不同实例或误在 master 系统库中建表，导致另一方在目标练习库中查不到表。",
+          "counterExample": "不核对当前库直接运行建表脚本，会污染 master 系统库或误改共享测试库。",
+          "rootCause": "忽略了“实例 → 数据库 → 架构 → 对象”四级定位路径，缺少动手前环境确认步骤。",
+          "businessExplanation": "提交脱敏连接记录并在值班手册补充动手前四查（查实例、查身份、查当前库、查沙盒/机房口径）。"
+        },
+        "behindScheduleAndOffline": "进度落后时精简数据库引擎优化顾问，保住实例/当前库/架构排错与操作前四查；断网或无 SSMS 时使用脱敏窗口对照卡并标明尚待机房验证。"
+      },
+      "featuredInteraction": {
+        "widgetType": "seven_step_card_flow",
+        "title": "SSMS 双窗口实例与当前库排错卡片流",
+        "summary": "逐项比对两个连接窗口的实例名、身份模式、当前库与架构名，揪出“找不到表”的根因。"
+      },
+      "verificationLabels": ["教学模拟", "尚待机房验证"],
+      "businessDeliverables": ["脱敏 SSMS 连接环境核对记录", "值班手册·操作前环境检查四步规范"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_02",
+        "classEvidence": "连错实例/误写系统库排错共识",
+        "individualEvidence": "个人脱敏连接核对表（严禁含真实凭据）",
+        "boundaryNote": "严禁在系统库或共享真实业务库中练习建表；实机连接验证单列机房记录。"
+      },
+      "calendarAssignment": "定位实例、目标数据库和查询窗口，区分课堂沙盒和机房环境。"
+    },
+    {
+      "episodeId": "E09",
+      "lessonNo": 9,
+      "week": 5,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "建库、建表、完整性与数据操作",
+      "storyTitle": "仓库欠我们五箱橙子",
+      "chapter": "第 6 章",
+      "storyTier": "普通剧情",
+      "act": 2,
+      "stageId": "stage3",
+      "prdVersion": "V2.0 试运行",
+      "tickets": ["T04", "T05"],
+      "ticketParts": ["T04", "T05"],
+      "isCrossTicket": true,
+      "sections": ["5.2", "5.3", "7.2", "5.4"],
+      "knowledgeIds": ["K068", "K069", "K070", "K071", "K072", "K073", "K074", "K075", "K076", "K077", "K157", "K158", "K159", "K160", "K161", "K162", "K078", "K079", "K080"],
+      "reviewKnowledgeIds": ["K022", "K023", "K024"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E08"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "自动加载干净三表试运行起点快照（商品 P1 黔阳冰糖橙库存 5 箱；客户 C1、C2；订单 1–4），支持教师直达 12 分钟完整性双副本对照。"
+      },
+      "roles": ["su", "zhou", "xu", "lu", "chen", "tang", "warehouse"],
+      "coreObjectives": [
+        "能说明数据文件/日志文件、文件组与系统数据库作用，掌握 CREATE/ALTER/DROP DATABASE 及建表列定义、计算列、ALTER/DROP TABLE 基本语法（K068–K077）。",
+        "能掌握主键、外键、唯一、检查、默认、非空六类约束，用 P1（-5/0/8）与订单（C999/C1）五组对照证明 CHECK 与 FK 各自守护的边界（K157–K162, 回顾 K022–K024）。",
+        "能读懂教师提供的 INSERT/UPDATE/DELETE 语句所作用的行与写入值，并基于回查证据向许岚分栏汇报“可演示”与“可上线”范围（K078–K080）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：数据库文件/文件组/系统库及 CREATE/ALTER/DROP 建库建表基础语法讲解（25分钟）→ 六类完整性约束与基础 INSERT/UPDATE/DELETE 语句读法精讲（20分钟）。",
+        "section2_45min": "45–90分钟：核心12分钟工单04五组双副本对照拓展互动（每轮干净起点：无/有 CHECK 试 P1=-5、0、8 并回查；无/有 FK 试订单5客户 C999、C1 并查客户与订单数，同时读懂 UPDATE/INSERT 范围）（25分钟）→ 许岚蓝文件夹分栏决策（区分模拟写入与真实文件导入、可演示与可上线）及学生撰写风险回信（15分钟）→ 缓冲与 E10 独立建表衔接（5分钟）。",
+        "sevenStepFlow": {
+          "businessProblem": "网页前端拦住负库存后两位新人勾选“测试通过”，苏瑾提出改走仓库批量导单入口，老周又要求给客户表不存在的 C999 补第5单。",
+          "prediction": "前端拦住负数后，仓库直接写库会被拦吗？库存为 0 算错吗？客户只有 C1/C2，写 C999 第5单会怎样？",
+          "action": "每轮重置干净起点（P1=5；订单1–4），单变量对比有无 CHECK 试 -5/0/8 与有无 FK 试 C999/C1，并读取原始报错与回查结果。",
+          "observation": "缺 CHECK 时 P1 变为 -5，加 CHECK(stock>=0) 拒绝 -5 且回查仍为 5，0 和 8 两侧合法；缺 FK 时订单变为5单但第5单无主，加 FK 拒绝 C999 仍为4单，改 C1 两侧均5单且可找归属。",
+          "counterExample": "把 CHECK 错写成 >0 会拒绝卖完最后一箱置 0；只看订单数为 5 而不查客户表会放过无主孤立单。",
+          "rootCause": "页面校验无法防住批量导入等后端入口，必须由数据库层 CHECK（列取值范围）与 FK（跨表归属存在性）兜底。",
+          "businessExplanation": "向许岚分栏汇报：数据库写入模拟已验证、周五可演示，但真实仓库文件读取与解析导入尚未验证，暂不承诺正式开放导单。"
+        },
+        "behindScheduleAndOffline": "进度落后时保留12分钟五组对照与许岚分栏决策，略去次要台词反应；断网时用本地沙盒实算与离线五组对照台完整授课。"
+      },
+      "featuredInteraction": {
+        "widgetType": "constraint_contrast_lab",
+        "title": "CHECK 约束与外键五组写入对照实验台",
+        "summary": "干净起点下双副本对比有无约束写入 -5/0/8 与 C999/C1，实时呈现报错、回查值与无主单核验。"
+      },
+      "verificationLabels": ["静态语法核对", "沙盒实算", "教学模拟", "尚待机房验证"],
+      "businessDeliverables": ["五组双副本预测与回查对照记录单", "给许岚的分栏开放建议（可演示范围 / 可上线前提 / 剩余风险）"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_02",
+        "classEvidence": "五组对照回查结果与许岚蓝文件夹分栏确认（若仅模拟写入则记“真实文件导入待验”）",
+        "individualEvidence": "个人 R5 责任说明（指出受影响者、可定位数据与可复核补救动作）",
+        "boundaryNote": "本课跨 T04 与 T05（T05 在此仅读懂语句，完整练习在 E12）；模拟写入不可冒充真实文件导入，SQLite 沙盒不可冒充 SQL Server 实测。"
+      },
+      "calendarAssignment": "用 P1 库存和 C999 订单分别检验 CHECK 和外键，再读一条更新语句。"
+    },
+    {
+      "episodeId": "E10",
+      "lessonNo": 10,
+      "week": 5,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "实验",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": 3,
+      "labRequirement": "必修",
+      "title": "实验二 · 创建和管理数据库与表",
+      "storyTitle": "从零开始的建库生活",
+      "chapter": "第 6 章",
+      "storyTier": "日常剧情",
+      "act": 2,
+      "stageId": "stage3",
+      "prdVersion": "V2.0 试运行",
+      "tickets": ["T04"],
+      "ticketParts": ["T04"],
+      "isCrossTicket": false,
+      "sections": ["8.2"],
+      "knowledgeIds": ["K172"],
+      "reviewKnowledgeIds": ["K071", "K074", "K076", "K157", "K158", "K160"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E09"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接发放三表试运行需求单与标准样例（商品1行P1库存5箱补产地黔阳、客户2行C1/C2、订单4行），个人从空库独立起步。"
+      },
+      "roles": ["lu", "su", "tang", "chen"],
+      "coreObjectives": [
+        "能从空库独立创建商品、客户、订单三张试运行表并处理好主外键依赖顺序，录入 1/2/4 行合法样例（K172, 回顾 K071, K074, K157–K160）。",
+        "能在保留旧记录的前提下用 ALTER TABLE 补产地“黔阳”，验证有效与无效写入（K172, 回顾 K076）。",
+        "能完成同伴空库首跑（验证可移植性）、本人同库再跑（验证重复执行策略）及末段15分钟订单明细独立迁移设计（K172）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：0–10分钟核对个人实例/练习库并绘三表依赖顺序 → 10–35分钟从空库建三表并录 1/2/4 行合法样例 → 35–45分钟修改表结构补产地“黔阳”并核查 P1 原有 5 箱保留。",
+        "section2_45min": "45–90分钟：45–50分钟验证合法与非法写入 → 50–65分钟互换脚本在同伴空库无提示复跑并据实记录首个卡点 → 65–75分钟修订脚本并在本人同库二次运行验证重跑策略 → 75–90分钟独立迁移：设计订单明细表，分别验证“购买量为 0”与“商品不存在”反例及合法对照。",
+        "sevenStepFlow": {
+          "businessProblem": "陆工把两位新人的建库脚本互换并约定原作者先不说话，接手人需要在一台全新空库里跑起三张试运行表并补上产地。",
+          "prediction": "客户表还是空的，先写订单表或先插订单记录能成功吗？同一脚本在已建好的库里再跑一次会怎样？",
+          "action": "独立编写三表 DDL/样例/ALTER 脚本，交换给同伴在空库首跑，再在本人同库二次运行，最后独立迁移设计订单明细表。",
+          "observation": "建表/插数未按父表先于子表排序会在空库首跑失败；同库重跑须明确幂等策略以防报对象已存在或重复插入；订单明细购买量须 >0（不同于库存 >=0）。",
+          "counterExample": "把订单明细购买量照搬库存 >=0 会允许买 0 箱的无效明细；仅在自己建过表的库里跑过不能证明空库可移植。",
+          "rootCause": "缺少依赖拓扑排序、重复执行保护及结合具体单据语义选择边界规则的意识。",
+          "businessExplanation": "随实验二报告提交个人脚本、同伴空库复跑记录、同库再跑策略及订单明细独立迁移设计，清晰分列沙盒与机房环境。"
+        },
+        "behindScheduleAndOffline": "进度落后时保住三表建表、空库互测与末段15分钟订单明细迁移；断网时全程在本地机房 SSMS 或离线脚本核对单完成。"
+      },
+      "featuredInteraction": {
+        "widgetType": "seven_step_card_flow",
+        "title": "建表依赖顺序、两次复跑与订单明细迁移核验流",
+        "summary": "核对三表创建顺序、区分异库首跑与同库再跑证据，并比较库存 >=0 与购买量 >0 的业务语义差异。"
+      },
+      "verificationLabels": ["静态语法核对", "沙盒实算", "SQL Server正式实测", "尚待机房验证"],
+      "businessDeliverables": ["个人可复跑三表建库脚本（含补产地）", "同伴空库首跑见证记录与本人同库再跑记录", "订单明细表独立设计与双反例说明"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_02",
+        "classEvidence": "交换脚本首跑常见依赖卡点共性复盘",
+        "individualEvidence": "实验二（大纲项目3·必修）完整个人报告、脚本与同伴见证记录（同伴通过不可代替本人解释）",
+        "boundaryNote": "K172 本地卡名未匹配，按大纲项目3实验任务书核对；沙盒与机房 SQL Server 实测结果须分列记录。"
+      },
+      "calendarAssignment": "从空库交付可重复执行的建表脚本，验证有效和无效写入。"
+    },
+    {
+      "episodeId": "E11",
+      "lessonNo": 11,
+      "week": 6,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "设计异常与函数依赖",
+      "storyTitle": "为什么一个电话要改八遍",
+      "chapter": "3.1、3.2",
+      "storyTier": "普通剧情",
+      "act": 2,
+      "stageId": "stage4",
+      "prdVersion": "V2.0 试运行",
+      "tickets": ["T03"],
+      "ticketParts": ["T03"],
+      "isCrossTicket": false,
+      "sections": ["4.1", "4.2"],
+      "knowledgeIds": ["K040", "K041", "K042", "K043", "K044", "K045", "K046", "K047", "K048", "K049", "K050", "K051"],
+      "reviewKnowledgeIds": ["K020"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E10"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接提供合作社原始宽表样例（同一合作社出现8行与3个冲突号码）与试运行三表结构对照卡片。"
+      },
+      "roles": ["zhou", "tang", "chen", "coop_a_rep"],
+      "coreObjectives": [
+        "能用合作社原始宽表复现并清晰辨析数据冗余引起的更新异常、插入异常与删除异常（K040–K043）。",
+        "能提取业务字段间的函数依赖，准确区分完全、部分与传递函数依赖（K044–K047）。",
+        "能运用 Armstrong 公理计算属性闭包，完成函数依赖集最小化与候选码求解（K048–K051）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：合作社换电话，老周说改一下两分钟，唐悦在旧宽表里圈出8处且已留有3个不同号码；全班预测“删掉最后一条商品记录会不会连合作社电话也丢了”（12分钟）→ 精讲数据冗余与三类操作异常（18分钟）→ 精讲函数依赖及完全/部分/传递依赖（15分钟）。",
+        "section2_45min": "45–90分钟：精讲 Armstrong 公理与属性闭包求法并实操演练（20分钟）→ 最小函数依赖集与宽表候选码求解（15分钟）→ 圈出宽表异常记录、绘制函数依赖图并标定只需维护一次的核心信息（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "同一家合作社在旧宽表里出现三个联系电话，新签约未上架商品的合作社录不进去，下架最后一款商品又会丢掉合作社联系方式。",
+          "prediction": "删除合作社的最后一条商品记录时，宽表里它的联系电话和负责人信息会一起消失吗？",
+          "action": "对照原始宽表与试运行表，分别模拟改电话、录新社、删末款商品三种操作，列出函数依赖并求闭包与候选码。",
+          "observation": "宽表存在非主属性对组合码的部分依赖及“商品号→合作社号→电话”传递依赖，直接导致三类操作异常。",
+          "counterExample": "仅靠提醒员工“填表细心点”无法根治更新异常，因为重复存储本身就是结构缺陷。",
+          "rootCause": "多实体事实混杂于单一宽表，存在不良部分依赖与传递依赖。",
+          "businessExplanation": "交付异常圈注表、函数依赖图与候选码求解过程，明确标注合作社电话应只在一处维护。"
+        },
+        "behindScheduleAndOffline": "进度落后时将最小依赖集化简作为示范案例压缩，保住三类异常诊断、依赖分类与候选码求解；断网时用离线规范化工作台或纸面推演。"
+      },
+      "featuredInteraction": {
+        "widgetType": "normalization_workbench",
+        "title": "原始宽表三类异常诊断与函数依赖分析台",
+        "summary": "在宽表上模拟插入、删除、更新操作复现异常，标出完全/部分/传递依赖并验证属性闭包。"
+      },
+      "verificationLabels": ["教学模拟"],
+      "businessDeliverables": ["宽表三类异常例证圈注单", "函数依赖图与候选码求解表", "“只需维护一次”的业务信息标注说明"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_01",
+        "classEvidence": "宽表三类异常与核心函数依赖集合共识",
+        "individualEvidence": "个人依赖识别与属性闭包计算练习卡",
+        "boundaryNote": "本课完成问题诊断与依赖建模，正式范式判定与七表拆分在 E13–E14 推进。"
+      },
+      "calendarAssignment": "对照合作社原始宽表和已建的试运行表，指出冗余并列出函数依赖。"
+    },
+    {
+      "episodeId": "E12",
+      "lessonNo": 12,
+      "week": 6,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "实验",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": 4,
+      "labRequirement": "必修",
+      "title": "实验三 · 表的数据操作",
+      "storyTitle": "全场一元，老板知道吗",
+      "chapter": "6.9",
+      "storyTier": "重点剧情",
+      "act": 2,
+      "stageId": "stage4",
+      "prdVersion": "V2.0 试运行",
+      "tickets": ["T05"],
+      "ticketParts": ["T05"],
+      "isCrossTicket": false,
+      "sections": ["8.3", "5.4"],
+      "knowledgeIds": ["K173", "K078", "K079", "K080"],
+      "reviewKnowledgeIds": [],
+      "prerequisites": {
+        "recommendedEpisodes": ["E09"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "启用独立改价练习副本（P1/P2/P3 三款合成商品起价 2、3、4 元），无需等待 E14 七表定稿即可独立开课。"
+      },
+      "roles": ["chen", "tang", "xu", "zhou"],
+      "coreObjectives": [
+        "能在独立副本中熟练编写并验证 INSERT、UPDATE、DELETE 语句，严格通过 WHERE 精确限定修改范围（K173, K078–K080）。",
+        "能落实“先 SELECT 查范围、记原值、再执行 DML、再核对影响行数与全表回查”的操作闭环，复盘“全场一元”误改事故（K173, K079）。",
+        "能通过实验副本复位还原初始三价并完成定向改价，验证实验复位不清空平台班级档案（K173）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：陈一航想改一款商品为1元，结果三款全变1元，唐悦截图定格现场；全班预测“执行成功但影响了3行能否向商家报喜”（10分钟）→ 明确实验三（大纲项目4·必修）安全操作闭环与影响行数校验规范（15分钟）→ 独立副本上完成规范 INSERT/UPDATE/DELETE 基础操作练习（20分钟）。",
+        "section2_45min": "45–90分钟：保留误改3行证据，执行副本复位还原 2/3/4 元起点，再先查后改使仅目标商品变为 1 元（影响行数=1，其余两款仍为 3/4 元）（25分钟）→ 末段15分钟独立迁移：针对安全删除指定测试记录与定向批量调价完成预测、执行与回查（15分钟）→ 向许岚汇报修复证据并把“改价前先查”写入手册（5分钟）。",
+        "sevenStepFlow": {
+          "businessProblem": "老周催着调一款商品试卖价为 1 元，陈一航漏写 WHERE 导致测试商城三款商品齐刷刷变成 1 元。",
+          "prediction": "数据库返回“执行成功（3行受影响）”，能直接向商家报喜说改价完成吗？",
+          "action": "先保留误改回查证据，再复位独立副本回到 2/3/4 元，改用先 SELECT 核对主键、带精准 WHERE 的 UPDATE 与全表三款价格回查。",
+          "observation": "漏写 WHERE 影响了全表3行；加主键条件后影响行数=1，三款价格为 1、3、4 元，证明未波及另外两款。",
+          "counterExample": "改价前没记原价或改完只查目标商品一行，都无法证明其余商品没有被误改。",
+          "rootCause": "DML 更新/删除缺少精准筛选条件，且缺乏变更前快照与影响行数双重核对。",
+          "businessExplanation": "向许岚呈交误改截图、复位证明、修复前后全量回查记录，并将“改价前先查”贴进值班手册。"
+        },
+        "behindScheduleAndOffline": "进度落后时保留误改现场对比、复位定向修复与末段安全删除迁移；断网时全程在本地沙盒或机房 SSMS 独立副本实操。"
+      },
+      "featuredInteraction": {
+        "widgetType": "seven_step_card_flow",
+        "title": "“全场一元”误改现场复盘、复位与定向改价流",
+        "summary": "对比缺 WHERE 与精准 WHERE 的影响行数及三款商品前后价格，演练安全回查与副本复位。"
+      },
+      "verificationLabels": ["静态语法核对", "沙盒实算", "SQL Server正式实测", "尚待机房验证"],
+      "businessDeliverables": ["个人 INSERT/UPDATE/DELETE 验证脚本", "误改、复位与定向改价前后回查对照记录", "值班手册·改价前先查检查条款"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_03",
+        "classEvidence": "确立“先查后改+影响行数+全表回查”红线与实验复位隔离验证",
+        "individualEvidence": "实验三（大纲项目4·必修）个人脚本、前后回查表与迁移记录",
+        "boundaryNote": "实验复位严禁清空班级已确认事件档案；K173 本地卡名未匹配，题面以大纲项目4实验任务书为准。"
+      },
+      "calendarAssignment": "在独立副本中完成增删改，用影响行数和回查结果证明修改范围。"
+    },
+    {
+      "episodeId": "E13",
+      "lessonNo": 13,
+      "week": 7,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "教室",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "范式与候选码",
+      "storyTitle": "我们真的要推倒重来吗",
+      "chapter": "3.3",
+      "storyTier": "日常剧情",
+      "act": 2,
+      "stageId": "stage4",
+      "prdVersion": "V2.0 试运行",
+      "tickets": ["T03"],
+      "ticketParts": ["T03"],
+      "isCrossTicket": false,
+      "sections": ["4.3"],
+      "knowledgeIds": ["K052", "K053", "K054", "K055", "K056"],
+      "reviewKnowledgeIds": ["K045", "K046", "K047", "K051"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E11"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接提供合并宽表与陈一航/唐悦两份存在分歧的拆表草图及同一笔混合订单样本。"
+      },
+      "roles": ["chen", "tang", "lu"],
+      "coreObjectives": [
+        "能准确阐述 1NF、2NF、3NF 与 BCNF 的定义与递进关系，清晰指明各级范式消除的异常根源（K052–K055）。",
+        "能按标准范式判断流程，结合候选码识别旧表中的部分依赖与传递依赖（K056, 回顾 K046–K047, K051）。",
+        "能对比两份拆表方案处理同一笔订单时的改动范围，明确历史成交单价为何必须保留而不可误删（K053–K056）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：陈一航担心推倒重来耽误直播，唐悦拒绝再让仓库改八遍电话；全班预测“把订单号和商品号拼一起做主键，合作社电话就只需改一次了吗”（10分钟）→ 精讲 1NF、2NF、3NF、BCNF 定义及标准范式判断流程（35分钟）。",
+        "section2_45min": "45–90分钟：在规范化工作台逐级诊断旧表（求候选码 → 消部分依赖升 2NF → 消传递依赖升 3NF → 查决定因素是否超码判 BCNF）（20分钟）→ 用同一笔订单对比两份草图改造范围，辨析历史成交价并非商品现价的冗余传递依赖（15分钟）→ 输出拆分草图、范式判定依据与保留字段说明（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "两位新人就是否彻底拆表意见分歧，需要用严格范式准则界定哪些关系必须拆开、哪些历史字段必须保留。",
+          "prediction": "把（订单号，商品号）拼在一起做复合主键，合作社名称和联系电话是不是就只需要改一次了？",
+          "action": "按范式判断流程求候选码并画出依赖图，识别部分依赖与传递依赖，将合作社、商品与订单明细逐级拆开。",
+          "observation": "换更长复合键反而暴露出商品号决定合作社的部分依赖，未达 2NF；逐级拆分至 3NF 才消除改八遍问题，而订单明细中的成交价为历史快照须保留。",
+          "counterExample": "机械套用“去冗余”把订单成交单价删掉，会让历史账目随商品调价全部失真。",
+          "rootCause": "未按候选码与函数依赖系统判断范式，也易混淆静态属性冗余与时点业务快照。",
+          "businessExplanation": "回传两份草图异常对比、范式判定依据及必须保留的历史字段说明，为 E14 无损回连定稿做准备。"
+        },
+        "behindScheduleAndOffline": "进度落后时将 BCNF 特殊边界例压缩为对照卡，确保 1NF→2NF→3NF 判定与历史成交价辨析完整；断网时离线推演即可。"
+      },
+      "featuredInteraction": {
+        "widgetType": "normalization_workbench",
+        "title": "1NF→2NF→3NF 范式判定与拆表推演工作台",
+        "summary": "标定候选码、部分依赖与传递依赖，逐级拆解旧宽表并检验历史成交单价的保留合理性。"
+      },
+      "verificationLabels": ["教学模拟"],
+      "businessDeliverables": ["两份拆表草图异常与改动范围对比表", "范式逐级判定依据单", "必须保留的历史业务字段说明"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_01",
+        "classEvidence": "3NF 拆分方案与历史成交价保留原则共识",
+        "individualEvidence": "个人候选码与范式逐级判定练习单",
+        "boundaryNote": "本课完成范式拆分设计，拆后能否一箱不差拼回将在 E14 完成无损连接验证。"
+      },
+      "calendarAssignment": "识别部分依赖与传递依赖，把合作社、商品和订单明细分开。"
+    },
+    {
+      "episodeId": "E14",
+      "lessonNo": 14,
+      "week": 7,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "模式分解",
+      "storyTitle": "拆散容易，拼回来呢",
+      "chapter": "3.4",
+      "storyTier": "普通剧情",
+      "act": 2,
+      "stageId": "stage4",
+      "prdVersion": "V2.0 试运行",
+      "tickets": ["T03"],
+      "ticketParts": ["T03"],
+      "isCrossTicket": false,
+      "sections": ["4.4"],
+      "knowledgeIds": ["K057", "K058", "K059"],
+      "reviewKnowledgeIds": ["K054", "K056"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E13"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接加载正确七表拆分方案与缺键错误拆分反例，附一笔含历史成交价的旧订单核对样本。"
+      },
+      "roles": ["tang", "chen", "lu", "zhou"],
+      "coreObjectives": [
+        "能掌握无损连接性的判定条件，并用样本自然连接回拼检验分解是否产生虚假元组或丢失信息（K057）。",
+        "能理解保持函数依赖的含义与判定方法，说明所选分解对关键业务依赖的保持情况（K058）。",
+        "能运用 3NF 分解算法定稿湘农鲜达正式七表（合作社、分类、商品、顾客、订单、订单明细、结算日志），交付新旧版本对照与回连核验记录（K059）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：唐悦并排贴好两份设计问“按今天商品价拼回来，昨天买橙子的人同意吗？”全班预测“这笔旧单拼对了能否证明所有订单都无损”（10分钟）→ 精讲无损连接性、保持函数依赖与 3NF 分解算法（35分钟）。",
+        "section2_45min": "45–90分钟：在练习库/工作台对正确七表与错误拆表分别做样本自然连接回拼，观察增行（虚假元组）与价格错位（20分钟）→ 用键与依赖充要条件给出严格无损性与依赖保持论证（15分钟）→ 正式签署定稿七表设计并保存新旧表对照，衔接老周转来月报（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "七表正式定稿前必须证明拆散后的表能准确拼回历史订单，且在任意合法数据下都不产生虚假记录。",
+          "prediction": "这笔旧单样本回连拼对了，就能证明分解是无损的吗？拿商品表今日现价回连，昨天的账还能对得上吗？",
+          "action": "在练习库运行自然连接回拼比对原单号、数量与历史成交价，并用无损连接定理与 3NF 分解算法校验。",
+          "observation": "缺公共超码的错误分解回拼会产生虚假元组；正确七表分解同时满足无损连接与依赖保持，原单箱数与历史单价零偏差。",
+          "counterExample": "仅凭一笔样本回连恰好一致就断言无损，会漏掉多行组合时的虚假元组陷阱。",
+          "rootCause": "分解丢弃了决定公共属性的键，或未保存交易时点价格快照。",
+          "businessExplanation": "定稿正式七表设计（合作社、分类、商品、顾客、订单、订单明细、结算日志），归档旧版与新版字段映射对照及回连验证单。"
+        },
+        "behindScheduleAndOffline": "进度落后时保留有损增行反例对比与七表定稿核验，算法推导精简为检查步骤卡；断网时用离线沙盒或规范化工作台回连。"
+      },
+      "featuredInteraction": {
+        "widgetType": "normalization_workbench",
+        "title": "模式分解无损回连与七表定稿核验工作台",
+        "summary": "对比正确七表与有损拆表的自然连接回拼结果，标出虚假元组与历史成交价偏差。"
+      },
+      "verificationLabels": ["静态语法核对", "沙盒实算", "教学模拟"],
+      "businessDeliverables": ["正式七表逻辑设计定稿", "旧三表/宽表至七表字段映射对照表", "原单回连与无损性/依赖保持验证记录"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_01",
+        "classEvidence": "两人共同署名确认七表正式教学库版本",
+        "individualEvidence": "个人无损连接判别与样本回连对照记录",
+        "boundaryNote": "三表升级七表缺失的历史单据事实须由核定合成原单补齐，严禁拿今日现价倒推；多批发货仍列为七表外扩展。"
+      },
+      "calendarAssignment": "用样本回连检验无损性，说明依赖保留情况，确认七表设计版本。"
+    },
+    {
+      "episodeId": "E15",
+      "lessonNo": 15,
+      "week": 8,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "简单查询、连接、子查询与统计",
+      "storyTitle": "老周又来要数据了",
+      "chapter": "7.1",
+      "storyTier": "日常剧情",
+      "act": 3,
+      "stageId": "stage5",
+      "prdVersion": "V2.0 试运行",
+      "tickets": ["T05", "T06"],
+      "ticketParts": ["T05", "T06"],
+      "isCrossTicket": true,
+      "sections": ["5.5", "5.6"],
+      "knowledgeIds": ["K081", "K082", "K083", "K084", "K085", "K086", "K087", "K088", "K089", "K090", "K091", "K092", "K093", "K094", "K095", "K096", "K097", "K098", "K099"],
+      "reviewKnowledgeIds": [],
+      "prerequisites": {
+        "recommendedEpisodes": ["E14"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接加载标准七表月报合成数据集（COOP_A/B/C 三社及当月含已支付/已取消状态的订单）与运营/县里两封来信。"
+      },
+      "roles": ["zhou", "xu", "tang", "chen", "county_officer"],
+      "coreObjectives": [
+        "能掌握 SELECT、别名/计算列、WHERE、DISTINCT、ORDER BY、聚合函数、GROUP BY 与 HAVING 完整单表查询语法（K081–K088）。",
+        "能掌握内连接、左/右外连接、自连接、IN/EXISTS/比较/相关子查询、UNION、TOP 与 SELECT INTO 高级查询语法（K089–K099）。",
+        "能结合运营与县里两封需求邮件，预判内连接下零成交合作社是否出现，分别写出两类统计对象与分母来源（K087–K090）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：老周打算用一个平均数同时回运营与县里两封信，岚姐圈出“全部”二字；全班预测“从已支付订单出发查，零成交社会出现吗”（10分钟）→ 精讲 5.5 节单表查询全语法与聚合分组（35分钟）。",
+        "section2_45min": "45–90分钟：精讲 5.6 节多表连接、四类子查询与集合/行数控制语句（30分钟）→ 在沙盒从订单状态统计过渡到合作社报表，分别写清运营（成交社）与县里（全部签约社）统计对象与分母（15分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "运营问已成交社平均卖了多少，县里问全部签约社的销售情况，老周准备拿一个数字同时回复两封邮件。",
+          "prediction": "县里邮件里只多写了“全部”两个字，从已支付订单表出发统计能把没有成交的合作社算进去吗？",
+          "action": "先按订单状态做单表分组统计，再用内连接、左外连接及 EXISTS/IN 子查询追到合作社表，对照三家签约名单。",
+          "observation": "内连接只输出有成交的2家社（分母=2），要统计全部签约社（分母=3）必须以合作社全集为主表关联。",
+          "counterExample": "拿已成交2社的均值直接上报县里当全部签约社均值，会掩盖零成交社并误导帮扶决策。",
+          "rootCause": "未先界定统计对象（分母集合）就盲目套用内连接。",
+          "businessExplanation": "给老周提交两份口径书面说明与待核缺失名单，为 E16/E17 独立实验定标。"
+        },
+        "behindScheduleAndOffline": "进度落后时将自连接、SELECT INTO 转为手册语法速查卡，确保 WHERE/HAVING、INNER/LEFT JOIN 与 IN/EXISTS 讲练完整；断网时用本地沙盒运行。"
+      },
+      "featuredInteraction": {
+        "widgetType": "seven_step_card_flow",
+        "title": "两封来信统计对象与连接/子查询演进卡片流",
+        "summary": "从单表订单状态汇总过渡到内连接、左外连接与 EXISTS 子查询，实时对照两类分母来源。"
+      },
+      "verificationLabels": ["静态语法核对", "沙盒实算", "尚待机房验证"],
+      "businessDeliverables": ["运营与县里两套统计口径书面说明", "单表分组与多表连接基础查询对照集", "待核实零成交社线索清单"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_03",
+        "classEvidence": "两类统计对象与分母边界清晰区分",
+        "individualEvidence": "个人单表/多表查询对比记录",
+        "boundaryNote": "本课同时跨越 T05（5.5 节 K081–K088）与 T06（5.6 节 K089–K099），紧扣订单→合作社报表主线串联。"
+      },
+      "calendarAssignment": "从订单状态统计过渡到合作社报表，预测没有成交的合作社会不会出现。"
+    },
+    {
+      "episodeId": "E16",
+      "lessonNo": 16,
+      "week": 8,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "实验",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": 5,
+      "labRequirement": "必修",
+      "title": "实验四 · 简单查询",
+      "storyTitle": "这份报表看起来很完美",
+      "chapter": "7.1",
+      "storyTier": "日常剧情",
+      "act": 3,
+      "stageId": "stage5",
+      "prdVersion": "V2.0 试运行",
+      "tickets": ["T05"],
+      "ticketParts": ["T05"],
+      "isCrossTicket": false,
+      "sections": ["8.4"],
+      "knowledgeIds": ["K174"],
+      "reviewKnowledgeIds": ["K081", "K082", "K083", "K084", "K085", "K086", "K087", "K088"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E15"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接加载标准七表当月订单数据与三家签约社参考名单，供学生独立完成实验四单表查询。"
+      },
+      "roles": ["tang", "chen", "xu"],
+      "coreObjectives": [
+        "能独立编写包含条件筛选、去重、排序、聚合与分组统计的单表查询脚本并核准已支付订单明细（K174, 回顾 K081–K088）。",
+        "能通过对比修改条件精准解释 WHERE（分组前行级筛选）与 HAVING（分组后聚合筛选）的作用差异（K174, 回顾 K083, K088）。",
+        "能从分组合计追查到明细订单行，并结合三家签约名单说明单查订单表为何不足以列全全体签约社（K174）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：唐悦快要点发送月报，陈一航把三家签约名单拖到旁边；全班预测“单笔金额过百”与“整月合计过百”各自该放 WHERE 还是 HAVING（10分钟）→ 明确实验四（大纲项目5·必修）要求（10分钟）→ 学生独立编写筛选、去重、排序与聚合查询核准已支付明细（25分钟）。",
+        "section2_45min": "45–90分钟：独立编写 GROUP BY 分组统计，分别改变 WHERE 与 HAVING 条件对照结果并追查明细行（25分钟）→ 末段15分钟独立迁移：按不同状态与阈值自编两组对比查询并书面说明单表查询的覆盖局限（15分钟）→ 提交脚本与说明，引出岚姐发问“咱们签了几家呀？”（5分钟）。",
+        "sevenStepFlow": {
+          "businessProblem": "已支付订单每笔都对得上账，但把三家签约社名单放到报表旁时，发现单查订单表算不出全体签约社情况。",
+          "prediction": "先过滤订单再分组，和分组后再筛选组，留下的结果一定相同吗？",
+          "action": "在个人练习环境编写单表筛选、排序、分组查询，分别调整 WHERE 与 HAVING 条件，再由分组汇总反查订单明细行。",
+          "observation": "WHERE 在分组前过滤掉不符合条件的单行记录，HAVING 在分组聚合后筛选整组；单张订单表无法凭空生成无有效单的合作社行。",
+          "counterExample": "把 SUM(Amount)>100 写进 WHERE 会直接报语法错；把单表订单分组结果直接当全社覆盖率上报会漏掉零成交社。",
+          "rootCause": "SQL 逻辑执行顺序决定 WHERE 先于 GROUP BY、HAVING 后于 GROUP BY，且单表结果受限于本表已有记录。",
+          "businessExplanation": "提交个人单表查询脚本、已支付明细与分组结果，显式注明统计范围仅含订单表已有记录。"
+        },
+        "behindScheduleAndOffline": "进度落后时保住 WHERE vs HAVING 对照与末段迁移说明，排序展示精简；断网时用本地沙盒或机房 SSMS 完成。"
+      },
+      "featuredInteraction": {
+        "widgetType": "seven_step_card_flow",
+        "title": "WHERE 与 HAVING 执行顺序对照与单表边界卡片流",
+        "summary": "逐步观察 FROM→WHERE→GROUP BY→HAVING→SELECT→ORDER BY 过滤行为并核对明细与分组一致性。"
+      },
+      "verificationLabels": ["静态语法核对", "沙盒实算", "SQL Server正式实测", "尚待机房验证"],
+      "businessDeliverables": ["个人单表查询脚本", "已支付明细与分组合计对照表", "WHERE/HAVING 差异及单表统计范围局限说明"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_03",
+        "classEvidence": "WHERE/HAVING 执行顺序与单表统计范围共识",
+        "individualEvidence": "实验四（大纲项目5·必修）个人脚本、明细与分组结果报告",
+        "boundaryNote": "K174 本地卡名未匹配，按大纲项目5实验任务书核对；沙盒与机房 SQL Server 实测分列标注。"
+      },
+      "calendarAssignment": "独立编写筛选、排序、分组查询，解释 WHERE 与 HAVING 各自的作用。"
+    },
+    {
+      "episodeId": "E17",
+      "lessonNo": 17,
+      "week": 9,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "实验",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": 6,
+      "labRequirement": "选修",
+      "title": "实验五 · 高级查询",
+      "storyTitle": "消失的第三家合作社",
+      "chapter": "7.1",
+      "storyTier": "重点剧情",
+      "act": 3,
+      "stageId": "stage5",
+      "prdVersion": "V2.0 试运行",
+      "tickets": ["T06"],
+      "ticketParts": ["T06"],
+      "isCrossTicket": false,
+      "sections": ["8.5"],
+      "knowledgeIds": ["K175"],
+      "reviewKnowledgeIds": ["K089", "K090", "K093", "K094"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E15", "E16"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接附三家签约社名单（COOP_A/B/C）、当月合成订单（A=100元已支付、B=200元已支付、C=仅取消单0元）与待核月报；跳过 E07 时反例作为附带测试单，不提咖啡赌约。"
+      },
+      "roles": ["chen", "tang", "zhou", "xu", "lu", "su", "coop_c_rep", "county_officer"],
+      "coreObjectives": [
+        "能综合运用多表外连接与子查询找回零成交签约社 COOP_C，精确定位“LEFT JOIN 后在 WHERE 过滤右表状态导致退化为内连接”的故障点（K175, 同课练习涉及 K089/K090/K093/K094，不误推先修）。",
+        "能用 ON 条件过滤或先聚合再 LEFT JOIN + COALESCE/ISNULL 补零复算三社金额（A=100、B=200、C=0 元，合计 300 元）（K175, 回顾 K090）。",
+        "能清晰解释社均 150 元（300÷2，已成交社）与社均 100 元（300÷3，全部签约社）各自回答的业务问题，并单列零成交回访名单（K175）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：唐悦改用 LEFT JOIN 后仍只见两行（150元），全班预测“左连接后再在 WHERE 筛右表支付状态还能留住 C 社吗”（12分钟）→ 沿 C 社取消单追踪消失步骤，实时对比 INNER JOIN vs LEFT JOIN+WHERE 陷阱 vs LEFT JOIN+ON/先聚合再左连+COALESCE（23分钟）→ 明确实验五（大纲项目6·选修）个人任务与验收标准（10分钟）。",
+        "section2_45min": "45–90分钟：独立编写多表外连接与子查询两种等价写法，复核 A=100、B=200、C=0 元及 150/100 元两种分母（25分钟）→ 末段15分钟独立迁移：在数据中新增从未下单的合作社或切换统计月，检验脚本能否同时交出逐社金额、分母与零成交名单（15分钟）→ 向许岚与老周递交更正月报与回访名单（5分钟）。",
+        "sevenStepFlow": {
+          "businessProblem": "月报算出社均 150 元且账目相符，但签约三家只见两家；即便换成 LEFT JOIN，COOP_C 依然不见踪影。",
+          "prediction": "把 INNER JOIN 改成 LEFT JOIN 并在 WHERE 子句加上右表状态='已支付'，零成交的 C 社就会显示为 0 元吗？",
+          "action": "依次运行内连接、LEFT JOIN + WHERE 右表过滤、先筛选/聚合已支付再 LEFT JOIN + COALESCE 补零以及 NOT EXISTS 零成交子查询。",
+          "observation": "WHERE 过滤右表将未匹配的 NULL 行全部筛掉，使 LEFT JOIN 退化为内连接；正确写法得出 A=100、B=200、C=0 元，成交社均 150 元（÷2），全部签约社均 100 元（÷3），零成交名单为 COOP_C。",
+          "counterExample": "只交单个平均数 100 元或 150 元，县里依然看不出具体哪一家需要回访帮扶。",
+          "rootCause": "混淆了连接条件（ON）与结果过滤（WHERE）的作用时机，且统计披露缺失分母说明与明细名单。",
+          "businessExplanation": "提交更正月报、150 元与 100 元各自适用场景说明及零成交回访名单，促成老周联系 COOP_C 筹备直播。"
+        },
+        "behindScheduleAndOffline": "进度落后时保留 WHERE 陷阱定位、150 vs 100 双口径复算与零成交名单提交；断网时用本地沙盒与预览器口径对比器完整实操。"
+      },
+      "featuredInteraction": {
+        "widgetType": "report_metric_comparator",
+        "title": "三家合作社月报统计口径实时对比器",
+        "summary": "实时切换 INNER JOIN(150元)、LEFT JOIN+WHERE 陷阱与 LEFT JOIN+ON+COALESCE(100元)，同步核对三社金额、分母与漏社名单。"
+      },
+      "verificationLabels": ["静态语法核对", "沙盒实算", "SQL Server正式实测", "尚待机房验证"],
+      "businessDeliverables": ["个人高级查询脚本（外连接与子查询）", "更正月报（A=100、B=200、C=0 元及 150 vs 100 口径说明）", "零成交合作社回访名单（COOP_C）"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_03",
+        "classEvidence": "150 元与 100 元双分母口径定论与 WHERE 陷阱剖析",
+        "individualEvidence": "实验五（大纲项目6·选修）个人脚本、复算记录与口径说明报告",
+        "boundaryNote": "严格遵守 R19/R21：K175 与 K089/K090 为本任务练习涉及（practice），严禁误推为先修关系；COOP_C 当月取消单与 E23 新一期首单分属不同周期；K175 本地卡名未匹配。"
+      },
+      "calendarAssignment": "用三家合作社复算 150 元与 100 元，解释零成交与取消订单的处理。"
+    },
+    {
+      "episodeId": "E18",
+      "lessonNo": 18,
+      "week": 10,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "视图与索引",
+      "storyTitle": "客户还在等那个转圈圈",
+      "chapter": "7.2、7.3",
+      "storyTier": "普通剧情",
+      "act": 3,
+      "stageId": "stage5",
+      "prdVersion": "V3.0 直播前夜",
+      "tickets": ["T07"],
+      "ticketParts": ["T07"],
+      "isCrossTicket": false,
+      "sections": ["5.7", "5.8"],
+      "knowledgeIds": ["K100", "K101", "K102", "K103", "K104", "K105", "K106"],
+      "reviewKnowledgeIds": ["K081", "K089"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E17"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接加载包含合成历史订单的七表性能演练数据集与老周高频刷新的多表运营查询脚本。"
+      },
+      "roles": ["zhou", "lu", "chen", "tang"],
+      "coreObjectives": [
+        "能阐述视图的概念、作用及更新视图的限制条件，能基于运营常用多表报表创建规范视图（K100–K103）。",
+        "能阐述索引的概念与分类，准确区分聚集索引与非聚集索引的存储机制与数量约束（K104–K105）。",
+        "能编写创建与删除索引的语句，在相同结果前提下对比建索引前后查询计划与读写代价，分清实测数据与教学示意（K106）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：COOP_C 同意上直播，运营反复刷新报表转圈圈，老周连环催单；全班预测“看到一次查询变快就能断定索引一定值得保留吗”（10分钟）→ 视图概念、创建、作用与更新限制精讲并实操建立运营视图（20分钟）→ 索引分类与聚集/非聚集索引原理精讲（15分钟）。",
+        "section2_45min": "45–90分钟：创建/删除非聚集索引，在相同筛选条件与一致结果集下对照建索引前后的查询计划（表扫描 vs 索引查找）（25分钟）→ 评估高频下单写入时维护索引的成本（10分钟）→ 撰写视图脚本与索引建议单，分列实测读数与教学示意（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "直播预热期运营报表查询卡顿转圈，老周不断催促提速，同时前台录单写入持续进行。",
+          "prediction": "查询读得更快了，为什么还要请负责录单的同事一起来试用验证？是不是给每列都建索引最好？",
+          "action": "创建运营汇总视图简化访问，并在相同数据与查询条件下对比无索引与建合适非聚集索引后的查询计划与读写开销。",
+          "observation": "视图统一了口径与权限隔离（聚合/多表视图受更新限制）；合理索引减少了读取扫描，但过多索引会增加写单维护成本且在列上套函数会导致失效。",
+          "counterExample": "向聚合视图直接执行 UPDATE 报错；拿教学模拟毫秒数当成生产环境性能实测结果。",
+          "rootCause": "忽视视图虚表更新边界与索引“读收益 vs 写成本”的工程权衡。",
+          "businessExplanation": "提交运营视图脚本、查询计划前后对照（严格分列实测与教学示意）以及索引保留/调整建议。"
+        },
+        "behindScheduleAndOffline": "进度落后时保住运营视图创建与单索引计划对照，覆盖索引留作拓展；无 SQL Server 机房实例时采用教学模拟计划图并明确标注。"
+      },
+      "featuredInteraction": {
+        "widgetType": "seven_step_card_flow",
+        "title": "运营视图与索引查询计划权衡卡片流",
+        "summary": "对比无索引、有效索引与函数导致索引失效三种计划，同步评估读收益、写代价与实测/示意标注。"
+      },
+      "verificationLabels": ["静态语法核对", "沙盒实算", "教学模拟", "尚待机房验证"],
+      "businessDeliverables": ["运营汇总视图脚本与更新限制说明", "查询计划对照记录（分列实测与教学示意）", "索引保留或调整建议"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_04",
+        "classEvidence": "运营视图封装与索引读写权衡评审结论",
+        "individualEvidence": "个人视图/索引脚本与计划对比单",
+        "boundaryNote": "模拟毫秒数严禁冒充真实 SQL Server 性能实测，真机逻辑读须标注机房版本与数据规模。"
+      },
+      "calendarAssignment": "建立运营视图并比较查询计划，分别标注实测数据和教学示意。"
+    },
+    {
+      "episodeId": "E19",
+      "lessonNo": 19,
+      "week": 11,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "游标",
+      "storyTitle": "每一家，都要算清楚",
+      "chapter": "7.4",
+      "storyTier": "日常剧情",
+      "act": 3,
+      "stageId": "stage5",
+      "prdVersion": "V3.0 直播前夜",
+      "tickets": ["T07"],
+      "ticketParts": ["T07"],
+      "isCrossTicket": false,
+      "sections": ["5.9"],
+      "knowledgeIds": ["K107", "K108"],
+      "reviewKnowledgeIds": ["K081", "K089"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E18"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接提供一笔跨越 COOP_A 与 COOP_B 的混合订单及其中一件退货的合成明细样本。"
+      },
+      "roles": ["zhou", "su", "lu", "chen", "tang"],
+      "coreObjectives": [
+        "能阐述游标的概念、适用场景与开销局限，通过同一组跨社明细对比逐行游标与集合查询的优劣（K107）。",
+        "能掌握游标五步标准使用流程（DECLARE、OPEN、FETCH、CLOSE、DEALLOCATE）及 @@FETCH_STATUS 循环终止控制（K108）。",
+        "能逐明细核清跨社订单的货款与退款归属，形成可供工单 T08A 使用的试算样本与退款待确认边界清单（K107–K108）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：老周拿来跨两家合作社且退了一件货的订单，苏瑾问“钱退给谁、从谁账上扣”；全班预测“按整张订单给一家社结算会出什么错”（10分钟）→ 精讲游标概念、作用、性能特征与五步完整生命周期（35分钟）。",
+        "section2_45min": "45–90分钟：步进跟踪游标逐社逐明细取数累加流程，并与集合 GROUP BY 查询复核每社金额差异（25分钟）→ 检查漏写 CLOSE/DEALLOCATE 资源泄漏反例（10分钟）→ 整理分社试算样本与退款待确认项，为 E20 留出输入（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "一笔混合订单含两家合作社商品且其中一件退货，按订单头粗放结算会把两家货款与扣款算混。",
+          "prediction": "一张订单含两家合作社的货，哪一行数据决定这笔退款应该从哪家社的账上扣？",
+          "action": "逐行跟踪游标 FETCH 取数累加过程，并用集合连接汇总查询对同一批跨社明细复算每家合作社应结额。",
+          "observation": "必须落到订单明细行关联商品所属社方能算准分社货款与退款；能用集合查询表达时通常比游标更简洁高效。",
+          "counterExample": "游标结束未执行 CLOSE 与 DEALLOCATE 会长期占用会话内存与游标资源；按整单归社导致串账。",
+          "rootCause": "结算粒度未下沉到明细行，且逐行游标若无完整释放习惯会带来资源隐患。",
+          "businessExplanation": "输出跨社明细归属试算样本、游标与集合对照结果以及退款待确认边界清单，移交 T08A。"
+        },
+        "behindScheduleAndOffline": "进度落后时保留游标五步流程跟踪与集合查询结果对照，游标高级滚动选项供手册查阅；离线环境用游标步进卡片并标明教学模拟。"
+      },
+      "featuredInteraction": {
+        "widgetType": "seven_step_card_flow",
+        "title": "跨社订单游标五步追踪与集合复核卡片流",
+        "summary": "步进观察 DECLARE→OPEN→FETCH→CLOSE→DEALLOCATE 逐行累加并与集合 GROUP BY 结果核对。"
+      },
+      "verificationLabels": ["静态语法核对", "教学模拟", "尚待机房验证"],
+      "businessDeliverables": ["跨社订单分明细试算样本", "游标五步流程与集合查询对照表", "退款待核边界清单（供 T08 输入）"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_04",
+        "classEvidence": "明细级分社结算原则与游标资源释放规范确认",
+        "individualEvidence": "个人游标步进追踪单与集合复核脚本",
+        "boundaryNote": "SQLite 沙盒不支持 T-SQL 游标语法，须严格标注“静态语法核对/教学模拟”，真机运行待机房 SQL Server 验证。"
+      },
+      "calendarAssignment": "跟踪按社结算的逐行处理，比较集合查询，留作工单 08 的输入。"
+    },
+    {
+      "episodeId": "E20",
+      "lessonNo": 20,
+      "week": 12,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "T-SQL 基础、数据类型与表达式",
+      "storyTitle": "少了一分钱",
+      "chapter": "5.1–5.3",
+      "storyTier": "日常剧情",
+      "act": 4,
+      "stageId": "stage5",
+      "prdVersion": "V3.0 直播前夜",
+      "tickets": ["T08"],
+      "ticketParts": ["T08A"],
+      "isCrossTicket": false,
+      "sections": ["6.1", "6.2"],
+      "knowledgeIds": ["K109", "K110", "K111", "K112", "K113", "K114", "K115", "K116", "K117", "K118"],
+      "reviewKnowledgeIds": ["K074"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E19"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接提供两张存在偏差的结算试算单（10元优惠平分三份合计9.99元；另一组整数相除实付比例算出0），进入 T08A（上）。"
+      },
+      "roles": ["lu", "chen", "xu", "tang"],
+      "coreObjectives": [
+        "能说明 T-SQL 与标准 SQL 的区别，规范使用标识符、精确数据类型（DECIMAL/NUMERIC vs INT/FLOAT）、常量与局部/全局变量（K109–K114）。",
+        "能正确运用算术、比较、逻辑运算符并按优先级构建无歧义的结算表达式（K115–K118）。",
+        "能通过中间结果试算分清“整数除法截断（比例变0）”与“逐行舍入尾差（9.99 vs 10.00）”，并起草尾差归属业务确认函（K111, K115, K118）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：陆工把两张结算单叠在一起——一张10元分三份只剩9.99元，另一张实付比例直接算成0；全班预测“10元平分三份各留两位小数合计还是10元吗”（10分钟）→ 精讲 T-SQL 基础、标识符、数据类型、常量与局部/全局变量（20分钟）→ 精讲运算符、优先级与表达式（15分钟）。",
+        "section2_45min": "45–90分钟：对比 `INT / INT` 截断为 0 与定点小数 `DECIMAL` 试算（15分钟）→ 对比逐行舍入（3.33×3=9.99）与先求和/尾差补齐策略（15分钟）→ 输出原始比例、分摊值、合计与 0.01 元尾差归属请示交许岚确认（15分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "10元优惠试分三份合计只有 9.99 元少了一分钱，另一组实付比例直接算成 0。",
+          "prediction": "10 元平分三份各自保留两位小数后相加，合计还是 10 元吗？在 SQL Server 里两个整数相除 `30/100` 等于多少？",
+          "action": "用 T-SQL 声明变量与表达式，分别比较整数除法与定点小数除法，以及逐行舍入与先求和后舍入的中间值与合计。",
+          "observation": "T-SQL 整数相除直接截断小数得 0；定点小数逐行保留两位（3.33×3=9.99）会产生 0.01 元不可避免的舍入尾差。",
+          "counterExample": "用 FLOAT 存金额会引入二进制浮点误差；研发擅自决定 0.01 元归谁会引发合作社对账争议。",
+          "rootCause": "数据类型与运算隐式截断规则掌握不牢，且货币分摊尾差属于业务口径而非纯技术拍板项。",
+          "businessExplanation": "向许岚呈报截断修复方案、两组试算中间值与 0.01 元尾差，提请业务方明确尾差归属规则。"
+        },
+        "behindScheduleAndOffline": "进度落后时保留整数截断与 9.99 尾差双对照及 DECIMAL 选型原则，全局变量清单放手册查阅；非 SSMS 环境标明 SQL Server 语义核对。"
+      },
+      "featuredInteraction": {
+        "widgetType": "seven_step_card_flow",
+        "title": "T-SQL 金额数据类型、整数截断与 0.01 元尾差试算流",
+        "summary": "对比 INT/FLOAT/DECIMAL 运算中间值，分清截断变 0 与逐行舍入差 1 分的成因及业务确认点。"
+      },
+      "verificationLabels": ["静态语法核对", "沙盒实算", "教学模拟", "尚待机房验证"],
+      "businessDeliverables": ["T-SQL 金额类型与表达式试算脚本", "截断与舍入尾差中间值对照单", "提交许岚的 0.01 元尾差归属确认请示"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_04",
+        "classEvidence": "区分整数截断与舍入尾差，确立金额使用 DECIMAL 规范",
+        "individualEvidence": "个人表达式求值与尾差复算记录单",
+        "boundaryNote": "属 T08A 结算试算（上）；SQL Server 与 SQLite 小数运算细节差异须待机房 SSMS 实测核验。"
+      },
+      "calendarAssignment": "08A 结算试算（上）。选择金额类型，演示整数除法对实付比例的影响。"
+    },
+    {
+      "episodeId": "E21",
+      "lessonNo": 21,
+      "week": 13,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "批处理、控制流与函数",
+      "storyTitle": "岚姐说需求只改一点点",
+      "chapter": "5.4–5.6",
+      "storyTier": "日常剧情",
+      "act": 4,
+      "stageId": "stage5",
+      "prdVersion": "V3.0 直播前夜",
+      "tickets": ["T08"],
+      "ticketParts": ["T08A"],
+      "isCrossTicket": false,
+      "sections": ["6.3", "6.4"],
+      "knowledgeIds": ["K119", "K120", "K121", "K122", "K123", "K124", "K125", "K126", "K127", "K128", "K129"],
+      "reviewKnowledgeIds": ["K113", "K115"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E20"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接提供已确认的退款口径、苏瑾遗漏等号边界的测试清单及含 GO 批处理变量作用域反例的 T-SQL 脚本。"
+      },
+      "roles": ["su", "chen", "tang", "xu"],
+      "coreObjectives": [
+        "能熟练使用字符串、日期时间与类型转换函数，准确区分标量函数、内联表值函数与多语句表值函数的语法与适用场景（K119–K124）。",
+        "能理解 SQL Server 批处理与 GO 客户端分隔符机制，验证局部变量跨 GO 批次失效报错（K125）。",
+        "能熟练运用 BEGIN...END、IF...ELSE、CASE 与 WHILE 编写退款试算逻辑，并用“恰好退完”等边界值帮苏瑾补齐测试清单漏项（K126–K129）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：许岚说需求只改一点点（整单退、部分退、刚好退完都试一下），全班预测“退款额恰好等于实付额走哪条分支”及“变量跨 GO 后能否读到”（10分钟）→ 精讲系统函数与三类自定义函数（20分钟）→ 精讲批处理 GO、BEGIN...END、IF...ELSE、CASE 与 WHILE（15分钟）。",
+        "section2_45min": "45–90分钟：代入整单退、部分退、恰好退完（等号边界）、超额退检查 CASE/IF 分支，揪出漏掉等号及 IF 缺 BEGIN...END 隐患（20分钟）→ 演示验证 GO 前后 `@变量` 作用域报错（15分钟）→ 交付试算函数、边界测试记录与给苏瑾的补测建议（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "退款规则微调后，苏瑾的测试清单漏掉“退款额=实付额”等号边界；同时脚本里加了 GO 后下方引用局部变量直接报错。",
+          "prediction": "退款额恰好等于实付额时，只写了 `<` 和 `>` 会落到哪条分支？同一脚本中间插了 `GO`，前面 DECLARE 的变量后面还能用吗？",
+          "action": "在批次作用域模拟器/SSMS 核对 GO 前后变量生命周期，并用四组边界值逐一验证 CASE/IF 试算函数及 BEGIN...END 块范围。",
+          "observation": "缺等号会让“恰好退完”误走异常分支；IF 缺 BEGIN...END 仅控住紧随其后的一行语句；GO 结束当前批次后所有局部变量立即销毁。",
+          "counterExample": "把 GO 写进 IF 或存储过程体内破坏批定义；只测典型部分退款不测等号边界会放过边界缺陷。",
+          "rootCause": "条件分支区间未闭合且未理解客户端批分隔符对变量作用域的硬截断。",
+          "businessExplanation": "交付试算函数脚本、四组边界测试记录与 GO 作用域验证单，反哺测试组苏瑾补齐测试清单。"
+        },
+        "behindScheduleAndOffline": "进度落后时将多语句表值函数与 WHILE 精简为模板对照，保住 CASE 等号边界查漏与 GO 作用域验证；无 SSMS 时用 preview 内置 GO 批次模拟器并标明教学模拟。"
+      },
+      "featuredInteraction": {
+        "widgetType": "tsql_batch_scope_sim",
+        "title": "T-SQL GO 批次与局部变量作用域模拟器",
+        "summary": "切分批处理观察 GO 前后 `@变量` 作用域报错，并用四组边界值检测退款 CASE 等号漏项。"
+      },
+      "verificationLabels": ["静态语法核对", "教学模拟", "SQL Server正式实测", "尚待机房验证"],
+      "businessDeliverables": ["退款试算函数与控制流脚本", "整单/部分/恰好退完/超额边界测试记录单", "GO 前后变量作用域验证与给测试组的补测建议"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_04",
+        "classEvidence": "边界等号闭合与 GO 批作用域规则定论（成长线高光：新人替苏瑾查漏）",
+        "individualEvidence": "个人试算脚本与边界/作用域补测单",
+        "boundaryNote": "属 T08A 结算试算（下）；GO 为 SSMS/sqlcmd 客户端指令非 SQLite 语法，须在机房 SQL Server 完成真机实测。"
+      },
+      "calendarAssignment": "08A 结算试算（下）。用边界值检查 CASE 分支，在 SSMS 验证 GO 前后的变量作用域。"
+    },
+    {
+      "episodeId": "E22",
+      "lessonNo": 22,
+      "week": 14,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "存储过程与触发器",
+      "storyTitle": "苏瑾的最终测试",
+      "chapter": "8.1、8.2",
+      "storyTier": "普通剧情",
+      "act": 4,
+      "stageId": "stage5",
+      "prdVersion": "V3.0 直播前夜",
+      "tickets": ["T08"],
+      "ticketParts": ["T08B"],
+      "isCrossTicket": false,
+      "sections": ["6.5", "6.6"],
+      "knowledgeIds": ["K130", "K131", "K132", "K133", "K134", "K135", "K136", "K137", "K138"],
+      "reviewKnowledgeIds": ["K125", "K126"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E21"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接提供含双重扣库存缺陷的下单存储过程+触发器脚本及单行/多行下单测试样本（起始库存 100 箱）。"
+      },
+      "roles": ["su", "lu", "chen", "tang"],
+      "coreObjectives": [
+        "能阐述存储过程的概念与优点，掌握带输入参数与 OUTPUT 参数的存储过程创建、执行与管理（K130–K133）。",
+        "能区分 DML 触发器与 DDL 触发器，理解 SQL Server 语句级触发及 inserted/deleted 逻辑表机制（K134–K137）。",
+        "能排查双重扣库存与多行写入漏算缺陷，确立单一扣减职责，并用单行/多行订单验证库存差额与流水一致性，同时写明未覆盖的并发边界（K138）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：一次下单扣了两次库存！全班预测“一条语句一次插入两条明细，触发器会按每行各执行一次还是整条语句执行一次”（10分钟）→ 存储过程创建、参数/OUTPUT 与管理精讲（18分钟）→ DML/DDL 触发器与 inserted/deleted 逻辑表精讲（17分钟）。",
+        "section2_45min": "45–90分钟：拆解过程与触发器双重扣库存缺陷，明确单一扣减职责（存储过程下单扣库存，触发器仅写审计/结算流水）（15分钟）→ 用单行与多行明细订单验证基于 `inserted` 聚合计算，防单行标量赋值漏行（20分钟）→ 记录已测范围，苏瑾亮出测试单右上角“起始库存 100 箱”埋下低库存并发伏笔（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "存储过程与触发器都在“热心”扣库存导致一次下单扣两遍；此外一次提交多行明细时按单行写的触发器还会漏记第二条。",
+          "prediction": "一条 INSERT 写入多行订单明细时，SQL Server 的 AFTER INSERT 触发器会逐行触发多次还是只触发一次？起始 100 箱两人同时下单成功，能证明只剩 1 箱时也安全吗？",
+          "action": "重构过程与触发器职责使库存仅在一处扣减，改写触发器按 inserted 集合关联汇总，再用单行与两行明细订单复核库存差额与流水。",
+          "observation": "SQL Server 触发器为语句级触发，inserted 可含多行；职责拆分并采用集合写法后，单行与多行下单均准确扣减一次且流水一致。",
+          "counterExample": "在触发器里用 `SELECT @qty = Qty FROM inserted` 处理多行明细会静默丢失其余行；拿 100 箱起点并发通过冒充低库存抢购安全。",
+          "rootCause": "存储过程与触发器职责重叠引发双重副作用，且误把语句级触发器当成行级触发编写。",
+          "businessExplanation": "提交下单过程与审计触发器脚本、单笔与多行测试记录，显式声明尚未验证的“最后一箱高并发”边界。"
+        },
+        "behindScheduleAndOffline": "进度落后时精简 DDL 触发器语法细节，聚焦单一扣减职责与 inserted 多行处理；若全班在此课主动发现“只剩 1 箱并发超卖”，立即标记为 E23 彩排提前拦截路线。"
+      },
+      "featuredInteraction": {
+        "widgetType": "seven_step_card_flow",
+        "title": "下单存储过程与触发器多行写入调用链追踪流",
+        "summary": "对比双重扣减、单行假设漏行与集合写法三种结果，核对多行明细的库存差额与结算流水。"
+      },
+      "verificationLabels": ["静态语法核对", "教学模拟", "SQL Server正式实测", "尚待机房验证"],
+      "businessDeliverables": ["下单封装存储过程（含 OUTPUT）与审计触发器脚本", "单笔与多行明细库存/流水核对记录", "已测路径与待测并发边界说明"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_04",
+        "classEvidence": "单一扣减职责与 inserted 集合写法定论",
+        "individualEvidence": "个人过程/触发器审查单与多行验证记录",
+        "boundaryNote": "属 T08B 下单封装；严格保护不强迫犯错原则——学生若提前指出 1 箱并发隐患，E23 须平滑转入彩排拦截分支。"
+      },
+      "calendarAssignment": "08B 下单封装。验证多行明细与结算流水，明确库存扣减只由一处执行。"
+    },
+    {
+      "episodeId": "E23",
+      "lessonNo": 23,
+      "week": 15,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "事务与并发控制",
+      "storyTitle": "最后一箱冰糖橙",
+      "chapter": "8.3",
+      "storyTier": "重点剧情",
+      "act": 4,
+      "stageId": "stage5",
+      "prdVersion": "V3.0 直播前夜",
+      "tickets": ["T09"],
+      "ticketParts": ["T09"],
+      "isCrossTicket": false,
+      "sections": ["6.7"],
+      "knowledgeIds": ["K139", "K140", "K141", "K142", "K143"],
+      "reviewKnowledgeIds": ["K131", "K135"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E22"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "直接加载新一期直播合成数据（含 COOP_C 首笔有效订单与另一轮库存仅剩 1 箱的抢购副本），支持“彩排提前拦截”与“抢购应急复现”双分支。"
+      },
+      "roles": ["xu", "su", "zhou", "lu", "chen", "tang", "coop_c_rep"],
+      "coreObjectives": [
+        "能阐述事务的 ACID 特性并正确编写 BEGIN TRAN / COMMIT / ROLLBACK 事务控制语句（K139–K140）。",
+        "能结合双会话抢购最后一箱的场景，识别丢失修改、脏读、不可重复读与幻读，说明封锁协议与四种隔离级别（K141–K143）。",
+        "能用事务内条件扣减（`WHERE stock >= @qty`）+ `@@ROWCOUNT` 校验复测“仅成交一单”，另设独立实验复现死锁，并提交业务恢复建议与受影响清单（K140–K143）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：COOP_C 新一期首单到账，随后只剩1箱的抢购出现双成功通知（若 E22 已提前识破则走彩排副本拦截分支，绝不捏造正式受害者！）；陆工在岗协助；全班预测“两个会话都读到库存=1，能同时发成功通知吗”（12分钟）→ 精讲 ACID、事务语句、并发问题、封锁协议与隔离级别（33分钟）。",
+        "section2_45min": "45–90分钟：双会话步进复现先读后扣超卖，改用事务+条件扣减+`@@ROWCOUNT` 复测仅成交一单且库存=0、通知一致（20分钟）→ 独立实验组双会话反序加锁复现死锁并验证统一加锁顺序方案（15分钟）→ 向许岚汇报恢复建议（区分彩排与正式订单处理），陆工交班“明天我真休假了”（10分钟，含5分钟缓冲）。",
+        "sevenStepFlow": {
+          "businessProblem": "只剩最后一箱冰糖橙时，两个并发请求都读到库存为 1，结果向两位顾客均发出了成功通知，仓库却无货可发。",
+          "prediction": "两个会话同时读到库存为 1，哪一步完成后才能向顾客发出抢购成功通知？最终合理成交应是几单？",
+          "action": "在双会话并发步进器/SSMS 双窗口复现无锁先查后扣超卖，改写为事务内原子条件更新并检验 `@@ROWCOUNT` 与提交状态，另做独立死锁实验。",
+          "observation": "无原子条件保护时两会话均发出成功通知；采用事务+条件扣减+提交后通知，仅1会话影响行数为1并成交，另一会话为0回滚并提示售罄；统一加锁顺序可避免死锁。",
+          "counterExample": "仅看最终库存为 0 不能证明没有发出两条成功通知；未提交前提前发通知会在事务回滚后制造假成功。",
+          "rootCause": "检查库存与扣减库存分离成非原子操作，缺少锁保护，且业务通知早于事务 COMMIT。",
+          "businessExplanation": "向许岚提交复测证据、死锁实验记录与暂停/恢复建议；彩排分支无正式受害者，正式事故分支由老周跟进原单顾客、陆工在岗协查。"
+        },
+        "behindScheduleAndOffline": "进度落后时精简幻读扩展理论，确保“最后一箱双会话条件扣减 + 独立死锁实验 + 恢复边界汇报”三大块完整；非 SQL Server 环境用 preview 双会话步进器并严格标注教学模拟。"
+      },
+      "featuredInteraction": {
+        "widgetType": "concurrency_dual_session",
+        "title": "双会话争抢最后一箱并发时序步进器",
+        "summary": "步进调度 S1/S2 会话，对比先查后扣超卖、原子条件扣减+事务提交与死锁等待环路。"
+      },
+      "verificationLabels": ["静态语法核对", "教学模拟", "SQL Server正式实测", "尚待机房验证"],
+      "businessDeliverables": ["双会话超卖复现与条件扣减修复证据", "独立死锁复现与解决记录", "给许岚的恢复建议与彩排/正式受影响顾客处置清单"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_05",
+        "classEvidence": "四线汇合确认（COOP_C 首单、最后一箱复测通过、陆工在岗交班）",
+        "individualEvidence": "个人双会话实验记录单与恢复预案说明",
+        "boundaryNote": "两条硬红线：① E23 陆工在岗协助，休假在 E24；② 绝不强迫犯错，提前发现走彩排拦截分支；单线程沙盒不可外推双会话锁行为。"
+      },
+      "calendarAssignment": "对比最后一箱成交两单与一单。用不同会话另做死锁实验，注明执行环境。"
+    },
+    {
+      "episodeId": "E24",
+      "lessonNo": 24,
+      "week": 16,
+      "periods": 2,
+      "durationMinutes": 90,
+      "calendarFormat": "理论",
+      "suggestedRoom": "机房",
+      "syllabusLabNumber": null,
+      "labRequirement": null,
+      "title": "数据库维护与安全管理",
+      "storyTitle": "陆工今天休假",
+      "chapter": "第 9、10 章",
+      "storyTier": "重点剧情",
+      "act": 5,
+      "stageId": "stage6",
+      "prdVersion": "V4.0 把系统交给下一位",
+      "tickets": ["T10"],
+      "ticketParts": ["T10"],
+      "isCrossTicket": false,
+      "sections": ["7.3", "7.1"],
+      "knowledgeIds": ["K163", "K164", "K165", "K166", "K167", "K168", "K169", "K170", "K144", "K145", "K146", "K147", "K148", "K149", "K150", "K151", "K152", "K153", "K154", "K155", "K156"],
+      "reviewKnowledgeIds": ["K001", "K008", "K063"],
+      "prerequisites": {
+        "recommendedEpisodes": ["E23"],
+        "jumpInSupported": true,
+        "jumpInStarterPack": "按教师最新确认采用四表手册版本 XiangNong_Lab（Product、Customer、Orders、OrderItem）及配套维护/安全演练情景，附与前序七表版本衔接说明。"
+      },
+      "roles": ["xu", "su", "chen", "tang", "kefu", "lu"],
+      "coreObjectives": [
+        "能掌握恢复模式、完整/差异/日志备份类型、备份设备、带 NORECOVERY 的还原顺序，以及分离/附加与数据导入导出（K163–K170）。",
+        "能掌握四级安全模型、Windows/混合身份验证、登录名与数据库用户、GRANT/REVOKE/DENY、固定与自定义角色及最小权限原则（K144–K156）。",
+        "能交付可供同事独立接手的值班手册，完成恢复数据校验与多身份最小权限核验，对照 E01 纸单签收已验证成果并明示待仓库核实事项（K144–K170）。"
+      ],
+      "mainline90Min": {
+        "section1_45min": "0–45分钟：陆工工位空着（休假仅接电话），许岚摆出 E01 纸单，客服小林来要整张顾客表，苏瑾翻开手册宣布“今天你们只能在旁边看”（8分钟）→ 数据库维护（恢复模式、备份链、NORECOVERY 还原顺序、分离附加与导入导出）精讲（18分钟）→ 安全管理（四级模型、登录名/用户、GRANT/REVOKE/DENY、角色与最小权限）精讲（19分钟）。",
+        "section2_45min": "45–90分钟：准备恢复顺序、校验办法与最小权限说明，交换角色由接手同事按手册恢复并核对订单/库存/结算及分身份可见列，记录卡点并补全手册（27分钟）→ 对照首课纸单签收已核验部分与待办、合上蓝文件夹、陆工咖啡电话与双主角私信/玻璃门“拉”终幕收尾（18分钟，完整答辩另排）。",
+        "sevenStepFlow": {
+          "businessProblem": "陆工正式休假，客服小林为核对配送索要整张顾客表，同时需验证同事仅凭值班手册能否独立完成库恢复与账目核对。",
+          "prediction": "看到“还原成功”的提示就代表一单都没丢吗？把整张顾客表导给客服省事，会带来什么风险？",
+          "action": "按“完整备份(NORECOVERY)→差异备份(NORECOVERY)→日志备份(RECOVERY)”次序演练恢复并核对核心业务数据，切换不同岗位身份核验可见字段与 DENY/GRANT 边界。",
+          "observation": "漏加 NORECOVERY 会阻断后续还原链；DENY 优先于 GRANT，借助视图与自定义角色可仅向客服开放必要配送列；核心库可追回订单与商品关联，分批发货仍需另找仓库核实。",
+          "counterExample": "图省事直接给业务人员分配 sa 或 db_owner 违背最小权限原则；未做业务回查仅凭系统提示就签收恢复会漏掉时间点缺单。",
+          "rootCause": "缺乏标准化恢复核验流程与最小权限纵深隔离，容易造成数据泄露或交接断档。",
+          "businessExplanation": "仅签收已核验部分并明示未决物流责任人及下一步，归档全学期六项工程成果与独立值班手册。"
+        },
+        "behindScheduleAndOffline": "进度落后时保住“NORECOVERY 还原次序 + 客服最小权限验证 + 首尾纸单签收”，允许教师跳过双主角私信直接收课；本轮严禁触碰任何真实 SQL Server 库，机房实测严格沿用 AG06 隔离边界。"
+      },
+      "featuredInteraction": {
+        "widgetType": "seven_step_card_flow",
+        "title": "值班手册 NORECOVERY 还原链与最小权限核验流",
+        "summary": "排定备份还原顺序并核对回查清单，切换 DBA/研发/客服身份验证可见列边界并完成交接签收。"
+      },
+      "verificationLabels": ["静态语法核对", "教学模拟", "SQL Server正式实测", "尚待机房验证"],
+      "businessDeliverables": ["恢复次序与数据核对记录", "多身份最小权限（GRANT/REVOKE/DENY/脱敏视图）核验表", "研发一组独立值班手册与未决事项交接清单", "全学期六项工程成果归档目录"],
+      "acceptanceRecord": {
+        "portfolioId": "PORTFOLIO_06",
+        "classEvidence": "同事独立接班通过、蓝文件夹签收与四条主线圆满收束",
+        "individualEvidence": "个人恢复/权限核验记录与学期六项成果档案",
+        "boundaryNote": "特别约定：E24 对齐教师最新确认的四表手册版本 XiangNong_Lab（Product、Customer、Orders、OrderItem），与前序七表版本做好衔接说明，绝不覆写 AG06 或直连真实五库；陆工仅在通话栏出现。"
+      },
+      "calendarAssignment": "演示恢复次序及最小权限，用不同身份验证可见数据，归档工程成果。"
+    }
+  ]
+}

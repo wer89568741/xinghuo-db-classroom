@@ -1,0 +1,188 @@
+{
+  "episodeId": "E16",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E16_01",
+      "actId": "ACT_E16_01",
+      "speaker": "tang",
+      "emotion": "confident",
+      "text": "10 月已支付订单四笔全核完了，桥头社 100 元、青溪社 200 元，社均 150 元，一分不差。我点发送了啊？",
+      "spokenText": "十月已支付订单四笔全核完了，桥头社一百元、青溪社两百元，社均一百五十元，一分不差。我点发送了啊？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "10 月已支付订单四笔全核完了，桥头社 100 元、青溪社 200 元，社均 150 元，一分不差。我发给老周了啊？",
+        "tang": "四笔已支付订单我都逐笔核对过了，桥头社 100 元、青溪社 200 元，社均 150 元，应该没问题了吧……"
+      }
+    },
+    {
+      "id": "DLG_E16_02",
+      "actId": "ACT_E16_01",
+      "speaker": "chen",
+      "emotion": "alert",
+      "text": "先别急着点发送。我把三家签约合作社名单放你报表旁边了，数一数一共有几行？",
+      "spokenText": "先别急着点发送。我把三家签约合作社名单放你报表旁边了，数一数一共有几行？",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "等一下，别急着点发送。我刚把三家签约合作社的名单拖进群里了，你数数报表里一共有几行？",
+        "tang": "先别急着点发送。我把三家签约合作社名单放你报表旁边了，数一数一共有几行？"
+      }
+    },
+    {
+      "id": "DLG_E16_03",
+      "actId": "ACT_E16_02",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "好习惯，发报表前先按住发送键。不过在联多表之前，先把单表查稳——日期区间、异常单和排序，每一条都用明细自己核一遍。",
+      "spokenText": "好习惯，发报表前先按住发送键。不过在联多表之前，先把单表查稳，日期区间、异常单和排序，每一条都用明细自己核一遍。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E16_04",
+      "actId": "ACT_E16_03",
+      "speaker": "su",
+      "emotion": "smirk",
+      "text": "单表查询听着简单，翻车最多。来试试：查产地为空的商品写 Origin = NULL，再用 COUNT(Origin) 数商品总数——执行前先猜猜结果会少什么？",
+      "spokenText": "单表查询听着简单，翻车最多。来试试：查产地为空的商品用等号判空，再用带列名的计数函数数商品总数，执行前先猜猜结果会少什么？",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E16_05",
+      "actId": "ACT_E16_04",
+      "speaker": "zhou",
+      "emotion": "curious",
+      "text": "对了，运营想顺便筛出“满 100 元”的合作社发奖励。我问一下，单笔满 100 和整月合计满 100，在你们表里算出来一样吗？",
+      "spokenText": "对了，运营想顺便筛出满一百元的合作社发奖励。我问一下，单笔满一百和整月合计满一百，在你们表里算出来一样吗？",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E16_06",
+      "actId": "ACT_E16_04",
+      "speaker": "tang",
+      "emotion": "sharp",
+      "text": "完全不一样！把满 100 写进 WHERE，桥头社两笔 60 和 40 在分组前全被删掉了，青溪社也被砍掉 80 元；写进 HAVING 才是按整月合计筛。",
+      "spokenText": "完全不一样！把满一百写进筛选条件，桥头社两笔六十和四十在分组前全被删掉了，青溪社也被砍掉八十元；写进分组后再筛选，才是按整月合计筛。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E16_07",
+      "actId": "ACT_E16_05",
+      "speaker": "xu",
+      "emotion": "smile_probe",
+      "text": "单表明细和异常单都查得很清楚。不过我把笔停在县里邮件“全部”两个字下面问一句——咱们签了几家合作社呀？单查订单表，能把那家没成交的找出来吗？",
+      "spokenText": "单表明细和异常单都查得很清楚。不过我把笔停在县里邮件全部两个字下面问一句，咱们签了几家合作社呀？单查订单表，能把那家没成交的找出来吗？",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": true
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E16_NULL_TRAP",
+      "label": "请苏瑾点评 = NULL 与 COUNT(col) 陷阱",
+      "targetRole": "su",
+      "promptTemplate": "学生当前在 Product/Orders 单表查询中遇到了 NULL 判别或 COUNT 统计偏差，请结合本次实际返回行数提出追问，绝不直接替学生写完整 SQL。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "Product 表 6 行（其中 2 行 Origin IS NULL）与 COUNT(*) vs COUNT(Origin) 对照结果",
+      "offlineFallbackText": "苏瑾提示：先看表里 P5 和 P6 的 Origin 列是不是 NULL。在 SQL 三值逻辑里，任何值和 NULL 用等号比都不是 TRUE；另外再比一比 COUNT(*) 和 COUNT(Origin) 为什么差了 2。"
+    },
+    {
+      "triggerId": "TRG_E16_WHERE_VS_HAVING",
+      "label": "请陆工拆解 WHERE 与 HAVING 差异",
+      "targetRole": "lu",
+      "promptTemplate": "学生混淆了单笔订单过百与整月合计过百的条件位置，请按 SQL 逻辑执行顺序引导学生从 O1601–O1604 四条明细出发自己推出区别。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "O1601(60)、O1602(40)、O1603(120)、O1604(80) 四笔明细与两种汇总结果",
+      "offlineFallbackText": "陆工提示：别急着背口诀，先按顺序走一遍：WHERE 在 GROUP BY 分组之前执行，先把单笔不够 100 的行扔掉；HAVING 在 GROUP BY 分组并算完 SUM 之后才筛选整组。"
+    },
+    {
+      "triggerId": "TRG_E16_SINGLE_TABLE_BOUNDARY",
+      "label": "请许岚追问月报统计范围与缺失社",
+      "targetRole": "xu",
+      "promptTemplate": "学生已完成 10 月已支付单表分组（2 社、300 元），请从业务口径角度追问能否直接用这份单表草稿回复县里“全部签约社”的要求。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "单表分组 2 行（COOP_A/COOP_B）vs 签约全集 3 家（含 COOP_C）",
+      "offlineFallbackText": "许岚提示：这两家合作社的数字都对，但县里要看的是“全部签约社”。只查订单表时，当月没有已支付订单的合作社压根进不了结果集——发草稿前，先写明你的统计范围边界，全口径联查留给下一次课彻底解决。"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "XiangNong_Stage5_E16Lab 七表结构及本课 6 款商品、8 笔订单样例",
+        "SQL 单表查询逻辑执行顺序（FROM→WHERE→GROUP BY→HAVING→SELECT→DISTINCT→ORDER BY→TOP）",
+        "SQL Server TOP 与 SQLite LIMIT 的语法差异"
+      ],
+      "doesNotKnowYet": [
+        "E17 正式多表外连接修正后的完整县里月报结果（本课不抢先给出 E17 完整 LEFT JOIN 解法）",
+        "E18–E24 的索引优化、存储过程、并发超卖与陆工休假剧情"
+      ],
+      "allowedFocus": "聚焦单表查询语法排障、执行顺序解释、WHERE/HAVING 分界与明细复核方法",
+      "forbiddenActions": [
+        "严禁代学生直接输出整份实验四完整参考答案脚本",
+        "严禁擅自执行 SQL 或声称已连接真实机房 SQL Server",
+        "严禁提前剧透 E17 的咖啡赌约揭晓或 E23 直播超卖"
+      ],
+      "hintLadder": [
+        "一级提示（问现象）：先回查 10 月已支付明细有哪 4 笔订单，分别多少钱，再对照你的汇总数字少了哪一笔？",
+        "二级提示（给关键词）：检查条件该放在分组前的 WHERE，还是分组汇总后的 HAVING，以及日期是否漏了半开区间上限。",
+        "三级提示（给局部骨架）：先写 WHERE Status = N'已支付' AND OrderDate >= '2026-10-01' AND OrderDate < '2026-11-01'，再按 CoopID 分组并在 HAVING 中写 SUM(OrderAmount) >= 100。"
+      ]
+    },
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "Product 表中 P5/P6 的 Origin 为 NULL，Orders 表中 O1604/O1606 的 DispatchNote 为 NULL",
+        "BETWEEN 闭区间端点、LIKE 通配符精度以及 COUNT(*) vs COUNT(col) 的反例设计"
+      ],
+      "doesNotKnowYet": [
+        "学生尚未在机房实际运行的未提交草稿执行结果",
+        "E19 之后的跨社退货、触发器双扣与 E23 并发测试结果"
+      ],
+      "allowedFocus": "提出 NULL、模糊匹配、边界端点与聚集计数反例，督促学生用结果集自证",
+      "forbiddenActions": [
+        "严禁把未经执行的脚本宣称为测试通过",
+        "严禁直接公布学生任务单的全部填写答案",
+        "严禁替教师给出学生实验成绩"
+      ],
+      "hintLadder": [
+        "一级提示（问现象）：你的查询返回了 0 行，但肉眼明明看到表里有两行空白，问题出在运算符上吗？",
+        "二级提示（给关键词）：SQL 中判断空值不能用 = 或 <>，需要改用 IS NULL / IS NOT NULL；统计总行数要区分 COUNT(*) 与 COUNT(列名)。",
+        "三级提示（给局部骨架）：把 WHERE Origin = NULL 改成 WHERE Origin IS NULL，并把 COUNT(*) AS TotalProducts 与 COUNT(Origin) AS KnownOriginProducts 并排输出。"
+      ]
+    },
+    {
+      "roleId": "xu",
+      "knowsInThisEpisode": [
+        "运营需要已成交合作社月报，县里需要全部签约合作社（3 家）销售覆盖情况",
+        "本课单表查询仅能核准订单表内已发生的成交与异常记录，无法独立补出零有效成交的签约社"
+      ],
+      "doesNotKnowYet": [
+        "E17 中老周联系山南合作社确认参播的后续进展",
+        "E23–E24 直播与实习终期评审结果"
+      ],
+      "allowedFocus": "从业务口径与交付责任角度追问报表统计范围，要求如实声明未覆盖边界",
+      "forbiddenActions": [
+        "严禁代替教师宣布实验验收通过或打分",
+        "严禁在 E16 强行要求学生把 E17 的多表外连接一并做完",
+        "严禁读取或点评学生真实个人身份信息"
+      ],
+      "hintLadder": [
+        "一级提示（问现象）：你交上来的月报有几行？再看看项目文件夹里的签约合作社名单，有几家？",
+        "二级提示（给关键词）：在汇报单上必须明确写出“统计对象范围”和“单表查询的局限性”。",
+        "三级提示（给局部骨架）：将回信拆成“已核准的已支付明细与分组”“发现的 3 笔异常单”和“单表暂未覆盖的签约社 COOP_C 待下课联表核查”三栏。"
+      ]
+    }
+  ]
+}

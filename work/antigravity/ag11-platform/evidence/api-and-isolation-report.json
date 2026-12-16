@@ -1,0 +1,97 @@
+{
+  "suite": "api-and-isolation",
+  "timestamp": "2026-12-15T14:32:50.607Z",
+  "baseUrl": "http://127.0.0.1:4325",
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "warnings": 0
+  },
+  "checks": [
+    {
+      "id": "API-01",
+      "name": "GET /api/health 服务健康检查",
+      "passed": true,
+      "severity": "OK",
+      "detail": "status=200, body={\n  \"ok\": true,\n  \"service\": \"ag11-platform\",\n  \"version\": \"1.0.0\",\n  \"mode\": \"offline-safe\",\n  \"realDbConnected\": false"
+    },
+    {
+      "id": "API-02",
+      "name": "默认正式课程列表隐藏 Python 开发样例",
+      "passed": true,
+      "severity": "OK",
+      "detail": "courses=1, plannedCourses=8, devSamples=0, hasDevSampleInDefault=false"
+    },
+    {
+      "id": "API-03",
+      "name": "数据库主课程包含完整 24 课索引",
+      "passed": true,
+      "severity": "OK",
+      "detail": "courseId=db-principles, episodes=24"
+    },
+    {
+      "id": "API-04",
+      "name": "规划中未来课程明确标记 planned（严禁伪装已完成）",
+      "passed": true,
+      "severity": "OK",
+      "detail": "plannedCourses=8, allMarkedPlanned=true"
+    },
+    {
+      "id": "API-05",
+      "name": "?includeDevSamples=1 返回 Python 开发样例且标记 devSample: true",
+      "passed": true,
+      "severity": "OK",
+      "detail": "id=python-dev-sample, devSample=true"
+    },
+    {
+      "id": "API-06",
+      "name": "24 课教师视图单课数据加载（24/24）",
+      "passed": true,
+      "severity": "OK",
+      "detail": "passed=24/24"
+    },
+    {
+      "id": "API-07",
+      "name": "24 课学生视图单课数据加载（24/24）与师生隔离",
+      "passed": true,
+      "severity": "OK",
+      "detail": "passed=24/24, leaks=0"
+    },
+    {
+      "id": "API-08",
+      "name": "学生视图请求 08/99/teacher-guide/teaching-plan 文件接口严格返回 403",
+      "passed": true,
+      "severity": "OK",
+      "detail": "all 14 probes returned 403"
+    },
+    {
+      "id": "API-09",
+      "name": "环境检测诚实报告且严禁伪造真实 SQL Server 连接成功",
+      "passed": true,
+      "severity": "OK",
+      "detail": "status=200, fakedRealSql=false, keyLeak=false"
+    },
+    {
+      "id": "SEC-01",
+      "name": "全仓库静态扫描：0 明文 API 密钥",
+      "passed": true,
+      "severity": "OK",
+      "detail": "scanned 51 files, 0 hits"
+    },
+    {
+      "id": "SEC-02",
+      "name": "全仓库静态扫描：0 真实 SQL Server 驱动或直连调用",
+      "passed": true,
+      "severity": "OK",
+      "detail": "scanned 51 files, 0 hits"
+    },
+    {
+      "id": "API-10",
+      "name": "/runtime/e24/index.html 动态注入 ag11-e24-injected.js",
+      "passed": true,
+      "severity": "OK",
+      "detail": "status=200, injected=true"
+    }
+  ]
+}

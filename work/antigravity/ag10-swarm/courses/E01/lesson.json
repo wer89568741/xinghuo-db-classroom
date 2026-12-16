@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E01",
+  "lessonNo": 1,
+  "week": 1,
+  "title": "入职与工具准备",
+  "storyTitle": "差一分钟",
+  "subtitle": "报到日纸单对账缺口、课程考核路线与 SSMS 首次连接辨认",
+  "tickets": [
+    "T01"
+  ],
+  "stageId": "stage1",
+  "act": 1,
+  "room": "教室",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K001",
+    "K002"
+  ],
+  "prerequisites": {
+    "episodes": [],
+    "knowledge": [],
+    "skipEntryNotice": "本课为全学期第 1 次课（起点课）。若教师跳过序章动画直接讲核心任务，系统仍保留双主角选角入口，并以一句入职交接摘要直接展开桥头合作社接单纸条与仓库发货登记。"
+  },
+  "roles": [
+    "chen",
+    "tang",
+    "xu",
+    "lu",
+    "su",
+    "zhou"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "序章入职与首单破冰型",
+  "storyTier": "重点剧情",
+  "environment": {
+    "primaryEngine": "classroom_workshop",
+    "databaseName": "教学演示样本（首次连接辨认 master 与个人练习库，机房阶段再建实库）",
+    "schemaStage": "stage1",
+    "verificationLabels": [
+      "静态语法核对",
+      "教学模拟",
+      "尚待机房验证"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "新入职的两位实习生陈一航与唐悦在 08:59 踩点完成研发一组报到。主管许岚交出桥头合作社 5 箱接单纸条与仓库 3 箱发货登记，要求下班前带着三个必须向业务方核实的问题回来汇报，并完成首次连接环境认知。",
+    "injectedArtifacts": [
+      "桥头合作社 9 月 8 日手写接单纸条（黔阳冰糖橙 5 箱，收货人陈老师，无共同订单号）",
+      "仓库 9 月 8 日发货登记本摘录（黔阳冰糖橙 3 箱，收货人陈老师，备注本车已发完）",
+      "桥头合作社.xlsx 两步覆盖教学模拟台账样本",
+      "SSMS 首次连接查询输出正反例脱敏样本包"
+    ],
+    "defaultPriorState": {
+      "heroSelected": null,
+      "coopSlipBoxes": 5,
+      "warehouseSlipBoxes": 3,
+      "apparentGapBoxes": 2,
+      "prologueSkipped": false,
+      "classEnvVerifiedCount": 0
+    },
+    "quickRecap30s": "08:59 踩点入职星火数科研发一组，主管许岚递来两张缺共同单号的纸条（桥头合作社接单 5 箱 vs 仓库实发 3 箱“本车已发完”），要求先列 3 个核实问题再决定业务动作，并完成 SQL Server / SSMS 首次连接辨认。"
+  },
+  "studentPackageWhitelist": [
+    "student-handbook.md",
+    "student/E01-独立任务单.md",
+    "student/E01-三问回信模板.md",
+    "lab/README.md",
+    "lab/01-paper-slips-sample.json",
+    "lab/02-excel-overwrite-demo.json",
+    "lab/03-ssms-first-connection-samples.json",
+    "lab/04-first-connection-check.sql"
+  ],
+  "teacherOnlyFiles": [
+    "handbook.md",
+    "teaching-plan.md",
+    "teacher-runbook.md",
+    "teacher-guide.md",
+    "acceptance.json",
+    "animation-storyboard.md",
+    "HANDOFF.md",
+    "tests/verify-e01.mjs"
+  ],
+  "offlineFallback": {
+    "supported": true,
+    "audioFallback": "断网或无百炼音频时自动切换本地字幕条与角色发言名牌，教师可口播或跳过，不阻塞任何课堂步骤。",
+    "labFallback": "本课为教室理论课，全程零外网、零真实 SQL Server 依赖；直接复用本地 JSON 脱敏样本与板书完成纸单证据核查、Excel 两步覆盖演示及 SSMS 连接输出正反例辨认。",
+    "localEntryFiles": [
+      "lab/01-paper-slips-sample.json",
+      "lab/02-excel-overwrite-demo.json",
+      "lab/03-ssms-first-connection-samples.json",
+      "student-handbook.md"
+    ]
+  },
+  "pacing90Min": {
+    "format": "教室理论课（45+45 分钟弹性节奏，无每幕硬性倒计时）",
+    "hardCountdownPerAct": false,
+    "f7MuteSupported": true,
+    "f8FullFreezeSupported": true,
+    "normalRoute": "第1节（0-45分）：两页开场、纸单三问讨论与课程地图；第2节（45-90分）：Excel覆盖推演、DBMS四职责、SSMS首次连接三列正反例辨认与手册留白交接。",
+    "simplifiedRoute": "基础薄弱班将 Excel 覆盖改为教师大屏步进演示，腾出 8 分钟重点带读 SSMS 首次连接正反例里的 CurrentDb=master 风险。",
+    "extendedRoute": "进度较快班追问：若仓库发货单漏写批次号，后续数据表应新增哪类唯一标识？自然衔接 E02/E03。",
+    "compressedRoute": "时间紧张时跳过开场跑步分镜，用 30 秒前情速览直入纸单三问与 SSMS 三列核验，保底达成 K001/K002 证据。"
+  },
+  "memoryAnchor": {
+    "uniqueBusinessConflict": "桥头合作社手写接单 5 箱与仓库发货登记 3 箱“本车已发完”之间存在 2 箱表观差额，但两张纸单均缺共同订单号与签收凭据，不能凭直觉直接补发 2 箱。",
+    "coreCounterexamples": [
+      "未核对共同单号直接拍板补发 2 箱导致重复发货损耗",
+      "共享桥头合作社.xlsx 两人无锁覆盖，静默丢失“黔阳”产地与修改痕迹",
+      "SSMS 首次连接停留在 master 系统库、截图泄露真实账号密码或混淆引擎与客户端"
+    ],
+    "oneSentenceHook": "先核证据再动业务，先看当前库名（绝不在 master 瞎敲）再做操作。"
+  }
+}

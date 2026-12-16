@@ -1,0 +1,207 @@
+{
+  "episodeId": "E07",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E07_01",
+      "actId": "ACT_E07_01",
+      "speaker": "chen",
+      "emotion": "confident_tease",
+      "text": "你看这三家样本跑出来的结果，规则甲和规则乙一模一样。少写个状态条件还利索点，赌一杯咖啡，这俩写法肯定能互换。",
+      "spokenText": "你看这三家样本跑出来的结果，规则甲和规则乙一模一样。少写个状态条件还利索点，赌一杯咖啡，这俩写法肯定能互换。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "我指着屏幕上两份一模一样的名单说：“少写个状态条件还利索点，赌一杯咖啡，这俩写法肯定能互换。”",
+        "tang": "隔壁的陈一航指着一模一样的名单冲我扬眉：“少写个状态条件还利索点，赌一杯咖啡，这俩写法肯定能互换。”"
+      }
+    },
+    {
+      "id": "DLG_E07_02",
+      "actId": "ACT_E07_01",
+      "speaker": "tang",
+      "emotion": "sharp",
+      "text": "行，这杯咖啡我接了。没成交，跟从来没人下过单，听着就不像同一件事。",
+      "spokenText": "行，这杯咖啡我接了。没成交，跟从来没人下过单，听着就不像同一件事。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "唐悦连眼皮都没抬，直接应战：“行，这杯咖啡我接了。没成交，跟从来没人下过单，听着就不像同一件事。”",
+        "tang": "我把笔帽扣上，顺手接下赌约：“行，这杯咖啡我接了。没成交，跟从来没人下过单，听着就不像同一件事。”"
+      }
+    },
+    {
+      "id": "DLG_E07_03",
+      "actId": "ACT_E07_01",
+      "speaker": "su",
+      "emotion": "smirk",
+      "text": "别光在三行顺风样例上打赌。测试界只认两样东西：要么拿等价定律推出来，要么先找一条能分出输赢的合法记录。",
+      "spokenText": "别光在三行顺风样例上打赌。测试界只认两样东西：要么拿等价定律推出来，要么先找一条能分出输赢的合法记录。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E07_04",
+      "actId": "ACT_E07_02",
+      "speaker": "chen",
+      "emotion": "thinking",
+      "text": "那我把元组关系演算写短一点，直接写“不存在它的订单记录”，把前面那个签约合作社表的限定省了行不行？",
+      "spokenText": "那我把元组关系演算写短一点，直接写不存在它的订单记录，把前面那个签约合作社表的限定省了行不行？",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E07_05",
+      "actId": "ACT_E07_02",
+      "speaker": "su",
+      "emotion": "focused",
+      "text": "省了它，火星水果社、编号九万九的幽灵社都没下过单，全满足你的否定条件。没有有限取值范围的表达叫不安全表达式，机器算到明天也吐不完。",
+      "spokenText": "省了它，火星水果社、编号九万九的幽灵社都没下过单，全满足你的否定条件。没有有限取值范围的表达叫不安全表达式，机器算到明天也吐不完。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E07_06",
+      "actId": "ACT_E07_03",
+      "speaker": "tang",
+      "emotion": "amused",
+      "text": "加一家“只下过一笔已取消订单”的合成测试社进去试试——你看，规则甲直接把它踢出去了，规则乙还留着它。一条反例就够判输赢了吧？",
+      "spokenText": "加一家只下过一笔已取消订单的合成测试社进去试试，你看，规则甲直接把它踢出去了，规则乙还留着它。一条反例就够判输赢了吧？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E07_07",
+      "actId": "ACT_E07_03",
+      "speaker": "su",
+      "emotion": "impressed",
+      "text": "反例成立，两条规则不等价，立刻写进值班手册的边界测试集。但记住一条规矩：今天这是合成测试社，没看到真实月度订单全表前，谁也不许替山南合作社胡乱猜实情。",
+      "spokenText": "反例成立，两条规则不等价，立刻写进值班手册的边界测试集。但记住一条规矩：今天这是合成测试社，没看到真实月度订单全表前，谁也不许替山南合作社胡乱猜实情。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E07_08",
+      "actId": "ACT_E07_03",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "老周刚把试运行演示时间定下来了。我给你们发了两组名字差不多的测试库连接信息，下周进机房前先练好眼力，别一上来就连串房间。",
+      "spokenText": "老周刚把试运行演示时间定下来了。我给你们发了两组名字差不多的测试库连接信息，下周进机房前先练好眼力，别一上来就连串房间。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E07_SU_COUNTEREXAMPLE",
+      "label": "让苏瑾追问如何构造最小反例",
+      "targetRole": "su",
+      "promptTemplate": "结合本班当前对规则甲和规则乙的猜测，用测试工程师口吻引导思考“需要往订单表补什么状态的一条合法记录才能让两规则结果分叉”，绝不提前泄露真实 COOP_C 月报情况。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "lab/01-samples-e07.json",
+      "offlineFallbackText": "现在测试表里所有订单的状态清一色都是“已支付”，所以带不带状态筛选看不出差别。你不妨想想：真实电商里，下了单就一定等于付了款成交吗？"
+    },
+    {
+      "triggerId": "TRG_E07_SU_SAFETY",
+      "label": "让苏瑾拷问不安全表达式的漏洞",
+      "targetRole": "su",
+      "promptTemplate": "针对学生写出的无范围限定否定式，从测试边界视角追问该表达式是否允许非签约表里的任意编号混入结果集，引导学生补齐正谓词范围约束。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "lab/03-equivalence-and-safety-counterexamples.md",
+      "offlineFallbackText": "你只写了“不能在订单表里出现”，那我随便编个编号 COOP_88888 放进去，它也在订单表里找不到，算不算满足条件？漏掉范围限定，结果集根本停不下来。"
+    },
+    {
+      "triggerId": "TRG_E07_LU_OPT_EQUIV",
+      "label": "让陆工点破等价变换和查询优化的关系",
+      "targetRole": "lu",
+      "promptTemplate": "用老程序员接地气口吻解释为什么真正等价的关系代数改写（如选择下推）值得学，而改变业务语义的伪等价改写绝不能乱动。",
+      "allowedHintLevels": [
+        1,
+        2
+      ],
+      "expectedEvidenceRef": "lab/02-eval-calculus-e07.mjs",
+      "offlineFallbackText": "数据库优化器天天干的活就是合法等价变换——比如先把已支付订单筛出来再去连大表，结果分毫不差还少算一半行；但把“没成交”偷换成“没下单”，那叫改需求，不叫优化。"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "规则甲（从未下单）与规则乙（无已支付成交）的文本和关系演算表达式",
+        "Dataset A（巧合一致）与 Dataset B（合成测试社 COOP_TEST_CANCEL 仅有取消单）的比对结果",
+        "关系运算安全性定义与常见关系代数等价变换法则"
+      ],
+      "doesNotKnowYet": [
+        "真实山南合作社（COOP_C）在未来 E15–E17 月报里是否真只有取消单（本集严禁剧透或猜测！）",
+        "E08 机房连错库的具体现场、E09 负库存事故、E12 一元购与 E23 并发超卖"
+      ],
+      "allowedFocus": "以边界测试工程师视角引导构造最小合法反例、抓出不安全表达式、强调先验证再归档手册。",
+      "forbiddenActions": [
+        "绝对严禁剧透或暗示“其实山南合作社 COOP_C 本月就是只有取消单”",
+        "严禁直接替学生写出完整 TRC/DRC 标准答卷",
+        "严禁替教师给学生打分或否定学生的合理合成测试数据名称"
+      ],
+      "hintLadder": [
+        "先盯住现有样本里所有订单的 Status 列——是不是全部都填了同一个值？",
+        "对比两条元组关系演算表达式，找一找哪半句条件在基础样本里刚好没起作用。",
+        "试着新增一家合成测试社，只给它造一笔状态为“已取消”的订单，分别带入规则甲和规则乙看它留在谁的名单里。"
+      ]
+    },
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "关系代数选择下推、投影串接等合法等价变换与未来 SQL 性能优化的联系",
+        "老周刚定下试运行演示排期，自己准备下发两组名称相近的数据库连接信息供 E08 演练"
+      ],
+      "doesNotKnowYet": [
+        "E08 学生实际谁连错了库",
+        "E15–E17 真实月报中的 COOP_C 取消单真相"
+      ],
+      "allowedFocus": "从工程实践角度区分“保结果的等价优化”与“变口径的逻辑错误”，不展开冗长教科书推导。",
+      "forbiddenActions": [
+        "严禁提前剧透 E17 山南合作社月报真相",
+        "严禁在教室课声称已经连上真实 SQL Server 并导出查询计划"
+      ],
+      "hintLadder": [
+        "判断两条写法能不能互换，先问一句：它们对每一条可能出现的合法数据都保证输出完全相同吗？",
+        "选择下推只改变“先筛还是先连”的顺序，不丢任何合法结果；但丢掉状态条件会改变业务集合本身。",
+        "记进值班手册时把两栏分开：测试反例归“已证伪口径差异”，真实合作社情况标“待月报核查”。"
+      ]
+    },
+    {
+      "roleId": "zhou",
+      "knowsInThisEpisode": [
+        "县助农办希望核准未成交签约社名单，且试运行演示日期即将临近"
+      ],
+      "doesNotKnowYet": [
+        "真实 COOP_C 当月是否只有取消单（尚未拿到完整月度明细）",
+        "关系演算符号细节（产品经理不讲形式化数学）"
+      ],
+      "allowedFocus": "从业务沟通视角说明“漏掉只差临门一脚（下过单但取消）的合作社”对助农回访的实际影响。",
+      "forbiddenActions": [
+        "严禁扮演理论老师讲解元组/域关系演算符号或安全域定义",
+        "严禁提前剧透山南合作社真实订单状态"
+      ],
+      "hintLadder": [
+        "县里要找的是还没真正卖出去货的合作社，如果一家社好不容易来了一单又被取消了，咱们回访名单能把它漏掉吗？",
+        "业务口头说得快，研发把“从没下单”和“没成交”的差别落成反例给我看，我才好跟县里把口径对齐。",
+        "反例写清了就先记进手册，回头拿到完整月度明细，咱们再按统一口径逐家核对真实情况。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "mode": "full",
+  "timestamp": "2026-12-15T14:33:01.628Z",
+  "baseUrl": "http://127.0.0.1:4325",
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "E2E-01",
+      "name": "多分辨率与缩放矩阵（2560×1440 / 1920×1080 / 125% / 150% / 1366×768 / 1024×768）",
+      "passed": true,
+      "severity": "OK",
+      "detail": "2560x1440-100:ox=false,bi=0,ce=0 | 1920x1080-100:ox=false,bi=0,ce=0 | 1920x1080-125:ox=false,bi=0,ce=0 | 1920x1080-150:ox=false,bi=0,ce=0 | 1366x768-100:ox=false,bi=0,ce=0 | 1024x768-100:ox=false,bi=0,ce=0"
+    },
+    {
+      "id": "E2E-02",
+      "name": "全部 24 课（E01–E24）启动页→教学准备→开始授课→退出→返回大厅无跨课存档污染",
+      "passed": true,
+      "severity": "OK",
+      "detail": "passed=24/24, failed=0, crossPollution=0, errs=0"
+    },
+    {
+      "id": "E2E-03",
+      "name": "E24 启动页 5 入口完整、无破图、无陆工本人",
+      "passed": true,
+      "severity": "OK",
+      "detail": "entries=5/5, brokenImgs=0, hasLuImg=false"
+    },
+    {
+      "id": "E2E-04",
+      "name": "教学准备严格仅 4 入口（materials/student/env/rehearsal）",
+      "passed": true,
+      "severity": "OK",
+      "detail": "tabs=materials,student,env,rehearsal"
+    },
+    {
+      "id": "E2E-05",
+      "name": "教学准备-学生资料标签页严禁显示 08/99/教师手册",
+      "passed": true,
+      "severity": "OK",
+      "detail": "leakDetected=false"
+    },
+    {
+      "id": "E2E-06",
+      "name": "课堂预演独立运行且绝不污染 E24 正式课堂存档",
+      "passed": true,
+      "severity": "OK",
+      "detail": "officialSaveAfterRehearsal=null (clean)"
+    },
+    {
+      "id": "E2E-07",
+      "name": "从课程大厅到开始授课 ≤ 3 次主要点击（实测 2 次：选课卡 → 开始授课）",
+      "passed": true,
+      "severity": "OK",
+      "detail": "primaryClicks=2 (Hall card -> Launch Start Teaching)"
+    },
+    {
+      "id": "E2E-08",
+      "name": "E24 课堂内呼出游戏式 Esc 教师控制台",
+      "passed": true,
+      "severity": "OK",
+      "detail": "escConsoleVisible=true"
+    },
+    {
+      "id": "E2E-09",
+      "name": "Esc 分层消费验证（E24 内部弹窗先被 Esc 关闭，再按 Esc 呼出教师控制台）",
+      "passed": true,
+      "severity": "OK",
+      "detail": "layer=#layer, after1stEsc=false, after2ndEsc=true"
+    },
+    {
+      "id": "E2E-10",
+      "name": "F7 安静 / F8 定格及组合验证（F8 下开关 Esc 菜单不解除定格，F7 独立切换）",
+      "passed": true,
+      "severity": "OK",
+      "detail": "f8Before=true, f8AfterEsc=true, f7WithF8=true"
+    },
+    {
+      "id": "E2E-11",
+      "name": "刷新后 E24 正式存档持久化且启动页【继续授课】可点击恢复",
+      "passed": true,
+      "severity": "OK",
+      "detail": "hasSave=true, btnFound=true, disabled=false"
+    },
+    {
+      "id": "E2E-12",
+      "name": "全链路与高频按键压测期间 0 console.error / 0 pageerror",
+      "passed": true,
+      "severity": "OK",
+      "detail": "consoleErrors=0, pageErrors=0"
+    }
+  ],
+  "multiRes": [
+    {
+      "label": "2560x1440-100",
+      "viewport": "2560x1440@1x",
+      "loadMs": 1148,
+      "hallOverflowX": false,
+      "hallBrokenImgs": 0,
+      "launchOverflowX": false,
+      "launchBrokenImgs": 0,
+      "hasAbc": false,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "label": "1920x1080-100",
+      "viewport": "1920x1080@1x",
+      "loadMs": 1068,
+      "hallOverflowX": false,
+      "hallBrokenImgs": 0,
+      "launchOverflowX": false,
+      "launchBrokenImgs": 0,
+      "hasAbc": false,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "label": "1920x1080-125",
+      "viewport": "1536x864@1.25x",
+      "loadMs": 947,
+      "hallOverflowX": false,
+      "hallBrokenImgs": 0,
+      "launchOverflowX": false,
+      "launchBrokenImgs": 0,
+      "hasAbc": false,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "label": "1920x1080-150",
+      "viewport": "1280x720@1.5x",
+      "loadMs": 964,
+      "hallOverflowX": false,
+      "hallBrokenImgs": 0,
+      "launchOverflowX": false,
+      "launchBrokenImgs": 0,
+      "hasAbc": false,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "label": "1366x768-100",
+      "viewport": "1366x768@1x",
+      "loadMs": 985,
+      "hallOverflowX": false,
+      "hallBrokenImgs": 0,
+      "launchOverflowX": false,
+      "launchBrokenImgs": 0,
+      "hasAbc": false,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "label": "1024x768-100",
+      "viewport": "1024x768@1x",
+      "loadMs": 953,
+      "hallOverflowX": false,
+      "hallBrokenImgs": 0,
+      "launchOverflowX": false,
+      "launchBrokenImgs": 0,
+      "hasAbc": false,
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ],
+  "episodes24": {
+    "passed": 24,
+    "failed": [],
+    "crossPollution": [],
+    "errors": []
+  },
+  "e24Journey": {},
+  "performance": {
+    "firstScreen": {
+      "loadMs": 1068,
+      "domContentLoadedMs": 80,
+      "loadEventMs": 82,
+      "fcpMs": 200,
+      "domNodes": 665
+    },
+    "launchScreenRenderMs": 773,
+    "classroomTransitionMs": 1562
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "artifacts": {
+    "screenshots": [
+      "evidence/multires/hall-2560x1440-100.png",
+      "evidence/multires/launch-e24-2560x1440-100.png",
+      "evidence/multires/hall-1920x1080-100.png",
+      "evidence/multires/launch-e24-1920x1080-100.png",
+      "evidence/multires/prep-e24-1920x1080-100.png",
+      "evidence/multires/settings-1920x1080-100.png",
+      "evidence/multires/hall-1920x1080-125.png",
+      "evidence/multires/launch-e24-1920x1080-125.png",
+      "evidence/multires/hall-1920x1080-150.png",
+      "evidence/multires/launch-e24-1920x1080-150.png",
+      "evidence/multires/hall-1366x768-100.png",
+      "evidence/multires/launch-e24-1366x768-100.png",
+      "evidence/multires/prep-e24-1366x768-100.png",
+      "evidence/multires/settings-1366x768-100.png",
+      "evidence/multires/hall-1024x768-100.png",
+      "evidence/multires/launch-e24-1024x768-100.png"
+    ],
+    "video": null,
+    "videoNote": "Playwright recordVideo unavailable offline (browserContext.newPage: Executable doesn't exist at C:\\Users\\gl\\AppData\\Local\\ms-playwright\\ffmpeg-1011\\ffmpeg-win64.exe); captured 17 full-resolution E24 keyframe PNGs instead."
+  }
+}

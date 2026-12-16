@@ -1,0 +1,269 @@
+{
+  "episodeId": "E02",
+  "totalMinutes": 90,
+  "bufferMinutes": 5,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第 1 节：三份“最终版”冲突溯源与四连反例",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E02_01",
+          "title": "两页动态开场与老周急件入题",
+          "startMin": 0,
+          "endMin": 5,
+          "durationMinutes": 5,
+          "teachingStep": "opening",
+          "owner": "教师大屏领衔",
+          "classroomAction": "播放开场第 1 页封面情境（09:22 老周发来三份最终版 Excel）与第 2 页可检验学习目标；跳课班同步展示 1 分钟桥头合作社纸单前情速览卡。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "昨天两张纸条没对上单号，今天改用 Excel 传群，为什么反而多出三份‘最终版’？"
+          ],
+          "fallbackNote": "断网时直接展示本地静态封面卡片与邮件全文。"
+        },
+        {
+          "id": "SEG_E02_02",
+          "title": "学生预测：两个人都点了保存，改好了吗？",
+          "startMin": 5,
+          "endMin": 12,
+          "durationMinutes": 7,
+          "teachingStep": "prediction",
+          "owner": "全班举手预测 + 教师记板书",
+          "classroomAction": "冻结剧情，抛出核心预测题让全班在“直接用 v3 / 直接用 v2 / 三份均不可直接覆盖”中站队并口述理由；若全班提前识破覆盖，直接切入提前识破分支让其先预测具体受损单元格。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "09:15 合作社改了地址，09:18 仓库改了数量，两个人都点了保存——现在地址和数量就都改好了吗？",
+            "如果你选了‘三份都不能直接用’，请先猜猜直接用最新那份会丢掉什么？"
+          ],
+          "fallbackNote": "无互动投屏条件时改为举手计票并在黑板记录各派理由。"
+        },
+        {
+          "id": "SEG_E02_03",
+          "title": "操作验证：三版 Excel 时间轴回放与逐格取证",
+          "startMin": 12,
+          "endMin": 24,
+          "durationMinutes": 12,
+          "teachingStep": "operation",
+          "owner": "师生共操版本对比互动器",
+          "classroomAction": "在 excel_version_diff 组件中依次回放 09:10（v1）、09:15（v2）、09:18（v3），请学生逐一圈选 G2（地址覆盖）、E2/I2（数量分歧）、C2/C3（电话冗余冲突）、H2（单价误改 58->50）与 A3:I3（R02 整行消失）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "仓库 09:18 保存时，电脑为什么没有提醒他老周三分钟前改过地址？",
+            "除了地址和数量，大家在 v2 和 v3 里还发现了哪三处隐蔽异常？"
+          ],
+          "fallbackNote": "若大屏卡顿，直接切至 lab/v1~v3 CSV 对照静态视图逐行比对。"
+        },
+        {
+          "id": "SEG_E02_04",
+          "title": "观察结果：量化账面影响与区分待确认项",
+          "startMin": 24,
+          "endMin": 33,
+          "durationMinutes": 9,
+          "teachingStep": "observation",
+          "owner": "教师引导复核 + 学生填记录表",
+          "classroomAction": "展示三方差异汇总表与离线算术复核（v1/v2 合计 394 元，v3 跌至 150 元，拆解 244 元差额来源），明确标注“教学模拟”口径，列出 4 项技术不可擅自拍板的待业务确认值。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "账面从 394 元跌到 150 元，消失的 244 元分别是哪三笔造成的？",
+            "我们能直接替老周决定桥头合作社现在到底用 0101 还是 0999 专线吗？"
+          ],
+          "fallbackNote": "学生对照打印版 student/practice-log.md 手算复核 394 - 150 = 244。"
+        },
+        {
+          "id": "SEG_E02_05",
+          "title": "对照反例：打破“改个好文件名就能治本”",
+          "startMin": 33,
+          "endMin": 42,
+          "durationMinutes": 9,
+          "teachingStep": "counterexample",
+          "owner": "全班辨析 + 教师拆解",
+          "classroomAction": "逐一验证四个典型反例：盲信最新时间戳用 v3、只保地址用 v2、只靠改文件名 v4_绝不改.xlsx、以及只做手工合并忽略系统治本，归结出“并发覆盖、重复冗余、权限失控”三大病根。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果明天规定大家统一按‘日期_姓名_版本’命名 Excel，还能发生两人同时改同一份底表撞车吗？"
+          ],
+          "fallbackNote": "进度偏紧时可将反例 3 与反例 4 合并为 5 分钟快答。"
+        },
+        {
+          "id": "SEG_E02_06",
+          "title": "上半场小结与 3 分钟弹性缓冲",
+          "startMin": 42,
+          "endMin": 45,
+          "durationMinutes": 3,
+          "teachingStep": "buffer",
+          "owner": "教师控场缓冲",
+          "classroomAction": "板书定格三大病根，吸收上半场讨论超时；若时间充裕则简要提问预热下半场“由谁来统一管表”。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "要同时防住覆盖、重复和越权改价，我们需要请出什么软件和什么岗位？"
+          ],
+          "fallbackNote": "如上半场已超时，此 3 分钟直接作为吸收缓冲不另展开。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第 2 节：一表辨六概念、权限边界与许岚验收回信",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E02_07",
+          "title": "原因分析（概念层）：同一份台账辨清 K003–K008",
+          "startMin": 45,
+          "endMin": 57,
+          "durationMinutes": 12,
+          "teachingStep": "root_cause",
+          "owner": "教师精讲 + 陆工预设短句点拨",
+          "classroomAction": "以桥头合作社台账为固定参照，逐一落位数据（K003）、数据库（K004）、DBMS（K005）、数据库系统（K006）、系统组成（K007）与 DBA（K008），串联数据管理三阶段（人工管理→文件系统→数据库系统）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "同样是对着电脑看订单，老周发来的 .xlsx、SQL Server 软件和陆工本人，分别对应哪三个概念？"
+          ],
+          "fallbackNote": "离线模式下直接展示 handbook.md 第 1 节概念对照表与本地字幕。"
+        },
+        {
+          "id": "SEG_E02_08",
+          "title": "原因分析（机制层）：岗位权限判断与 DBMS 五大能力（K009）",
+          "startMin": 57,
+          "endMin": 68,
+          "durationMinutes": 11,
+          "teachingStep": "root_cause",
+          "owner": "互动答题 + 概念连线",
+          "classroomAction": "完成互动区 4 道岗位权限归属判断题，将上半场三大病根精准映射到 DBMS 五大核心能力（并发控制、集中低冗余定义、完整性控制、安全性控制、故障恢复与日志）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "仓库必须看得到订单才能装车，但为什么不能让他修改单价列和删除整行订单？",
+            "如果已经发生了误删，除了去群聊翻旧文件，DBMS 靠什么机制把数据找回来？"
+          ],
+          "fallbackNote": "断网时使用本地预写判断反馈与 handbook.md 权限基线表核对。"
+        },
+        {
+          "id": "SEG_E02_09",
+          "title": "业务解释：星火邮箱回信许岚与责任复盘",
+          "startMin": 68,
+          "endMin": 79,
+          "durationMinutes": 11,
+          "teachingStep": "business_explanation",
+          "owner": "全班协作拟信 + 许岚验收追问",
+          "classroomAction": "在星火邮箱起草给许岚的验收回复（含版本差异、权限清单、4 项待业务确认项），点击模拟发送并回应许岚关于“受影响对象与规模化协作”的追问。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果今天直接按 v3 发货，最先吃亏的是哪几个人？",
+            "许岚问‘手工合并完这一单，下次 50 家合作社同时改表怎么办’，你用哪三条 DBMS 能力回答她？"
+          ],
+          "fallbackNote": "离线状态下星火邮箱模拟发送直接触发本地预设回执与许岚追问文本。"
+        },
+        {
+          "id": "SEG_E02_10",
+          "title": "迁移检验与值班手册归档",
+          "startMin": 79,
+          "endMin": 84,
+          "durationMinutes": 5,
+          "teachingStep": "handover_summary",
+          "owner": "学生口头迁移 + 写入手册",
+          "classroomAction": "用“教务处两位老师同时修改《选课名单_最终版.xlsx》”做 2 分钟口头迁移验证，并将本课冲突排查四步法与岗位权限表正式写入研发一组值班手册。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "换成学校选课名单被两位老师同时下载修改，你今天学到的哪两条机制能挡住事故？"
+          ],
+          "fallbackNote": "进度落后时可将选课名单迁移题转入课后思考，优先保值班手册归档。"
+        },
+        {
+          "id": "SEG_E02_11",
+          "title": "E03 剧情钩子：回电证实两位陈老师",
+          "startMin": 84,
+          "endMin": 88,
+          "durationMinutes": 4,
+          "teachingStep": "handover_summary",
+          "owner": "剧情尾声演示",
+          "classroomAction": "播放老周回电消息——合作社确认 9 月 8 日同一天有两位陈老师买过橙子；画面定格在唐悦并排放下两张纸条的追问，为 E03《两位陈老师，五箱橙子》埋下唯一标识悬念。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "两位顾客都叫‘陈老师’，只看姓名还能分清哪张单是谁的吗？下节课我们一起拆单据。"
+          ],
+          "fallbackNote": "直接朗读本地字幕与双纸单并排静态图。"
+        },
+        {
+          "id": "SEG_E02_12",
+          "title": "下半场收课与 2 分钟弹性缓冲",
+          "startMin": 88,
+          "endMin": 90,
+          "durationMinutes": 2,
+          "teachingStep": "buffer",
+          "owner": "教师确认班级存档",
+          "classroomAction": "教师确认写入本班跨课记忆摘要，布置课后个人提交模板（含 150 字短评），收课归档。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [],
+          "fallbackNote": "作为全课收尾缓冲，不新开讨论话题。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "当第 1 节结束超过 48 分钟或第 2 节概念讲授至 62 分钟仍未进入权限判断时立即触发精简方案。",
+    "cuttableSegments": [
+      "SEG_E02_05 中反例 3 与反例 4 合并为 4 分钟快问快答（省 4 分钟）",
+      "SEG_E02_08 中后 2 道权限判断合并进 SEG_E02_09 许岚回信清单核对（省 3 分钟）",
+      "SEG_E02_10 中选课名单迁移题转为课后记录表选做思考（省 3 分钟）"
+    ],
+    "minimumCorePath": "必须保底完成：三版时间轴回放定位 5 处异常 → 一表辨清 K003–K008 → 至少 2 题岗位权限与 K009 映射 → 星火邮箱三要素回信 → E03 两位陈老师钩子。",
+    "timeSavedMinutes": 10
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "云端文本模型临场自由追问",
+      "阿里云百炼云端实时流式语音合成"
+    ],
+    "localSubstitutes": [
+      "全量本地 JSON/CSV 三版合成台账与浏览器内离线 Diff 互动器",
+      "本地预写角色短句字幕与已缓存固定音轨（无本地 TTS 推理进程）",
+      "本地预写三级提示卡与星火邮箱/IM 离线模拟反馈",
+      "可打印 student/task-sheet.md 与 handbook.md 纸质对照表"
+    ],
+    "continuitySteps": "断网时在教师控制栏切换为“离线预设+仅字幕”模式，按原 90 分钟节奏正常推进全部七步闭环；切课、暂停或重置时立即清空过期提示队列，本地班级归档照常落盘。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E02_02",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "step_back"
+      ],
+      "promptForClass": "请先举手预测：09:15 改地址、09:18 改数量，两个人都保存了，地址和数量是否都生效？"
+    },
+    {
+      "segmentId": "SEG_E02_03",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "step_back",
+        "reset_lab"
+      ],
+      "promptForClass": "对照 v1/v2/v3，请报出哪几个单元格被覆盖丢失、哪两个单元格互相矛盾、哪两处超出了仓库权限？"
+    },
+    {
+      "segmentId": "SEG_E02_07",
+      "allowedActions": [
+        "pause_F8",
+        "trigger_ai",
+        "ask_class",
+        "skip_to_next"
+      ],
+      "promptForClass": "别背定义，指着屏幕上这份桥头合作社台账说说：数据、数据库、DBMS 和 DBA 分别在哪儿？"
+    },
+    {
+      "segmentId": "SEG_E02_09",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "trigger_ai",
+        "ask_class"
+      ],
+      "promptForClass": "点击发送前最后核对：差异清单、岗位权限、4 项待业务确认项，有没有漏掉或替业务方瞎拍板的内容？"
+    }
+  ]
+}

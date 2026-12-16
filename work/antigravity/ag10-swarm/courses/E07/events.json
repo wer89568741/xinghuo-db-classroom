@@ -1,0 +1,82 @@
+{
+  "episodeId": "E07",
+  "events": [
+    {
+      "eventId": "EVT_E07_CANCELLED_COUNTEREXAMPLE",
+      "title": "咖啡赌约与“仅有取消单”的等价性反例归档",
+      "storyline": "value",
+      "firstAppearsIn": "E07",
+      "prerequisiteEvents": [
+        "EVT_E06_MISSING_COOP_DIFF"
+      ],
+      "triggerCondition": "全班写出规则甲（从未下单）与规则乙（无已支付成交）的安全关系演算表达式，在合成测试社 COOP_TEST_CANCEL 上投入仅有一笔已取消订单的测试记录并证实两条规则输出分叉，且明确将反例归档入手册、不对真实 COOP_C 做无依据臆测。",
+      "involvedRoles": [
+        "su",
+        "chen",
+        "tang",
+        "zhou"
+      ],
+      "businessImpact": "在正式编写月报 SQL 前确立“局部样例巧合不等于普遍等价，单一合法反例即可证伪”的测试准则，把“仅有取消单”边界案例沉淀入值班手册；同时严守信息视野红线，不提前推断真实 COOP_C 当月状态，为 E17 月报排障回收伏笔。",
+      "knowledgeIds": [
+        "K036",
+        "K037",
+        "K038",
+        "K039"
+      ],
+      "followUpEpisodes": [
+        "E15",
+        "E17"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E07 用合成测试社“仅有取消单”反例证伪了“从未下单”与“无已支付成交”的等价性，将反例记入值班手册并留下一杯咖啡约定，暂未推断真实 COOP_C 实情。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若教师跳过 E06 直接进入 E07，或跳过 E07 直接进入 E17",
+        "injectedContext": "跳入 E07 时自动提供规则甲/乙文本与 Dataset A/B 合成样本卡；若跳过 E07 直接进入 E17，则将“仅有取消单”样例作为随堂附带测试单发放，绝不把未经历过的咖啡赌约写入回忆。",
+        "suppressJokesOrCallbacks": [
+          "若跳过 E07，在 E17 必须彻底屏蔽陈一航调侃“你那杯咖啡我好像欠到今天”的台词",
+          "在 E07 本课内严禁剧透或暗示真实山南合作社（COOP_C）本月就是只有取消单"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E07_TRIAL_CONN_PREVIEW",
+      "title": "试运行排期落地与两组相近连接信息预告",
+      "storyline": "growth",
+      "firstAppearsIn": "E07",
+      "prerequisiteEvents": [
+        "EVT_E07_CANCELLED_COUNTEREXAMPLE"
+      ],
+      "triggerCondition": "E07 收尾阶段老周确认试运行演示排期、陆工发送两组名称相近的练习库标签预告。",
+      "involvedRoles": [
+        "lu",
+        "zhou",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "完成第一幕（纸单、建模与关系理论）向第二幕（SQL Server 与 SSMS 机房实操）的自然过渡，提醒学生在 E08 动手前务必核对实例名与当前活动库。",
+      "knowledgeIds": [
+        "K039"
+      ],
+      "followUpEpisodes": [
+        "E08"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": false,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "收到老周试运行演示排期与陆工下发的下周机房练习库核对提醒。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "直接跳入 E08 时",
+        "injectedContext": "E08 开场直接展示两位新人连接两组相近测试库名产生的空白刷新冲突，无需回溯 E07 邮件。",
+        "suppressJokesOrCallbacks": [
+          "不依赖 E07 邮件原文作为 E08 唯一前置条件"
+        ]
+      }
+    }
+  ]
+}

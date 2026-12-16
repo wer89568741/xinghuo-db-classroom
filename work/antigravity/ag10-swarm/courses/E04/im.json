@@ -1,0 +1,125 @@
+{
+  "episodeId": "E04",
+  "channels": [
+    {
+      "channelId": "ch_dm_neighbor",
+      "type": "dm",
+      "name": "邻座私聊（陈一航 / 唐悦）",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "ch_team_dev1",
+      "type": "project_group",
+      "name": "湘农鲜达 · 研发一组",
+      "members": [
+        "chen",
+        "tang",
+        "lu",
+        "xu",
+        "zhou"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E04_01",
+      "channelId": "ch_dm_neighbor",
+      "sender": "tang",
+      "order": 1,
+      "triggerCondition": "ACT_E04_01_ORG_CHART_SHOWN",
+      "text": "白板那张“合作社管商品、商品管订单”的组织架构图我先帮你拍下来留作反例教材了啊，待会画完新图正好对比。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦发来私信：白板那张“合作社管商品、商品管订单”的组织架构图我先帮你拍下来留作反例教材了，待会画完新图正好对比。",
+        "tang": "你给陈一航发了句提醒：白板那张组织架构图先留着当反例对照，待会咱们画完混合订单 E-R 图再把两张并排放。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E04_01"
+      }
+    },
+    {
+      "msgId": "IM_E04_02",
+      "channelId": "ch_dm_neighbor",
+      "sender": "chen",
+      "order": 2,
+      "triggerCondition": "ACT_E04_02_PREDICTION_SUBMITTED",
+      "text": "服了，刚才试着在 Orders 里加商品1和商品2两列，结果一想到直播间买三四种水果立马卡死，看来只能老老实实拆 OrderItem。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "你发给唐悦：服了，试着在 Orders 里塞商品1、商品2两列，买三种水果立马装不下，还是得拆独立 OrderItem 表。",
+        "tang": "陈一航发来私信：服了，刚才试着在 Orders 里加商品1和商品2两列，一想到顾客买三种水果立马卡死，看来只能拆 OrderItem。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E04_03"
+      }
+    },
+    {
+      "msgId": "IM_E04_03",
+      "channelId": "ch_team_dev1",
+      "sender": "lu",
+      "order": 3,
+      "triggerCondition": "ACT_E04_03_MAPPING_STARTED",
+      "text": "提醒大家转换关系模式时逐表核对三件事：主码下划线标全、外码写清参照哪张表的哪一列、历史成交单价 UnitPrice 别跟商品现价 CurrentPrice 混成一个字段。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E04_03"
+      }
+    },
+    {
+      "msgId": "IM_E04_04",
+      "channelId": "ch_dm_neighbor",
+      "sender": "tang",
+      "order": 4,
+      "triggerCondition": "ACT_E04_04_PEER_CHECK",
+      "text": "互检规则说好啦：我读你的图你不准抢答，我要光靠五张关系模式算出 O0401 的 371 元和 P1 两笔单共 8 箱，算出来才算过关。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦发来私信：互检时你不准抢答，我光看你写的五张关系模式算出 O0401 的 371 元和 P1 共 8 箱，才算过关。",
+        "tang": "你发给陈一航：互检时咱们都不许口头提示，能光凭关系模式读回 O0401 的 371 元和 P1 共 8 箱才算过关。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E04_04"
+      }
+    },
+    {
+      "msgId": "IM_E04_05",
+      "channelId": "ch_team_dev1",
+      "sender": "zhou",
+      "order": 5,
+      "triggerCondition": "ACT_E04_04_WRAP_UP",
+      "text": "两份图和五张表我都看明白了！对了，下周合作社问我：以后机房要是换个存储盘或者加索引，会不会连咱们的订单结构和字段也改掉？下次碰头麻烦帮我分清楚。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E04_04"
+      }
+    }
+  ]
+}

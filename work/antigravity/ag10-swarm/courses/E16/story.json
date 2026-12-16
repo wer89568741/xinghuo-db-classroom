@@ -1,0 +1,160 @@
+{
+  "episodeId": "E16",
+  "storyTitle": "这份报表看起来很完美",
+  "storylines": ["value", "bond", "career"],
+  "pacingArchetype": "单表复核暗哨型",
+  "opening": {
+    "page1": {
+      "title": "这份报表看起来很完美",
+      "episodeBadge": "第 16 课 · 实验四 · 工单 T05",
+      "sceneSummary": "规范化七表上线试跑后，唐悦完成了 2026 年 10 月已支付订单的单表汇总月报：总额 300 元、逐笔明细零误差、已成交社均 150 元。就在她悬停鼠标准备点击“发送”的前一秒，陈一航把三家签约合作社的名单默默拖到了两人的项目会话窗口里。",
+      "hookQuestion": "先过滤单笔订单再分组（WHERE），和分组汇总后再筛选（HAVING），留下的数据一定相同吗？只查订单表，能交出县里要的“全部签约社”月报吗？",
+      "visualRef": "../../../../../work/ag06-opening/assets/reach.jpg",
+      "speakers": ["tang", "chen", "xu"],
+      "animationBeats": [
+        "0.0-3.0s：单表分组月报排版整齐、逐笔已支付明细全绿勾，光标缓缓移向“发送”键",
+        "3.0-6.2s：项目 IM 弹出三家签约合作社名单并排对照，“2 行 vs 3 家”反差瞬间定格，鼠标急刹停住",
+        "6.2-9.0s：主标题《这份报表看起来很完美》与实验四徽标落位，保持低频待机等教师翻页"
+      ]
+    },
+    "page2": {
+      "title": "实验四 · 简单查询可检验目标",
+      "coreBusinessProblem": "在发送 10 月助农月报前，独立完成商品与订单的单表筛选、排序、去重、空值与异常订单核查，实证区分 WHERE 与 HAVING，并明确单表查询的统计范围边界。",
+      "objectiveBullets": [
+        "独立编写 SELECT/DISTINCT/WHERE/BETWEEN/IN/LIKE/IS NULL/ORDER BY/TOP 单表查询，核准 10 月已支付明细 4 笔（300 元）与异常单 3 笔（K174）",
+        "实测识破 = NULL 查零行、LIKE 范围漂移与 COUNT(*) vs COUNT(col) 忽略空值差异（K174）",
+        "对比 WHERE 与 HAVING 的执行阶段差异，用明细复核分组结果并说明单查订单表为何列不全全部签约合作社（K174）"
+      ],
+      "keyKPoints": ["K174"],
+      "previewArtifacts": [
+        "个人单表查询实验脚本（含 6 组基础查询 + 4 组反例对照）",
+        "订单明细与分组汇总复核记录单（附 WHERE/HAVING 对照结论）",
+        "月报发送前范围声明回信草稿"
+      ],
+      "readyCta": "由教师手动切入机房实验工位 · 核对月报明细"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E16_01",
+      "title": "第一幕 · 发送键前的急刹",
+      "sceneType": "virtual_pc",
+      "location": "主角工位电脑 · 湘农月报草稿与星火 IM 并排",
+      "sevenStepStage": "business_problem",
+      "summary": "唐悦核对完 10 月已支付订单明细，总额 300 元、两家合作社账目笔笔对得上，正准备点发送给老周；陈一航把三家签约社名单发到群里，提醒先别发，再一起把单表筛选、异常订单和分组条件彻底自查一遍。",
+      "cast": ["tang", "chen", "zhou"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E16_01_1",
+          "visual": "左屏展示排版精致的 10 月已支付月报草稿（COOP_A=100、COOP_B=200、社均 150），右屏星火 IM 弹出三家签约社名单",
+          "action": "唐悦手停在发送按钮上方，对照三社名单发现报表里只有两家合作社",
+          "teacherStopHere": true,
+          "classQuestion": "在还没改写多表联查之前，单靠订单表和商品表，我们今天先把哪些基础核查做扎实？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E16_PROACTIVE_SCOPE_CHECK",
+          "label": "学生主动识破：未点发送即指出“缺第三家且需查全量明细与日期边界”",
+          "condition": "课堂讨论中，学生抢在演示前指出单表只含 2 社、必须先核查日期范围、取消/待支付异常单和空值记录",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "唐悦当场取消发送操作并给全班点赞；陈一航顺势把未发送草稿转为“单表自查基准版”，全班直接带着自查清单进入规范单表实验与反例验证，绝不强迫先误发月报。",
+          "reconvergeTo": "ACT_E16_02"
+        },
+        {
+          "branchId": "BR_E16_STANDARD_VERIFY",
+          "label": "常规推进：先从“看似完美”的草稿倒查明细与边界",
+          "condition": "全班认为金额对得上可以先发，或不确定单表还能查出什么隐患",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "陈一航把三社名单钉在屏幕右侧，陆工建议“先别动发送键，从单表基础筛选、异常单和空值开始，逐条验一验这张表里到底藏了什么”。",
+          "reconvergeTo": "ACT_E16_02"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E16_02",
+      "title": "第二幕 · 单表基础核查与边界筛选",
+      "sceneType": "virtual_pc",
+      "location": "机房 SSMS · XiangNong_Stage5_E16Lab",
+      "sevenStepStage": "operation",
+      "summary": "学生独立编写单表查询，核对 10 月已支付明细（4 笔 300 元，精准剔除 9 月跨月单 O1608）、用 IN 定位 3 笔异常状态订单、用 BETWEEN 闭区间与 ORDER BY + TOP 整理商品清单，并验证 DISTINCT 去重。",
+      "cast": ["chen", "tang", "lu"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E16_02_1",
+          "visual": "SQL 编辑器与结果网格并排，高亮 2026-09-28 的 O1608 跨月单与 O1605/O1606/O1607 三笔非已支付单",
+          "action": "执行基础筛选查询，核对日期半开区间 [2026-10-01, 2026-11-01) 与 STATUS 条件各自剔除了哪些行",
+          "teacherStopHere": true,
+          "classQuestion": "漏掉日期范围会让 10 月总额从 300 元暴涨到 390 元；漏掉状态筛选又会混进哪三笔账？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E16_03",
+      "title": "第三幕 · 苏瑾的三道单表暗礁测试",
+      "sceneType": "comic_portrait",
+      "location": "研发一组工位 · 正常比例测试立绘切入后收起回桌面",
+      "sevenStepStage": "counterexample",
+      "summary": "苏瑾抛出三道高频翻车陷阱：用 = NULL 查待补产地商品结果零行、用宽泛 LIKE '%橙%' 误把橙干当鲜橙、以及用 COUNT(Origin) 统计商品总数少算两款新品，全班先预测再实测拆雷。",
+      "cast": ["su", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E16_03_1",
+          "visual": "对照面板左右展示反例与修正输出：0 行 vs 2 行（IS NULL）、4 款 vs 2 款（LIKE）、6 vs 4（COUNT）",
+          "action": "全班先预测返回行数，再实测验证 SQL 三值逻辑与聚集函数自动跳过 NULL 的底层行为",
+          "teacherStopHere": true,
+          "classQuestion": "同样在 Product 表做计数，为什么 COUNT(*) 报 6、COUNT(Origin) 却只报 4？这 2 的差值去哪了？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E16_04",
+      "title": "第四幕 · WHERE 与 HAVING 的正面交锋",
+      "sceneType": "split_comparison",
+      "location": "主角电脑双栏对比 · 明细行与分组汇总实时联动",
+      "sevenStepStage": "observation",
+      "summary": "老周追问“想看满百元的合作社情况”，同一句“满百元”被拆成“单笔订单 >= 100（WHERE）”与“整月合计 >= 100（HAVING）”两条 SQL，结果骤然分叉，学生从 4 条明细逐笔自证原因。",
+      "cast": ["tang", "chen", "lu", "zhou"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E16_04_1",
+          "visual": "左侧 WHERE OrderAmount >= 100 仅剩 COOP_B=120（1 笔），右侧 HAVING SUM(OrderAmount) >= 100 返回 COOP_A=100（2 笔）与 COOP_B=200（2 笔）",
+          "action": "逐笔核对 O1601(60)、O1602(40)、O1603(120)、O1604(80)，看清 WHERE 在分组前删行、HAVING 在分组后筛组",
+          "teacherStopHere": true,
+          "classQuestion": "为什么 WHERE OrderAmount >= 100 不仅删掉了 COOP_A，还把 COOP_B 的 200 元砍成了 120 元？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E16_05",
+      "title": "第五幕 · 许岚停在“全部”二字下的钢笔",
+      "sceneType": "comic_portrait",
+      "location": "研发一组工位 · 蓝文件夹验收与 E17 衔接",
+      "sevenStepStage": "business_explanation",
+      "summary": "学生完成商品表分组迁移练习并提交单表自查回信；许岚肯定了明细核对与异常单排查的严谨，随后把钢笔轻轻停在县里邮件“全部签约社”的“全部”二字下方微笑追问：“咱们签了几家呀？”——为 E17 多表外连接揭开序幕。",
+      "cast": ["xu", "tang", "chen"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E16_05_1",
+          "visual": "许岚手持宝蓝文件夹，画面并排呈现单表结果（2 社）与签约清单（3 社）",
+          "action": "确认本课单表回信必须注明“统计范围仅限已有成交社，COOP_C 当月仅见 1 笔取消单，全口径月报留待 E17 多表外连接核出”",
+          "teacherStopHere": false,
+          "classQuestion": "为什么再怎么调整 Orders 表的 WHERE 或 HAVING，也变不出一条 COOP_C=0 元的记录？"
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "你从 A 桌看着邻座唐悦做好的月报正要点击发送，及时把三社签约名单发进项目会话并和她一起做全量单表自查；犯错归属不变（单表月报草稿仍出自唐悦，你负责递出签约全名单并配合反例测试）。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "你从 B 桌核对完逐笔相符的月报正准备发给老周，收到邻座陈一航默默发来的三社签约名单，立刻停手并带队把单表筛选、NULL 陷阱、WHERE/HAVING 与单表统计边界查个水落石出。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

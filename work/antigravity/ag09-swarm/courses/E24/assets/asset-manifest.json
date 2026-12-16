@@ -1,0 +1,49 @@
+{
+  "episodeId": "E24",
+  "schemaVersion": "1.0.0",
+  "reuseStrategy": "本课已具备 AG06 完整正式视觉素材、23 句阿里云百炼预生成 WAV 音频及独立两页开场样片，本清单全部以相对路径复用既有成果，严禁重复制作或覆写原目录。",
+  "openingInterface": {
+    "source": "existing_ag06_opening",
+    "entryHtml": "../../../../../../work/ag06-opening/index.html",
+    "integrationSpec": "../../../../../../work/ag06-opening/正式课件接入.md",
+    "previewVideo": "../../../../../../work/ag06-opening/preview.mp4"
+  },
+  "formalPlatformAdapter": {
+    "source": "existing_ag06_e24",
+    "entryHtml": "../../../../../../public/e24/index.html",
+    "courseManifest": "../../../../../../public/e24/course.js",
+    "platformJs": "../../../../../../public/e24/platform.js",
+    "sqlLabJs": "../../../../../../public/e24/sql-lab.js",
+    "handbookJs": "../../../../../../public/e24/handbook.js"
+  },
+  "visualAssets": [
+    { "id": "AST_E24_OFFICE", "usage": "第1/9幕常驻白色微缩办公室背景（陆工工位锁定空座）", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/office.jpg" },
+    { "id": "AST_E24_HANDOFF", "usage": "第9幕蓝文件夹交接与终幕文件视觉", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/handoff.jpg" },
+    { "id": "AST_E24_DOOR", "usage": "第9幕楼下玻璃门“拉”字首尾呼应终镜", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/glass-door.jpg" },
+    { "id": "AST_E24_WALLPAPER", "usage": "虚拟办公电脑自有湘江壁纸", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/xiangjiang.png" },
+    { "id": "AST_E24_PORTRAIT_XU", "usage": "许岚正式立绘", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg" },
+    { "id": "AST_E24_PORTRAIT_SU", "usage": "苏瑾正式立绘", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg" },
+    { "id": "AST_E24_PORTRAIT_LU", "usage": "陆沉档案立绘（本课仅电话通话栏使用，绝不入办公室工位）", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg" },
+    { "id": "AST_E24_PORTRAIT_CHEN", "usage": "陈一航正式立绘", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg" },
+    { "id": "AST_E24_PORTRAIT_TANG", "usage": "唐悦正式立绘", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg" },
+    { "id": "AST_E24_PORTRAIT_ZHOU", "usage": "周明正式立绘", "status": "已有复用", "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg" }
+  ],
+  "audioAssets": [
+    { "id": "AUD_E24_XU_START", "speaker": "xu", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/xuStart.wav" },
+    { "id": "AUD_E24_SU_START", "speaker": "su", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/suStart.wav" },
+    { "id": "AUD_E24_TANG_START", "speaker": "tang", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/tangStart.wav" },
+    { "id": "AUD_E24_CHEN_START", "speaker": "chen", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/chenStart.wav" },
+    { "id": "AUD_E24_XU_PROOF", "speaker": "xu", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/xuProof.wav" },
+    { "id": "AUD_E24_SU_PROOF", "speaker": "su", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/suProof.wav" },
+    { "id": "AUD_E24_XU_INCIDENT", "speaker": "xu", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/xuIncident.wav" },
+    { "id": "AUD_E24_SU_INCIDENT", "speaker": "su", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/suIncident.wav" },
+    { "id": "AUD_E24_XU_ACCESS", "speaker": "xu", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/xuAccess.wav" },
+    { "id": "AUD_E24_SU_ACCESS", "speaker": "su", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/suAccess.wav" },
+    { "id": "AUD_E24_SU_PASS", "speaker": "su", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/suPass.wav" },
+    { "id": "AUD_E24_SU_PENDING", "speaker": "su", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/suPending.wav" },
+    { "id": "AUD_E24_LU_CALL", "speaker": "lu", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/luCall.wav" },
+    { "id": "AUD_E24_CHEN_CALL", "speaker": "chen", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/chenCall.wav" },
+    { "id": "AUD_E24_TANG_CALL", "speaker": "tang", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/tangCall.wav" },
+    { "id": "AUD_E24_LU_CUP", "speaker": "lu", "status": "已有复用（百炼预生成WAV）", "relativePath": "../../../../../../public/e24/voice/luCup.wav" }
+  ]
+}

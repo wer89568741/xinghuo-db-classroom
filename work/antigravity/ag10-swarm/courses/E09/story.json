@@ -1,0 +1,230 @@
+{
+  "episodeId": "E09",
+  "storyTitle": "仓库欠我们五箱橙子",
+  "storylines": [
+    "career",
+    "growth",
+    "bond"
+  ],
+  "pacingArchetype": "普通剧情 · 旁路反例攻防与蓝文件夹分栏评审",
+  "opening": {
+    "page1": {
+      "title": "第 09 集 · 仓库欠我们五箱橙子",
+      "episodeBadge": "第 5 周 · 工单 T04 / T05 · V2.0 试运行",
+      "sceneSummary": "周五开团迫在眉睫，老周举着手机守在办公室入口等回电。陈一航试了十遍网页输入框、唐悦点了第十一次提交，页面都把负库存挡在了门外，两人刚在测试清单上签完“通过”，苏瑾却把耳机往下一拨，指向了仓库批量导入入口。",
+      "hookQuestion": "网页表单已经拦住了负数，仓库换一条批量导入入口直接写入数据库，系统还能拦得住吗？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": [
+        "zhou",
+        "chen",
+        "tang",
+        "su"
+      ],
+      "animationBeats": [
+        "Q版老周握着手机停在白色微缩办公室右下入口，亮起工单气泡",
+        "切正常比例立绘：陈一航与唐悦自信勾选测试清单",
+        "苏瑾摘下一边耳机反问“守了半天正门，走仓库批量导入算不算过关？”"
+      ]
+    },
+    "page2": {
+      "title": "本课作战图 · 五组对照守住数据库底线",
+      "coreBusinessProblem": "如何在建库建表阶段用数据库自身约束守住库存范围（P1 起始 5 箱，拦住 -5 且放行 0 与 8）和订单客户归属（拦住不存在的 C999 且放行 C1），并在真实导入文件尚未验证前向主管许岚作出不越界的分栏上线汇报？",
+      "objectiveBullets": [
+        "分清系统库与独立练习库，按先父表后子表顺序搭建 Product、Customer、Orders 三表与六类完整性约束",
+        "以统一干净起点完成五组边界对照（-5 / 0 / 8 / C999 / C1），读懂 UPDATE/INSERT 影响范围与回查证据",
+        "严格区分“写入模拟”与“真实文件导入”，在蓝文件夹中把“可以演示”与“可以上线”分成两栏回报"
+      ],
+      "keyKPoints": [
+        "K068",
+        "K071",
+        "K074",
+        "K076",
+        "K157",
+        "K158",
+        "K159",
+        "K160",
+        "K161",
+        "K162",
+        "K078",
+        "K079",
+        "K080"
+      ],
+      "previewArtifacts": [
+        "三表试运行库初始快照（P1=5箱，客户C1/C2，订单1至4）",
+        "CHECK 与外键五组对照实验台（沙盒实算）",
+        "许岚蓝文件夹两栏决策回报模板"
+      ],
+      "readyCta": "推镜进入主角电脑 · 打开三表试运行对照副本"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E09_01",
+      "title": "第一幕：正门守住了，侧门呢？",
+      "sceneType": "comic_portrait",
+      "location": "星火数科研发一组办公室入口与前排双工位",
+      "sevenStepStage": "business_problem",
+      "summary": "老周催问周五仓库能否直接导单；两位实习生凭网页前端校验准备签字通过，苏瑾提出仓库批量导入旁路入口反例，引出“数据库自身是否设防”的核心命题。",
+      "cast": [
+        "zhou",
+        "chen",
+        "tang",
+        "su"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E09_01_1",
+          "visual": "白色微缩办公室切入老周与陈一航立绘",
+          "action": "老周询问周五开团前仓库能否直接批量导单；陈一航与唐悦说明已在网页输入框测了十一次负数均被拒绝，准备签字通过。",
+          "teacherStopHere": true,
+          "classQuestion": "先停一下：陈一航和唐悦刚才到底测试了什么？还有哪条数据进入路径完全没测过？"
+        },
+        {
+          "beatId": "BEAT_E09_01_2",
+          "visual": "立绘切换至苏瑾摘下一边耳机",
+          "action": "苏瑾点出网页只是正门，仓库批量导入会绕过前端表单直接写入底层表，要求进测试副本实测对照。",
+          "teacherStopHere": false
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E09_PROACTIVE_CATCH",
+          "label": "学生提前识破前端校验局限",
+          "condition": "教师暂停提问后，学生在苏瑾开口前已主动指出网页校验无法防住批量导入或后台直写",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "苏瑾赞许全班反应敏锐，不把盲目签字扣在学生头上，直接转入“拿双副本回查数据说服老周与许岚”的证据验证流程。",
+          "reconvergeTo": "ACT_E09_02"
+        },
+        {
+          "branchId": "BR_E09_STANDARD_CHALLENGE",
+          "label": "常规反例揭晓路线",
+          "condition": "学生认为网页拦住负数即可通过，或仅提出模糊担忧",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "苏瑾以仓库批量导入为切口演示旁路风险，带领全班推镜进入主角电脑对照无约束与有约束副本。",
+          "reconvergeTo": "ACT_E09_02"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E09_02",
+      "title": "第二幕：橙子欠咱们五箱？——CHECK 约束三组对照",
+      "sceneType": "split_comparison",
+      "location": "主角电脑 · 试运行双副本对照实验台",
+      "sevenStepStage": "operation",
+      "summary": "全班先读懂 UPDATE 写法并完成预测，随后以干净起点 P1=5 依次验证 -5、0、8 三组库存写入；借唐悦追问辨清 Stock >= 0 与 Stock > 0 的零值边界，并读懂 SET 直接赋值语义。",
+      "cast": [
+        "chen",
+        "tang",
+        "su",
+        "lu"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E09_02_1",
+          "visual": "推镜进入主角电脑，左右并排呈现无约束副本与有 CHECK 副本",
+          "action": "执行组 1（Stock = -5）：无约束副本写入成功且 P1 变为 -5，陆工用“仓库师傅问负的那几箱往哪儿搬”点出荒谬；有 CHECK 副本拒绝写入，回查 P1 仍为 5。",
+          "teacherStopHere": true,
+          "classQuestion": "有约束副本报错拦截后，为什么还要执行一次回查确认 P1 仍然是 5 箱？"
+        },
+        {
+          "beatId": "BEAT_E09_02_2",
+          "visual": "右侧 IM 栏弹出唐悦零值边界追问，界面高亮 0 与 8 测试按钮",
+          "action": "唐悦反问“要是只能大于零，最后一箱卖完了还得买一箱回来？”，全班复位起点分别实测 0（合法售罄）与 8（盘点覆盖赋值，非 5+8=13）。",
+          "teacherStopHere": true,
+          "classQuestion": "对比 -5、0、8 三次测试，为什么只测非法值 -5 还不足以证明约束写对了？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E09_03",
+      "title": "第三幕：查无此人的第五单——外键约束与反例恢复",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 · 订单补录与三表依赖诊断面板",
+      "sevenStepStage": "counterexample",
+      "summary": "老周发来客户 C999 补单请求，全班通过 C999 与 C1 两组对照区分外键参照完整性与单列 CHECK 约束，并结合陆工排错三步法掌握含脏数据加约束、删父表及删在用客户的恢复原则。",
+      "cast": [
+        "zhou",
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E09_03_1",
+          "visual": "并排展示 Customer(C1/C2) 与 Orders(1..4) 两张微型数据表",
+          "action": "执行组 4（插入 C999）：无外键副本订单涨到 5 单并亮出 1 条无主孤儿单；有外键副本拒绝写入，订单保持 4 单、孤儿单为 0。随后执行组 5（改为 C1），两侧均成 5 单且归属清晰。",
+          "teacherStopHere": true,
+          "classQuestion": "关掉台词只看数据：怎么用一句话向非技术同事讲清 -5 和 C999 分别是哪一道规则拦下来的？"
+        },
+        {
+          "beatId": "BEAT_E09_03_2",
+          "visual": "切换至反例恢复卡片组（脏数据加约束 / 删父表 / 删 C1）",
+          "action": "陆工示范“先查现状 → 清理或修正违规记录 → 再补加约束”的恢复顺序，并提醒先 SELECT 再执行 UPDATE/DELETE。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E09_04",
+      "title": "第四幕：蓝文件夹里的两栏——可以演示 vs 可以上线",
+      "sceneType": "comic_portrait",
+      "location": "星火数科研发一组 · 许岚工位",
+      "sevenStepStage": "business_explanation",
+      "summary": "回到办公室面对许岚蓝文件夹验收，全班厘清“单条语句写入模拟”不能替代“真实仓库文件导入”，许岚接电话稳住周五演示并暂缓正式导单，将评审表正式拆为“可以演示”与“可以上线”两栏，并引出 E10 换空电脑复跑悬念。",
+      "cast": [
+        "xu",
+        "su",
+        "zhou",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E09_04_1",
+          "visual": "拉镜回到白色办公室，点击后排许岚工位展开蓝文件夹立绘",
+          "action": "许岚笑着问“明天能让仓库直接导单了呀？”，全班暂停查证并分栏汇报已测范围、证据与真实文件导入尚未测试的剩余风险。",
+          "teacherStopHere": true,
+          "classQuestion": "请向许岚作最终汇报：周五演示要不要取消？仓库正式批量单据现在能不能放行？"
+        },
+        {
+          "beatId": "BEAT_E09_04_2",
+          "visual": "老周来电通话栏 + 蓝文件夹特写（左栏：可以演示 ｜ 右栏：可以上线）",
+          "action": "许岚收起笑容稳妥回电老周（周五照常演示，正式单据暂缓，下午四点前再回电），挂断后坦承上次没说清两者的区别并在蓝文件夹划出两栏；安排苏瑾找样本、两位新人下午三点半带复测结果回报。苏瑾顺势抛出下集悬念：“明天换一台空电脑，还能给我演示一遍吗？”",
+          "teacherStopHere": false
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E09_DEMO_ONLY",
+          "label": "标准稳健结论：可演示、暂缓上线",
+          "condition": "全班如实指出仅完成写入模拟、真实批量文件尚未验证",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "许岚在蓝文件夹勾选“可以演示”，将“可以上线”留待下午三点半真实样本复测后决策；教师确认后记录本班记忆“数据库约束已复测，真实文件导入待验”。",
+          "reconvergeTo": "E10_NEXT_EPISODE"
+        },
+        {
+          "branchId": "BR_E09_FULL_PROOF_IF_COMPLETED",
+          "label": "额外完成真实样本复测（按证据调整决定）",
+          "condition": "若拓展课堂或机房提前完成真实样本文件导入核验并提交完整回查证据",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "许岚依据全班实际提交的完整复测证据相应调整上线评估意见，不强行套用固定悲观结局。",
+          "reconvergeTo": "E10_NEXT_EPISODE"
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "全班代入陈一航视角操作 A 桌电脑，由陈一航发起网页测试陈述；唐悦作为邻座共同签字并在组 2 抛出“最后一箱卖完了怎么办”的零值边界追问。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "全班代入唐悦视角操作 B 桌电脑，邻座陈一航先提“我试了十遍负数填不进去”，唐悦在主视角承接共同签字并主动发现零值边界问题；犯错归属与学习任务完全一致。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

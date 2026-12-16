@@ -1,0 +1,198 @@
+{
+  "project": "星火数科·实习生的一学期（数据库篇）AG10 全学期工业化精修与深度研发",
+  "workspaceRoot": "work/antigravity/ag10-swarm",
+  "baseline": {
+    "branch": "main",
+    "commit": "68dc696",
+    "ag09ReadonlyBaseline": "work/antigravity/ag09-swarm",
+    "sourceOfTruth": {
+      "prd": "docs/PRD_v1.3_星火数科_实习生的一学期_数据库篇.md",
+      "courseMapping": "docs/星火数科_启动评审/课程与工单映射.json",
+      "ag06E24Readonly": "work/antigravity/ag06",
+      "publicE24Readonly": "public/e24"
+    }
+  },
+  "updatedAt": "2026-12-15T19:12:00+08:00",
+  "updatedBy": "coord-ops",
+  "statusEnum": [
+    "待分派",
+    "开发中",
+    "待验收",
+    "返工中",
+    "已复验",
+    "受阻",
+    "待真实环境验证"
+  ],
+  "phase": "Phase 5 - 终版收口完成（离线自动化/浏览器E2E/独立复审/AI模拟全通过；真实SQL Server/机房/真人试讲/人工审片/付费新配音标待真实环境验证）",
+  "summary": {
+    "totalCourses": 24,
+    "totalPeriods": 48,
+    "calendarFormatSplit": {
+      "理论": 38,
+      "实验": 10
+    },
+    "recommendedRoomSplit": {
+      "教室": 8,
+      "机房": 16
+    },
+    "totalTickets": 10,
+    "totalKnowledgePoints": 175,
+    "codexMandatoryRework": {
+      "total": 9,
+      "p0": 2,
+      "p1": 7,
+      "已复验": 9,
+      "待验收": 0,
+      "返工中": 0,
+      "开发中": 0
+    },
+    "roundDefectsClosed": {
+      "total": 18,
+      "qaAuditor": 1,
+      "qaE2e": 3,
+      "studentSim": 14,
+      "closed": 18,
+      "open": 0
+    },
+    "courseStatusCounts": {
+      "待分派": 0,
+      "开发中": 0,
+      "待验收": 0,
+      "返工中": 0,
+      "已复验": 24,
+      "受阻": 0,
+      "待真实环境验证": 0
+    },
+    "layeredVerificationHonesty": {
+      "resourceAccessTest": "PASS (58/58)",
+      "structureValidation": "PASS (24/24课, 175/175 K, 24/24 verify脚本, 0密钥泄露)",
+      "logicComputeTest": "PASS (offline-sql-verifier 64/64, test-widgets-compute 26/26, test-platform-contracts 10/10)",
+      "browserOperationE2E": "PASS (Chrome 三档分辨率 3/3, 24/24 课全交互, Codex 5/5 回归, 0 console/pageerror, 14 截图)",
+      "aiStudentSimAudit": "PASS (9画像×24课, 14/14 闭环 — AI模拟, 非真人试讲)",
+      "manualVisualReview": "未做（已留存 14 张自动截图待人工抽检）",
+      "realSqlServerVerification": "未实测（待真实环境验证）",
+      "realComputerLabAndHumanTrial": "未实测（待真实环境验证）",
+      "bailianPaidNewVoiceSynthesis": "未调用（仅盘点复用 23 句已有 WAV，其余 68 句待教师授权配额后合成）"
+    },
+    "realSqlServerVerified": false,
+    "realComputerLabVerified": false,
+    "realHumanTrialVerified": false
+  },
+  "swarms": {
+    "swarm-A-coord-ops": {
+      "name": "蜂群A · 总指挥协调与账本中心",
+      "members": ["coord-ops"],
+      "status": "已复验",
+      "notes": "终版九件套、21项交付清单、24×17真实状态验收矩阵与总交接 HANDOFF.md 同步收口完成。"
+    },
+    "swarm-B-courses-24": {
+      "name": "蜂群B · 24课独立课程深度研发（6小组）",
+      "members": ["course-e01-04", "course-e05-08", "course-e09-12", "course-e13-16", "course-e17-20", "course-e21-24"],
+      "status": "已复验",
+      "notes": "#37/#40/#46/#55/#73 全学期 24/24 课课程主体与单课 verify-e##.mjs 均经 qa-auditor 独立源码复审+实跑 PASS。"
+    },
+    "swarm-C-db-safety": {
+      "name": "蜂群C · 数据库工程与实验安全组",
+      "members": ["db-safety"],
+      "status": "已复验",
+      "notes": "#46/#73 独立复审 PASS：AG10-P0-001/P0-002/P1-007 闭环，50份SQL 0永久DROP，offline-sql-verifier 64/64 PASS，verify_math 7/7 PASS（真实SQL Server标未实测）。"
+    },
+    "swarm-D-widgets-engine": {
+      "name": "蜂群D · 课堂互动与计算引擎组",
+      "members": ["widgets-engine"],
+      "status": "已复验",
+      "notes": "#55/#66/#73 独立复审+E2E PASS：AG10-P1-003/004/005 与 QA-E2E-002 闭环，test-widgets-compute 26/26 PASS。"
+    },
+    "swarm-E-H-story-audio": {
+      "name": "蜂群E+H · 全学期剧情人物导演与语音表演组",
+      "members": ["story-audio"],
+      "status": "已复验",
+      "notes": "#55/#73 独立复审 PASS：11/11文件、23句复用WAV实盘一致、68句诚实标待生成、0密钥泄露。"
+    },
+    "swarm-F-art-director": {
+      "name": "蜂群F · 顶级美术与动画资产研发组",
+      "members": ["art-director"],
+      "status": "已复验",
+      "notes": "#57/#73 独立复审 PASS：QA-ART-001 闭环，14/14原画实图验收PASS、24课动画包与ASSET_REGISTRY 49/49实盘存在。"
+    },
+    "swarm-G-openings-24": {
+      "name": "蜂群G · 24课电影感两页动态开场研发组",
+      "members": ["openings-24"],
+      "status": "已复验",
+      "notes": "#66/#72/#73 复审+E2E PASS：QA-E2E-001 闭环，8套镜头语法、E24零陆工、24/24课无pageerror。"
+    },
+    "swarm-I-pedagogy-90m": {
+      "name": "蜂群I · 教学专家与90分钟课堂设计组",
+      "members": ["pedagogy-90m"],
+      "status": "已复验",
+      "notes": "#60/#73 独立复审 PASS：24/24独立teacher-guide.md零套壳零泄露，PACING_90MIN_24.json与E24四表对齐。"
+    },
+    "swarm-K-J-platform-preview": {
+      "name": "蜂群K+J · 全学期候选运行平台（4310）与统一架构组",
+      "members": ["platform-preview"],
+      "status": "已复验",
+      "notes": "#68/#72/#73 终验 PASS：SIM-013/014 与 QA-E2E-003 闭环，契约测试10/10、启动预览.cmd纯ASCII+CRLF、三档分辨率零溢出。"
+    },
+    "swarm-packages": {
+      "name": "蜂群 · 学生材料闭合与师生隔离工程组",
+      "members": ["student-packages"],
+      "status": "已复验",
+      "notes": "#55/#73 终包独立复验 PASS：AG10-P1-006 闭环，24/24隔离解压320检0断链0泄露，SHA-256与终版SQL逐字节一致。"
+    },
+    "swarm-L1-qa-e2e": {
+      "name": "蜂群L-1 · 自动化测试与真实浏览器 E2E 组",
+      "members": ["qa-e2e"],
+      "status": "已复验",
+      "notes": "#72/#73 AG10-P1-009 闭环：run-all-checks.mjs exit 0，资源58/58、三档分辨率3/3、24课交互24/24、Codex 5/5回归、0控制台报错、14张截图。"
+    },
+    "swarm-L2-qa-auditor": {
+      "name": "蜂群L-2 · 独立质量复审总官",
+      "members": ["qa-auditor"],
+      "status": "已复验",
+      "notes": "#73 终审签收完成：INDEPENDENT_AUDIT_REPORT.md、DEFECT_LOG.md、reviews/E01-E24-review.md 全部落盘。"
+    },
+    "swarm-student-sim": {
+      "name": "独立模拟学生体验验收蜂群",
+      "members": ["student-sim"],
+      "status": "已复验",
+      "notes": "#68 终验闭环：9画像×24课 14/14 缺陷闭环，醒目标注AI模拟未进行真人试讲。"
+    }
+  },
+  "codexReworkItems": {
+    "AG10-P0-001": { "severity": "P0", "scope": "E17/lab/01-初始化数据.sql", "owner": "db-safety", "status": "已复验" },
+    "AG10-P0-002": { "severity": "P0", "scope": "E18/lab/01-七表样本与运营视图.sql", "owner": "db-safety", "status": "已复验" },
+    "AG10-P1-003": { "severity": "P1", "scope": "E17 平均值计算(分母为0)", "owner": "widgets-engine", "status": "已复验" },
+    "AG10-P1-004": { "severity": "P1", "scope": "E10 预设反馈冒充实算", "owner": "widgets-engine", "status": "已复验" },
+    "AG10-P1-005": { "severity": "P1", "scope": "E14 出现 E13 错配来源提示", "owner": "widgets-engine", "status": "已复验" },
+    "AG10-P1-006": { "severity": "P1", "scope": "E02/E03/E06/E11/E13 学生包9处缺失依赖", "owner": "student-packages", "status": "已复验" },
+    "AG10-P1-007": { "severity": "P1", "scope": "E23 实验起点统一(4笔订单/5箱库存)", "owner": "db-safety", "status": "已复验" },
+    "AG10-P1-008": { "severity": "P1", "scope": "E24 四表10项操作步骤与陆工仅电话", "owner": "course-e21-24", "status": "已复验" },
+    "AG10-P1-009": { "severity": "P1", "scope": "Playwright 三档分辨率 24 课 E2E 与分层报告", "owner": "qa-e2e", "status": "已复验" }
+  },
+  "courses": {
+    "E01": { "title": "入职与工具准备", "format": "理论", "room": "教室", "tickets": ["T01"], "kCount": 2, "owner": "course-e01-04", "reworkIds": [], "status": "已复验" },
+    "E02": { "title": "数据管理与数据库系统", "format": "理论", "room": "教室", "tickets": ["T01"], "kCount": 7, "owner": "course-e01-04", "reworkIds": ["AG10-P1-006"], "status": "已复验" },
+    "E03": { "title": "数据模型、实体与联系", "format": "理论", "room": "教室", "tickets": ["T01"], "kCount": 15, "owner": "course-e01-04", "reworkIds": ["AG10-P1-006"], "status": "已复验" },
+    "E04": { "title": "实验一 · E-R 图转关系模型", "format": "实验", "room": "机房", "tickets": ["T01"], "kCount": 1, "owner": "course-e01-04", "reworkIds": [], "status": "已复验" },
+    "E05": { "title": "逻辑设计与物理设计", "format": "理论", "room": "教室", "tickets": ["T01"], "kCount": 1, "owner": "course-e05-08", "reworkIds": [], "status": "已复验" },
+    "E06": { "title": "关系代数基本与组合运算", "format": "理论", "room": "教室", "tickets": ["T02"], "kCount": 10, "owner": "course-e05-08", "reworkIds": ["AG10-P1-006"], "status": "已复验" },
+    "E07": { "title": "关系演算、安全性与等价性", "format": "理论", "room": "教室", "tickets": ["T02"], "kCount": 4, "owner": "course-e05-08", "reworkIds": [], "status": "已复验" },
+    "E08": { "title": "SQL Server 概述", "format": "理论", "room": "机房", "tickets": ["T04"], "kCount": 8, "owner": "course-e05-08", "reworkIds": [], "status": "已复验" },
+    "E09": { "title": "建库、建表、完整性与数据操作", "format": "理论", "room": "机房", "tickets": ["T04", "T05"], "kCount": 19, "owner": "course-e09-12", "reworkIds": [], "status": "已复验" },
+    "E10": { "title": "实验二 · 创建和管理数据库与表", "format": "实验", "room": "机房", "tickets": ["T04"], "kCount": 1, "owner": "course-e09-12", "reworkIds": ["AG10-P1-004"], "status": "已复验" },
+    "E11": { "title": "设计异常与函数依赖", "format": "理论", "room": "教室", "tickets": ["T03"], "kCount": 12, "owner": "course-e09-12", "reworkIds": ["AG10-P1-006"], "status": "已复验" },
+    "E12": { "title": "实验三 · 表的数据操作", "format": "实验", "room": "机房", "tickets": ["T05"], "kCount": 4, "owner": "course-e09-12", "reworkIds": [], "status": "已复验" },
+    "E13": { "title": "范式与候选码", "format": "理论", "room": "教室", "tickets": ["T03"], "kCount": 5, "owner": "course-e13-16", "reworkIds": ["AG10-P1-006"], "status": "已复验" },
+    "E14": { "title": "模式分解", "format": "理论", "room": "机房", "tickets": ["T03"], "kCount": 3, "owner": "course-e13-16", "reworkIds": ["AG10-P1-005"], "status": "已复验" },
+    "E15": { "title": "简单查询、连接、子查询与统计", "format": "理论", "room": "机房", "tickets": ["T05", "T06"], "kCount": 19, "owner": "course-e13-16", "reworkIds": [], "status": "已复验" },
+    "E16": { "title": "实验四 · 简单查询", "format": "实验", "room": "机房", "tickets": ["T05"], "kCount": 1, "owner": "course-e13-16", "reworkIds": [], "status": "已复验" },
+    "E17": { "title": "实验五 · 高级查询", "format": "实验", "room": "机房", "tickets": ["T06"], "kCount": 1, "owner": "course-e17-20", "reworkIds": ["AG10-P0-001", "AG10-P1-003"], "status": "已复验" },
+    "E18": { "title": "视图与索引", "format": "理论", "room": "机房", "tickets": ["T07"], "kCount": 7, "owner": "course-e17-20", "reworkIds": ["AG10-P0-002"], "status": "已复验" },
+    "E19": { "title": "游标", "format": "理论", "room": "机房", "tickets": ["T07"], "kCount": 2, "owner": "course-e17-20", "reworkIds": [], "status": "已复验" },
+    "E20": { "title": "T-SQL 基础、数据类型与表达式", "format": "理论", "room": "机房", "tickets": ["T08"], "kCount": 10, "owner": "course-e17-20", "reworkIds": [], "status": "已复验" },
+    "E21": { "title": "批处理、控制流与函数", "format": "理论", "room": "机房", "tickets": ["T08"], "kCount": 11, "owner": "course-e21-24", "reworkIds": [], "status": "已复验" },
+    "E22": { "title": "存储过程与触发器", "format": "理论", "room": "机房", "tickets": ["T08"], "kCount": 9, "owner": "course-e21-24", "reworkIds": [], "status": "已复验" },
+    "E23": { "title": "事务与并发控制", "format": "理论", "room": "机房", "tickets": ["T09"], "kCount": 5, "owner": "course-e21-24", "reworkIds": ["AG10-P1-007"], "status": "已复验" },
+    "E24": { "title": "数据库维护与安全管理", "format": "理论", "room": "机房", "tickets": ["T10"], "kCount": 21, "owner": "course-e21-24", "reworkIds": ["AG10-P1-008"], "status": "已复验" }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "episodeId": "E11",
+  "storyTitle": "为什么一个电话要改八遍",
+  "storylines": ["career", "growth"],
+  "pacingArchetype": "故障溯源与依赖建模型（普通剧情·宽表圈注+函数依赖剖析）",
+  "opening": {
+    "page1": {
+      "title": "为什么一个电话要改八遍",
+      "episodeBadge": "E11 · 工单 T03 · 设计异常与函数依赖",
+      "sceneSummary": "桥头合作社来电更换办公电话。老周端着咖啡说“改个号码两分钟够了吧？”，可唐悦打开历史订单宽表 RawOrderSheet，一口气圈出了 8 处桥头社记录——里面居然躺着 3 个彼此打架的电话号码！",
+      "hookQuestion": "同一家合作社在旧表里出现三个不同号码，真是填表同事不够仔细吗？如果删掉某社最后一条记录，还会连带丢什么？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": ["zhou", "tang", "chen"],
+      "animationBeats": [
+        "老周接起桥头社来电，朝工位区比了个两分钟手势：“换个座机号，随手改一下就行！”",
+        "镜头推入主角电脑屏幕，展开 10 行历史宽表 RawOrderSheet，COOP_A 占满前 8 行",
+        "三色高亮依次圈出 0745-0000001（3行）、0745-0000002（3行）、0745-0000003（2行），画面定格在冲突警报"
+      ]
+    },
+    "page2": {
+      "title": "工单 T03 · 宽表异常诊断与函数依赖建模",
+      "coreBusinessProblem": "对比 10 行历史宽表 RawOrderSheet 与 E10 试运行三表，查清“改一个电话要改八遍”背后的更新、插入、删除三类设计异常，用函数依赖、属性闭包、最小覆盖与候选码找出必须拆分的数学依据。",
+      "objectiveBullets": [
+        "复现更新异常（COOP_A 8 行 3 冲突电话）、插入异常（新社 COOP_D 录不进）与删除异常（删 O1110 丢 COOP_C）",
+        "严格区分模式语义与快照巧合，画出完全、部分、传递函数依赖图",
+        "运用 Armstrong 公理计算属性闭包，三步化简 11 条最小依赖集 Fm 并用 L/R/LR/N 求解候选码"
+      ],
+      "keyKPoints": ["K040", "K041", "K042", "K043", "K044", "K045", "K046", "K047", "K048", "K049", "K050", "K051"],
+      "previewArtifacts": [
+        "10 行原始宽表 RawOrderSheet（raw_order_sheet.csv）",
+        "E10 试运行三表结构对照卡",
+        "规范化与函数依赖诊断工作台"
+      ],
+      "readyCta": "接手老周宽表，排查三类异常与函数依赖"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E11_01",
+      "title": "两分钟的改号请求与八处冲突圈注",
+      "sceneType": "comic_portrait",
+      "location": "星火数科研发一组 · 办公室工位区",
+      "sevenStepStage": "business_problem",
+      "summary": "老周转达桥头合作社换号需求，陈一航怀疑是仓库或录单同事粗心；唐悦把 10 行旧宽表摊开，展示 COOP_A 重复 8 次且残留 3 个不同座机号的混乱现状。",
+      "cast": ["zhou", "tang", "chen"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E11_01_1",
+          "visual": "老周立绘出现，手机备忘录显示桥头社新号码，顺口说改个电话两分钟足够。",
+          "action": "唐悦调出旧版混合宽表 RawOrderSheet，并排对比 E10 试运行库里的 Customer 表，指出为什么改顾客陈明远只需改 1 处，改桥头社却要动 8 行。",
+          "teacherStopHere": true,
+          "classQuestion": "先看宽表第 1 到第 8 行：桥头合作社目前一共留着哪三个互相打架的电话？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E11_02",
+      "title": "停下来预测：不止改电话，新增和删除会出什么事",
+      "sceneType": "split_comparison",
+      "location": "主角虚拟电脑 · 宽表异常诊断工作台（预测锁定）",
+      "sevenStepStage": "prediction",
+      "summary": "教师按 F8 暂停，引导学生预测“删掉山南社唯一记录 O1110 会发生什么”以及“新签 COOP_D 能否直接写入宽表”，提供提前识破三类异常的平滑承接分支。",
+      "cast": ["tang", "chen", "lu"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E11_02_1",
+          "visual": "界面锁定在 O1110（COOP_C 唯一记录）与新签约卡片 COOP_D（暂无订单）两个测试槽。",
+          "action": "全班举手表决：删除 O1110 会不会把 COOP_C 的电话一起抹掉？没有订单的 COOP_D 能不能填进宽表？",
+          "teacherStopHere": true,
+          "classQuestion": "删除最后一条商品订单记录 O1110，会不会连合作社电话也一起丢了？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E11_PROACTIVE_ANOMALIES",
+          "label": "学生提前识破更新、插入、删除三类连带异常",
+          "condition": "全班在预测阶段即指出把合作社绑在订单宽表里会同时导致改漏号、无单录不进新社、删末单丢联系方式，主张直接拆出独立合作社表。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆工不强迫全班先假装不知道去犯错，而是当场肯定思路，并引导全班担任“架构取证官”：在工作台用量化数据坐实三类异常证据，再用函数依赖、最小覆盖与候选码给出说服老周与团队的数学依据。",
+          "reconvergeTo": "ACT_E11_03"
+        },
+        {
+          "branchId": "BR_E11_STAFF_BLAME_TRY",
+          "label": "部分学生认为靠人工复核或设默认值就能解决",
+          "condition": "部分学生提出“改完 8 行提醒人工核对”或“给新社先填假订单号占位”。",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "工作台实演演示假订单号污染统计、删 O1110 瞬间清空 COOP_C 信息以及 8 行改漏留 3 号的后果，学生亲眼确认必须从数据结构与函数依赖层面治本。",
+          "reconvergeTo": "ACT_E11_03"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E11_03",
+      "title": "三类异常实演与两大函数依赖语义反例",
+      "sceneType": "virtual_pc",
+      "location": "主角虚拟电脑 · 宽表异常与依赖分析区",
+      "sevenStepStage": "operation",
+      "summary": "学生依次触发更新/插入/删除三类异常并记下量化结果，随后抽象出函数依赖 X→Y，现场用 E03 同名陈老师与宽表 P1 调价（59元→55元）击碎两个常见误判。",
+      "cast": ["tang", "chen", "lu"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E11_03_1",
+          "visual": "三枚异常按钮依次点亮：更新冲突（3 个号码）、插入被拒（主码为空）、删除丢失（O1110 移除后 COOP_C 归零）。",
+          "action": "学生在诊断单上记录三类异常实证，并把合作社电话的直接决定因素锁定为 CoopID → CoopPhone。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E11_03_2",
+          "visual": "高亮第 1 行（P1 单价 59）与第 7 行（P1 单价 55），系统弹出函数依赖冲突标红；另弹出 CustomerName 语义核查提示。",
+          "action": "全班辨析为什么 CustomerName ↛ CustomerID、ProductID ↛ UnitPrice，准确区分完全依赖、部分依赖与传递依赖。",
+          "teacherStopHere": true,
+          "classQuestion": "同样在宽表里，为什么 ProductName 只依赖 ProductID（部分依赖），而 UnitPrice 却必须同时依赖 OrderID 和 ProductID（完全依赖）？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E11_04",
+      "title": "公理、闭包、最小依赖集与候选码硬核求解",
+      "sceneType": "virtual_pc",
+      "location": "主角虚拟电脑 · 函数依赖算法推演面板",
+      "sevenStepStage": "root_cause",
+      "summary": "师生用 Armstrong 公理迭代算出三组属性闭包（7/4/13），三步法把含冗余依赖集化简为 11 条最小集 Fm，并用 L/R/LR/N 分类法确定唯一候选码与双候选码拓展。",
+      "cast": ["lu", "tang", "chen"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E11_04_1",
+          "visual": "属性闭包滚动条依次展开：{ProductID}+ = 7 属性，{OrderID}+ = 4 属性，{OrderID, ProductID}+ = 13 全属性。",
+          "action": "学生手算并对照沙盒确认单属性无法覆盖全表，必须联合 (OrderID, ProductID) 才能构成超码。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E11_04_2",
+          "visual": "最小覆盖三步动画：左部删去多余 OrderID（OrderID,ProductID → ProductName 化简为 ProductID → ProductName），右部再剔除 3 条传递冗余，最终保留 11 条绿色核心依赖。",
+          "action": "全班完成 L/R/LR/N 分类确认唯一候选码 (OrderID, ProductID)，并加练含唯一条码 Barcode 的双候选码对照。",
+          "teacherStopHere": true,
+          "classQuestion": "在最小依赖集 Fm 里删掉了 ProductID → CoopPhone 之后，合作社电话的约束丢了吗？为什么没丢？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E11_05",
+      "title": "诊断交付、工程责任复盘与老周催改价伏笔",
+      "sceneType": "comic_portrait",
+      "location": "星火数科研发一组 · 工位交接",
+      "sevenStepStage": "business_explanation",
+      "summary": "两位新人向老周递交宽表异常诊断回执与“唯一维护一次”的合作社信息清单；拆表方案刚提上日程，老周又急忙来催调一款商品的试卖价，引出 E12。",
+      "cast": ["zhou", "tang", "chen", "lu"],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E11_05_1",
+          "visual": "星火邮箱发回《宽表异常诊断回执》，红框圈出 CoopID → CoopName, CoopPhone 本应只维护一次。",
+          "action": "老周意识到改出三个号码不是仓库同事偷懒，同意把拆表列入改造清单；陆工提醒先把最小函数依赖集收进值班手册供后续范式评审。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E11_05_2",
+          "visual": "老周转身刚走两步又折回工位：“拆表咱们下回详聊，对了——测试商城有一款商品的试卖价，明天上机能不能先帮我调一下？”",
+          "action": "画面收束于“拆表未定稿，新改价任务先到”的职场节奏，自然衔接 E12 实验三与 E13 范式重构（绝不剧透 E12 全场一元事故）。",
+          "teacherStopHere": true,
+          "classQuestion": "拆表前如果真要在数据库里临时改一款商品的价格，你会先核对哪一步，才不会把别的商品也一起误伤？"
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "选陈一航视角时，由“我（陈一航）”一开始顺口怀疑是不是录单同事粗心，邻座唐悦立刻甩出 8 处圈红和 3 个打架号码反驳；两人合力把函数依赖图与 11 条最小集补进手册。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "选唐悦视角时，邻座陈一航嘀咕谁没认真改电话，由“我（唐悦）”在宽表里一气圈出 8 处桥头社记录并提出不能让一线同事背结构冗余的锅；两条路线人物性格与归属保持恒定。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

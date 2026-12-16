@@ -1,0 +1,85 @@
+{
+  "episodeId": "E19",
+  "criteria": [
+    {
+      "id": "ACC_E19_01",
+      "category": "db_result",
+      "description": "集合查询准确复算 O1901（毛额 157、退货 39、COOP_A 净额 118、COOP_B 净额 0、总净额 118）及两单三社汇总池（COOP_A=177、COOP_B=0、COOP_C=88、总净额 265），且不遗漏无退货合作社。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "在离线 SQLite 内存沙盒执行集合对账查询并逐社核对毛额/退货/净额闭合"
+    },
+    {
+      "id": "ACC_E19_02",
+      "category": "business_evidence",
+      "description": "完整跟踪游标五步生命周期（DECLARE LOCAL FAST_FORWARD / OPEN / 双 FETCH NEXT + WHILE @@FETCH_STATUS=0 / CLOSE / DEALLOCATE）并能定位修复死循环、16915 残留与 RBAR 滥用三大反例。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "核对学生游标步进跟踪表（0→0→0→-1）与反例诊断修复说明"
+    },
+    {
+      "id": "ACC_E19_03",
+      "category": "business_evidence",
+      "description": "在 4 个业务场景中正确做出“集合优先 vs 游标兜底”架构判断，并区分 FAST_FORWARD / STATIC / KEYSET / DYNAMIC 四类游标开销。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "检查工作纸架构选型理由与四类游标对比摘要"
+    },
+    {
+      "id": "ACC_E19_04",
+      "category": "handover_artifact",
+      "description": "向老周与工单 08 提交分社对账回信与待确认边界清单（单列满减优惠分摊、跨月冲回等待业务确认项），严格区分沙盒实算与尚待机房 SQL Server 验证口径。",
+      "verificationLabel": "尚待机房验证",
+      "mustPass": true,
+      "checkMethod": "审查交接模板中的数字闭合、待确认边界与五类验证口径标注"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E19_01",
+      "name": "学生任务书与对账工作纸",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E19-学生任务书与对账工作纸.md"
+    },
+    {
+      "id": "DEL_E19_02",
+      "name": "工单08试算样本与交接回信模板",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E19-工单08试算样本与交接回信模板.md"
+    },
+    {
+      "id": "DEL_E19_03",
+      "name": "教师专用走课单与反例讲评参考",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./handbook.md",
+      "./student/E19-学生任务书与对账工作纸.md",
+      "./student/E19-工单08试算样本与交接回信模板.md",
+      "./lab/01-跨社退货样例与集合对账.sql"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-runbook.md",
+      "./lab/03-游标三大反例与集合改写对照.sql"
+    ],
+    "forbiddenInStudent": [
+      "教师走课单",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "标准答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

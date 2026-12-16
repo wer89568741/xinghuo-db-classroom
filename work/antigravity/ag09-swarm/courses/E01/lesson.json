@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E01",
+  "lessonNo": 1,
+  "week": 1,
+  "title": "入职与工具准备",
+  "storyTitle": "差一分钟",
+  "subtitle": "报到日纸单对账缺口、课程考核路线与 SSMS 首次连接辨认",
+  "tickets": [
+    "T01"
+  ],
+  "stageId": "stage1",
+  "act": 1,
+  "room": "教室",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K001",
+    "K002"
+  ],
+  "prerequisites": {
+    "episodes": [],
+    "knowledge": [],
+    "skipEntryNotice": "本课为全学期第 1 次课（起点课）。若教师跳过序章动画直接讲核心任务，系统仍保留双主角选角入口，并以一句入职交接摘要直接展开桥头合作社接单纸条与仓库发货登记。"
+  },
+  "roles": [
+    "chen",
+    "tang",
+    "xu",
+    "lu",
+    "su",
+    "zhou"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "序章入职与首单破冰型",
+  "storyTier": "重点剧情",
+  "environment": {
+    "primaryEngine": "classroom_workshop",
+    "databaseName": "教学演示样本（首次连接辨认 master 与个人练习库，机房阶段再建实库）",
+    "schemaStage": "stage1",
+    "verificationLabels": [
+      "静态语法核对",
+      "教学模拟",
+      "尚待机房验证"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "新入职的两位实习生陈一航与唐悦在 08:59 踩点完成研发一组报到。主管许岚交出桥头合作社 5 箱接单纸条与仓库 3 箱发货登记，要求下班前带着三个必须向业务方核实的问题回来汇报，并完成首次连接环境认知。",
+    "injectedArtifacts": [
+      "桥头合作社 9 月 8 日手写接单纸条（黔阳冰糖橙 5 箱，收货人陈老师，无共同订单号）",
+      "仓库 9 月 8 日发货登记本摘录（黔阳冰糖橙 3 箱，收货人陈老师，备注本车已发完）",
+      "桥头合作社.xlsx 两步覆盖教学模拟台账样本",
+      "SSMS 首次连接查询输出正反例脱敏样本包"
+    ],
+    "defaultPriorState": {
+      "heroSelected": null,
+      "coopSlipBoxes": 5,
+      "warehouseSlipBoxes": 3,
+      "apparentGapBoxes": 2,
+      "prologueSkipped": false,
+      "classEnvVerifiedCount": 0
+    }
+  }
+}

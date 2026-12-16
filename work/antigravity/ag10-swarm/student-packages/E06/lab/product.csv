@@ -1,0 +1,7 @@
+ProductID,ProductName,CoopID,Category,UnitPrice,SaleStatus
+P1,黔阳冰糖橙,COOP_A,柑橘,48,在售
+P2,麻阳冰糖橙礼盒,COOP_B,柑橘,68,在售
+P3,湘西高山猕猴桃,COOP_B,鲜果,56,在售
+P4,山南生态蜜柚,COOP_C,柑橘,42,在售
+P5,黔阳早熟脐橙,COOP_A,柑橘,45,已下架
+P6,黔阳高山黄桃,COOP_A,鲜果,58,在售

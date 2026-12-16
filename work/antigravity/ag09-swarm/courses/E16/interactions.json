@@ -1,0 +1,173 @@
+{
+  "episodeId": "E16",
+  "primaryWidget": {
+    "widgetId": "WGT_E16_SIMPLE_QUERY_FLOW",
+    "widgetType": "seven_step_card_flow",
+    "title": "E16 实验四 · 单表查询七步闭环（筛选 / NULL 反例 / WHERE vs HAVING / 单表边界）",
+    "description": "面向机房与教室离线预览的七步教学闭环卡片流：围绕 2026-10 助农月报发送前自查，逐步完成 10 月已支付明细筛选、跨月与异常单排查、NULL/LIKE/COUNT 三反例实测、WHERE 与 HAVING 对照及单表统计边界自证。",
+    "verificationLabel": "沙盒实算",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "cards": [
+        {
+          "step": "business_problem",
+          "title": "第 1 步 · 业务问题：逐笔对得上的单表月报，现在能发吗？",
+          "prompt": "唐悦从 Orders 表筛出 2026-10 已支付订单 4 笔（O1601=60、O1602=40、O1603=120、O1604=80），合计 300.00 元，COOP_A=100、COOP_B=200、已成交社均 150 元。陈一航把三家签约社名单（COOP_A/B/C）拖到旁边，问你敢直接发给县里吗？",
+          "optionsOrAction": [
+            "A. 直接发送：4 笔已支付金额分毫不差，可以交差",
+            "B. 暂缓发送：先核对日期边界、非已支付异常单、空值字段及三社签约名单缺口（推荐主动识破）"
+          ],
+          "revealEvidence": "Orders 表共 8 笔记录：除 4 笔 10 月已支付单外，还有 1 笔 9 月跨月单 O1608(90 元) 和 3 笔 10 月非已支付单（O1605 已取消 60 元归 COOP_C、O1606 待支付 150 元、O1607 已退款 50 元）；且单表已支付分组仅有 2 社。",
+          "counterexample": "只看“已支付总额 300 元无误”就仓促发送，把“已成交 2 社月报”当成“全部 3 家签约社月报”误报给县助农办。",
+          "businessTakeaway": "报表准确包含两层含义：明细算得准，且统计对象范围说得清。"
+        },
+        {
+          "step": "prediction",
+          "title": "第 2 步 · 学生预测：改写条件位置与判空写法，先猜结果再运行",
+          "prompt": "执行 SQL 前先预测三道题：① WHERE Origin = NULL 返回几行？② Product 表 COUNT(*) 与 COUNT(Origin) 各是多少？③ WHERE OrderAmount >= 100 与 HAVING SUM(OrderAmount) >= 100 各自留下哪几家合作社？",
+          "optionsOrAction": [
+            "预测 1：Origin = NULL 返回 0 行（不是 2 行）",
+            "预测 2：COUNT(*) = 6，COUNT(Origin) = 4（差值 2 为 NULL 行）",
+            "预测 3：WHERE >= 100 只留 COOP_B(120)，HAVING SUM >= 100 留 COOP_A(100) 与 COOP_B(200)"
+          ],
+          "revealEvidence": "三条预测全部直指单表查询最易踩坑的机制：SQL 三值逻辑、聚集函数自动忽略 NULL、以及 WHERE（行级）与 HAVING（组级）的执行先后。",
+          "counterexample": "凭直觉认为“空值等于空值”或认为“WHERE >= 100 和 HAVING SUM >= 100 都是筛满百元，结果差不多”。",
+          "businessTakeaway": "写任何统计查询前先用小样本心算预期行数，是最稳妥的自检习惯。"
+        },
+        {
+          "step": "operation",
+          "title": "第 3 步 · 操作验证：精准筛选、去重、区间与排序（SELECT/DISTINCT/WHERE/BETWEEN/IN/TOP）",
+          "prompt": "在 XiangNong_Stage5_E16Lab 中依次运行 4 组基础单表查询，核对每一组的精确返回行数与首尾记录。",
+          "optionsOrAction": [
+            "查询 1（10 月已支付明细）：WHERE Status = N'已支付' AND OrderDate >= '2026-10-01' AND OrderDate < '2026-11-01' → 4 笔，合计 300.00 元（成功排除 9 月 O1608）",
+            "查询 2（10 月异常订单）：Status IN (N'待支付', N'已取消', N'已退款') → 3 笔（O1606=150、O1605=60、O1607=50）",
+            "查询 3（价格区间与去重）：Price BETWEEN 40 AND 60 → 4 款（含端点 P3=40、P4=60）；SELECT DISTINCT CoopID FROM Product → 3 社",
+            "查询 4（高价榜）：ORDER BY Price DESC, ProductID ASC 取 TOP 3（SQLite 对应 LIMIT 3）→ P2(80)、P4(60)、P1(50)"
+          ],
+          "revealEvidence": "离线 SQLite 沙盒实算 4 组查询全部与预期 100% 闭合；同时显式标注 T-SQL 的 TOP 3 与 SQLite 的 LIMIT 3 语法差异，绝不混用。",
+          "counterexample": "漏写 10 月上限或下限日期导致 9 月 O1608(90 元) 混入，10 月已支付总额被错算为 390.00 元（COOP_A 虚增至 190 元）。",
+          "businessTakeaway": "月报日期优先用左闭右开区间 [月初, 下月初)，排序遇并列值时附加主键作稳定次序键。"
+        },
+        {
+          "step": "counterexample",
+          "title": "第 4 步 · 对照反例：苏瑾三道单表暗礁（= NULL / LIKE / COUNT）",
+          "prompt": "成对运行错误写法与修正写法，用查询结果对比揭穿三类隐蔽失真。",
+          "optionsOrAction": [
+            "反例 A（空值判等）：WHERE Origin = NULL → 0 行 vs WHERE Origin IS NULL → 2 行（P5、P6）",
+            "反例 B（通配符精度）：LIKE N'%橙%' → 4 款（含 P6 湘南红心橙干） vs LIKE N'%冰糖橙%' → 2 款（P1、P2）",
+            "反例 C（聚集计数忽略 NULL）：Product 表 COUNT(*)=6 vs COUNT(Origin)=4；Orders 表 COUNT(*)=8 vs COUNT(DispatchNote)=6"
+          ],
+          "revealEvidence": "反例 A 证明 NULL 参与 = 比较返回 UNKNOWN 被 WHERE 丢弃；反例 B 证明宽泛通配符会把橙干混入鲜橙专题；反例 C 证明 COUNT(可空列) 会静默少算未补填记录。",
+          "counterexample": "把 COUNT(Origin)=4 当作在售商品总数上报运营，直接漏报 2 款待补产地的新品。",
+          "businessTakeaway": "判空一律用 IS NULL / IS NOT NULL；统计总行数一律用 COUNT(*)，仅统计非空填写量时才用 COUNT(列名)。"
+        },
+        {
+          "step": "observation",
+          "title": "第 5 步 · 观察结果：WHERE vs HAVING 三组对照与明细反查",
+          "prompt": "针对 10 月已支付 4 笔明细（COOP_A: 60+40=100；COOP_B: 120+80=200），分别运行三组分组筛选 SQL 并逐行对照明细。",
+          "optionsOrAction": [
+            "对照 1（仅分组无金额门槛）：GROUP BY CoopID → COOP_A(2笔, 100.00)、COOP_B(2笔, 200.00)",
+            "对照 2（WHERE OrderAmount >= 100）：分组前删掉 60/40/80 三行 → 仅剩 COOP_B(1笔, 120.00)",
+            "对照 3（HAVING SUM(OrderAmount) >= 100）：分组后按合计筛 → COOP_A(2笔, 100.00)、COOP_B(2笔, 200.00)；若改 > 100 则仅剩 COOP_B(2笔, 200.00)"
+          ],
+          "revealEvidence": "对照 2 与对照 3 直接证明：WHERE 过滤“单笔订单行”，HAVING 过滤“分组后的聚集结果”，二者语义完全不可互换。",
+          "counterexample": "把业务需求“整月成交合计满 100 元的合作社”错写成 WHERE OrderAmount >= 100，导致两笔合计刚好 100 元的 COOP_A 消失、COOP_B 金额错报为 120 元。",
+          "businessTakeaway": "每出一张分组汇总表，都要能从汇总数字反查回对应的原始明细行自证。"
+        },
+        {
+          "step": "root_cause",
+          "title": "第 6 步 · 原因分析：单表查询逻辑执行顺序与单表边界",
+          "prompt": "按 SQL 逻辑执行顺序 1.FROM → 2.WHERE → 3.GROUP BY → 4.HAVING → 5.SELECT → 6.DISTINCT → 7.ORDER BY → 8.TOP 解释全部现象，并回答单查 Orders 表为何永远列不出 COOP_C。",
+          "optionsOrAction": [
+            "机制 1：WHERE 在第 2 步执行，此时尚未分组也没有 SUM 聚集值与 SELECT 别名",
+            "机制 2：HAVING 在第 4 步执行，专门对第 3 步分好的组进行聚集条件筛选",
+            "机制 3：单查 Orders 表且限定 Status='已支付' 后，COOP_C 的唯一取消单 O1605 在第 2 步即被滤除，表里不存在任何 COOP_C 的已支付行，也不含 Cooperative 签约全集"
+          ],
+          "revealEvidence": "对比 Product 表（3 社均在售）与 10 月已支付 Orders 表（仅 2 社），清晰揭示“单表查询无法凭空补出表内无满足条件记录的另一实体全集”。",
+          "counterexample": "试图仅靠改写 Orders 单表的 WHERE 或 HAVING 凑出 COOP_C=0 元。",
+          "businessTakeaway": "理解单表查询的能力上限，才能在下一课 E17 真正明白为什么需要以签约合作社表为主表做 LEFT JOIN。"
+        },
+        {
+          "step": "business_explanation",
+          "title": "第 7 步 · 业务解释：迁移实战与月报发送前口径声明",
+          "prompt": "完成 Product 表按合作社分组迁移练习（筛选在售款数 >= 2 且均价 <= 65 元的合作社），并撰写给许岚和老周的月报自查回信。",
+          "optionsOrAction": [
+            "迁移验证：Product 表按 CoopID 分组 → COOP_A（3 款，均价 45.00，1 款售罄）、COOP_B（2 款，均价 60.00，0 款售罄）、COOP_C（1 款，均价 60.00）",
+            "HAVING 命中：HAVING COUNT(*) >= 2 AND AVG(Price) <= 65 → 精准返回 COOP_A 与 COOP_B",
+            "口径回信：明示 300 元/2 社/均 150 元仅代表“当月已成交合作社”，单列 COOP_C（仅 1 笔取消单）待 E17 多表联查出全口径月报"
+          ],
+          "revealEvidence": "迁移练习与邮箱回信同时检验了单表技能迁移能力与职业数据诚信意识。",
+          "counterexample": "交出一张不注明统计范围的“完美月报”，让决策方误以为所有签约合作社平均都卖出了 150 元。",
+          "businessTakeaway": "先核明细、再验边界、如实标注口径，是数据库工程师按下“发送”前的三道铁律。"
+        }
+      ],
+      "datasetSummary": {
+        "databaseName": "XiangNong_Stage5_E16Lab",
+        "productsCount": 6,
+        "ordersCount": 8,
+        "octoberPaidCount": 4,
+        "octoberPaidTotal": 300,
+        "octoberAbnormalCount": 3,
+        "septemberCrossMonthCount": 1
+      }
+    },
+    "steps": [
+      { "stepId": "S1", "title": "核对 10 月已支付与异常订单", "prompt": "用半开日期区间与 IN 分别筛出 4 笔已支付（300 元）与 3 笔异常单", "expectedOutcome": "排除 9 月 O1608(90 元)，准确区分 4 笔已支付与 3 笔非已支付" },
+      { "stepId": "S2", "title": "实测三类单表反例", "prompt": "对比 Origin = NULL vs IS NULL、LIKE 精度与 COUNT(*) vs COUNT(col)", "expectedOutcome": "0 行 vs 2 行；4 款 vs 2 款；COUNT(*)=6 vs COUNT(Origin)=4" },
+      { "stepId": "S3", "title": "对比 WHERE 与 HAVING", "prompt": "分别用 WHERE OrderAmount >= 100 与 HAVING SUM(OrderAmount) >= 100 分组汇总", "expectedOutcome": "WHERE 仅留 COOP_B(120)，HAVING 保留 COOP_A(100) 与 COOP_B(200)" },
+      { "stepId": "S4", "title": "界定单表边界与迁移", "prompt": "对照三社名单说明为何单查 Orders 漏掉 COOP_C，并完成 Product 表分组迁移", "expectedOutcome": "明确 COOP_C 仅含取消单须待 E17 联表，Product 迁移命中 COOP_A 与 COOP_B" }
+    ],
+    "validationRules": [
+      { "ruleId": "VR_E16_01", "description": "2026-10 已支付订单明细必须为 4 笔且总额严格等于 300.00 元（不含 9 月 O1608）", "checkType": "exact_aggregate", "expected": { "rows": 4, "total": 300 } },
+      { "ruleId": "VR_E16_02", "description": "Product 表 COUNT(*) 必须等于 6 且 COUNT(Origin) 必须等于 4，Origin IS NULL 命中 P5/P6", "checkType": "null_count_diff", "expected": { "countAll": 6, "countOrigin": 4, "nullIds": ["P5", "P6"] } },
+      { "ruleId": "VR_E16_03", "description": "WHERE OrderAmount >= 100 分组结果与 HAVING SUM(OrderAmount) >= 100 结果必须区分清晰", "checkType": "where_vs_having", "expected": { "whereRows": [["COOP_B", 1, 120]], "havingRows": [["COOP_A", 2, 100], ["COOP_B", 2, 200]] } }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E16_01",
+        "title": "WHERE Origin = NULL 返回空结果",
+        "wrongAssumption": "以为 NULL 可以像普通字符串一样用等号比较",
+        "observedFailure": "查询返回 0 行，误以为所有商品都已填写产地",
+        "rootCause": "SQL 三值逻辑中任何值与 NULL 做 = 比较均得到 UNKNOWN，不会被 WHERE 保留；必须改用 IS NULL"
+      },
+      {
+        "id": "CE_E16_02",
+        "title": "用 COUNT(Origin) 误报在售商品总数",
+        "wrongAssumption": "以为 COUNT(列名) 与 COUNT(*) 永远相等",
+        "observedFailure": "6 款商品只统计出 4 款，遗漏 P5 与 P6 两款新品",
+        "rootCause": "聚集函数 COUNT(col) 自动跳过列值为 NULL 的行，统计总行数必须用 COUNT(*)"
+      },
+      {
+        "id": "CE_E16_03",
+        "title": "把整月满百条件误写入 WHERE",
+        "wrongAssumption": "以为 WHERE OrderAmount >= 100 能筛出整月合计满 100 元的合作社",
+        "observedFailure": "COOP_A（60+40=100）被直接过滤消失，COOP_B（120+80=200）被错算成 120 元",
+        "rootCause": "WHERE 在 GROUP BY 分组之前过滤单行，过滤分组聚集结果必须写在 HAVING 中"
+      },
+      {
+        "id": "CE_E16_04",
+        "title": "漏写月份日期边界混入上月订单",
+        "wrongAssumption": "只写 Status = N'已支付' 就以为是 10 月已支付月报",
+        "observedFailure": "9 月 28 日的 O1608（90 元）混入 10 月汇总，导致 COOP_A 虚增至 190 元、总额错成 390 元",
+        "rootCause": "历史订单表存有多月记录，必须使用左闭右开日期条件限定统计区间 [2026-10-01, 2026-11-01)"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "本课全部操作均为只读 SELECT 查询，不修改任何基础表数据；若学生在机房不慎误改测试数据，重新执行 ./lab/01-初始化七表与E16单表样本.sql 即可一键还原 6 款商品与 8 笔订单标准起点。",
+      "verificationAfterRecovery": "执行 SELECT COUNT(*) FROM Product（应为 6）与 SELECT COUNT(*) FROM Orders（应为 8），确认 10 月已支付订单共 4 笔、合计 300.00 元。"
+    }
+  },
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

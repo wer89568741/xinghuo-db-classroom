@@ -1,0 +1,1125 @@
+/* ==========================================================================
+   AG13 P0 · SSMS 20 中文课堂视觉精修、统一环境标识、可拖分隔线、列宽拖拽、
+   结果区放大与 08 权限管理六步预测验证交互样式
+   仅新增样式，不破坏现有 studio.css / ssms.css 基础规则。
+   ========================================================================== */
+
+/* ---------- 1. SSMS 20 视觉精修与字号变量 ---------- */
+.studio.ssms-polished {
+  --ssms-code-scale: 1;
+  --ssms-accent: #0078d4;
+  --ssms-accent-soft: #e5f2ff;
+  --ssms-sash: #b8c4d4;
+  --ssms-sash-hover: #0078d4;
+  --ssms-grid-border: #d4d8de;
+  --ssms-tab-active-top: #d9a31e;
+  --ssms-env-live-bg: #e6f4ea;
+  --ssms-env-live-fg: #137333;
+  --ssms-env-live-bd: #9fd3ae;
+  --ssms-env-sim-bg: #fef7e0;
+  --ssms-env-sim-fg: #8a5300;
+  --ssms-env-sim-bd: #ebd082;
+  --ssms-env-pending-bg: #fce8e6;
+  --ssms-env-pending-fg: #a50e0e;
+  --ssms-env-pending-bd: #f2b8b5;
+}
+
+.studio.ssms-polished .ss-menu {
+  background: linear-gradient(180deg, #eaedf4 0%, #dfe5f0 100%);
+  border-bottom: 1px solid #c7d0df;
+  padding: .12em .45em;
+  gap: .15em;
+}
+
+.studio.ssms-polished .ss-menu button {
+  padding: .2em .52em;
+  border-radius: 2px;
+  color: #182330;
+}
+
+.studio.ssms-polished .ss-menu button:hover:not(:disabled) {
+  background: #c9def5;
+  box-shadow: inset 0 0 0 1px #8db9e6;
+  color: #102033;
+}
+
+.studio.ssms-polished .ss-tools {
+  background: linear-gradient(180deg, #f3f5f9 0%, #e9edf4 100%);
+  border-bottom: 1px solid #c3ccd9;
+  padding: .22em .45em;
+  gap: .22em;
+}
+
+.studio.ssms-polished .ss-tools button {
+  border-radius: 2px;
+  border: 1px solid transparent;
+  padding: .22em .46em;
+  color: #1a2533;
+}
+
+.studio.ssms-polished .ss-tools button:hover:not(:disabled) {
+  background: #d7e9fc;
+  border-color: #8ab8e6;
+  color: #102033;
+}
+
+.studio.ssms-polished .ss-tools .run {
+  font-weight: 600;
+  padding-inline: .55em;
+}
+
+.studio.ssms-polished .ss-tools .run:hover:not(:disabled) {
+  background: #dff3e4;
+  border-color: #6bb57e;
+  color: #0e4a1f;
+}
+
+.studio.ssms-polished .ss-tools select#queryDb {
+  border: 1px solid #96a4b8;
+  border-radius: 2px;
+  background: #fff;
+  padding: .18em .42em;
+  min-width: 9.5em;
+  width: clamp(10.5em, 18%, 17em);
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+
+.studio.ssms-polished .ss-tools select#queryDb:focus-visible {
+  outline: 1px solid var(--ssms-accent);
+  border-color: var(--ssms-accent);
+}
+
+/* ---------- 2. 统一环境标识徽章（消除重复冗余与“master离线”） ---------- */
+.studio.ssms-polished .ssms-env-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  padding: .14em .68em;
+  border-radius: 999px;
+  font-size: .84em;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  flex: none;
+  border: 1px solid transparent;
+  letter-spacing: .01em;
+}
+
+.studio.ssms-polished .ssms-env-badge::before {
+  content: "";
+  width: .54em;
+  height: .54em;
+  border-radius: 50%;
+  flex: none;
+}
+
+.studio.ssms-polished .ssms-env-badge[data-env="live"] {
+  background: var(--ssms-env-live-bg);
+  color: var(--ssms-env-live-fg);
+  border-color: var(--ssms-env-live-bd);
+}
+.studio.ssms-polished .ssms-env-badge[data-env="live"]::before {
+  background: #1e8e3e;
+}
+
+.studio.ssms-polished .ssms-env-badge[data-env="sim"] {
+  background: var(--ssms-env-sim-bg);
+  color: var(--ssms-env-sim-fg);
+  border-color: var(--ssms-env-sim-bd);
+}
+.studio.ssms-polished .ssms-env-badge[data-env="sim"]::before {
+  background: #d97706;
+}
+
+.studio.ssms-polished .ssms-env-badge[data-env="pending"] {
+  background: var(--ssms-env-pending-bg);
+  color: var(--ssms-env-pending-fg);
+  border-color: var(--ssms-env-pending-bd);
+}
+.studio.ssms-polished .ssms-env-badge[data-env="pending"]::before {
+  background: #d93025;
+}
+
+/* 状态条与底栏规范化 */
+.studio.ssms-polished .status-strip {
+  background: linear-gradient(180deg, #fff5be 0%, #ffeba0 100%);
+  border-top: 1px solid #d7c786;
+  color: #202935;
+  padding: .22em .62em;
+  gap: .55em;
+  font-size: .9em;
+}
+
+.studio.ssms-polished .status-strip.failed {
+  background: linear-gradient(180deg, #ffe5e0 0%, #fbd2ca 100%);
+  border-top-color: #dfa397;
+  color: #7d1e12;
+}
+
+.studio.ssms-polished .ssms-status-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  font-variant-numeric: tabular-nums;
+  color: #2c3b4c;
+  flex: none;
+}
+
+.studio.ssms-polished .ssms-status-meta .ssms-sep {
+  opacity: .38;
+}
+
+.studio.ssms-polished .ssms-status-db {
+  font-weight: 600;
+  color: #142a40;
+}
+
+.studio.ssms-polished .ss-foot {
+  background: #007acc;
+  color: #fff;
+  padding: .12em .62em;
+  font-size: .88em;
+  gap: .5em;
+}
+
+.studio.ssms-polished.offline .ss-foot {
+  background: #7c5619;
+}
+
+.studio.ssms-polished .ss-foot button {
+  color: #fff;
+  border-radius: 2px;
+  padding: .16em .5em;
+}
+
+.studio.ssms-polished .ss-foot button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+}
+
+/* ---------- 3. 对象资源管理器、活动标签与编辑器精修 ---------- */
+.studio.ssms-polished .studio-body {
+  grid-template-columns: var(--oe, 24%) 6px minmax(0, 1fr);
+  padding: 2px;
+  background: #c2ccd9;
+}
+
+.studio.ssms-polished .studio-body.no-tree {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.studio.ssms-polished .explorer {
+  border: 1px solid #96a4b5;
+  box-shadow: inset 0 0 0 1px #fff;
+}
+
+.studio.ssms-polished .oe-head {
+  background: linear-gradient(180deg, #354f74 0%, #293e5d 100%);
+  color: #fff;
+  padding: .24em .52em;
+  font-size: .94em;
+  font-weight: 500;
+}
+
+.studio.ssms-polished .oe-tools {
+  background: #edf1f7;
+  border-bottom: 1px solid #c9d3e0;
+  padding: .14em .3em;
+}
+
+.studio.ssms-polished .sql-tabs {
+  background: #2b3c56;
+  padding: .18em .18em 0;
+  gap: 2px;
+}
+
+.studio.ssms-polished .sql-tab {
+  background: #475f7f;
+  color: #e8eff8;
+  border-radius: 2px 2px 0 0;
+  border: 1px solid transparent;
+  border-bottom: 0;
+}
+
+.studio.ssms-polished .sql-tab:hover:not(.current) {
+  background: #587498;
+}
+
+.studio.ssms-polished .sql-tab.current {
+  background: linear-gradient(180deg, #fff5b8 0%, #ffea85 100%);
+  color: #162432;
+  font-weight: 600;
+  border-color: #c7a742;
+  box-shadow: inset 0 2px 0 var(--ssms-tab-active-top);
+}
+
+.studio.ssms-polished .query-stack {
+  grid-template-rows: minmax(0, 1fr) 6px var(--split, 52%);
+}
+
+.studio.ssms-polished .query-stack.show-code,
+.studio.ssms-polished .query-stack.show-results,
+.studio.ssms-polished.ssms-results-expanded .query-stack {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.studio.ssms-polished.ssms-results-expanded .code-area,
+.studio.ssms-polished.ssms-results-expanded .sash.rows {
+  display: none !important;
+}
+
+.studio.ssms-polished .code-area {
+  font-size: calc(1.05em * var(--ssms-code-scale, 1));
+  line-height: 1.56;
+}
+
+.studio.ssms-polished .gutter {
+  background: #f5f7fa;
+  color: #2b91af;
+  border-right: 1px solid #dfe5ec;
+  min-width: 3em;
+}
+
+/* ---------- 4. 可拖分隔线（垂直与水平） ---------- */
+.studio.ssms-polished .sash {
+  position: relative;
+  background: var(--ssms-sash);
+  transition: background-color .12s ease;
+  z-index: 4;
+}
+
+.studio.ssms-polished .sash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 999px;
+  background: rgba(36, 56, 82, .35);
+  transition: background-color .12s ease;
+}
+
+.studio.ssms-polished .sash.cols::after {
+  width: 2px;
+  height: 36px;
+}
+
+.studio.ssms-polished .sash.rows::after {
+  width: 44px;
+  height: 2px;
+}
+
+.studio.ssms-polished .sash:hover,
+.studio.ssms-polished .sash:focus-visible,
+.studio.ssms-polished .sash.dragging {
+  background: var(--ssms-sash-hover);
+  outline: none;
+}
+
+.studio.ssms-polished .sash:hover::after,
+.studio.ssms-polished .sash:focus-visible::after,
+.studio.ssms-polished .sash.dragging::after {
+  background: #fff;
+}
+
+body.ssms-resizing-cols,
+body.ssms-resizing-cols * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+body.ssms-resizing-rows,
+body.ssms-resizing-rows * {
+  cursor: row-resize !important;
+  user-select: none !important;
+}
+
+/* ---------- 5. 工具栏快捷控件（字号 A-/A+、重置布局、结果放大） ---------- */
+.ssms-quick-group {
+  display: inline-flex;
+  align-items: center;
+  gap: .16em;
+  margin-left: .2em;
+  padding-left: .35em;
+  border-left: 1px solid #b5c0d0;
+  flex: none;
+}
+
+.ssms-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .22em;
+  padding: .2em .44em !important;
+  font-size: .92em;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  color: #1b2c40;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.ssms-quick-btn:hover:not(:disabled) {
+  background: #d7e9fc !important;
+  border-color: #8ab8e6 !important;
+}
+
+.ssms-quick-btn.is-active {
+  background: #cde4fb !important;
+  border-color: #5b9bd5 !important;
+  color: #0b3c6c !important;
+  font-weight: 600;
+}
+
+.ssms-font-readout {
+  min-width: 2.9em;
+  text-align: center;
+  font-size: .86em;
+  font-variant-numeric: tabular-nums;
+  color: #364b63;
+  user-select: none;
+}
+
+.ssms-set-count {
+  margin-left: .45em;
+  padding: .08em .48em;
+  border-radius: 999px;
+  font-size: .82em;
+  background: #dce8f5;
+  color: #1c446e;
+  font-weight: 600;
+}
+
+/* ---------- 6. 结果表格：列宽拖拽、长路径滚动与浮层 Tooltip ---------- */
+.studio.ssms-polished .res-tabs {
+  background: #e8edf5;
+  border-bottom: 1px solid #bdc8d7;
+  padding-right: .35em;
+}
+
+.studio.ssms-polished .res-tabs button {
+  padding: .26em .62em;
+  font-size: .92em;
+}
+
+.studio.ssms-polished .res-tabs .on {
+  background: #fff;
+  font-weight: 600;
+  color: #0e3860;
+  box-shadow: inset 0 2px 0 var(--ssms-accent);
+}
+
+.studio.ssms-polished .res-body {
+  font-size: calc(.96em * var(--ssms-code-scale, 1));
+  background: #fff;
+  overscroll-behavior: contain;
+}
+
+.studio.ssms-polished .res-body.is-stepper {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-size: 1em;
+}
+
+.perm-stepper-host {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.studio.ssms-polished .result-set {
+  margin-bottom: .65em;
+  border-bottom: 2px solid #c8d2df;
+}
+
+.studio.ssms-polished .grid {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.studio.ssms-polished .grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f1f4f8;
+  color: #1f3247;
+  font-weight: 600;
+  border-right: 1px solid var(--ssms-grid-border);
+  border-bottom: 1px solid #b5c0ce;
+  padding: .24em .62em;
+  padding-right: 1.05em;
+  user-select: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.studio.ssms-polished .grid thead th:first-child {
+  padding-right: .48em;
+  width: 2.6em;
+  min-width: 2.6em;
+}
+
+.studio.ssms-polished .grid tbody th {
+  background: #f4f6f9;
+  color: #5c6f84;
+  text-align: right;
+  padding: .2em .48em;
+  border-right: 1px solid var(--ssms-grid-border);
+  border-bottom: 1px solid var(--ssms-grid-border);
+}
+
+.studio.ssms-polished .grid tbody tr:nth-child(even) td {
+  background: #fafcfe;
+}
+
+.studio.ssms-polished .grid tbody tr:hover td {
+  background: var(--ssms-accent-soft);
+}
+
+.studio.ssms-polished .grid td {
+  border-right: 1px solid var(--ssms-grid-border);
+  border-bottom: 1px solid var(--ssms-grid-border);
+  padding: .22em .62em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.studio.ssms-polished .grid td.ssms-path-cell {
+  font-family: var(--mono);
+  font-size: .94em;
+  color: #143658;
+}
+
+.studio.ssms-polished .grid td.ssms-long-cell {
+  cursor: help;
+}
+
+.studio.ssms-polished .grid td.ssms-price-alert {
+  background: #fdeceb !important;
+  color: #a61b12 !important;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px #e8a59f;
+}
+
+/* 7+ 标签溢出滚动导航按钮 */
+.studio.ssms-polished .ssms-tabs-wrap {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  background: #2b3c56;
+}
+
+.studio.ssms-polished .ssms-tabs-wrap > .sql-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ssms-tab-scroll-btn {
+  flex: none;
+  width: 1.65em;
+  display: inline-grid;
+  place-items: center;
+  background: #3a4f6d;
+  color: #e8eff8;
+  border-left: 1px solid #24334a;
+  font-size: .95em;
+  font-weight: 700;
+}
+
+.ssms-tab-scroll-btn:hover {
+  background: #4e698f;
+  color: #fff;
+}
+
+/* 还原文件页逻辑文件名防断行（修复 XiangNong_Lab_l/og 断行） */
+.win-restore .move-table td:first-child,
+.win-restore .move-table td:nth-child(2) {
+  white-space: nowrap !important;
+  word-break: keep-all;
+}
+
+.ssms-col-resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 3;
+}
+
+.ssms-col-resizer::after {
+  content: "";
+  position: absolute;
+  top: 22%;
+  bottom: 22%;
+  right: 2px;
+  width: 2px;
+  border-radius: 1px;
+  background: transparent;
+  transition: background-color .12s ease;
+}
+
+.ssms-col-resizer:hover::after,
+.ssms-col-resizer.dragging::after {
+  background: var(--ssms-accent);
+}
+
+/* 长路径/长单元格悬浮完整预览浮层 */
+.ssms-cell-tooltip {
+  position: fixed;
+  z-index: 120;
+  max-width: min(640px, 88vw);
+  padding: .48em .72em;
+  border-radius: 5px;
+  background: #162638f7;
+  color: #f4f8fc;
+  border: 1px solid #48688a;
+  box-shadow: 0 8px 24px rgba(10, 22, 36, .34);
+  font-size: .88em;
+  line-height: 1.48;
+  word-break: break-all;
+  white-space: pre-wrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity .12s ease, transform .12s ease;
+}
+
+.ssms-cell-tooltip.is-path {
+  font-family: var(--mono);
+  font-size: .85em;
+}
+
+.ssms-cell-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 紧凑分辨率（<= 1080px 宽，如 1024×768 或小窗口）自动防裁切 */
+.studio.ssms-polished.ssms-compact .ss-tools {
+  gap: .12em;
+  padding-inline: .28em;
+}
+
+.studio.ssms-polished.ssms-compact .ss-tools button,
+.studio.ssms-polished.ssms-compact .ssms-quick-btn {
+  padding: .18em .3em !important;
+  font-size: .88em;
+}
+
+.studio.ssms-polished.ssms-compact .ss-tools select#queryDb {
+  width: 9.2em;
+  min-width: 8.2em;
+}
+
+.studio.ssms-polished.ssms-compact .ssms-font-readout {
+  display: none;
+}
+
+/* ==========================================================================
+   7. 08 权限管理六步预测与验证交互面板 (PermStepper24)
+   ========================================================================== */
+.perm-stepper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: #f7f9fc;
+  color: #162638;
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  border-top: 1px solid #c0cbd9;
+  overflow: hidden;
+}
+
+.perm-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5em;
+  padding: .52em .85em;
+  background: linear-gradient(180deg, #274060 0%, #1f344f 100%);
+  color: #fff;
+  flex: none;
+}
+
+.perm-title {
+  font-weight: 700;
+  font-size: 1em;
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+}
+
+.perm-mode-pill {
+  font-size: .78em;
+  padding: .14em .56em;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.perm-mode-pill[data-mode="live-ready"] {
+  background: #d4f1dd;
+  color: #0e5926;
+}
+
+.perm-mode-pill[data-mode="live-wait"] {
+  background: #fde2c4;
+  color: #7c3b00;
+}
+
+.perm-mode-pill[data-mode="sim"] {
+  background: #fff2c6;
+  color: #744900;
+}
+
+.perm-header-actions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+}
+
+.perm-header-btn {
+  padding: .22em .6em;
+  border-radius: 3px;
+  font-size: .86em;
+  color: #eaf2fb;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(255, 255, 255, .1);
+}
+
+.perm-header-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, .22);
+  color: #fff;
+}
+
+/* 步骤条导航 */
+.perm-nav {
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  padding: .45em .85em;
+  background: #ebf0f7;
+  border-bottom: 1px solid #cad4e2;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  flex: none;
+}
+
+.perm-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  padding: .28em .62em;
+  border-radius: 999px;
+  font-size: .86em;
+  white-space: nowrap;
+  border: 1px solid #bcc7d6;
+  background: #fff;
+  color: #2b3f57;
+  flex: none;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+
+.perm-step-pill:hover {
+  background: #e5f1fc;
+  border-color: #7eb2e0;
+}
+
+.perm-step-pill.is-current {
+  background: #0d5fa3;
+  border-color: #0b4e86;
+  color: #fff;
+  font-weight: 700;
+}
+
+.perm-step-pill.is-done-allow:not(.is-current) {
+  background: #e8f6ec;
+  border-color: #8ccca0;
+  color: #145c2a;
+}
+
+.perm-step-pill.is-done-deny:not(.is-current) {
+  background: #fdeceb;
+  border-color: #e6a49e;
+  color: #8f1d14;
+}
+
+/* 主体滚动区 */
+.perm-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: .85em 1em 1em;
+  display: flex;
+  flex-direction: column;
+  gap: .78em;
+}
+
+/* 剧情起头卡片 */
+.perm-story-card {
+  background: #fff;
+  border: 1px solid #cbd6e3;
+  border-radius: 8px;
+  padding: 1em 1.15em;
+  box-shadow: 0 2px 10px rgba(18, 38, 60, .06);
+  display: flex;
+  flex-direction: column;
+  gap: .85em;
+}
+
+.perm-chat-bubble {
+  display: flex;
+  align-items: flex-start;
+  gap: .72em;
+  padding: .75em .95em;
+  background: #f2f7fc;
+  border: 1px solid #cfe0f2;
+  border-radius: 8px;
+}
+
+.perm-chat-avatar {
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 50%;
+  background: #e0842b;
+  color: #fff;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.perm-chat-meta {
+  font-size: .84em;
+  color: #50667e;
+  margin-bottom: .22em;
+}
+
+.perm-chat-text {
+  font-size: 1.06em;
+  font-weight: 600;
+  color: #13283d;
+  line-height: 1.5;
+}
+
+.perm-discussion-box {
+  padding: .78em .98em;
+  background: #fff9e8;
+  border-left: 4px solid #d98a12;
+  border-radius: 4px;
+}
+
+.perm-discussion-label {
+  font-size: .82em;
+  font-weight: 700;
+  color: #8f5300;
+  margin-bottom: .24em;
+}
+
+.perm-discussion-q {
+  font-size: 1.05em;
+  font-weight: 700;
+  color: #3c2604;
+  line-height: 1.5;
+}
+
+.perm-story-points {
+  margin: 0;
+  padding-left: 1.3em;
+  color: #324a63;
+  line-height: 1.65;
+  font-size: .94em;
+}
+
+/* 单步卡片 */
+.perm-step-card {
+  background: #fff;
+  border: 1px solid #cbd6e3;
+  border-radius: 8px;
+  padding: .92em 1.08em;
+  box-shadow: 0 2px 8px rgba(18, 38, 60, .05);
+  display: flex;
+  flex-direction: column;
+  gap: .75em;
+}
+
+.perm-step-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5em;
+}
+
+.perm-actor-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .28em;
+  padding: .18em .62em;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: .9em;
+  font-weight: 700;
+}
+
+.perm-actor-tag.kefu {
+  background: #e5f1fc;
+  color: #0b4f8a;
+  border: 1px solid #a8cff2;
+}
+
+.perm-actor-tag.audit {
+  background: #f0e8fb;
+  color: #54238c;
+  border: 1px solid #ccb3ec;
+}
+
+.perm-step-heading {
+  font-size: 1.06em;
+  font-weight: 700;
+  color: #13283d;
+}
+
+.perm-sql-box {
+  margin: 0;
+  padding: .62em .82em;
+  background: #f6f8fb;
+  border: 1px solid #d5dee8;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: .9em;
+  line-height: 1.55;
+  color: #162b40;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* 预测区 */
+.perm-predict-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55em;
+  padding: .65em .82em;
+  background: #f4f7fb;
+  border: 1px dashed #9eb3c9;
+  border-radius: 6px;
+}
+
+.perm-predict-prompt {
+  font-weight: 600;
+  color: #263f59;
+  margin-right: .25em;
+}
+
+.perm-choice-btn {
+  padding: .38em .92em;
+  border-radius: 5px;
+  font-weight: 700;
+  border: 1.5px solid #b8c6d6;
+  background: #fff;
+  color: #1d3247;
+  transition: all .12s ease;
+}
+
+.perm-choice-btn.allow:hover,
+.perm-choice-btn.allow.selected {
+  background: #e6f5eb;
+  border-color: #1e8e3e;
+  color: #0f5724;
+}
+
+.perm-choice-btn.deny:hover,
+.perm-choice-btn.deny.selected {
+  background: #fdeceb;
+  border-color: #c5221f;
+  color: #8f1d14;
+}
+
+.perm-reveal-btn {
+  margin-left: auto;
+  padding: .4em 1.05em;
+  border-radius: 5px;
+  font-weight: 700;
+  background: #0d63a5;
+  color: #fff;
+  border: 1px solid #0a4f85;
+}
+
+.perm-reveal-btn:hover:not(:disabled) {
+  background: #0a4f85;
+  color: #fff;
+}
+
+/* 实库等待执行提示 */
+.perm-live-gate {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65em;
+  padding: .72em .9em;
+  background: #fff6e5;
+  border: 1px solid #e7c07a;
+  border-radius: 6px;
+  color: #6b3f04;
+  font-size: .93em;
+}
+
+/* 揭晓结果区 */
+.perm-result-box {
+  border-radius: 6px;
+  border: 1px solid #c5d2e0;
+  overflow: hidden;
+}
+
+.perm-result-box.is-allow {
+  border-color: #8bc99e;
+}
+
+.perm-result-box.is-deny {
+  border-color: #e4a29c;
+}
+
+.perm-result-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55em;
+  padding: .52em .82em;
+  font-weight: 700;
+}
+
+.perm-result-box.is-allow .perm-result-banner {
+  background: #e6f5eb;
+  color: #0f5724;
+}
+
+.perm-result-box.is-deny .perm-result-banner {
+  background: #fdeceb;
+  color: #8f1d14;
+}
+
+.perm-match-tag {
+  margin-left: auto;
+  font-size: .84em;
+  padding: .12em .52em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .78);
+  color: #1c3147;
+}
+
+.perm-result-content {
+  padding: .68em .82em;
+  background: #fff;
+  overflow-x: auto;
+}
+
+.perm-error-msg {
+  font-family: var(--mono);
+  font-size: .9em;
+  color: #9e1c14;
+  background: #fff7f6;
+  border: 1px solid #f2c8c4;
+  padding: .52em .72em;
+  border-radius: 4px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.perm-revert-box {
+  margin-top: .65em;
+  padding: .62em .78em;
+  background: #eef6ff;
+  border: 1px solid #b5d2ee;
+  border-radius: 5px;
+}
+
+.perm-revert-title {
+  font-weight: 700;
+  color: #0d4575;
+  margin-bottom: .38em;
+  font-size: .92em;
+}
+
+.perm-mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9em;
+  font-variant-numeric: tabular-nums;
+}
+
+.perm-mini-table th,
+.perm-mini-table td {
+  border: 1px solid #cfd8e3;
+  padding: .28em .56em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.perm-mini-table th {
+  background: #eef3f8;
+  color: #1f3349;
+  font-weight: 600;
+}
+
+/* 最小权限原理解析 */
+.perm-explain-box {
+  padding: .72em .92em;
+  background: #eef7f4;
+  border-left: 4px solid #0b6656;
+  border-radius: 4px;
+  color: #143a32;
+  line-height: 1.6;
+  font-size: .94em;
+}
+
+.perm-explain-box strong {
+  color: #084d41;
+}
+
+/* 底部控制条 */
+.perm-footer {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  padding: .55em .9em;
+  background: #edf2f8;
+  border-top: 1px solid #cad4e2;
+  flex: none;
+}
+
+.perm-foot-btn {
+  padding: .36em .88em;
+  border-radius: 4px;
+  border: 1px solid #a9b8ca;
+  background: #fff;
+  color: #182b3f;
+  font-weight: 600;
+}
+
+.perm-foot-btn:hover:not(:disabled) {
+  background: #dcebfa;
+  border-color: #5b9bd5;
+}
+
+.perm-foot-btn.primary {
+  background: #0b6656;
+  border-color: #084f42;
+  color: #fff;
+}
+
+.perm-foot-btn.primary:hover:not(:disabled) {
+  background: #084f42;
+  color: #fff;
+}
+
+.perm-progress-text {
+  font-size: .88em;
+  color: #465d75;
+  margin-inline: auto;
+}

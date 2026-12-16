@@ -1,0 +1,145 @@
+{
+  "episodeId": "E02",
+  "channels": [
+    {
+      "channelId": "CH_E02_PROJECT",
+      "type": "project_group",
+      "name": "湘农鲜达 · 项目协同群",
+      "members": [
+        "xu",
+        "lu",
+        "zhou",
+        "chen",
+        "tang",
+        "warehouse"
+      ]
+    },
+    {
+      "channelId": "CH_E02_PEER_DM",
+      "type": "dm",
+      "name": "研发一组 · 邻座私聊",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "CH_E02_LU_DM",
+      "type": "dm",
+      "name": "技术导师 · 陆工",
+      "members": [
+        "lu",
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E02_01",
+      "channelId": "CH_E02_PROJECT",
+      "sender": "zhou",
+      "order": 1,
+      "triggerCondition": "开场第 1 页结束进入虚拟桌面后立即推送",
+      "text": "邮件刚发进你们邮箱了！三份都叫“最终版”的 Excel 全在附件里，合作社催新地址，仓库催确认发车，麻烦先帮我看清到底听哪份！",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E02_01"
+      }
+    },
+    {
+      "msgId": "IM_E02_02",
+      "channelId": "CH_E02_PEER_DM",
+      "sender": "tang",
+      "order": 2,
+      "triggerCondition": "学生打开三份附件但尚未完成全部 5 处异常圈选时，作为静默邻座提醒排队出现",
+      "text": "别光盯着陈老师的地址和数量——你把 v1 和 v3 的行数、单价列也对齐扫一眼，我觉得仓库那份还顺手干了别的事。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦私聊：“别光盯着陈老师的地址和数量——你把 v1 和 v3 的行数、单价列也对齐扫一眼，我觉得仓库那份还顺手干了别的事。”",
+        "tang": "陈一航私聊：“我刚核了一下总额，v1 是 394 元，v3 怎么只剩 150 元了？你快看看是不是单价和第 3 行都出事了！”"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E02_02"
+      }
+    },
+    {
+      "msgId": "IM_E02_03",
+      "channelId": "CH_E02_PROJECT",
+      "sender": "zhou",
+      "order": 3,
+      "triggerCondition": "完成观察结果复核进入反例讨论（ACT_E02_03）时触发",
+      "text": "啊这……第 3 行被删了，单价还变成 50 了？那以后咱们全群统一规定：文件必须命名为《日期_姓名_v4_定稿绝不改.xlsx》，这样是不是就稳了？",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E02_03"
+      }
+    },
+    {
+      "msgId": "IM_E02_04",
+      "channelId": "CH_E02_LU_DM",
+      "sender": "lu",
+      "order": 4,
+      "triggerCondition": "教师进入下半场概念与权限分析（ACT_E02_04）时触发",
+      "text": "别急着背书，回头看一眼刚才那张桥头合作社台账：格子里是数据，大家共用一份受管的集合才是数据库，帮你们加锁防覆盖、管住权限、删错了能恢复的软件才是 DBMS。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E02_04"
+      }
+    },
+    {
+      "msgId": "IM_E02_05",
+      "channelId": "CH_E02_PROJECT",
+      "sender": "xu",
+      "order": 5,
+      "triggerCondition": "学生提交星火邮箱模拟回信后触发",
+      "text": "排查回信收到。差异、权限和 4 项待业务确认项写得很清楚，没替业务方瞎拍板。冲突排查四步法记得补进值班手册第一页。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E02_05"
+      }
+    },
+    {
+      "msgId": "IM_E02_06",
+      "channelId": "CH_E02_PROJECT",
+      "sender": "zhou",
+      "order": 6,
+      "triggerCondition": "进入尾声环节（ACT_E02_06）时作为突发回电消息弹出",
+      "text": "【突发回电】刚跟桥头合作社核实完——9 月 8 日同一天，居然有两位都叫“陈老师”的顾客买了黔阳冰糖橙！原来纸单和表里一直混着写名字！",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E02_06"
+      }
+    }
+  ]
+}

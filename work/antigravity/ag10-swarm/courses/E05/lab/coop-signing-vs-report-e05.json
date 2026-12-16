@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E05",
+  "verificationLabel": "教学模拟",
+  "spoilerGuard": "本文件仅在 E05 课尾客观展示“签约清单 3 家 vs 老周旧运营报表 2 家”的数量缺口，严禁提前披露或推断 COOP_C 的具体订单状态（留待 E06 与 E17 逐步核实）。",
+  "signedCooperativesDrawerList": [
+    { "coopId": "COOP_A", "coopName": "桥头合作社", "county": "黔阳县", "signedMonth": "2026-09" },
+    { "coopId": "COOP_B", "coopName": "青溪合作社", "county": "麻阳县", "signedMonth": "2026-09" },
+    { "coopId": "COOP_C", "coopName": "山南合作社", "county": "通道县", "signedMonth": "2026-09" }
+  ],
+  "oldOperationReportCoops": [
+    { "coopId": "COOP_A", "coopName": "桥头合作社", "county": "黔阳县", "appearedInOldReport": true },
+    { "coopId": "COOP_B", "coopName": "青溪合作社", "county": "麻阳县", "appearedInOldReport": true }
+  ],
+  "objectiveGapSummary": {
+    "signedCount": 3,
+    "oldReportCount": 2,
+    "missingFromOldReport": ["COOP_C"],
+    "reasonKnownAtE05": false,
+    "nextStep": "移交 E06《名单上少了一个人》，通过关系代数选择、投影、连接与差运算核查完整名单。"
+  }
+}

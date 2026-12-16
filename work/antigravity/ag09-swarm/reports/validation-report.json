@@ -1,0 +1,1039 @@
+{
+  "generatedAt": "2026-12-15T09:26:18.013Z",
+  "mode": "full",
+  "targetLessons": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24"
+  ],
+  "mappingBaseline": {
+    "totalSessions": 24,
+    "totalPeriods": 48,
+    "totalTickets": 10,
+    "totalKnowledgePoints": 175
+  },
+  "baseline": {
+    "schemaLoaded": true,
+    "commonIdsLoaded": true,
+    "semesterPlanLoaded": true,
+    "k175MatrixLoaded": true,
+    "findings": []
+  },
+  "summary": {
+    "totalChecked": 24,
+    "existingLessons": 24,
+    "missingLessons": 0,
+    "passLessons": 24,
+    "warnLessons": 0,
+    "failLessons": 0,
+    "coveredKnowledgePoints": 175
+  },
+  "similarityWarnings": [],
+  "lessons": [
+    {
+      "lessonId": "E01",
+      "title": "入职与工具准备",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T01"
+        ],
+        "foundTickets": [
+          "T01"
+        ],
+        "expectedKs": [
+          "K001",
+          "K002"
+        ],
+        "foundKs": [
+          "K001",
+          "K002"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E02",
+      "title": "数据管理与数据库系统",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T01"
+        ],
+        "foundTickets": [
+          "T01"
+        ],
+        "expectedKs": [
+          "K003",
+          "K004",
+          "K005",
+          "K006",
+          "K007",
+          "K008",
+          "K009"
+        ],
+        "foundKs": [
+          "K003",
+          "K004",
+          "K005",
+          "K006",
+          "K007",
+          "K008",
+          "K009"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E03",
+      "title": "数据模型、实体与联系",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T01"
+        ],
+        "foundTickets": [
+          "T01"
+        ],
+        "expectedKs": [
+          "K010",
+          "K011",
+          "K012",
+          "K013",
+          "K014",
+          "K015",
+          "K016",
+          "K017",
+          "K018",
+          "K019",
+          "K020",
+          "K021",
+          "K022",
+          "K023",
+          "K024"
+        ],
+        "foundKs": [
+          "K010",
+          "K011",
+          "K012",
+          "K013",
+          "K014",
+          "K015",
+          "K016",
+          "K017",
+          "K018",
+          "K019",
+          "K020",
+          "K021",
+          "K022",
+          "K023",
+          "K024"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E04",
+      "title": "实验一 · E-R 图转关系模型",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T01"
+        ],
+        "foundTickets": [
+          "T01"
+        ],
+        "expectedKs": [
+          "K171"
+        ],
+        "foundKs": [
+          "K171"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E05",
+      "title": "逻辑设计与物理设计",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T01"
+        ],
+        "foundTickets": [
+          "T01"
+        ],
+        "expectedKs": [
+          "K025"
+        ],
+        "foundKs": [
+          "K025"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E06",
+      "title": "关系代数基本与组合运算",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T02"
+        ],
+        "foundTickets": [
+          "T02"
+        ],
+        "expectedKs": [
+          "K026",
+          "K027",
+          "K028",
+          "K029",
+          "K030",
+          "K031",
+          "K032",
+          "K033",
+          "K034",
+          "K035"
+        ],
+        "foundKs": [
+          "K026",
+          "K027",
+          "K028",
+          "K029",
+          "K030",
+          "K031",
+          "K032",
+          "K033",
+          "K034",
+          "K035"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E07",
+      "title": "关系演算、安全性与等价性",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T02"
+        ],
+        "foundTickets": [
+          "T02"
+        ],
+        "expectedKs": [
+          "K036",
+          "K037",
+          "K038",
+          "K039"
+        ],
+        "foundKs": [
+          "K036",
+          "K037",
+          "K038",
+          "K039"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E08",
+      "title": "SQL Server 概述",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T04"
+        ],
+        "foundTickets": [
+          "T04"
+        ],
+        "expectedKs": [
+          "K060",
+          "K061",
+          "K062",
+          "K063",
+          "K064",
+          "K065",
+          "K066",
+          "K067"
+        ],
+        "foundKs": [
+          "K060",
+          "K061",
+          "K062",
+          "K063",
+          "K064",
+          "K065",
+          "K066",
+          "K067"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E09",
+      "title": "建库、建表、完整性与数据操作",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T04",
+          "T05"
+        ],
+        "foundTickets": [
+          "T04",
+          "T05"
+        ],
+        "expectedKs": [
+          "K068",
+          "K069",
+          "K070",
+          "K071",
+          "K072",
+          "K073",
+          "K074",
+          "K075",
+          "K076",
+          "K077",
+          "K157",
+          "K158",
+          "K159",
+          "K160",
+          "K161",
+          "K162",
+          "K078",
+          "K079",
+          "K080"
+        ],
+        "foundKs": [
+          "K068",
+          "K069",
+          "K070",
+          "K071",
+          "K072",
+          "K073",
+          "K074",
+          "K075",
+          "K076",
+          "K077",
+          "K078",
+          "K079",
+          "K080",
+          "K157",
+          "K158",
+          "K159",
+          "K160",
+          "K161",
+          "K162"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E10",
+      "title": "实验二 · 创建和管理数据库与表",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T04"
+        ],
+        "foundTickets": [
+          "T04"
+        ],
+        "expectedKs": [
+          "K172"
+        ],
+        "foundKs": [
+          "K172"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E11",
+      "title": "设计异常与函数依赖",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T03"
+        ],
+        "foundTickets": [
+          "T03"
+        ],
+        "expectedKs": [
+          "K040",
+          "K041",
+          "K042",
+          "K043",
+          "K044",
+          "K045",
+          "K046",
+          "K047",
+          "K048",
+          "K049",
+          "K050",
+          "K051"
+        ],
+        "foundKs": [
+          "K040",
+          "K041",
+          "K042",
+          "K043",
+          "K044",
+          "K045",
+          "K046",
+          "K047",
+          "K048",
+          "K049",
+          "K050",
+          "K051"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E12",
+      "title": "实验三 · 表的数据操作",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T05"
+        ],
+        "foundTickets": [
+          "T05"
+        ],
+        "expectedKs": [
+          "K173",
+          "K078",
+          "K079",
+          "K080"
+        ],
+        "foundKs": [
+          "K078",
+          "K079",
+          "K080",
+          "K173"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E13",
+      "title": "范式与候选码",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T03"
+        ],
+        "foundTickets": [
+          "T03"
+        ],
+        "expectedKs": [
+          "K052",
+          "K053",
+          "K054",
+          "K055",
+          "K056"
+        ],
+        "foundKs": [
+          "K052",
+          "K053",
+          "K054",
+          "K055",
+          "K056"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E14",
+      "title": "模式分解",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T03"
+        ],
+        "foundTickets": [
+          "T03"
+        ],
+        "expectedKs": [
+          "K057",
+          "K058",
+          "K059"
+        ],
+        "foundKs": [
+          "K057",
+          "K058",
+          "K059"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E15",
+      "title": "简单查询、连接、子查询与统计",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T05",
+          "T06"
+        ],
+        "foundTickets": [
+          "T05",
+          "T06"
+        ],
+        "expectedKs": [
+          "K081",
+          "K082",
+          "K083",
+          "K084",
+          "K085",
+          "K086",
+          "K087",
+          "K088",
+          "K089",
+          "K090",
+          "K091",
+          "K092",
+          "K093",
+          "K094",
+          "K095",
+          "K096",
+          "K097",
+          "K098",
+          "K099"
+        ],
+        "foundKs": [
+          "K081",
+          "K082",
+          "K083",
+          "K084",
+          "K085",
+          "K086",
+          "K087",
+          "K088",
+          "K089",
+          "K090",
+          "K091",
+          "K092",
+          "K093",
+          "K094",
+          "K095",
+          "K096",
+          "K097",
+          "K098",
+          "K099"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E16",
+      "title": "实验四 · 简单查询",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T05"
+        ],
+        "foundTickets": [
+          "T05"
+        ],
+        "expectedKs": [
+          "K174"
+        ],
+        "foundKs": [
+          "K174"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E17",
+      "title": "实验五 · 高级查询",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T06"
+        ],
+        "foundTickets": [
+          "T06"
+        ],
+        "expectedKs": [
+          "K175"
+        ],
+        "foundKs": [
+          "K175"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E18",
+      "title": "视图与索引",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T07"
+        ],
+        "foundTickets": [
+          "T07"
+        ],
+        "expectedKs": [
+          "K100",
+          "K101",
+          "K102",
+          "K103",
+          "K104",
+          "K105",
+          "K106"
+        ],
+        "foundKs": [
+          "K100",
+          "K101",
+          "K102",
+          "K103",
+          "K104",
+          "K105",
+          "K106"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E19",
+      "title": "游标",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T07"
+        ],
+        "foundTickets": [
+          "T07"
+        ],
+        "expectedKs": [
+          "K107",
+          "K108"
+        ],
+        "foundKs": [
+          "K107",
+          "K108"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E20",
+      "title": "T-SQL 基础、数据类型与表达式",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T08"
+        ],
+        "foundTickets": [
+          "T08"
+        ],
+        "expectedKs": [
+          "K109",
+          "K110",
+          "K111",
+          "K112",
+          "K113",
+          "K114",
+          "K115",
+          "K116",
+          "K117",
+          "K118"
+        ],
+        "foundKs": [
+          "K109",
+          "K110",
+          "K111",
+          "K112",
+          "K113",
+          "K114",
+          "K115",
+          "K116",
+          "K117",
+          "K118"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E21",
+      "title": "批处理、控制流与函数",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T08"
+        ],
+        "foundTickets": [
+          "T08"
+        ],
+        "expectedKs": [
+          "K119",
+          "K120",
+          "K121",
+          "K122",
+          "K123",
+          "K124",
+          "K125",
+          "K126",
+          "K127",
+          "K128",
+          "K129"
+        ],
+        "foundKs": [
+          "K119",
+          "K120",
+          "K121",
+          "K122",
+          "K123",
+          "K124",
+          "K125",
+          "K126",
+          "K127",
+          "K128",
+          "K129"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E22",
+      "title": "存储过程与触发器",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T08"
+        ],
+        "foundTickets": [
+          "T08"
+        ],
+        "expectedKs": [
+          "K130",
+          "K131",
+          "K132",
+          "K133",
+          "K134",
+          "K135",
+          "K136",
+          "K137",
+          "K138"
+        ],
+        "foundKs": [
+          "K130",
+          "K131",
+          "K132",
+          "K133",
+          "K134",
+          "K135",
+          "K136",
+          "K137",
+          "K138"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E23",
+      "title": "事务与并发控制",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T09"
+        ],
+        "foundTickets": [
+          "T09"
+        ],
+        "expectedKs": [
+          "K139",
+          "K140",
+          "K141",
+          "K142",
+          "K143"
+        ],
+        "foundKs": [
+          "K139",
+          "K140",
+          "K141",
+          "K142",
+          "K143"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    },
+    {
+      "lessonId": "E24",
+      "title": "数据库维护与安全管理",
+      "exists": true,
+      "status": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "findings": [],
+      "metrics": {
+        "expectedTickets": [
+          "T10"
+        ],
+        "foundTickets": [
+          "T10"
+        ],
+        "expectedKs": [
+          "K163",
+          "K164",
+          "K165",
+          "K166",
+          "K167",
+          "K168",
+          "K169",
+          "K170",
+          "K144",
+          "K145",
+          "K146",
+          "K147",
+          "K148",
+          "K149",
+          "K150",
+          "K151",
+          "K152",
+          "K153",
+          "K154",
+          "K155",
+          "K156"
+        ],
+        "foundKs": [
+          "K144",
+          "K145",
+          "K146",
+          "K147",
+          "K148",
+          "K149",
+          "K150",
+          "K151",
+          "K152",
+          "K153",
+          "K154",
+          "K155",
+          "K156",
+          "K163",
+          "K164",
+          "K165",
+          "K166",
+          "K167",
+          "K168",
+          "K169",
+          "K170"
+        ],
+        "timelineRegularMinutes": 90,
+        "lessonTestStatus": "PASS"
+      }
+    }
+  ]
+}

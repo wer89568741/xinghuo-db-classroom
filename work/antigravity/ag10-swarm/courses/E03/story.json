@@ -1,0 +1,204 @@
+{
+  "episodeId": "E03",
+  "storyTitle": "两位陈老师，五箱橙子",
+  "storylines": [
+    "career",
+    "growth",
+    "bond"
+  ],
+  "pacingArchetype": "普通剧情 · 实体拆解与完整性守门型",
+  "opening": {
+    "page1": {
+      "title": "两位陈老师，五箱橙子",
+      "episodeBadge": "第 03 次课 · E03 · 工单 T01 · 教室 90 分钟",
+      "sceneSummary": "老周回电证实 9 月 8 日同一天有两位都姓陈的顾客买过黔阳冰糖橙。两张手写纸单都缺共同单号，仓库只写了“3 箱 · 本车已发完”，偏偏今早冰糖橙又从 55 元涨到了 59 元。陈一航手里还捏着准备补发 2 箱的便签。",
+      "hookQuestion": "同一款橙子今天涨价，昨天两位陈老师订单上的单价也跟着变吗？差的两箱现在能补发吗？",
+      "visualRef": "../../../../../public/e24/assets/handoff.jpg",
+      "speakers": [
+        "chen",
+        "tang",
+        "zhou"
+      ],
+      "animationBeats": [
+        "00:00-00:05 桌面并排滑入合作社接单纸条（5 箱）与仓库发货登记（3 箱·本车已发完），红圈高亮两处同名“陈老师”及缺失单号栏。",
+        "00:05-00:11 陈一航与唐悦头像在两侧弹出分歧短句，下方浮现蓝色“建议补发 2 箱”便利贴。",
+        "00:11-00:16 定格标题《两位陈老师，五箱橙子》，提供“查看学习目标”与“跳课 1 分钟速览”入口。"
+      ],
+      "cameraGrammar": "双纸单并排俯拍推进 → 红圈分别锁定两处同名“陈老师”与空白单号栏 → 价格牌 55→59 元翻牌切入分歧对话"
+    },
+    "page2": {
+      "title": "今天下班前，怎样把两张纸单拆成可核对的模型？",
+      "coreBusinessProblem": "缺少唯一编号、混淆实体归属与未冻结历史成交价，会导致同名顾客串单、涨价篡改昨日账目，甚至在未核清物流批次时盲目补发。",
+      "objectiveBullets": [
+        "厘清数据模型三要素、概念/逻辑/物理三层模型，说明为何选用二维关系模型（K010–K013、K017–K018）。",
+        "把纸单字段拆入顾客、商品、订单、订单明细，贴上唯一编号并算清历史成交价冻结的 32 元差异（K014–K016）。",
+        "用关系术语标出主码与外码，拦住三类完整性违规写入，并单列待向仓库追问的三项物流事实（K019–K024）。"
+      ],
+      "keyKPoints": [
+        "K010",
+        "K011",
+        "K012",
+        "K013",
+        "K014",
+        "K015",
+        "K016",
+        "K017",
+        "K018",
+        "K019",
+        "K020",
+        "K021",
+        "K022",
+        "K023",
+        "K024"
+      ],
+      "previewArtifacts": [
+        "四张候选表字段归属与主外码草图（Customer / Product / Orders / OrderItem）",
+        "历史成交价冻结算账对照（440 元 vs 472 元）",
+        "暂缓补发说明与仓库待查三项物流事实清单"
+      ],
+      "readyCta": "坐下拆单 · 打开字段归类工作台",
+      "technicalSkillFocus": "数据模型三要素与三层抽象（K010–K013）、四实体拆单与历史成交价冻结（K014–K016）、关系术语/主外码/三类完整性（K017–K024）",
+      "deliverableSummary": "Customer/Product/Orders/OrderItem 四表字段与 PK/FK 草图、440 vs 472 元（32元差）冻结算账说明及仓库三项待查物流清单"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E03_01",
+      "title": "两张纸单，两个陈老师，一张待发便签",
+      "sceneType": "office_chibi",
+      "location": "研发一组工位 → 主角电脑桌面",
+      "sevenStepStage": "business_problem",
+      "summary": "老周把刚刚核实的两位陈老师详细地址与今早商品调价通知发来。陈一航还在犹豫“5 减 3 等于 2 要不要先补”，唐悦拦住他，要求先用编号和实体把两笔账彻底拆清。",
+      "cast": [
+        "chen",
+        "tang",
+        "zhou"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E03_01_01",
+          "visual": "老周来信弹出，列出陈明远（麓山南路18号）与陈志强（芙蓉路28号）两位顾客及 55→59 元调价通知。",
+          "action": "两人并排对照双纸单，发现如果不补唯一编号、单价只看商品表，两笔账会立刻乱套。",
+          "teacherStopHere": true,
+          "classQuestion": "只靠‘陈老师’和商品今日现价，昨天哪两件事说不清？今天涨到 59 元，昨天订单单价要跟着改吗？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E03_PROACTIVE_MODEL",
+          "label": "学生提前识破同名冲突与历史价冻结（不强迫犯错分支）",
+          "condition": "全班在预测阶段即指出姓名不可当主码且历史成交价必须独立记录在订单明细中。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "不强迫学生犯错。陈一航顺势把补发便签先压在键盘边，与唐悦一起直接挑战精准拆解 12 个字段、量化 32 元涨价偏差并验收三类完整性防线。",
+          "reconvergeTo": "ACT_E03_02"
+        },
+        {
+          "branchId": "BR_E03_PRICE_IN_PRODUCT",
+          "label": "部分学生认为单价只需存在商品表以省空间",
+          "condition": "课堂出现“订单里不存单价、需要时去商品表查就行”的直觉观点。",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "保留该观点进入涨价算账验证，用 55→59 元后账面凭空虚增 32 元的实算结果让学生自主推翻旧假设。",
+          "reconvergeTo": "ACT_E03_02"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E03_02",
+      "title": "拆解四实体，算清 32 元涨价差",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 · 纸单字段归类工作台",
+      "sevenStepStage": "operation",
+      "summary": "全班把 12 个字段分入顾客、商品、订单、订单明细，贴上 C1/C2 与 O0301/O0302 编号，亲手复算昨日 440 元与误用现价 472 元的偏差，并确认仓库 3 箱仍缺批次与签收凭据，陈一航正式收起补发纸条。",
+      "cast": [
+        "chen",
+        "tang",
+        "warehouse"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E03_02_01",
+          "visual": "entity_field_classifier 展开四列实体框，学生依次将字段归位并触发今日涨价 55→59 元对照卡片。",
+          "action": "学生验证购买数量和历史成交单价必须放进订单明细，两单历史合计 440 元而非 472 元。",
+          "teacherStopHere": true,
+          "classQuestion": "既然数量和成交单价既不属于商品也不单属于订单头，那它们属于谁？"
+        },
+        {
+          "beatId": "BEAT_E03_02_02",
+          "visual": "陈一航把桌上的“补发 2 箱”蓝色便利贴对折收起。",
+          "action": "按单号还原后发现仓库 3 箱既可能是 O0302 整单也可能是 O0301 首车，明确暂缓无依据补发。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E03_03",
+      "title": "陆工拆解三层模型与主外码守门员",
+      "sceneType": "comic_portrait",
+      "location": "研发一组工位 · 陆工带教对话",
+      "sevenStepStage": "counterexample",
+      "summary": "陆工把刚拆出的四张表升华到数据模型三要素、概念/逻辑/物理三层抽象及二维关系模型，带全班标注主外码，并用 4 组违规记录逐一检验实体完整性、参照完整性与用户定义完整性。",
+      "cast": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E03_03_01",
+          "visual": "陆工立绘出镜，左侧分屏呈现概念模型→逻辑关系模式→物理存储三阶图与四表 PK/FK 连线。",
+          "action": "学生用规范术语指出关系、元组、属性、域、分量，并为四表标出 PK 与 FK。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E03_03_02",
+          "visual": "切入三类完整性守门员对照卡，依次弹出 NULL 主码、重复 O0301、C999 外码与 Quantity=-2 四条违规写入。",
+          "action": "全班逐条拦截并准确说出触犯的是实体完整性、参照完整性还是用户定义完整性。",
+          "teacherStopHere": true,
+          "classQuestion": "C999 找不到顾客和数量填成 -2，这两次拦截分别靠哪一类完整性守门？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E03_04",
+      "title": "交付字段草图，迎来混合订单新悬念",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 · 星火邮箱与下课预告",
+      "sevenStepStage": "business_explanation",
+      "summary": "全班向老周与许岚交出四表字段归属草图、历史价说明与三项仓库待查物流事实，并将建模守则写入值班手册。尾声唐悦递出一张同时装有两种水果的混合订单，引出 E04 实验一。",
+      "cast": [
+        "zhou",
+        "xu",
+        "tang",
+        "chen"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E03_04_01",
+          "visual": "星火邮箱发出字段归属草图与仓库物流追问清单，许岚回复确认暂缓补发决策稳妥。",
+          "action": "学生用业务证据解释为何不合错同名记录、不改昨日成交价、不凭“本车已发完”盲目补发。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E03_04_02",
+          "visual": "唐悦半身立绘出镜，桌上推来一张同时含“黔阳冰糖橙 + 麻阳冰糖橙礼盒”的新订单草稿。",
+          "action": "唐悦追问下节课核心问题：“一张单能有几种水果？一件商品又能出现在多少张单里？”",
+          "teacherStopHere": true,
+          "classQuestion": "如果一张订单装进两种水果，订单和商品之间只画一条直线，数量和成交价还能写在哪儿？"
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "选陈一航为主角时，第一人称工位为 A 桌，开场手里正攥着写好“补发 2 箱”的便签，由隔壁 B 桌唐悦提醒核对两位陈老师并一起拆单，最后亲手收起便签。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "选唐悦为主角时，第一人称工位为 B 桌，主动拦下隔壁 A 桌陈一航准备发出的“补发 2 箱”便签，牵头带全班拆分四张实体表并在尾声递出混合订单考题。陈一航急于补发与唐悦细心拦单的人物归属始终固定不变。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "episodeId": "E07",
+  "storyTitle": "你确定这两种写法一样吗",
+  "storylines": [
+    "value",
+    "bond",
+    "growth"
+  ],
+  "pacingArchetype": "赌约思辨与反例证伪型",
+  "opening": {
+    "page1": {
+      "title": "你确定这两种写法一样吗",
+      "episodeBadge": "E07 · 第一幕终章 · 关系演算、安全性与等价性",
+      "sceneSummary": "测试组拿来两条用于筛选回访合作社的规则——规则甲“从未下过单”，规则乙“没有已支付成交”。在现有极简样例上，两条写法居然查出了完全同一张名单，陈一航和唐悦各押一杯咖啡争论到底能不能互换。",
+      "hookQuestion": "苏瑾把耳机往桌上一放：“别光凭三行样例打赌，先找一条能分出输赢的合法记录——再告诉我，如果不限定取值范围直接取反，计算机会算到哪一年？”",
+      "visualRef": "../../../../../public/e24/assets/handoff.jpg",
+      "speakers": [
+        "su",
+        "chen",
+        "tang"
+      ],
+      "animationBeats": [
+        "00-04s 白色微缩办公室切至两位新人桌间并排的测试单，两条筛选规则并列标亮",
+        "04-08s 极简样本结果同时吐出同一份名单，陈一航自信押咖啡“结果一样就能互换”，唐悦挑眉接赌",
+        "08-12s 苏瑾转过椅子递出空白反例测试卡：请全班用关系演算与反例定输赢"
+      ]
+    },
+    "page2": {
+      "title": "本课要证明与证伪的三件事",
+      "coreBusinessProblem": "两份回访筛选规则在极简测试数据上碰巧输出相同名单，但一旦上线面对包含取消单的真实订单流就会分叉；同时不加范围限定的否定查询会导致不安全无限结果集。必须用关系演算与合成反例把规则边界写进值班手册。",
+      "objectiveBullets": [
+        "用元组关系演算（K036）与域关系演算（K037）精确转写两条回访筛选规则",
+        "判别不安全关系演算表达式并补全有限取值范围限定（K038）",
+        "掌握关系代数等价变换，并用“仅有取消单的合成测试社”反例证伪伪等价，同时不臆测真实合作社实情（K039）"
+      ],
+      "keyKPoints": [
+        "K036",
+        "K037",
+        "K038",
+        "K039"
+      ],
+      "previewArtifacts": [
+        "极简基础样本集 Dataset A（两规则结果巧合一致）",
+        "取消单反例样本集 Dataset B（合成测试社 COOP_TEST_CANCEL 触发分叉）",
+        "离线关系演算与等价性沙盒验证引擎（本地零依赖离线演算核对）"
+      ],
+      "readyCta": "接过苏瑾的测试单，开始形式化检验"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E07_01",
+      "title": "两份碰巧相同的名单与一杯咖啡的赌约",
+      "sceneType": "office_chibi",
+      "location": "研发一组白色微缩办公室 → 主角工位电脑",
+      "sevenStepStage": "business_problem",
+      "summary": "两位新人核对测试组下发的两条回访规则，发现它们在极简样本 Dataset A 上恰好都只筛出无单测试社；陈一航认为两者可互换并押上一杯咖啡，唐悦直觉不安接下赌约，苏瑾把裁决权交给全班。",
+      "cast": [
+        "su",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E07_01_01",
+          "visual": "办公室 Q 版过肩推镜入屏，屏幕左右并排显示规则甲与规则乙在 Dataset A 上完全一致的输出。",
+          "action": "陈一航拍胸脯认为“查出来都一样，省掉状态判断更简洁”，唐悦坚持“没成交和从没下单听着就不是一回事”，两人各押一杯咖啡。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E07_01_02",
+          "visual": "苏瑾半身立绘出现，颈挂耳机轻轻一晃，递出一张空白合成测试单。",
+          "action": "苏瑾提出硬标准：只看现有 3 行样本算不出输赢，请全班先判断两条规则在任意合法数据上是否永远等价。",
+          "teacherStopHere": true,
+          "classQuestion": "在现有样例上结果完全一样，能证明“从未下单”和“没有成交”这两条规则永远等价吗？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E07_PROACTIVE_CANCEL_CATCH",
+          "label": "提前识破：指出存在“下过单但已取消/未支付”的业务记录（主动识破）",
+          "condition": "全班在预测阶段直接提出“如果某家社下过单但顾客取消了，它算没成交却不算从未下单”，直接戳穿伪等价。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "苏瑾当场赞许全班眼光老辣，不强迫学生先误认两条规则等价；咖啡赌约转为轻松彩蛋，顺势要求全班把口头直觉升格为严格的关系演算表达式、安全性检查和标准测试反例记录。",
+          "reconvergeTo": "ACT_E07_02"
+        },
+        {
+          "branchId": "BR_E07_ASSUME_EQUIVALENT",
+          "label": "初步认为两条规则等价或拿不准，进入形式化拆解",
+          "condition": "部分学生因基础样例结果一致而倾向认为两者可互换，或尚未想到订单状态维度。",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "苏瑾保留初始预测，引导大家把自然语言写成元组/域关系演算，一眼暴露多出来的 Status='已支付' 谓词，再共同构造反例推翻原猜想。",
+          "reconvergeTo": "ACT_E07_02"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E07_02",
+      "title": "写清关系演算与防住“无限结果”的安全闸门（K036–K038）",
+      "sceneType": "virtual_pc",
+      "location": "主角工位电脑 · 关系演算对照卡",
+      "sevenStepStage": "counterexample",
+      "summary": "全班分别用元组关系演算与域关系演算写出规则甲与规则乙，看清状态谓词差异；随后尝试去掉 Cooperative(t) 范围限定，直观撞见不安全否定表达式带来的无限非业务元组陷阱。",
+      "cast": [
+        "su",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E07_02_01",
+          "visual": "分屏对照：左侧 TRC（行变量 t、u），右侧 DRC（列域变量 cid、cname、st），高亮 u.Status = '已支付'。",
+          "action": "学生把两条自然语言转写为无歧义的关系演算表达式，并体会 TRC 与 DRC 在表达能力上的等价关系。",
+          "teacherStopHere": true,
+          "classQuestion": "把两条关系演算上下对齐后，哪一个原子谓词决定了它们对“非已支付订单”的截然不同态度？"
+        },
+        {
+          "beatId": "BEAT_E07_02_02",
+          "visual": "安全红灯反例卡：删去 Cooperative(t) 后，系统模拟弹出 COOP_99999、火星水果社等越界无限候选提示。",
+          "action": "陈一航试写省略 Cooperative(t) 的简写否定式，苏瑾指着越界列表追问“不存在的社也没下过单，全算进结果集吗？”，确立安全表达式必须受有限活动域约束。",
+          "teacherStopHere": true,
+          "classQuestion": "为什么仅写 `{ t | ¬∃u(OrderRecord(u) ∧ u.CoopID = t.CoopID) }` 是不安全表达式？该怎么修？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E07_03",
+      "title": "等价变换律、取消单反例证伪与手册归档（K039）",
+      "sceneType": "split_comparison",
+      "location": "主角工位电脑 · 离线演算核对器与值班手册",
+      "sevenStepStage": "observation",
+      "summary": "学习合法的关系代数等价变换（如选择下推），再将合成测试社 COOP_TEST_CANCEL（仅 1 笔已取消订单）投入离线沙盒实算，见证规则甲返回 1 行、规则乙返回 2 行的明确分叉；反例归档入手册，严守不对真实 COOP_C 做无依据推断的边界，并引出 E08 试运行与连库预告。",
+      "cast": [
+        "su",
+        "chen",
+        "tang",
+        "zhou",
+        "lu"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E07_03_01",
+          "visual": "左右并排算式卡：上栏展示合法等价变换（选择下推），下栏投入 COOP_TEST_CANCEL（O703 状态=已取消）实算结果分叉。",
+          "action": "沙盒实算证实：在 Dataset B 下规则甲输出 {COOP_TEST_ZERO}（1 行），规则乙输出 {COOP_TEST_ZERO, COOP_TEST_CANCEL}（2 行），一条合法反例即推翻等价性。",
+          "teacherStopHere": true,
+          "classQuestion": "规则甲为何把只有取消单的测试社漏掉了？在真实月报尚未查核前，我们能凭这个反例直接宣布山南合作社一定有取消单吗？"
+        },
+        {
+          "beatId": "BEAT_E07_03_02",
+          "visual": "值班手册新增“测试反例卡 #07”；随后老周与陆工消息抵达，贴出两组几乎同名的数据库连接信息。",
+          "action": "两人将反例记录收进值班手册并注明“真实业务状态留待月报实查”；老周敲定试运行演示排期，陆工发来两组名称相近的练习库信息，为下周 E08 机房连库拉响序幕。",
+          "teacherStopHere": false
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "第一人称落点为陈一航（A 桌，邻座唐悦）。由“我”先凭基础样本结果相同提出两者可以互换、押上一杯咖啡，并试写省略范围限定的简写否定式被苏瑾拦下；最终由“我”记下这杯欠账的咖啡约定，留待后续回收。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "第一人称落点为唐悦（B 桌，邻座陈一航）。依然是隔壁的陈一航先认为结果一致就能互换并押咖啡、且先踩了省略范围限定的不安全坑；主角唐悦敏锐质疑“没成交不等于没下过单”，并共同把反例收进手册。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

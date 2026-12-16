@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E13",
+  "lessonNo": 13,
+  "week": 7,
+  "title": "范式与候选码",
+  "storyTitle": "我们真的要推倒重来吗",
+  "subtitle": "工单 T03 · 从宽表重构争议到 1NF/2NF/3NF/BCNF 判定",
+  "tickets": [
+    "T03"
+  ],
+  "stageId": "stage4",
+  "act": 2,
+  "room": "教室",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K052",
+    "K053",
+    "K054",
+    "K055",
+    "K056"
+  ],
+  "reviewKnowledgePoints": [
+    "K045",
+    "K046",
+    "K047",
+    "K051"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E11"
+    ],
+    "knowledge": [
+      "K045",
+      "K046",
+      "K047",
+      "K051"
+    ],
+    "skipEntryNotice": "教师跳过 E11/E12 直接进入 E13 时，自动载入“保守微调稿 vs 规范拆表稿”两份草图、10 行合成宽表及混合订单 O1301 样本，并自动屏蔽未经历的 E12 误改价回忆。"
+  },
+  "roles": [
+    "chen",
+    "tang",
+    "lu",
+    "zhou",
+    "xu"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "方案辩论博弈型",
+  "environment": {
+    "primaryEngine": "classroom_workshop",
+    "databaseName": "XiangNong_Stage4_NormLab",
+    "schemaStage": "stage4",
+    "verificationLabels": [
+      "[沙盒实时计算]",
+      "[教学模拟与预设推演]",
+      "[SQL Server 真实执行(待实机接入)]"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "studentPackageWhitelist": [
+    "./student-handbook.md",
+    "./student/任务书.md",
+    "./student/候选码与范式诊断工作纸.md",
+    "./student/许岚重构评审回信模板.md",
+    "./lab/01-宽表合成样例与1NF反例.json",
+    "./lab/02-函数依赖集与候选码推导.md"
+  ],
+  "teacherOnlyFiles": [
+    "./handbook.md",
+    "./teacher-guide.md",
+    "./teacher-runbook.md",
+    "./lab/03-1NF-2NF-3NF逐步分解与反例对照.sql",
+    "./lab/04-BCNF冷链专仓反例辨析.md"
+  ],
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "湘农鲜达试运行订单宽表中，桥头合作社（COOP_A）的联系电话重复出现 8 处且出现 3 个冲突号码。临近助农直播节点，陈一航担心推倒拆表耽误工期，唐悦坚持消除结构性冗余，两人各执一稿坐回工位，需用同一笔混合订单 O1301 做候选码求解与范式判定。",
+    "injectedArtifacts": [
+      "原始订单宽表 RawOrderSheet（10行合成样例，含 COOP_A 8行3号冲突）",
+      "混合订单 O1301（P1×2箱@55元 + P2×1箱@39元 = 149元）",
+      "陈一航保守微调草图（加长主键/2NF半成品）",
+      "唐悦规范拆表草图（3NF六表核心+结算日志预留）"
+    ],
+    "defaultPriorState": {
+      "wideTableRows": 10,
+      "coopARepeatedRows": 8,
+      "coopAConflictingPhones": 3,
+      "focusOrderId": "O1301",
+      "focusOrderHistoricalTotal": 149,
+      "skipE12Callbacks": true
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "episodeId": "E15",
+  "totalMinutes": 90,
+  "bufferMinutes": 6,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节：双口径需求拆解与 T05 单表查询统计（K081–K088）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E15_01",
+          "title": "两页动态开场：老周想用一个平均数回两封信",
+          "startMin": 0,
+          "endMin": 5,
+          "durationMinutes": 5,
+          "teachingStep": "opening",
+          "owner": "教师 + 系统播映",
+          "classroomAction": "播放 E15 两页动态开场，展示运营部与县助农办两封来信；老周急着把同一个社均数字回给两边，许岚用红笔圈出县里来信中的“全部”二字，正式拉开第三幕《消失的第三家合作社》。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "运营问“已成交合作社平均卖多少”，县里问“全部签约社销售情况”，这两封信能共用同一个平均数吗？"
+          ],
+          "fallbackNote": "跳课进入时直接展示两封来信截图与三社签约名单，不提及 E05 抽屉情节。"
+        },
+        {
+          "id": "SEG_E15_02",
+          "title": "业务问题与基础单表查询（K081/K082/K084/K085）",
+          "startMin": 5,
+          "endMin": 13,
+          "durationMinutes": 8,
+          "teachingStep": "business_problem",
+          "owner": "师生同步上机",
+          "classroomAction": "核对七表 2026-10 数据起点，演示并练习 SELECT 基本结构、列别名与计算列（Quantity * UnitPrice AS LineAmount）、DISTINCT 去重查看订单状态分布以及 ORDER BY 按金额降序排列。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "如果不加 DISTINCT 直接查订单里的合作社或客户编号，在统计家数时会出什么问题？"
+          ],
+          "fallbackNote": "机房无法连 SQL Server 时直接使用浏览器离线沙盒或本地 SQLite 脚本同步验证。"
+        },
+        {
+          "id": "SEG_E15_03",
+          "title": "执行前预测：零成交社隐身与 NULL 三值逻辑（K083）",
+          "startMin": 13,
+          "endMin": 21,
+          "durationMinutes": 8,
+          "teachingStep": "prediction",
+          "owner": "学生独立预测 + 全班投票",
+          "classroomAction": "定格两道执行前预测题：① 如果只从 Status='已支付' 的订单出发统计，当月零成交的合作社会出现在结果里吗？② 订单 O1502 的 Remark 为 NULL，执行 WHERE Remark = NULL 会返回几行？",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "写 WHERE Remark = NULL 为什么查不出 O1502？NULL 在 SQL 三值逻辑里代表什么？",
+            "从订单表出发统计，没卖出货的合作社根本没有已支付记录，它会变成 0 还是直接消失？"
+          ],
+          "fallbackNote": "若学生提前识破两道陷阱，立刻走 proactiveCatch 分支请学生解释原理并直接上机自证。"
+        },
+        {
+          "id": "SEG_E15_04",
+          "title": "机房操作验证：聚合、GROUP BY 与 WHERE vs HAVING（K083/K086–K088）",
+          "startMin": 21,
+          "endMin": 34,
+          "durationMinutes": 13,
+          "teachingStep": "operation",
+          "owner": "学生独立编码 + 教师巡场",
+          "classroomAction": "学生实操运行：① IS NULL vs = NULL 对照；② COUNT(*)=3 vs COUNT(Remark)=2 验证聚合函数忽略 NULL；③ 按合作社分组汇总（GROUP BY）；④ 对比 WHERE LineAmount >= 100（O1502 丢掉 80 元明细使 COOP_B 变成 120）与 HAVING SUM(LineAmount) >= 150（保留完整 COOP_B = 200）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "同样是筛选金额，为什么把条件写在 WHERE 里会让青溪合作社少了 80 元，写在 HAVING 里才是完整 200 元？"
+          ],
+          "fallbackNote": "重点巡视学生 GROUP BY 非聚合列漏写报错问题，当场点明 SQL 规范要求。"
+        },
+        {
+          "id": "SEG_E15_05",
+          "title": "观察单表结果与边界确认：150 元里少了谁",
+          "startMin": 34,
+          "endMin": 45,
+          "durationMinutes": 11,
+          "teachingStep": "observation",
+          "owner": "全班对账观察",
+          "classroomAction": "汇总第一节结果：从已支付订单表出发，仅看到 COOP_A = 100 元、COOP_B = 200 元，两社合计 300 元、社均 150 元；对照三社签约清单，第三家山南合作社 COOP_C 在单表查询中彻底缺席，明确进入第二节多表连接与子查询的必要性。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "单查已支付订单得出的 150 元本身算错了吗？它能回答运营的问题，为什么不能回答县里的问题？"
+          ],
+          "fallbackNote": "课间提醒学生保存第一节单表对比记录，第二节直接在同库扩展多表查询。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节：T06 连接、子查询、集合快照与双口径汇报（K089–K099）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E15_06",
+          "title": "对照反例实操：四类连接与 LEFT JOIN 退化陷阱（K089–K092）",
+          "startMin": 45,
+          "endMin": 58,
+          "durationMinutes": 13,
+          "teachingStep": "counterexample",
+          "owner": "师生联动上机",
+          "classroomAction": "依次演练并对照四组连接：① INNER JOIN（2行：100/200，均 150）；② 反例 LEFT JOIN + WHERE o.Status='已支付'（退化回 2 行，再次吞掉 COOP_C）；③ 正确 LEFT JOIN（条件放 ON 或派生表）与等价 RIGHT JOIN + COALESCE 补零（3行：100/200/0，均 100）；④ Product 表 SELF JOIN 找出同分类高价商品对（6对）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "明明写了 LEFT JOIN，为什么在 WHERE 里加一句 o.Status = '已支付' 后，COOP_C 又不见了？",
+            "为什么 SQL 里可以用自连接比较同一张商品表里不同商品的价格？别名起什么作用？"
+          ],
+          "fallbackNote": "若机房版本差异或时间偏紧，RIGHT JOIN 以等价改写示例讲解，核心实操锁定 LEFT JOIN 防退化与 SELF JOIN。"
+        },
+        {
+          "id": "SEG_E15_07",
+          "title": "原因分析与进阶语法：四类子查询、UNION 与 TOP / SELECT INTO（K093–K099）",
+          "startMin": 58,
+          "endMin": 70,
+          "durationMinutes": 12,
+          "teachingStep": "root_cause",
+          "owner": "教师精讲 + 分类实操",
+          "classroomAction": "逐一攻克剩余 7 个 K 号：① IN 找已成交社与 NOT IN 遇 NULL 变空集反例（K093）；② NOT EXISTS 安全找回 COOP_C（K094）；③ 标量比较子查询找超均额订单 O1502（200>150，K095）；④ 相关子查询逐社算总额对照（K096）；⑤ UNION 合并有成交与待回访形成完整 3 社名单（K097）；⑥ 静态语法核对 SQL Server 专属 TOP (2) 与 SELECT INTO 快照表（K098/K099，注明 SQLite 沙盒等效写法及待机房实测）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "同样是找“不在已支付名单里的合作社”，为什么工程上更推荐 NOT EXISTS 而不是 NOT IN？",
+            "TOP (2) 和 SELECT INTO 属于 SQL Server 语法，在离线沙盒里能冒充 SQL Server 实测吗？"
+          ],
+          "fallbackNote": "相关子查询与 SELECT INTO 重点讲清执行逻辑与方言边界，完整 T-SQL 脚本附在 lab/03 供机房验证。"
+        },
+        {
+          "id": "SEG_E15_08",
+          "title": "业务解释：分栏写清 150 元与 100 元双口径说明",
+          "startMin": 70,
+          "endMin": 79,
+          "durationMinutes": 9,
+          "teachingStep": "business_explanation",
+          "owner": "学生填写回信 + 代表展示",
+          "classroomAction": "学生填写《给老周的双口径统计说明模板》，并列呈现两套数字：运营口径（已成交 2 社：COOP_A=100、COOP_B=200，社均 150 元）与县里口径（全部签约 3 社：100/200/0，社均 100 元 + 单独列出零成交待核名单 COOP_C），并回应许岚“为何只报一个平均数不够”。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果只告诉县里“全社平均 100 元”，却不附零成交名单，县里能知道具体该去帮扶哪一家吗？"
+          ],
+          "fallbackNote": "抽查 1–2 份学生回信，核对是否同时给出分母定义、零成交名单与验证口径标签。"
+        },
+        {
+          "id": "SEG_E15_09",
+          "title": "剧情铺垫与值班手册更新：漂亮的 150 元月报",
+          "startMin": 79,
+          "endMin": 84,
+          "durationMinutes": 5,
+          "teachingStep": "handover_summary",
+          "owner": "系统剧情 + 手册整理",
+          "classroomAction": "收束本课剧情：唐悦按运营要求先做出一张排版漂亮、逐笔相符的月报（社均 150 元），准备明天做单表明细复核；全班把《SQL 执行顺序与口径防坑自查卡》补进值班手册，自然衔接 E16《实验四 · 简单查询》与 E17《实验五 · 高级查询》。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "下节课实验四要独自交单表查询脚本，怎样证明自己没把单笔金额过滤和整月合计过滤写混？"
+          ],
+          "fallbackNote": "提示教师确认是否将“双口径分母共识”写入本班跨课记忆。"
+        },
+        {
+          "id": "SEG_E15_10",
+          "title": "机动缓冲与机房脚本答疑收尾",
+          "startMin": 84,
+          "endMin": 90,
+          "durationMinutes": 6,
+          "teachingStep": "buffer",
+          "owner": "教师巡场答疑",
+          "classroomAction": "集中解答学生在相关子查询、NOT IN 遇 NULL、LEFT JOIN 条件放置位置等方面的常见疑问，回收《双口径查询实操记录单》。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "今天 19 个查询知识点中，哪一条语句在自己机子上第一次报错？报错信息指出了什么？"
+          ],
+          "fallbackNote": "若前面机房实操超时，本 6 分钟机动缓冲直接吸收延误。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "当第 1 节结束超过第 48 分钟，或第 2 节进入 SEG_E15_07 时剩余时间不足 28 分钟时启用精简方案。",
+    "cuttableSegments": [
+      "SEG_E15_06 中 RIGHT JOIN 与 SELF JOIN 由学生手敲改为教师演示对比脚本（省 4 分钟）",
+      "SEG_E15_07 中 SELECT INTO 与 TOP (n) 精简为对照卡片快讲，留作课后机房补验（省 3 分钟）",
+      "SEG_E15_10 缓冲段压缩至 3 分钟用于收尾提交（省 3 分钟）"
+    ],
+    "minimumCorePath": "保底必须完整走完：双来信分母拆解 → IS NULL 与 WHERE/HAVING 实操对照 → INNER JOIN(150元) vs LEFT JOIN 退化反例 vs 正确外连接(100元) → NOT EXISTS 找回 COOP_C → 双口径说明汇报。",
+    "timeSavedMinutes": 10
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "云端 AI 角色临场点评",
+      "阿里云百炼流式语音合成"
+    ],
+    "localSubstitutes": [
+      "本地预览器 preview/widgets.js（seven_step_card_flow 纯离线步进）",
+      "本地离线 SQLite 沙盒执行 lab/01 与 lab/02 脚本（标注【沙盒实算】）",
+      "lab/03 T-SQL 专属方言对照表与本地 student/ 记录单（标注【静态语法核对/尚待机房验证】）"
+    ],
+    "continuitySteps": "断网或无 SQL Server 实例时，按 F7 切至纯字幕模式，采用离线 SQLite 沙盒完整复算 K081–K097 全部查询数值，对 SQL Server 专属的 TOP (n) 与 SELECT INTO 切换至静态语法核对卡片，并在交接回信中明确标出“尚待机房验证”，保障 90 分钟课程零中断。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E15_01",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "skip_to_next"
+      ],
+      "promptForClass": "先读完老周转发的两封邮件：如果只回一个平均数，哪一方会拿到误导性结论？"
+    },
+    {
+      "segmentId": "SEG_E15_03",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "step_back"
+      ],
+      "promptForClass": "运行前先预测：WHERE Remark = NULL 返回几行？从已支付订单查起，零成交社是显示 0 还是直接消失？"
+    },
+    {
+      "segmentId": "SEG_E15_04",
+      "allowedActions": [
+        "pause_F8",
+        "reset_lab",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "对比两条语句结果：为何 WHERE 过滤明细后 COOP_B 变成 120 元，而 HAVING 过滤汇总后才是 200 元？"
+    },
+    {
+      "segmentId": "SEG_E15_06",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "reset_lab",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "盯紧返回行数：为什么 LEFT JOIN 加上 WHERE o.Status='已支付' 后还是只剩 2 行？条件该挪到哪？"
+    },
+    {
+      "segmentId": "SEG_E15_08",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "把 150 元和 100 元并排写进回信，各自的分母是谁？除了平均数之外还必须附上什么？"
+    }
+  ]
+}

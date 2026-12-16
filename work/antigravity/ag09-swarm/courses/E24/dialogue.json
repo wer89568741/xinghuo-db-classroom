@@ -1,0 +1,289 @@
+{
+  "episodeId": "E24",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E24_01",
+      "actId": "act_01",
+      "speaker": "xu",
+      "emotion": "calm_smile",
+      "text": "今天你们值班。我下午来接手，想亲眼看看，这份备份能把生意带回哪一分钟。",
+      "spokenText": "今天你们值班。我下午来接手，想亲眼看看，这份备份能把生意带回哪一分钟。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": "../../../../../public/e24/voice/xuStart.wav",
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E24_02",
+      "actId": "act_01",
+      "speaker": "su",
+      "emotion": "focused",
+      "text": "等会儿换我照手册做。你们只能在旁边看，我在哪一步停住，就请你们补哪一步。",
+      "spokenText": "等会儿换我照手册做。你们只能在旁边看，我在哪一步停住，就请你们补哪一步。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": "../../../../../public/e24/voice/suStart.wav",
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E24_03",
+      "actId": "act_01",
+      "speaker": "tang",
+      "emotion": "wry_smile",
+      "text": "陆工这回真休上假了。杯子还在，人走了。岚姐刚发的邮件，你敢先点开吗？",
+      "spokenText": "陆工这回真休上假了。杯子还在，人走了。岚姐刚发的邮件，你敢先点开吗？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": "../../../../../public/e24/voice/tangStart.wav",
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "陆工这回真休上假了。杯子还在，人走了。岚姐刚发的邮件，你敢先点开吗？",
+        "tang": "保温杯还在，我差点把问题发给陆工。今天咱俩值班，先看岚姐那封邮件吧。"
+      }
+    },
+    {
+      "id": "DLG_E24_04",
+      "actId": "act_03",
+      "speaker": "tang",
+      "emotion": "curious",
+      "text": "多一笔订单就把整库再背一遍？要不问问，有没有只记变化的办法？",
+      "spokenText": "多一笔订单就把整库再背一遍？要不问问，有没有只记变化的办法？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": "../../../../../public/e24/voice/tangDiff.wav",
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "多一笔订单就把整库再背一遍？要不问问，有没有只记变化的办法？",
+        "tang": "再备一整份肯定稳。等一下，要是一天多两万单呢？"
+      }
+    },
+    {
+      "id": "DLG_E24_05",
+      "actId": "act_04",
+      "speaker": "xu",
+      "emotion": "probing",
+      "text": "文件我看见了。换个空库，你能把刚才那笔生意找回来吗？",
+      "spokenText": "文件我看见了。换个空库，你能把刚才那笔生意找回来吗？",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": "../../../../../public/e24/voice/xuProof.wav",
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E24_06",
+      "actId": "act_04",
+      "speaker": "su",
+      "emotion": "analytical",
+      "text": "我会把两个副本排在一起看。同一个单号，哪边有、哪边没有？",
+      "spokenText": "我会把两个副本排在一起看。同一个单号，哪边有、哪边没有？",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": "../../../../../public/e24/voice/suProof.wav",
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E24_07",
+      "actId": "act_06",
+      "speaker": "xu",
+      "emotion": "serious",
+      "text": "先保留现场。客户那边我来解释，你们告诉我，哪一笔正常订单必须留下？",
+      "spokenText": "先保留现场。客户那边我来解释，你们告诉我，哪一笔正常订单必须留下？",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": "../../../../../public/e24/voice/xuIncident.wav",
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E24_08",
+      "actId": "act_07",
+      "speaker": "su",
+      "emotion": "alert",
+      "text": "别急着点确定。你选的那个时刻，是下单前，还是提交后？",
+      "spokenText": "别急着点确定。你选的那个时刻，是下单前，还是提交后？",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": "../../../../../public/e24/voice/suIncident.wav",
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E24_09",
+      "actId": "act_08",
+      "speaker": "xu",
+      "emotion": "calm_sharp",
+      "text": "先问一句，查配送的人，为什么能改商品价格？他真正需要看见什么？",
+      "spokenText": "先问一句，查配送的人，为什么能改商品价格？他真正需要看见什么？",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": "../../../../../public/e24/voice/xuAccess.wav",
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E24_10",
+      "actId": "act_08",
+      "speaker": "su",
+      "emotion": "strict",
+      "text": "回收完别换人。还用刚才那位客服，再点一次。",
+      "spokenText": "回收完别换人。还用刚才那位客服，再点一次。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": "../../../../../public/e24/voice/suAccess.wav",
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E24_11",
+      "actId": "act_09",
+      "speaker": "su",
+      "emotion": "satisfied",
+      "text": "行吧，这次算你们通关了。",
+      "spokenText": "行吧，这次算你们通关了。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": "../../../../../public/e24/voice/suPass.wav",
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E24_12",
+      "actId": "act_09",
+      "speaker": "lu",
+      "emotion": "phone_quick",
+      "text": "数据库怎么了？",
+      "spokenText": "数据库怎么了？",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": "../../../../../public/e24/voice/luCall.wav",
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E24_13",
+      "actId": "act_09",
+      "speaker": "chen",
+      "emotion": "warm_smile",
+      "text": "没事，陆工。想问问您回来喝什么咖啡？",
+      "spokenText": "没事，陆工。想问问您回来喝什么咖啡？",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": "../../../../../public/e24/voice/chenCall.wav",
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "没事，陆工。想问问您回来喝什么咖啡？",
+        "tang": "没事，陆工。想问问您回来喝什么咖啡？"
+      }
+    },
+    {
+      "id": "DLG_E24_14",
+      "actId": "act_09",
+      "speaker": "lu",
+      "emotion": "relieved",
+      "text": "……保温杯里还有。",
+      "spokenText": "保温杯里还有。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": "../../../../../public/e24/voice/luCup.wav",
+      "pauseAfter": true
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E24_01",
+      "label": "问许岚：为什么非要另库还原？",
+      "targetRole": "xu",
+      "promptTemplate": "结合当前备份文件与事故现场，请从对外承诺与留存现场角度追问为何不能直接覆盖原库。",
+      "allowedHintLevels": [1, 2],
+      "expectedEvidenceRef": "四库对比结果（原库保留证据，_Time 证明恢复可行）",
+      "offlineFallbackText": "客户问的是能找回哪一笔。先保留原库现场，在另库证明原价和王五订单都在，再决定怎么恢复。"
+    },
+    {
+      "triggerId": "TRG_E24_02",
+      "label": "问苏瑾：差异与日志还原为何报 3117/4305/4326？",
+      "targetRole": "su",
+      "promptTemplate": "根据学生当前选择的备份顺序与恢复状态，用边界测试思路追问 LSN 连续性与 NORECOVERY 的作用。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "独立恢复顺序推演台校核日志",
+      "offlineFallbackText": "先看前一步是不是已经选了 RECOVERY 联机（3117），再核对日志起点有没有缺口（4305）或终点是不是太早（4326）。"
+    },
+    {
+      "triggerId": "TRG_E24_03",
+      "label": "问客服小林：配送核对最少需要哪些字段？",
+      "targetRole": "kefu",
+      "promptTemplate": "以客服日常核对李四 O24051 配送的真实业务诉求回应，不主动讲解安全理论。",
+      "allowedHintLevels": [1],
+      "expectedEvidenceRef": "vw_DeliveryLookup 四列定义",
+      "offlineFallbackText": "我得按单号答复客户，能看到订单状态、城市和电话尾号就够核对身份了，不用把整张顾客表全发给我。"
+    },
+    {
+      "triggerId": "TRG_E24_04",
+      "label": "问老周：首日纸单的物流缺口怎么交接？",
+      "targetRole": "zhou",
+      "promptTemplate": "站在合作社与客户对接角度，区分数据库能核对的订单金额与必须向仓库核实的发货车次。",
+      "allowedHintLevels": [1, 2],
+      "expectedEvidenceRef": "交接回信中的物流责任方与下一步",
+      "offlineFallbackText": "纸上只写了本车发完，另一车的出库单和签收单数据库里没有，交接单上必须写明找仓库核实。"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "xu",
+      "knowsInThisEpisode": [
+        "陆工今日休假获批、首日两张纸单存档、合作社询问容灾底线、全店一元误改价需保留现场、客服索要顾客表需按最小权限把关"
+      ],
+      "doesNotKnowYet": [
+        "仓库未回传的分车签收单最终结果、学生课后个人机房实测是否已补齐"
+      ],
+      "allowedFocus": "对外承诺边界、演示与上线分栏、事故现场保全、交接签收把关",
+      "forbiddenActions": [
+        "不替教师打分",
+        "不替学生编写或运行 T-SQL 还原与授权脚本",
+        "证据不全时不得擅自宣布蓝文件夹正式签收"
+      ],
+      "hintLadder": [
+        "客户关心的是“哪一笔订单还在、金额对不对”，你拿哪份回查结果回答他？",
+        "把“本次演练已经证明的”和“必须另找仓库或机房复核的”分成两栏写清楚。",
+        "交接邮件至少写明：四库差异、首日纸单缺口、接手人卡点、物流责任方和待办下一步。"
+      ]
+    },
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "四表 XiangNong_Lab 结构与初始 3/4/155 数据、12 组恢复顺序推演规则、13 类官方错误码口径、08 最小权限六步验证清单"
+      ],
+      "doesNotKnowYet": [
+        "学生在真实机房尚未运行的脚本实际结果（未运行只能标待测）"
+      ],
+      "allowedFocus": "还原顺序反例、物理文件重定位、LSN 基线校验、同一身份权限回收复查、换手卡点审查",
+      "forbiddenActions": [
+        "不把模拟结果宣称为真实 SQL Server 已通过",
+        "不直接给出完整参考解答或代填交接表",
+        "不替学生执行 REVOKE 或 REVERT"
+      ],
+      "hintLadder": [
+        "让我照你的手册一步步点，如果停在“正在还原”或者报错，你先看哪一个消息编号？",
+        "核对三件事：完整基线是否先用 NORECOVERY、物理文件名有没有重定位、回收权限后是否用同一身份复查。",
+        "检查 _Full/_Diff/_Time 的物理文件是否指向新库名，并用 EXECUTE AS 与同连接 REVERT 核验 229。"
+      ]
+    },
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "仅在终幕电话接通后得知两位新人已完成交班；在值班手册里留下了操作框架与最后一页“打我电话”"
+      ],
+      "doesNotKnowYet": [
+        "休假期间办公室里发生的一元误改价演练和客服要表细节（本课全程不返岗，不参与中间幕次现场带教）"
+      ],
+      "allowedFocus": "仅终幕电话简短回应，体现成长线“放心休假”收官",
+      "forbiddenActions": [
+        "不得在第 1–8 幕回到办公室工位发言",
+        "不得代替实习生处理当日值班备份、还原或权限问题"
+      ],
+      "hintLadder": [
+        "（本课陆工休假中，仅可通过查阅他留下的值班手册获取方法）",
+        "（请先查阅值班手册的恢复模式对照表与错误码速查表）",
+        "（如确需确认边界，请向在岗的苏师姐或许岚汇报核对）"
+      ]
+    },
+    {
+      "roleId": "kefu",
+      "knowsInThisEpisode": [
+        "客户李四下单 O24051（206 元）、客户反映商品变成 1 元、需要核对李四配送进度与城市/尾号"
+      ],
+      "doesNotKnowYet": [
+        "数据库底层 LSN、恢复模式、视图所有权链或 GRANT/REVOKE 语法细节"
+      ],
+      "allowedFocus": "从客服一线业务角度提出订单查询与配送核对需求，配合说明最少需要哪些字段",
+      "forbiddenActions": [
+        "不得化身数据库教师讲解四级安全模型或 SQL 语法",
+        "不得索要真实学生信息或真实手机号"
+      ],
+      "hintLadder": [
+        "我只想帮客户确认这笔单发到哪个城市、核对下尾号，是不是不用给我整张顾客表？",
+        "如果只开放一个配送查询画面，把订单号、状态、城市和带星号的电话给我看就够了。",
+        "权限收回之后我这边查不到数据了，正好说明离岗后不会继续看到客户资料。"
+      ]
+    }
+  ]
+}

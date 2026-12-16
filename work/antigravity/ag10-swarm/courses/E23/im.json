@@ -1,0 +1,218 @@
+{
+  "episodeId": "E23",
+  "channels": [
+    {
+      "channelId": "CH_E23_PROJ",
+      "type": "project_group",
+      "name": "湘农鲜达研发一组项目群",
+      "members": [
+        "xu",
+        "lu",
+        "su",
+        "zhou",
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "CH_E23_LIVE_OPS",
+      "type": "work_group",
+      "name": "助农直播夜值守频道",
+      "members": [
+        "xu",
+        "lu",
+        "su",
+        "zhou",
+        "chen",
+        "tang",
+        "coop_c_rep",
+        "system"
+      ]
+    },
+    {
+      "channelId": "CH_E23_DM",
+      "type": "dm",
+      "name": "邻座私聊",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E23_01",
+      "channelId": "CH_E23_LIVE_OPS",
+      "sender": "coop_c_rep",
+      "order": 1,
+      "triggerCondition": "ACT_E23_01 开场播报山南合作社首单",
+      "text": "谢谢星火数科的老师和同学们！我们山南合作社今晚第一笔实付订单 O23001 已经收到啦，明天一早采摘装箱发车！",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E23_01"
+      }
+    },
+    {
+      "msgId": "IM_E23_02",
+      "channelId": "CH_E23_LIVE_OPS",
+      "sender": "system",
+      "order": 2,
+      "triggerCondition": "ACT_E23_01 P1 最后一箱抢购并发冲突触发",
+      "text": "【并发告警】商品 P1 黔阳冰糖橙剩余 1 箱阶段出现 2 条成功下单通知（会话 S1 / S2 同秒提交），请立即核查库存与订单一致性。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E23_01"
+      }
+    },
+    {
+      "msgId": "IM_E23_03",
+      "channelId": "CH_E23_LIVE_OPS",
+      "sender": "xu",
+      "order": 3,
+      "triggerCondition": "ACT_E23_01 告警出现后许岚决策止损",
+      "text": "我已暂停 P1 抢购入口，其他商品和 C 社通道保持正常。所有原始订单和通知原封不动保留；若是彩排提前拦截的班级，直接在彩排副本复现复测即可。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E23_01"
+      }
+    },
+    {
+      "msgId": "IM_E23_04",
+      "channelId": "CH_E23_PROJ",
+      "sender": "lu",
+      "order": 4,
+      "triggerCondition": "ACT_E23_01 许岚暂停入口后陆工稳住军心",
+      "text": "我还在工位，保温杯刚续满热水。这集我值过夜班，别慌——先做预测，再在独立副本开两个会话复现。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E23_02"
+      }
+    },
+    {
+      "msgId": "IM_E23_05",
+      "channelId": "CH_E23_DM",
+      "sender": "tang",
+      "order": 5,
+      "triggerCondition": "ACT_E23_02 进入主角电脑开始取证时邻座分工",
+      "text": "分工一下：你盯双会话副本复现，我把原订单、库存和通知三本账先对齐，谁都不许手快直接改正式表。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "（唐悦发来）分工一下：你搭双会话测试副本复现，我先把库存、成功订单和通知三本账对齐，谁都不许动正式表。",
+        "tang": "（陈一航发来）我来搭独立双会话副本把超卖重现出来，你帮我核对三本账和汇报分栏，这次我肯定等你看完再点确认。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E23_02"
+      }
+    },
+    {
+      "msgId": "IM_E23_06",
+      "channelId": "CH_E23_PROJ",
+      "sender": "su",
+      "order": 6,
+      "triggerCondition": "ACT_E23_03 学生完成条件扣减首次运行后",
+      "text": "提醒一下：先读后改那版最终库存也是 0。复测验收我要看三证齐备——Stock=0、成功订单=1、成功通知=1，外加两个会话的 @@ROWCOUNT。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E23_03"
+      }
+    },
+    {
+      "msgId": "IM_E23_07",
+      "channelId": "CH_E23_PROJ",
+      "sender": "su",
+      "order": 7,
+      "triggerCondition": "ACT_E23_04 切入四种隔离级别对照环节",
+      "text": "并发不只有超卖：把会话 B 固定在同一事务里连续读四次，依次切四档隔离级别，看看脏读、不可重复读、幻读各在哪个档位被拦住。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E23_04"
+      }
+    },
+    {
+      "msgId": "IM_E23_08",
+      "channelId": "CH_E23_PROJ",
+      "sender": "lu",
+      "order": 8,
+      "triggerCondition": "ACT_E23_05 启动独立死锁实验组",
+      "text": "死锁实验另用 P1=5、P2=5 的干净初态，别污染前面的超卖证据。注意看锁等待环路，机房实测记得把 SQL Server 1205 报错原文和执行环境写清楚。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E23_05"
+      }
+    },
+    {
+      "msgId": "IM_E23_09",
+      "channelId": "CH_E23_LIVE_OPS",
+      "sender": "zhou",
+      "order": 9,
+      "triggerCondition": "ACT_E23_06 恢复建议提交并进入分工确认",
+      "text": "收到整理好的处置清单！线上涉及的两位顾客由我逐一电话沟通解释，C 社首单也已同步仓库准备明天发出。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E23_06"
+      }
+    },
+    {
+      "msgId": "IM_E23_10",
+      "channelId": "CH_E23_PROJ",
+      "sender": "lu",
+      "order": 10,
+      "triggerCondition": "ACT_E23_06 结尾陆工交班收尾",
+      "text": "第一天的纸单我已经夹进值班手册了。并发防超卖和按序防死锁两页写得很扎实——明天我真休假了，大家早点休息。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E23_06"
+      }
+    }
+  ]
+}

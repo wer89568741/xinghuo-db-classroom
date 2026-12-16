@@ -1,0 +1,1002 @@
+{
+  "disclaimer": "本结果由 AI 多角色模拟体验脚本生成，未进行真人学生或真人教师试讲。",
+  "generatedAt": "2026-12-15T10:49:33.079Z",
+  "staticSummary": {
+    "totalEpisodes": 24,
+    "withStudentHandbook": 24,
+    "withPackageDir": 24,
+    "totalStaticIssues": 5
+  },
+  "staticResults": [
+    {
+      "episodeId": "E01",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 1,
+      "sqlChecks": [
+        {
+          "file": "04-first-connection-check.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E02",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 0,
+      "sqlChecks": [],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E03",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 0,
+      "sqlChecks": [],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E04",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 0,
+      "sqlChecks": [],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E05",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 0,
+      "sqlChecks": [],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E06",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 0,
+      "sqlChecks": [],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E07",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 0,
+      "sqlChecks": [],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E08",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 2,
+      "sqlChecks": [
+        {
+          "file": "01-环境身份四项核对.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "02-连错库与跨架构反例诊断.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E09",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 4,
+      "sqlChecks": [
+        {
+          "file": "01-无约束反例.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "02-加约束建表.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "03-五组边界验证.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "04-错误反例与恢复.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E10",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 5,
+      "sqlChecks": [
+        {
+          "file": "00-机房环境与空库核对.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "01-从空库建三表与合法基线.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "02-保留数据增产地列与边界验算.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "03-交换脚本反例与同库幂等复跑.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "04-订单明细个人迁移参考与反例.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E11",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 0,
+      "sqlChecks": [],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E12",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 3,
+      "sqlChecks": [
+        {
+          "file": "01-起点初始化与先查核验.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "02-无WHERE误改反例与回滚恢复.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "03-增删改定向实操与回查验证.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E13",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 1,
+      "sqlChecks": [
+        {
+          "file": "03-1NF-2NF-3NF逐步分解与反例对照.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E14",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 1,
+      "sqlChecks": [
+        {
+          "file": "01-七表定稿与回连校验.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": [
+        {
+          "persona": "P1/P5",
+          "pain": "手册与网页不一致",
+          "detail": "E14 interactions.json 仍残留 E13 错配提示"
+        }
+      ]
+    },
+    {
+      "episodeId": "E15",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 3,
+      "sqlChecks": [
+        {
+          "file": "01-七表2026-10试运行起点.sql",
+          "hasGuard": false,
+          "hasUseOrHint": false,
+          "hasBareDrop": true
+        },
+        {
+          "file": "02-简单查询连接子查询与反例实算.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "03-TSQL专属语法TOP与SELECT_INTO对照.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": [
+        {
+          "persona": "P3/P4",
+          "pain": "不知道选哪个库",
+          "detail": "E15/lab/01-七表2026-10试运行起点.sql 缺少实验库归属安全校验"
+        },
+        {
+          "persona": "P3",
+          "pain": "误删风险",
+          "detail": "E15/lab/01-七表2026-10试运行起点.sql 存在无保护 DROP 语句"
+        }
+      ]
+    },
+    {
+      "episodeId": "E16",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 2,
+      "sqlChecks": [
+        {
+          "file": "01-初始化七表与E16单表样本.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "02-单表查询标准参考与反例对照.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E17",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 5,
+      "sqlChecks": [
+        {
+          "file": "01-初始化数据.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "02-内连接150元对比.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "03-外连接WHERE过滤陷阱反例.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "04-正确外连接与子查询100元口径.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "05-核对脚本.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E18",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 2,
+      "sqlChecks": [
+        {
+          "file": "01-七表样本与运营视图.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "02-索引创建与失效改写.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E19",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 3,
+      "sqlChecks": [
+        {
+          "file": "01-跨社退货样例与集合对账.sql",
+          "hasGuard": false,
+          "hasUseOrHint": false,
+          "hasBareDrop": true
+        },
+        {
+          "file": "02-SQLServer游标五步逐社结算模板.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "03-游标三大反例与集合改写对照.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": [
+        {
+          "persona": "P3/P4",
+          "pain": "不知道选哪个库",
+          "detail": "E19/lab/01-跨社退货样例与集合对账.sql 缺少实验库归属安全校验"
+        },
+        {
+          "persona": "P3",
+          "pain": "误删风险",
+          "detail": "E19/lab/01-跨社退货样例与集合对账.sql 存在无保护 DROP 语句"
+        }
+      ]
+    },
+    {
+      "episodeId": "E20",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 4,
+      "sqlChecks": [
+        {
+          "file": "01-整数除法与货币浮点精度对照.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "02-字符截断与日期时间类型核对.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "03-变量赋值差异与全局变量核对.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "04-运算符优先级与NULL防护对照.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E21",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 4,
+      "sqlChecks": [
+        {
+          "file": "01-批处理GO与变量作用域反例与修复.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "02-控制流漏BEGIN_END与CASE边界反例.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "03-内置函数与三类自定义函数核对.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "04-WHILE循环边界与集合写法对照.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E22",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 5,
+      "sqlChecks": [
+        {
+          "file": "01-初始化七表下单起点.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "02-反例-双扣库存与单行触发器.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "03-修复-下单存储过程与集合触发器.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "04-DDL触发器防直播前误删表.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "05-百箱双窗测试与边界记录.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E23",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 5,
+      "sqlChecks": [
+        {
+          "file": "01-初始化七表并发起点.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "02-双会话丢失修改复现.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "03-条件扣减与事务修复.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "04-隔离级别对照演练.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        },
+        {
+          "file": "05-死锁双会话复现与修复.sql",
+          "hasGuard": true,
+          "hasUseOrHint": true,
+          "hasBareDrop": false
+        }
+      ],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    },
+    {
+      "episodeId": "E24",
+      "hasStudentHandbook": true,
+      "hasHandbook": true,
+      "hasLesson": true,
+      "hasStory": true,
+      "hasInteractions": true,
+      "sqlCount": 0,
+      "sqlChecks": [],
+      "pkgExists": true,
+      "pkgFileCount": 4,
+      "issues": []
+    }
+  ],
+  "browserResults": {
+    "skipped": false,
+    "baseUrl": "http://127.0.0.1:4399",
+    "viewportChecks": [
+      {
+        "viewport": "1920x1080",
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "overflowX": false,
+        "bodyFont": 15,
+        "visibleControls": 70,
+        "tinyButtons": 0,
+        "smallTextNodes": 0
+      },
+      {
+        "viewport": "1366x768",
+        "scrollWidth": 1366,
+        "clientWidth": 1366,
+        "overflowX": false,
+        "bodyFont": 15,
+        "visibleControls": 70,
+        "tinyButtons": 0,
+        "smallTextNodes": 0
+      },
+      {
+        "viewport": "1024x768",
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "overflowX": false,
+        "bodyFont": 15,
+        "visibleControls": 70,
+        "tinyButtons": 0,
+        "smallTextNodes": 0
+      }
+    ],
+    "episodeLogs": [
+      {
+        "episodeId": "E01",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": false,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E02",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E03",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E04",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E05",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E06",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E07",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E08",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E09",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E10",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E11",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E12",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E13",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E14",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E15",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E16",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E17",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E18",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E19",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E20",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E21",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E22",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E23",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      },
+      {
+        "episodeId": "E24",
+        "loaded": true,
+        "overflowX": false,
+        "hasOpening": true,
+        "hasWidget": true,
+        "hasResetBtn": true,
+        "hasNextGuide": true,
+        "crossEpisodeLeak": false,
+        "hasNaNOrUndefined": false,
+        "notes": []
+      }
+    ],
+    "consoleErrors": [
+      "[1920x1080] Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "[1920x1080] Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "[1366x768] Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "[1024x768] Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "[walk] Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "pageErrors": []
+  }
+}

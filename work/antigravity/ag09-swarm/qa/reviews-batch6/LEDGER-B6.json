@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewer": "b-course-e02 (Verifier-6)",
+  "reviewDir": "qa/reviews-batch6",
+  "updatedAt": "2026-12-15",
+  "records": [
+    {
+      "target": "E05",
+      "title": "逻辑设计与物理设计（《陆工的抽屉里有什么》）",
+      "author": "a-story-cast",
+      "round": 2,
+      "verdict": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0
+      },
+      "defects": [],
+      "reviewFile": "qa/reviews-batch6/E05-review.md",
+      "verifiedCommands": [
+        "python -X utf8 tools/context.py E05 K025",
+        "node work/antigravity/ag09-swarm/courses/E05/lab/evaluate-changes.mjs",
+        "node work/antigravity/ag09-swarm/courses/E05/tests/verify-e05.mjs",
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E05 --no-report --run-lesson-tests"
+      ],
+      "summary": "第2轮复核全部通过（P0=0, P1=0, P2=0）：DEF-E05-01 已彻底修复（新增纯净题面 change-requests-brief-e05.json 供邮件附件，答案版 change-requests-e05.json 纳入 teacherOnlyFiles），2项P2同步清零，evaluate-changes 6/6、verify-e05 12/12、validate-all PASS [P0=0, P1=0, 时长=90分]。"
+    }
+  ]
+}

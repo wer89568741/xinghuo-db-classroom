@@ -1,0 +1,104 @@
+{
+  "episodeId": "E12",
+  "channels": [
+    {
+      "channelId": "CH_E12_DM_INTERNS",
+      "type": "dm",
+      "name": "邻座私聊（陈一航 ↔ 唐悦）",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "CH_E12_WORK_GROUP",
+      "type": "work_group",
+      "name": "湘农鲜达 · 研发一组",
+      "members": [
+        "xu",
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E12_01",
+      "channelId": "CH_E12_DM_INTERNS",
+      "sender": "tang",
+      "order": 1,
+      "triggerCondition": "展示测试商城全场一元截屏后",
+      "text": "截图我存好了，放心没发大群。咱先把独立副本还原到 2、3、4 元，别手忙脚乱再把证据盖没了。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "截图我存好了，放心没往外乱传。咱先把独立副本还原到 2、3、4 元，按步骤先查再改。",
+        "tang": "我给小陈发消息稳住他：截图我存好了，先别覆盖现场，咱们在独立副本按起点 2、3、4 元一步步复原。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT1"
+      }
+    },
+    {
+      "msgId": "IM_E12_02",
+      "channelId": "CH_E12_WORK_GROUP",
+      "sender": "lu",
+      "order": 2,
+      "triggerCondition": "进入独立副本事务回滚实操阶段",
+      "text": "提醒一句：在 SSMS 或沙盒跑改价/删数前，先把 WHERE 条件复制进 SELECT 跑一遍，返回几行再决定动不动手。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT2"
+      }
+    },
+    {
+      "msgId": "IM_E12_03",
+      "channelId": "CH_E12_WORK_GROUP",
+      "sender": "su",
+      "order": 3,
+      "triggerCondition": "完成定向 UPDATE 回查 (1,3,4) 后",
+      "text": "改价证据我看过了，影响 1 行且 P2/P3 仍是 3 和 4。接下来顺手把新品 INSERT 和测试品 DELETE 也按同样规矩过一遍，我来盯边界反例。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT3"
+      }
+    },
+    {
+      "msgId": "IM_E12_04",
+      "channelId": "CH_E12_DM_INTERNS",
+      "sender": "tang",
+      "order": 4,
+      "triggerCondition": "向许岚提交事故说明回信后",
+      "text": "这事儿按约定不写进周报，但截图我正式贴进值班手册《改价前先查》那页了——顺便把下节课要聊的拆表草图发你先看一眼？",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "这事儿咱俩真没写进周报，但截图我贴进值班手册《改价前先查》那页啦。对了，桌边那份拆表草图你晚点帮我看看。",
+        "tang": "我把“改价前先查”截图贴进值班手册后顺手给小陈发消息：周报不提这茬，下节课拆表草图咱俩先对对数。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT4"
+      }
+    }
+  ]
+}

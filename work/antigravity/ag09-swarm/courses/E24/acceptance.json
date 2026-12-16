@@ -1,0 +1,79 @@
+{
+  "episodeId": "E24",
+  "criteria": [
+    {
+      "id": "ACC_E24_01",
+      "category": "db_result",
+      "description": "准确完成四库对比闭环核验：原库（5/8/148，全 1 元）、_Full（3/4/155，原价）、_Diff（4/6/152，原价，含 O24051 206 元）、_Time（5/8/148，原价，含 O24051 206 元与 O24052 185 元）。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对四库对比表数据与学生实验记录单（真实机房实测标注 SQL Server正式实测，离线预演标注教学模拟）"
+    },
+    {
+      "id": "ACC_E24_02",
+      "category": "db_result",
+      "description": "准确判断 3 种恢复模式（FULL/SIMPLE/BULK_LOGGED）下的备份与还原顺序，能解释 NORECOVERY/RECOVERY、MOVE 重定位、STOPAT 及 3117/3118/4214/4305/4326/4327/1834 报错成因。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "核查值班手册独立恢复顺序推演结果与反例排查问答"
+    },
+    {
+      "id": "ACC_E24_03",
+      "category": "business_evidence",
+      "description": "说清四级安全模型、Login 与 User 区别、脱敏视图 vw_DeliveryLookup 授权逻辑，准确对照 xn_kefu（回收前允许视图、底表与写操作 229、REVOKE 后视图 229）与 xn_audit（db_datareader 全表可读非最小权限）。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对最小权限验证矩阵与口头/书面业务解释"
+    },
+    {
+      "id": "ACC_E24_04",
+      "category": "risk_statement",
+      "description": "明确说明备份还原与分离/附加、导入/导出的边界，并指出四表范围无法独自证明首日纸单的分车发货与签收事实，必须移交仓库核实。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "检查值班交接回信中的“首日纸单缺口”“物流责任方”与“可演示与上线边界”字段"
+    },
+    {
+      "id": "ACC_E24_05",
+      "category": "handover_artifact",
+      "description": "交付可由同事独立接班的值班交接回信与换手卡点记录，未实测项明确登记责任人与复测计划，不冒充已实机通过。",
+      "verificationLabel": "尚待机房验证",
+      "mustPass": true,
+      "checkMethod": "审查交接回信六要素及学生机房独立实验记录单"
+    }
+  ],
+  "deliverables": [
+    { "id": "DEL_E24_01", "name": "第24课学生独立实操任务书", "audience": "student", "required": true, "relativePath": "./student/任务书.md" },
+    { "id": "DEL_E24_02", "name": "四库对比与恢复实操记录单", "audience": "student", "required": true, "relativePath": "./student/四库对比与恢复实操记录单.md" },
+    { "id": "DEL_E24_03", "name": "值班交接回信模板", "audience": "student", "required": true, "relativePath": "./student/值班交接回信模板.md" },
+    { "id": "DEL_E24_04", "name": "研发一组值班手册（四表版）", "audience": "class", "required": true, "relativePath": "./handbook.md" },
+    { "id": "DEL_E24_05", "name": "第24课教师专用走课单（严禁分发学生）", "audience": "teacher", "required": true, "relativePath": "./teacher-runbook.md" }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student/任务书.md",
+      "./student/四库对比与恢复实操记录单.md",
+      "./student/值班交接回信模板.md"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-runbook.md",
+      "../../../../../public/e24/lab/08-教师权限管理演示.sql",
+      "../../../../../public/e24/lab/99-教师专用清理.sql"
+    ],
+    "forbiddenInStudent": [
+      "teacher-runbook",
+      "教师走课单",
+      "08-教师权限管理演示",
+      "99-教师专用清理",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

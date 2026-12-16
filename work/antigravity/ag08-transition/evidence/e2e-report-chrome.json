@@ -1,0 +1,73 @@
+{
+  "browser": "chrome",
+  "timestamp": "2026-12-15T08:30:24.852Z",
+  "viewports": [
+    {
+      "viewport": "1920x1080",
+      "status": "PASS",
+      "monBox": {
+        "x": 664.5625,
+        "y": 566,
+        "width": 169.421875,
+        "height": 112.28125
+      },
+      "tangMonBox": {
+        "x": 1050.28125,
+        "y": 566,
+        "width": 172.28125,
+        "height": 110.84375
+      },
+      "fpsStats": {
+        "avgFps": 77,
+        "maxFrameMs": 254
+      }
+    },
+    {
+      "viewport": "1366x768",
+      "status": "PASS",
+      "monBox": {
+        "x": 471.65625,
+        "y": 401.15625,
+        "width": 122.84375,
+        "height": 82.1875
+      },
+      "tangMonBox": {
+        "x": 746.078125,
+        "y": 401.15625,
+        "width": 124.875,
+        "height": 81.171875
+      },
+      "fpsStats": {
+        "avgFps": 145,
+        "maxFrameMs": 138
+      }
+    },
+    {
+      "viewport": "1024x768",
+      "status": "PASS",
+      "monBox": {
+        "x": 348.5,
+        "y": 401.328125,
+        "width": 122.78125,
+        "height": 82.15625
+      },
+      "tangMonBox": {
+        "x": 527.296875,
+        "y": 401.328125,
+        "width": 124.8125,
+        "height": 81.140625
+      },
+      "fpsStats": {
+        "avgFps": 154,
+        "maxFrameMs": 162
+      }
+    }
+  ],
+  "director": {
+    "status": "PASS",
+    "testedRoutes": 8,
+    "splitCompare": true
+  },
+  "passed": 4,
+  "failed": 0
+}

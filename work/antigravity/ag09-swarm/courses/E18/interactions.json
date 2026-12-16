@@ -1,0 +1,118 @@
+{
+  "episodeId": "E18",
+  "primaryWidget": {
+    "widgetId": "WDG_E18_VIEW_INDEX_LAB",
+    "widgetType": "seven_step_card_flow",
+    "title": "第 18 课综合交互：运营视图边界检验 × 索引计划读写权衡 × 非 SARGable 改写",
+    "description": "围绕七表体系开展七步闭环推演：对比普通视图本质、三类视图更新限制、聚集/非聚集/覆盖索引结构、三类索引失效 SQL 改写与读写代价平衡。严格区分沙盒等价复算、教学示意逻辑读与机房待实测项。",
+    "verificationLabel": "教学模拟",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "cards": [
+        {
+          "step": "business_problem",
+          "title": "1. 业务问题 · 转圈报表与合作社脱敏诉求",
+          "prompt": "C 社确认参播后，运营频繁刷新 40 行多表月报 SQL 一直转圈，合作社也要求查自家订单。为什么既不能把七张基表直接发给合作社，也不能指望建个普通视图就自动提速？",
+          "optionsOrAction": "拆解两层需求：逻辑封装与字段脱敏交给视图（逻辑层），高频筛选扫描减速交给索引（物理层）。",
+          "revealEvidence": "vw_CoopMonthlySales 封装三社月报口径（COOP_A=100、COOP_B=200、COOP_C=0）；vw_CoopOrderMasked 只暴露订单号、合作社、商品、数量、金额与状态，彻底屏蔽 Customer.Phone 与 Address。",
+          "counterexample": "直接开放基表导致合作社看到全部客户明文手机号；误把普通视图当成物理缓存表，刷新依旧全表扫描。",
+          "businessTakeaway": "视图解决“好用、安全、逻辑独立”，索引解决“物理查找路径提速”。"
+        },
+        {
+          "step": "prediction",
+          "title": "2. 学生预测 · 视图能不能随便 UPDATE？",
+          "prompt": "运营问：能不能直接执行 UPDATE vw_CoopMonthlySales SET PaidAmount = 200 WHERE CoopID = 'COOP_C'？又如果单表视图 vw_ActiveProduct 定义了 WHERE Price >= 10，没有 WITH CHECK OPTION 时把 P1 改成 1 元会发生什么？",
+          "optionsOrAction": "在运行前预测三种操作（聚合视图更新 / 多表跨基表更新 / 单表视图越界修改）的数据库反馈。",
+          "revealEvidence": "① 聚合视图更新失败（SQL Server 报 4406，无法把汇总值反推到具体订单行）；② 多表视图同时改两基表失败（报 4405）；③ 漏加 WITH CHECK OPTION 会让刚修改的 P1 合法写入基表但立刻从该视图查询中“消失”，加上 WITH CHECK OPTION 后直接拒绝越界修改。",
+          "counterexample": "无 WITH CHECK OPTION 的管理视图误放行 Price=1，运营刷新视图以为商品被删了，实际商城全变 1 元。",
+          "businessTakeaway": "汇总与多表报表视图保持只读；可写单表管理视图须配 WITH CHECK OPTION 守住过滤条件。"
+        },
+        {
+          "step": "operation",
+          "title": "3. 操作验证 · 聚集索引、非聚集索引与 INCLUDE 覆盖索引",
+          "prompt": "Orders 表已有主键聚集索引（OrderID），运营高频查询 `WHERE Status = N'已支付' AND OrderTime >= '2026-10-01' AND OrderTime < '2026-11-01'` 需要返回 OrderID、CustomerID、OrderTime。应如何设计非聚集索引？",
+          "optionsOrAction": "创建复合覆盖索引 `CREATE NONCLUSTERED INDEX IX_Orders_Status_OrderTime ON dbo.Orders (Status, OrderTime) INCLUDE (CustomerID);`，并对外键列创建 `IX_OrderItem_ProductID`。",
+          "revealEvidence": "小样本离线沙盒（SQLite）实算验证：建索引前后该查询返回完全一致的 3 笔 2026-10 已支付订单（O1801、O1802、O1803），合计金额 300 元，结果集零偏差。",
+          "counterexample": "试图再建第二个 CLUSTERED INDEX 直接报错（每表最多 1 个聚集索引）；未 INCLUDE CustomerID 导致走完非聚集索引后仍需大量 Key Lookup 回表。",
+          "businessTakeaway": "索引设计的首要铁律是“结果集 100% 等价”，其次用精准复合键 + INCLUDE 消除不必要的回表。"
+        },
+        {
+          "step": "observation",
+          "title": "4. 观察结果 · 严格区分沙盒等价与大样本教学示意",
+          "prompt": "对比 50,000 行大样本场景下的教学示意执行计划：无索引 vs 有覆盖索引，读取页数有何变化？这些数字能否写进报告宣称为机房 SQL Server 实测？",
+          "optionsOrAction": "核对对照表：无索引 Clustered Index Scan（教学示意逻辑读 620 页）vs 覆盖索引 Index Seek（教学示意逻辑读 12 页，Key Lookup = 0）。",
+          "revealEvidence": "必须分栏标注：① 小样本返回行等价 = 沙盒实算；② 620 页→12 页 = 教学模拟示意；③ 真实 SQL Server 逻辑读 = 尚待机房验证（需开启 SET STATISTICS IO ON）。",
+          "counterexample": "拿小样本或教学示意的“2ms vs 85ms”冒充生产性能压测报告。",
+          "businessTakeaway": "工程性能评估必须标明样本量、环境版本与实测/示意口径。"
+        },
+        {
+          "step": "counterexample",
+          "title": "5. 对照反例 · 建了索引却失效的三大典型写法",
+          "prompt": "明明给 OrderTime 和 ProductName 建了索引，为什么以下三条 SQL 仍退化为全扫描？① `WHERE YEAR(OrderTime)=2026 AND MONTH(OrderTime)=10`；② `WHERE ProductName LIKE N'%冰糖橙'`；③ `WHERE OrderID = 1801`（OrderID 为 varchar）。",
+          "optionsOrAction": "逐条改写为 SARGable 写法并验证返回行不变。",
+          "revealEvidence": "① 改为 `OrderTime >= '2026-10-01' AND OrderTime < '2026-11-01'`；② 改用前缀匹配 `ProductName LIKE N'黔阳%'`（或业务分类筛选）；③ 保持类型一致 `OrderID = 'O1801'`。",
+          "counterexample": "在索引列外包函数、前导百分号通配符、隐式类型转换都会破坏 B+ 树有序前缀查找。",
+          "businessTakeaway": "建好索引还要写对 SARGable 条件：让索引列保持“裸露”并匹配类型。"
+        },
+        {
+          "step": "root_cause",
+          "title": "6. 原因分析 · 为什么不能给每一列都建索引？",
+          "prompt": "陈一航提议把 Orders 和 OrderItem 的每一列都建上索引以“一劳永逸”。直播抢购高峰每秒大量 INSERT 新单、UPDATE 状态时，会发生什么？",
+          "optionsOrAction": "分析写放大机制：每增删改 1 行，数据库不仅要更新聚集索引数据页，还要同步维护所有受影响的非聚集 B+ 树（含页分裂、日志量增加、锁持有时间拉长与磁盘空间占用）。",
+          "revealEvidence": "读收益 vs 写代价天平：仅对高频筛选/连接列保留 2 个核心索引（IX_Orders_Status_OrderTime、IX_OrderItem_ProductID），拒绝冗余单列索引，待压测后再决定是否用 DROP INDEX 清理低效索引。",
+          "counterexample": "给一张高频写入的订单表建 12 个索引，运营报表快了，前端抢购下单却大量超时阻塞。",
+          "businessTakeaway": "索引是以“空间与写入维护成本”换取“读取加速”的工程权衡，绝非越多越好。"
+        },
+        {
+          "step": "business_explanation",
+          "title": "7. 业务解释 · 给老周与陆工的优化建议回信",
+          "prompt": "如何向老周和许岚说明这套视图+索引方案真正改善了等待的人，又交代清还有哪些要在机房实测？",
+          "optionsOrAction": "整理回信：交付 2 个视图（兼顾月报复用与客户隐私脱敏）+ 2 个精准索引 + 3 条 SARGable 改写规范，并注明大样本逻辑读将在机房 SQL Server 用 STATISTICS IO 补验。",
+          "revealEvidence": "老周确认报表可用且保护录单写入，顺势抛出 E19 新工单：跨两家合作社订单退货一件的逐笔结算单。",
+          "counterexample": "只报“已经建完索引变快了”，不提返回行核验、不提写入代价评估、不区分模拟与实测。",
+          "businessTakeaway": "面向业务负责的性能优化，要同时证明“算得对、看得安全、写得稳、口径真”。"
+        }
+      ],
+      "planComparisonTable": [
+        { "scenario": "无非聚集索引 + 范围查询", "planOp": "Clustered Index Scan", "keyLookup": "无", "demoLogicalReads": 620, "label": "教学模拟（5万行示意）", "rowsMatchSandbox": true },
+        { "scenario": "建 IX_Orders_Status_OrderTime（无 INCLUDE）", "planOp": "Index Seek + Key Lookup", "keyLookup": "需回表取 CustomerID", "demoLogicalReads": 98, "label": "教学模拟（5万行示意）", "rowsMatchSandbox": true },
+        { "scenario": "建 IX_Orders_Status_OrderTime INCLUDE (CustomerID)", "planOp": "Index Seek（覆盖索引）", "keyLookup": "已消除", "demoLogicalReads": 12, "label": "教学模拟（5万行示意）", "rowsMatchSandbox": true },
+        { "scenario": "已建索引但误写 YEAR(OrderTime)=2026", "planOp": "Index Scan（索引失效）", "keyLookup": "退化全扫描", "demoLogicalReads": 620, "label": "教学模拟（反例示意）", "rowsMatchSandbox": true }
+      ]
+    },
+    "steps": [
+      { "stepId": "S1", "title": "封装运营汇总与合作社脱敏视图", "prompt": "核对 vw_CoopMonthlySales（100/200/0）与 vw_CoopOrderMasked 脱敏列", "expectedOutcome": "证实视图随基表实时变化且隐藏手机号" },
+      { "stepId": "S2", "title": "判定三类视图更新限制", "prompt": "分析 4406、4405 与 WITH CHECK OPTION 拦截逻辑", "expectedOutcome": "区分只读报表视图与受控可写单表视图" },
+      { "stepId": "S3", "title": "对比索引前后结果集与计划", "prompt": "验证建索引前后返回行一致，理解覆盖索引消除回表", "expectedOutcome": "分开标注沙盒实算、教学模拟与待机房验证" },
+      { "stepId": "S4", "title": "改写失效 SQL 与读写权衡", "prompt": "修复 YEAR() / LIKE '%橙' / 隐式转换并决定保留 2 个核心索引", "expectedOutcome": "提交兼顾运营查询与直播录单写入的平衡方案" }
+    ],
+    "validationRules": [
+      { "ruleId": "VR_E18_01", "description": "vw_CoopMonthlySales 返回 COOP_A=100、COOP_B=200、COOP_C=0 共 3 行", "checkType": "exact_rows", "expected": { "COOP_A": 100, "COOP_B": 200, "COOP_C": 0 } },
+      { "ruleId": "VR_E18_02", "description": "YEAR(OrderTime)=2026 AND MONTH(OrderTime)=10 与半开区间范围写法返回完全一致的 3 笔已支付订单", "checkType": "query_equivalence", "expected": { "orderIds": ["O1801", "O1802", "O1803"], "totalPaid": 300 } },
+      { "ruleId": "VR_E18_03", "description": "索引保留方案须同时说明读取收益与高频写入维护代价，并标明教学示意不可冒充 SQL Server 实测", "checkType": "tradeoff_check", "expected": true }
+    ],
+    "counterexamples": [
+      { "id": "CE_E18_4406", "title": "直接 UPDATE 含 GROUP BY/SUM 的聚合视图", "wrongAssumption": "视图查出来像表一样，直接 UPDATE TotalAmount 就能改月报", "observedFailure": "SQL Server 报错 4406（派生列或常量列不可更新）", "rootCause": "聚合汇总值由多条订单明细计算而来，数据库无法唯一反推应修改哪条明细" },
+      { "id": "CE_E18_CHECKOPT", "title": "单表过滤视图漏加 WITH CHECK OPTION", "wrongAssumption": "视图定义了 WHERE Price >= 10，通过它改价自动就会拦截低价", "observedFailure": "无 WITH CHECK OPTION 时把 Price 改为 1 元被放行，记录立刻从该视图查询结果中“消失”", "rootCause": "默认情况下视图的 WHERE 仅控制读取过滤，不校验经由视图写入的新值是否仍满足视图条件" },
+      { "id": "CE_E18_NONSARG", "title": "对索引列套函数或前导通配符导致索引失效", "wrongAssumption": "只要表上建了 OrderTime 索引，怎么写 WHERE 都能自动走 Index Seek", "observedFailure": "YEAR(OrderTime)=2026 与 LIKE N'%冰糖橙' 退化为全扫描", "rootCause": "B+ 树按原始列值有序排列，套函数或前导通配符破坏了有序范围定位能力" },
+      { "id": "CE_E18_OVERIDX", "title": "给所有列盲目建索引拖慢录单写入", "wrongAssumption": "索引越多查询越快，没有任何副作用", "observedFailure": "每次 INSERT/UPDATE 需维护过多 B+ 树，引起写入延迟、页分裂与锁竞争加剧", "rootCause": "每新增一个非聚集索引都增加存储开销与每次 DML 写入的树维护成本" }
+    ],
+    "recoveryGuide": {
+      "resetAction": "若测试冗余索引导致写入代价过高，使用 DROP INDEX IX_xxx ON dbo.TableName 安全删除冗余非聚集索引（不影响任何业务表数据）。",
+      "verificationAfterRecovery": "删掉冗余索引后复查业务查询返回行保持 100% 不变，并在机房重新开启 SET STATISTICS IO ON 核对保留的核心索引计划。"
+    }
+  },
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

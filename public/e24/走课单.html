@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 24 课《陆工休假的一天》· 90 分钟教师走课单</title>
+<link rel="icon" href="assets/spark.svg">
+<style>
+  :root{font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#142f45;background:#f7faf9}
+  body{margin:0;padding:24px;max-width:1160px;margin-inline:auto;line-height:1.6}
+  h1{margin:0 0 6px;font-size:25px}
+  h2{margin:24px 0 10px;font-size:18px;color:#0b6656;border-left:4px solid #ef791d;padding-left:10px}
+  .lead{background:#fff;border:1px solid #cddbdb;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+  .grid-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+  .kpi{background:#fff;border:1px solid #d5e2e2;border-radius:8px;padding:10px 12px;font-size:13.5px}
+  .kpi b{display:block;color:#0b6656;margin-bottom:3px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #cddbdb;font-size:13.5px;margin-bottom:16px}
+  th,td{border:1px solid #d7e3e4;padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#edf5f4;white-space:nowrap}
+  code{font-family:Consolas,monospace;background:#eef3f6;padding:1px 5px;border-radius:4px;font-size:12.5px}
+  .warn{background:#fff7e3;border:1px solid #e6c67d;border-radius:8px;padding:10px 14px;font-size:13.5px;margin:12px 0}
+  table{table-layout:fixed}th,td{overflow-wrap:anywhere}th{white-space:normal}th:first-child{width:10%}th:nth-child(2){width:19%}th:nth-child(3){width:44%}
+  @page{size:A4 landscape;margin:9mm}
+  @media print{body{padding:0;background:#fff;line-height:1.32}h1{font-size:18px}h2{font-size:14px;margin:10px 0 6px}
+    h2:nth-of-type(2){break-before:page}.grid-kpi{grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0}
+    .lead,.kpi,table,.warn,code{box-shadow:none;font-size:11.5px;margin-bottom:5px}
+    th,td,.lead,.kpi,.warn{padding:5px}tr,.warn{break-inside:avoid}code{padding:0}
+  }
+</style>
+</head>
+<body>
+<h1>第 24 课《陆工休假的一天》· 90 分钟机房教师走课单</h1>
+<div class="lead">
+  <b>课程内容：</b>数据库维护与安全管理（第 9、10 章 · E24 · 工单 T10 · K144–156、K163–170）　｜　<b>授课模式：</b>单屏屏幕广播 + 教师网页 SSMS 演示 + 学生本机 SQL Server 2019 桌面版 SSMS 同步实操（90 分钟，两节各 45 分钟）。<br>
+  <b>核心控场键：</b><code>F7</code> 安静模式（停自动消息，仍可讲解/跑 SQL/提问）　·　<code>F8</code> 完全暂停（定格画面、阻断新 SQL 提交）　·　<code>Alt+1~9</code> 跳幕　·　<code>Alt+±</code> 投影字号缩放　·　<code>Alt+M</code> 授课菜单。
+</div>
+
+<div class="grid-kpi">
+  <div class="kpi"><b>初始四表数据（01）</b>XiangNong_Lab（Product / Customer / Orders / OrderItem）<br>3 订单 / 4 明细 / 155 库存（P1:59/40, P2:39/60, P3:88/20, P4:68/35）</div>
+  <div class="kpi"><b>李四新增订单 O24051（02）</b>P1×2 (118) + P3×1 (88) = 206 元<br>变更为 4 订单 / 6 明细 / 152 库存；03 两库对比、04 三库对比</div>
+  <div class="kpi"><b>王五新增订单 O24052（05）</b>P2×3 (117) + P4×1 (68) = 185 元<br>变更为 5 订单 / 8 明细 / 148 库存；等 2 秒记录本机恢复时间</div>
+  <div class="kpi"><b>四库终极对照（07）</b>原库（06 事故后）：5/8/148，售价全 1 元<br>_Full：3/4/155｜_Diff：4/6/152｜_Time：5/8/148（原价恢复）</div>
+</div>
+
+<h2>第一节课：第一次独立值班（0–45 分钟 · 第 1–4 幕）</h2>
+<table>
+  <thead><tr><th>幕次与时长</th><th>课堂目标与讲解重点</th><th>教师网页点击步骤（学生桌面 SSMS 同步）</th><th>预期结果与现场防错</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><b>第 1 幕</b><br>0–5 分<br>（5 分钟）</td>
+      <td><b>为什么必须备份？</b><br>陆工休假（空椅子+保温杯便签），岚姐发来独立值班邮件。先全班口头预测：只有昨晚备份，今天的新单怎么办？</td>
+      <td>1. “查看今日任务”→“去工位”。S 跳过本页动画，R 重播。<br>2. 听完邻座对话，Esc 关闭，看陆工便签。点主角显示器进桌面，转场可按 Esc 跳过。<br>3. 双击“星火邮箱”读岚姐邮件，选全班预测，点环境检查附件。</td>
+      <td><b>预期：</b>学生建立“硬盘坏了能回到哪一刻”的问题意识。<br><b>防错：</b>如需多讲两句，先按 <code>F7</code> 安静模式避免自动消息打断。</td>
+    </tr>
+    <tr>
+      <td><b>第 2 幕</b><br>5–16 分<br>手册第 2–3 页</td>
+      <td><b>建库、四表初始化与首次完整备份</b><br>区分“恢复模式：完整”与“备份类型：完整”；明确完整备份是差异与日志链基线。</td>
+      <td>1. 按 F9 到第 2 幕，在 SSMS 选 <code>master</code> 整页按 <code>F5</code> 跑 <code>00-检查环境.sql</code>。记下默认备份目录。遇同名库停止，切到 C 或获准的空白实例。<br>2. 右键对象树“数据库”→ <b>新建数据库…</b>，名称填 <code>XiangNong_Lab</code>，“选项”选<b>完整</b> → 确定。<br>3. Ctrl+O 或从“此电脑 → 课程 SQL”双击 <code>01-建表与初始化.sql</code>，下拉框选 <code>XiangNong_Lab</code>，整页 <code>F5</code>。<br>4. 右键原库 → 任务 → <b>备份…</b> → 常规，类型为完整，保留非仅复制，目标 <code>XiangNong_Lab.bak</code>。核对介质选项与备份选项 → 确定。</td>
+      <td><b>预期：</b>01 返回 3 订单 / 4 明细 / 155 库存；备份集产生新 <code>.bak</code> 文件。</td>
+    </tr>
+    <tr>
+      <td><b>第 3 幕</b><br>16–27 分<br>手册第 4 页</td>
+      <td><b>李四下单与差异备份</b><br>客服小林报李四订单 O24051（206 元）。引出唐悦提问：每多一单就完整备份一次吗？对比完整与差异大小。</td>
+      <td>1. <code>F9</code> 到第 3 幕看星火 IM 小林消息，打开 <code>02-李四下单.sql</code>。<br>2. 确认下拉框为 <code>XiangNong_Lab</code>，整页 <code>F5</code> 跑 <code>02</code>。<br>3. 右键原库 → 任务 → <b>备份…</b> → 类型选<b>差异</b>，选中上次目标，可先查“内容”。点<b>删除 → 添加 → …</b> → 逐级选 00 的目录，填 <code>XiangNong_Lab_diff.bak</code> → 确定文件名 → 确定目标 → 确定备份。<br>4. 最小化 SSMS。双击“此电脑”，逐层进入同一目录。比较名称、大小、修改时间，右键属性查字节数。</td>
+      <td><b>预期：</b>02 后变为 4 订单 / 6 明细 / 152 库存，李四 206 元；两份 .bak 都在，回收站不变。文件大小和备份集大小分开读，小库差异不一定更小。</td>
+    </tr>
+    <tr>
+      <td><b>第 4 幕</b><br>27–45 分<br>手册第 5–7 页</td>
+      <td><b>两次另库还原与两库/三库对比</b><br>对比 <code>_Full</code> 与 <code>_Diff</code>，亲眼看到“正在还原(RESTORING)”不可查询，理解 <code>NORECOVERY</code> 与 <code>RECOVERY</code>。</td>
+      <td>1. 第 4 幕读邮件，任务栏切回 SSMS。右键“数据库” → <b>还原数据库…</b> → 源选<b>设备 → …</b> → 选择备份设备，媒体类型为文件 → <b>添加</b> → 定位备份文件。按刚才的目录树选完整 .bak。<br>2. 确定回到设备列表，再确定回到计划。此时尚未还原。目标改为 <code>XiangNong_Lab_Full</code>，核对完整集。点“文件”，拖宽“还原为”列核对两条新路径、“选项 → RECOVERY”，主窗确定后跑 03。<br>3. 重新选完整文件，目标 <code>XiangNong_Lab_Diff</code>，选 <b>NORECOVERY</b>。待显示“正在还原”，再从设备选差异文件，接到同一 _Diff，选 <b>RECOVERY</b>。每步均先核对文件与选项，最后跑 04。</td>
+      <td><b>预期：</b><code>_Full</code> 为 3/4/155（无李四）；<code>_Diff</code> 为 4/6/152（找回李四 206 元，与原库一致）。<br>核对 .mdf 和 _log.ldf 都含副本名。不勾覆盖、结尾日志。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>第二节课：湘农鲜达突发事故与权限交接（第 5–9 幕）</h2>
+<table>
+  <thead><tr><th>幕次与手册页</th><th>课堂目标与讲解重点</th><th>教师网页点击步骤（学生桌面 SSMS 同步）</th><th>预期结果与现场防错</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><b>第 5 幕</b><br>45–54 分<br>手册第 8–9 页</td>
+      <td><b>日志一、王五下单与记录本机恢复时间</b><br>完成第一次事务日志备份；王五下单 O24052（185 元）提交后抄下本机服务器时间。</td>
+      <td>1. 右键原库 → 任务 → <b>备份…</b> → 类型选<b>事务日志</b>，删除旧目标行 → 添加 → … → 逐级选择目录，填 <code>XiangNong_Lab_Log1.trn</code>。介质选项保留“截断事务日志”，逐层确定。<br>2. 打开 <code>05-王五下单并记录时间.sql</code>，<b>从 master 切回原库</b>，整页 <code>F5</code>。<br>3. 将结果第 1 表的<b>请记住这个恢复时间</b>抄到手册第 9 页。</td>
+      <td><b>预期：</b>5 订单 / 8 明细 / 148 库存；底部状态栏显示 <code>05 记录 YYYY-MM-DD HH:MM:SS</code>。<br><b>关键：</b>严禁抄教师屏幕时间！</td>
+    </tr>
+    <tr>
+      <td><b>第 6 幕</b><br>54–60 分<br>手册第 9 页</td>
+      <td><b>全店 1 元误改价事故与恢复分析</b><br>已提交改价不能 ROLLBACK！引导学生讨论只用完整或差异会丢掉王五 185 元订单。</td>
+      <td>1. <code>F9</code> 到第 6 幕打开 <code>06-仅限练习库模拟误改价.sql</code>，确认全班已抄时间后按 <code>F5</code> 并弹窗确认。<br>2. 切星火 IM“研发一组”看四位同事依次汇报，随时按 <code>F7</code> 定住节奏讲解。</td>
+      <td><b>预期：</b>原库 4 种商品售价全变 1.00 元，保留事故原库现场。</td>
+    </tr>
+    <tr>
+      <td><b>第 7 幕</b><br>60–78 分<br>手册第 10–12 页</td>
+      <td><b>日志二、备份时间线还原与四库对比</b><br>体验 SSMS“备份时间线 → 特定日期和时间”，用 07 四库对比验证。</td>
+      <td>1. 对原库做第二次<b>事务日志</b>备份（重新添加 <code>XiangNong_Lab_Log2.trn</code>）。在此电脑按 F5 刷新，核对两份 .bak 与两份 .trn。<br>2. 右键“数据库”→ <b>还原数据库…</b> → 源选“数据库”，选择原库，核对完整、差异和两段日志 → 目标填 <code>XiangNong_Lab_Time</code> → 点<b>时间线…</b> → 选“特定日期和时间”输入各自 05 时间 → 核对“文件”重定位与“选项”<code>RECOVERY</code>（不勾尾日志）→ 确定。<br>3. 打开 <code>07-四库对比.sql</code> 整页 <code>F5</code>。</td>
+      <td><b>预期：</b><code>_Time</code> 为 5/8/148，4 种商品原价 59/39/88/68 全找回，王五 O24052 两条明细合计 185.00 元保留。</td>
+    </tr>
+    <tr>
+      <td><b>第 8 幕</b><br>78–85 分<br>教师演示</td>
+      <td><b>最小权限原则与身份回收</b><br>结合客服索要整张顾客表的情境，由教师演示登录名/用户/角色、视图脱敏、229 拒绝与回收复查。</td>
+      <td>1. <code>F9</code> 到第 8 幕看星火 IM 小林与岚姐消息。<br>2. 在 SSMS 打开 <code>08-教师权限管理演示.sql</code>（选原库）整页 <code>F5</code>，对照 6 项核对日志与 <code>REVERT</code>。</td>
+      <td><b>预期：</b><code>xn_kefu</code> 仅能读脱敏视图，查底表/改订单 229；回收后再查视图 229；<code>REVERT</code> 回到 <code>dbo</code>。</td>
+    </tr>
+    <tr>
+      <td><b>第 9 幕</b><br>85–90 分<br>值班收尾</td>
+      <td><b>苏师姐验收、蓝文件夹、陆工电话与下班</b><br>对照第一天纸单：总结今天能证实的订单与价格，明确分车发货须另向仓库核实。</td>
+      <td>1. <code>F9</code> 到第 9 幕，从 IM 点“写交接回信”并填 5 项说明。证据齐全才可合上蓝文件夹。若缺项，补责任人与复查安排，登记待办收课。<br>2. 完整签收后点“拨给陆工”听完 3 句通话 → 终幕四文件与玻璃门收课 → 导出记录。</td>
+      <td><b>预期：</b>学生分清可证实数据与待核边界，完成全学期首尾呼应。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="warn">
+  <b>跟不上时</b>　若第 4 幕或第 7 幕卡住，按 F7 保持讲解，或按 F8 完全暂停。已提交任务仍在跟踪，恢复后先看结果。超过 5 分钟可转大屏示范，学生记录卡点并标注“观察”。保留第 8、9 幕时间。课末等任务结束，导出证据，保留所有数据库和备份文件。
+</div>
+</body>
+</html>

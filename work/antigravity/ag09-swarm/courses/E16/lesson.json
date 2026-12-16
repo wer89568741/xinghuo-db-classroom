@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E16",
+  "lessonNo": 16,
+  "week": 8,
+  "title": "实验四 · 简单查询",
+  "storyTitle": "这份报表看起来很完美",
+  "subtitle": "月报发送前，先核对订单明细、WHERE 与 HAVING 边界及单表统计范围",
+  "tickets": ["T05"],
+  "stageId": "stage5",
+  "act": 3,
+  "room": "机房",
+  "calendarFormat": "实验",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": ["K174"],
+  "reviewKnowledgePoints": ["K081", "K082", "K083", "K084", "K085", "K086", "K087", "K088"],
+  "prerequisites": {
+    "episodes": ["E14", "E15"],
+    "knowledge": ["K081", "K082", "K083", "K084", "K085", "K086", "K087", "K088"],
+    "skipEntryNotice": "教师跳过 E15 直接进入 E16 时，系统自动注入规范化七表机房练习快照（XiangNong_Stage5_E16Lab，含 6 款商品与 8 笔订单）及三家签约合作社只读对照名单，不依赖前序班级回忆。"
+  },
+  "roles": ["tang", "chen", "xu", "lu", "su", "zhou"],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "单表复核暗哨型",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_Stage5_E16Lab",
+    "schemaStage": "stage5",
+    "verificationLabels": ["静态语法核对", "沙盒实算", "教学模拟", "尚待机房验证"],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "七表结构已于前期定稿，运营与县里同时要求查看 2026 年 10 月助农月报；本课先独立完成单表筛选、排序、分组与异常订单自查，再对照三社签约名单认清单表查询的统计边界。",
+    "injectedArtifacts": [
+      "独立练习库脚本 01-初始化七表与E16单表样本.sql（6款商品、8笔订单、3家签约合作社）",
+      "三家签约合作社只读对照清单（COOP_A 桥头合作社 / COOP_B 青溪合作社 / COOP_C 山南合作社）",
+      "唐悦待发送的 2026-10 已支付月报草稿（COOP_A=100元、COOP_B=200元、已成交社均150元）"
+    ],
+    "defaultPriorState": {
+      "reportMonth": "2026-10",
+      "signedCoopsCount": 3,
+      "octoberPaidOrdersCount": 4,
+      "octoberPaidTotal": 300,
+      "soldCoopAverage": 150
+    }
+  }
+}

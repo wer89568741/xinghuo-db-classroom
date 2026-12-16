@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E04",
+  "updatedAt": "2026-12-15",
+  "styleSpecRef": "../../../art/ART_STYLE_BIBLE.md",
+  "reusedAssets": [
+    {
+      "assetId": "E04_BG_OFFICE",
+      "kind": "scene_background",
+      "mode": "mode_A_office_chibi",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "usage": "常驻微缩白色办公室底图（第四幕同桌互检与老周来访背景）",
+      "status": "verified_existing"
+    },
+    {
+      "assetId": "E04_BG_HANDOFF",
+      "kind": "scene_background",
+      "mode": "mode_B_story_opening",
+      "relativePath": "../../../../../../public/e24/assets/handoff.jpg",
+      "usage": "开场两页与正式对话背景底图（在专属白板原画落盘前作安全降级底图）",
+      "status": "verified_existing"
+    },
+    {
+      "assetId": "E04_PORTRAIT_CHEN",
+      "kind": "character_portrait",
+      "roleId": "chen",
+      "mode": "mode_D_dialogue_portrait",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "usage": "第一、三幕陈一航白板争议与拆表恍然对话立绘",
+      "status": "verified_existing"
+    },
+    {
+      "assetId": "E04_PORTRAIT_TANG",
+      "kind": "character_portrait",
+      "roleId": "tang",
+      "mode": "mode_D_dialogue_portrait",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "usage": "第一、三、四幕唐悦混合订单发问与互检挑刺对话立绘",
+      "status": "verified_existing"
+    },
+    {
+      "assetId": "E04_PORTRAIT_LU",
+      "kind": "character_portrait",
+      "roleId": "lu",
+      "mode": "mode_D_dialogue_portrait",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "usage": "第二、三、四幕陆沉带教预测、反例爆破与边界定调立绘",
+      "status": "verified_existing"
+    },
+    {
+      "assetId": "E04_PORTRAIT_ZHOU",
+      "kind": "character_portrait",
+      "roleId": "zhou",
+      "mode": "mode_D_dialogue_portrait",
+      "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg",
+      "usage": "第四幕尾声周明提出存储位置变更疑问（引出 E05）立绘",
+      "status": "verified_existing"
+    },
+    {
+      "assetId": "E04_AVATAR_CHEN",
+      "kind": "avatar",
+      "roleId": "chen",
+      "relativePath": "../../../../../../public/e24/assets/avatar-chen.jpg",
+      "usage": "星火 IM 与邮箱头像"
+    },
+    {
+      "assetId": "E04_AVATAR_TANG",
+      "kind": "avatar",
+      "roleId": "tang",
+      "relativePath": "../../../../../../public/e24/assets/avatar-tang.jpg",
+      "usage": "星火 IM 与邮箱头像"
+    },
+    {
+      "assetId": "E04_AVATAR_LU",
+      "kind": "avatar",
+      "roleId": "lu",
+      "relativePath": "../../../../../../public/e24/assets/avatar-lu.jpg",
+      "usage": "星火 IM 与邮箱头像"
+    },
+    {
+      "assetId": "E04_AVATAR_ZHOU",
+      "kind": "avatar",
+      "roleId": "zhou",
+      "relativePath": "../../../../../../public/e24/assets/avatar-zhou.jpg",
+      "usage": "星火 IM 群聊与来访气泡头像"
+    },
+    {
+      "assetId": "E04_BRAND_SPARK",
+      "kind": "ui_icon",
+      "roleId": "system",
+      "relativePath": "../../../../../../public/e24/assets/spark.svg",
+      "usage": "星火邮件与工单面板品牌徽标"
+    }
+  ],
+  "plannedNewAssets": [
+    {
+      "assetId": "SHOT_E04_01_ER_WHITEBOARD",
+      "priority": "P0",
+      "outputPath": "../../../art/generated/e04_er_whiteboard.png",
+      "fallbackRelativePath": "../../../../../../public/e24/assets/handoff.jpg",
+      "status": "planned_in_art_bible",
+      "description": "研发一组玻璃白板特写：左侧三层层级草图贴着红叉便签，右侧四实体网状 E-R 草图与鲜果箱便签并排对照（现代都市国漫暖白晨光质感，图内零乱码文字）。"
+    }
+  ],
+  "audioAssets": {
+    "policy": "本课默认采用字幕驱动离线模式，按需通过阿里云百炼云端 TTS 朗读 dialogue.json 中的 spokenText；严禁使用本机本地 TTS 推理。",
+    "prebakedFiles": []
+  }
+}

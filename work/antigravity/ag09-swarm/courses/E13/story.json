@@ -1,0 +1,236 @@
+{
+  "episodeId": "E13",
+  "storyTitle": "我们真的要推倒重来吗",
+  "storylines": [
+    "career",
+    "bond"
+  ],
+  "pacingArchetype": "方案辩论博弈型",
+  "opening": {
+    "page1": {
+      "title": "我们真的要推倒重来吗",
+      "episodeBadge": "E13 · 工单 T03 · 第二幕",
+      "sceneSummary": "距离助农直播交付越来越近，宽表里桥头合作社一个电话重复八遍、留下三个矛盾号码的麻烦还没落地。陈一航攥着“保工期微调稿”怕推倒拆表赶不上节点，唐悦摊开“彻底拆表稿”拒绝让仓库再背结构性黑锅。两人少见地红了脸，各拿一张草图坐回 A/B 工位。",
+      "hookQuestion": "改一个合作社电话要改八遍——靠“把主键拼更长”能治好，还是必须按范式拆表？哪些字段能留，哪些关系必须拆？",
+      "visualRef": "../../../../../public/e24/assets/handoff.jpg",
+      "speakers": [
+        "chen",
+        "tang",
+        "lu"
+      ],
+      "animationBeats": [
+        "晨光掠过研发一组前后排工位，A 桌与 B 桌之间摊开两张写满箭头和圈注的草图",
+        "陈一航与唐悦各自坚持工期与质量，气氛僵持，陆工端着深蓝保温杯敲了敲桌面",
+        "镜头切入同一笔混合订单 O1301：别争情绪，把两张草图放在同一张订单上真刀真枪比一遍"
+      ]
+    },
+    "page2": {
+      "title": "今日工单 T03 · 范式与候选码评审",
+      "coreBusinessProblem": "用同一笔混合订单 O1301（冰糖橙 2 箱×55 元 + 麻阳橙礼盒 1 箱×39 元 = 149 元）和 10 行宽表样本，完成候选码求解与 1NF→2NF→3NF/BCNF 判定，向许岚提交可量化改动范围的拆表评审结论。",
+      "objectiveBullets": [
+        "核查 1NF 原子性，用属性闭包求出唯一候选码 (OrderID, ProductID) 并区分主/非主属性（K052/K051）",
+        "抓出部分函数依赖与传递函数依赖，逐步完成 1NF→2NF→3NF 拆解并保留历史成交价 UnitPrice（K053/K054）",
+        "用湘农冷链专仓表辨析 3NF 与 BCNF 边界，固化四步范式判断流程（K055/K056）"
+      ],
+      "keyKPoints": [
+        "K052",
+        "K053",
+        "K054",
+        "K055",
+        "K056"
+      ],
+      "previewArtifacts": [
+        "原始宽表 RawOrderSheet（10行合成样例）",
+        "两套草图改动范围对照卡（O1301）",
+        "湘农冷链专仓 BCNF 反例卡",
+        "范式判定四步自查工作纸"
+      ],
+      "readyCta": "展开两份草图，开始范式诊断"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E13_01",
+      "title": "第一幕：工位争执与 1NF 起点校准",
+      "sceneType": "comic_portrait",
+      "location": "研发一组 A/B 工位",
+      "sevenStepStage": "business_problem",
+      "summary": "老周发来直播倒计时催问结构何时定稿，陈一航担心把旧表拆成六七张会导致前台查询全部重写、误了工期；唐悦摊开合作社电话出现 8 处、改漏留下 3 个号码的宽表坚持必须拆。陆工介入止争，拿出混合订单 O1301 要求先从 1NF 原子性对齐起点。",
+      "cast": [
+        "chen",
+        "tang",
+        "lu",
+        "zhou"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E13_01_01",
+          "visual": "A/B 工位双人立绘对峙，桌面摆着两份红笔标注的草图与一份混合订单纸单",
+          "action": "陈一航强调直播不等人，提议保留宽表、给它加个行号或拉长联合主键凑合先上；唐悦反问仓库和合作社凭什么替烂表结构反复改八遍电话。",
+          "teacherStopHere": true,
+          "classQuestion": "如果你在现场，你会先站工期派还是质量派？为什么不能只靠口头表态决定？"
+        },
+        {
+          "beatId": "BEAT_E13_01_02",
+          "visual": "屏幕并排展示“单格拼接两款商品”的原始表格 vs 展开为 14 列原子字段的 RawOrderSheet",
+          "action": "陆工把两张草图压到同一张混合订单 O1301 上：先把“P1×2箱; P2×1箱”这种不可再分都不满足的表格拉齐到 1NF，再算谁的方案真能止住麻烦。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E13_02",
+      "title": "第二幕：预测投票与候选码求解",
+      "sceneType": "virtual_pc",
+      "location": "规范化诊断工作台 · 候选码视图",
+      "sevenStepStage": "prediction",
+      "summary": "定格课堂预测：如果听陈一航的微调稿，把 CoopID 也拼进主键或者加自增列 RowID，能否消除更新异常？随后通过函数依赖集与属性闭包求得唯一候选码 (OrderID, ProductID)，验证“加长主键”与“加代理键”均无法消灭冗余。",
+      "cast": [
+        "chen",
+        "tang",
+        "lu"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E13_02_01",
+          "visual": "工作台高亮 RawOrderSheet 的 14 个字段与 6 条核心函数依赖箭头",
+          "action": "定格预测卡片：对比“加 RowID 代理键”“拼三列主键 (OrderID, ProductID, CoopID)”与“先求最小候选码再找依赖”。",
+          "teacherStopHere": true,
+          "classQuestion": "在不动手拆表的前提下，换一个更长的主键，能让桥头合作社电话只改一次吗？"
+        },
+        {
+          "beatId": "BEAT_E13_02_02",
+          "visual": "属性闭包逐步点亮：L类 {OrderID, ProductID} 推出全部 14 个属性，单列真子集均缺失",
+          "action": "现场核算出唯一候选码为 (OrderID, ProductID)，确认 2 个主属性与 12 个非主属性；证伪三列主键非极小超码。",
+          "teacherStopHere": false
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E13_PROACTIVE_KEY",
+          "label": "学生提前识破“加长主键/加行号无效”并直指候选码",
+          "condition": "投票与提问阶段学生主动指出唯一候选码为 (OrderID, ProductID)，且加 RowID 会制造传递依赖、无助消除冗余",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆工直接肯定全班的预判，不走弯路，立即把陈一航的“保工期微调稿”当作反例对照组留在左侧，邀请学生用精确的属性闭包与部分/传递依赖证明为何必须拆表。",
+          "reconvergeTo": "ACT_E13_03"
+        },
+        {
+          "branchId": "BR_E13_CONSERVATIVE_TEST",
+          "label": "部分同学认为加 RowID 或拼长主键可省事",
+          "condition": "课堂存在支持微调稿的意见",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "在工作台直接拿陈一航的微调稿执行“把 COOP_A 电话改成 0745-0000003”，大屏直观显示依然命中 8 行，用客观数据说服争议双方进入 2NF/3NF 拆解。",
+          "reconvergeTo": "ACT_E13_03"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E13_03",
+      "title": "第三幕：1NF → 2NF 拆解与历史成交价红线",
+      "sceneType": "split_comparison",
+      "location": "规范化诊断工作台 · 2NF 分步视图",
+      "sevenStepStage": "operation",
+      "summary": "从复合码 (OrderID, ProductID) 出发揪出部分函数依赖，把宽表拆为 OrderItem、OrderWithCustomer、ProductWithCoop 三张 2NF 表；同时讨论陈一航提出的“能不能顺手删掉 OrderItem.UnitPrice 省一列”，借 O1301 历史价 55 元与现价 59 元差 8 元的算账守住历史字段红线。",
+      "cast": [
+        "chen",
+        "tang",
+        "lu"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E13_03_01",
+          "visual": "部分依赖箭头高亮剥离，14 列宽表裂变为 3 张 2NF 中间表",
+          "action": "逐条验证 OrderID 决定下单时间与顾客信息、ProductID 决定商品/分类/合作社信息，仅 Quantity 和 UnitPrice 完全依赖复合码。",
+          "teacherStopHere": true,
+          "classQuestion": "OrderItem 里只剩 4 个字段，UnitPrice 是不是重复存了价格，能不能删掉？"
+        },
+        {
+          "beatId": "BEAT_E13_03_02",
+          "visual": "订单 O1301 金额对照卡：55×2+39×1=149元（正确历史账） vs 59×2+39×1=157元（误用现价错账）",
+          "action": "唐悦指出冰糖橙昨天活动价 55 元、今天现价 59 元，若删掉 UnitPrice 昨天订单立刻多算 8 元；陈一航点头同意 UnitPrice 必须作为可保留的历史字段留在 OrderItem。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E13_04",
+      "title": "第四幕：2NF 半成品反例与 3NF 彻底消冗余",
+      "sceneType": "split_comparison",
+      "location": "规范化诊断工作台 · 3NF 终态对比",
+      "sevenStepStage": "counterexample",
+      "summary": "检验 2NF 中间表，发现修改顾客 C1 电话仍要改 4 行、修改多品合作社电话仍要改多行、删除山南社唯一商品仍会丢合作社。定位三条传递依赖并拆至 3NF 六张核心业务表（加预留结算日志），量化核对改动范围。",
+      "cast": [
+        "tang",
+        "chen",
+        "lu"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E13_04_01",
+          "visual": "2NF 表的三条传递依赖链以琥珀色高亮闪烁",
+          "action": "演示在 2NF 的 OrderWithCustomer 表里改 C1 电话依然波及 4 行订单，在 ProductWithCoop 里删 P4 依然丢掉山南合作社 COOP_C。",
+          "teacherStopHere": true,
+          "classQuestion": "已经没有部分依赖了，为什么改电话和删商品还会出异常？中间多出了哪一层决定关系？"
+        },
+        {
+          "beatId": "BEAT_E13_04_02",
+          "visual": "3NF 六表结构（Cooperative/Category/Product/Customer/Orders/OrderItem）+ 预留 SettlementLog，异常计数器全部归零",
+          "action": "斩断三条传递依赖后，COOP_A 改电话由 8 行降为 1 行，C1 改电话由宽表 6 行（2NF 为 4 行）降为 1 行，新签 COOP_D 可直接建档，删 O1308 不丢 COOP_C。",
+          "teacherStopHere": false
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E13_PROACTIVE_3NF",
+          "label": "学生一步到位提出 3NF 拆表并指出结算日志扩展",
+          "condition": "在 2NF 观察阶段学生直接指出 Customer/Cooperative/Category 三条传递依赖应一次性拆清",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "唐悦与陆工顺势认可一步到位的结构直觉，将教学重心转向核对每一张新表的候选码、外键指向，以及区分哪些历史字段（如 UnitPrice）绝不能误拆。",
+          "reconvergeTo": "ACT_E13_05"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E13_05",
+      "title": "第五幕：冷链专仓 BCNF 辨析、四步法与分工约定",
+      "sceneType": "comic_portrait",
+      "location": "研发一组 A/B 工位与邮箱汇报屏",
+      "sevenStepStage": "business_explanation",
+      "summary": "陆工抛出一道来自冷链仓储排班的 BCNF 思考题，帮助全班分清 3NF 与 BCNF 的真正区别并归纳四步判断流程。两位新人用量化对照草拟给许岚的评审回信，化干戈为分工——陈一航发来 O1301 测试单：“你负责拆，我来想办法证明一箱都没丢。”",
+      "cast": [
+        "lu",
+        "chen",
+        "tang",
+        "xu"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E13_05_01",
+          "visual": "冷链专仓分配表 CoopWarehouseDispatch(County, CategoryID, WarehouseID) 双候选码图解",
+          "action": "陆工演示“没有非主属性却依然存在更新异常”的 3NF 非 BCNF 案例，明确 BCNF 要求每个非平凡函数依赖的决定因素都必须包含候选码，并梳理 K056 四步判断法。",
+          "teacherStopHere": true,
+          "classQuestion": "拆到 BCNF 一定比 3NF 更好吗？如果拆完后丢掉了一条业务规则检查，下节课该怎么权衡？"
+        },
+        {
+          "beatId": "BEAT_E13_05_02",
+          "visual": "A/B 工位气氛缓和，陈一航把标有 O1301 的测试单通过星火 IM 发给唐悦，屏幕亮起“已发送”",
+          "action": "两人发现其实并不需要“推倒重来整个项目”——订单号、客户号、历史成交价全都能保留，只需要按 3NF 把混在一起的合作社、分类、商品和顾客关系拆清。陈一航主动发去测试单，约定由唐悦主拆表、自己负责下节课证明拼回来一箱都没丢。",
+          "teacherStopHere": false
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "第一人称从陈一航视角出发：先直面自己担心直播工期的顾虑，在用 O1301 实测对比后坦然认账，主动发出测试单与唐悦分工。工期焦虑与最初的微调稿归属始终固定在陈一航。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "第一人称从唐悦视角出发：先坚持不能让仓库再改八遍电话，在陆工引导下不只讲原则，而是用 2NF/3NF 改动行数和保留字段清单说服邻座，接下陈一航发来的 O1301 测试单。坚持拆表立场始终固定在唐悦。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

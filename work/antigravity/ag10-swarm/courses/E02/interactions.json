@@ -1,0 +1,425 @@
+{
+  "episodeId": "E02",
+  "primaryWidget": {
+    "widgetId": "WGT_E02_EXCEL_DIFF",
+    "widgetType": "excel_version_diff",
+    "title": "三份“最终版”Excel 台账多人覆盖与版本对比回放",
+    "description": "支持按 09:10（v1 原始底表）、09:15（v2 合作社改地址）、09:18（v3 仓库改数量_最终版）步进回放与三方并排单元格比对，定位丢失更新、电话冗余冲突、越权改价与误删记录，并完成 4 道岗位权限归属判断与 DBMS 能力连线。",
+    "verificationLabel": "教学模拟",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "verificationNote": "本交互数据与金额算术复核均属教学模拟 / 离线算术复核，采用合成台账，不连接真实 SQL Server。",
+      "sourceSamples": {
+        "v1": "./lab/v1_原始台账.json",
+        "v2": "./lab/v2_合作社改地址.json",
+        "v3": "./lab/v3_仓库改数量_最终版.json"
+      },
+      "versions": [
+        {
+          "id": "v1",
+          "label": "v1_原始台账（初始底表）",
+          "filename": "湘农鲜达_进销存_最终版.xlsx",
+          "time": "09:10",
+          "author": "陆沉（陆工）",
+          "authorRole": "lu",
+          "baseVersionId": null,
+          "summary": "09:10 导出初始底表，含桥头合作社两条合成订单草稿，合计 394 元。",
+          "totalYuan": 394,
+          "rows": [
+            {
+              "orderId": "R01",
+              "rowNumber": 2,
+              "recordHint": "09-08 陈老师单",
+              "coop": "桥头合作社",
+              "coopPhone": "模拟专线-0101",
+              "item": "黔阳冰糖橙",
+              "customer": "陈老师",
+              "address": "麓山南路18号",
+              "qty": 5,
+              "unitPrice": 58,
+              "status": "合作社已接单"
+            },
+            {
+              "orderId": "R02",
+              "rowNumber": 3,
+              "recordHint": "09-08 待发草稿",
+              "coop": "桥头合作社",
+              "coopPhone": "模拟专线-0101",
+              "item": "黔阳冰糖橙礼盒",
+              "customer": "林老师",
+              "address": "橘子洲街道9号",
+              "qty": 2,
+              "unitPrice": 52,
+              "status": "待下午确认"
+            }
+          ]
+        },
+        {
+          "id": "v2",
+          "label": "v2_合作社改地址（地址新 · 数量旧）",
+          "filename": "湘农鲜达_进销存_最终版_v2_改地址.xlsx",
+          "time": "09:15",
+          "author": "周明（老周 · 代合作社核改）",
+          "authorRole": "zhou",
+          "baseVersionId": "v1",
+          "summary": "09:15 基于 09:10 底表将 R01 收货地址（G2）改为梅溪湖路66号，并在 R02 更新合作社电话（C3）为模拟专线-0999，但漏改 C2 且数量仍是 5 箱。",
+          "totalYuan": 394,
+          "rows": [
+            {
+              "orderId": "R01",
+              "rowNumber": 2,
+              "recordHint": "09-08 陈老师单",
+              "coop": "桥头合作社",
+              "coopPhone": "模拟专线-0101",
+              "item": "黔阳冰糖橙",
+              "customer": "陈老师",
+              "address": "梅溪湖路66号",
+              "qty": 5,
+              "unitPrice": 58,
+              "status": "合作社确认新地址"
+            },
+            {
+              "orderId": "R02",
+              "rowNumber": 3,
+              "recordHint": "09-08 待发草稿",
+              "coop": "桥头合作社",
+              "coopPhone": "模拟专线-0999",
+              "item": "黔阳冰糖橙礼盒",
+              "customer": "林老师",
+              "address": "橘子洲街道9号",
+              "qty": 2,
+              "unitPrice": 52,
+              "status": "更新合作社新专线但未同步R01"
+            }
+          ]
+        },
+        {
+          "id": "v3",
+          "label": "v3_仓库改数量_最终版（数量新 · 地址旧 · 误改误删）",
+          "filename": "湘农鲜达_进销存_真的最终版.xlsx",
+          "time": "09:18",
+          "author": "仓库值班员",
+          "authorRole": "warehouse",
+          "baseVersionId": "v1",
+          "summary": "09:18 同样基于 09:10 底表将 R01 数量（E2）改为 3 箱并写“本车已发完”，把 G2 覆盖回旧址，误改单价（H2）为 50 元，且整行误删 R02，账面骤降至 150 元。",
+          "totalYuan": 150,
+          "rows": [
+            {
+              "orderId": "R01",
+              "rowNumber": 2,
+              "recordHint": "09-08 陈老师单",
+              "coop": "桥头合作社",
+              "coopPhone": "模拟专线-0101",
+              "item": "黔阳冰糖橙",
+              "customer": "陈老师",
+              "address": "麓山南路18号",
+              "qty": 3,
+              "unitPrice": 50,
+              "status": "本车已发完"
+            }
+          ]
+        }
+      ],
+      "diffCells": [
+        {
+          "id": "DIFF_G2_ADDRESS",
+          "rowKey": "R01",
+          "col": "address",
+          "cellCoord": "G2",
+          "label": "收货地址（并发覆盖 · 丢失更新）",
+          "category": "overwrite",
+          "valuesByVersion": {
+            "v1": "麓山南路18号",
+            "v2": "梅溪湖路66号",
+            "v3": "麓山南路18号"
+          },
+          "overwrittenBy": "v3 (09:18 仓库基于 09:10 底表保存，覆盖丢掉了 v2 于 09:15 修改的新地址)",
+          "dbmsSolution": "K009 · 事务与并发控制"
+        },
+        {
+          "id": "DIFF_E2_QTY",
+          "rowKey": "R01",
+          "col": "qty",
+          "cellCoord": "E2",
+          "label": "数量（箱）（双向冲突 · 待业务确认）",
+          "category": "overwrite",
+          "valuesByVersion": {
+            "v1": "5 箱",
+            "v2": "5 箱",
+            "v3": "3 箱（本车已发完）"
+          },
+          "overwrittenBy": "若改用 v2 覆盖 v3，则会丢掉仓库 09:18 登记的实发 3 箱记录；且 5 vs 3 须向合作社与仓库核实",
+          "dbmsSolution": "K009 · 事务与并发控制"
+        },
+        {
+          "id": "DIFF_C2C3_PHONE",
+          "rowKey": "R01/R02",
+          "col": "coopPhone",
+          "cellCoord": "C2 vs C3",
+          "label": "合作社电话（同表冗余 · 更新不一致）",
+          "category": "redundancy",
+          "valuesByVersion": {
+            "v1": "C2=模拟专线-0101 / C3=模拟专线-0101",
+            "v2": "C2=模拟专线-0101 / C3=模拟专线-0999",
+            "v3": "C2=模拟专线-0101 / C3已随整行消失"
+          },
+          "overwrittenBy": "v2 (09:15 老周仅更新 C3 未同步 C2，同一桥头合作社出现两套电话)",
+          "dbmsSolution": "K004 / K009 · 集中存储与低冗余数据定义"
+        },
+        {
+          "id": "DIFF_H2_PRICE",
+          "rowKey": "R01",
+          "col": "unitPrice",
+          "cellCoord": "H2",
+          "label": "单价（元/箱）（权限失控 · 越权改价）",
+          "category": "permission",
+          "valuesByVersion": {
+            "v1": "58 元/箱",
+            "v2": "58 元/箱",
+            "v3": "50 元/箱（误改）"
+          },
+          "overwrittenBy": "v3 (09:18 仓库值班员无权修改商品成交单价，共享 Excel 无列级权限拦截)",
+          "dbmsSolution": "K008 / K009 · 安全性与角色权限控制"
+        },
+        {
+          "id": "DIFF_R02_DELETED",
+          "rowKey": "R02",
+          "col": "entireRow",
+          "cellCoord": "A3:I3",
+          "label": "林老师 2 箱待发草稿（无权限拦截 · 无日志误删）",
+          "category": "recovery",
+          "valuesByVersion": {
+            "v1": "存在（黔阳冰糖橙礼盒 2 箱 · ¥104）",
+            "v2": "存在（黔阳冰糖橙礼盒 2 箱 · ¥104）",
+            "v3": "整行被删除（无留痕）"
+          },
+          "overwrittenBy": "v3 (09:18 仓库误删整行，无操作日志与恢复点，账面漏计 104 元)",
+          "dbmsSolution": "K009 · 故障恢复与日志审计"
+        }
+      ],
+      "arithmeticCheck": {
+        "v1TotalYuan": 394,
+        "v2TotalYuan": 394,
+        "v3TotalYuan": 150,
+        "dropTotalYuan": 244,
+        "breakdown": [
+          "R01 箱数由 5 变为 3（按原价 58 元计少 116 元）",
+          "R01 剩余 3 箱单价由 58 元误改为 50 元（少 24 元）",
+          "R02 林老师 2 箱黔阳冰糖橙礼盒（52 元/箱）整行被删（漏计 104 元）",
+          "闭环验算：116 + 24 + 104 = 244 元，394 - 244 = 150 元"
+        ]
+      },
+      "permissionQuestions": [
+        {
+          "id": "PQ_E02_01",
+          "role": "zhou",
+          "roleLabel": "产品 / 运营（老周）",
+          "canEditCols": [
+            "coopPhone",
+            "address",
+            "unitPrice"
+          ],
+          "prompt": "桥头合作社回电核实了陈老师的新收货地址（G2），产品/运营岗（老周）是否应拥有修改收货地址并留痕的权限？",
+          "options": [
+            "允许（须留操作日志，但不可覆写仓库已装车的实发箱数）",
+            "禁止（应交给仓库随意修改所有字段）"
+          ],
+          "answer": "允许（须留操作日志，但不可覆写仓库已装车的实发箱数）",
+          "reason": "运营对接合作社与客户需求，负责维护地址与合作社资料；但在 DBMS 中须与仓库实发记录隔离，避免整表覆盖。"
+        },
+        {
+          "id": "PQ_E02_02",
+          "role": "warehouse",
+          "roleLabel": "仓库值班员",
+          "canEditCols": [
+            "qty",
+            "status"
+          ],
+          "prompt": "仓库值班员装完车后，将 R01 的实发数量登记为 3 箱、备注改为“本车已发完”，同时顺手把单价（H2）从 58 元改成了 50 元。这两步操作权限是否正确？",
+          "options": [
+            "登记实发数量与发车状态合法，但修改商品单价属于严重越权必须拦截",
+            "只要能打开表格，仓库就有权修改表内任意一列"
+          ],
+          "answer": "登记实发数量与发车状态合法，但修改商品单价属于严重越权必须拦截",
+          "reason": "最小权限原则要求仓库仅可读写发货数量与物流状态，无权触碰成交单价列，防止财务少收和口径混乱。"
+        },
+        {
+          "id": "PQ_E02_03",
+          "role": "warehouse",
+          "roleLabel": "仓库值班员",
+          "canEditCols": [
+            "qty",
+            "status"
+          ],
+          "prompt": "仓库值班员在编辑时不小心将第 3 行林老师的 2 箱待发草稿（R02）整行删除。在规范的数据库系统中，这类操作应该如何管控？",
+          "options": [
+            "禁止普通业务岗硬删除订单记录，确需作废仅允许按权限变更状态并记入审计日志",
+            "允许任意岗位直接删除整行，删错了去微信群聊天记录里找旧文件就行"
+          ],
+          "answer": "禁止普通业务岗硬删除订单记录，确需作废仅允许按权限变更状态并记入审计日志",
+          "reason": "通过 DBMS 安全性控制拦截非法 DELETE 操作，并结合日志与备份机制确保任何误操作均可追责与恢复。"
+        },
+        {
+          "id": "PQ_E02_04",
+          "role": "lu",
+          "roleLabel": "技术导师 / DBA（陆工）",
+          "canEditCols": [
+            "schema_ddl",
+            "role_grants",
+            "backup_restore"
+          ],
+          "prompt": "谁应该负责为运营、仓库、客服和实习生统一配置数据库账号权限，并在出现误操作时按备份和日志执行恢复演练？",
+          "options": [
+            "数据库管理员 DBA（研发一组的陆工）按规范审批执行",
+            "谁发微信消息最早就由谁临时把数据库管理员密码发群里共享"
+          ],
+          "answer": "数据库管理员 DBA（研发一组的陆工）按规范审批执行",
+          "reason": "K008 明确规定 DBA 负责数据库规划、安全授权、运行监控与备份恢复，严禁在群里共享高权限口令。"
+        }
+      ],
+      "conceptMatching": [
+        {
+          "kId": "K003",
+          "concept": "数据（Data）",
+          "anchorExample": "单元格里的 58、3、梅溪湖路66号、模拟专线-0101"
+        },
+        {
+          "kId": "K004",
+          "concept": "数据库（DB）",
+          "anchorExample": "集中存储、结构化且全团队共用一份的「湘农鲜达」数据集合（而非群里 3 份 .xlsx 副本）"
+        },
+        {
+          "kId": "K005",
+          "concept": "数据库管理系统（DBMS）",
+          "anchorExample": "位于用户与操作系统之间的 SQL Server 软件，负责并发控制、约束校验、权限管控与恢复"
+        },
+        {
+          "kId": "K006",
+          "concept": "数据库系统（DBS）",
+          "anchorExample": "硬件 + 操作系统 + SQL Server + 湘农鲜达数据库 + 商家/仓配应用 + DBA 与业务人员整体"
+        },
+        {
+          "kId": "K007",
+          "concept": "数据库系统的组成",
+          "anchorExample": "DB、DBMS 及开发工具、应用程序、DBA 与终端用户四大组成要素"
+        },
+        {
+          "kId": "K008",
+          "concept": "数据库管理员（DBA）",
+          "anchorExample": "研发一组的陆沉（陆工），负责表结构规划、权限分配、运行监控与备份恢复"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "stepId": "STEP_E02_01",
+        "title": "第 1 步：选定初步预测（不强迫犯错）",
+        "prompt": "查看三份附件时间戳（09:10 / 09:15 / 09:18），先预测：直接用 v3、直接用 v2，还是三份均不可直接覆盖？",
+        "expectedOutcome": "记录全班初始判断；若提前识破覆盖则直接进入精准审计取证。"
+      },
+      {
+        "stepId": "STEP_E02_02",
+        "title": "第 2 步：时间轴步进回放（09:10 → 09:15 → 09:18）",
+        "prompt": "依次播放 v1、v2、v3 的保存过程，观察 v2 与 v3 如何从同一份 09:10 底表分叉。",
+        "expectedOutcome": "清晰看见 09:18 保存静默盖回了 09:15 的新地址，同时产生越权改价与整行删除。"
+      },
+      {
+        "stepId": "STEP_E02_03",
+        "title": "第 3 步：三方单元格 Diff 与金额复核",
+        "prompt": "在差异表中勾选全部 5 处异常坐标（G2 / E2 / C2-C3 / H2 / A3:I3），核对 394 元跌至 150 元的 244 元差额构成。",
+        "expectedOutcome": "精准列出 5 处单元格冲突证据与 4 项待业务确认值。"
+      },
+      {
+        "stepId": "STEP_E02_04",
+        "title": "第 4 步：完成 4 道岗位权限判断与 DBMS 能力连线",
+        "prompt": "逐一判定运营、仓库、DBA 权限边界，并将覆盖、冗余、越权、误删映射到 K009 核心能力。",
+        "expectedOutcome": "4 题全部答对并生成可供许岚验收回信引用的权限清单摘要。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VAL_E02_01",
+        "description": "必须勾选 G2（地址覆盖）、C2/C3（电话冗余）、H2（越权改价）与 A3:I3（R02 误删）四类核心冲突证据。",
+        "checkType": "set_contains_all",
+        "expected": [
+          "DIFF_G2_ADDRESS",
+          "DIFF_C2C3_PHONE",
+          "DIFF_H2_PRICE",
+          "DIFF_R02_DELETED"
+        ]
+      },
+      {
+        "ruleId": "VAL_E02_02",
+        "description": "4 道岗位权限归属判断题须全部做出符合最小权限原则的正确选择。",
+        "checkType": "exact_match_count",
+        "expected": 4
+      },
+      {
+        "ruleId": "VAL_E02_03",
+        "description": "三份样本账面金额离线复核须满足 v1=394、v2=394、v3=150 且差额 116+24+104=244。",
+        "checkType": "arithmetic_invariant",
+        "expected": {
+          "v1TotalYuan": 394,
+          "v2TotalYuan": 394,
+          "v3TotalYuan": 150,
+          "dropTotalYuan": 244
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E02_USE_V3",
+        "title": "反例 1：盲信最新时间戳直接采用 v3（09:18）",
+        "wrongAssumption": "文件名叫“真的最终版”且 09:18 保存最晚，直接按它发车最保险。",
+        "observedFailure": "丢失 09:15 新地址梅溪湖路66号（货发旧址）、单价被错改成 50 元（少收 24 元）、林老师 R02 草稿（104 元）整行消失漏单。",
+        "rootCause": "基于旧底表并行修改导致丢失更新，且共享文件缺少列级权限与删除日志。"
+      },
+      {
+        "id": "CE_E02_USE_V2",
+        "title": "反例 2：只保新地址直接采用 v2（09:15）",
+        "wrongAssumption": "地址错了最麻烦，直接用老周 09:15 改好地址的表盖掉仓库的表。",
+        "observedFailure": "丢失仓库 09:18 登记的 3 箱实发与“本车已发完”状态，极易导致重复配货；且同表 C2/C3 对同一桥头合作社留存两套电话。",
+        "rootCause": "整文件覆盖同样产生反向丢失更新，且宽表重复抄录合作社电话引发更新异常。"
+      },
+      {
+        "id": "CE_E02_RENAME_ONLY",
+        "title": "反例 3：只靠“文件命名规范”治本",
+        "wrongAssumption": "只要群里规定统一叫《日期_姓名_v4_绝不改.xlsx》，就不会再撞车了。",
+        "observedFailure": "无法从技术上阻止两人同一分钟打开同一底表并行编辑，也无法拦住仓库改单价或误删整行。",
+        "rootCause": "人工约定无法替代 DBMS 的事务并发控制、完整性约束与细粒度安全授权。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "教师点击“重置回放”将时间轴复位至 09:10（v1）初始视图，清空当前勾选标注但不影响已确认的班级存档。",
+      "verificationAfterRecovery": "核对屏幕恢复展示 v1 两行记录（R01 陈老师 5 箱 ¥58 + R02 林老师 2 箱 ¥52 = 394 元），所有红框标注归零，可重新步进演示。"
+    },
+    "executionMode": "[教学模拟与预设推演]",
+    "csvAlignmentRef": [
+      "lab/v1_原始台账.csv",
+      "lab/v2_合作社改地址.csv",
+      "lab/v3_仓库改数量_最终版.csv"
+    ],
+    "classroomPredictionPrompt": "先不看差异高亮：09:15 合作社改了地址，09:18 仓库基于 09:10 旧表改了数量并保存，最后留下的 v3“最终版”里，地址会是新地址还是旧地址？为什么？",
+    "businessValueSummary": "用一笔真实可复算的 244 元账面蒸发与 4 类台账事故，说服团队告别“微信群互传 Excel”，建立最小权限与数据库统一管理的工程共识。"
+  },
+  "auxiliaryWidgets": [
+    {
+      "widgetId": "WGT_E02_CONCEPT_MAP",
+      "title": "一表辨六概念卡片（K003–K008）",
+      "purpose": "下半场将桥头合作社台账元素与数据、数据库、DBMS、DBS、系统组成、DBA 逐一配对确认。"
+    }
+  ],
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E17",
+  "lessonNo": 17,
+  "week": 9,
+  "title": "实验五 · 高级查询",
+  "storyTitle": "消失的第三家合作社",
+  "subtitle": "口径决定数字：多表外连接、WHERE 过滤陷阱、空值补零与子查询综合实验",
+  "chapter": "7.1",
+  "sections": ["8.5"],
+  "syllabusLabNumber": 6,
+  "requirement": "选修",
+  "tickets": ["T06"],
+  "stageId": "stage5",
+  "act": 3,
+  "room": "机房",
+  "calendarFormat": "实验",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": ["K175"],
+  "reviewKnowledgePoints": ["K089", "K090"],
+  "knowledgeGraphNote": "K175（多表与子查询综合练习）为本课核心实验任务；K089（内连接）与 K090（左外连接）在此回顾并做实操对照，按 PRD P6.7 约定不能将同课回顾自动推导为 K175 的先修关系。",
+  "prerequisites": {
+    "episodes": ["E06", "E07", "E15", "E16"],
+    "knowledge": ["K094"],
+    "skipEntryNotice": "教师跳过 E06/E07/E15/E16 直接进入本课时，系统自动注入三家签约合作社名单、2026-10 合成订单快照及附带取消单测试说明，不提及未经历的咖啡赌约回忆。"
+  },
+  "roles": ["tang", "chen", "xu", "zhou", "lu", "su"],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "重点剧情 · 口径对账与实验反例排查型",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_Stage5_E17",
+    "sandboxVersion": "db-e17.1",
+    "schemaStage": "stage5",
+    "verificationLabels": [
+      "静态语法核对",
+      "沙盒实算",
+      "教学模拟",
+      "尚待机房验证"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "2026 年 9 月平台共签约桥头（COOP_A）、青溪（COOP_B）、山南（COOP_C）三家合作社。10 月底唐悦用内连接做出社均 150 元月报，但结果中只有两家；陈一航对照签约名单发现少了山南合作社。",
+    "injectedArtifacts": [
+      "三家签约合作社原始名单（COOP_A / COOP_B / COOP_C）",
+      "2026-10 合成七表月报快照与 db-e17.1 只读投影",
+      "附带测试样例单（含 COOP_C 的 60 元已取消订单 O1703）",
+      "老周转发的两份需求邮件（运营复盘 vs 县助农办全量月报）"
+    ],
+    "defaultPriorState": {
+      "reportingPeriod": "2026-10",
+      "signedCoops": ["COOP_A", "COOP_B", "COOP_C"],
+      "paidAmounts": { "COOP_A": 100, "COOP_B": 200, "COOP_C": 0 },
+      "coopCHasCancelledOrderOnly": true,
+      "e07CoffeeBetExperienced": false
+    }
+  }
+}

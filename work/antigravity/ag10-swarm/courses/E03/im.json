@@ -1,0 +1,101 @@
+{
+  "episodeId": "E03",
+  "channels": [
+    {
+      "channelId": "CH_E03_PROJECT",
+      "type": "project_group",
+      "name": "湘农鲜达 · 建模核对群",
+      "members": [
+        "xu",
+        "lu",
+        "zhou",
+        "chen",
+        "tang",
+        "warehouse"
+      ]
+    },
+    {
+      "channelId": "CH_E03_PEER_DM",
+      "type": "dm",
+      "name": "研发一组 · 邻座私聊",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E03_01",
+      "channelId": "CH_E03_PROJECT",
+      "sender": "zhou",
+      "order": 1,
+      "triggerCondition": "进入 E03 桌面打开邮箱后推送",
+      "text": "两位陈老师住址和今早调价通知都发邮箱啦！昨天 55 块今天 59 块，拆表时一定帮我把昨天成交价保住，不然老客户得来找我算账！",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E03_01"
+      }
+    },
+    {
+      "msgId": "IM_E03_02",
+      "channelId": "CH_E03_PEER_DM",
+      "sender": "tang",
+      "order": 2,
+      "triggerCondition": "学生在 entity_field_classifier 将数量或成交单价误放进商品表或订单头时静默提醒",
+      "text": "想一想：如果明天商品又涨价，或者一张单里买两种橙子，把数量和成交价放在商品表或订单头里放得下吗？",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦私聊：“想一想：如果明天商品又涨价，或者一张单里买两种橙子，把数量和成交价放在商品表或订单头里放得下吗？”",
+        "tang": "陈一航私聊：“刚算了一下，按 59 元重算两单要多出 32 块钱！看来成交价真不能只留商品表那一份。”"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E03_02"
+      }
+    },
+    {
+      "msgId": "IM_E03_03",
+      "channelId": "CH_E03_PROJECT",
+      "sender": "lu",
+      "order": 3,
+      "triggerCondition": "进入下半场三类完整性守门员环节（ACT_E03_03）时触发",
+      "text": "四表草图画出来以后，用三把尺子卡一下门：主码空不空重不重（实体）、外码找不找得到父表（参照）、数量单价合不合业务规矩（用户定义）。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E03_03"
+      }
+    },
+    {
+      "msgId": "IM_E03_04",
+      "channelId": "CH_E03_PROJECT",
+      "sender": "tang",
+      "order": 4,
+      "triggerCondition": "提交 E03 回信后作为尾声预告弹出",
+      "text": "【新单预告】刚收到一笔混合订单，同一张单里既买了黔阳冰糖橙又买了麻阳冰糖橙礼盒——下节课进机房，咱们拿它练 E-R 图和主外键！",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E03_04"
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E22",
+  "lessonNo": 22,
+  "week": 14,
+  "title": "存储过程与触发器",
+  "storyTitle": "苏瑾的最终测试",
+  "subtitle": "一次下单，为什么扣了两次库存？职责划界与多行集合验证",
+  "tickets": [
+    "T08B"
+  ],
+  "stageId": "stage5",
+  "act": 4,
+  "room": "机房",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "chapter": "8.1、8.2",
+  "sections": [
+    "6.5",
+    "6.6"
+  ],
+  "knowledgePoints": [
+    "K130",
+    "K131",
+    "K132",
+    "K133",
+    "K134",
+    "K135",
+    "K136",
+    "K137",
+    "K138"
+  ],
+  "reviewKnowledgePoints": [
+    "K119",
+    "K120",
+    "K160"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E21"
+    ],
+    "knowledge": [
+      "K119",
+      "K120"
+    ],
+    "skipEntryNotice": "跳过 E21 直接进入 E22 时，系统自动提供包含双扣库存缺陷的下单存储过程与触发器练习脚本，以及单行/多行订单测试样例（O2201：P1×2、P2×3，初始库存 40/60），不依赖 E21 函数脚本与历史对话。"
+  },
+  "roles": [
+    "su",
+    "lu",
+    "chen",
+    "tang",
+    "xu",
+    "system"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "封装联调与职责纠偏压测型",
+  "storylinesTouched": [
+    "career",
+    "growth"
+  ],
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_Stage5_E22Lab",
+    "schemaStage": "stage5",
+    "verificationLabels": [
+      "静态语法核对",
+      "沙盒实算",
+      "教学模拟",
+      "尚待机房验证"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false,
+    "dialectWarning": "SQL Server 的 DML 触发器严格为语句级（FOR EACH STATEMENT），提供可含多行的逻辑表 inserted 与 deleted；SQLite 触发器为行级（FOR EACH ROW）且使用 NEW/OLD。严禁用 SQLite 触发器行为冒充 SQL Server 正式实测。"
+  },
+  "studentPackageWhitelist": [
+    "student-handbook.md",
+    "student/E22-学生任务书.md",
+    "student/E22-存储过程与触发器实验记录单.md",
+    "student/E22-测试覆盖边界与交接声明模板.md",
+    "lab/01-初始化七表下单起点.sql",
+    "lab/02-反例-双扣库存与单行触发器.sql",
+    "lab/05-百箱双窗测试与边界记录.sql",
+    "lab/verify-e22-math.mjs"
+  ],
+  "teacherOnlyFiles": [
+    "handbook.md",
+    "teaching-plan.md",
+    "teacher-runbook.md",
+    "teacher-guide.md",
+    "acceptance.json",
+    "HANDOFF.md",
+    "lab/03-修复-下单存储过程与集合触发器.sql",
+    "lab/04-DDL触发器防直播前误删表.sql"
+  ],
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "湘农鲜达七表与 T-SQL 结算函数已经定稿，直播前夕进入最终下单封装阶段：苏瑾发现单笔下单后库存被扣了两次，全班需要划清存储过程与触发器职责并验证多行订单明细。",
+    "injectedArtifacts": [
+      "七表下单初始化脚本（P1=40箱@59元，P2=60箱@39元，./lab/01-初始化七表下单起点.sql）",
+      "含双扣与单行触发器缺陷的反例脚本（./lab/02-反例-双扣库存与单行触发器.sql）",
+      "测试单样本（右上角标注“起始库存 100 箱”，记录尚未验证的 1 箱并发边界）"
+    ],
+    "defaultPriorState": {
+      "p1InitialStock": 40,
+      "p2InitialStock": 60,
+      "sampleOrderId": "O2201",
+      "e22EarlyConcurrencyFound": false
+    }
+  }
+}

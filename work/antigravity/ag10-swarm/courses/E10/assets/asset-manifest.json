@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E10",
+  "title": "E10《从零开始的建库生活》轻量视觉、脚本与学生材料清单",
+  "notes": "所有路径均为相对本文件（courses/E10/assets/asset-manifest.json）的有效相对路径；严格复用仓库现有定稿视觉资产，零占位图、零本机绝对路径。",
+  "visualAssets": [
+    {
+      "assetId": "AST_E10_OFFICE_BG",
+      "usage": "常驻 16:9 白色微缩办公室背景（开场与交接镜头）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg"
+    },
+    {
+      "assetId": "AST_E10_PORTRAIT_LU",
+      "usage": "陆工正常比例立绘（宣布互换盲跑挑战与讲解幂等再跑规范）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg"
+    },
+    {
+      "assetId": "AST_E10_PORTRAIT_SU",
+      "usage": "苏瑾正常比例立绘（验收异库/同库双复跑并布置 OrderItem 个人迁移题）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg"
+    },
+    {
+      "assetId": "AST_E10_PORTRAIT_CHEN",
+      "usage": "陈一航正常比例立绘（A 桌主角或邻座）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg"
+    },
+    {
+      "assetId": "AST_E10_PORTRAIT_TANG",
+      "usage": "唐悦正常比例立绘（B 桌主角或邻座，提出保留数据先加列再回填）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg"
+    },
+    {
+      "assetId": "AST_E10_PORTRAIT_XU",
+      "usage": "许岚正常比例立绘（蓝文件夹收存试运行脚本交接记录）",
+      "sourceType": "existing_reused",
+      "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg"
+    },
+    {
+      "assetId": "AST_E10_AVATARS_IM",
+      "usage": "主角电脑右侧星火 IM 小头像（代码聚焦时仅显示头像，不弹立绘）",
+      "sourceType": "existing_reused",
+      "files": [
+        "../../../../../../public/e24/assets/avatar-lu.jpg",
+        "../../../../../../public/e24/assets/avatar-su.jpg",
+        "../../../../../../public/e24/assets/avatar-chen.jpg",
+        "../../../../../../public/e24/assets/avatar-tang.jpg",
+        "../../../../../../public/e24/assets/avatar-xu.jpg",
+        "../../../../../../public/e24/assets/avatar-zhou.jpg"
+      ]
+    },
+    {
+      "assetId": "AST_E10_SEATS_Q",
+      "usage": "常驻办公室工位 2.5 头身手办（A/B 桌与后排导师/测试工位）",
+      "sourceType": "existing_reused",
+      "files": [
+        "../../../../../../public/e24/assets/seat-chen.png",
+        "../../../../../../public/e24/assets/seat-tang.png",
+        "../../../../../../public/e24/assets/seat-su.png",
+        "../../../../../../public/e24/assets/seat-xu.png"
+      ]
+    }
+  ],
+  "labScripts": [
+    {
+      "id": "LAB_E10_00",
+      "name": "00-机房环境与空库核对.sql",
+      "relativePath": "../lab/00-机房环境与空库核对.sql",
+      "verificationLabel": "静态语法核对",
+      "audience": "student_and_teacher"
+    },
+    {
+      "id": "LAB_E10_01",
+      "name": "01-从空库建三表与合法基线.sql",
+      "relativePath": "../lab/01-从空库建三表与合法基线.sql",
+      "verificationLabel": "沙盒实算",
+      "audience": "teacher_demo"
+    },
+    {
+      "id": "LAB_E10_02",
+      "name": "02-保留数据增产地列与边界验算.sql",
+      "relativePath": "../lab/02-保留数据增产地列与边界验算.sql",
+      "verificationLabel": "沙盒实算",
+      "audience": "teacher_demo"
+    },
+    {
+      "id": "LAB_E10_03",
+      "name": "03-交换脚本反例与同库幂等复跑.sql",
+      "relativePath": "../lab/03-交换脚本反例与同库幂等复跑.sql",
+      "verificationLabel": "沙盒实算",
+      "audience": "teacher_demo"
+    },
+    {
+      "id": "LAB_E10_04",
+      "name": "04-订单明细个人迁移参考与反例.sql",
+      "relativePath": "../lab/04-订单明细个人迁移参考与反例.sql",
+      "verificationLabel": "沙盒实算",
+      "audience": "teacher_only"
+    }
+  ],
+  "studentMaterials": [
+    {
+      "id": "STU_E10_01",
+      "name": "E10-学生实验任务书.md",
+      "relativePath": "../student/E10-学生实验任务书.md"
+    },
+    {
+      "id": "STU_E10_02",
+      "name": "E10-异库首跑与同库复跑记录单.md",
+      "relativePath": "../student/E10-异库首跑与同库复跑记录单.md"
+    },
+    {
+      "id": "STU_E10_03",
+      "name": "E10-实验二交接与订单明细迁移模板.md",
+      "relativePath": "../student/E10-实验二交接与订单明细迁移模板.md"
+    }
+  ],
+  "audioPolicy": {
+    "ttsProvider": "aliyun_bailian_cloud_only",
+    "localTtsForbidden": true,
+    "offlineBehavior": "仅显示大字号字幕与预写三级提示，无音频文件时静默降级"
+  }
+}

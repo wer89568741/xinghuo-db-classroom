@@ -1,0 +1,156 @@
+{
+  "datasetVersion": "e06-rel-v1.0",
+  "episodeId": "E06",
+  "ticketId": "T02",
+  "stageId": "stage2",
+  "verificationLabel": "沙盒实算",
+  "syntheticNotice": "本数据集全部为《湘农鲜达》教学用合成数据（2026-09 试运营初期样本），严格对齐 COMMON_IDS.json，不含真实合作社隐私或真实订单，亦不提前推断 E17 十月真实月报（100/200/0 元）结论。",
+  "relations": {
+    "Cooperative": {
+      "label": "签约合作社通讯录（来自 E05 抽屉签约清单）",
+      "primaryKey": ["CoopID"],
+      "columns": ["CoopID", "CoopName", "County", "Leader", "SignedDate"],
+      "rows": [
+        {
+          "CoopID": "COOP_A",
+          "CoopName": "桥头合作社",
+          "County": "黔阳县",
+          "Leader": "李建国",
+          "SignedDate": "2026-09-01"
+        },
+        {
+          "CoopID": "COOP_B",
+          "CoopName": "青溪合作社",
+          "County": "麻阳县",
+          "Leader": "周秀兰",
+          "SignedDate": "2026-09-03"
+        },
+        {
+          "CoopID": "COOP_C",
+          "CoopName": "山南合作社",
+          "County": "通道县",
+          "Leader": "赵明辉",
+          "SignedDate": "2026-09-05"
+        }
+      ]
+    },
+    "Product": {
+      "label": "平台登记商品表（教学样本）",
+      "primaryKey": ["ProductID"],
+      "foreignKeys": [{ "column": "CoopID", "refRelation": "Cooperative", "refColumn": "CoopID" }],
+      "columns": ["ProductID", "ProductName", "CoopID", "Category", "UnitPrice", "SaleStatus"],
+      "rows": [
+        {
+          "ProductID": "P1",
+          "ProductName": "黔阳冰糖橙",
+          "CoopID": "COOP_A",
+          "Category": "柑橘",
+          "UnitPrice": 48,
+          "SaleStatus": "在售"
+        },
+        {
+          "ProductID": "P2",
+          "ProductName": "麻阳冰糖橙礼盒",
+          "CoopID": "COOP_B",
+          "Category": "柑橘",
+          "UnitPrice": 68,
+          "SaleStatus": "在售"
+        },
+        {
+          "ProductID": "P3",
+          "ProductName": "湘西高山猕猴桃",
+          "CoopID": "COOP_B",
+          "Category": "鲜果",
+          "UnitPrice": 56,
+          "SaleStatus": "在售"
+        },
+        {
+          "ProductID": "P4",
+          "ProductName": "山南生态蜜柚",
+          "CoopID": "COOP_C",
+          "Category": "柑橘",
+          "UnitPrice": 42,
+          "SaleStatus": "在售"
+        },
+        {
+          "ProductID": "P5",
+          "ProductName": "黔阳早熟脐橙",
+          "CoopID": "COOP_A",
+          "Category": "柑橘",
+          "UnitPrice": 45,
+          "SaleStatus": "已下架"
+        },
+        {
+          "ProductID": "P6",
+          "ProductName": "黔阳高山黄桃",
+          "CoopID": "COOP_A",
+          "Category": "鲜果",
+          "UnitPrice": 58,
+          "SaleStatus": "在售"
+        }
+      ]
+    },
+    "OrderPaid": {
+      "label": "老周导出的近期已支付成交记录表（2026-09 试运营初期样本）",
+      "primaryKey": ["OrderID"],
+      "foreignKeys": [{ "column": "ProductID", "refRelation": "Product", "refColumn": "ProductID" }],
+      "columns": ["OrderID", "ProductID", "CustomerID", "Qty", "Amount", "PayStatus", "OrderDate"],
+      "rows": [
+        {
+          "OrderID": "ORD_01",
+          "ProductID": "P1",
+          "CustomerID": "C1",
+          "Qty": 2,
+          "Amount": 96,
+          "PayStatus": "已支付",
+          "OrderDate": "2026-09-15"
+        },
+        {
+          "OrderID": "ORD_02",
+          "ProductID": "P1",
+          "CustomerID": "C2",
+          "Qty": 1,
+          "Amount": 48,
+          "PayStatus": "已支付",
+          "OrderDate": "2026-09-16"
+        },
+        {
+          "OrderID": "ORD_03",
+          "ProductID": "P2",
+          "CustomerID": "C1",
+          "Qty": 1,
+          "Amount": 68,
+          "PayStatus": "已支付",
+          "OrderDate": "2026-09-17"
+        },
+        {
+          "OrderID": "ORD_04",
+          "ProductID": "P3",
+          "CustomerID": "C3",
+          "Qty": 2,
+          "Amount": 112,
+          "PayStatus": "已支付",
+          "OrderDate": "2026-09-18"
+        }
+      ]
+    },
+    "ReqCategory": {
+      "label": "助农专场要求全覆盖的主推品类集合（供除运算 ÷ 演示）",
+      "primaryKey": ["Category"],
+      "columns": ["Category"],
+      "rows": [
+        { "Category": "柑橘" },
+        { "Category": "鲜果" }
+      ]
+    },
+    "CoopSalesSummary": {
+      "label": "有成交合作社汇总简表（供外连接 ⟕/⟖/⟗ 演示，由 OrderPaid ⋈ Product 汇总得到）",
+      "primaryKey": ["CoopID"],
+      "columns": ["CoopID", "OrderCount", "TotalAmount"],
+      "rows": [
+        { "CoopID": "COOP_A", "OrderCount": 2, "TotalAmount": 144 },
+        { "CoopID": "COOP_B", "OrderCount": 2, "TotalAmount": 180 }
+      ]
+    }
+  }
+}

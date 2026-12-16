@@ -1,0 +1,97 @@
+{
+  "episodeId": "E24",
+  "events": [
+    {
+      "eventId": "EVT_E24_LU_VACATION_TAKEOVER",
+      "title": "陆工休假获批，两位新人独立接班值守",
+      "storyline": "growth",
+      "firstAppearsIn": "E24",
+      "prerequisiteEvents": [],
+      "triggerCondition": "第 1 幕开场进入研发一组办公室，陆工工位锁定空座且许岚发出接班任务邮件",
+      "involvedRoles": ["xu", "su", "lu", "chen", "tang"],
+      "businessImpact": "团队不再依赖陆工随时救场，必须靠规范的值班手册、可复跑备份方案和客观回查证据完成业务兜底。",
+      "knowledgeIds": ["K163", "K164", "K165"],
+      "followUpEpisodes": [],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "第24课由实习生独立值班，陆工全程休假未返岗，完成四表 XiangNong_Lab 完整/差异/日志备份基线验证。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "班级未上过 E01–E23 直接进入 E24 时",
+        "injectedContext": "默认展示陆工休假空座、保温杯与入职首日两张纸单存档，直接从“今天你们独立值班”开启工单 T10。",
+        "suppressJokesOrCallbacks": ["不提第12课一元购具体失误归属", "不提第7课咖啡赌约"]
+      }
+    },
+    {
+      "eventId": "EVT_E24_DIFF_AND_PITR_RECOVERY",
+      "title": "另库差异还原与全店一元误改价时间点恢复闭环",
+      "storyline": "career",
+      "firstAppearsIn": "E24",
+      "prerequisiteEvents": ["EVT_E24_LU_VACATION_TAKEOVER"],
+      "triggerCondition": "完成 _Full、_Diff、_Time 三次另库还原并核对 07 四库对比结果",
+      "involvedRoles": ["xu", "su", "zhou", "kefu", "chen", "tang"],
+      "businessImpact": "在保留事故原库的前提下，证明可通过 FULL 恢复模式 + 连续日志链 + STOPAT 找回 4 商品原价且完整保住李四 206 元与王五 185 元订单。",
+      "knowledgeIds": ["K163", "K164", "K165", "K166", "K167", "K168", "K169", "K170"],
+      "followUpEpisodes": [],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在四表 XiangNong_Lab 演练中完成 _Full(3/4/155)、_Diff(4/6/152)、_Time(5/8/148原价) 四库核对并明确迁移边界。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "直接跳至第 5–7 幕或跳过前课进入时",
+        "injectedContext": "提供标准前置快照（完整 3/4/155 + 差异 4/6/152 + 日志一），聚焦时间线 STOPAT 恢复逻辑与四库数值对比。",
+        "suppressJokesOrCallbacks": ["不引用历史其他班级的事故时间截屏"]
+      }
+    },
+    {
+      "eventId": "EVT_E24_MIN_PRIVILEGE_KEFU_AUDIT",
+      "title": "客服索要整张顾客表与最小权限脱敏视图核验",
+      "storyline": "value",
+      "firstAppearsIn": "E24",
+      "prerequisiteEvents": ["EVT_E24_LU_VACATION_TAKEOVER"],
+      "triggerCondition": "第 8 幕客服小林提出索要整张 Customer 表，教师完成 08 最小权限演示并由全班确认权限矩阵",
+      "involvedRoles": ["kefu", "xu", "su", "chen", "tang"],
+      "businessImpact": "用脱敏视图 vw_DeliveryLookup 满足配送核对，同时用 229 拒绝、REVOKE 与同连接 REVERT 守住顾客完整电话与底表安全。",
+      "knowledgeIds": ["K144", "K145", "K146", "K147", "K148", "K149", "K150", "K151", "K152", "K153", "K154", "K155", "K156"],
+      "followUpEpisodes": [],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班核验客服最小权限：通过脱敏视图授权 kefu_role，对照 db_datareader 边界并验证 REVOKE 后同身份 229 拒绝。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "跳过前序还原幕次直接演示第 8 幕时",
+        "injectedContext": "直接展示四表结构中的 Customer 与 Orders 字段定义，聚焦脱敏视图与 6 步权限验证表。",
+        "suppressJokesOrCallbacks": []
+      }
+    },
+    {
+      "eventId": "EVT_E24_FOUR_STORYLINES_HANDOVER",
+      "title": "蓝文件夹合上、休假中陆工的第一通电话与玻璃门收官",
+      "storyline": "bond",
+      "firstAppearsIn": "E24",
+      "prerequisiteEvents": ["EVT_E24_DIFF_AND_PITR_RECOVERY", "EVT_E24_MIN_PRIVILEGE_KEFU_AUDIT"],
+      "triggerCondition": "第 9 幕提交完整交接回信（区分已证事实与待仓库核实物流），苏瑾确认换手通过且许岚合上蓝文件夹",
+      "involvedRoles": ["xu", "su", "lu", "chen", "tang"],
+      "businessImpact": "四条主线正式收官：项目可独立交接、陆工安心休假仅电话联系、首日纸单边界交代清楚、双主角在玻璃门“拉”字前默契下班。",
+      "knowledgeIds": ["K166", "K156"],
+      "followUpEpisodes": [],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "工单 T10 交接完成（区分已签收与待办项），物流核实明确交仓库跟进，学期项目六项归档收口。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "跳课班级未经历 E01 拉错门或 E12/E17 支线时",
+        "injectedContext": "保留蓝文件夹交接与陆工电话核心收官，允许教师点击“跳过私信，收课”直接展示结课交付索引。",
+        "suppressJokesOrCallbacks": ["玻璃门拉错门旧梗", "E12 一元购截图", "E07/E17 未结清咖啡"]
+      }
+    }
+  ]
+}

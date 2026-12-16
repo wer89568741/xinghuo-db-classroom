@@ -1,0 +1,106 @@
+{
+  "episodeId": "E20",
+  "criteria": [
+    {
+      "id": "ACC_E20_01",
+      "category": "db_result",
+      "description": "准确复现并对比 60/100=0（整数除法截断）、FLOAT 0.1+0.2 二进制误差与 DECIMAL(10,4) 精确输出 0.6000，并正确说明 VARCHAR vs NVARCHAR 中文截断与 DATETIME2 选型。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对学生《E20-截断与尾差中间值试算记录单》三组类型中间值与 lab/01、02 静态语法对照"
+    },
+    {
+      "id": "ACC_E20_02",
+      "category": "db_result",
+      "description": "准确演示并解释 DECLARE 默认 NULL、SET 与 SELECT 在 0 行/多行查询时的赋值差异、@@ROWCOUNT 紧邻捕获、COALESCE 防 NULL 传染以及显式括号修正 AND/OR 优先级。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "核对 lab/03、04 静态核对清单与学生记录单中对串单与误筛反例的文字解析"
+    },
+    {
+      "id": "ACC_E20_03",
+      "category": "business_evidence",
+      "description": "用清晰中间值表格算清 10.00 元平分 3 份逐行保留两位小数合计 9.99 元（差 0.01 元），证明其成因与 60/100=0 截断本质不同。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "独立核验原始值 3.3333、舍入值 3.33、合计 9.99 与差额 0.01 及三种补齐后总计 10.00"
+    },
+    {
+      "id": "ACC_E20_04",
+      "category": "risk_statement",
+      "description": "向许岚提交《0.01 元尾差归属请示》，分栏写清“技术立即修复项”与“业务书面确认项（归首项/归末项/平台补贴）”，并如实标注原生 SSMS 运行尚待机房验证，严禁将模拟或沙盒冒充 SQL Server 实测。",
+      "verificationLabel": "尚待机房验证",
+      "mustPass": true,
+      "checkMethod": "审阅学生填写的 E20-给许岚的0.01元尾差归属请示模板 四栏完整性与验证口径标注"
+    },
+    {
+      "id": "ACC_E20_05",
+      "category": "handover_artifact",
+      "description": "将 T-SQL 货币精度、变量清零、空值防护与显式括号四项规范沉淀为可交接的值班手册条款，供 E21 退款函数开发直接复用。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "核对 handbook.md 与学生交付件中的编码规范衔接完整性"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E20_01",
+      "name": "E20 学生独立实验单",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E20-学生独立实验单.md"
+    },
+    {
+      "id": "DEL_E20_02",
+      "name": "截断与尾差中间值试算记录单",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E20-截断与尾差中间值试算记录单.md"
+    },
+    {
+      "id": "DEL_E20_03",
+      "name": "给许岚的 0.01 元尾差归属请示模板",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student/E20-给许岚的0.01元尾差归属请示模板.md"
+    },
+    {
+      "id": "DEL_E20_04",
+      "name": "E20 教师专用走课单",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student-handbook.md",
+      "./student/E20-学生独立实验单.md",
+      "./student/E20-截断与尾差中间值试算记录单.md",
+      "./student/E20-给许岚的0.01元尾差归属请示模板.md",
+      "./student/E20-两张异常试算单-待排查.sql"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-guide.md",
+      "./teacher-runbook.md",
+      "./lab/01-整数除法与货币浮点精度对照.sql",
+      "./lab/02-字符截断与日期时间类型核对.sql",
+      "./lab/03-变量赋值差异与全局变量核对.sql",
+      "./lab/04-运算符优先级与NULL防护对照.sql"
+    ],
+    "forbiddenInStudent": [
+      "teacher-runbook",
+      "教师走课单",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "标准答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

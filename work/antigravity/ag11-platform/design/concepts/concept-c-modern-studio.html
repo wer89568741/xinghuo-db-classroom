@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>视觉方案 C · 星火工坊（玻璃拟态暖灰 × 青柠微光现代都市职场风）— 星火数科全平台</title>
+  <style>
+    :root {
+      --bg-studio: #1c1e22;
+      --bg-panel: rgba(38, 41, 47, 0.78);
+      --bg-panel-solid: #26292f;
+      --text-main: #f4f5f7;
+      --text-sub: #b8bec9;
+      --text-muted: #848b98;
+      --accent-lime: #a7e849;
+      --accent-lime-dark: #18230c;
+      --border-hair: rgba(255, 255, 255, 0.12);
+      --font-sans: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-studio);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .concept-ribbon {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(30, 32, 37, 0.92);
+      border: 1px solid var(--border-hair);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .concept-ribbon a {
+      color: var(--text-sub);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .concept-ribbon a.active {
+      background: var(--accent-lime);
+      color: var(--accent-lime-dark);
+    }
+
+    /* ==================== 场景 1：现代工坊 Bento 启动页 ==================== */
+    .studio-screen {
+      min-height: 100vh;
+      padding: 28px 48px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      background:
+        radial-gradient(circle at 86% 14%, rgba(167, 232, 73, 0.12), transparent 36%),
+        radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.04), transparent 40%),
+        var(--bg-studio);
+    }
+
+    .studio-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-hair);
+    }
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .studio-brand img { width: 26px; height: 26px; }
+
+    .bento-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .bento-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px;
+      border-radius: 20px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hair);
+      backdrop-filter: blur(16px);
+    }
+
+    .studio-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(167, 232, 73, 0.14);
+      color: var(--accent-lime);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      width: fit-content;
+      margin-bottom: 14px;
+    }
+
+    .bento-left h1 {
+      margin: 0 0 10px;
+      font-size: 40px;
+      line-height: 1.18;
+      font-weight: 800;
+    }
+    .bento-left p {
+      margin: 0 0 24px;
+      font-size: 15px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    .studio-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .studio-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hair);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .studio-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(167, 232, 73, 0.45);
+    }
+    .studio-btn.primary {
+      background: var(--accent-lime);
+      color: var(--accent-lime-dark);
+      border-color: transparent;
+      font-weight: 800;
+    }
+    .studio-btn span.hint {
+      font-size: 12px;
+      opacity: 0.72;
+    }
+
+    .bento-right {
+      display: grid;
+      grid-template-rows: 1fr 220px;
+      gap: 20px;
+    }
+
+    .hero-visual-box {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-hair);
+      background: #23262c;
+    }
+    .hero-visual-box img.bg-scene {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+    .hero-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 48%, rgba(22, 24, 28, 0.90) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px 28px;
+    }
+
+    .cast-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .cast-tile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hair);
+    }
+    .cast-tile img {
+      width: 120px;
+      height: 168px;
+      border-radius: 12px;
+      object-fit: cover;
+      object-position: center 12%;
+      flex-shrink: 0;
+    }
+    .cast-tile h3 { margin: 0 0 6px; font-size: 18px; }
+    .cast-tile p { margin: 0; font-size: 13px; color: var(--text-sub); line-height: 1.55; }
+
+    /* ==================== 场景 2：Esc 控制台预览 ==================== */
+    .studio-esc {
+      min-height: 86vh;
+      padding: 64px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(rgba(24, 26, 30, 0.84), rgba(24, 26, 30, 0.88)),
+        url("/assets/e24/office.jpg") center / cover no-repeat;
+    }
+    .studio-modal {
+      width: min(880px, 100%);
+      padding: 32px;
+      border-radius: 20px;
+      background: rgba(34, 37, 43, 0.94);
+      border: 1px solid var(--border-hair);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);
+    }
+    .studio-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .studio-action {
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hair);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .studio-action.primary {
+      background: var(--accent-lime);
+      color: var(--accent-lime-dark);
+      border-color: transparent;
+    }
+
+    @media (max-width: 1024px) {
+      .bento-grid, .cast-strip, .studio-modal-grid { grid-template-columns: 1fr; }
+      .bento-right { grid-template-rows: 320px auto; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="concept-ribbon" aria-label="视觉方案导航">
+    <span>方案 C · 星火工坊</span>
+    <a href="#launch" class="active">启动页</a>
+    <a href="#esc">Esc 控制台</a>
+  </nav>
+
+  <!-- 1. 课程启动页 -->
+  <section id="launch" class="studio-screen">
+    <header class="studio-top">
+      <div class="studio-brand">
+        <img src="/assets/e24/spark.svg" onerror="this.onerror=null;this.src='../../../../../public/e24/assets/spark.svg'" alt="星火数科" />
+        <span>星火数科 · SPARK STUDIO PLATFORM</span>
+      </div>
+      <div style="font-size:13px; color:var(--text-muted); margin-right: 290px;">
+        模拟数据库就绪 · 玻璃拟态暖灰工坊风
+      </div>
+    </header>
+
+    <main class="bento-grid">
+      <div class="bento-left">
+        <div>
+          <div class="studio-tag">CONCEPT C · MODERN STUDIO</div>
+          <h1>陆工今天休假</h1>
+          <p>
+            数据库原理与应用 · 第 24 课。以现代设计工坊的模块网格与克制青柠点缀，强调工具感与信息井然。
+          </p>
+        </div>
+
+        <div class="studio-menu" role="menu">
+          <button class="studio-btn primary" type="button"><span>开始授课</span><span class="hint">两页正式开场</span></button>
+          <button class="studio-btn" type="button"><span>继续授课</span><span class="hint">办公室工位</span></button>
+          <button class="studio-btn" type="button"><span>教学准备</span><span class="hint">资料 · 检测 · 预演</span></button>
+          <button class="studio-btn" type="button"><span>系统设置</span><span class="hint">显示与音频</span></button>
+          <button class="studio-btn" type="button"><span>返回大厅</span><span class="hint">切换课程</span></button>
+        </div>
+      </div>
+
+      <div class="bento-right">
+        <div class="hero-visual-box">
+          <img class="bg-scene" src="/assets/e24/glass-door.jpg" onerror="this.onerror=null;this.src='../../../../../public/e24/assets/glass-door.jpg'" alt="星火数科玻璃门剧照" />
+          <div class="hero-visual-overlay">
+            <span style="font-size:12px; color:var(--accent-lime); font-weight:700;">E24 KEY FRAME · 湘农鲜达收官值守</span>
+            <strong style="font-size:22px; margin-top:4px;">玻璃门后的最后一场独立值班</strong>
+          </div>
+        </div>
+
+        <div class="cast-strip">
+          <div class="cast-tile">
+            <img src="/assets/e24/portrait-chen.jpg" onerror="this.onerror=null;this.src='../../../../../public/e24/assets/portrait-chen.jpg'" alt="陈一航" />
+            <div>
+              <h3>陈一航</h3>
+              <p>实习生 · 前排 A 桌。负责订单状态核对与事务并发守卫。</p>
+            </div>
+          </div>
+          <div class="cast-tile">
+            <img src="/assets/e24/portrait-tang.jpg" onerror="this.onerror=null;this.src='../../../../../public/e24/assets/portrait-tang.jpg'" alt="唐悦" />
+            <div>
+              <h3>唐悦</h3>
+              <p>实习生 · 前排 B 桌。负责边界反例排查与合作社对账复核。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- 2. Esc 教师暂停控制台 -->
+  <section id="esc" class="studio-esc">
+    <div class="studio-modal">
+      <div class="studio-tag">PAUSED · ESC COMMAND</div>
+      <h2 style="margin:0 0 6px; font-size:28px;">教师控制台</h2>
+      <p style="margin:0; font-size:14px; color:var(--text-sub);">
+        第 24 课《陆工今天休假》 · 课堂已暂停 · 偏理性工具矩阵风格（国漫剧情沉浸感弱于方案 B）
+      </p>
+
+      <div class="studio-modal-grid">
+        <button class="studio-action primary" type="button">继续上课（Esc）</button>
+        <button class="studio-action" type="button">一键安静（F7）</button>
+        <button class="studio-action" type="button">定格画面（F8）</button>
+        <button class="studio-action" type="button">章节跳转</button>
+        <button class="studio-action" type="button">教学资料</button>
+        <button class="studio-action" type="button" style="color:#ff9b9b;">保存并返回启动页</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        document.querySelectorAll('img[data-asset]').forEach(function (img) {
+          img.onerror = function () {
+            if (!img.dataset.fallbackTried) {
+              img.dataset.fallbackTried = '1';
+              img.src = '/assets/e24/' + img.dataset.asset;
+            }
+          };
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

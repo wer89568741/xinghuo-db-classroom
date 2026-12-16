@@ -1,0 +1,99 @@
+{
+  "episodeId": "E08",
+  "channels": [
+    {
+      "channelId": "CH_E08_DEV_GROUP",
+      "type": "work_group",
+      "name": "研发一组 · 试运行环境群",
+      "members": [
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "CH_E08_NEIGHBOR",
+      "type": "dm",
+      "name": "A/B 桌邻座私聊",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E08_01",
+      "channelId": "CH_E08_NEIGHBOR",
+      "sender": "tang",
+      "order": 1,
+      "triggerCondition": "进入主角电脑双窗口对照面板时触发",
+      "text": "我这边真的刷新三遍了！XiangNong_Try 下面一张表都没有，你把你窗口最底下那行服务器名发我瞅一眼。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦发来私信：“我这边真的刷新三遍了！表列表还是空的，你把状态栏最左边那串服务器名发我瞅一眼。”",
+        "tang": "陈一航发来截图催促：“我这儿真看见 dbo.Product 了啊！你是不是没点对刷新？快对一下你底部状态栏。”"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E08_01"
+      }
+    },
+    {
+      "msgId": "IM_E08_02",
+      "channelId": "CH_E08_DEV_GROUP",
+      "sender": "lu",
+      "order": 2,
+      "triggerCondition": "排查案例 1 暴露 XN_DEV_01 与 SQLEXPRESS 实例差异时触发",
+      "text": "看清反斜杠后面那截名字了吗？同台电脑上装了两个命名实例，数据库就算同名也互不打通，右键点一百次刷新也刷不出来。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E08_02"
+      }
+    },
+    {
+      "msgId": "IM_E08_03",
+      "channelId": "CH_E08_DEV_GROUP",
+      "sender": "su",
+      "order": 3,
+      "triggerCondition": "排查案例 2 暴露窗口误停在系统库 master 时触发",
+      "text": "陆工工作第八年同款现场复现成功——新开查询窗没切数据库直接建表，全掉进 master 系统库里了。四大系统库一律设为禁区，别手滑。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E08_03"
+      }
+    },
+    {
+      "msgId": "IM_E08_04",
+      "channelId": "CH_E08_DEV_GROUP",
+      "sender": "lu",
+      "order": 4,
+      "triggerCondition": "排查完案例 4 沙盒与 SSMS 边界、准备补写值班手册时触发",
+      "text": "把“一辨工具、二看实例、三核库名、四明架构”补进值班手册第一页吧。记住提交记录前把主机与账号脱敏，别粘密码也别用 sa。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E08_03"
+      }
+    }
+  ]
+}

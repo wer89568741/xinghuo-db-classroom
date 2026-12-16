@@ -1,0 +1,145 @@
+{
+  "project": "AG11-Platform",
+  "workspaceRoot": "work/antigravity/ag11-platform",
+  "baselineBranch": "main",
+  "baselineCommit": "68dc696",
+  "updatedAt": "2026-12-15T22:41:00+08:00",
+  "members": [
+    {
+      "id": "coord-ops",
+      "role": "总协调运维官",
+      "responsibility": "维护协调台账六件套、缺陷与验收追踪、主线合入规划及最终交接文档",
+      "exclusivePaths": [
+        "coordination/BOARD.md",
+        "coordination/STATUS.json",
+        "coordination/DECISIONS.md",
+        "coordination/ISSUES.md",
+        "coordination/ACCEPTANCE_MATRIX.md",
+        "coordination/AGENT_REGISTRY.json",
+        "HANDOFF.md",
+        "docs/MERGE_TO_MAIN_PLAN.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "arch-core",
+      "role": "平台总架构师与服务端核心工程师",
+      "responsibility": "全平台公共内核、插件注册表、环境适配层、存档与快捷键状态机、独立本机服务(4320)与架构文档",
+      "exclusivePaths": [
+        "server/serve.mjs",
+        "core/platform-bus.js",
+        "core/storage.js",
+        "core/plugin-registry.js",
+        "core/course-registry.js",
+        "core/shortcut-manager.js",
+        "adapters/env-adapter-interface.js",
+        "adapters/db-env-adapter.js",
+        "adapters/python-sample-adapter.js",
+        "docs/PLATFORM_COURSE_ONBOARDING.md",
+        "docs/ENV_ADAPTER_AND_REAL_CAPABILITY_CHECKLIST.md",
+        "docs/24_EPISODES_CAPABILITY_MATRIX.md",
+        "启动预览.cmd"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "art-design",
+      "role": "游戏 UI 美术总监",
+      "responsibility": "三套视觉方案探索与选优、全平台统一 CSS 设计系统与动效规范、美术资产一致性盘点",
+      "exclusivePaths": [
+        "design/DESIGN_SYSTEM.md",
+        "design/CONCEPT_EXPLORATION.md",
+        "design/ART_ASSET_AUDIT.md",
+        "design/concepts/concept-a-morning-campus.html",
+        "design/concepts/concept-b-cinema-amber.html",
+        "design/concepts/concept-c-modern-studio.html",
+        "web/styles/tokens.css",
+        "web/styles/base.css",
+        "web/styles/animations.css"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "ui-hall",
+      "role": "课程大厅主程",
+      "responsibility": "全平台公共《课程大厅》模块（正式课程24课、未来课程占位、dev样例入口、3次点击开讲）",
+      "exclusivePaths": [
+        "web/modules/course-hall.js",
+        "web/styles/course-hall.css"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "ui-launch",
+      "role": "课程启动页与动态场景主程",
+      "responsibility": "全平台公共《课程启动页》5入口菜单、16:9电影感动态舞台与底部极简环境状态条",
+      "exclusivePaths": [
+        "web/modules/launch-screen.js",
+        "web/modules/launch-stage.js",
+        "web/styles/launch-screen.css"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "ui-prep",
+      "role": "教学准备主程",
+      "responsibility": "全平台公共《教学准备》严格四入口（教学资料/学生资料/环境检测/课堂预演）",
+      "exclusivePaths": [
+        "web/modules/teaching-prep.js",
+        "web/styles/teaching-prep.css"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "ui-console",
+      "role": "游戏式 Esc 教师控制台与公共系统设置主程",
+      "responsibility": "游戏式 Esc 暂停菜单、全平台公共系统设置（5分组）及教师控制台使用手册",
+      "exclusivePaths": [
+        "web/modules/esc-console.js",
+        "web/styles/esc-console.css",
+        "web/modules/system-settings.js",
+        "web/styles/system-settings.css",
+        "docs/TEACHER_CONSOLE_GUIDE.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "runtime-bridge",
+      "role": "课堂运行壳、AG06 精细版桥接与音频反馈主程",
+      "responsibility": "单页主壳、24课+Python样例统一课堂运行器、E24非侵入动态注入桥接、Web Audio交互微音效",
+      "exclusivePaths": [
+        "web/index.html",
+        "web/app.js",
+        "web/modules/classroom-shell.js",
+        "web/modules/e24-bridge.js",
+        "web/modules/ag11-e24-injected.js",
+        "web/modules/audio-fx.js",
+        "docs/AG06_RUNTIME_INTEGRATION.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "qa-e2e",
+      "role": "自动化测试、多分辨率验证与性能回归主程",
+      "responsibility": "API与师生隔离自动化测试、Playwright多分辨率/缩放E2E回归、视频/截图取证与性能基线报告",
+      "exclusivePaths": [
+        "tests/api-and-isolation.mjs",
+        "tests/e2e-playwright.mjs",
+        "evidence/",
+        "reports/E2E_AND_PERFORMANCE_REPORT.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "qa-review",
+      "role": "独立审查、美术一致性把关与教师体验评审官",
+      "responsibility": "独立第三方源码/安全/零硬编码/美术审查、7类教师画像AI模拟体验与缺陷返工闭环复核",
+      "exclusivePaths": [
+        "qa/INDEPENDENT_AUDIT_REPORT.md",
+        "qa/TEACHER_PERSONA_SIMULATION.md",
+        "qa/DEFECT_AND_REWORK_LOG.md"
+      ],
+      "status": "completed"
+    }
+  ]
+}

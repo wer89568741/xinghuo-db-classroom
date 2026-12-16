@@ -1,0 +1,185 @@
+{
+  "episodeId": "E05",
+  "totalMinutes": 90,
+  "bufferMinutes": 6,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节 · 陆工抽屉里的休假单与逻辑/物理分层原理",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E05_01",
+          "title": "两页开场与改期休假单动机导入",
+          "startMin": 0,
+          "endMin": 8,
+          "durationMinutes": 8,
+          "teachingStep": "opening",
+          "owner": "教师主导 + 剧情短过场",
+          "classroomAction": "播放两页开场卡片；展示陆工抽屉里几张涂改日期的休假单，由苏瑾点出“陆工上回休假第二天就回来救火”，引出两位新人决定替陆工把“打我电话”的手册一点点写实的成长动机。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么技术最强的陆工，休假总休不成？除了技术能力，团队还缺了什么？"
+          ],
+          "fallbackNote": "跳课班级直接用“为值班手册补写第一页数据设计规范”切入，压缩前情在 4 分钟内完成。"
+        },
+        {
+          "id": "SEG_E05_02",
+          "title": "业务冲突：老周的担心与六条变更申请",
+          "startMin": 8,
+          "endMin": 16,
+          "durationMinutes": 8,
+          "teachingStep": "business_problem",
+          "owner": "周明（来信）+ 教师投屏",
+          "classroomAction": "打开星火邮箱读取老周来信：一方面老周听说研发要把数据文件挪到新盘并加索引，紧张追问“换个存储位置会不会把合作社订单改乱”；另一方面附来 6 条统称为“调整数据库”的变更需求（CHG-01 至 CHG-06）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "同样都叫“调整数据库”，老周把加字段、换磁盘、建索引混在一张单子里，我们能一刀切全部找合作社签字，或者全部自己悄悄改吗？"
+          ],
+          "fallbackNote": "断网时直接读取本地 mail.json 邮件与 lab/change-requests-e05.json。"
+        },
+        {
+          "id": "SEG_E05_03",
+          "title": "全班预测：只调索引或换存储盘，要通知合作社吗？",
+          "startMin": 16,
+          "endMin": 24,
+          "durationMinutes": 8,
+          "teachingStep": "prediction",
+          "owner": "全班举手预测 + 邻座轻提醒",
+          "classroomAction": "冻结剧情，在预览器交互卡片 1 收集全班预测：仅调整索引或数据文件存储路径后，老周是否应该收到一份新的订单业务说明？若删改订单成交单价字段呢？保留不同观点，此时不提前揭晓标准答案。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果今天只给订单日期加了一个目录索引，昨天桥头合作社那笔 240 元的橙子订单会变金额或少一行吗？"
+          ],
+          "fallbackNote": "若全班直接答对“物理调优不改业务语义”，立刻走主动识破分支，转入追问“那为什么要分逻辑设计与物理设计两阶段”。"
+        },
+        {
+          "id": "SEG_E05_04",
+          "title": "核心精讲：数据库设计六步法与物理存储存取方法（K025）",
+          "startMin": 24,
+          "endMin": 45,
+          "durationMinutes": 21,
+          "teachingStep": "root_cause",
+          "owner": "教师精讲 + 陆工白话类比",
+          "classroomAction": "系统梳理数据库设计六步骤（需求分析→概念设计→逻辑设计→物理设计→数据库实施→运行维护）；重点拆解逻辑模式（表、字段、键、联系与业务口径）与物理内模式（文件存放路径、数据页/文件组、顺序/索引/哈希/聚簇存取方法）的区别，并结合三级模式阐明物理数据独立性与逻辑数据独立性。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "图书馆把书从三楼搬到四楼并新增一本检索目录（物理），和把书里的合同金额改掉（逻辑），对读者的影响有何本质不同？"
+          ],
+          "fallbackNote": "进度偏紧时将底层 B+ 树细节留待 E18 索引专课展开，本课聚焦存取方法选型原则与两层独立性边界。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节 · 六条变更实战分类、双反例推演与手册补写",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E05_05",
+          "title": "实战演练：六条变更分层标注与 ORD-1001 推演",
+          "startMin": 45,
+          "endMin": 63,
+          "durationMinutes": 18,
+          "teachingStep": "operation",
+          "owner": "学生独立记录 + 大屏交互卡片流",
+          "classroomAction": "对照初始关系模式（合作社/商品/顾客/订单/订单明细），学生在记录单与大屏交互台逐一判定 CHG-01 至 CHG-06 的设计层次（逻辑 vs 物理）、受影响组件、对历史订单 ORD-1001（5 箱 × 48 元 = 240 元）语义是否变化，以及是否须业务方确认；同时为“按日期高频查订单”选择合适存取方法。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "CHG-03 把联系归属从订单主表拆到订单明细，和 CHG-05 给 OrderTime 建索引，两者改动后查出来的订单内容一样吗？"
+          ],
+          "fallbackNote": "教室无个人电脑时，使用纸质/电子记录单独立勾选后，请两名学生上台在教师机预览器点击核验。"
+        },
+        {
+          "id": "SEG_E05_06",
+          "title": "观察与双反例：混用层次的两种真实翻车后果",
+          "startMin": 63,
+          "endMin": 72,
+          "durationMinutes": 9,
+          "teachingStep": "counterexample",
+          "owner": "苏瑾反例质疑 + 教师带算",
+          "classroomAction": "推演两个对称反例：反例 A 将“删除订单明细 UnitPrice 改实时关联商品现价”误判为节省空间的物理优化，结果次日冰糖橙涨价到 55 元时，旧单 ORD-1001 账单凭空从 240 元篡改成 275 元（虚增 35 元）；反例 B 把“数据文件迁移到独立磁盘并建索引”误报为“订单系统改版”发给合作社，引发合作社恐慌暂停报单。总结分层评审红绿灯。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果只为了省几个字节就把历史成交单价删掉，月底和桥头合作社对账多出 35 元，这笔账谁认？"
+          ],
+          "fallbackNote": "若学生前期已主动避开反例 A，请该生上台向全班演示 240 vs 275 差额算式作为正向强化。"
+        },
+        {
+          "id": "SEG_E05_07",
+          "title": "业务解释与手册交付：补写说明页 + 抽屉里的三社清单悬念",
+          "startMin": 72,
+          "endMin": 84,
+          "durationMinutes": 12,
+          "teachingStep": "business_explanation",
+          "owner": "学生撰写模板 + 剧情收尾钩子",
+          "classroomAction": "学生完成《值班手册·逻辑与物理变更说明页》及给老周的分类确认回信草稿。收尾时整理陆工抽屉，翻出三家签约合作社清单（COOP_A 桥头、COOP_B 青溪、COOP_C 山南），对照老周刚发来的旧运营报表却只出现前两家——仅登记“3 家 vs 2 家数量差异待查”，严格不猜测原因，自然钩住 E06 关系代数差运算。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "签约名单上有三家合作社，旧报表里只出现了两家。现在还没看订单明细，我们能直接断定第三家从来没卖过货吗？"
+          ],
+          "fallbackNote": "强调本课只记录客观差异（3 vs 2），把追查留给 E06，防止提前剧透 E17。"
+        },
+        {
+          "id": "SEG_E05_08",
+          "title": "课堂缓冲、答疑与工单 01 阶段收口",
+          "startMin": 84,
+          "endMin": 90,
+          "durationMinutes": 6,
+          "teachingStep": "buffer",
+          "owner": "教师主持",
+          "classroomAction": "留足 6 分钟消化现场追问、抽查 2 份学生值班手册说明页、核对工单 01（E01–E05）归档清单并布置下课 E06 预习思考。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "工单 01 五次课从纸条走到物理设计边界，换一位新同事来接手，你最想在手册第一页提醒他哪句话？"
+          ],
+          "fallbackNote": "若前序讨论超时，可弹性压缩本段至 1–2 分钟收口，保障核心目标 100% 完成。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "第一节结束时未讲完物理存取方法，或第二节 65 分钟后仍未进入双反例环节。",
+    "cuttableSegments": [
+      "SEG_E05_01（将抽屉休假单故事精简为 3 分钟口述导语）",
+      "SEG_E05_04 中哈希与聚簇底层细节压缩为 3 分钟对比表（留 E18 深入）",
+      "SEG_E05_08 缓冲段压缩至 2 分钟"
+    ],
+    "minimumCorePath": "保住 CHG-01～CHG-06 逻辑/物理分类判定 + ORD-1001（240 vs 275）反例核算 + 值班手册业务确认清单撰写 + 课尾三社名单悬念引出。",
+    "timeSavedMinutes": 14
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "在线 AI 同事临场问答",
+      "阿里云百炼云端临场语音合成"
+    ],
+    "localSubstitutes": [
+      "本地预览器 `interactions.json` 离线六卡推演流",
+      "本地 `dialogue.json` 预写字幕与 L1/L2/L3 三级离线提示",
+      "`student/E05-逻辑与物理变更分类记录单.md` 与 `lab/evaluate-changes.mjs` 本地离线验算"
+    ],
+    "continuitySteps": "全课属教室推演课，无外网依赖；断网时直接关闭 AI 与语音开关，使用本地预览器大字号字幕与纸质/本地记录单即可 100% 跑完全部 90 分钟。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E05_01",
+      "allowedActions": ["pause_F8", "quiet_F7", "ask_class", "skip_to_next"],
+      "promptForClass": "翻开抽屉里的改期休假单后停顿，请学生说出“靠老员工电话救火”的工程隐患。"
+    },
+    {
+      "segmentId": "SEG_E05_03",
+      "allowedActions": ["pause_F8", "quiet_F7", "ask_class", "trigger_ai"],
+      "promptForClass": "在揭晓物理独立性前必须暂停，让全班对“换磁盘/加索引要不要通知合作社”举手表态。"
+    },
+    {
+      "segmentId": "SEG_E05_05",
+      "allowedActions": ["pause_F8", "ask_class", "trigger_ai", "reset_lab"],
+      "promptForClass": "六条变更分类出现分歧时，优先点陆工释放 L1/L2 提示，不直接亮出完整分类答案。"
+    },
+    {
+      "segmentId": "SEG_E05_07",
+      "allowedActions": ["pause_F8", "ask_class", "step_back", "skip_to_next"],
+      "promptForClass": "展示 3 家签约社 vs 2 家旧报表时定格留白，仅确认数量差异，提醒学生切勿无据猜测第三家情况。"
+    }
+  ]
+}

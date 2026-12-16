@@ -1,0 +1,112 @@
+{
+  "episodeId": "E10",
+  "inbox": [
+    {
+      "mailId": "MAIL_E10_01",
+      "from": "lu",
+      "to": [
+        "chen",
+        "tang"
+      ],
+      "cc": [
+        "su",
+        "xu"
+      ],
+      "subject": "工单 T04（实验二）｜空库建三表、补产地列与同桌互换盲跑要求",
+      "timestamp": "2026-10-08 08:25",
+      "priority": "high",
+      "triggerCondition": "进入 E10 课程开场即出现在收件箱",
+      "body": "两位同学：\n\n上节课的五组约束对照只是测试副本里的演练。今天要交付一份能真正交给同事的试运行建库脚本：\n1. 先跑附件里的只读核对脚本，确认你连的是获准的个人练习库（严禁选 master 等系统库）；\n2. 从空库按正确依赖顺序建立 Product、Customer、Orders 三张表，写入合法基线（P1 黔阳冰糖橙 5 箱、客户 C1/C2、订单 1–4），并复验 -5/0/8 与 C999/C1 边界；\n3. 保留原有记录用 ALTER TABLE 给 Product 补上 Origin 列并回填“黔阳”；\n4. 与同桌交换脚本在另一空库盲跑（原作者不许开口），修订后再于本人同库二次运行验证幂等；\n5. 最后 15 分钟在个人独立副本独立设计 OrderItem 订单明细表并检验数量为零与商品不存在两条反例。\n\n—— 陆沉",
+      "attachments": [
+        {
+          "id": "ATT_E10_01",
+          "name": "00-机房环境与空库核对.sql",
+          "fileType": "sql",
+          "relativePath": "./lab/00-机房环境与空库核对.sql",
+          "summary": "只读核查 SQL Server 版本、实例、当前库非系统库及建表权限"
+        },
+        {
+          "id": "ATT_E10_02",
+          "name": "E10-学生实验任务书.md",
+          "fileType": "markdown",
+          "relativePath": "./student/E10-学生实验任务书.md",
+          "summary": "实验二 90 分钟六阶段任务要求与三表试运行规格书"
+        },
+        {
+          "id": "ATT_E10_03",
+          "name": "E10-异库首跑与同库复跑记录单.md",
+          "fileType": "markdown",
+          "relativePath": "./student/E10-异库首跑与同库复跑记录单.md",
+          "summary": "同伴异库首跑卡点登记与本人同库幂等再跑回查记录表"
+        }
+      ]
+    },
+    {
+      "mailId": "MAIL_E10_02",
+      "from": "su",
+      "to": [
+        "chen",
+        "tang"
+      ],
+      "cc": [
+        "lu"
+      ],
+      "subject": "验收提醒｜别把“沙盒跑通”写成“机房已测”，也别忘了 OrderItem 独立提交",
+      "timestamp": "2026-10-08 09:05",
+      "priority": "normal",
+      "triggerCondition": "进入第二节交换盲跑前弹出",
+      "body": "提醒两点验收硬指标：\n1. 异库首跑验证的是“脚本可移植性”，同库再跑验证的是“重复执行不丢不重”，两栏分开填，严禁用 DROP DATABASE 偷懒清场；\n2. 末尾 15 分钟的 OrderItem 订单明细表属于个人迁移考核，请建在个人独立副本里，写清正常样例、数量为零和商品不存在三组回查；未在机房实跑的项老实标注“尚待机房验证”。\n\n—— 苏瑾",
+      "attachments": [
+        {
+          "id": "ATT_E10_04",
+          "name": "E10-实验二交接与订单明细迁移模板.md",
+          "fileType": "markdown",
+          "relativePath": "./student/E10-实验二交接与订单明细迁移模板.md",
+          "summary": "个人交接说明与 OrderItem 迁移验证填报模板"
+        }
+      ]
+    }
+  ],
+  "replyTemplate": {
+    "to": [
+      "lu",
+      "su"
+    ],
+    "cc": [
+      "xu"
+    ],
+    "subjectTemplate": "回复：工单 T04（实验二）三表建库脚本、双复跑证据与 OrderItem 迁移汇报",
+    "requiredSections": [
+      "环境与三表依赖顺序（已避开系统库，附脱敏实例/库代号与建表先后次序）",
+      "改表无损证据（ALTER TABLE 增 Origin 列前后三表行数 1/2/4、P1 库存 5 及产地“黔阳”）",
+      "异库首跑与同库再跑记录（首个卡点、v2.0 修订项及两次运行一致回查）",
+      "OrderItem 个人迁移结果与验证口径声明（区分沙盒实算 / 机房实测 / 尚待机房验证）"
+    ],
+    "samplePrompts": [
+      "先写清楚你在哪个环境执行（浏览器/离线沙盒 vs 机房 SQL Server），再贴行数与原始错误摘要。",
+      "说明为何商品表允许 Stock = 0，而订单明细表必须要求 Quantity > 0。"
+    ],
+    "acceptanceChecks": [
+      "明确记录三表行数 1 / 2 / 4、P1 库存 5 与产地“黔阳”",
+      "分别列出异库首跑（可移植性）与同库再跑（幂等性）结果",
+      "包含 OrderItem 正常样例及 Quantity=0、商品不存在两条反例说明",
+      "未出现真实姓名/学号/真实库密码，且未将沙盒实算冒充 SQL Server 正式实测"
+    ]
+  },
+  "openItemsTracking": [
+    {
+      "itemId": "OPEN_E10_01",
+      "description": "目标机房 SQL Server/SSMS 实际版本、学生机建库权限与真实 F5 复跑计时",
+      "owner": "任课教师与全体上机学生",
+      "status": "待复测",
+      "nextStep": "上机首 10 分钟运行 00-机房环境与空库核对.sql 并记入个人实验报告"
+    },
+    {
+      "itemId": "OPEN_E10_02",
+      "description": "合作社来电变更联系电话，旧宽表多处重复号码的维护风险（衔接 E11）",
+      "owner": "zhou / chen / tang",
+      "status": "后续课次处理",
+      "nextStep": "在第 11 次课对照原始宽表与试运行表，分析更新/插入/删除异常与函数依赖"
+    }
+  ]
+}

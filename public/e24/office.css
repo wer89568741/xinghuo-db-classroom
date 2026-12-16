@@ -1,0 +1,105 @@
+/* ================= 研发一组动态办公室（对齐 OfficeScene.vue） ================= */
+.room {
+  position: absolute; inset: 0; container-type: size; overflow: hidden; background: #dbdfda;
+  transition: transform .42s cubic-bezier(.32, 0, .2, 1), opacity .36s ease;
+}
+.room.zooming { pointer-events: none; opacity: 0; }
+.office-world {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(100%, 177.78cqh); aspect-ratio: 16 / 9; container-type: inline-size;
+}
+.office-world .back { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }
+.seated { position: absolute; pointer-events: none; }
+.seated > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.seated.front { z-index: 2; }
+.seated.listening { filter: drop-shadow(0 0 .4cqw #fffde9); }
+.seated.working > img.gesture {
+  animation: typing 3.1s ease-in-out infinite;
+  -webkit-mask-image: radial-gradient(ellipse var(--patch), #000 64%, transparent 96%);
+  mask-image: radial-gradient(ellipse var(--patch), #000 64%, transparent 96%);
+  transform-origin: var(--pivot);
+}
+.seated.chen { --pivot: 72% 53%; --patch: 14% 6.8% at 84% 50%; }
+.seated.tang { --pivot: 19% 55%; --patch: 12% 6% at 11% 48%; }
+.seated.su { --pivot: 37% 77%; --patch: 10% 8% at 31% 89%; }
+.seated.xu { --pivot: 30% 64%; --patch: 20% 6% at 8% 68%; }
+.seated.chen > img.gesture { animation-duration: 3.1s; animation-delay: 0s; }
+.seated.tang > img.gesture { animation-duration: 3.7s; animation-delay: -1.3s; animation-direction: reverse; }
+.seated.su > img.gesture { animation-duration: 4.1s; animation-delay: -2.6s; }
+.seated.xu > img.gesture { animation-duration: 4.6s; animation-delay: -.8s; }
+.room[data-office-mood="dusk"] { background: #dfd7cc; }
+.room[data-office-mood="incident"] { background: #d4dbe0; }
+@keyframes typing {
+  0%, 10%, 24%, 53%, 75%, 100% { transform: none; }
+  5%, 57% { transform: translateY(-.09cqw) rotate(-1.2deg); }
+  14%, 69% { transform: translate(.08cqw, -.03cqw) rotate(1.3deg); }
+}
+
+/* 陆工空椅子便利贴（可点） */
+.lu-note-btn {
+  position: absolute; left: 43.2%; top: 37.5%; transform: translate(-50%, -100%); z-index: 4;
+  background: #fff6a8; color: #544200; border: 1px solid #dfcc62; border-radius: .45cqw;
+  padding: .35cqw .8cqw; font-size: max(12px, 1.08cqw); font-weight: 700;
+  box-shadow: 0 .25cqw .8cqw #1a2c382e; white-space: nowrap; transition: background .15s, box-shadow .15s;
+}
+.lu-note-btn:hover { background: #ffef7d; box-shadow: 0 .35cqw 1cqw #1a2c3844; }
+
+/* 前排显示器（可点进入电脑） */
+.screen-box { position: absolute; z-index: 1; overflow: hidden; pointer-events: none; background: linear-gradient(140deg, #203550, #142235); }
+.screen-box.mine {
+  background: radial-gradient(circle at 50% 45%, #dff8da, #aedeb8 78%);
+  box-shadow: 0 0 1.4cqw #7ee4b099;
+}
+.mini-desktop { position: absolute; inset: 0; display: grid; place-items: center; }
+.mini-desktop .mini-bar { position: absolute; inset: auto 0 0 0; height: 14%; background: #f4faffdd; }
+.mini-desktop .mini-dot { position: absolute; right: 9%; top: 10%; width: 13%; aspect-ratio: 1; border-radius: 50%; background: #ee4c31; box-shadow: 0 0 0 2px #fff; animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { transform: scale(1.22); } }
+
+.monitor-target {
+  position: absolute; z-index: 6; background: transparent; padding: 0; border-radius: 2px;
+}
+.monitor-target:hover { box-shadow: 0 0 0 2px #ffffff, 0 0 1.2cqw #00b894cc; }
+.monitor-cta {
+  position: absolute; left: 50%; bottom: calc(100% + .65cqw); transform: translateX(-50%);
+  background: #0c5d50; color: #fff; padding: .35cqw .9cqw; border-radius: 999px;
+  font-size: max(12px, 1.05cqw); font-weight: 700; white-space: nowrap;
+  box-shadow: 0 .3cqw 1cqw #082d2b44; display: flex; align-items: center; gap: .4em; pointer-events: none;
+}
+.monitor-cta i { width: .55em; height: .55em; border-radius: 50%; background: #ff8c42; display: inline-block; }
+
+/* 人物点击热区 */
+.chat-target { position: absolute; z-index: 4; padding: 0; font-size: max(12px, 1.05cqw); }
+.chat-target span {
+  position: absolute; left: 50%; bottom: 104%; transform: translateX(-50%);
+  display: none; align-items: baseline; gap: .4em; padding: .24em .62em;
+  color: #203953; background: #fffffff5; border-radius: .45em; white-space: nowrap;
+  box-shadow: 0 2px 10px #1e32402c; pointer-events: none; font-weight: 700;
+}
+.chat-target small { font-weight: 500; color: #54687a; font-size: .88em; }
+.chat-target:hover span, .chat-target:focus-visible span, .chat-target.selected span { display: flex; }
+.chat-target.selected span { background: #154b51; color: #fff; }
+.chat-target.selected small { color: #c8ebe5; }
+
+/* 老周来电胶囊 */
+.visitor-btn {
+  position: absolute; left: 26%; top: 17%; z-index: 5;
+  display: flex; align-items: center; gap: .45em; background: #f8fbfdf2;
+  border: 1px solid #34526833; border-radius: 999px; padding: .24cqw .85cqw .24cqw .24cqw;
+  font-size: max(12px, 1.05cqw); font-weight: 700; color: #1d5452; box-shadow: 0 3px 12px #142c3c22;
+}
+.visitor-btn img { width: max(22px, 2.5cqw); height: max(22px, 2.5cqw); border-radius: 50%; object-fit: cover; }
+.visitor-btn:hover, .visitor-btn.selected { background: #154b51; color: #fff; }
+
+/* 办公室底部提示条 */
+/* ================= 应用 5：湘农鲜达后台（对齐 Workstation.vue） ================= */
+.merchant { min-height: 100%; background: #fffaf2; color: #543819; padding-bottom: 1em; }
+.merchant-hd { display: flex; align-items: center; justify-content: space-between; padding: .72em .9em; background: linear-gradient(113deg, #e66b22, #ffad45); color: #fff; }
+.merchant-hd h3 { margin: 0; font-size: 1.05em; }
+.merchant-hd button { background: #ffffff2e; color: #fff; border-radius: 6px; padding: .18em .55em; font-size: .82em; font-weight: 600; }
+.merchant-sub { padding: .55em .85em; font-size: .84em; color: #755b3e; display: flex; align-items: center; justify-content: space-between; gap: .4em; flex-wrap: wrap; }
+.merchant-item { display: flex; align-items: center; gap: .6em; padding: .65em .75em; margin: .45em .65em; background: #fff; border: 1px solid #f1e3d4; border-radius: 8px; }
+.merchant-item i { width: 2.2em; height: 2.2em; border-radius: 50%; flex: none; background: radial-gradient(circle at 32% 30%, #ffd984, #ff8c21 72%); }
+.merchant-item b { display: block; font-size: .92em; }
+.merchant-item small { display: block; font-size: .78em; color: #7a644c; }
+.merchant-item strong { margin-left: auto; font-size: 1.3em; white-space: nowrap; }
+.merchant-order { margin: .6em .65em; padding: .65em .8em; background: #fff; border: 1px solid #ecd4b7; border-left: 4px solid var(--orange); border-radius: 8px; font-size: .86em; }

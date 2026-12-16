@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewer": "a-curriculum (Verifier-5)",
+  "exclusiveDir": "qa/reviews-batch5/",
+  "updatedAt": "2026-12-15",
+  "reviews": [
+    {
+      "targetId": "E08",
+      "title": "SQL Server 概述",
+      "author": "b-course-e09",
+      "round": 1,
+      "verdict": "PASS",
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 2
+      },
+      "reportPath": "./E08-review.md",
+      "verifiedCommands": [
+        "node work/antigravity/ag09-swarm/tests/validate-all.mjs --lesson E08 --no-report --run-lesson-tests",
+        "node work/antigravity/ag09-swarm/courses/E08/lab/env-diagnostic-sim.mjs",
+        "node work/antigravity/ag09-swarm/courses/E08/tests/verify-e08.mjs"
+      ],
+      "summary": "19项（24文件）齐备，T04与K060–K067精确闭合，45+45=90分钟与75分钟精简路径算术闭合，5组双窗口诊断与4大系统库禁区复算全通，师生隔离零泄露、0断链、0占位符；仅2条非阻断P2优化建议（低权限账户查sys.dm_exec_connections可选用CONNECTIONPROPERTY；connection-snapshots.json摘要表述统一为4反例+1正常共5组）。"
+    }
+  ]
+}

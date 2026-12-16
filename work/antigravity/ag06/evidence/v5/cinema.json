@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-15T13:16:29.490Z",
+  "checks": [
+    {
+      "hero": "chen",
+      "width": 1366,
+      "height": 768,
+      "opening": true,
+      "freeze": true,
+      "first": true,
+      "exit": true,
+      "quick": true,
+      "draft": true,
+      "jump": true,
+      "errors": []
+    },
+    {
+      "hero": "tang",
+      "width": 1024,
+      "height": 768,
+      "opening": true,
+      "freeze": true,
+      "first": true,
+      "exit": true,
+      "quick": true,
+      "draft": true,
+      "jump": true,
+      "errors": []
+    }
+  ]
+}

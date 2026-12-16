@@ -1,0 +1,88 @@
+{
+  "episodeId": "E20",
+  "summary": "以湘农鲜达合作社结算台账“少了一分钱”与“实付比例归零”双谜案为线索，系统掌握 T-SQL 基础结构、标识符与常量规则、精确货币与字符日期数据类型、局部与全局变量（含 SET/SELECT 赋值差异）、NULL 传播防护及运算符优先级，并形成提请许岚确认尾差归属的专业业务请示。",
+  "objectives": [
+    {
+      "id": "OBJ_E20_01",
+      "title": "辨析 T-SQL 编程扩展、标识符与常量书写规范",
+      "description": "说明 T-SQL 相对标准 SQL 的过程化扩展定位，能规范书写常规与分隔标识符，并准确使用定点数值常量、Unicode 字符串常量（N'...'）与日期时间常量。",
+      "measurableAction": "在结算脚本中纠正含中文/空格字段名引用与非 N 前缀中文常量，并标注 T-SQL 专属语法边界。",
+      "knowledgeIds": [
+        "K109",
+        "K110",
+        "K112"
+      ],
+      "bloomLevel": "理解",
+      "verificationMethod": "静态审查结算试算脚本中的标识符命名、N'...' 中文常量与日期字面量写法",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "提交规范书写标识符、N'...' 中文常量与定点小数常量的试算脚本片段"
+        }
+      ],
+      "ideologicalFocus": "从标点、前缀与命名细节入手，养成跨团队可读、零歧义的工程编码习惯。"
+    },
+    {
+      "id": "OBJ_E20_02",
+      "title": "精准选用货币、字符与日期数据类型并防范精度陷阱",
+      "description": "对比 INT、FLOAT 与 DECIMAL(10,2) 在货币计算中的行为差异，对比 VARCHAR 与 NVARCHAR 对中文存储截断的影响，合理选用 DATE / DATETIME2(3) 记录交易时刻。",
+      "measurableAction": "复现 60/100=0 整数除法截断与 0.1+0.2 二进制浮点尾数误差，并以 DECIMAL(10,2)/DECIMAL(10,4) 改写得出精确比例 0.6000。",
+      "knowledgeIds": [
+        "K111"
+      ],
+      "bloomLevel": "分析",
+      "verificationMethod": "对照整数除法、浮点加法与定点小数三组试算中间值记录表（标注沙盒/教学模拟与机房待验口径）",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "列出 INT、FLOAT、DECIMAL 三类类型在比例计算与累加中的原始结果对比表"
+        }
+      ],
+      "ideologicalFocus": "涉及助农货款与每一分钱对账时，绝不用近似浮点敷衍，用恰当类型守住财务准确性底线。"
+    },
+    {
+      "id": "OBJ_E20_03",
+      "title": "规范声明赋值局部变量并正确读取只读全局变量",
+      "description": "使用 DECLARE 声明局部变量，辨明其默认初值为 NULL，对比 SET 与 SELECT 赋值在 0 行与多行结果集下的本质差异，并正确使用 @@ROWCOUNT、@@ERROR、@@VERSION 等只读全局变量。",
+      "measurableAction": "通过 0 行查询反例揭示 SELECT @amt = Amount 残留上一笔订单金额的风险，改用 SET 或重置初值防护，并读出 @@ROWCOUNT 核查受影响行数。",
+      "knowledgeIds": [
+        "K113",
+        "K114"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "对照 lab/03 中 0 行与多行赋值反例结果及 @@ROWCOUNT 即时捕获规范",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "rowcount_proof",
+          "description": "在实验记录单中说明 SET 与 SELECT 在 0 行/多行查询时的行为差异及 @@ROWCOUNT 紧邻捕获规则"
+        }
+      ],
+      "ideologicalFocus": "防范变量未清零引发的“上一单金额串到下一单”隐蔽串账事故。"
+    },
+    {
+      "id": "OBJ_E20_04",
+      "title": "构建防 NULL 传染且优先级明确的结算表达式并请示尾差口径",
+      "description": "准确运用算术、比较与逻辑运算符及括号优先级，使用 COALESCE/ISNULL 阻止 NULL 参与运算或拼接造成整项变 NULL，并清晰拆解 10 元分三份 9.99 元尾差归属交业务方确认。",
+      "measurableAction": "修复无括号 AND/OR 优先级错筛与 NULL 拼接清空问题，独立算出 3.33×3=9.99 及 0.01 尾差，起草给许岚的尾差归属确认请示。",
+      "knowledgeIds": [
+        "K115",
+        "K116",
+        "K117",
+        "K118"
+      ],
+      "bloomLevel": "综合",
+      "verificationMethod": "核验运算符优先级对照输出、NULL 拼接防护结果及《0.01 元尾差归属确认请示函》要素完整性",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "business_explanation",
+          "description": "用中间值表格清晰拆解“比例截断成 0（技术bug）”与“三等分差 1 分（业务口径）”的本质差异"
+        },
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "向许岚提交含三种尾差方案（归首项/归末项/平台承担）的业务确认请示，明确研发不得私自丢弃 0.01 元"
+        }
+      ],
+      "ideologicalFocus": "分清哪些是技术缺陷（立刻修），哪些是利益分配口径（请业务拍板），以诚实透明的数据证据赢得合作社信任。"
+    }
+  ]
+}

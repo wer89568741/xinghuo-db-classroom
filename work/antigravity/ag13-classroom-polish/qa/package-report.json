@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-15T16:42:28.671Z",
+  "verifyOnly": false,
+  "runtime": "v24.14.0",
+  "sql": "15.0.2000.5",
+  "edition": "e24-4-e25185d185f4QA",
+  "ag13NewFiles": [
+    "events.js",
+    "story-ag13.js",
+    "ssms-layout.js",
+    "ssms-polish.css",
+    "perm-stepper.js",
+    "sfx-ag13.js",
+    "office-mood.js"
+  ],
+  "ag13Docs": [
+    "AG13-一页纸教师讲台速查表.md",
+    "AG13-操作路径变化对照表与应急手册.md",
+    "AG13-第24课-90分钟修订教师讲稿.md"
+  ],
+  "protectedDistVerified": [
+    "第24课-备份恢复与安全管理-离线课包-20261214.zip",
+    "第24课-陆工休假的一天-教师离线课包-20261215.zip",
+    "第24课-备份恢复与安全管理-学生SQL实验包-20261215.zip",
+    "第24课-教师讲稿-20261216.pdf",
+    "第24课-分步投影图册-20261216.pdf",
+    "第24课-逐步截图讲稿-20261216.html"
+  ],
+  "packages": [
+    {
+      "name": "第24课-备份恢复与安全管理-AG13版-学生SQL实验包-20261216.zip",
+      "size": 810342,
+      "sha256": "C9B7F4A851EB98107D22F7FEB8C4550CB90E80D5EEDDA581D97761E86B4A1960",
+      "fileCount": 10
+    },
+    {
+      "name": "第24课-陆工休假的一天-AG13沉浸升级版-教师离线课包-20261216.zip",
+      "size": 137122093,
+      "sha256": "7E0B7B46875F12DCC1EA087BA1FE42C46C8EA37C86CB0975B4D9EC4294AF00E8",
+      "fileCount": 364
+    }
+  ]
+}

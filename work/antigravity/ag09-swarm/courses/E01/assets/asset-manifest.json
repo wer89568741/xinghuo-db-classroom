@@ -1,0 +1,133 @@
+{
+  "episodeId": "E01",
+  "schemaVersion": "1.0.0",
+  "styleReference": "../../../art/ART_STYLE_BIBLE.md",
+  "offlineReady": true,
+  "assets": [
+    {
+      "assetId": "AST_E01_SCN_XIANGJIANG",
+      "category": "background",
+      "usage": "序章第 1 镜：长沙湘江早高峰清晨全景",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/xiangjiang.png",
+      "courseRelativePath": "../../../../../public/e24/assets/xiangjiang.png",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E01_SCN_GLASS_DOOR",
+      "category": "keyframe",
+      "usage": "序章开场 page1 与拉错“推”字玻璃门名场面（并与 E24 终幕出门呼应）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/glass-door.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/glass-door.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E01_VID_PROLOGUE_ACT1",
+      "category": "video",
+      "usage": "序章轻量短视频过渡素材（教室离线可选播，无声可独立读懂）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/media/e01-act1.mp4",
+      "courseRelativePath": "../../../../../public/media/e01-act1.mp4",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E01_SCN_HANDOFF",
+      "category": "background",
+      "usage": "研发一组正式剧情交接与许岚/陆工/苏瑾初见对话背景",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/handoff.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/handoff.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E01_SCN_OFFICE_CHIBI",
+      "category": "background",
+      "usage": "Marvis 极简白色 2.5 头身常驻办公室轻俯视底图",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/office.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E01_PORTRAIT_CHEN",
+      "category": "portrait",
+      "usage": "陈一航正常比例半身定妆立绘（选角与正式对话层）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-chen.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E01_PORTRAIT_TANG",
+      "category": "portrait",
+      "usage": "唐悦正常比例半身定妆立绘（选角与正式对话层）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-tang.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E01_PORTRAIT_XU",
+      "category": "portrait",
+      "usage": "许岚正常比例半身定妆立绘（派发工单 T01 与下班前三问验收）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-xu.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E01_PORTRAIT_LU",
+      "category": "portrait",
+      "usage": "陆沉正常比例半身定妆立绘（带教首次连接辨认与递出值班手册）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-lu.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E01_PORTRAIT_SU",
+      "category": "portrait",
+      "usage": "苏瑾正常比例半身定妆立绘（吐槽陆工连错库与脱敏安全提醒）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-su.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E01_PORTRAIT_ZHOU",
+      "category": "portrait",
+      "usage": "周明正常比例半身定妆立绘（合作社催单与误补发风险追问）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-zhou.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E01_AVATAR_SET",
+      "category": "avatar",
+      "usage": "星火邮箱与星火 IM 六人方形头像（复用现有 e24 头像组）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/avatar-xu.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/avatar-xu.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E01_BRAND_SPARK",
+      "category": "icon",
+      "usage": "星火数科品牌图标（用于系统通知与工单头栏）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/spark.svg",
+      "courseRelativePath": "../../../../../public/spark.svg",
+      "verifiedExists": true
+    }
+  ],
+  "plannedIncrementalAssets": [
+    {
+      "assetId": "PLAN_E01_SLIP_FOLDED",
+      "description": "折角手写接单纸条与仓库发货本微距插图（当前离线预览使用结构化双栏票据卡片无损替代）",
+      "priority": "P2",
+      "fallbackAssetId": "AST_E01_SCN_HANDOFF"
+    }
+  ]
+}

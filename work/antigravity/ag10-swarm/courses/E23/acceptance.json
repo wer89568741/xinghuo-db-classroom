@@ -1,0 +1,105 @@
+{
+  "episodeId": "E23",
+  "criteria": [
+    {
+      "id": "ACC_E23_01",
+      "category": "db_result",
+      "description": "完成“最后一箱（P1 库存=1）”双会话对照：先读后改复现超卖（库存 0、成功订单 2 单），改用显式事务 + 条件扣减 UPDATE ... WHERE Stock >= 1 + @@ROWCOUNT = 1 核验后，复测严格只成交 1 单、库存 0、另一会话影响 0 行并回滚。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对预览器双会话时序轨迹、lab/verify-e23-math.mjs 离线校验输出及学生实验记录单数据；机房 SSMS 实测另标“尚待机房验证”待课内补签。"
+    },
+    {
+      "id": "ACC_E23_02",
+      "category": "db_result",
+      "description": "准确完成 SQL Server 四种隔离级别（READ UNCOMMITTED、READ COMMITTED、REPEATABLE READ、SERIALIZABLE）对脏读、不可重复读、幻读防护矩阵的判定，并与统一样本（库存 5 箱、订单 4 单）读数一一对应。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对学生实验记录单隔离级别矩阵表与预览器 4 档位步进结果。"
+    },
+    {
+      "id": "ACC_E23_03",
+      "category": "db_result",
+      "description": "在独立死锁实验组（P1=5 箱、P2=5 箱）中准确描述双会话相反顺序加锁导致的循环等待与牺牲者回滚机制（SQL Server 错误 1205），并验证按 ProductID 升序统一加锁可消除死锁。",
+      "verificationLabel": "尚待机房验证",
+      "mustPass": true,
+      "checkMethod": "预览阶段核对教学模拟持锁等待图与修复脚本静态语法；真实 1205 报错留待机房 SSMS 双查询窗口实测填报。"
+    },
+    {
+      "id": "ACC_E23_04",
+      "category": "business_evidence",
+      "description": "明确区分 C 社（COOP_C）2026-12 直播期首笔有效订单 O23001 与 E17 2026-10 月报零成交分属不同期间；同时核对三证（库存余额、成功订单数、客户通知数），说明“仅看库存为 0”为何不能证明未超卖。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核查学生汇报中的会计期间说明与三证对比结论。"
+    },
+    {
+      "id": "ACC_E23_05",
+      "category": "risk_statement",
+      "description": "向许岚提交符合本班分支的恢复建议与交班记录：彩排提前拦截路线仅提交彩排证据与放行前提（不捏造受害顾客）；线上发现路线须列出原单保全、受影响顾客 C1/C2 跟进安排、副本复测边界与证据不足时维持暂停的判断。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核对星火邮箱回信模板与 student/E23-恢复建议与复盘汇报模板.md 填写项。"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E23_01",
+      "name": "E23 学生任务书",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E23-学生任务书.md"
+    },
+    {
+      "id": "DEL_E23_02",
+      "name": "E23 双会话并发实验记录单",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E23-双会话并发实验记录单.md"
+    },
+    {
+      "id": "DEL_E23_03",
+      "name": "E23 恢复建议与复盘汇报模板",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student/E23-恢复建议与复盘汇报模板.md"
+    },
+    {
+      "id": "DEL_E23_04",
+      "name": "E23 教师专用走课单与应急指令",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student-handbook.md",
+      "./student/E23-学生任务书.md",
+      "./student/E23-双会话并发实验记录单.md",
+      "./student/E23-恢复建议与复盘汇报模板.md"
+    ],
+    "teacherOnlyFiles": [
+      "./handbook.md",
+      "./teaching-plan.md",
+      "./teacher-runbook.md",
+      "./teacher-guide.md",
+      "./lab/03-条件扣减与事务修复.sql",
+      "./lab/05-死锁双会话复现与修复.sql"
+    ],
+    "forbiddenInStudent": [
+      "teacher-runbook",
+      "教师走课单",
+      "完整教师参考解",
+      "教师专用答案",
+      "标准答案全解",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

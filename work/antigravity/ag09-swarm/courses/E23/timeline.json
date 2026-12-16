@@ -1,0 +1,270 @@
+{
+  "episodeId": "E23",
+  "totalMinutes": 90,
+  "bufferMinutes": 10,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节 · 最后一箱超卖取证、ACID 与条件扣减事务修复",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E23_01",
+          "title": "两页动态开场与四线汇合（C 社首单与最后一箱争议）",
+          "startMin": 0,
+          "endMin": 5,
+          "durationMinutes": 5,
+          "teachingStep": "opening",
+          "owner": "教师主导，大屏播放开场与剧情定格",
+          "classroomAction": "展示两页动态开场：先确认山南合作社（COOP_C）2026-12 直播期首笔有效订单 O23001 到账，再定格在桥头合作社 P1 黔阳冰糖橙“最后一箱”抢购争议，明确陆工本课在岗协助。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "C 社这笔 O23001 有效订单和第 17 课当月零成交冲突吗？为什么？",
+            "如果你们在第 22 课就已经想到 1 箱库存边界，今晚的故事会走哪条路线？"
+          ],
+          "fallbackNote": "若跳课进入 E23，由教师用 1 分钟口头说明 C 社新期间首单背景并直接切换至双会话对比场景。"
+        },
+        {
+          "id": "SEG_E23_02",
+          "title": "现场止损判断与双分支确认（暂停范围与证据保全）",
+          "startMin": 5,
+          "endMin": 11,
+          "durationMinutes": 6,
+          "teachingStep": "business_problem",
+          "owner": "全班讨论，教师按本班分支推进许岚决策",
+          "classroomAction": "读取许岚紧急邮件与项目群消息，不设限时作答：让学生判断应暂停哪个入口、哪些原始订单与通知必须原样保留；若本班提前识破风险则进入彩排副本复现分支，绝不虚构线上受害者。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "发现最后一箱出现两条成功通知，应该立刻把全商城下架，还是定向暂停 P1 抢购入口？",
+            "能为了“账面好看”直接删掉第二笔成功订单吗？保留现场要留哪三样证据？"
+          ],
+          "fallbackNote": "若讨论超时，教师直接聚焦“保留原单与通知、隔离测试副本复现”两条铁律转入预测。"
+        },
+        {
+          "id": "SEG_E23_03",
+          "title": "先预测再动手：丢失修改推演与 ACID 概念锚定（K139、K141）",
+          "startMin": 11,
+          "endMin": 18,
+          "durationMinutes": 7,
+          "teachingStep": "prediction",
+          "owner": "学生书面预测，教师在预览器展示双会话时序",
+          "classroomAction": "隐藏结论，让学生先在记录单预测：库存 1 箱时，会话 S1 与 S2 都先 SELECT 读到 1 再各自 UPDATE 为 0 并插单，最终库存与订单数各是多少？随后步进预览器揭晓“库存 0、订单 2 单”的丢失修改，引出 ACID 四要素。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么第 9 课加过的 CHECK (Stock >= 0) 没有拦住这次超卖？",
+            "扣库存、写订单、发通知三步里，哪一步之前绝不能对顾客喊“抢到了”？"
+          ],
+          "fallbackNote": "断网时直接使用本地预览器或白板手绘 S1/S2 时间轴完成步进。"
+        },
+        {
+          "id": "SEG_E23_04",
+          "title": "双会话复现超卖与条件扣减事务修复（K140）",
+          "startMin": 18,
+          "endMin": 32,
+          "durationMinutes": 14,
+          "teachingStep": "operation",
+          "owner": "学生在机房 SSMS 或双会话沙盒对照演练，教师巡视点拨",
+          "classroomAction": "学生打开 lab/01、02、03 脚本：先按双窗口交错复现“先读后改”超卖；再改用显式事务 BEGIN TRAN + 原子条件扣减 UPDATE dbo.Product SET Stock = Stock - 1 WHERE ProductID = 'P1' AND Stock >= 1 + IF @@ROWCOUNT = 1 判定插单与提交/回滚，对比 WITH (UPDLOCK, ROWLOCK) 先锁后读方案。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "会话 S1 还未 COMMIT 时，会话 S2 执行同一条条件扣减语句为什么会卡住等待？",
+            "为什么必须在同一事务内用 @@ROWCOUNT = 1 判定后再决定 INSERT 订单？"
+          ],
+          "fallbackNote": "若机房个别学生 SSMS 无法打开第二连接窗口，优先使用预览器双会话步进器完成同口径对照并标注“教学模拟”。"
+        },
+        {
+          "id": "SEG_E23_05",
+          "title": "三证核查与行锁/排他锁机制剖析（K142）",
+          "startMin": 32,
+          "endMin": 40,
+          "durationMinutes": 8,
+          "teachingStep": "observation",
+          "owner": "师生共同核对回查结果，陆工辅助剖析锁机制",
+          "classroomAction": "核对修复后三项硬证据：Product.Stock = 0、Orders 中 P1 成功单 = 1、通知数 = 1；剖析 S 锁（共享锁）、X 锁（排他锁）与 U 锁（更新锁）在条件扣减中的加锁与释放时机。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "两套方案最终库存都是 0，凭什么说修复后才真正通过了验收？",
+            "如果只写 UPDATE SET Stock = Stock - 1 而不写 WHERE Stock >= 1，靠 CHECK 约束报错拦截和靠 @@ROWCOUNT = 0 拦截有何区别？"
+          ],
+          "fallbackNote": "提醒学生明确区分本机预览模拟与机房 SQL Server 实测的验证口径。"
+        },
+        {
+          "id": "SEG_E23_06",
+          "title": "第一节机动缓冲与半场核对",
+          "startMin": 40,
+          "endMin": 45,
+          "durationMinutes": 5,
+          "teachingStep": "buffer",
+          "owner": "教师收口与学生核对记录单上半部分",
+          "classroomAction": "消化前半节机房操作差异，确认全班完成丢失修改与条件扣减对照记录，预热第二节隔离级别与独立死锁实验。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "把两会话加锁保护起来之后，会不会带来新的麻烦？"
+          ],
+          "fallbackNote": "若前半节实操耗时偏长，此 5 分钟直接吸收延时以保证第二节准点开始。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节 · 四种隔离级别、独立死锁实验与直播恢复交班",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E23_07",
+          "title": "SQL Server 四种事务隔离级别与三类读异常对照（K141、K142、K143）",
+          "startMin": 45,
+          "endMin": 57,
+          "durationMinutes": 12,
+          "teachingStep": "counterexample",
+          "owner": "教师演示预览器隔离级别刻度尺，学生分组预测并记录",
+          "classroomAction": "以起始库存 5 箱、订单 4 单为统一样本，依次切换 READ UNCOMMITTED、READ COMMITTED（SQL Server 默认）、REPEATABLE READ、SERIALIZABLE 四档，逐步观察脏读、不可重复读、幻读的出现与拦截机制及范围锁代价。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "既然 SERIALIZABLE 能挡住全部三类读异常，为什么直播抢购系统不直接全局开 SERIALIZABLE？",
+            "同一事务里两次查订单数从 4 单变成 5 单，是不可重复读还是幻读？"
+          ],
+          "fallbackNote": "结合 lab/04-隔离级别对照演练.sql 说明机房验证步骤，未在机房跑完时保持“教学模拟/尚待机房验证”标注。"
+        },
+        {
+          "id": "SEG_E23_08",
+          "title": "独立死锁实验组：1205 复现与按序加锁消除（K142）",
+          "startMin": 57,
+          "endMin": 70,
+          "durationMinutes": 13,
+          "teachingStep": "operation",
+          "owner": "学生在独立测试初态（P1=5, P2=5）执行双会话死锁对照",
+          "classroomAction": "使用 lab/05-死锁双会话复现与修复.sql：会话 A 先锁 P1 再更新 P2，会话 B 先锁 P2 再更新 P1，观察循环等待与 SQL Server 选择低回滚代价会话作为牺牲者（错误 1205）并回滚；随后统一改为按 ProductID 升序（先 P1 后 P2）加锁，验证死锁消除。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "死锁发生后数据库会永远卡死吗？为什么牺牲者不一定是后启动的那个会话？",
+            "不用调高隔离级别，只靠约定加锁顺序为什么就能彻底打破死锁的循环等待条件？"
+          ],
+          "fallbackNote": "如机房部分机器锁超时设置不同，先用预览器死锁场景走清锁等待链，再核对 SSMS 1205 报错样本。"
+        },
+        {
+          "id": "SEG_E23_09",
+          "title": "复盘根因与撰写恢复建议/受影响顾客清单（R22 双分支验收）",
+          "startMin": 70,
+          "endMin": 79,
+          "durationMinutes": 9,
+          "teachingStep": "root_cause",
+          "owner": "学生独立填写恢复建议与复盘模板，教师抽查展示",
+          "classroomAction": "学生按本班实际分支填写 student/E23-恢复建议与复盘汇报模板.md：彩排分支仅汇报彩排副本证据与放行条件，绝不虚构受影响顾客；线上事故分支须同时列出原单保全、两位受影响顾客（C1、C2）的核对信息、副本复测证据与暂缓/恢复前提。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "测试副本里已经复测只成交 1 单，这是否意味着许岚现在就能立刻恢复正式抢购入口？还缺什么？"
+          ],
+          "fallbackNote": "时间紧张时采用小组口头汇报 + 核心三点板书核对，课后补交完整文本。"
+        },
+        {
+          "id": "SEG_E23_10",
+          "title": "团队分工与交班预演（陆工在岗收尾，预告 E24 休假）",
+          "startMin": 79,
+          "endMin": 85,
+          "durationMinutes": 6,
+          "teachingStep": "business_explanation",
+          "owner": "教师触发星火邮箱验收与结尾剧情",
+          "classroomAction": "许岚审核恢复建议并拍板分工：线上分支由老周逐一联系受影响顾客、苏瑾二次复测、陆工在岗协查（彩排分支则放行直播并核实 C 社首单）；交班前陆工把第一天的折纸单夹进值班手册：“明天我真休假了。”四条主线正式汇合并承接 E24。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "明天陆工真的休假不在工位了，今天这份并发复测与恢复记录要补上哪一句，接班同事才敢照着做？"
+          ],
+          "fallbackNote": "确保在任何分支下都不把陆工休假提前到 E23。"
+        },
+        {
+          "id": "SEG_E23_11",
+          "title": "迁移自测与收尾机动缓冲",
+          "startMin": 85,
+          "endMin": 90,
+          "durationMinutes": 5,
+          "teachingStep": "handover_summary",
+          "owner": "学生完成 3 道迁移微测并提交记录单，教师总结归档",
+          "classroomAction": "完成预览器 3 道原理微测，核查每位学生记录单中是否标明执行环境（教学模拟 vs 机房 SQL Server 实测），归档工单 T09 成果至学期项目第五项“事务与并发方案”。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "如果把抢购条件改成“每人限购 2 箱，剩余 3 箱时两人同时买 2 箱”，条件扣减语句应该怎么改写？"
+          ],
+          "fallbackNote": "若前面环节占用较多时间，此 5 分钟用于收齐记录单与布置课后 1 题迁移思考。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "第一节结束时仍未完成条件扣减复测，或第二节第 65 分钟时死锁实验尚未开始。",
+    "cuttableSegments": [
+      "SEG_E23_06（第一节 5 分钟机动缓冲直接吸收延误）",
+      "SEG_E23_07 中的 REPEATABLE READ 与 SERIALIZABLE 细步拆解可合并为对比表快讲（省 4 分钟）",
+      "SEG_E23_08 的死锁实验改为教师大屏演示 + 学生仅做按序加锁修复判断（省 5 分钟）",
+      "SEG_E23_11 的 3 道迁移微测转为课后自测（省 3 分钟）"
+    ],
+    "minimumCorePath": "保留“最后一箱预测→先读后改丢失修改复现→条件扣减 + @@ROWCOUNT 事务修复三证核对→四隔离级别结论表→死锁成因与按序加锁原则→双分支恢复建议汇报”核心闭环，确保 K139–K143 全部落地。",
+    "timeSavedMinutes": 17
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "云端文本模型临场角色追问",
+      "阿里云百炼实时流式语音合成"
+    ],
+    "localSubstitutes": [
+      "courses/E23/dialogue.json 内置离线预写固定台词与三级提示语",
+      "preview/ 离线双会话并发时序步进器与隔离级别推演组件",
+      "本地只读备份独立课件 work/courseware/事务并发与隔离级别.html（离线单文件）",
+      "机房本地 SSMS 与 lab/*.sql 离线脚本包"
+    ],
+    "continuitySteps": "断网时立即切换为“仅字幕 + 离线预写提示”模式，严禁启动任何本地语音模型；教师通过本地预览器推进两页开场、双会话并发步进与死锁演示，学生在机房本地或纸质记录单完成预测与核对，教学主线与 90 分钟节奏不受任何影响。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E23_02",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "请先决定暂停范围和要保留的现场证据，再判断我们班走的是彩排提前拦截路线还是直播现场处置路线。"
+    },
+    {
+      "segmentId": "SEG_E23_03",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "step_back",
+        "reset_lab"
+      ],
+      "promptForClass": "结论暂时遮住：两个会话都先读到库存 1 箱再分别改 0 插单，最终库存和订单数会是多少？"
+    },
+    {
+      "segmentId": "SEG_E23_07",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "reset_lab"
+      ],
+      "promptForClass": "拖动隔离级别刻度尺前先猜一下：切到 READ COMMITTED 后，脏读、不可重复读、幻读哪些会消失、哪些还会出现？"
+    },
+    {
+      "segmentId": "SEG_E23_08",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "reset_lab",
+        "skip_to_next"
+      ],
+      "promptForClass": "会话 A 拿了 P1 等 P2，会话 B 拿了 P2 等 P1，谁会先放手？怎么改写法才能让两人都不用当牺牲者？"
+    },
+    {
+      "segmentId": "SEG_E23_10",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "skip_to_next"
+      ],
+      "promptForClass": "对照许岚的蓝文件夹：副本复测通过后，为什么正式恢复还要核对原单与客户通知？陆工明天休假，你给接班同事留了哪条检查项？"
+    }
+  ]
+}

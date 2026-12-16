@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E13",
+  "note": "全部路径采用相对当前文件目录（courses/E13/assets/）的正斜杠相对路径，严格复用仓库已核验定稿资产，零占位图、零绝对路径。",
+  "reusedAssets": [
+    {
+      "id": "AST_E13_BG_HANDOFF",
+      "kind": "scene_background",
+      "usage": "开场页1与第五幕双人争执和解场景底图",
+      "relativePath": "../../../../../../public/e24/assets/handoff.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E13_BG_OFFICE",
+      "kind": "scene_background",
+      "usage": "常驻办公室与开场页2右侧背景预览",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E13_BRAND_SPARK",
+      "kind": "ui_icon",
+      "usage": "星火数科邮箱与工单头栏品牌图标",
+      "relativePath": "../../../../../../public/spark.svg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E13_PORTRAIT_CHEN",
+      "kind": "character_portrait",
+      "usage": "陈一航正式剧情立绘（保工期草图争执与发送测试单）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E13_PORTRAIT_TANG",
+      "kind": "character_portrait",
+      "usage": "唐悦正式剧情立绘（坚持规范拆表与守护历史单价）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E13_PORTRAIT_LU",
+      "kind": "character_portrait",
+      "usage": "陆沉正式剧情立绘（止争引导闭包推导与冷链 BCNF 辨析）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E13_PORTRAIT_XU",
+      "kind": "character_portrait",
+      "usage": "许岚正式剧情立绘（重构评审回信验收与边界追问）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E13_AVATAR_CHEN",
+      "kind": "character_avatar",
+      "usage": "陈一航 IM/邮件头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-chen.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E13_AVATAR_TANG",
+      "kind": "character_avatar",
+      "usage": "唐悦 IM/邮件头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-tang.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E13_AVATAR_LU",
+      "kind": "character_avatar",
+      "usage": "陆沉 IM/邮件头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-lu.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E13_AVATAR_XU",
+      "kind": "character_avatar",
+      "usage": "许岚 IM/邮件头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-xu.jpg",
+      "sourceStatus": "existing_reused"
+    },
+    {
+      "id": "AST_E13_AVATAR_ZHOU",
+      "kind": "character_avatar",
+      "usage": "周明业务来信与催单 IM 头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-zhou.jpg",
+      "sourceStatus": "existing_reused"
+    }
+  ],
+  "plannedIncrementalAssets": [],
+  "styleReference": "../../../art/ART_STYLE_BIBLE.md"
+}

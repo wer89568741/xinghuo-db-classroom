@@ -1,0 +1,35 @@
+/* 画布与 #stage 生命周期分离，切换控场选项时不断片。 */
+#film,#living,#crossing,#shoulder{position:absolute;inset:0;overflow:hidden}
+#film{background:#10273b;pointer-events:none}
+#living{margin:auto;width:min(100vw,177.77778dvh);height:min(100dvh,56.25vw);pointer-events:none}
+#living[data-living=ready] ~ #stage.office .room{background:transparent}
+#living[data-living=ready] ~ #stage.office .office-world>:is(.back,.seated,.screen-box,.flask){display:none}
+#film:is([data-opening=loading],[data-opening=ready]) ~ #stage .opener{background:transparent}
+#film:is([data-opening=loading],[data-opening=ready]) ~ #stage .opener>:not(footer){visibility:hidden}
+/* 和开场第一个镜头共用湘江底片，空画布在首帧绘成前不参与合成。 */
+#film:not([data-opening=ready]) canvas{visibility:hidden}
+#film .dawn{position:absolute;inset:0;margin:auto;max-width:177.7778dvh;max-height:75vw;
+  background:linear-gradient(155deg,#102c5099,transparent 40%),url("opening/assets/xiangjiang.png") center/cover no-repeat,linear-gradient(170deg,#6898bb,#fcc79b 48%,#31638f)}
+#film[data-opening=ready] .dawn{visibility:hidden;opacity:0;transition:opacity .36s,visibility 0s .36s}
+#film[data-opening=error] .dawn{display:none}
+.dawn{z-index:1}
+.dawn-mark{position:absolute;top:7%;left:7%;display:flex;align-items:center;gap:.45em;font-size:clamp(20px,1.85vw,46px);font-weight:750;letter-spacing:.08em;color:white;text-shadow:0 2px 9px #16294877}
+.dawn-mark img{width:1.45em}
+.dawn-mark span{border-left:1px solid #ffffff80;margin-left:.65em;padding-left:1.25em;font-size:.68em;font-weight:500;letter-spacing:.16em}
+@media(prefers-reduced-motion:reduce){#film[data-opening=ready] .dawn{transition:none}}
+.opener footer{grid-row:3;gap:.62em;padding:0 2.6vw;height:clamp(42px,6.4dvh,68px);font-size:clamp(14px,1.17vw,22px)}
+.opener footer button{line-height:1.4;white-space:nowrap}
+.opener footer button.start-class{font-size:1.04em;margin:0;align-self:center;background:#006451;color:#fff;border-color:#006451;padding:.35em 1.2em;box-shadow:none}
+.opener footer button.start-class:hover{background:#005342;color:white}
+.opener footer .film-option{display:none}
+#film:is([data-opening=loading],[data-opening=ready]) ~ #stage .opener footer{color:white;background:linear-gradient(0deg,#061a30df,#061a30bd);border-top:1px solid #ffffff24;backdrop-filter:blur(10px)}
+#film[data-opening=ready] ~ #stage .opener .film-option,#film[data-opening] ~ #stage .opener .opening-source{display:block}
+#film:is([data-opening=loading],[data-opening=ready]) ~ #stage .opener footer button:not(.start-class){background:transparent;border-color:transparent;color:#f7f9ff}
+#film:is([data-opening=loading],[data-opening=ready]) ~ #stage .opener footer button:not(.start-class):hover{background:#ffffff26}
+#film[data-opening] ~ #stage .opener footer .start-class{background:#ffc47a;color:#152e43;border-color:transparent}
+#film[data-opening] ~ #stage .opener footer .start-class:hover{background:#ffdb9d}
+#crossing{z-index:63}
+#crossing>button{position:absolute;bottom:2.4%;right:2%;z-index:100;background:#112537c9;color:white;font-size:clamp(14px,1vw,21px);padding:.45em .9em;border-radius:.5em}
+#crossing>button:hover{background:#11374e}
+#app:has(#living:not([hidden])){background:#e6eae7}
+.door{background:linear-gradient(180deg,#233a4d08,#10243670),url("assets/epilogue.png") center/cover no-repeat;align-items:end;padding-bottom:8vh}

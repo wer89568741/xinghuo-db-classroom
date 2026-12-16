@@ -1,0 +1,91 @@
+{
+  "episodeId": "E14",
+  "events": [
+    {
+      "eventId": "EVT_E14_LOSSLESS_JOIN_PROOF",
+      "title": "复现 2→4 行虚假元组反例并完成无损连接与依赖保持论证",
+      "storyline": "career",
+      "firstAppearsIn": "E14",
+      "prerequisiteEvents": [
+        "EVT_E13_REFACTOR_DEBATE"
+      ],
+      "triggerCondition": "通过 R(OrderID, CoopID, CategoryName) 有损拆表自然连接复现虚假元组，并完成交集定理、Chase 判定与 O1401 149 元 vs 157 元历史价依赖验证",
+      "involvedRoles": [
+        "tang",
+        "chen",
+        "lu"
+      ],
+      "businessImpact": "确立“拆表必须数学证明无损且守住历史成交价依赖”的工程底线，防止重构破坏历史对账口径。",
+      "knowledgeIds": [
+        "K057",
+        "K058"
+      ],
+      "followUpEpisodes": [
+        "E15",
+        "E17",
+        "E19"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E14 复现了有损拆表 2 行膨胀为 4 行的虚假元组反例，并用 O1401（149 元 vs 现价 157 元）验证了历史成交价函数依赖不可丢失。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当班级跳过 E11/E13 直接进入 E14 时",
+        "injectedContext": "自动下发原始宽表样本、候选码 (OrderID, ProductID) 与 6 组函数依赖清单，直接进入有损反例复现与无损/保依赖判定。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E11 改八遍电话的现场争吵",
+          "不提及 E12 一元购误改价截图",
+          "不提及 E13 两人对工期与拆表的分歧台词"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E14_SEVEN_TABLES_SIGNED",
+      "title": "3NF 分解定稿完整七表并完成双人首次联合署名",
+      "storyline": "bond",
+      "firstAppearsIn": "E14",
+      "prerequisiteEvents": [
+        "EVT_E14_LOSSLESS_JOIN_PROOF"
+      ],
+      "triggerCondition": "按 3NF 合成算法验证七表无损且保持全部核心依赖，核对 O1401（149 元）与 SettlementLog 闭合，保存旧新对照并由唐悦与陈一航首次联合署名",
+      "involvedRoles": [
+        "tang",
+        "chen",
+        "lu",
+        "zhou"
+      ],
+      "businessImpact": "湘农鲜达正式由试运行三表/宽表升级定稿为七张核心表（Cooperative、Category、Product、Customer、Orders、OrderItem、SettlementLog），多批发货保持为七表之外扩展记录，为第三幕多表查询与月报分析奠定正式数据结构。",
+      "knowledgeIds": [
+        "K057",
+        "K058",
+        "K059"
+      ],
+      "followUpEpisodes": [
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E22",
+        "E23",
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班已通过 3NF 分解与样本回连验收，定稿湘农鲜达完整七表架构，保存新旧对照并由两位实习生首次联合署名。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当后续课次（E15–E23）跳过 E14 直接进入时",
+        "injectedContext": "向后续课次注入只读标准产物：定稿完整七表结构（含 Cooperative/Category/Product/Customer/Orders/OrderItem/SettlementLog），注明采用标准七表基线。",
+        "suppressJokesOrCallbacks": [
+          "不回扣双人联合署名桥段",
+          "不引用本班未实测的虚假元组课堂讨论"
+        ]
+      }
+    }
+  ]
+}

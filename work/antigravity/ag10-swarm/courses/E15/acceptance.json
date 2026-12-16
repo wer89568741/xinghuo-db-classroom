@@ -1,0 +1,90 @@
+{
+  "episodeId": "E15",
+  "criteria": [
+    {
+      "id": "ACC_E15_01",
+      "category": "db_result",
+      "description": "离线沙盒实算完整闭合：IS NULL(1行) vs = NULL(0行)、COUNT(*)=3 vs COUNT(Remark)=2、WHERE(COOP_B=120) vs HAVING(COOP_B=200)、INNER JOIN(2行，均150元) vs 正确 LEFT/RIGHT JOIN(3行：100/200/0，均100元)、Product 自连接 6 对、NOT EXISTS 返回 COOP_C、标量子查询返回 O1502(200)、UNION 输出完整 3 社。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "运行 tests/verify-e15.mjs 与 lab/02-简单查询连接子查询与反例实算.sql 核对全部查询结果集"
+    },
+    {
+      "id": "ACC_E15_02",
+      "category": "business_evidence",
+      "description": "向老周的双口径统计说明并列列出运营口径（150.00 元，分母=2 家已成交社）与县助农办口径（100.00 元，分母=3 家签约社），并单独附上零成交待核名单 COOP_C（山南合作社）。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核查学生回信模板中两套分母来源、使用场景与零成交名单完整性"
+    },
+    {
+      "id": "ACC_E15_03",
+      "category": "risk_statement",
+      "description": "严格区分离线 SQLite 沙盒实算（K081–K097）与 SQL Server 专属 T-SQL 语法（K098 TOP (n)、K099 SELECT INTO，标注【静态语法核对 / 尚待机房验证】），绝不将沙盒等效写法冒充 SQL Server 正式实测。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "审查 lab/03 脚本标注及学生汇报中的验证口径声明"
+    },
+    {
+      "id": "ACC_E15_04",
+      "category": "handover_artifact",
+      "description": "提交《双口径查询实操记录单》与《给老周的双口径统计说明草稿》，清晰交接 E16 单表复核与 E17 多表取消单追踪待办。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "检查 student/ 交付件完整性、脱敏合规及师生零答案隔离"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E15_01",
+      "name": "双口径查询实操记录单",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/双口径查询实操记录单.md"
+    },
+    {
+      "id": "DEL_E15_02",
+      "name": "给老周的双口径统计说明模板",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student/给老周的双口径统计说明模板.md"
+    },
+    {
+      "id": "DEL_E15_03",
+      "name": "E15 教师专用走课单与机房控场手册",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student-handbook.md",
+      "./student/任务书.md",
+      "./student/双口径查询实操记录单.md",
+      "./student/给老周的双口径统计说明模板.md",
+      "./lab/01-七表2026-10试运行起点.sql"
+    ],
+    "teacherOnlyFiles": [
+      "./handbook.md",
+      "./teacher-guide.md",
+      "./teacher-runbook.md",
+      "./lab/02-简单查询连接子查询与反例实算.sql",
+      "./lab/03-TSQL专属语法TOP与SELECT_INTO对照.sql"
+    ],
+    "forbiddenInStudent": [
+      "teacher-runbook",
+      "教师走课单",
+      "完整教师参考解",
+      "教师专用参考答案",
+      "标准答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

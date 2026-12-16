@@ -1,0 +1,198 @@
+{
+  "episodeId": "E10",
+  "storyTitle": "从零开始的建库生活",
+  "storylines": [
+    "career",
+    "growth",
+    "bond"
+  ],
+  "pacingArchetype": "机房互换复跑与幂等演练型",
+  "opening": {
+    "page1": {
+      "title": "从零开始的建库生活",
+      "episodeBadge": "第 10 集 · 工单 T04 · 实验二",
+      "sceneSummary": "周五试运行演示前夕，白色微缩办公室里，陆工拿着两张空白便签走到 A/B 工位旁，直接把陈一航和唐悦写好的建表脚本互换，并立下规矩：今天换到空库重跑，原作者谁也不许开口提醒。",
+      "hookQuestion": "在自己电脑上跑通一次的建表脚本，换一台空电脑交给同事、或者在同库再跑一遍，真的还能稳稳过关吗？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": [
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "animationBeats": [
+        "镜头定格白色微缩办公室，A/B 桌小人正整理三表测试清单",
+        "陆工端着磕痕保温杯走近，抽出两人脚本交叉互换并贴上“哑巴复跑”便签",
+        "苏瑾耳机挂在颈间探头笑问：换台空电脑还能跑通吗？镜头推入主角显示器桌面"
+      ]
+    },
+    "page2": {
+      "title": "今日机房交付：一份同事能接手的建库脚本",
+      "coreBusinessProblem": "湘农鲜达试运行库必须能从空白实例可重复部署，且支持在不丢存量库存与订单的前提下补齐商品产地字段，同时将方法独立迁移到订单明细表。",
+      "objectiveBullets": [
+        "先核对 SQL Server 实例、当前练习库与权限（避开系统库），按父子依赖顺序建好三表（1/2/4 行，P1=5）。",
+        "保留原记录执行 ALTER TABLE 增加 Origin 列并回填“黔阳”，验证改前改后库存和行数无损。",
+        "完成同桌异库首跑与本人同库幂等再跑两次取证，最后独立设计并验证 OrderItem 订单明细表。"
+      ],
+      "keyKPoints": [
+        "K172"
+      ],
+      "previewArtifacts": [
+        "00-机房环境与空库核对.sql",
+        "三表幂等建表脚本 v2.0（含 Origin 增列与回填）",
+        "异库首跑与同库复跑交接记录单",
+        "个人独立 OrderItem 迁移脚本与双反例证据"
+      ],
+      "readyCta": "坐下工作 · 进入机房核对空库"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E10_01",
+      "title": "第一幕 · 陆工的“哑巴复跑”挑战",
+      "sceneType": "office_chibi",
+      "location": "星火数科研发一组办公室 → 机房 SSMS 环境核对窗口",
+      "sevenStepStage": "business_problem",
+      "summary": "陆工把两人脚本互换，引出“我机器上能跑”与“同事空库能接手”的工程鸿沟；全班先核对实例、库名与建表权限，并画出三表依赖顺序。",
+      "cast": [
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E10_01_1",
+          "visual": "白色办公室俯视，陆工把两份脚本交换放到 A/B 桌",
+          "action": "陆工宣布：试运行库不能只活在你自己电脑里。今天每人从空库建三表，然后交给同桌盲跑，原作者先别开口。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E10_01_2",
+          "visual": "推镜进入主角电脑，打开 00-机房环境与空库核对.sql",
+          "action": "全班确认实例代号、SQL Server 版本、当前库非系统库（DB_ID() > 4）并列出三张表的建表先后次序。",
+          "teacherStopHere": true,
+          "classQuestion": "在写第一行 CREATE TABLE 之前，为什么必须先确认当前选中的不是 master？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E10_02",
+      "title": "第二幕 · 先预测再建表：顺序错位与无损加列",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 SQL 工作台与商家后台对照屏",
+      "sevenStepStage": "prediction",
+      "summary": "学生先预测客户表尚空先插订单、以及 ALTER TABLE 加列未回填的结果，再动手完成三表建表（1/2/4 行）与 Origin 产地列补齐。",
+      "cast": [
+        "chen",
+        "tang",
+        "lu"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E10_02_1",
+          "visual": "屏幕分栏展示建表顺序与商家后台 5 箱冰糖橙卡片",
+          "action": "全班先对“先插订单后插客户”和“增列不回填”做出预测，再在个人练习库创建 Product/Customer/Orders 并验证 1/2/4 行及 -5/0/8、C999/C1 边界。",
+          "teacherStopHere": true,
+          "classQuestion": "为什么我们用 ALTER TABLE 加产地列，而不是删表重建？加完列还没 UPDATE 时，P1 的产地是什么？"
+        },
+        {
+          "beatId": "BEAT_E10_02_2",
+          "visual": "回查结果并排显示改前（缺列）与改后（Origin='黔阳'，Stock=5）",
+          "action": "执行 ALTER TABLE ADD Origin 与定向 UPDATE 回填 N'黔阳'，确认三表仍为 1/2/4 行且 P1 仍是 5 箱。",
+          "teacherStopHere": false
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E10_PROACTIVE_ORDER",
+          "label": "学生提前规划父子顺序并一次性纳入 Origin 增列与幂等守卫",
+          "condition": "在互换盲跑前，学生已主动按 Customer -> Orders 排序、包含 Origin 补列并写了 IF OBJECT_ID / IF NOT EXISTS 守卫",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "不制造人为失败：同桌在空库一次首跑通过、同库二次执行零报错零重复，陆工点赞并将大屏反例（顺序颠倒与漏改表步）作为对照演示单展示给全班核验原理，平滑衔接至 OrderItem 独立迁移。",
+          "reconvergeTo": "ACT_E10_04"
+        },
+        {
+          "branchId": "BR_E10_STANDARD_HANDOFF_SNAG",
+          "label": "互换盲跑暴露首个卡点并完成版本修订",
+          "condition": "同桌在空库首跑或原作者同库再跑时遇到建表顺序、缺 Origin 步或重复对象报错",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "接手人如实记录首个报错位置与原始提示，原作者修订为 v2.0 后完成异库首跑与同库再跑双重验证，体会交接文档与幂等脚本的价值。",
+          "reconvergeTo": "ACT_E10_04"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E10_03",
+      "title": "第三幕 · 同桌盲跑与同库再跑的照妖镜",
+      "sceneType": "split_comparison",
+      "location": "双屏对比：异库首跑记录 vs 同库再跑记录",
+      "sevenStepStage": "counterexample",
+      "summary": "陈一航脚本在唐悦空库卡在建表顺序或漏掉手工改表步骤；唐悦脚本虽在空库一次通过，却在同库再跑时因缺少幂等判断报对象已存在。两人互相核验修订。",
+      "cast": [
+        "tang",
+        "chen",
+        "su",
+        "lu"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E10_03_1",
+          "visual": "左侧显示外键报错/缺产地列，右侧显示同库重跑报错 2714/2627",
+          "action": "苏瑾点出两类典型陷阱：第一类只顾现场敲命令、漏把 ALTER TABLE 写回脚本；第二类没做存在性检查，同库重跑直接报错或重复插行。",
+          "teacherStopHere": true,
+          "classQuestion": "同样是 1/2/4 行，为什么同桌跑完缺了产地列？又为什么二次运行绝不能靠 DROP DATABASE 偷懒？"
+        },
+        {
+          "beatId": "BEAT_E10_03_2",
+          "visual": "修订后的 v2.0 脚本在“异库首跑”与“同库再跑”两栏均亮起绿勾",
+          "action": "全班补全 IF OBJECT_ID / IF COL_LENGTH / IF NOT EXISTS 守卫并完成同库再跑，确认两次均查到 1/2/4 行、P1=5、产地=黔阳。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E10_04",
+      "title": "第四幕 · 订单明细独立迁移与 E11 电话伏笔",
+      "sceneType": "comic_portrait",
+      "location": "个人独立练习副本 → 星火邮箱与 IM",
+      "sevenStepStage": "business_explanation",
+      "summary": "学生在最后 15 分钟独立迁移设计 OrderItem 并验证 Quantity=0 与 ProductID='P999'；交接刚完成，星火 IM 弹出老周消息：合作社改了联系电话，引出第 11 课宽表异常。",
+      "cast": [
+        "lu",
+        "su",
+        "xu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E10_04_1",
+          "visual": "个人独立副本界面，不弹完整答案，展示 OrderItem 验收清单",
+          "action": "每位同学独立完成 OrderItem 建表、合法样例与两个反例验证，并填报个人实验记录（明确标注沙盒实算或机房实测）。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E10_04_2",
+          "visual": "许岚在蓝文件夹勾下“试运行脚本可复跑”，右下角 IM 弹出合作社换号通知",
+          "action": "陆工确认三表试运行脚本达标；老周语音文字转来：“合作社换联系电话了，改一个号码两分钟够了吧？”为 E11 埋下悬念。",
+          "teacherStopHere": true,
+          "classQuestion": "三张试运行表我们理顺了，那旧 Excel 宽表里合作社改一次电话，真的两分钟能改干净吗？"
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "主角为陈一航时，由“我”先经历在自己机子上顺手手工加列、交给唐悦盲跑却漏改表步的教训，随后主动补全 v2.0 幂等脚本并帮唐悦核对同库重跑；邻座唐悦负责犀利挑刺与核对行数。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "主角为唐悦时，由“我”先接手陈一航的脚本在空库盲跑抓出顺序与缺列问题，再在自己脚本同库重跑时补齐幂等守卫；陈一航的粗心漏步归属不变，由邻座向主角求助核对。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

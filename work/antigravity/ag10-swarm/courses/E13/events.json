@@ -1,0 +1,82 @@
+{
+  "episodeId": "E13",
+  "events": [
+    {
+      "eventId": "EVT_E13_REFACTOR_DEBATE",
+      "title": "保工期还是彻底拆表：两位新人的正面争执与范式破局",
+      "storyline": "career",
+      "firstAppearsIn": "E13",
+      "prerequisiteEvents": [
+        "EVT_E11_PHONE_EIGHT_TIMES"
+      ],
+      "triggerCondition": "进入 E13 对比陈一航“保工期微调稿”与唐悦“3NF 规范拆表稿”，并用同一笔混合订单 O1301 完成候选码与 1NF→2NF→3NF/BCNF 判定。",
+      "involvedRoles": [
+        "chen",
+        "tang",
+        "lu",
+        "xu",
+        "zhou"
+      ],
+      "businessImpact": "将“怕误工期凑合用”与“怕数据乱彻底重做”的情绪分歧转化为可量化的改动行数与异常对比：COOP_A 改电话由 8 行降至 1 行、C1 改电话由 6 行（2NF 为 4 行）降至 1 行，同时明确保留 OrderItem.UnitPrice 历史成交价（149 元 vs 误用现价 157 元），避免推倒重写又彻底根除更新/插入/删除异常。",
+      "knowledgeIds": [
+        "K052",
+        "K053",
+        "K054",
+        "K055",
+        "K056"
+      ],
+      "followUpEpisodes": [
+        "E14"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E13 以混合订单 O1301 完成 1NF→2NF→3NF/BCNF 判定，确立六张核心业务表（加预留结算日志）的拆分共识，并明确保留 OrderItem.UnitPrice 历史成交价。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "教师跳过 E11 或 E12 直接进入 E13 时触发",
+        "injectedContext": "自动载入 10 行合成宽表 RawOrderSheet（含 COOP_A 8 行 3 冲突电话）与保守稿/拆表稿两份草图，作为本课只读评审起点。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E12 “全场一元”误改价截图对陈一航心态的影响",
+          "不假设学生已在 E11 亲自圈出过八处电话，仅将其作为档案背景呈现"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E13_PAIR_DIVISION_PACT",
+      "title": "分工约定：“你负责拆，我来想办法证明一箱都没丢”",
+      "storyline": "bond",
+      "firstAppearsIn": "E13",
+      "prerequisiteEvents": [
+        "EVT_E13_REFACTOR_DEBATE"
+      ],
+      "triggerCondition": "完成两稿改动范围对比并草拟给许岚的评审回信后，陈一航向唐悦发送 O1301 测试单并达成下节课分工。",
+      "involvedRoles": [
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "两位实习生从正面争执转向基于数据证据的专业分工，直接承接 E14《模式分解》的无损连接与保持函数依赖验证，并为两人首次联合署名七表设计铺路。",
+      "knowledgeIds": [
+        "K054",
+        "K056"
+      ],
+      "followUpEpisodes": [
+        "E14"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "陈一航将 O1301 测试单移交唐悦，约定下节课由唐悦负责 3NF 拆表定稿、陈一航负责证明回连一箱都没丢。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若 E14 跳过了 E13，则不在 E14 强行回忆两人争执细节",
+        "injectedContext": "直接把 O1301 测试单作为 E14 标准回连校验样本，淡化前序情绪铺垫。",
+        "suppressJokesOrCallbacks": [
+          "未上 E13 时不提两人在工位红脸争吵的桥段"
+        ]
+      }
+    }
+  ]
+}

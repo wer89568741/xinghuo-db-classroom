@@ -1,0 +1,4394 @@
+[
+  {
+    "hero": "chen",
+    "vw": 1920,
+    "vh": 1080,
+    "route": "first",
+    "samples": [
+      {
+        "ms": 0,
+        "hero": "chen",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "translate3d(0px, 0px, 0px) scale(1)",
+        "back": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 1080
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(668.571px, 570px, 0px) scale(0.084077, 0.096561)",
+          "rect": {
+            "x": 668.6,
+            "y": 570,
+            "w": 161.4,
+            "h": 104.3
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 1080
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 1080
+          }
+        }
+      },
+      {
+        "ms": 180,
+        "hero": "chen",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "translate3d(0px, 0px, 0px) scale(1)",
+        "back": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(0.3px)",
+          "transform": "translate3d(-18.5px, -87.96px, 0px) scale(1.56384) rotate(-0.262deg)",
+          "rect": {
+            "x": -18.5,
+            "y": -97.6,
+            "w": 2107.2,
+            "h": 1191.9
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(713.374px, 536.011px, 0px) scale(0.092038, 0.105704)",
+          "rect": {
+            "x": 713.4,
+            "y": 536,
+            "w": 176.7,
+            "h": 114.2
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-51.2px, -93.11px, 0px) scale(1.60085) rotate(1.005deg)",
+          "rect": {
+            "x": -72.4,
+            "y": -93.1,
+            "w": 2172.4,
+            "h": 1247.8
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 360,
+        "hero": "chen",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "translate3d(0px, 0px, 0px) scale(1)",
+        "back": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(1.83px)",
+          "transform": "translate3d(-409.06px, -400.01px, 0px) scale(2.24162) rotate(-1deg)",
+          "rect": {
+            "x": -409.1,
+            "y": -452.6,
+            "w": 3041.9,
+            "h": 1747
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(640.015px, 494.4px, 0px) scale(0.131929, 0.151517)",
+          "rect": {
+            "x": 640,
+            "y": 494.4,
+            "w": 253.3,
+            "h": 163.6
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(0.63px)",
+          "transform": "translate3d(-690.83px, -511.4px, 0px) scale(2.56056) rotate(0.2deg)",
+          "rect": {
+            "x": -697.6,
+            "y": -511.4,
+            "w": 3448.1,
+            "h": 1947.8
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 480,
+        "hero": "chen",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(2.77px)",
+          "transform": "translate3d(-572.13px, -603.95px, 0px) scale(2.65857) rotate(-0.664deg)",
+          "rect": {
+            "x": -572.1,
+            "y": -645.4,
+            "w": 3596.2,
+            "h": 2051.2
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(672.077px, 456.82px, 0px) scale(0.156468, 0.1797)",
+          "rect": {
+            "x": 672.1,
+            "y": 456.8,
+            "w": 300.4,
+            "h": 194.1
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(1.68px)",
+          "transform": "translate3d(-1077.68px, -812px, 0px) scale(3.23083) rotate(0.569deg)",
+          "rect": {
+            "x": -1101.9,
+            "y": -812,
+            "w": 4366.3,
+            "h": 2485.5
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.559,
+          "filter": "blur(5.88px)",
+          "transform": "translate3d(31.85%, 10%, 0px) scale(1.68) rotate(-0.116deg)",
+          "rect": {
+            "x": 321.5,
+            "y": -455.2,
+            "w": 3229.3,
+            "h": 1820.9
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 540,
+        "hero": "chen",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(3.1px)",
+          "transform": "translate3d(-612.34px, -679.12px, 0px) scale(2.80772) rotate(-0.42deg)",
+          "rect": {
+            "x": -612.3,
+            "y": -706.8,
+            "w": 3789,
+            "h": 2150.2
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(701.672px, 441.161px, 0px) scale(0.165246, 0.189781)",
+          "rect": {
+            "x": 701.7,
+            "y": 441.2,
+            "w": 317.3,
+            "h": 205
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 0.5,
+          "filter": "blur(2.05px)",
+          "transform": "translate3d(-1211px, -927.52px, 0px) scale(3.48537) rotate(0.838deg)",
+          "rect": {
+            "x": -1249.5,
+            "y": -927.5,
+            "w": 4722.4,
+            "h": 2703.2
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.878,
+          "filter": "blur(9.27px)",
+          "transform": "translate3d(11.13%, 10.54%, 0px) scale(1.9154) rotate(-1.161deg)",
+          "rect": {
+            "x": -204.7,
+            "y": -695.3,
+            "w": 3718.7,
+            "h": 2142.7
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 565,
+        "hero": "chen",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 0.844,
+          "filter": "blur(3.23px)",
+          "transform": "translate3d(-625.29px, -707.81px, 0px) scale(2.86404) rotate(-0.317deg)",
+          "rect": {
+            "x": -625.3,
+            "y": -729.1,
+            "w": 3861.2,
+            "h": 2186.5
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.1832, -0.0025215, 0, -9.7e-06, -0.0037552, 0.219026, 0, -1e-06, 0, 0, 1, 0, 735.26, 411.24, 0, 1)",
+          "rect": {
+            "x": 732,
+            "y": 411.2,
+            "w": 375.6,
+            "h": 244.6
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1260.9px, -972.25px, 0px) scale(3.58351) rotate(0.951deg)",
+          "rect": {
+            "x": -1305.9,
+            "y": -972.3,
+            "w": 4860.5,
+            "h": 2788.7
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 0.131,
+          "filter": "blur(1.8px)",
+          "transform": "translate3d(-1.71px, -21.6px, 0px) scale(1.45714)",
+          "rect": {
+            "x": -1.7,
+            "y": -21.6,
+            "w": 1958.4,
+            "h": 1101.6
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.931,
+          "filter": "blur(11.42px)",
+          "transform": "translate3d(-8.28%, 11.86%, 0px) scale(2.0588) rotate(-1.822deg)",
+          "rect": {
+            "x": -659.5,
+            "y": -838.2,
+            "w": 4021.6,
+            "h": 2348.1
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 590,
+        "hero": "chen",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 0.5,
+          "filter": "blur(3.35px)",
+          "transform": "translate3d(-636.84px, -735.86px, 0px) scale(2.91879) rotate(-0.214deg)",
+          "rect": {
+            "x": -636.8,
+            "y": -750.5,
+            "w": 3931.1,
+            "h": 2221.2
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.223103, -0.0037922, 0, -2.42e-05, -0.0122303, 0.279486, 0, -3.1e-06, 0, 0, 1, 0, 789.369, 353.503, 0, 1)",
+          "rect": {
+            "x": 778.8,
+            "y": 353.5,
+            "w": 498.3,
+            "h": 328.5
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1260.9px, -972.25px, 0px) scale(3.58351) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 0.432,
+          "filter": "blur(1.67px)",
+          "transform": "translate3d(-1.84px, -21.7px, 0px) scale(1.45728)",
+          "rect": {
+            "x": -1.8,
+            "y": -21.7,
+            "w": 1958.6,
+            "h": 1101.7
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.936,
+          "filter": "blur(11.72px)",
+          "transform": "translate3d(-34.84%, 14.93%, 0px) scale(2.1631) rotate(-1.914deg)",
+          "rect": {
+            "x": -1219,
+            "y": -900.6,
+            "w": 4228.9,
+            "h": 2473.6
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 620,
+        "hero": "chen",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-649.4px, -769.56px, 0px) scale(2.98417) rotate(-0.087deg)",
+          "rect": {
+            "x": -649.4,
+            "y": -775.7,
+            "w": 4014.1,
+            "h": 2262.1
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.276421, -0.0011634, 0, -3.52e-05, -0.0227556, 0.354315, 0, -5.2e-06, 0, 0, 1, 0, 846.128, 284.541, 0, 1)",
+          "rect": {
+            "x": 826.2,
+            "y": 284.5,
+            "w": 650.5,
+            "h": 432.9
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1260.9px, -972.25px, 0px) scale(3.58351) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 0.817,
+          "filter": "blur(1.33px)",
+          "transform": "translate3d(-2.73px, -22.43px, 0px) scale(1.45825)",
+          "rect": {
+            "x": -2.7,
+            "y": -22.4,
+            "w": 1959.9,
+            "h": 1102.4
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.878,
+          "filter": "blur(9.27px)",
+          "transform": "translate3d(-59.13%, 19.02%, 0px) scale(2.1958) rotate(-1.161deg)",
+          "rect": {
+            "x": -1676.7,
+            "y": -842.4,
+            "w": 4263.1,
+            "h": 2456.4
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 650,
+        "hero": "chen",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-649.4px, -769.56px, 0px) scale(2.98417) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.302334, 0.000947, 0, -3.88e-05, -0.0276474, 0.389335, 0, -5.9e-06, 0, 0, 1, 0, 867.383, 252.553, 0, 1)",
+          "rect": {
+            "x": 842.9,
+            "y": 252.6,
+            "w": 721.5,
+            "h": 481.7
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1260.9px, -972.25px, 0px) scale(3.58351) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(0.9px)",
+          "transform": "translate3d(-5.13px, -24.41px, 0px) scale(1.46086)",
+          "rect": {
+            "x": -5.1,
+            "y": -24.4,
+            "w": 1963.4,
+            "h": 1104.4
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": -1927.1,
+            "y": -774.7,
+            "w": 4243,
+            "h": 2410.5
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 730,
+        "hero": "chen",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-649.4px, -769.56px, 0px) scale(2.98417) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.307514, 0.0014469, 0, -3.88e-05, -0.0279342, 0.395097, 0, -5.9e-06, 0, 0, 1, 0, 860.422, 243.74, 0, 1)",
+          "rect": {
+            "x": 835.6,
+            "y": 243.7,
+            "w": 732.1,
+            "h": 488.7
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1260.9px, -972.25px, 0px) scale(3.58351) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-24.84px, -37.27px, 0px) scale(1.4822)",
+          "rect": {
+            "x": -24.8,
+            "y": -37.3,
+            "w": 1992.1,
+            "h": 1120.5
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1100,
+        "hero": "chen",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-649.4px, -769.56px, 0px) scale(2.98417) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.471058, 0.0102842, 0, -3.88e-05, -0.0363378, 0.572552, 0, -5.9e-06, 0, 0, 1, 0, 564.927, 141.716, 0, 1)",
+          "rect": {
+            "x": 529.1,
+            "y": 141.7,
+            "w": 1058.6,
+            "h": 706.7
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1260.9px, -972.25px, 0px) scale(3.58351) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-715.12px, -264.61px, 0px) scale(2.14321)",
+          "rect": {
+            "x": -715.1,
+            "y": -264.6,
+            "w": 2880.5,
+            "h": 1620.3
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1430,
+        "hero": "chen",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-649.4px, -769.56px, 0px) scale(2.98417) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.528902, 0.0131669, 0, -3.88e-05, -0.0390237, 0.633774, 0, -5.9e-06, 0, 0, 1, 0, 426.984, 110.811, 0, 1)",
+          "rect": {
+            "x": 387.3,
+            "y": 110.8,
+            "w": 1171.3,
+            "h": 782
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1260.9px, -972.25px, 0px) scale(3.58351) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-989.33px, -338.77px, 0px) scale(2.37135)",
+          "rect": {
+            "x": -989.3,
+            "y": -338.8,
+            "w": 3187.1,
+            "h": 1792.7
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1448,
+        "hero": "chen",
+        "route": "first",
+        "shot": "pov",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-649.4px, -769.56px, 0px) scale(2.98417) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.575721, 0.0064328, 0, -2.05e-05, -0.0184326, 0.60429, 0, -2.3e-06, 0, 0, 1, 0, 392.36, 109.734, 0, 1)",
+          "rect": {
+            "x": 373.4,
+            "y": 109.7,
+            "w": 1185.7,
+            "h": 698.8
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1260.9px, -972.25px, 0px) scale(3.58351) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 0.479,
+          "filter": "none",
+          "transform": "translate3d(-989.42px, -338.8px, 0px) scale(2.37143)",
+          "rect": {
+            "x": -989.4,
+            "y": -338.8,
+            "w": 3187.2,
+            "h": 1792.8
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 0.521,
+          "filter": "none",
+          "transform": "translate3d(-18.61px, 0px, 0px) scale(1.17129, 1.17129)",
+          "rect": {
+            "x": -18.6,
+            "y": 0,
+            "w": 1958.4,
+            "h": 1102.2
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1465,
+        "hero": "chen",
+        "route": "first",
+        "shot": "pov",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-649.4px, -769.56px, 0px) scale(2.98417) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(360.627px, 108.754px, 0px) scale(0.624347, 0.576211)",
+          "rect": {
+            "x": 360.6,
+            "y": 108.8,
+            "w": 1198.7,
+            "h": 622.3
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1260.9px, -972.25px, 0px) scale(3.58351) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 0.479,
+          "filter": "none",
+          "transform": "translate3d(-989.42px, -338.8px, 0px) scale(2.37143)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-18.61px, 0px, 0px) scale(1.17129, 1.17129)",
+          "rect": {
+            "x": -18.6,
+            "y": 0,
+            "w": 1958.4,
+            "h": 1102.2
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1780,
+        "hero": "chen",
+        "route": "first",
+        "shot": "pov",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-649.4px, -769.56px, 0px) scale(2.98417) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(360.627px, 108.754px, 0px) scale(0.624347, 0.576211)",
+          "rect": {
+            "x": 360.6,
+            "y": 108.8,
+            "w": 1198.7,
+            "h": 622.3
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1260.9px, -972.25px, 0px) scale(3.58351) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 0.479,
+          "filter": "none",
+          "transform": "translate3d(-989.42px, -338.8px, 0px) scale(2.37143)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-18.61px, 0px, 0px) scale(1.17129, 1.17129)",
+          "rect": {
+            "x": -18.6,
+            "y": 0,
+            "w": 1958.4,
+            "h": 1102.2
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 2850,
+        "hero": "chen",
+        "route": "first",
+        "shot": "enter",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-649.4px, -769.56px, 0px) scale(2.98417) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(5.173px, 1.56px, 0px) scale(0.994612, 0.993921)",
+          "rect": {
+            "x": 5.2,
+            "y": 1.6,
+            "w": 1909.7,
+            "h": 1073.4
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1260.9px, -972.25px, 0px) scale(3.58351) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 0.479,
+          "filter": "none",
+          "transform": "translate3d(-989.42px, -338.8px, 0px) scale(2.37143)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-598.97px, -186.03px, 0px) scale(1.86592, 2.02039)",
+          "rect": {
+            "x": -599,
+            "y": -186,
+            "w": 3119.8,
+            "h": 1901.2
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 2960,
+        "hero": "chen",
+        "route": "first",
+        "shot": "enter",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-649.4px, -769.56px, 0px) scale(2.98417) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0.098px, 0.03px, 0px) scale(0.999898, 0.999885)",
+          "rect": {
+            "x": 0.1,
+            "y": 0,
+            "w": 1919.8,
+            "h": 1079.9
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1260.9px, -972.25px, 0px) scale(3.58351) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 0.479,
+          "filter": "none",
+          "transform": "translate3d(-989.42px, -338.8px, 0px) scale(2.37143)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 0.727,
+          "filter": "none",
+          "transform": "translate3d(-607.26px, -188.69px, 0px) scale(1.87583, 2.03252)",
+          "rect": {
+            "x": -607.3,
+            "y": -188.7,
+            "w": 3136.4,
+            "h": 1912.6
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "hero": "chen",
+    "vw": 2560,
+    "vh": 1300,
+    "route": "first",
+    "samples": [
+      {
+        "ms": 0,
+        "hero": "chen",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "translate3d(124.444px, 97.586px, 0px) scale(0.902778)",
+        "back": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 124.4,
+            "y": 0,
+            "w": 2311.1,
+            "h": 1300
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(891.429px, 651.905px, 0px) scale(0.084077, 0.10696)",
+          "rect": {
+            "x": 929.2,
+            "y": 686.1,
+            "w": 194.3,
+            "h": 125.5
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 124.4,
+            "y": 0,
+            "w": 2311.1,
+            "h": 1300
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 124.4,
+            "y": 0,
+            "w": 2311.1,
+            "h": 1300
+          }
+        }
+      },
+      {
+        "ms": 180,
+        "hero": "chen",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "translate3d(67.13px, 52.6415px, 0px) scale(0.947555)",
+        "back": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(0.3px)",
+          "transform": "translate3d(-24.67px, -187.28px, 0px) scale(2.08511) rotate(-0.262deg)",
+          "rect": {
+            "x": 43.8,
+            "y": -137,
+            "w": 2662.2,
+            "h": 1505.8
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(951.165px, 644.682px, 0px) scale(0.092038, 0.117087)",
+          "rect": {
+            "x": 968.4,
+            "y": 663.5,
+            "w": 223.3,
+            "h": 144.2
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-68.27px, -194.15px, 0px) scale(2.13447) rotate(1.005deg)",
+          "rect": {
+            "x": -24.4,
+            "y": -131.3,
+            "w": 2744.7,
+            "h": 1576.5
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 360,
+        "hero": "chen",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "translate3d(0.997878px, 0.782509px, 0px) scale(0.99922)",
+        "back": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(1.83px)",
+          "transform": "translate3d(-545.42px, -603.34px, 0px) scale(2.98882) rotate(-1deg)",
+          "rect": {
+            "x": -544,
+            "y": -672.1,
+            "w": 4052.6,
+            "h": 2327.5
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(853.353px, 589.2px, 0px) scale(0.131929, 0.167834)",
+          "rect": {
+            "x": 853.7,
+            "y": 589.5,
+            "w": 337.5,
+            "h": 218
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(0.63px)",
+          "transform": "translate3d(-921.1px, -751.87px, 0px) scale(3.41408) rotate(0.2deg)",
+          "rect": {
+            "x": -928.4,
+            "y": -750.5,
+            "w": 4593.9,
+            "h": 2595
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 480,
+        "hero": "chen",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(2.77px)",
+          "transform": "translate3d(-762.85px, -875.27px, 0px) scale(3.54476) rotate(-0.664deg)",
+          "rect": {
+            "x": -762.8,
+            "y": -930.5,
+            "w": 4794.9,
+            "h": 2734.9
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(896.103px, 539.093px, 0px) scale(0.156468, 0.199052)",
+          "rect": {
+            "x": 896.1,
+            "y": 539.1,
+            "w": 400.6,
+            "h": 258.8
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(1.68px)",
+          "transform": "translate3d(-1436.91px, -1152.66px, 0px) scale(4.30777) rotate(0.569deg)",
+          "rect": {
+            "x": -1469.3,
+            "y": -1152.7,
+            "w": 5821.7,
+            "h": 3314
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.559,
+          "filter": "blur(5.88px)",
+          "transform": "translate3d(31.85%, 10%, 0px) scale(1.68) rotate(-0.116deg)",
+          "rect": {
+            "x": 429,
+            "y": -548.6,
+            "w": 4305.2,
+            "h": 2192.7
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 540,
+        "hero": "chen",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(3.1px)",
+          "transform": "translate3d(-816.46px, -975.49px, 0px) scale(3.74363) rotate(-0.42deg)",
+          "rect": {
+            "x": -816.5,
+            "y": -1012.4,
+            "w": 5052,
+            "h": 2867
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(935.562px, 518.214px, 0px) scale(0.165246, 0.210219)",
+          "rect": {
+            "x": 935.6,
+            "y": 518.2,
+            "w": 423,
+            "h": 273.3
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 0.5,
+          "filter": "blur(2.05px)",
+          "transform": "translate3d(-1614.66px, -1306.7px, 0px) scale(4.64716) rotate(0.838deg)",
+          "rect": {
+            "x": -1666,
+            "y": -1306.7,
+            "w": 6296.5,
+            "h": 3604.2
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.878,
+          "filter": "blur(9.27px)",
+          "transform": "translate3d(11.13%, 10.54%, 0px) scale(1.9154) rotate(-1.161deg)",
+          "rect": {
+            "x": -268.7,
+            "y": -844.5,
+            "w": 4952.9,
+            "h": 2588.9
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 565,
+        "hero": "chen",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 0.844,
+          "filter": "blur(3.23px)",
+          "transform": "translate3d(-833.73px, -1013.75px, 0px) scale(3.81873) rotate(-0.317deg)",
+          "rect": {
+            "x": -833.7,
+            "y": -1042.1,
+            "w": 5148.3,
+            "h": 2915.3
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.1832, -0.0019999, 0, -7.3e-06, -0.0041596, 0.242677, 0, -9e-07, 0, 0, 1, 0, 980.347, 477.148, 0, 1)",
+          "rect": {
+            "x": 976.1,
+            "y": 477.1,
+            "w": 500.9,
+            "h": 326.3
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1681.19px, -1366.33px, 0px) scale(4.77802) rotate(0.951deg)",
+          "rect": {
+            "x": -1741.1,
+            "y": -1366.3,
+            "w": 6480.7,
+            "h": 3718.3
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 0.131,
+          "filter": "blur(1.8px)",
+          "transform": "translate3d(-2.29px, -107.71px, 0px) scale(1.94286)",
+          "rect": {
+            "x": -2.3,
+            "y": -107.7,
+            "w": 2611.2,
+            "h": 1468.8
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.931,
+          "filter": "blur(11.42px)",
+          "transform": "translate3d(-8.28%, 11.86%, 0px) scale(2.0588) rotate(-1.822deg)",
+          "rect": {
+            "x": -872.4,
+            "y": -1021.6,
+            "w": 5353,
+            "h": 2842.7
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 590,
+        "hero": "chen",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 0.5,
+          "filter": "blur(3.35px)",
+          "transform": "translate3d(-849.11px, -1051.14px, 0px) scale(3.89172) rotate(-0.214deg)",
+          "rect": {
+            "x": -849.1,
+            "y": -1070.7,
+            "w": 5241.4,
+            "h": 2961.7
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.223103, -0.0024496, 0, -1.81e-05, -0.0135474, 0.30978, 0, -2.6e-06, 0, 0, 1, 0, 1052.49, 397.518, 0, 1)",
+          "rect": {
+            "x": 1038.4,
+            "y": 397.5,
+            "w": 664.1,
+            "h": 438
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1681.19px, -1366.33px, 0px) scale(4.77802) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 0.432,
+          "filter": "blur(1.67px)",
+          "transform": "translate3d(-2.45px, -107.78px, 0px) scale(1.94304)",
+          "rect": {
+            "x": -2.5,
+            "y": -107.8,
+            "w": 2611.4,
+            "h": 1468.9
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.936,
+          "filter": "blur(11.72px)",
+          "transform": "translate3d(-34.84%, 14.93%, 0px) scale(2.1631) rotate(-1.914deg)",
+          "rect": {
+            "x": -1617.7,
+            "y": -1098.1,
+            "w": 5628.4,
+            "h": 2995.4
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 620,
+        "hero": "chen",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-865.86px, -1096.07px, 0px) scale(3.97889) rotate(-0.087deg)",
+          "rect": {
+            "x": -865.9,
+            "y": -1104.2,
+            "w": 5352.2,
+            "h": 3016.2
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.276421, 0.000864, 0, -2.64e-05, -0.0252062, 0.392804, 0, -4.3e-06, 0, 0, 1, 0, 1128.17, 302.579, 0, 1)",
+          "rect": {
+            "x": 1101.6,
+            "y": 302.6,
+            "w": 867.3,
+            "h": 577.2
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1681.19px, -1366.33px, 0px) scale(4.77802) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 0.817,
+          "filter": "blur(1.33px)",
+          "transform": "translate3d(-3.64px, -108.24px, 0px) scale(1.94433)",
+          "rect": {
+            "x": -3.6,
+            "y": -108.2,
+            "w": 2613.2,
+            "h": 1469.9
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.878,
+          "filter": "blur(9.27px)",
+          "transform": "translate3d(-59.13%, 19.02%, 0px) scale(2.1958) rotate(-1.161deg)",
+          "rect": {
+            "x": -2230.9,
+            "y": -1022.6,
+            "w": 5677.9,
+            "h": 2967.9
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 650,
+        "hero": "chen",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-865.86px, -1096.07px, 0px) scale(3.97889) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.302334, 0.0031905, 0, -2.91e-05, -0.0306248, 0.431644, 0, -4.9e-06, 0, 0, 1, 0, 1156.51, 259.792, 0, 1)",
+          "rect": {
+            "x": 1123.9,
+            "y": 259.8,
+            "w": 962,
+            "h": 642.2
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1681.19px, -1366.33px, 0px) scale(4.77802) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(0.9px)",
+          "transform": "translate3d(-6.84px, -109.49px, 0px) scale(1.94782)",
+          "rect": {
+            "x": -6.8,
+            "y": -109.5,
+            "w": 2617.9,
+            "h": 1472.5
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": -2567.5,
+            "y": -936,
+            "w": 5654.9,
+            "h": 2906
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 730,
+        "hero": "chen",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-865.86px, -1096.07px, 0px) scale(3.97889) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.307514, 0.0034879, 0, -2.91e-05, -0.0309425, 0.437993, 0, -4.9e-06, 0, 0, 1, 0, 1147.23, 254.987, 0, 1)",
+          "rect": {
+            "x": 1114.1,
+            "y": 255,
+            "w": 976.1,
+            "h": 651.6
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1681.19px, -1366.33px, 0px) scale(4.77802) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-33.12px, -119.69px, 0px) scale(1.97627)",
+          "rect": {
+            "x": -33.1,
+            "y": -119.7,
+            "w": 2656.1,
+            "h": 1494.1
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1100,
+        "hero": "chen",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-865.86px, -1096.07px, 0px) scale(3.97889) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.471058, 0.0123252, 0, -2.91e-05, -0.0402511, 0.634559, 0, -4.9e-06, 0, 0, 1, 0, 753.236, 118.954, 0, 1)",
+          "rect": {
+            "x": 705.4,
+            "y": 119,
+            "w": 1411.4,
+            "h": 942.3
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1681.19px, -1366.33px, 0px) scale(4.77802) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-953.5px, -422.82px, 0px) scale(2.85761)",
+          "rect": {
+            "x": -953.5,
+            "y": -422.8,
+            "w": 3840.6,
+            "h": 2160.4
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1430,
+        "hero": "chen",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-865.86px, -1096.07px, 0px) scale(3.97889) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.528902, 0.0152078, 0, -2.91e-05, -0.0432263, 0.702374, 0, -4.9e-06, 0, 0, 1, 0, 569.312, 77.7486, 0, 1)",
+          "rect": {
+            "x": 516.4,
+            "y": 77.7,
+            "w": 1561.7,
+            "h": 1042.6
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1681.19px, -1366.33px, 0px) scale(4.77802) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-1319.1px, -521.7px, 0px) scale(3.1618)",
+          "rect": {
+            "x": -1319.1,
+            "y": -521.7,
+            "w": 4249.5,
+            "h": 2390.3
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1448,
+        "hero": "chen",
+        "route": "first",
+        "shot": "pov",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-865.86px, -1096.07px, 0px) scale(3.97889) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.575721, 0.0070235, 0, -1.53e-05, -0.0204176, 0.669441, 0, -1.9e-06, 0, 0, 1, 0, 523.146, 107.886, 0, 1)",
+          "rect": {
+            "x": 497.8,
+            "y": 107.9,
+            "w": 1580.6,
+            "h": 931.5
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1681.19px, -1366.33px, 0px) scale(4.77802) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 0.479,
+          "filter": "none",
+          "transform": "translate3d(-1319.23px, -521.73px, 0px) scale(3.1619)",
+          "rect": {
+            "x": -1319.2,
+            "y": -521.7,
+            "w": 4249.6,
+            "h": 2390.4
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 0.521,
+          "filter": "none",
+          "transform": "translate3d(-24.82px, -9.45px, 0px) scale(1.56172, 1.56172)",
+          "rect": {
+            "x": -24.8,
+            "y": -9.4,
+            "w": 2611.2,
+            "h": 1469.6
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1465,
+        "hero": "chen",
+        "route": "first",
+        "shot": "pov",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-865.86px, -1096.07px, 0px) scale(3.97889) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(480.835px, 135.559px, 0px) scale(0.624347, 0.638264)",
+          "rect": {
+            "x": 480.8,
+            "y": 135.6,
+            "w": 1598.3,
+            "h": 829.7
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1681.19px, -1366.33px, 0px) scale(4.77802) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 0.479,
+          "filter": "none",
+          "transform": "translate3d(-1319.23px, -521.73px, 0px) scale(3.1619)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-24.82px, -9.45px, 0px) scale(1.56172, 1.56172)",
+          "rect": {
+            "x": -24.8,
+            "y": -9.4,
+            "w": 2611.2,
+            "h": 1469.6
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1780,
+        "hero": "chen",
+        "route": "first",
+        "shot": "pov",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-865.86px, -1096.07px, 0px) scale(3.97889) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(480.835px, 135.559px, 0px) scale(0.624347, 0.638264)",
+          "rect": {
+            "x": 480.8,
+            "y": 135.6,
+            "w": 1598.3,
+            "h": 829.7
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1681.19px, -1366.33px, 0px) scale(4.77802) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 0.479,
+          "filter": "none",
+          "transform": "translate3d(-1319.23px, -521.73px, 0px) scale(3.1619)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-24.82px, -9.45px, 0px) scale(1.56172, 1.56172)",
+          "rect": {
+            "x": -24.8,
+            "y": -9.4,
+            "w": 2611.2,
+            "h": 1469.6
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 2850,
+        "hero": "chen",
+        "route": "first",
+        "shot": "enter",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-865.86px, -1096.07px, 0px) scale(3.97889) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(6.897px, 1.944px, 0px) scale(0.994612, 0.994811)",
+          "rect": {
+            "x": 6.9,
+            "y": 1.9,
+            "w": 2546.2,
+            "h": 1293.3
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1681.19px, -1366.33px, 0px) scale(4.77802) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 0.479,
+          "filter": "none",
+          "transform": "translate3d(-1319.23px, -521.73px, 0px) scale(3.1619)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-798.63px, -224.06px, 0px) scale(2.48789, 2.43413)",
+          "rect": {
+            "x": -798.6,
+            "y": -224.1,
+            "w": 4159.8,
+            "h": 2290.5
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 2960,
+        "hero": "chen",
+        "route": "first",
+        "shot": "enter",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.104,
+          "filter": "blur(3.5px)",
+          "transform": "translate3d(-865.86px, -1096.07px, 0px) scale(3.97889) rotate(-0.087deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0.131px, 0.037px, 0px) scale(0.999898, 0.999902)",
+          "rect": {
+            "x": 0.1,
+            "y": 0,
+            "w": 2559.7,
+            "h": 1299.9
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.156,
+          "filter": "blur(2.19px)",
+          "transform": "translate3d(-1681.19px, -1366.33px, 0px) scale(4.77802) rotate(0.951deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 0.479,
+          "filter": "none",
+          "transform": "translate3d(-1319.23px, -521.73px, 0px) scale(3.1619)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 0.727,
+          "filter": "none",
+          "transform": "translate3d(-809.68px, -227.13px, 0px) scale(2.50111, 2.44659)",
+          "rect": {
+            "x": -809.7,
+            "y": -227.1,
+            "w": 4181.9,
+            "h": 2302.2
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.752,
+          "filter": "blur(7.03px)",
+          "transform": "translate3d(-73.2%, 21.96%, 0px) scale(2.1998) rotate(-0.472deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -108.1px, 0px) scale(1.90476) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "hero": "tang",
+    "vw": 1920,
+    "vh": 1080,
+    "route": "first",
+    "samples": [
+      {
+        "ms": 0,
+        "hero": "tang",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "translate3d(0px, 0px, 0px) scale(1)",
+        "back": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 1080
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(1054.29px, 570px, 0px) scale(0.085565, 0.095238)",
+          "rect": {
+            "x": 1054.3,
+            "y": 570,
+            "w": 164.3,
+            "h": 102.9
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 1080
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 1080
+          }
+        }
+      },
+      {
+        "ms": 200,
+        "hero": "tang",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "translate3d(0px, 0px, 0px) scale(1)",
+        "back": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(0.38px)",
+          "transform": "translate3d(-182.77px, -102.8px, 0px) scale(1.59729) rotate(0.309deg)",
+          "rect": {
+            "x": -189.3,
+            "y": -102.8,
+            "w": 2153.2,
+            "h": 1219.1
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(996.025px, 534.523px, 0px) scale(0.095671, 0.106486)",
+          "rect": {
+            "x": 996,
+            "y": 534.5,
+            "w": 183.7,
+            "h": 115
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-203.08px, -111.69px, 0px) scale(1.64445) rotate(-0.958deg)",
+          "rect": {
+            "x": -203.1,
+            "y": -148.6,
+            "w": 2230.6,
+            "h": 1280
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 500,
+        "hero": "tang",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(3.36px)",
+          "transform": "translate3d(-1297.98px, -737.12px, 0px) scale(2.92126) rotate(0.199deg)",
+          "rect": {
+            "x": -1305.7,
+            "y": -737.1,
+            "w": 3933.8,
+            "h": 2222.1
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(857.91px, 428.458px, 0px) scale(0.174971, 0.19475)",
+          "rect": {
+            "x": 857.9,
+            "y": 428.5,
+            "w": 335.9,
+            "h": 210.3
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "blur(2.33px)",
+          "transform": "translate3d(-1626.54px, -1018.29px, 0px) scale(3.68435) rotate(-1.081deg)",
+          "rect": {
+            "x": -1626.5,
+            "y": -1111.7,
+            "w": 5003.4,
+            "h": 2878.3
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.529,
+          "filter": "blur(5.8px)",
+          "transform": "translate3d(-32.31%, 10%, 0px) scale(1.6737) rotate(0.169deg)",
+          "rect": {
+            "x": -1630.6,
+            "y": -452.4,
+            "w": 3218.8,
+            "h": 1817.1
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 580,
+        "hero": "tang",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 0.958,
+          "filter": "blur(3.56px)",
+          "transform": "translate3d(-1396.41px, -784.05px, 0px) scale(3.01215) rotate(0.031deg)",
+          "rect": {
+            "x": -1397.6,
+            "y": -784,
+            "w": 4049.6,
+            "h": 2279.4
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.193712, 0.0031771, 0, 7e-06, 0.0008892, 0.209402, 0, 1e-07, 0, 0, 1, 0, 806.819, 412.832, 0, 1)",
+          "rect": {
+            "x": 806.8,
+            "y": 412.8,
+            "w": 357.1,
+            "h": 226.1
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 0.318,
+          "filter": "blur(2.56px)",
+          "transform": "translate3d(-1755.83px, -1092.72px, 0px) scale(3.84689) rotate(-1.266deg)",
+          "rect": {
+            "x": -1755.8,
+            "y": -1207,
+            "w": 5233.2,
+            "h": 3021.8
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 0.035,
+          "filter": "blur(1.8px)",
+          "transform": "translate3d(-36.69px, -21.6px, 0px) scale(1.45714)",
+          "rect": {
+            "x": -36.7,
+            "y": -21.6,
+            "w": 1958.4,
+            "h": 1101.6
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.911,
+          "filter": "blur(10.4px)",
+          "transform": "translate3d(-2.5%, 11.03%, 0px) scale(1.9874) rotate(2.659deg)",
+          "rect": {
+            "x": -1547.4,
+            "y": -827.7,
+            "w": 3911.3,
+            "h": 2321.1
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 610,
+        "hero": "tang",
+        "route": "first",
+        "shot": "approach",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 0.634,
+          "filter": "blur(3.59px)",
+          "transform": "translate3d(-1408.89px, -789.96px, 0px) scale(3.02354) rotate(0.009deg)",
+          "rect": {
+            "x": -1409.2,
+            "y": -790,
+            "w": 4064,
+            "h": 2286.4
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.281861, 0.0217297, 0, 5.12e-05, 0.0067362, 0.276805, 0, 0, 0, 0, 1, 0, 648.228, 372.681, 0, 1)",
+          "rect": {
+            "x": 648.2,
+            "y": 372.7,
+            "w": 441.3,
+            "h": 298.9
+          }
+        },
+        "heroSeat": {
+          "display": "block",
+          "opacity": 0.023,
+          "filter": "blur(2.59px)",
+          "transform": "translate3d(-1772.26px, -1102.16px, 0px) scale(3.86748) rotate(-1.29deg)",
+          "rect": {
+            "x": -1772.3,
+            "y": -1219.2,
+            "w": 5262.4,
+            "h": 3040.1
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 0.313,
+          "filter": "blur(1.73px)",
+          "transform": "translate3d(-36.69px, -21.6px, 0px) scale(1.45714)",
+          "rect": {
+            "x": -36.7,
+            "y": -21.6,
+            "w": 1958.4,
+            "h": 1101.6
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.94,
+          "filter": "blur(12px)",
+          "transform": "translate3d(25.1%, 13.63%, 0px) scale(2.1351) rotate(3.084deg)",
+          "rect": {
+            "x": -1243.1,
+            "y": -954,
+            "w": 4217.5,
+            "h": 2523.1
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 650,
+        "hero": "tang",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "block",
+          "opacity": 0.113,
+          "filter": "blur(3.6px)",
+          "transform": "translate3d(-1414.15px, -792.45px, 0px) scale(3.02835) rotate(0deg)",
+          "rect": {
+            "x": -1414.2,
+            "y": -792.5,
+            "w": 4070.1,
+            "h": 2289.4
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.39268, 0.0377755, 0, 0.0001002, 0.0164182, 0.393957, 0, -2.7e-06, 0, 0, 1, 0, 372.284, 303.362, 0, 1)",
+          "rect": {
+            "x": 372.3,
+            "y": 303.4,
+            "w": 589.5,
+            "h": 427.6
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.023,
+          "filter": "blur(2.59px)",
+          "transform": "translate3d(-1772.26px, -1102.16px, 0px) scale(3.86748) rotate(-1.29deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 0.807,
+          "filter": "blur(1.35px)",
+          "transform": "translate3d(-36.69px, -21.61px, 0px) scale(1.45716)",
+          "rect": {
+            "x": -36.7,
+            "y": -21.6,
+            "w": 1958.4,
+            "h": 1101.6
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.881,
+          "filter": "blur(9.36px)",
+          "transform": "translate3d(58.53%, 18.91%, 0px) scale(2.1954) rotate(0.822deg)",
+          "rect": {
+            "x": -674.3,
+            "y": -823.9,
+            "w": 4248.7,
+            "h": 2431.3
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 760,
+        "hero": "tang",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.113,
+          "filter": "blur(3.6px)",
+          "transform": "translate3d(-1414.15px, -792.45px, 0px) scale(3.02835) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.427743, 0.0405213, 0, 0.0001134, 0.0205923, 0.440325, 0, -3.9e-06, 0, 0, 1, 0, 264.804, 274.816, 0, 1)",
+          "rect": {
+            "x": 264.8,
+            "y": 274.8,
+            "w": 648.5,
+            "h": 478.7
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.023,
+          "filter": "blur(2.59px)",
+          "transform": "translate3d(-1772.26px, -1102.16px, 0px) scale(3.86748) rotate(-1.29deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-37.55px, -23.87px, 0px) scale(1.46015)",
+          "rect": {
+            "x": -37.5,
+            "y": -23.9,
+            "w": 1962.4,
+            "h": 1103.9
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "block",
+          "opacity": 0.121,
+          "filter": "blur(5.5px)",
+          "transform": "translate3d(82%, 24%, 0px) scale(2.2) rotate(-1.452deg)",
+          "rect": {
+            "x": -267.4,
+            "y": -748.7,
+            "w": 4282.9,
+            "h": 2482.3
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1150,
+        "hero": "tang",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.113,
+          "filter": "blur(3.6px)",
+          "transform": "translate3d(-1414.15px, -792.45px, 0px) scale(3.02835) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.645033, 0.0307203, 0, 0.0001134, 0.0314418, 0.669907, 0, -3.9e-06, 0, 0, 1, 0, 360.846, 145.597, 0, 1)",
+          "rect": {
+            "x": 360.8,
+            "y": 145.6,
+            "w": 985,
+            "h": 727.2
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.023,
+          "filter": "blur(2.59px)",
+          "transform": "translate3d(-1772.26px, -1102.16px, 0px) scale(3.86748) rotate(-1.29deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-98.42px, -308.1px, 0px) scale(2.21791)",
+          "rect": {
+            "x": -98.4,
+            "y": -308.1,
+            "w": 2980.9,
+            "h": 1676.7
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.121,
+          "filter": "blur(5.5px)",
+          "transform": "translate3d(82%, 24%, 0px) scale(2.2) rotate(-1.452deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1500,
+        "hero": "tang",
+        "route": "first",
+        "shot": "ots",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.113,
+          "filter": "blur(3.6px)",
+          "transform": "translate3d(-1414.15px, -792.45px, 0px) scale(3.02835) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.693367, 0.0290208, 0, 0.0001134, 0.0334903, 0.716409, 0, -3.9e-06, 0, 0, 1, 0, 418.33, 121.941, 0, 1)",
+          "rect": {
+            "x": 418.3,
+            "y": 121.9,
+            "w": 1053.2,
+            "h": 777.5
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.023,
+          "filter": "blur(2.59px)",
+          "transform": "translate3d(-1772.26px, -1102.16px, 0px) scale(3.86748) rotate(-1.29deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-72.72px, -363.16px, 0px) scale(2.37143)",
+          "rect": {
+            "x": -72.7,
+            "y": -363.2,
+            "w": 3187.2,
+            "h": 1792.8
+          }
+        },
+        "pov": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.121,
+          "filter": "blur(5.5px)",
+          "transform": "translate3d(82%, 24%, 0px) scale(2.2) rotate(-1.452deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1520,
+        "hero": "tang",
+        "route": "first",
+        "shot": "pov",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.113,
+          "filter": "blur(3.6px)",
+          "transform": "translate3d(-1414.15px, -792.45px, 0px) scale(3.02835) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(0.584241, 0.0170744, 0, 6.12e-05, 0.0172971, 0.607147, 0, -3e-07, 0, 0, 1, 0, 404.17, 166.257, 0, 1)",
+          "rect": {
+            "x": 404.2,
+            "y": 166.3,
+            "w": 978.4,
+            "h": 656
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.023,
+          "filter": "blur(2.59px)",
+          "transform": "translate3d(-1772.26px, -1102.16px, 0px) scale(3.86748) rotate(-1.29deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "block",
+          "opacity": 0.495,
+          "filter": "none",
+          "transform": "translate3d(-72.72px, -363.16px, 0px) scale(2.37143)",
+          "rect": {
+            "x": -72.7,
+            "y": -363.2,
+            "w": 3187.2,
+            "h": 1792.8
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 0.505,
+          "filter": "none",
+          "transform": "translate3d(0px, -21.6px, 0px) scale(1.45714, 1.45714)",
+          "rect": {
+            "x": 0,
+            "y": -21.6,
+            "w": 1958.4,
+            "h": 1101.6
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.121,
+          "filter": "blur(5.5px)",
+          "transform": "translate3d(82%, 24%, 0px) scale(2.2) rotate(-1.452deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1545,
+        "hero": "tang",
+        "route": "first",
+        "shot": "pov",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.113,
+          "filter": "blur(3.6px)",
+          "transform": "translate3d(-1414.15px, -792.45px, 0px) scale(3.02835) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(390.296px, 209.678px, 0px) scale(0.471522, 0.497263)",
+          "rect": {
+            "x": 390.3,
+            "y": 209.7,
+            "w": 905.3,
+            "h": 537
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.023,
+          "filter": "blur(2.59px)",
+          "transform": "translate3d(-1772.26px, -1102.16px, 0px) scale(3.86748) rotate(-1.29deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 0.495,
+          "filter": "none",
+          "transform": "translate3d(-72.72px, -363.16px, 0px) scale(2.37143)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -21.6px, 0px) scale(1.45714, 1.45714)",
+          "rect": {
+            "x": 0,
+            "y": -21.6,
+            "w": 1958.4,
+            "h": 1101.6
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.121,
+          "filter": "blur(5.5px)",
+          "transform": "translate3d(82%, 24%, 0px) scale(2.2) rotate(-1.452deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 1880,
+        "hero": "tang",
+        "route": "first",
+        "shot": "pov",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.113,
+          "filter": "blur(3.6px)",
+          "transform": "translate3d(-1414.15px, -792.45px, 0px) scale(3.02835) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(390.296px, 209.678px, 0px) scale(0.471522, 0.497263)",
+          "rect": {
+            "x": 390.3,
+            "y": 209.7,
+            "w": 905.3,
+            "h": 537
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.023,
+          "filter": "blur(2.59px)",
+          "transform": "translate3d(-1772.26px, -1102.16px, 0px) scale(3.86748) rotate(-1.29deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 0.495,
+          "filter": "none",
+          "transform": "translate3d(-72.72px, -363.16px, 0px) scale(2.37143)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, -21.6px, 0px) scale(1.45714, 1.45714)",
+          "rect": {
+            "x": 0,
+            "y": -21.6,
+            "w": 1958.4,
+            "h": 1101.6
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.121,
+          "filter": "blur(5.5px)",
+          "transform": "translate3d(82%, 24%, 0px) scale(2.2) rotate(-1.452deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 3000,
+        "hero": "tang",
+        "route": "first",
+        "shot": "enter",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.113,
+          "filter": "blur(3.6px)",
+          "transform": "translate3d(-1414.15px, -792.45px, 0px) scale(3.02835) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0.411px, 0.221px, 0px) scale(0.999443, 0.999471)",
+          "rect": {
+            "x": 0.4,
+            "y": 0.2,
+            "w": 1918.9,
+            "h": 1079.4
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.023,
+          "filter": "blur(2.59px)",
+          "transform": "translate3d(-1772.26px, -1102.16px, 0px) scale(3.86748) rotate(-1.29deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 0.495,
+          "filter": "none",
+          "transform": "translate3d(-72.72px, -363.16px, 0px) scale(2.37143)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(-826.86px, -464.63px, 0px) scale(3.08858, 2.92877)",
+          "rect": {
+            "x": -826.9,
+            "y": -464.6,
+            "w": 4151,
+            "h": 2214.2
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.121,
+          "filter": "blur(5.5px)",
+          "transform": "translate3d(82%, 24%, 0px) scale(2.2) rotate(-1.452deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      },
+      {
+        "ms": 3110,
+        "hero": "tang",
+        "route": "first",
+        "shot": "enter",
+        "cameraTransform": "",
+        "back": {
+          "display": "none",
+          "opacity": 0.113,
+          "filter": "blur(3.6px)",
+          "transform": "translate3d(-1414.15px, -792.45px, 0px) scale(3.02835) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "desktop": {
+          "display": "block",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 1080
+          }
+        },
+        "heroSeat": {
+          "display": "none",
+          "opacity": 0.023,
+          "filter": "blur(2.59px)",
+          "transform": "translate3d(-1772.26px, -1102.16px, 0px) scale(3.86748) rotate(-1.29deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "ots": {
+          "display": "none",
+          "opacity": 0.495,
+          "filter": "none",
+          "transform": "translate3d(-72.72px, -363.16px, 0px) scale(2.37143)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "pov": {
+          "display": "block",
+          "opacity": 0.693,
+          "filter": "none",
+          "transform": "translate3d(-827.73px, -465.1px, 0px) scale(3.09029, 2.93032)",
+          "rect": {
+            "x": -827.7,
+            "y": -465.1,
+            "w": 4153.4,
+            "h": 2215.3
+          }
+        },
+        "shoulder": {
+          "display": "none",
+          "opacity": 0.121,
+          "filter": "blur(5.5px)",
+          "transform": "translate3d(82%, 24%, 0px) scale(2.2) rotate(-1.452deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "handoff": {
+          "display": "none",
+          "opacity": 1,
+          "filter": "none",
+          "transform": "translate3d(0px, 0px, 0px) scale(1.42857) rotate(0deg)",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      }
+    ]
+  }
+]

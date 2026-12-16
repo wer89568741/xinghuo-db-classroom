@@ -1,0 +1,102 @@
+{
+  "episodeId": "E22",
+  "summary": "围绕湘农鲜达“一次下单扣两次库存”和“批量多行下单漏扣库存”两类真实缺陷，学生能够合理划分存储过程与触发器的业务职责，编写带输入/OUTPUT 参数的下单存储过程、基于 inserted 逻辑表按集合聚合的 DML 触发器以及防止直播前误删表的 DDL 触发器，并在单/多行验证后诚实记录尚未覆盖的低库存并发边界（衔接 E23）。",
+  "objectives": [
+    {
+      "id": "OBJ_E22_01",
+      "title": "阐明存储过程与触发器的职责边界并管理存储过程对象",
+      "description": "准确辨别显式调用的存储过程与事件隐式触发的触发器各自适用场景，使用 CREATE/ALTER/DROP PROCEDURE 管理下单封装过程，杜绝过程与触发器重复扣减库存。",
+      "measurableAction": "在实验记录单中划定“库存扣减唯一归属存储过程、审计结算流水归属触发器”的职责表，并完成存储过程的创建、修改（CREATE OR ALTER）与清理演练。",
+      "knowledgeIds": [
+        "K130",
+        "K131",
+        "K133",
+        "K134"
+      ],
+      "bloomLevel": "理解",
+      "verificationMethod": "检查职责划分对照表与存储过程管理语句静态/机房核验记录",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "business_explanation",
+          "description": "清晰对比显式 EXEC 调用与隐式事件触发差异，解释重复扣库存（40/60 误扣成 36/54）的根本原因"
+        }
+      ],
+      "ideologicalFocus": "工程协作讲究职责单一、权责清晰：“各干各的热心帮忙”反而制造账实不符的隐患。"
+    },
+    {
+      "id": "OBJ_E22_02",
+      "title": "编写带输入参数、OUTPUT 参数与错误处理的下单存储过程",
+      "description": "设计并编写下单封装过程 usp_PlaceOrder，正确使用输入参数、默认值参数、OUTPUT 状态输出参数以及 TRY/CATCH 错误返回，确保单笔调用只执行一次库存扣减并准确回传业务状态码。",
+      "measurableAction": "补全并核验 usp_PlaceOrder 的参数声明、EXEC ... OUTPUT 调用方式及合法/缺货两组返回结果。",
+      "knowledgeIds": [
+        "K131",
+        "K132"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "核对过程定义脚本、调用方 OUTPUT 捕获写法及离线算术校验",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "rowcount_proof",
+          "description": "核实合法下单时库存差额严格等于购买量且 OUTPUT 返回成功码，库存不足时拒绝扣减并返回失败码"
+        }
+      ],
+      "ideologicalFocus": "接口契约明确、异常反馈透明，不吞错、不报假成功。"
+    },
+    {
+      "id": "OBJ_E22_03",
+      "title": "基于 inserted/deleted 集合语义编写多行安全 DML 触发器",
+      "description": "理解 SQL Server DML 触发器为语句级触发机制，能够剖析标量赋值 SELECT @pid = ProductID FROM inserted 在一次插入多行明细时导致漏处理的缺陷，改用 JOIN 与 GROUP BY 集合查询处理全部 inserted 行。",
+      "measurableAction": "针对多行订单 O2201（P1×2@59元、P2×3@39元，初态 40/60），对比标量触发器漏扣（38/60 或 40/57）与集合触发器正确结账（库存 38/57，SettlementLog 分社 118+117=235 元）。",
+      "knowledgeIds": [
+        "K135",
+        "K137",
+        "K138"
+      ],
+      "bloomLevel": "分析",
+      "verificationMethod": "核对多行订单 O2201 的库存余额、明细行数及分社结算流水三方对账结果",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "核对 O2201 插入后 P1=38、P2=57，SettlementLog 写入 COOP_A=118.00、COOP_B=117.00、合计 235.00"
+        }
+      ],
+      "ideologicalFocus": "测试绝不止步于单条“好看的样本”，主动用多行复合场景暴露隐藏漏洞。"
+    },
+    {
+      "id": "OBJ_E22_04",
+      "title": "编写数据库级 DDL 触发器防范直播前误删核心表",
+      "description": "理解 DDL 触发器（ON DATABASE FOR DROP_TABLE, ALTER_TABLE）的作用域与 EVENTDATA() 审计用途，能够在直播封板窗口阻止误删表操作并在演练后安全卸载。",
+      "measurableAction": "在独立练习库编写并验证阻止 DROP TABLE 的 DDL 触发器脚本，记录预期拦截效果与 DISABLE/DROP TRIGGER ... ON DATABASE 清理步骤。",
+      "knowledgeIds": [
+        "K136"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "核对 DDL 触发器语法、作用域声明与演练后清理步骤（标注静态语法核对/尚待机房验证）",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_error_message",
+          "description": "说明 DDL 触发器触发时机、ROLLBACK 阻止删表机制及清理命令"
+        }
+      ],
+      "ideologicalFocus": "上线前建立制度化安全护栏，把“千万别手滑”落成可执行的防线。"
+    },
+    {
+      "id": "OBJ_E22_05",
+      "title": "审视测试覆盖范围并如实记录未验证的低库存并发边界",
+      "description": "能够判断“起始库存 100 箱时双窗口下单成功”所能证明与不能证明的结论，如实列出已测路径与未测边界；若提前意识到 1 箱库存并发风险，能够写入交接清单供 E23 彩排路线承接。",
+      "measurableAction": "完成《测试覆盖边界与交接声明模板》，区分已验证项（单行/多行/双扣消除）与未验证项（极低库存并发），严禁把 100 箱测试等同于最后一箱安全。",
+      "knowledgeIds": [
+        "K138"
+      ],
+      "bloomLevel": "评价",
+      "verificationMethod": "审核学生提交的测试覆盖边界声明与遗留风险清单",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "提交含覆盖矩阵、SQL Server/SQLite 语义边界标注及并发待测项的交接说明"
+        }
+      ],
+      "ideologicalFocus": "诚实界定验收边界：不因测试单全绿就盲目拍胸脯，把未测风险如实交给团队。"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E09",
+  "lessonNo": 9,
+  "week": 5,
+  "title": "建库、建表、完整性与数据操作",
+  "storyTitle": "仓库欠我们五箱橙子",
+  "subtitle": "绕过网页正门的批量导入防线：CHECK 边界、客户外键与分栏上线决策",
+  "tickets": [
+    "T04",
+    "T05"
+  ],
+  "stageId": "stage3",
+  "act": 2,
+  "room": "机房",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K068",
+    "K069",
+    "K070",
+    "K071",
+    "K072",
+    "K073",
+    "K074",
+    "K075",
+    "K076",
+    "K077",
+    "K157",
+    "K158",
+    "K159",
+    "K160",
+    "K161",
+    "K162",
+    "K078",
+    "K079",
+    "K080"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E08"
+    ],
+    "knowledge": [
+      "K065",
+      "K066"
+    ],
+    "skipEntryNotice": "跳过E08直接进入本课时，自动注入已确认连接的独立试运行库起点与P1库存5箱、客户C1/C2、订单1至4的标准快照，不提及E08未在本班发生的连错库插曲。"
+  },
+  "roles": [
+    "su",
+    "zhou",
+    "xu",
+    "lu",
+    "chen",
+    "tang"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "普通剧情 · 边界攻防与分栏上线评审",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_E09_Guarded",
+    "schemaStage": "stage3",
+    "verificationLabels": [
+      "[沙盒实时计算]",
+      "[教学模拟与预设推演]",
+      "[SQL Server 真实执行(待实机接入)]"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "试运行三张表（Product、Customer、Orders）已处于干净初始状态：商品P1黔阳冰糖橙库存5箱，已有客户C1、C2及订单1至4。两位实习生已在网页端测过负库存并签字通过，老周正催问周五开团能否开放仓库批量导单。",
+    "injectedArtifacts": [
+      "三表试运行干净初始快照（Product: P1=5；Customer: C1/C2；Orders: 1..4）",
+      "前端网页库存输入框校验通过记录（尚未覆盖仓库批量导入入口）"
+    ],
+    "defaultPriorState": {
+      "productId": "P1",
+      "productName": "黔阳冰糖橙",
+      "p1Stock": 5,
+      "customers": [
+        "C1",
+        "C2"
+      ],
+      "ordersCount": 4,
+      "orphanOrderCount": 0,
+      "frontendCheckPassed": true,
+      "batchImportFileTested": false
+    }
+  }
+}

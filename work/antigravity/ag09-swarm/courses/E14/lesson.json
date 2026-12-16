@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E14",
+  "lessonNo": 14,
+  "week": 7,
+  "title": "模式分解",
+  "storyTitle": "拆散容易，拼回来呢",
+  "subtitle": "以无损连接与保持函数依赖检验 3NF 拆表方案，定稿湘农鲜达完整七表结构并完成双人首次联合署名",
+  "tickets": [
+    "T03"
+  ],
+  "stageId": "stage4",
+  "act": 2,
+  "room": "机房",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K057",
+    "K058",
+    "K059"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E11",
+      "E13"
+    ],
+    "knowledge": [
+      "K045",
+      "K052",
+      "K055"
+    ],
+    "skipEntryNotice": "跳过 E11/E13 直接进入第 14 课时，系统自动注入原始宽表样本、候选码 (OrderID, ProductID) 与关键函数依赖集，以及新旧两套设计对照卡片，不引用前课未经历的争执台词。"
+  },
+  "roles": [
+    "tang",
+    "chen",
+    "lu",
+    "zhou"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "拆表回拼举证、无损判定与七表定稿联合署名型",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_Stage4_E14Lab",
+    "schemaStage": "stage4",
+    "verificationLabels": [
+      "静态语法核对",
+      "沙盒实算",
+      "教学模拟",
+      "尚待机房验证"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "团队已完成宽表三大异常剖析与 1NF/2NF/3NF 范式判定，现须在机房检验拆散后的表能否无损拼回原订单（不丢行、不生假元组、不篡改昨日 55 元成交价）、是否保留全部关键函数依赖，最终定稿湘农鲜达完整七表结构。",
+    "injectedArtifacts": [
+      "旧版宽表与三表试运行基线快照（含 O1401 历史成交总额 149.00 元）",
+      "完整七表目标清单（Cooperative / Category / Product / Customer / Orders / OrderItem / SettlementLog）",
+      "有损分解产生虚假元组（2 行变 4 行）反例小数据集"
+    ],
+    "defaultPriorState": {
+      "wideTableAnomaliesKnown": true,
+      "targetOrderId": "O1401",
+      "expectedHistoricalTotal": 149,
+      "wrongCurrentPriceTotal": 157,
+      "sevenTablesSignedOff": false
+    }
+  }
+}

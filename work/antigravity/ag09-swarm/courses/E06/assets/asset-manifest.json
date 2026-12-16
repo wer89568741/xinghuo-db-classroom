@@ -1,0 +1,112 @@
+{
+  "episodeId": "E06",
+  "manifestVersion": "1.0.0",
+  "note": "所有路径均为相对本文件（courses/E06/assets/asset-manifest.json）的正斜杠相对路径。依据 art/generated/README.md 规范，当前稳定复用仓库已定稿资产，并登记本课专属关键帧的后续生成计划。",
+  "reusedAssets": [
+    {
+      "assetId": "AST_E06_BG_OFFICE",
+      "role": "background",
+      "usage": "两页开场页 1 与常驻白色微缩办公室背景（老周入口急电与工位切换）",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E06_AVATAR_ZHOU",
+      "role": "avatar",
+      "usage": "星火邮箱发件人、工单核查群与老周来电头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-zhou.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E06_AVATAR_CHEN",
+      "role": "avatar",
+      "usage": "陈一航工位 A 头像、邻座私信与推演气泡",
+      "relativePath": "../../../../../../public/e24/assets/avatar-chen.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E06_AVATAR_TANG",
+      "role": "avatar",
+      "usage": "唐悦工位 B 头像、邻座私信与推演气泡",
+      "relativePath": "../../../../../../public/e24/assets/avatar-tang.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E06_AVATAR_LU",
+      "role": "avatar",
+      "usage": "陆工带教提示与值班手册点评头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-lu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E06_AVATAR_SU",
+      "role": "avatar",
+      "usage": "苏瑾反例提醒与课尾追问头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-su.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E06_AVATAR_XU",
+      "role": "avatar",
+      "usage": "许岚回信验收提示头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-xu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E06_PORTRAIT_SU",
+      "role": "portrait",
+      "usage": "ACT_E06_06 课尾正式剧情镜头：苏瑾摘下一边耳机反问“没成交与没下单是一回事吗”",
+      "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E06_PORTRAIT_ZHOU",
+      "role": "portrait",
+      "usage": "ACT_E06_01 老周对比两份名单立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E06_PORTRAIT_LU",
+      "role": "portrait",
+      "usage": "ACT_E06_04 陆工引导定位消失节点与差运算立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E06_PORTRAIT_CHEN",
+      "role": "portrait",
+      "usage": "ACT_E06_04/06 陈一航破案与汇报立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E06_PORTRAIT_TANG",
+      "role": "portrait",
+      "usage": "ACT_E06_02/05 唐悦核对全集与外连接立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E06_LOGO_SPARK",
+      "role": "ui_icon",
+      "usage": "星火数科虚拟电脑任务栏与星火邮箱徽标",
+      "relativePath": "../../../../../../public/e24/assets/spark.svg",
+      "status": "reused_verified"
+    }
+  ],
+  "plannedOriginals": [
+    {
+      "assetId": "AST_E06_KEYFRAME_MISSING_LIST",
+      "targetName": "e06_missing_coop_comparison.png",
+      "usage": "开场页 1 专属关键帧：老周来电旁并排展示三家签约通讯录与两家运营表，COOP_C 高亮标红",
+      "fallbackRelativePath": "../../../../../../public/e24/assets/handoff.jpg",
+      "artPipelineRef": "../../../art/generated/README.md",
+      "status": "planned_fallback_active"
+    }
+  ],
+  "audioPolicy": {
+    "ttsProvider": "阿里云百炼云端合成（教师机不部署本地语音模型）",
+    "offlineFallback": "断网或音频未预生成时自动以纯字幕呈现 dialogue.json 固定对白与三级离线提示"
+  }
+}

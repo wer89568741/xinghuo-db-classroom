@@ -1,0 +1,117 @@
+{
+  "episodeId": "E16",
+  "schemaVersion": "1.0.0",
+  "styleReference": "../../../art/ART_STYLE_BIBLE.md",
+  "openingSpecReference": "../../../animation/openings-24.json",
+  "offlineReady": true,
+  "assets": [
+    {
+      "assetId": "AST_E16_SCN_REACH",
+      "category": "keyframe",
+      "usage": "E16 开场第 1 页：唐悦食指悬停鼠标左键即将点击“发送”的急刹特写",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../work/ag06-opening/assets/reach.jpg",
+      "courseRelativePath": "../../../../../work/ag06-opening/assets/reach.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E16_SCN_DESK",
+      "category": "background",
+      "usage": "B 桌第一人称显示器近景底图（展示月报草稿与签约清单并排核对）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../work/ag06-opening/assets/desk.jpg",
+      "courseRelativePath": "../../../../../work/ag06-opening/assets/desk.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E16_SCN_OFFICE_CHIBI",
+      "category": "background",
+      "usage": "Marvis 极简白色 2.5 头身常驻办公室底图（全员五人在岗）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/office.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E16_SCN_HANDOFF",
+      "category": "background",
+      "usage": "研发一组正式剧情对话背景（苏瑾反例攻防与许岚验收）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/handoff.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/handoff.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E16_PORTRAIT_TANG",
+      "category": "portrait",
+      "usage": "唐悦正常比例定妆立绘（月报起草与 WHERE/HAVING 拆解）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-tang.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E16_PORTRAIT_CHEN",
+      "category": "portrait",
+      "usage": "陈一航正常比例定妆立绘（发送前递出三社名单与明细对照）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-chen.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E16_PORTRAIT_SU",
+      "category": "portrait",
+      "usage": "苏瑾正常比例定妆立绘（抛出 = NULL / LIKE / COUNT 三道暗礁反例）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-su.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-su.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E16_PORTRAIT_LU",
+      "category": "portrait",
+      "usage": "陆沉正常比例定妆立绘（梳理 SQL 逻辑执行顺序与单表排查规范）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-lu.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E16_PORTRAIT_XU",
+      "category": "portrait",
+      "usage": "许岚正常比例定妆立绘（钢笔停在“全部”下追问签约家数，衔接 E17）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/portrait-xu.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E16_AVATAR_CHEN",
+      "category": "avatar",
+      "usage": "星火 IM 邻座私聊头像（陈一航）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/avatar-chen.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/avatar-chen.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E16_AVATAR_ZHOU",
+      "category": "avatar",
+      "usage": "星火邮箱来信与群聊头像（老周）",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/e24/assets/avatar-zhou.jpg",
+      "courseRelativePath": "../../../../../public/e24/assets/avatar-zhou.jpg",
+      "verifiedExists": true
+    },
+    {
+      "assetId": "AST_E16_BRAND_SPARK",
+      "category": "icon",
+      "usage": "星火数科品牌图标",
+      "sourceType": "reused_existing",
+      "relativePath": "../../../../../../public/spark.svg",
+      "courseRelativePath": "../../../../../public/spark.svg",
+      "verifiedExists": true
+    }
+  ]
+}

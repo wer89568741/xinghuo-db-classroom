@@ -1,0 +1,191 @@
+{
+  "episodeId": "E22",
+  "events": [
+    {
+      "eventId": "EVT_E22_DOUBLE_DEDUCT_BUG",
+      "title": "一次下单扣两次库存：存储过程与触发器职责划界",
+      "storyline": "career",
+      "firstAppearsIn": "E22",
+      "prerequisiteEvents": [
+        "EVT_E21_BOUNDARY_WIN_OVER_SU"
+      ],
+      "triggerCondition": "进入 E22 开场第 1 幕，苏瑾运行首笔下单测试发现库存被双倍扣减（40/60 跌至 36/54）",
+      "involvedRoles": [
+        "su",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "存储过程与 OrderItem 上的 AFTER INSERT 触发器各自执行了一次库存扣减，导致账面库存虚减；必须划清单一职责——核心业务扣减归存储过程，审计与分社结算流水归触发器。",
+      "knowledgeIds": [
+        "K130",
+        "K131",
+        "K132",
+        "K133",
+        "K134"
+      ],
+      "followUpEpisodes": [
+        "E23"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E22 定位并消除了存储过程与触发器双重扣减库存缺陷，确立了库存扣减唯一归属存储过程的单一职责原则。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "本班跳过 E21 直接进入 E22，无 E21 退款边界函数与赢过苏瑾的班级记忆。",
+        "injectedContext": "开场直接提供包含双扣库存缺陷的下单过程与触发器练习副本及多行订单 O2201 测试单，直接切入排查与重构。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E21 退款等号边界赢过苏瑾的桥段",
+          "不依赖 E21 自定义标量函数代码"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E22_MULTIROW_INSERTED_FIX",
+      "title": "多行明细 O2201 暴露标量触发器漏扣并升级为 inserted 集合聚合",
+      "storyline": "growth",
+      "firstAppearsIn": "E22",
+      "prerequisiteEvents": [
+        "EVT_E22_DOUBLE_DEDUCT_BUG"
+      ],
+      "triggerCondition": "完成单行验证后，投入一条语句同时写入两行明细的多行订单 O2201（P1×2@59元、P2×3@39元）",
+      "involvedRoles": [
+        "su",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "暴露 SQL Server 语句级触发器误用标量赋值（SELECT @pid = ProductID FROM inserted）导致多行插入漏处理商品或结算流水；改用 JOIN + GROUP BY 聚合 inserted 后，P1=38、P2=57、COOP_A=118.00、COOP_B=117.00、订单总额 235.00 完全闭合。",
+      "knowledgeIds": [
+        "K135",
+        "K137",
+        "K138"
+      ],
+      "followUpEpisodes": [
+        "E23"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E22 用多行订单 O2201 验证了 SQL Server inserted 逻辑表集合聚合触发器，库存（38/57）与分社结算流水（118+117=235 元）三方对账一致。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "教师直接从本课第二节讲授触发器多行处理。",
+        "injectedContext": "注入 O2201 多行订单标准初态（P1=40、P2=60）及标量反例脚本，独立开展集合改写与三方对账。",
+        "suppressJokesOrCallbacks": [
+          "不依赖前半节特定排错对话"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E22_DDL_SCHEMA_GUARD",
+      "title": "直播封板窗口部署 DDL 触发器防范误删核心表",
+      "storyline": "career",
+      "firstAppearsIn": "E22",
+      "prerequisiteEvents": [
+        "EVT_E22_MULTIROW_INSERTED_FIX"
+      ],
+      "triggerCondition": "许岚下发直播前结构封板通知，研发一组演练数据库级 DDL 触发器拦截 DROP TABLE 并学习安全清理",
+      "involvedRoles": [
+        "xu",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "建立表结构封板防护意识，区分表级 DML 触发器与库级 DDL 触发器的事件域、EVENTDATA() 记录与 ON DATABASE 卸载语法。",
+      "knowledgeIds": [
+        "K136"
+      ],
+      "followUpEpisodes": [
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班完成了数据库级 DDL 触发器防误删表演练与安全卸载语法核对。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "单独跳至本环节讲授 DDL 触发器。",
+        "injectedContext": "直接提供直播封板防误删表场景说明与 lab/04 脚本。",
+        "suppressJokesOrCallbacks": []
+      }
+    },
+    {
+      "eventId": "EVT_E22_STOCK_100_FORESHADOW",
+      "title": "起始库存 100 箱双窗测试通过与未测并发边界登记",
+      "storyline": "career",
+      "firstAppearsIn": "E22",
+      "prerequisiteEvents": [
+        "EVT_E22_MULTIROW_INSERTED_FIX"
+      ],
+      "triggerCondition": "E22 结尾苏瑾并排放好两个窗口，以“起始库存 100 箱”同时下单通过，要求学生如实登记测试覆盖范围",
+      "involvedRoles": [
+        "su",
+        "chen",
+        "tang",
+        "xu"
+      ],
+      "businessImpact": "起始库存 100 箱条件下双窗口各买 1 箱均成功（余 98 箱），无法证明库存仅剩 1 箱时的并发安全性；如实列出未测并发边界，为 E23 直播夜高并发课次埋下真实工程钩子。",
+      "knowledgeIds": [
+        "K138"
+      ],
+      "followUpEpisodes": [
+        "E23"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E22 完成了起始库存 100 箱的下单封装测试，并如实注明尚未验证极低库存并发竞争边界。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "跳课进入 E23 时不假定做过本测试单。",
+        "injectedContext": "提供标准测试单卡片（右上角标明“起始库存 100 箱”）。",
+        "suppressJokesOrCallbacks": [
+          "若跳过 E22，E23 不提及百箱测试单细节"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E22_EARLY_CONCURRENCY_FOUND",
+      "title": "R22 彩排前瞻分支：学生提前识破 1 箱库存并发超卖隐患",
+      "storyline": "growth",
+      "firstAppearsIn": "E22",
+      "prerequisiteEvents": [
+        "EVT_E22_MULTIROW_INSERTED_FIX"
+      ],
+      "triggerCondition": "学生在审视“起始库存 100 箱”测试单时，主动提出“如果只剩 1 箱两人同时下单，存储过程可能超卖”，并将其写入交接风险清单",
+      "involvedRoles": [
+        "su",
+        "lu",
+        "xu",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "教师确认后写入班级记忆标志 E22_EARLY_CONCURRENCY_FOUND：下节课 E23 自动转入【彩排压测提前拦截路线】，由苏瑾在彩排副本复现双成功通知、许岚暂缓放行抢购，直播正式期绝不虚构线上受害顾客。",
+      "knowledgeIds": [
+        "K138"
+      ],
+      "followUpEpisodes": [
+        "E23"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E22 主动识破 100 箱测试掩盖的 1 箱并发超卖隐患并登记进交接清单，下节课 E23 承接彩排提前拦截路线（E22_EARLY_CONCURRENCY_FOUND）。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若未上过 E22 而在 E23 开场提前提出，E23 自身亦支持直接切入彩排拦截路线。",
+        "injectedContext": "提供 E22→E23 彩排风险移交单，确保提前发现问题的班级获得正向反馈。",
+        "suppressJokesOrCallbacks": [
+          "严禁在后续 E23 为已触发本事件的班级补写线上事故受害者"
+        ]
+      }
+    }
+  ]
+}

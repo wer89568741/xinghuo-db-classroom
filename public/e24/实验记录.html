@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 24 课《备份恢复与安全管理》· 学生个人实验记录</title>
+<style>
+  :root{font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#142f45;background:#f7faf9}
+  body{margin:0;padding:22px;max-width:960px;margin-inline:auto;line-height:1.6}
+  h1{margin:0 0 6px;font-size:22px}
+  h2{margin:18px 0 8px;font-size:16px;color:#0b6656;border-left:4px solid #ef791d;padding-left:8px}
+  .meta{background:#fff;border:1px solid #d0dede;border-radius:8px;padding:10px 14px;font-size:13.5px;margin-bottom:14px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #cfdcdc;font-size:13.5px;margin-bottom:12px}
+  th,td{border:1px solid #d8e3e4;padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#edf5f4}
+  input[type=text],textarea{width:100%;box-sizing:border-box;border:1px solid #c5d4d6;border-radius:4px;padding:4px 7px;font:inherit}
+  .hint{font-size:12.5px;color:#556b7a}
+  table{table-layout:fixed}table:nth-of-type(1) th:first-child{width:4%}table:nth-of-type(1) th:nth-child(2){width:15%}table:nth-of-type(1) th:nth-child(3){width:26%}
+  table:nth-of-type(1) th:nth-child(4){width:13%}table:nth-of-type(1) th:nth-child(5){width:19%}
+  table:nth-of-type(2) th:first-child{width:18%}table:nth-of-type(2) th:nth-child(5){width:18%}table:nth-of-type(2) th:last-child{width:17%}
+  table:nth-of-type(3) th:first-child{width:49%}table:nth-of-type(3) textarea{min-height:4em}
+  @media print{html{background:white}table:nth-of-type(3) textarea{height:4.65em}}
+  .meta label{font-weight:600}.meta input{margin-top:3px;font-weight:400}
+  td input{min-width:0}textarea{resize:vertical;min-height:3.4em}tr, .meta{break-inside:avoid}
+  @page{size:A4 portrait;margin:11mm}
+  @media print{body{padding:0;background:#fff;line-height:1.35}h1{font-size:17px}h2{font-size:14px;margin:12px 0 6px}
+    input[type=text],textarea{border:0;border-bottom:1px solid #999;border-radius:0;font-size:11px;padding:2px}
+    table,.meta,.hint{font-size:11px}th,td{padding:5px}textarea{resize:none}input::placeholder{color:transparent}
+    table,.meta{margin-bottom:6px}.meta{padding:6px}.meta label{min-width:0}
+  }
+</style>
+</head>
+<body>
+<h1>第 24 课《备份恢复与安全管理》· 学生个人实验记录</h1>
+<div class="meta">
+  <b>请标明证据来自哪里。</b> 在个人获准的空白实例操作，仅使用合成练习数据。遇同名库或文件立即停止，保留原件。权限受限时记录只读核对或屏幕观察，未验项写“未验”。
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px">
+    <label>机位 / 编组<input type="text" placeholder="选填，不含真实隐私"></label>
+    <label>本轮原练习库名<input type="text" placeholder="XiangNong_Lab"></label>
+    <label>证据来源<input type="text" placeholder="A 个人实操 / B 只读观察 / C 模拟"></label>
+  </div>
+</div>
+
+<h2>一、备份记录（第 2、3、5、7 幕填写）</h2>
+<table>
+  <thead><tr><th>序号</th><th>备份类型</th><th>备份文件名（.bak / .trn）</th><th>文件字节数</th><th>修改时间</th><th>压缩方式 / 基线观察</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>完整备份 (D)</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>2</td><td>差异备份 (I)</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>3</td><td>事务日志 1 (L)</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>4</td><td>事务日志 2 (L)</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+  </tbody>
+</table>
+<div class="meta">
+  <b>第 5 幕　</b>执行 <code>05</code> 后抄录本人实例第一张结果表的“请记住这个恢复时间”。仅观察时标注来源。<br>
+  <input type="text" style="width:260px;display:inline-block" placeholder="YYYY-MM-DD HH:MM:SS">
+</div>
+
+<h2>二、四库业务对照（03、04 逐步核对，07 填写事故后结果）</h2>
+<table>
+  <thead><tr><th>数据库副本</th><th>订单数</th><th>明细数</th><th>库存合计</th><th>订单号与金额</th><th>1 元商品数</th><th>李四 O24051 / 王五 O24052 是否存在</th></tr></thead>
+  <tbody>
+    <tr><td>原练习库（事故后）</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>完整备份还原库 (_Full)</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>完整+差异还原库 (_Diff)</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>时间点还原库 (_Time)</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+  </tbody>
+</table>
+
+<h2>三、权限观察与换手复盘（第 8–9 幕填写）</h2>
+<table>
+  <thead><tr><th>思考与核对问题</th><th>你的记录与解释</th></tr></thead>
+  <tbody>
+    <tr><td>1. 资源管理器和 SSMS 如何选到同一份文件？写下核对依据，说明删除目标行后文件的状态。</td><td><textarea rows="2"></textarea></td></tr>
+    <tr><td>2. 为什么给客服“整库只读”仍不符合最小权限原则？回收权限后应怎样验证才算有效？</td><td><textarea rows="2"></textarea></td></tr>
+    <tr><td>3. 你在另库还原或时间点恢复中卡住的第一步是什么？（如遇错误码请写明编号和解决办法）</td><td><textarea rows="2"></textarea></td></tr>
+    <tr><td>4. 对照第一天的纸单，今天四张表能证明什么？哪一项物流事实仍必须找仓库核实？</td><td><textarea rows="2"></textarea></td></tr>
+  </tbody>
+</table>
+<p class="hint">填写后按 Ctrl+P 打印或另存 PDF，检查打印预览是否完整。长答案请另附。刷新或关闭页面前先保存。</p>
+</body>
+</html>

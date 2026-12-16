@@ -1,0 +1,113 @@
+{
+  "episodeId": "E20",
+  "schemaVersion": "1.0.0",
+  "pathConvention": "全部使用相对路径与正斜杠，仅指向仓库真实存在的复用视觉资产。",
+  "reusedAssets": [
+    {
+      "assetId": "AST_E20_BG_OFFICE",
+      "category": "background",
+      "usage": "开场 Page 1 与第一/四幕常驻白色微缩办公室背景",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E20_PORTRAIT_LU",
+      "category": "portrait",
+      "usage": "第一幕展示双试算单与第三幕变量/优先级带教（陆沉）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E20_PORTRAIT_XU",
+      "category": "portrait",
+      "usage": "第四幕评审 0.01 元尾差请示与抛出 E21 钩子（许岚）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E20_PORTRAIT_CHEN",
+      "category": "portrait",
+      "usage": "双主角视角立绘（陈一航）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E20_PORTRAIT_TANG",
+      "category": "portrait",
+      "usage": "双主角视角立绘（唐悦）",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E20_AVATAR_LU",
+      "category": "avatar",
+      "usage": "星火邮箱与 IM 消息列表头像（陆沉）",
+      "relativePath": "../../../../../../public/e24/assets/avatar-lu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E20_AVATAR_XU",
+      "category": "avatar",
+      "usage": "星火邮箱与 IM 消息列表头像（许岚）",
+      "relativePath": "../../../../../../public/e24/assets/avatar-xu.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E20_AVATAR_CHEN",
+      "category": "avatar",
+      "usage": "选角工位牌与邻座私信头像（陈一航）",
+      "relativePath": "../../../../../../public/e24/assets/avatar-chen.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E20_AVATAR_TANG",
+      "category": "avatar",
+      "usage": "选角工位牌与邻座私信头像（唐悦）",
+      "relativePath": "../../../../../../public/e24/assets/avatar-tang.jpg",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E20_SEAT_XU",
+      "category": "chibi_seat",
+      "usage": "办公室 Q 版手办席位（许岚）",
+      "relativePath": "../../../../../../public/e24/assets/seat-xu.png",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E20_SEAT_CHEN",
+      "category": "chibi_seat",
+      "usage": "办公室 Q 版手办席位（陈一航）",
+      "relativePath": "../../../../../../public/e24/assets/seat-chen.png",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E20_SEAT_TANG",
+      "category": "chibi_seat",
+      "usage": "办公室 Q 版手办席位（唐悦）",
+      "relativePath": "../../../../../../public/e24/assets/seat-tang.png",
+      "status": "reused_verified"
+    },
+    {
+      "assetId": "AST_E20_LOGO_SPARK",
+      "category": "ui_icon",
+      "usage": "星火数科内网顶部标识",
+      "relativePath": "../../../../../../public/e24/assets/spark.svg",
+      "status": "reused_verified"
+    }
+  ],
+  "plannedArtProposals": [
+    {
+      "proposalId": "PLAN_E20_KEYFRAME_TWO_SLIPS",
+      "title": "灯下叠放的两张结算试算单（9.99 尾差与 60/100=0）",
+      "targetSpec": "现代都市国漫风，16:9 横屏 1920x1080",
+      "fallbackAssetId": "AST_E20_PORTRAIT_LU",
+      "sceneNote": "前景桌面两张打印试算单并排，红笔圈注 9.99 与 0，一旁放着有磕痕的陆工保温杯。当前预览期由 AST_E20_PORTRAIT_LU 与 AST_E20_BG_OFFICE 安全承载。"
+    }
+  ],
+  "audioPolicy": {
+    "ttsProvider": "aliyun_bailian_only",
+    "localTtsAllowed": false,
+    "prebakedAudioFiles": [],
+    "offlineBehavior": "纯字幕展示，不发起外部请求，按 F7 可随时静音"
+  }
+}

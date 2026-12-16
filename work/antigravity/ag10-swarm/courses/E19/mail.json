@@ -1,0 +1,105 @@
+{
+  "episodeId": "E19",
+  "inbox": [
+    {
+      "mailId": "MAIL_E19_01",
+      "from": "zhou",
+      "to": [
+        "chen",
+        "tang"
+      ],
+      "cc": [
+        "lu",
+        "su"
+      ],
+      "subject": "工单 T07｜跨两家合作社的退货单 O1901 怎么分社结算？",
+      "timestamp": "2026-11-06 09:10",
+      "priority": "high",
+      "triggerCondition": "进入 E19 开场即抵达收件箱",
+      "body": "两位同学：\n\n直播前试单里出了笔跨社混合单 O1901（顾客 C2）：\n- 买了 P1 黔阳冰糖橙（COOP_A）2 箱 × 59 元 = 118 元\n- 买了 P2 湘西猕猴桃（COOP_B）1 箱 × 39 元 = 39 元\n\n随后顾客退掉了 P2 猕猴桃 1 箱（39 元）。另有一笔正常对照单 O1902（COOP_A 59 元 + COOP_C 安化黑茶 88 元 = 147 元）。合作社希望看到逐家清晰可核对的结算明细。\n\n请帮我核清：\n1. 按合作社逐行跟踪结算时，游标该怎么按五步安全执行并避免死循环或资源残留；\n2. 用集合查询复算一遍，验证两套方式算出来的每社净额完全一致；\n3. 把还有待业务方拍板的退款与优惠分摊规则整理出来，留给工单 08 做结算试算。\n\n—— 老周",
+      "attachments": [
+        {
+          "id": "ATT_E19_01",
+          "name": "01-跨社退货样例与集合对账.sql",
+          "fileType": "sql",
+          "relativePath": "./lab/01-跨社退货样例与集合对账.sql",
+          "summary": "跨社订单 O1901/O1902 与单品退货 RF1901 合成数据及集合 GROUP BY 对账查询"
+        },
+        {
+          "id": "ATT_E19_02",
+          "name": "E19-学生任务书与对账工作纸.md",
+          "fileType": "markdown",
+          "relativePath": "./student/E19-学生任务书与对账工作纸.md",
+          "summary": "游标五步步进跟踪表、三大反例排错与架构选型练习"
+        }
+      ]
+    },
+    {
+      "mailId": "MAIL_E19_02",
+      "from": "su",
+      "to": [
+        "chen",
+        "tang"
+      ],
+      "cc": [
+        "lu"
+      ],
+      "subject": "代码审查提示｜SQLite 沙盒不跑 T-SQL 游标，汇报请把口径分清",
+      "timestamp": "2026-11-06 09:45",
+      "priority": "normal",
+      "triggerCondition": "进入第二节反例审查前触发",
+      "body": "提醒一下验证口径：\n1. 集合 GROUP BY 对账查询（O1901: 157→118；全池: 304→265）可在离线沙盒真实运行，记为“沙盒实算”；\n2. T-SQL 的 DECLARE CURSOR / @@FETCH_STATUS / CLOSE / DEALLOCATE 及 16915 报错属 SQL Server 专有语法，在未实连机房 SQL Server 前，请严格标为“静态语法核对 / 教学模拟 / 尚待机房验证”；\n3. 请把能用集合替代游标的理由和工单 08 待确认边界一并填入交接模板。\n\n—— 苏瑾",
+      "attachments": [
+        {
+          "id": "ATT_E19_03",
+          "name": "E19-工单08试算样本与交接回信模板.md",
+          "fileType": "markdown",
+          "relativePath": "./student/E19-工单08试算样本与交接回信模板.md",
+          "summary": "提交给老周、苏瑾与工单 08 的跨社试算基准与架构结论模板"
+        }
+      ]
+    }
+  ],
+  "replyTemplate": {
+    "to": [
+      "zhou",
+      "su"
+    ],
+    "cc": [
+      "lu"
+    ],
+    "subjectTemplate": "回复：工单 T07（E19）跨社退货分社对账（157→118）与游标架构结论",
+    "requiredSections": [
+      "O1901 与两单三社分社对账数字（毛额、退货冲回、净额逐社闭合）",
+      "游标五步步进追踪结论与三大反例（死循环 / 16915 / RBAR）防线",
+      "集合优先、游标兜底的架构判别说明与验证口径声明",
+      "沉淀给工单 08 的试算样本与待业务确认边界（优惠分摊、跨月退货等）"
+    ],
+    "samplePrompts": [
+      "写明为何不能把 O1901 整单归属一家合作社，列出 COOP_A 与 COOP_B 各自毛额/退货/净额。",
+      "清晰区分“集合查询已沙盒实算”与“T-SQL 游标五步尚待机房 SQL Server 验证”。"
+    ],
+    "acceptanceChecks": [
+      "准确闭合 O1901（毛额 157、退货 39、COOP_A 净额 118、COOP_B 净额 0、总净额 118）",
+      "准确闭合两单三社池（毛额 304、退货 39、COOP_A 177 / COOP_B 0 / COOP_C 88、总净额 265）",
+      "写清游标五步及 LOCAL FAST_FORWARD / CLOSE / DEALLOCATE 规范，并提出集合优先原则",
+      "列出至少 3 项留待工单 08 确认的结算边界，且未将沙盒/模拟冒充 SQL Server 实测"
+    ]
+  },
+  "openItemsTracking": [
+    {
+      "itemId": "OPEN_E19_01",
+      "description": "10 元跨社优惠券平分三份产生 0.01 元尾差归属与整数除法比例截断问题（衔接 E20）",
+      "owner": "lu / xu / chen / tang",
+      "status": "后续课次处理",
+      "nextStep": "在第 20 课（工单 08A 上）用 T-SQL 数值类型与表达式做精确试算并交业务方确认尾差归属"
+    },
+    {
+      "itemId": "OPEN_E19_02",
+      "description": "机房 SQL Server 实例上实跑 LOCAL FAST_FORWARD 游标与全局游标漏释放 16915 报错复现",
+      "owner": "任课教师与上机学生",
+      "status": "待复测",
+      "nextStep": "在机房 SSMS 个人练习库运行 02 与 03 脚本核验实际输出与资源释放状态"
+    }
+  ]
+}

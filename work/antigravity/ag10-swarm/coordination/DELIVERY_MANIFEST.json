@@ -1,0 +1,186 @@
+{
+  "project": "星火数科·实习生的一学期（数据库篇）AG10 终版 21 项交付物清单",
+  "workspaceRoot": "work/antigravity/ag10-swarm",
+  "updatedAt": "2026-12-15T19:12:00+08:00",
+  "updatedBy": "coord-ops",
+  "totalDeliverables": 21,
+  "statusCounts": {
+    "待产出": 0,
+    "开发中": 0,
+    "待验收": 0,
+    "返工中": 0,
+    "已复验": 21,
+    "待真实环境验证": 0
+  },
+  "realEnvironmentPendingNote": "21/21 项交付物均已完成离线源码复审、自动化校验与浏览器端到端验收；真实 SQL Server、真实机房、真人试讲、14张截图人工审片与百炼付费新配音统一列为【待真实环境验证/未实测】。",
+  "deliverables": [
+    {
+      "id": "D01",
+      "name": "协调九件套与总交接文档",
+      "owner": "coord-ops",
+      "paths": ["coordination/BOARD.md", "coordination/STATUS.json", "coordination/AGENT_REGISTRY.json", "coordination/DEPENDENCIES.json", "coordination/ISSUES.md", "coordination/DECISIONS.md", "coordination/CHANGELOG.md", "coordination/DELIVERY_MANIFEST.json", "coordination/ACCEPTANCE_MATRIX.md", "HANDOFF.md"],
+      "status": "已复验",
+      "notes": "Phase 5 终版九件套与总交接已同步刷新收口。"
+    },
+    {
+      "id": "D02",
+      "name": "公共课程标准、映射、工单与知识库基线",
+      "owner": "coord-ops",
+      "paths": ["standards/", "curriculum/", "business/", "knowledge/"],
+      "status": "已复验",
+      "notes": "已从 ag09-swarm 只读基线非覆盖同步 16 份文件并零越界。"
+    },
+    {
+      "id": "D03",
+      "name": "个人实验库归属保护 SQL 模板与离线安全校验器",
+      "owner": "db-safety",
+      "paths": ["database/SQL_SAFE_GUARD_TEMPLATE.sql", "database/offline-sql-verifier.mjs", "database/DB_SAFETY_AUDIT.md"],
+      "status": "已复验",
+      "notes": "#46/#73 独立复审+实跑 PASS（offline-sql-verifier 64/64 PASS, verify_math 7/7 PASS，AG10-P0-001/P0-002 闭环）。"
+    },
+    {
+      "id": "D04",
+      "name": "全学期 E01–E24 加固版实验 SQL 脚本库（含 E23 4笔/5箱统一与 E24 四表对齐）",
+      "owner": "db-safety",
+      "paths": ["courses/E01..E24/lab/*.sql"],
+      "status": "已复验",
+      "notes": "#46/#73 独立源码扫描 PASS：50 份 SQL 0 永久 DROP，E17/18/23 闭合，E24 四表一致（真实 SQL Server 标未实测）。"
+    },
+    {
+      "id": "D05",
+      "name": "E01–E04 独立课程深度精修包",
+      "owner": "course-e01-04",
+      "paths": ["courses/E01/", "courses/E02/", "courses/E03/", "courses/E04/"],
+      "status": "已复验",
+      "notes": "#55/#73 独立复审+实跑 PASS：verify-e01(147)/e02(385)/e03(319)/e04(141) 全绿。"
+    },
+    {
+      "id": "D06",
+      "name": "E05–E08 独立课程深度精修包",
+      "owner": "course-e05-08",
+      "paths": ["courses/E05/", "courses/E06/", "courses/E07/", "courses/E08/"],
+      "status": "已复验",
+      "notes": "#40/#73 独立复审+实跑 PASS：verify-e05..08 exit 0，E06 断链与 E07 误标闭合。"
+    },
+    {
+      "id": "D07",
+      "name": "E09–E12 独立课程深度精修包（含 E10 真状态机重构）",
+      "owner": "course-e09-12",
+      "paths": ["courses/E09/", "courses/E10/", "courses/E11/", "courses/E12/"],
+      "status": "已复验",
+      "notes": "#37/#72/#73 独立复审+E2E PASS：verify-e09..12 exit 0，AG10-P1-004 闭环。"
+    },
+    {
+      "id": "D08",
+      "name": "E13–E16 独立课程深度精修包（含 E14 跨课串台清除）",
+      "owner": "course-e13-16",
+      "paths": ["courses/E13/", "courses/E14/", "courses/E15/", "courses/E16/"],
+      "status": "已复验",
+      "notes": "#37/#72/#73 独立复审+E2E PASS：verify-e13..16 exit 0，AG10-P1-005 闭环。"
+    },
+    {
+      "id": "D09",
+      "name": "E17–E20 独立课程深度精修包（含 E17 均值口径与 E17/E18 安全前提同步）",
+      "owner": "course-e17-20",
+      "paths": ["courses/E17/", "courses/E18/", "courses/E19/", "courses/E20/"],
+      "status": "已复验",
+      "notes": "#46/#72/#73 独立复审+E2E PASS：verify-e17..20 exit 0，AG10-P1-003 闭环。"
+    },
+    {
+      "id": "D10",
+      "name": "E21–E24 独立课程深度精修包（含 E23 起点统一与 E24 10 项全对齐）",
+      "owner": "course-e21-24",
+      "paths": ["courses/E21/", "courses/E22/", "courses/E23/", "courses/E24/"],
+      "status": "已复验",
+      "notes": "#55/#72/#73 独立复审+E2E PASS：verify-e21..24 exit 0，AG10-P1-007/008 全闭环。"
+    },
+    {
+      "id": "D11",
+      "name": "24 课纯函数互动计算引擎、渲染层与计算证明单测",
+      "owner": "widgets-engine",
+      "paths": ["preview/widgets-compute.mjs", "preview/widgets.js", "tests/test-widgets-compute.mjs", "reports/INTERACTION_AUDIT.md"],
+      "status": "已复验",
+      "notes": "#55/#66/#72/#73 PASS：26/26 单测 + Chrome E2E 回归全绿，AG10-P1-003/004/005 与 QA-E2E-002 闭环。"
+    },
+    {
+      "id": "D12",
+      "name": "24 课电影感两页动态开场组件、剧本数据与试映画廊",
+      "owner": "openings-24",
+      "paths": ["openings/openings-data.json", "openings/index.html", "preview/openings.js", "preview/openings-player.css"],
+      "status": "已复验",
+      "notes": "#66/#72/#73 PASS：QA-E2E-001 闭环，8套镜头语法、E24零陆工、24/24课无pageerror。"
+    },
+    {
+      "id": "D13",
+      "name": "通用插件化平台契约、AG06/07/08 适配指南与内网多班预留文档",
+      "owner": "platform-preview",
+      "paths": ["platform/platform-contracts.mjs", "platform/course-loader.mjs", "platform/PLATFORM_ARCHITECTURE.md", "platform/AG06_AG07_AG08_INTEGRATION_GUIDE.md", "platform/SCHOOL_SERVER_RESERVATION.md", "tests/test-platform-contracts.mjs"],
+      "status": "已复验",
+      "notes": "#46/#73 独立复审+实跑 PASS（test-platform-contracts.mjs 10/10 PASS）。"
+    },
+    {
+      "id": "D14",
+      "name": "AG10 全学期候选运行平台（4310 离线零依赖）与一键启动脚本",
+      "owner": "platform-preview",
+      "paths": ["preview/index.html", "preview/app.js", "preview/styles.css", "preview/serve.mjs", "preview/启动预览.cmd", "preview/README.md"],
+      "status": "已复验",
+      "notes": "#68/#72/#73 PASS：SIM-013/014 与 QA-E2E-003 闭环，三档分辨率零溢出、0控制台报错、启动预览.cmd 纯ASCII+CRLF。"
+    },
+    {
+      "id": "D15",
+      "name": "全学期剧情人物成长精修与阿里云百炼语音/字幕/离线降级规范",
+      "owner": "story-audio",
+      "paths": ["story/SEMESTER_STORY_ARC_V2.md", "story/EPISODE_DRAMA_MATRIX.json", "story/JUMP_IN_RECAPS_24.json", "characters/CHARACTER_GROWTH_BIBLE.md", "characters/OFFICE_INTERACTIONS.json", "audio/VOICE_ACTING_SPEC.md", "audio/VOICE_LINES_24.json", "audio/SFX_MANIFEST.json", "audio/SUBTITLES_24.json", "audio/OFFLINE_FALLBACK_SPEC.md", "audio/AUDIO_GENERATION_STATUS.json"],
+      "status": "已复验",
+      "notes": "#55/#73 独立复审 PASS（11/11文件、23 WAV实盘一致、68句诚实标待生成、0泄露）。"
+    },
+    {
+      "id": "D16",
+      "name": "定稿美术资产库、高价值原画补齐与 24 课可预览动画场景包",
+      "owner": "art-director",
+      "paths": ["art/EXISTING_ASSETS_INVENTORY.md", "art/ART_CONSISTENCY_GUIDE.md", "art/ASSET_REGISTRY.json", "art/generated/", "animation/"],
+      "status": "已复验",
+      "notes": "#57/#73 独立复审 PASS：QA-ART-001 闭环，14/14原画实图验收+24动画+49/49注册表路径全存在。"
+    },
+    {
+      "id": "D17",
+      "name": "90 分钟教学专家复核报告、24 课弹性节奏表与独立教师走课指南",
+      "owner": "pedagogy-90m",
+      "paths": ["pedagogy/TEACHING_EXPERT_REVIEW.md", "pedagogy/PACING_90MIN_24.json", "courses/E01..E24/teacher-guide.md"],
+      "status": "已复验",
+      "notes": "#60/#73 独立复审 PASS：24/24 teacher-guide.md 零套壳零泄露，PACING_90MIN_24.json 与 E24 四表对齐。"
+    },
+    {
+      "id": "D18",
+      "name": "5 课缺失学生数据补齐、24 份安全学生手册与 24 份独立学生包解压审计",
+      "owner": "student-packages",
+      "paths": ["courses/E02/lab/*.csv", "courses/E03/lab/*.json", "courses/E13/lab/*.json", "courses/E01..E24/student-handbook.md", "tools/build-student-packages.mjs", "student-packages/", "reports/STUDENT_PACKAGE_AUDIT.md"],
+      "status": "已复验",
+      "notes": "#55/#73 终包独立复验 PASS（AG10-P1-006 闭环，SHA-256 逐字节一致，24/24 0断链 0泄露）。"
+    },
+    {
+      "id": "D19",
+      "name": "全量自动化校验、Playwright 三档分辨率 24 课浏览器 E2E 与分层报告",
+      "owner": "qa-e2e",
+      "paths": ["tests/validate-all.mjs", "tests/e2e-browser.mjs", "tests/run-all-checks.mjs", "reports/VALIDATION_SUMMARY.md", "reports/E2E_BROWSER_REPORT.md", "reports/e2e-screenshots/"],
+      "status": "已复验",
+      "notes": "#72/#73 AG10-P1-009 闭环：run-all-checks.mjs exit 0，14张截图留存，严格7层分层报告。"
+    },
+    {
+      "id": "D20",
+      "name": "独立质量复审台账、24 课源码级抽检记录与总复审报告",
+      "owner": "qa-auditor",
+      "paths": ["qa/DEFECT_LOG.md", "qa/reviews/E01-E24-review.md", "qa/INDEPENDENT_AUDIT_REPORT.md"],
+      "status": "已复验",
+      "notes": "#73 独立质量复审总官终审签收完成（只审不改，Codex 9/9 + 本轮 18/18 缺陷全闭环）。"
+    },
+    {
+      "id": "D21",
+      "name": "9 类课堂使用者画像模拟学生体验验收报告（AI 模拟、非真人试讲）",
+      "owner": "student-sim",
+      "paths": ["qa/student-sim/STUDENT_SIM_REPORT.md", "qa/student-sim/PERSONA_FINDINGS.json", "qa/student-sim/BASELINE_UX_AUDIT.md", "qa/student-sim/logs/EPISODE_EXPERIENCE_MATRIX.md"],
+      "status": "已复验",
+      "notes": "#68/#73 终验闭环：14/14 体验缺陷闭环，醒目标注 AI 多角色模拟验收、未进行真人试讲。"
+    }
+  ]
+}

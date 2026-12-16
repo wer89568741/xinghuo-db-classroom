@@ -1,0 +1,99 @@
+{
+  "episodeId": "E12",
+  "criteria": [
+    {
+      "id": "ACC_E12_01",
+      "category": "db_result",
+      "description": "在独立副本中完成无 WHERE 误改对照（3 行受影响，价格 2,3,4 → 1,1,1）并通过 ROLLBACK 或复位恢复到初始价格 (2,3,4)。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核对事务内影响行数=3、回滚后 SELECT 回查价格恢复为 (2,3,4)"
+    },
+    {
+      "id": "ACC_E12_02",
+      "category": "db_result",
+      "description": "严格执行“先查后改”：先 SELECT 锁定唯一目标行 P1（原价 2），再带相同 WHERE 执行定向 UPDATE（影响 1 行），回查全表为 P1=1、P2=3、P3=4。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核对先查返回 1 行、UPDATE 影响 1 行、全表三款价格向量为 (1,3,4)"
+    },
+    {
+      "id": "ACC_E12_03",
+      "category": "db_result",
+      "description": "完成显式列名 INSERT 新品 P4（3→4 行，影响 1 行）及先查后删定向 DELETE P4（4→3 行，影响 1 行），且验证非法主键重复与负价格被拦截。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核对 INSERT/DELETE 各自影响 1 行、异常写入报错且原表未损坏"
+    },
+    {
+      "id": "ACC_E12_04",
+      "category": "business_evidence",
+      "description": "向许岚提交事故说明与修复回信，清晰区分测试环境与生产环境，附原始故障截图/日志、修复前后回查结果及其余两款未变证明。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "对照星火邮箱回信模板四项必备栏目逐条核验"
+    },
+    {
+      "id": "ACC_E12_05",
+      "category": "handover_artifact",
+      "description": "在值班手册中补写《数据增删改四步防呆检查单》，并注明 SQLite 沙盒与机房 SQL Server/SSMS 事务默认提交行为差异。",
+      "verificationLabel": "尚待机房验证",
+      "mustPass": true,
+      "checkMethod": "核查学生实操记录单与手册补充条目的可复现性"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E12_01",
+      "name": "E12 学生实验任务书",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E12-学生任务书.md"
+    },
+    {
+      "id": "DEL_E12_02",
+      "name": "E12 增删改预测与实操记录单",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E12-增删改预测与实操记录单.md"
+    },
+    {
+      "id": "DEL_E12_03",
+      "name": "向许岚提交的事故说明与修复回信模板",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student/E12-许岚事故说明与修复回信模板.md"
+    },
+    {
+      "id": "DEL_E12_04",
+      "name": "教师专用走课单与应急指令",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student/E12-学生任务书.md",
+      "./student/E12-增删改预测与实操记录单.md",
+      "./student/E12-许岚事故说明与修复回信模板.md"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-runbook.md",
+      "./lab/03-增删改定向实操与回查验证.sql"
+    ],
+    "forbiddenInStudent": [
+      "教师走课单",
+      "完整参考解",
+      "标准答案",
+      "评分细则答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

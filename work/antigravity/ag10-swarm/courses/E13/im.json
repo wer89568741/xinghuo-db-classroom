@@ -1,0 +1,125 @@
+{
+  "episodeId": "E13",
+  "channels": [
+    {
+      "channelId": "CH_E13_TEAM",
+      "type": "project_group",
+      "name": "湘农鲜达·研发一组",
+      "members": [
+        "xu",
+        "lu",
+        "zhou",
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "CH_E13_PAIR",
+      "type": "dm",
+      "name": "A/B 工位搭档私聊",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E13_01",
+      "channelId": "CH_E13_TEAM",
+      "sender": "zhou",
+      "order": 1,
+      "triggerCondition": "ACT_E13_01 开场 1 分钟后（安静排队）",
+      "text": "提醒一下大家，助农直播的联调窗口越来越近了。表结构今天评审完能不能先锁一版？前端和仓库都在等字段清单呢。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E13_01"
+      }
+    },
+    {
+      "msgId": "IM_E13_02",
+      "channelId": "CH_E13_PAIR",
+      "sender": "tang",
+      "order": 2,
+      "triggerCondition": "ACT_E13_02 学生选择“加长主键或加 RowID 可消除异常”时触发（至多 1 条）",
+      "text": "你先别急着点通过，看看左侧 10 行样例里 COOP_A 占了几行——就算每行前面加上 RowID=1..10，改一次桥头社电话还是得改 8 行啊。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦发来消息：先别急着保微调稿，你看 10 行样例里 COOP_A 占了 8 行，加上 RowID=1..10 改电话照样动 8 行。",
+        "tang": "你敲给陈一航：就算给宽表加上自增 RowID=1..10，COOP_A 还是在 8 行里重复出现，改一次电话照样得改 8 遍。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E13_02"
+      }
+    },
+    {
+      "msgId": "IM_E13_03",
+      "channelId": "CH_E13_PAIR",
+      "sender": "chen",
+      "order": 3,
+      "triggerCondition": "ACT_E13_03 拆出 2NF OrderItem 阶段触发",
+      "text": "等等，OrderItem 里的 UnitPrice 是 55 元，Product 表里的现价是 59 元，这两个数字不一样，说明成交单价不是冗余，绝对不能跟着商品表走。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "你在备忘里补了一句：O1301 的 UnitPrice 是 55 元活动价，和商品现价 59 元差 4 元，不是冗余字段，必须留在 OrderItem。",
+        "tang": "陈一航发来确认：刚算了 O1301，55×2+39=149，用现价算成 157 差了 8 块！行，UnitPrice 我不提议删了。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E13_03"
+      }
+    },
+    {
+      "msgId": "IM_E13_04",
+      "channelId": "CH_E13_TEAM",
+      "sender": "lu",
+      "order": 4,
+      "triggerCondition": "ACT_E13_04 刚完成 2NF 尚未拆 3NF 时触发",
+      "text": "2NF 检查清单别漏两处：一是 OrderWithCustomer 里 C1 下了四单，二是 ProductWithCoop 里删掉 P4 山南社就蒸发了。顺着传递依赖再拆一层。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E13_04"
+      }
+    },
+    {
+      "msgId": "IM_E13_05",
+      "channelId": "CH_E13_PAIR",
+      "sender": "chen",
+      "order": 5,
+      "triggerCondition": "ACT_E13_05 完成评审回信后收束发送",
+      "text": "【附件：O1301_测试单基准.json】我把自己的测试单发你了。刚才吵那几句算我急躁了——你负责拆，我来想办法证明一箱都没丢。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "你把 O1301 测试单发给唐悦：刚才急躁了点，按 3NF 拆其实能保住核心历史字段。你负责拆，我来想办法证明一箱都没丢。",
+        "tang": "陈一航发来【O1301_测试单基准.json】：刚才急躁了点，算清改动范围我服气了。你负责拆，我来想办法证明一箱都没丢。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E13_05"
+      }
+    }
+  ]
+}

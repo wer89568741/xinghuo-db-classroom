@@ -1,0 +1,226 @@
+{
+  "episodeId": "E11",
+  "totalMinutes": 90,
+  "bufferMinutes": 8,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第 1 节（45 分钟）· 一个电话改八遍：三类设计异常复现与函数依赖解剖",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E11_01",
+          "title": "两页开场与故障引爆：桥头合作社为何留下三个电话",
+          "startMin": 0,
+          "endMin": 5,
+          "durationMinutes": 5,
+          "teachingStep": "opening",
+          "owner": "教师 + 剧情画面（老周/唐悦/陈一航）",
+          "classroomAction": "播放 E11 两页开场：桥头合作社来电换号，老周说“改个电话两分钟够了”，唐悦打开旧宽表 RawOrderSheet 却圈出 8 处桥头社记录与 3 个互相冲突的号码。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "同一个桥头合作社为什么在 10 行表里冒出三个不同号码？真是仓库同事粗心填错了吗？"
+          ]
+        },
+        {
+          "id": "SEG_E11_02",
+          "title": "对照宽表与试运行三表：识别结构性数据冗余",
+          "startMin": 5,
+          "endMin": 11,
+          "durationMinutes": 6,
+          "teachingStep": "business_problem",
+          "owner": "教师 + 全班",
+          "classroomAction": "并排展示 RawOrderSheet（10 行 13 列）与 E10 试运行三表（Product/Customer/Orders），引导学生清点重复存储的合作社名、电话、商品名、分类名与顾客名（K040）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "对照 E10 的 Customer 表：为什么改顾客陈明远的姓名只需要改 1 行，而在旧宽表里改桥头社电话要改 8 行？"
+          ]
+        },
+        {
+          "id": "SEG_E11_03",
+          "title": "F8 停顿预测：删掉最后一条商品记录会丢失什么",
+          "startMin": 11,
+          "endMin": 16,
+          "durationMinutes": 5,
+          "teachingStep": "prediction",
+          "owner": "全班举手表决（教师暂停 F8）",
+          "classroomAction": "教师按 F8 暂停剧情，抛出预测题：“如果撤销宽表里山南合作社唯一的记录 O1110，会不会连山南合作社的电话一起丢了？”若学生直接指出插入/删除/更新三类连带隐患，走不强迫犯错分支请其上台领衔验证。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果不止看改电话——要是新签了一家还没接单的 COOP_D，或者删掉了 O1110，这张宽表还会出什么怪事？"
+          ]
+        },
+        {
+          "id": "SEG_E11_04",
+          "title": "三类设计异常实战推演：更新、插入与删除异常",
+          "startMin": 16,
+          "endMin": 29,
+          "durationMinutes": 13,
+          "teachingStep": "operation",
+          "owner": "学生纸面圈注 + 规范化工作台交互复现",
+          "classroomAction": "逐一触发并记录三大异常：① 更新异常（COOP_A 8 行改漏留 3 号 `0745-0000001/002/003`）；② 插入异常（录入无订单新社 `COOP_D` 因主码 `(OrderID,ProductID)` 不能为空被拒）；③ 删除异常（删 `O1110` 后剩余 9 行，`COOP_C` 电话 `0745-0000301` 彻底消失）（K040–K043）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果按老周说的“大家以后改完 8 行再仔细核对一遍”，能顺便解决新社 COOP_D 录不进去的问题吗？"
+          ]
+        },
+        {
+          "id": "SEG_E11_05",
+          "title": "函数依赖定义与两大语义反例证伪",
+          "startMin": 29,
+          "endMin": 39,
+          "durationMinutes": 10,
+          "teachingStep": "observation",
+          "owner": "教师精讲 + 学生小组判断",
+          "classroomAction": "引入函数依赖 `X → Y` 的严格定义（模式级语义约束而非快照巧合），区分平凡与非平凡依赖；现场抛出两大高频反例：① `CustomerName → CustomerID`（以 E03 两位陈老师证伪）；② `ProductID → UnitPrice`（以宽表 P1 单价 59 元 vs 55 元实测冲突证伪）（K044）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "宽表 10 行里陈明远每次都是 C1，为什么仍然不能说 CustomerName 函数决定 CustomerID？"
+          ]
+        },
+        {
+          "id": "SEG_E11_06",
+          "title": "解剖完全、部分与传递函数依赖（定位电话改八遍元凶）",
+          "startMin": 39,
+          "endMin": 45,
+          "durationMinutes": 6,
+          "teachingStep": "counterexample",
+          "owner": "师生共绘函数依赖图",
+          "classroomAction": "以 `(OrderID, ProductID)` 为主码，现场归类三类依赖：完全依赖（`Quantity, UnitPrice`）、部分依赖（`OrderID → OrderTime, CustomerID` 与 `ProductID → ProductName, CategoryID, CoopID`）、传递依赖（`ProductID → CoopID → CoopName, CoopPhone` 等），指出部分与传递依赖正是三大异常的数学元凶（K045–K047）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "把合作社电话挂在主码 `(OrderID, ProductID)` 下面，中间到底经过了几跳传递？"
+          ]
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第 2 节（45 分钟）· Armstrong 公理、属性闭包、最小覆盖与候选码求解",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E11_07",
+          "title": "Armstrong 公理系统与属性闭包迭代手算",
+          "startMin": 45,
+          "endMin": 54,
+          "durationMinutes": 9,
+          "teachingStep": "root_cause",
+          "owner": "教师示范 + 学生手算练习",
+          "classroomAction": "讲解自反律/增广律/传递律及合并/分解/伪传递 3 条导出规则；带全班按固定点算法手算 `{ProductID}^+`（7 个属性）、`{OrderID}^+`（4 个属性）和 `{OrderID, ProductID}^+`（13 个全属性），并用 `fd-analyzer.mjs` 核对（K048–K049）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "算完 `{ProductID}^+` 拿到了 7 个属性，还差哪 6 个属性没覆盖？这说明 `ProductID` 能不能单独做码？"
+          ]
+        },
+        {
+          "id": "SEG_E11_08",
+          "title": "三步法求解最小函数依赖集（正则覆盖 Fm）",
+          "startMin": 54,
+          "endMin": 65,
+          "durationMinutes": 11,
+          "teachingStep": "operation",
+          "owner": "学生分步化简 + 教师板演校验",
+          "classroomAction": "展示含冗余的初始依赖集 `F_raw`，带学生依次执行：① 右部单属性化；② 消去 `{OrderID,ProductID} → ProductName` 左部多余的 `OrderID`；③ 用去除后闭包逐条检出并删除 `OrderID→CustomerName`、`ProductID→CategoryName`、`ProductID→CoopPhone` 三条传递冗余，收敛为 11 条最小集 `F_m`（K050）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "去掉 `ProductID → CoopPhone` 之后，我们还能从剩下的依赖里推出合作社电话吗？凭哪两条推？"
+          ],
+          "fallbackNote": "进度落后时可由教师示范 1 条左部化简与 1 条传递去重，其余 2 条交由学生课后自查，节省 4 分钟。"
+        },
+        {
+          "id": "SEG_E11_09",
+          "title": "L/R/LR/N 分类法求解候选码与双候选码反例拓展",
+          "startMin": 65,
+          "endMin": 74,
+          "durationMinutes": 9,
+          "teachingStep": "operation",
+          "owner": "学生独立求解 + 教师对照拓展",
+          "classroomAction": "对宽表 13 属性做 L/R/LR/N 分类（`L={OrderID,ProductID}`、`LR={CustomerID,CategoryID,CoopID}`、`R=8项`、`N=∅`），验证 `L^+ = U` 确立唯一候选码；再切入 4 属性商品条码对照题（`L=∅, LR={ProductID,Barcode}`）演示如何求双候选码，破除“L 类就是唯一码”误区（K051）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果一张表里 `L` 类集合为空（就像同时有商品编号和唯一条码的商品表），候选码要从哪一类属性里找？"
+          ]
+        },
+        {
+          "id": "SEG_E11_10",
+          "title": "业务交付、课程思政复盘与衔接 E12/E13 伏笔",
+          "startMin": 74,
+          "endMin": 82,
+          "durationMinutes": 8,
+          "teachingStep": "business_explanation",
+          "owner": "学生填写诊断回执 + 剧情收束",
+          "classroomAction": "学生填写《宽表异常诊断与依赖汇报单》，圈出“本应只维护一次的合作社信息（CoopID → CoopName, CoopPhone）”并回复老周；复盘“预防错误是设计者的责任而非一线人员的负担”；播放课尾剧情：拆表方案尚未定稿，老周又急匆匆来催调一款商品的试卖价（自然引出 E12 实验三与 E13 范式拆表）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "现在回头看老周那句“改个电话两分钟够了吧”，你会怎么拿今天的依赖图回复他？"
+          ]
+        },
+        {
+          "id": "SEG_E11_11",
+          "title": "机动缓冲、同桌互核与课堂收尾",
+          "startMin": 82,
+          "endMin": 90,
+          "durationMinutes": 8,
+          "teachingStep": "buffer",
+          "owner": "教师巡堂 + 同桌互查",
+          "classroomAction": "同桌交换诊断单核对三大异常证据、闭包基数（7/4/13）、11 条最小集与 L/R/LR 分类；教师集中答疑（部分依赖 vs 传递依赖易混点）；确认写入本班记忆事件。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "核对同桌的依赖图：有没有不小心把历史成交价 UnitPrice 画成了只依赖 ProductID？"
+          ]
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "当第 1 节结束时三类依赖尚未归类完成，或第 2 节最小覆盖手算超时、预计总进度落后 10 分钟以上时启动精简方案。",
+    "cuttableSegments": [
+      "SEG_E11_08 中 3 条传递冗余依赖只现场验算 `ProductID → CoopPhone` 1 条，另 2 条由投影直接核对（节省 4 分钟）",
+      "SEG_E11_09 中双候选码对照表改为教师 2 分钟口头点拨而非全班分组手算（节省 3 分钟）",
+      "SEG_E11_11 缓冲环节压缩至 2 分钟（节省 6 分钟）"
+    ],
+    "minimumCorePath": "必须完整保留：8 处冗余与 3 冲突电话现场 → 更新/插入/删除三类异常实演 → `CustomerName ↛ CustomerID` 与 `ProductID ↛ UnitPrice` 语义反例 → 完全/部分/传递依赖归类 → `{OrderID,ProductID}^+` 与 L/R/LR/N 候选码求解 → 唯一维护点诊断回执。",
+    "timeSavedMinutes": 13
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "联网大模型临场角色点评",
+      "阿里云百炼云端临场语音合成"
+    ],
+    "localSubstitutes": [
+      "打印版 10 行原始宽表纸面圈注单（student/任务书与原始宽表样本.md）",
+      "本地离线课程预览器（preview/serve.mjs）内置宽表异常诊断工作台",
+      "本课预写静态对白字幕与三级离线提示卡（dialogue.json）",
+      "本地离线 Node.js 函数依赖验算脚本（lab/fd-analyzer.mjs）"
+    ],
+    "continuitySteps": "断网时自动切为纯字幕与预写提示，教师用离线预览器或黑板手绘宽表与依赖箭头完成全部 90 分钟推演，不依赖外网或真实 SQL Server。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E11_03",
+      "allowedActions": ["pause_F8", "quiet_F7", "ask_class"],
+      "promptForClass": "请全班先预测：删掉宽表里山南合作社唯一的记录 O1110，除了订单没了，还有哪一项重要信息会跟着永久消失？"
+    },
+    {
+      "segmentId": "SEG_E11_05",
+      "allowedActions": ["pause_F8", "ask_class", "trigger_ai"],
+      "promptForClass": "看宽表第 1 行和第 7 行：同一个商品 P1 为什么单价从 59 变成了 55？那 ProductID 能决定 UnitPrice 吗？"
+    },
+    {
+      "segmentId": "SEG_E11_07",
+      "allowedActions": ["pause_F8", "step_back", "trigger_ai"],
+      "promptForClass": "从 {ProductID} 出发，按函数依赖一步步往外滚雪球，最终闭包里一共有几个属性？少了哪几个？"
+    },
+    {
+      "segmentId": "SEG_E11_08",
+      "allowedActions": ["pause_F8", "reset_lab", "ask_class"],
+      "promptForClass": "最小化第二步检查 {OrderID, ProductID} → ProductName：删掉左部的 OrderID 后，靠 ProductID 自己还能推出 ProductName 吗？"
+    },
+    {
+      "segmentId": "SEG_E11_10",
+      "allowedActions": ["pause_F8", "quiet_F7", "ask_class", "trigger_ai"],
+      "promptForClass": "老周说“让大家填表细心点就行”，结合今天的三类异常证据，你认同把锅交给一线员工吗？"
+    }
+  ]
+}

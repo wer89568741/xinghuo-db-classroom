@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+:root{font:16px/1.45 "Microsoft YaHei","PingFang SC",sans-serif;color:#fff;background:#061523}
+body,main{margin:0;width:100%;height:100%;overflow:hidden}
+main{position:fixed;inset:0;display:grid;place-items:center;user-select:none;touch-action:manipulation}
+#film{display:block;max-width:100%;max-height:100%}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.5em;letter-spacing:.08em;font-size:2em;font-weight:700;background:#071d32}
+#loading img{height:1.3em}
+#controls{position:absolute;display:flex;align-items:center;gap:.32em;max-width:98%;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:.36em .6em;border-radius:1em;background:rgba(6,25,44,.96);box-shadow:0 4px 30px #00132c30;opacity:0;pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:.36em;padding:.55em .65em;border-radius:.68em}
+button:focus-visible{outline:3px solid #fbb557}
+button:hover:enabled,button[aria-pressed=true]{background:#305275}
+button:disabled{opacity:.45;cursor:default}
+kbd{font:600 .85em Arial,sans-serif;color:#fcd391}
+svg{height:1.18em;width:1.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+output{white-space:nowrap;color:#bad0e5;font:500 1em Arial}
+#toggle,#state{position:absolute;background:#0b253dd4;bottom:14px;right:16px}
+#state{bottom:auto;top:14px}
+#toggle{opacity:.5}
+.show #controls,#controls:focus-within{opacity:1;pointer-events:auto}
+.show #toggle,main.rolling #toggle,main:fullscreen:not(.show) #toggle{opacity:0}
+main:fullscreen:not(.show){cursor:none}
+[hidden],.capture :is(nav,button){display:none!important}
+@media(max-width:920px){#controls{font-size:1.75vw;gap:0}kbd{display:none}}
+@media(max-width:650px){#controls{font-size:2.5vw}#toggle{font-size:14px}#controls button{padding:.6em .36em}}

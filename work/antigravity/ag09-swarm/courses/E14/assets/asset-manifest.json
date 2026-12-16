@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E14",
+  "updatedAt": "2026-12-15",
+  "styleSpecRef": "../../../art/ART_STYLE_BIBLE.md",
+  "reusedAssets": [
+    {
+      "assetId": "E14_BG_OFFICE",
+      "kind": "scene_background",
+      "mode": "mode_A_office_chibi",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "usage": "第四幕常驻白色微缩办公室背景（双人联合署名与老周转来月报附件）",
+      "status": "verified_existing"
+    },
+    {
+      "assetId": "E14_BG_HANDOFF",
+      "kind": "scene_background",
+      "mode": "mode_B_story_opening",
+      "relativePath": "../../../../../../public/e24/assets/handoff.jpg",
+      "usage": "两页开场与正式剧情对话背景底图（在专属七表蓝图原画落盘前作降级底图）",
+      "status": "verified_existing"
+    },
+    {
+      "assetId": "E14_PORTRAIT_TANG",
+      "kind": "character_portrait",
+      "roleId": "tang",
+      "mode": "mode_D_dialogue_portrait",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "usage": "唐悦质疑现价拼接、主导 3NF 拆表与首次联合署名立绘",
+      "status": "verified_existing"
+    },
+    {
+      "assetId": "E14_PORTRAIT_CHEN",
+      "kind": "character_portrait",
+      "roleId": "chen",
+      "mode": "mode_D_dialogue_portrait",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "usage": "陈一航携带 O1401 测试单验证回连、惊讶于虚假元组与联合署名立绘",
+      "status": "verified_existing"
+    },
+    {
+      "assetId": "E14_PORTRAIT_LU",
+      "kind": "character_portrait",
+      "roleId": "lu",
+      "mode": "mode_D_dialogue_portrait",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "usage": "陆沉讲解交集定理、Chase 判定与签收七表定稿立绘",
+      "status": "verified_existing"
+    },
+    {
+      "assetId": "E14_PORTRAIT_ZHOU",
+      "kind": "character_portrait",
+      "roleId": "zhou",
+      "mode": "mode_D_dialogue_portrait",
+      "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg",
+      "usage": "尾声周明转来运营与县里月报邮件（衔接 E15）立绘",
+      "status": "verified_existing"
+    },
+    {
+      "assetId": "E14_AVATAR_TANG",
+      "kind": "avatar",
+      "roleId": "tang",
+      "relativePath": "../../../../../../public/e24/assets/avatar-tang.jpg",
+      "usage": "星火 IM 与邮箱头像"
+    },
+    {
+      "assetId": "E14_AVATAR_CHEN",
+      "kind": "avatar",
+      "roleId": "chen",
+      "relativePath": "../../../../../../public/e24/assets/avatar-chen.jpg",
+      "usage": "星火 IM 与邮箱头像"
+    },
+    {
+      "assetId": "E14_AVATAR_LU",
+      "kind": "avatar",
+      "roleId": "lu",
+      "relativePath": "../../../../../../public/e24/assets/avatar-lu.jpg",
+      "usage": "星火 IM 与邮箱头像"
+    },
+    {
+      "assetId": "E14_AVATAR_ZHOU",
+      "kind": "avatar",
+      "roleId": "zhou",
+      "relativePath": "../../../../../../public/e24/assets/avatar-zhou.jpg",
+      "usage": "星火 IM 群聊与邮件头像"
+    },
+    {
+      "assetId": "E14_BRAND_SPARK",
+      "kind": "ui_icon",
+      "roleId": "system",
+      "relativePath": "../../../../../../public/e24/assets/spark.svg",
+      "usage": "星火邮件与七表蓝图文档徽标"
+    }
+  ],
+  "plannedNewAssets": [
+    {
+      "assetId": "SHOT_E14_01_SEVEN_TABLE_BLUEPRINT",
+      "priority": "P1",
+      "outputPath": "../../../art/generated/e14_seven_table_blueprint.png",
+      "fallbackRelativePath": "../../../../../../public/e24/assets/handoff.jpg",
+      "status": "planned_in_art_bible",
+      "description": "双人桌面并排摊开的七表结构蓝图与旧纸单复核特写，象征规范化无损分解定稿与首次联合署名（图内零乱码文字）。"
+    }
+  ],
+  "audioAssets": {
+    "policy": "本课默认采用字幕驱动离线模式，按需通过阿里云百炼云端 TTS 朗读 dialogue.json 中的 spokenText；严禁使用本地 TTS 推理。",
+    "prebakedFiles": []
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "episodeId": "E15",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E15_01",
+      "actId": "ACT_E15_01",
+      "speaker": "zhou",
+      "emotion": "urgent",
+      "text": "救命啊两位，刚定完七表，两封催数邮件同时砸过来！运营问我合作社平均卖了多少，县助农办也要看合作社销售月报。都是看平均销售额，帮我算一个数出来，我一封邮件同时抄送两边行不行？",
+      "spokenText": "救命啊两位，刚定完七表，两封催数邮件同时砸过来！运营问我合作社平均卖了多少，县助农办也要看合作社销售月报。都是看平均销售额，帮我算一个数出来，我一封邮件同时抄送两边行不行？",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E15_02",
+      "actId": "ACT_E15_01",
+      "speaker": "xu",
+      "emotion": "smile_probe",
+      "text": "先别急着点发送呀，老周。你再看一眼县里邮件第三行——人家写的是“全部签约合作社销售情况”。咱们一共签了三家社，用一个数同时回两边，要是有一家当月没成交，你打算把它算进分母还是直接当它不存在？",
+      "spokenText": "先别急着点发送呀，老周。你再看一眼县里邮件第三行，人家写的是全部签约合作社销售情况。咱们一共签了三家社，用一个数同时回两边，要是有一家当月没成交，你打算把它算进分母还是直接当它不存在？",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E15_03",
+      "actId": "ACT_E15_02",
+      "speaker": "chen",
+      "emotion": "thinking",
+      "text": "我先把 10 月订单跑一遍——等等，奇怪了！订单 O1502 明明备注是空的，我写 WHERE Remark = NULL 怎么返回了 0 行？而且查完已支付订单分组，结果里只有桥头社 100 和青溪社 200，山南社连影子都没见着。",
+      "spokenText": "我先把十月订单跑一遍，等等，奇怪了！订单一五零二明明备注是空的，我写备注等于空值怎么返回了零行？而且查完已支付订单分组，结果里只有桥头社一百和青溪社两百，山南社连影子都没见着。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "我在查询窗跑完发现两件怪事：写 WHERE Remark = NULL 返回 0 行，而且已支付订单分组里只有桥头社 100 和青溪社 200，根本没有山南社。",
+        "tang": "陈一航敲完单表查询皱起眉：怪了，WHERE Remark = NULL 怎么一条都没查出来？而且已支付订单分组里只有两家社，山南社不见了。"
+      }
+    },
+    {
+      "id": "DLG_E15_04",
+      "actId": "ACT_E15_02",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "两件事都撞在 SQL 的基本功上。第一，NULL 不是具体的值，拿等号比出来永远是 UNKNOWN，判空必须用 IS NULL；第二，单查订单表时，没产生已支付订单的合作社在数据源里压根没有行，GROUP BY 不可能凭空变出一行 0 给你。",
+      "spokenText": "两件事都撞在结构化查询语言的基本功上。第一，空值不是具体的值，拿等号比出来永远是未知，判空必须用是不是空值；第二，单查订单表时，没产生已支付订单的合作社在数据源里压根没有行，分组不可能凭空变出一行零给你。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E15_05",
+      "actId": "ACT_E15_03",
+      "speaker": "tang",
+      "emotion": "sharp",
+      "text": "那换多表连接！用 Cooperative 左连接订单表，就能把三家合作社全保住吧？……等等，我加了 WHERE o.Status = '已支付'，怎么跑出来还是只有 2 行，山南社又被吃掉了？",
+      "spokenText": "那换多表连接！用合作社表左连接订单表，就能把三家合作社全保住吧？等等，我加了筛选状态等于已支付，怎么跑出来还是只有两行，山南社又被吃掉了？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "唐悦切到 LEFT JOIN 试跑了一下突然一愣：我把 Status='已支付' 写在 WHERE 里，跑出来怎么又只剩 2 行，山南社又被吃掉了？",
+        "tang": "我切到 LEFT JOIN 想保住全部三家合作社，可加上 WHERE o.Status = '已支付' 后结果又只剩 2 行——山南社到底在哪一步被筛掉了？"
+      }
+    },
+    {
+      "id": "DLG_E15_06",
+      "actId": "ACT_E15_03",
+      "speaker": "lu",
+      "emotion": "deadpan",
+      "text": "这就是经典的左连接退化。LEFT JOIN 先把三家都留了下来，右表没匹配到的地方填成 NULL；轮到 WHERE 执行时，它拿 NULL 去比 '已支付'，结果不是 TRUE，顺手就把山南社整行扔出去了。要么把条件写进 ON，要么先把已支付订单聚合完再左连接。",
+      "spokenText": "这就是经典的左连接退化。左连接先把三家都留了下来，右表没匹配到的地方填成空值；轮到筛选子句执行时，它拿空值去比已支付，结果不为真，顺手就把山南社整行扔出去了。要么把条件写进连接条件里，要么先把已支付订单聚合完再左连接。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E15_07",
+      "actId": "ACT_E15_04",
+      "speaker": "chen",
+      "emotion": "relieved",
+      "text": "加上 COALESCE 补零之后，三家终于全出来了：桥头社 100、青溪社 200、山南社 0！我用 NOT EXISTS 子查询也单独揪出了山南社，还顺手用 UNION 拼了一张带“有成交 / 待回访”标签的完整三社清单。",
+      "spokenText": "加上空值补零之后，三家终于全出来了：桥头社一百、青溪社两百、山南社零元！我用不存在子查询也单独揪出了山南社，还顺手用并运算拼了一张带有成交和待回访标签的完整三社清单。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E15_08",
+      "actId": "ACT_E15_05",
+      "speaker": "xu",
+      "emotion": "approve",
+      "text": "两个平均数都能算出来——运营口径 150 元（分母是 2 家成交社），县里口径 100 元（分母是 3 家签约社）。记住，单给一个平均数不能告诉县里究竟还有几家没卖出去，回信里必须把分母、遗漏对象和待核名单一起写明。",
+      "spokenText": "两个平均数都能算出来，运营口径一百五十元，分母是两家成交社；县里口径一百元，分母是三家签约社。记住，单给一个平均数不能告诉县里究竟还有几家没卖出去，回信里必须把分母、遗漏对象和待核名单一起写明。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E15_09",
+      "actId": "ACT_E15_05",
+      "speaker": "tang",
+      "emotion": "confident",
+      "text": "收到岚姐！我先按运营要的字段把已成交月报的版式排好了，社均 150 元逐笔都对得上；下节课机房实验我们再把单表分组和三社多表核验彻底跑一遍，保证两封邮件都不出错。",
+      "spokenText": "收到岚姐！我先按运营要的字段把已成交月报的版式排好了，社均一百五十元逐笔都对得上；下节课机房实验我们再把单表分组和三社多表核验彻底跑一遍，保证两封邮件都不出错。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E15_WHERE_VS_HAVING",
+      "label": "请陆工追问：WHERE 和 HAVING 放错位置怎么让青溪社少算 80 元",
+      "targetRole": "lu",
+      "promptTemplate": "结合订单 O1502 的两行明细（P2=120元、P3=80元），引导学生按 SQL 执行顺序（FROM→WHERE→GROUP BY→HAVING→SELECT）解释为什么 WHERE LineAmount >= 100 会让 COOP_B 少算 80 元。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "WHERE 在分组前过滤单行，剔除 80 元行后 COOP_B 只剩 120；HAVING 在分组汇总出 200 后才判断 >= 150。",
+      "offlineFallbackText": "先看执行顺序：WHERE 在分组之前逐行过滤，会把 O1502 里 80 元那行猕猴桃提前扔掉，导致青溪社合计缩水成 120 元；而 HAVING 是在 GROUP BY 算完 200 元总和之后才做组级筛选，所以完整保住了 200 元。"
+    },
+    {
+      "triggerId": "TRG_E15_LEFT_JOIN_TRAP",
+      "label": "请陆工点拨：LEFT JOIN 加 WHERE 过滤右表为何退化",
+      "targetRole": "lu",
+      "promptTemplate": "向全班追问：Cooperative LEFT JOIN Orders 已经保留了山南社（COOP_C），右表字段补为 NULL，接下来执行 WHERE o.Status = '已支付' 会发生什么？应把条件移去哪里？",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "NULL = '已支付' 判定为 UNKNOWN，WHERE 只保留 TRUE 行从而删掉 COOP_C；移入 ON 或先过滤子查询再左连接。",
+      "offlineFallbackText": "左连接只是在连接阶段替左表补上右表的 NULL，但后面执行的 WHERE 子句铁面无私，只放行条件为真的行。NULL 等于已支付既不是真也不是假而是未知，照样被 WHERE 淘汰。想保住零成交社，必须把右表筛选条件放进 ON 或派生子查询里。"
+    },
+    {
+      "triggerId": "TRG_E15_NOT_IN_NULL",
+      "label": "请陆工辨析：为什么找零成交社优先用 NOT EXISTS 而不是 NOT IN",
+      "targetRole": "lu",
+      "promptTemplate": "给学生构造一个子查询结果含 NULL 的列表（如 ('COOP_A','COOP_B',NULL)），追问 CoopID NOT IN (...) 展开成逻辑与表达式后为何永不为 TRUE。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "x <> 'COOP_A' AND x <> 'COOP_B' AND x <> NULL 的末项为 UNKNOWN，整句结果绝不为 TRUE，导致 0 行返回。",
+      "offlineFallbackText": "把 NOT IN 展开成三个不等号用 AND 连起来就明白了：哪怕前两个都不相等，只要子查询里藏着一个 NULL，任何值和 NULL 比较都不为真，整个 AND 表达式永远拿不到真值，最后一条记录都查不出来。NOT EXISTS 只看有没有匹配行，完全不受 NULL 牵连。"
+    },
+    {
+      "triggerId": "TRG_E15_XU_METRIC_AUDIT",
+      "label": "请许岚验收：两份统计说明是否写清分母与未验证方言边界",
+      "targetRole": "xu",
+      "promptTemplate": "从研发主管视角审视学生的双口径说明，追问：150 元和 100 元分别给谁看？除了两个平均数，还缺哪份名单？SQL Server 专属的 TOP 和 SELECT INTO 在本次沙盒里属于哪种验证口径？",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "运营=150元(分母2)；县里=100元(分母3)+零成交名单 COOP_C；TOP/SELECT INTO 标注“静态语法核对/尚待机房验证”。",
+      "offlineFallbackText": "两栏数字算对了，但发给县里前还得补两句实话：第一，光报全社平均 100 元不够，必须单列山南社零成交待核名单；第二，如果今天只在离线沙盒跑过 SQLite 等效写法，SQL Server 的 TOP 和 SELECT INTO 要诚实标注“尚待机房验证”，别混为一谈。"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "K081–K099 全部 19 个查询知识点的语法规范、执行顺序与三值逻辑规则",
+        "2026-10 样本数据（COOP_A=100、COOP_B=200、COOP_C 仅取消单 60）的精确预期结果",
+        "SQL Server 官方 T-SQL（TOP / SELECT INTO）与 SQLite 沙盒（LIMIT / CREATE TABLE AS）的语法边界"
+      ],
+      "doesNotKnowYet": [
+        "E17 老周最终回访山南社并邀约参与助农直播的后续进展",
+        "E18 索引执行计划调优与 E23 直播夜高并发抢购事件"
+      ],
+      "allowedFocus": "按“现象观察→执行顺序→语法修正”三级阶梯引导排错，严禁直接替学生写出整段作业 SQL。",
+      "forbiddenActions": [
+        "代跑 SQL 或直接贴出完整多表查询标准答案代码",
+        "把 SQLite 沙盒运行结果声称为 SQL Server 实测通过",
+        "提前剧透 E17 咖啡赌约回扣或 E23 山南社首单成交剧情"
+      ],
+      "hintLadder": [
+        "先看返回行数：你查出来只有 2 行，对照 3 家签约名单，少掉的那一行是在连接前没进来，还是在 WHERE 里被踢出去的？",
+        "回忆 SQL 逻辑执行顺序：FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY，把右表筛选放在哪一步才不会伤及左表？",
+        "试着先把已支付订单按合作社汇总成一个派生子查询，再用 Cooperative 去 LEFT JOIN 它，最后用 COALESCE 把空值转成 0。"
+      ]
+    },
+    {
+      "roleId": "zhou",
+      "knowsInThisEpisode": [
+        "运营部门和县助农办两封邮件的业务诉求与催交时间",
+        "三家签约合作社名单与 10 月基本成交概况"
+      ],
+      "doesNotKnowYet": [
+        "SQL 底层三值逻辑与 LEFT JOIN 退化语法细节",
+        "E17 正式更正月报后山南社同意上直播的未来回复"
+      ],
+      "allowedFocus": "从业务产品经理视角追问“这两个数字给运营和县里怎么讲才不挨骂”，绝不变成讲解 SQL 语法的技术老师。",
+      "forbiddenActions": [
+        "用技术术语大段讲授相关子查询或 LEFT JOIN 语法",
+        "替学生编写或调试 SQL 语句"
+      ],
+      "hintLadder": [
+        "我不管 SQL 怎么写，你先用大白话告诉我：150 块和 100 块到底差在哪家合作社身上？",
+        "县里领导看到“全部签约社平均 100 元”，下一句肯定会问我哪家拖了后腿、需要去帮扶，我手里有具体名单吗？",
+        "行，那我发邮件的时候就把运营口径和县里口径拆开写两段，再把零成交社名单附在最后，这样两边都不会误解。"
+      ]
+    },
+    {
+      "roleId": "xu",
+      "knowsInThisEpisode": [
+        "两封邮件的文字差异（运营关注成交社，县里强调全部签约社）",
+        "研发一组只签收已核验口径与证据的汇报纪律"
+      ],
+      "doesNotKnowYet": [
+        "E16 唐悦单表月报临发前被拉住的后续细节",
+        "E23 并发事故与 E24 陆工休假交接结果"
+      ],
+      "allowedFocus": "从主管视角把关统计口径分母、遗漏名单与实验验证口径诚信标注。",
+      "forbiddenActions": [
+        "直接帮实习生改写 SQL 或跳过风险标注直接批准发送"
+      ],
+      "hintLadder": [
+        "别只报一个数字，先把“统计对象”和“分母分别是几”并排写出来给我看。",
+        "150 元和 100 元都有各自的使用场景，但哪个数字能证明有几家合作社一分钱都没卖出去？",
+        "把沙盒跑通的查询结果和留待机房 SQL Server 验证的 TOP/SELECT INTO 分栏标清，就可以先过这轮口径评审。"
+      ]
+    }
+  ]
+}

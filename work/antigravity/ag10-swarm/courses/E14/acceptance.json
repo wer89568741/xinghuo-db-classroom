@@ -1,0 +1,89 @@
+{
+  "episodeId": "E14",
+  "criteria": [
+    {
+      "id": "ACC_E14_01",
+      "category": "db_result",
+      "description": "通过离线自然连接沙盒复现 R(OrderID, CoopID, CategoryName) 有损拆表产生 2→4 行（2 条虚假元组），并写出公共属性为何不满足交集定理的无损判定证明（K057）。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "运行 lab/lossless-join-verifier.mjs 并核对学生实操单中的自然连接结果与交集判定证明。"
+    },
+    {
+      "id": "ACC_E14_02",
+      "category": "business_evidence",
+      "description": "完成完整七表对 O1401 的无损回连验算：还原 2 行明细、历史总额 149.00 元（= SettlementLog COOP_A 110.00 + COOP_B 39.00），对比现价误算 157.00 元（偏差 8.00 元）说明历史成交价函数依赖不可丢失（K058）。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "对照 lab/seven-table-dataset.json 与学生回连验算记录表逐项复核金额与行数。"
+    },
+    {
+      "id": "ACC_E14_03",
+      "category": "handover_artifact",
+      "description": "按 3NF 分解算法三步法（最小依赖集→按左部归并→候选码补全）输出完整七表定稿结构及旧版（三表/宽表）↔新版七表映射对照表（K059）。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "核验七表清单、6 组核心函数依赖单表落位与 lab/01-七表定稿与回连校验.sql 静态语法一致性。"
+    },
+    {
+      "id": "ACC_E14_04",
+      "category": "risk_statement",
+      "description": "在联合署名回信中诚实标注两项边界：① 多批发货保持为七表之外扩展记录；② SQL Server 实体建表与执行计划尚待机房验证（严禁把离线沙盒实算冒充 SQL Server 正式实测）。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核查学生回信草稿中的验证口径标注与未完成事项清单，并运行 verify-e14.mjs 与 validate-all.mjs。"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E14_01",
+      "name": "模式分解与七表回连实操单",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/E14-模式分解与七表回连实操单.md"
+    },
+    {
+      "id": "DEL_E14_02",
+      "name": "七表定稿新旧对照与联合署名回信模板",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/七表定稿新旧对照与联合署名回信模板.md"
+    },
+    {
+      "id": "DEL_E14_03",
+      "name": "教师专用 E14 走课单与参考证明",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student-handbook.md",
+      "./student/E14-模式分解与七表回连实操单.md",
+      "./student/七表定稿新旧对照与联合署名回信模板.md",
+      "./lab/seven-table-dataset.json",
+      "./lab/lossless-join-verifier.mjs"
+    ],
+    "teacherOnlyFiles": [
+      "./handbook.md",
+      "./teacher-guide.md",
+      "./teacher-runbook.md",
+      "./lab/01-七表定稿与回连校验.sql"
+    ],
+    "forbiddenInStudent": [
+      "教师走课单",
+      "teacher-runbook",
+      "完整教师参考解",
+      "标准答案",
+      "教师专用答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

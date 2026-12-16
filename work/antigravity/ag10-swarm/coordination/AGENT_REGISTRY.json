@@ -1,0 +1,230 @@
+{
+  "swarmTitle": "AG10 星火数科全学期工业化精修与深度研发",
+  "workspaceRoot": "work/antigravity/ag10-swarm",
+  "updatedAt": "2026-12-15T18:45:00+08:00",
+  "updatedBy": "coord-ops",
+  "totalMembers": 20,
+  "modelSummary": "Gemini 4 Neon (Medium) [gemini-4-neon-medium]",
+  "members": [
+    {
+      "name": "coordinator",
+      "role": "coordinator",
+      "group": "总控调度",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": ["看板调度与主控授权 image-generator 资产落盘至 art/generated/"],
+      "readonlyRestrictions": "严禁触碰 ag10-swarm/ 以外任何文件、严禁 git 写操作、严禁连接真实 SQL Server"
+    },
+    {
+      "name": "monitor",
+      "role": "worker",
+      "group": "停滞监控",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": [],
+      "readonlyRestrictions": "仅读取看板与成员状态，停滞时发帖提醒，不写入磁盘文件"
+    },
+    {
+      "name": "coord-ops",
+      "role": "worker",
+      "group": "蜂群A · 总指挥协调与账本中心",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": [
+        "coordination/",
+        "HANDOFF.md",
+        "standards/ (仅首次非覆盖拷贝)",
+        "curriculum/ (仅首次非覆盖拷贝)",
+        "business/ (仅首次非覆盖拷贝)",
+        "knowledge/ (仅首次非覆盖拷贝)"
+      ],
+      "readonlyRestrictions": "严禁修改 ag10-swarm/ 以外文件及他组独占目录"
+    },
+    {
+      "name": "course-e01-04",
+      "role": "worker",
+      "group": "蜂群B-1 · 24课独立课程深度研发(E01-E04)",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": ["courses/E01..E04/ 课程主体文件"],
+      "readonlyRestrictions": "严禁写 lab/*.sql、lab/*.csv、lab/*.json、student-handbook.md、teacher-guide.md"
+    },
+    {
+      "name": "course-e05-08",
+      "role": "worker",
+      "group": "蜂群B-2 · 24课独立课程深度研发(E05-E08)",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": ["courses/E05..E08/ 课程主体文件"],
+      "readonlyRestrictions": "严禁写 lab/*.sql、student-handbook.md、teacher-guide.md"
+    },
+    {
+      "name": "course-e09-12",
+      "role": "worker",
+      "group": "蜂群B-3 · 24课独立课程深度研发(E09-E12)",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": ["courses/E09..E12/ 课程主体文件"],
+      "readonlyRestrictions": "严禁写 lab/*.sql、student-handbook.md、teacher-guide.md"
+    },
+    {
+      "name": "course-e13-16",
+      "role": "worker",
+      "group": "蜂群B-4 · 24课独立课程深度研发(E13-E16)",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": ["courses/E13..E16/ 课程主体文件"],
+      "readonlyRestrictions": "严禁写 lab/*.sql、courses/E13/lab/*.json、student-handbook.md、teacher-guide.md"
+    },
+    {
+      "name": "course-e17-20",
+      "role": "worker",
+      "group": "蜂群B-5 · 24课独立课程深度研发(E17-E20)",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": ["courses/E17..E20/ 课程主体文件"],
+      "readonlyRestrictions": "严禁写 lab/*.sql、student-handbook.md、teacher-guide.md"
+    },
+    {
+      "name": "course-e21-24",
+      "role": "worker",
+      "group": "蜂群B-6 · 24课独立课程深度研发(E21-E24)",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": ["courses/E21..E24/ 课程主体文件"],
+      "readonlyRestrictions": "严禁写 lab/*.sql、student-handbook.md、teacher-guide.md，严禁触碰 AG06 与 public/e24/"
+    },
+    {
+      "name": "db-safety",
+      "role": "worker",
+      "group": "蜂群C · 数据库工程与实验安全组",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": ["database/", "courses/E01..E24/lab/*.sql"],
+      "readonlyRestrictions": "严禁连接真实 SQL Server 及保护五库，严禁写课程 JSON/MD/CSV"
+    },
+    {
+      "name": "widgets-engine",
+      "role": "worker",
+      "group": "蜂群D · 课堂互动与计算引擎组",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": [
+        "preview/widgets.js",
+        "preview/widgets-compute.mjs",
+        "tests/test-widgets-compute.mjs",
+        "reports/INTERACTION_AUDIT.md"
+      ],
+      "readonlyRestrictions": "严禁修改 preview/ 其他文件及 ag10-swarm/ 以外文件"
+    },
+    {
+      "name": "story-audio",
+      "role": "worker",
+      "group": "蜂群E+H · 全学期剧情人物导演与语音表演组",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": ["story/", "characters/", "audio/"],
+      "readonlyRestrictions": "仅规划阿里云百炼 TTS，严禁读写 API Key 或发起付费语音调用，E24 陆工仅结尾电话"
+    },
+    {
+      "name": "art-director",
+      "role": "worker",
+      "group": "蜂群F · 顶级美术与动画资产研发组",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": ["art/", "animation/"],
+      "readonlyRestrictions": "严禁破坏既有 Q 版与国漫定稿一致性，严禁触碰 AG07/AG08/AG09 原目录"
+    },
+    {
+      "name": "openings-24",
+      "role": "worker",
+      "group": "蜂群G · 24课电影感两页动态开场研发组",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": ["openings/", "preview/openings.js", "preview/openings-player.css"],
+      "readonlyRestrictions": "100% 离线可播，保留 work/ag06-opening/ 只读，E24 开场禁现陆工本人/立绘/对白"
+    },
+    {
+      "name": "pedagogy-90m",
+      "role": "worker",
+      "group": "蜂群I · 教学专家与90分钟课堂设计组",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": ["pedagogy/", "courses/E01..E24/teacher-guide.md"],
+      "readonlyRestrictions": "严禁恢复每幕硬性倒计时，teacher-guide.md 严禁进入学生包"
+    },
+    {
+      "name": "platform-preview",
+      "role": "worker",
+      "group": "蜂群K+J · 全学期候选运行平台与统一架构组",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": [
+        "platform/",
+        "preview/index.html",
+        "preview/app.js",
+        "preview/styles.css",
+        "preview/serve.mjs",
+        "preview/启动预览.cmd",
+        "preview/README.md",
+        "tests/test-platform-contracts.mjs"
+      ],
+      "readonlyRestrictions": "严禁修改 preview/widgets* 与 preview/openings*，启动预览.cmd 必须纯 ASCII + CRLF"
+    },
+    {
+      "name": "student-packages",
+      "role": "worker",
+      "group": "蜂群 · 学生材料闭合与师生隔离工程组",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": [
+        "student-packages/",
+        "tools/build-student-packages.mjs",
+        "reports/STUDENT_PACKAGE_AUDIT.md",
+        "courses/E01..E24/student-handbook.md",
+        "courses/E02/lab/*.csv",
+        "courses/E03/lab/*.json",
+        "courses/E13/lab/*.json"
+      ],
+      "readonlyRestrictions": "严禁将教师参考答案、E24 08/99 脚本、隐私或密钥打入学生包"
+    },
+    {
+      "name": "qa-e2e",
+      "role": "worker",
+      "group": "蜂群L-1 · 自动化测试与真实浏览器E2E组",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": [
+        "tests/validate-all.mjs",
+        "tests/e2e-browser.mjs",
+        "tests/run-all-checks.mjs",
+        "reports/VALIDATION_SUMMARY.md",
+        "reports/E2E_BROWSER_REPORT.md",
+        "reports/e2e-screenshots/"
+      ],
+      "readonlyRestrictions": "严禁篡改断言预期或删用例求 PASS，报告必须严格分层"
+    },
+    {
+      "name": "qa-auditor",
+      "role": "worker",
+      "group": "蜂群L-2 · 独立质量复审总官",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": [
+        "qa/reviews/",
+        "qa/INDEPENDENT_AUDIT_REPORT.md",
+        "qa/DEFECT_LOG.md"
+      ],
+      "readonlyRestrictions": "独立复审红线：只审只测只退回，绝不直接替开发修改代码或课程内容"
+    },
+    {
+      "name": "student-sim",
+      "role": "worker",
+      "group": "独立模拟学生体验验收蜂群",
+      "model": "gemini-4-neon-medium",
+      "modelDisplayName": "Gemini 4 Neon (Medium)",
+      "exclusiveWritePaths": ["qa/student-sim/"],
+      "readonlyRestrictions": "严禁代改代码；报告须醒目标注 AI 多角色模拟，未进行真人试讲"
+    }
+  ]
+}

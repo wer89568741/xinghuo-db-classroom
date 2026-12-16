@@ -1,0 +1,5 @@
+OrderID,ProductID,CustomerID,Qty,Amount,PayStatus,OrderDate
+ORD_01,P1,C1,2,96,已支付,2026-09-15
+ORD_02,P1,C2,1,48,已支付,2026-09-16
+ORD_03,P2,C1,1,68,已支付,2026-09-17
+ORD_04,P3,C3,2,112,已支付,2026-09-18

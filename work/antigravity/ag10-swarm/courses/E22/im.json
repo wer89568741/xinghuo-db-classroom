@@ -1,0 +1,180 @@
+{
+  "episodeId": "E22",
+  "channels": [
+    {
+      "channelId": "CH_E22_PROJ",
+      "type": "project_group",
+      "name": "湘农鲜达研发一组项目群",
+      "members": [
+        "xu",
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "CH_E22_QA",
+      "type": "work_group",
+      "name": "T08B 下单联调验收频道",
+      "members": [
+        "su",
+        "lu",
+        "chen",
+        "tang",
+        "system"
+      ]
+    },
+    {
+      "channelId": "CH_E22_DM",
+      "type": "dm",
+      "name": "邻座私聊",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E22_01",
+      "channelId": "CH_E22_QA",
+      "sender": "system",
+      "order": 1,
+      "triggerCondition": "ACT_E22_01 苏瑾首笔测试触发库存双扣",
+      "text": "【联调回查提示】订单 O2201（P1×2, P2×3）执行完成，当前库存：P1=36（预期 38），P2=54（预期 57），差异异常！",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E22_01"
+      }
+    },
+    {
+      "msgId": "IM_E22_02",
+      "channelId": "CH_E22_QA",
+      "sender": "su",
+      "order": 2,
+      "triggerCondition": "ACT_E22_01 异常提示出现后苏瑾追问",
+      "text": "买 2 扣 4、买 3 扣 6——过程和触发器别互相抢活干，谁负责扣库存、谁负责记流水，先给我一张职责清单。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E22_01"
+      }
+    },
+    {
+      "msgId": "IM_E22_03",
+      "channelId": "CH_E22_DM",
+      "sender": "tang",
+      "order": 3,
+      "triggerCondition": "ACT_E22_01 进入电脑排查时邻座分工",
+      "text": "我先把 OrderItem 上那个多管闲事的触发器找出来，你检查 usp_PlaceOrder 的参数和 OUTPUT 返回值，咱俩对完再合。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "（唐悦发来）我来盯 OrderItem 上的触发器和三方分社对账，你负责把 usp_PlaceOrder 的扣减和 OUTPUT 参数理顺。",
+        "tang": "（陈一航发来）我先把 usp_PlaceOrder 的唯一扣减和 OUTPUT 调通，你帮我盯着触发器和 O2201 那笔 235 元流水！"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E22_02"
+      }
+    },
+    {
+      "msgId": "IM_E22_04",
+      "channelId": "CH_E22_PROJ",
+      "sender": "lu",
+      "order": 4,
+      "triggerCondition": "ACT_E22_02 编写 OUTPUT 参数调用时陆工提醒",
+      "text": "写存储过程 OUTPUT 参数，记得定义处和 EXEC 调用处两边都要标 OUTPUT，少一边接到的永远是 NULL。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E22_02"
+      }
+    },
+    {
+      "msgId": "IM_E22_05",
+      "channelId": "CH_E22_QA",
+      "sender": "su",
+      "order": 5,
+      "triggerCondition": "ACT_E22_03 投入多行批量订单 O2201 反例",
+      "text": "单行订单算热身。现在一条 INSERT 同时插 O2201 的 P1×2 和 P2×3，看看谁的触发器还写着 SELECT @pid = ProductID FROM inserted。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E22_03"
+      }
+    },
+    {
+      "msgId": "IM_E22_06",
+      "channelId": "CH_E22_PROJ",
+      "sender": "lu",
+      "order": 6,
+      "triggerCondition": "ACT_E22_03 剖析 SQL Server 与 SQLite 触发器差异",
+      "text": "记住一条铁律：SQL Server 触发器是语句级、inserted 是一张多行表；SQLite 是逐行触发。改用 GROUP BY 集合写法，别拿 SQLite 行级结果冒充 SQL Server 实测。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E22_03"
+      }
+    },
+    {
+      "msgId": "IM_E22_07",
+      "channelId": "CH_E22_PROJ",
+      "sender": "xu",
+      "order": 7,
+      "triggerCondition": "ACT_E22_04 直播前封板 DDL 触发器通知",
+      "text": "表结构封板演练把 DDL 触发器加上，确认能拦住误删表；练完记得用 DROP TRIGGER ... ON DATABASE 清干净，别给后面的实验挖坑。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E22_04"
+      }
+    },
+    {
+      "msgId": "IM_E22_08",
+      "channelId": "CH_E22_QA",
+      "sender": "su",
+      "order": 8,
+      "triggerCondition": "ACT_E22_05 出示 100 箱双窗测试单埋下 E23 伏笔",
+      "text": "两窗口并排同时下单都过了，绿灯一片。签字前多瞄一眼右上角——“起始库存 100 箱”。你们觉得这份测试还漏了哪种极端库存？",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E22_05"
+      }
+    }
+  ]
+}

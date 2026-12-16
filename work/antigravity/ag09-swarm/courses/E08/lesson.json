@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E08",
+  "lessonNo": 8,
+  "week": 4,
+  "title": "SQL Server 概述",
+  "storyTitle": "恭喜你，连错库了",
+  "subtitle": "动手前先看窗口连在哪里：实例、认证、配置管理器、SSMS 状态栏与四大系统库红线",
+  "tickets": [
+    "T04"
+  ],
+  "stageId": "stage3",
+  "act": 2,
+  "room": "机房",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K060",
+    "K061",
+    "K062",
+    "K063",
+    "K064",
+    "K065",
+    "K066",
+    "K067"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E07"
+    ],
+    "knowledge": [
+      "K005",
+      "K025"
+    ],
+    "skipEntryNotice": "跳过E07或第一幕直接进入本课时，自动注入V2.0试运行启动前情：老周约定周五演示商品页，陆工已下发两组名称相近的练习环境连接信息，不回调E07押咖啡赌约等未在本班发生的插曲。"
+  },
+  "roles": [
+    "lu",
+    "chen",
+    "tang",
+    "su"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "日常剧情 · 环境诊断排错与值班手册共创",
+  "environment": {
+    "primaryEngine": "hybrid_sandbox_and_lab",
+    "databaseName": "XiangNong_Try",
+    "schemaStage": "stage3",
+    "verificationLabels": [
+      "静态语法核对",
+      "教学模拟",
+      "尚待机房验证"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "「湘农鲜达」进入 V2.0 试运行阶段。陈一航兴冲冲宣布商品表已建好，唐悦在自己的 SSMS 窗口刷新三次却仍是一片空白，陆工请全班先把两份连接窗口的状态栏与四项身份信息摆到一起核对。",
+    "injectedArtifacts": [
+      "五组脱敏双窗口连接对比快照（lab/connection-snapshots.json）",
+      "动手前四项只读环境核对脚本（lab/01-环境身份四项核对.sql）"
+    ],
+    "defaultPriorState": {
+      "storyPhase": "V2.0 试运行启动",
+      "windowAInstance": "LAB-HOST\\XN_DEV_01",
+      "windowBInstance": "LAB-HOST\\SQLEXPRESS",
+      "sharedDatabaseName": "XiangNong_Try",
+      "windowATables": [
+        "dbo.Product"
+      ],
+      "windowBTables": []
+    }
+  }
+}

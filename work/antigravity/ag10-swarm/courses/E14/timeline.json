@@ -1,0 +1,222 @@
+{
+  "episodeId": "E14",
+  "totalMinutes": 90,
+  "bufferMinutes": 7,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节 · 拼不回来的风险：无损连接判定与历史成交价危机",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E14_S1_01",
+          "title": "两页开场与新旧设计对照摊开",
+          "startMin": 0,
+          "endMin": 6,
+          "durationMinutes": 6,
+          "teachingStep": "opening",
+          "owner": "教师 + 开场播放器",
+          "classroomAction": "播放两页开场，并排亮出旧宽表与拆表方案；若跳课进入则宣读前情卡片（不提 E13 争吵细节），确认学生机已打开离线验算脚本与实验任务书。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "表拆得越细就一定越好吗？如果拆完之后昨天那笔 O1401 订单拼不回原样，问题出在哪儿？"
+          ],
+          "fallbackNote": "断网时直接展示本地离线预览器或分发打印版新旧表对照单。"
+        },
+        {
+          "id": "E14_S1_02",
+          "title": "业务问题：按今天现价拼回昨天订单，买家同意吗",
+          "startMin": 6,
+          "endMin": 14,
+          "durationMinutes": 8,
+          "teachingStep": "business_problem",
+          "owner": "唐悦 + 陈一航 + 教师控场",
+          "classroomAction": "呈现唐悦把两份草图贴在白板上直指痛点：“成交价按今天的商品价拼，昨天买橙子的人同意吗？”同步引出陈一航拿 O1401 测试单验证“一箱都不许丢、一分都不许偏”的双人合作起点。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "O1401 昨天按 55 元买了 2 箱冰糖橙、按 39 元买了 1 箱猕猴桃，总计 149 元；如果拆表删了成交价，今天按 59 元回连会算出多少元？",
+            "除了金额失真，拆表本身有没有可能连行数都拼不对，凭空多出根本没买过的记录？"
+          ],
+          "fallbackNote": "若全班提前指出无损连接交集条件与历史价冻结原则，直接切入 story.json 提前识破分支，以高阶样本加速检验。"
+        },
+        {
+          "id": "E14_S1_03",
+          "title": "执行前预测：把 2 行记录拆成两张表再自然连接，会变回几行",
+          "startMin": 14,
+          "endMin": 20,
+          "durationMinutes": 6,
+          "teachingStep": "prediction",
+          "owner": "全班学生 + 教师",
+          "classroomAction": "给出 2 行极简关系 R(OrderID, CoopID, CategoryName)（O1401-COOP_A-鲜果；O1402-COOP_B-鲜果），要求学生先预测：按 CategoryName 拆成 R1(OrderID, CategoryName) 与 R2(CoopID, CategoryName) 后做自然连接，结果是 2 行还是更多行？",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "拆表时没有删掉任何一列，也没有删掉任何一条数据，自然连接后为什么居然可能变多？"
+          ],
+          "fallbackNote": "未收集全班举手预测前不点击自然连接运行按钮。"
+        },
+        {
+          "id": "E14_S1_04",
+          "title": "操作与反例：虚假元组复现与交集定理 / Chase 推演（K057）",
+          "startMin": 20,
+          "endMin": 36,
+          "durationMinutes": 16,
+          "teachingStep": "counterexample",
+          "owner": "陆沉 + 学生机房实算",
+          "classroomAction": "运行离线验算器（lab/lossless-join-verifier.mjs 或预览器工作台），观察 R1 ⋈ R2 由 2 行暴涨为 4 行、凭空造出 (O1401, COOP_B, 鲜果) 与 (O1402, COOP_A, 鲜果) 两条虚假元组；随后讲解二元无损连接交集定理（R1∩R2→R1-R2 或 R1∩R2→R2-R1）与多元分解 Chase 表格判定法。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "对比错误拆分和正确拆分（公共属性为 CoopID 或 ProductID），两者的交集列有什么本质区别？"
+          ],
+          "fallbackNote": "机房无 Node 环境时直接在黑板手算 2×2 自然连接并画 3 行 4 列 Chase 表。"
+        },
+        {
+          "id": "E14_S1_05",
+          "title": "阶段观察：单笔样例拼对了，能证明所有未来订单都无损吗",
+          "startMin": 36,
+          "endMin": 45,
+          "durationMinutes": 9,
+          "teachingStep": "observation",
+          "owner": "教师 + 学生练习",
+          "classroomAction": "抛出核心思辨：O1401 这笔旧单拼对了，只能说明“当前样本没爆雷”，不能替代基于函数依赖的严格无损证明；学生分组用交集定理检验 2 组给定候选分解。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么“测试单跑通”属于必要检验证据，却不能单独充当“对所有合法数据都无损”的数学证明？"
+          ],
+          "fallbackNote": "时间偏紧时由两组减为一组当堂口答。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节 · 保持依赖、3NF 分解算法与七表定稿联合署名",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E14_S2_01",
+          "title": "原理剖析：保持函数依赖（K058）与 3NF 分解算法（K059）",
+          "startMin": 45,
+          "endMin": 57,
+          "durationMinutes": 12,
+          "teachingStep": "root_cause",
+          "owner": "教师 + 陆沉",
+          "classroomAction": "通过 ShipRule(County, CoopID, WarehouseCode) 小例演示“无损但丢依赖”的隐患，随后完整走一遍 3NF 合成算法三步法（求最小函数依赖集 Fm → 按左部归并建子模式 → 检查并按需补含候选码子模式），证明算法为何同时保无损与保依赖。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果在 3NF 分解算法里忘了最后一步“补全候选码子模式”，哪一条关键联系会断掉？"
+          ],
+          "fallbackNote": "对照 handbook.md 三步算法流程图逐项勾选，不跳步骤。"
+        },
+        {
+          "id": "E14_S2_02",
+          "title": "机房实操：七表分解回连核验与 149 元对账闭环",
+          "startMin": 57,
+          "endMin": 73,
+          "durationMinutes": 16,
+          "teachingStep": "operation",
+          "owner": "全体学生独立实操 + 教师巡堂",
+          "classroomAction": "学生在机房结合原始宽表与七表结构，独立完成：① 用 3NF 算法梳理 6 组函数依赖落地表；② 在离线回连验算台核对 O1401（2 行明细、历史总额 149.00 元、结算日志 110+39=149.00 元、现价误算 157.00 元）与 O1402（88.00 元）；③ 填写旧版（三表/宽表）↔ 新版七表迁移对照表。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "拆成七表后，Cooperative、Category、Product、Customer、Orders、OrderItem、SettlementLog 各自守住了哪条函数依赖？"
+          ],
+          "fallbackNote": "学生仅在离线沙盒脚本或纸面验算单执行，严禁连接教室真实 SQL Server 受保护五库。"
+        },
+        {
+          "id": "E14_S2_03",
+          "title": "业务解释：七表定稿首次双人联合署名与 E15 月报伏笔",
+          "startMin": 73,
+          "endMin": 83,
+          "durationMinutes": 10,
+          "teachingStep": "business_explanation",
+          "owner": "陈一航 + 唐悦 + 周明 + 教师",
+          "classroomAction": "呈现陈一航与唐悦首次在同一份七表设计文档下共同署名，明确标注“多批发货仍属七表之外扩展记录、SQL Server 实体建表与执行计划尚待机房实测”；尾声老周转发县里月报邮件并附三家签约合作社名单，自然切入第三幕 E15。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "七表定稿交接给下一阶段的查询与报表任务时，除了表结构本身，还必须附带哪两项对照证据？"
+          ],
+          "fallbackNote": "提醒全班：本课仅做七表定稿，绝不提前剧透 E17 月报结果。"
+        },
+        {
+          "id": "E14_S2_04",
+          "title": "弹性缓冲、答疑修正与 T03 归档提交",
+          "startMin": 83,
+          "endMin": 90,
+          "durationMinutes": 7,
+          "teachingStep": "buffer",
+          "owner": "全体学生 + 教师",
+          "classroomAction": "预留 7 分钟弹性缓冲：针对 Chase 表推演或最小依赖集漏项现场纠偏，完善星火邮箱七表定稿回信草稿并归档工单 T03 规范化文档。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "提交前复核三件事：无损证明写了没有、依赖保持对上了没有、149 元历史回连与多批发货边界写清了没有？"
+          ],
+          "fallbackNote": "若前段实操超支，本缓冲环节压缩至 2 分钟统一收口。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "若第一节结束时尚未完成无损连接交集定理推演，或第二节开场落后计划超过 8 分钟。",
+    "cuttableSegments": [
+      "E14_S1_05（思辨分组由 2 组候选分解缩为 1 组教师领读，节省 4 分钟）",
+      "E14_S2_01（ShipRule 丢依赖反例改为 2 分钟简图口述，直入 3NF 三步算法，节省 3 分钟）",
+      "E14_S2_04（弹性缓冲由 7 分钟压缩至 2 分钟集中提交，节省 5 分钟）"
+    ],
+    "minimumCorePath": "保留核心主线：149 vs 157 历史价冲突 → 2→4 行虚假元组反例与无损交集定理 → 3NF 分解三步法 → O1401 七表回连闭环与旧新对照定稿署名。",
+    "timeSavedMinutes": 12
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "云端大模型按需点评",
+      "阿里云百炼云端临场语音合成",
+      "在线数据库查询终端"
+    ],
+    "localSubstitutes": [
+      "本地离线 Node.js 沙盒验算脚本（lab/lossless-join-verifier.mjs）",
+      "本地离线预览器（preview/serve.mjs + normalization_workbench 组件）",
+      "student/ 目录本地 Markdown 分解演练单与七表对照表",
+      "dialogue.json 纯字幕与 teacherPromptTriggers 离线兜底提示"
+    ],
+    "continuitySteps": "断网时切至纯字幕模式，直接运行本地 Node.js 离线验算脚本演示 2→4 行虚假元组与 149 vs 157 元回连对照；若机房无 Node 运行权限，用黑板表格手算自然连接与 Chase 矩阵，100% 离线完成全课。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "E14_S1_02",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "请全班看 O1401：如果拆表后为了“少存重复字段”删掉了 UnitPrice，今天按商品表 59 元拼回昨天订单，账单会多出多少钱？"
+    },
+    {
+      "segmentId": "E14_S1_03",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "step_back"
+      ],
+      "promptForClass": "先别点运行，猜一猜：把 2 行记录按 CategoryName 拆成两张小表再自然连接，会拼回 2 行，还是变出更多行？"
+    },
+    {
+      "segmentId": "E14_S1_04",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "reset_lab"
+      ],
+      "promptForClass": "多出来的那 2 条记录错在哪里？用交集定理检查一下：CategoryName 能决定 OrderID 或 CoopID 吗？"
+    },
+    {
+      "segmentId": "E14_S2_01",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "skip_to_next"
+      ],
+      "promptForClass": "走完 3NF 分解算法三步后，请对照检查：我们定稿的七张表有没有丢掉任何一条关键函数依赖？"
+    }
+  ]
+}

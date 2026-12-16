@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E21",
+  "lessonNo": 21,
+  "week": 13,
+  "title": "批处理、控制流与函数",
+  "storyTitle": "岚姐说需求只改一点点",
+  "subtitle": "工单 T08A（下）· 反手帮苏瑾找出退款脚本的边界漏洞与 GO 批次作用域陷阱",
+  "tickets": [
+    "T08A"
+  ],
+  "stageId": "stage5",
+  "act": 4,
+  "room": "机房",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K119",
+    "K120",
+    "K121",
+    "K122",
+    "K123",
+    "K124",
+    "K125",
+    "K126",
+    "K127",
+    "K128",
+    "K129"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E20"
+    ],
+    "knowledge": [
+      "K111",
+      "K113",
+      "K115",
+      "K118"
+    ],
+    "skipEntryNotice": "跳过 E20 直接进入 E21 时，系统自动注入 E20 已核定的金额定点小数规范（DECIMAL(10,2) 防整数除法截断与尾差确认结论），并加载七表结算基线与实付 100.00 元退款测试样例。"
+  },
+  "roles": [
+    "su",
+    "chen",
+    "tang",
+    "xu",
+    "lu"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "反客为主查漏与边界攻防型",
+  "environment": {
+    "primaryEngine": "sqlserver_lab",
+    "databaseName": "XiangNong_Stage5_Lab",
+    "schemaStage": "stage5",
+    "verificationLabels": [
+      "静态语法核对",
+      "教学模拟",
+      "尚待机房验证"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "studentPackageWhitelist": [
+    "student-handbook.md",
+    "student/E21-学生独立实验单.md",
+    "student/E21-苏瑾脚本漏测排查报告模板.md",
+    "student/E21-边界预测与SSMS复核记录表.md",
+    "student/E21-苏瑾初版退款脚本v1-待排查.sql"
+  ],
+  "teacherOnlyFiles": [
+    "handbook.md",
+    "teaching-plan.md",
+    "teacher-runbook.md",
+    "teacher-guide.md",
+    "acceptance.json",
+    "HANDOFF.md",
+    "lab/01-批处理GO与变量作用域反例与修复.sql",
+    "lab/02-控制流漏BEGIN_END与CASE边界反例.sql",
+    "lab/03-内置函数与三类自定义函数核对.sql",
+    "lab/04-WHILE循环边界与集合写法对照.sql"
+  ],
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "上一节 E20 已查清 10 元优惠三等分尾差（3.33×3=9.99，差 0.01 元）与整数除法比例截断问题并上报许岚。本节许岚确认退款结算新口径，苏瑾反手把自己的试算脚本和测试清单交给实习生找漏洞。",
+    "injectedArtifacts": [
+      "E20 定点小数结算约定摘要（DECIMAL(10,2) 与尾差口径）",
+      "七表试算基线（COOP_A/COOP_B/COOP_C，实付 100.00 元订单样例）",
+      "苏瑾的退款试算初版脚本与边界测试清单（含三处待排查隐患）"
+    ],
+    "defaultPriorState": {
+      "orderPaidAmount": 100.0,
+      "discountRate": 0.1,
+      "refundBoundarySamples": [0.0, 30.0, 100.0, 100.01],
+      "e20PrecisionResolved": true,
+      "suChecklistAudited": false
+    }
+  }
+}

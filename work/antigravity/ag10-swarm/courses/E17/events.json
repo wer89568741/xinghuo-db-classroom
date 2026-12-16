@@ -1,0 +1,88 @@
+{
+  "episodeId": "E17",
+  "events": [
+    {
+      "eventId": "EVT_E17_WHERE_TRAP_DIAGNOSED",
+      "title": "查明 LEFT JOIN+WHERE 退化与 C 社 60 元取消单真相",
+      "storyline": "value",
+      "firstAppearsIn": "E17",
+      "prerequisiteEvents": [
+        "EVT_E06_MISSING_COOP_DIFF",
+        "EVT_E07_CANCELLED_COUNTEREXAMPLE"
+      ],
+      "triggerCondition": "全班在 ACT_E17_02 核实 COOP_C 在 2026-10 仅存在已取消订单 O1703（60 元），并定位到 WHERE 过滤右表状态导致 LEFT JOIN 退化（或提前识破拦截该写法）",
+      "involvedRoles": ["tang", "chen", "lu", "su"],
+      "businessImpact": "避免了将“有取消单但零有效成交”的山南合作社误判为不存在或误计 60 元成交额，明确技术口径与数据事实的对应关系。",
+      "knowledgeIds": ["K175", "K089", "K090"],
+      "followUpEpisodes": ["E18", "E23"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "E17（工单 T06）已查明 COOP_C 在 2026-10 仅有 1 笔 60 元取消单 O1703；确认右表状态不可放 WHERE（须先筛已支付或放 ON）且须 COALESCE 补零。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "若本班跳过 E06（签约社差集名单）或 E07（取消单反例与咖啡赌约）直接进入 E17",
+        "injectedContext": "自动随邮件附件提供三家签约合作社名单（COOP_A/B/C）及一张只读测试对照卡，说明“从未下过单”与“只有取消单、无有效成交”的区别，作为本课直接核查依据。",
+        "suppressJokesOrCallbacks": [
+          "不提及第 7 集两位实习生押一杯咖啡的旧赌约",
+          "不声称本班曾在第 6 集手工算过关系代数差集"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E17_REPORT_DENOMINATOR_FIX",
+      "title": "交付双口径月报（150 元 vs 100 元）并启动 C 社直播邀约",
+      "storyline": "career",
+      "firstAppearsIn": "E17",
+      "prerequisiteEvents": [
+        "EVT_E17_WHERE_TRAP_DIAGNOSED"
+      ],
+      "triggerCondition": "全班通过主数据集（100/200/0 → 150 vs 100）与交叉测试集（122/0/207）双重核验，并在回信中明确写出两个分母与零成交回访名单 COOP_C",
+      "involvedRoles": ["xu", "zhou", "tang", "chen", "coop_c_rep", "county_officer"],
+      "businessImpact": "县助农办掌握全部 3 家签约合作社真实覆盖情况，老周据此主动联系山南合作社商讨助农直播备货，为 E18 报表加速与 E23 直播期 C 社首笔有效订单铺平业务通路。",
+      "knowledgeIds": ["K175"],
+      "followUpEpisodes": ["E18", "E23", "E24"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "E17（工单 T06）已提交 2026-10 双口径月报（已成交 2 社均 150 元、全量 3 社均 100 元）并单列 COOP_C 零成交回访名单，老周已联系山南社筹备直播。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "教师从 E17 直接演示第三幕汇报或仅使用离线口径对比器跳步时",
+        "injectedContext": "自动加载三社 100/200/0 元基线快照与双口径对照结论，允许直接围绕许岚的业务口径追问开展课堂讨论；示例结果标明只读来源，不替代学生个人实验提交。",
+        "suppressJokesOrCallbacks": [
+          "不引用未经历的 E12 全场一元购误改价打趣",
+          "不把示例快照结果记为学生个人机房实测通过"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E17_COOP_BOND_BACKUP",
+      "title": "陈一航协助唐悦补位月报并沉淀四步核对口诀",
+      "storyline": "bond",
+      "firstAppearsIn": "E17",
+      "prerequisiteEvents": [],
+      "triggerCondition": "两位实习生合力查清漏行原因并共同把“月报四步核对清单”写入研发一组值班手册",
+      "involvedRoles": ["chen", "tang"],
+      "businessImpact": "延续两位新人互相补位的工作默契（无论选择谁为主角，唐悦初版内连接漏行的归属保持不变），推动值班手册增加报表防漏检查规范。",
+      "knowledgeIds": ["K175"],
+      "followUpEpisodes": ["E24"],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "E17 两位实习生合力复核合作社月报，将“核全集行数、查 WHERE 过滤位置、查 NULL 补零、写清分母与零值名单”记入值班手册。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "跳过前序 E12/E13 直接进入本课时",
+        "injectedContext": "聚焦本次月报协作与值班手册沉淀，不回溯未经历的前序秘密周报细节。",
+        "suppressJokesOrCallbacks": [
+          "若未上 E12，不提“上次你帮我收拾一元购，这次我帮你找合作社”",
+          "若未上 E07，不提咖啡赌约"
+        ]
+      }
+    }
+  ]
+}

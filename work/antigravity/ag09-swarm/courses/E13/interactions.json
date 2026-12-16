@@ -1,0 +1,722 @@
+{
+  "episodeId": "E13",
+  "primaryWidget": {
+    "widgetId": "WIDGET_E13_NORM_WORKBENCH",
+    "widgetType": "normalization_workbench",
+    "title": "湘农鲜达 · 候选码求解与 1NF→2NF→3NF/BCNF 分解对比工作台",
+    "description": "围绕原始订单宽表 RawOrderSheet（10行合成样例、含混合订单 O1301）在线推演更新/插入/删除三类异常，检验 6 组函数依赖与唯一候选码 (OrderID, ProductID)，分阶段完成 1NF→2NF→3NF 拆表对比，并附带冷链专仓表 BCNF 进阶辨析与陈唐两稿改动范围量化对照。",
+    "verificationLabel": "教学模拟",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "non1nfCounterexample": {
+        "tableName": "UnnormalizedOrderNote（违反1NF原始记录）",
+        "issue": "ItemsSummary 单元格同时塞入多种商品、数量与单价，不可再分性被破坏，无法直接按商品汇总或校验库存。",
+        "sampleRow": {
+          "OrderID": "O1301",
+          "Customer": "C1 / 陈明远 / 00000000001",
+          "ItemsSummary": "P1黔阳冰糖橙×2箱(55元); P2麻阳冰糖橙礼盒×1箱(39元)",
+          "CoopInfo": "COOP_A桥头合作社(0745-0000001); COOP_B青溪合作社(0745-0000011)"
+        }
+      },
+      "wideTableRows": [
+        {
+          "OrderID": "O1301",
+          "ProductID": "P1",
+          "OrderTime": "2026-10-08 10:00",
+          "CustomerID": "C1",
+          "CustomerName": "陈明远",
+          "CustomerPhone": "00000000001",
+          "ProductName": "黔阳冰糖橙",
+          "CategoryID": "FR",
+          "CategoryName": "鲜果",
+          "CoopID": "COOP_A",
+          "CoopName": "桥头合作社",
+          "CoopPhone": "0745-0000001",
+          "Quantity": 2,
+          "UnitPrice": 55
+        },
+        {
+          "OrderID": "O1301",
+          "ProductID": "P2",
+          "OrderTime": "2026-10-08 10:00",
+          "CustomerID": "C1",
+          "CustomerName": "陈明远",
+          "CustomerPhone": "00000000001",
+          "ProductName": "麻阳冰糖橙礼盒",
+          "CategoryID": "FR",
+          "CategoryName": "鲜果",
+          "CoopID": "COOP_B",
+          "CoopName": "青溪合作社",
+          "CoopPhone": "0745-0000011",
+          "Quantity": 1,
+          "UnitPrice": 39
+        },
+        {
+          "OrderID": "O1302",
+          "ProductID": "P1",
+          "OrderTime": "2026-10-08 14:20",
+          "CustomerID": "C2",
+          "CustomerName": "陈志强",
+          "CustomerPhone": "00000000002",
+          "ProductName": "黔阳冰糖橙",
+          "CategoryID": "FR",
+          "CategoryName": "鲜果",
+          "CoopID": "COOP_A",
+          "CoopName": "桥头合作社",
+          "CoopPhone": "0745-0000001",
+          "Quantity": 1,
+          "UnitPrice": 59
+        },
+        {
+          "OrderID": "O1303",
+          "ProductID": "P1",
+          "OrderTime": "2026-10-09 09:15",
+          "CustomerID": "C3",
+          "CustomerName": "李梅",
+          "CustomerPhone": "00000000003",
+          "ProductName": "黔阳冰糖橙",
+          "CategoryID": "FR",
+          "CategoryName": "鲜果",
+          "CoopID": "COOP_A",
+          "CoopName": "桥头合作社",
+          "CoopPhone": "0745-0000002",
+          "Quantity": 3,
+          "UnitPrice": 59
+        },
+        {
+          "OrderID": "O1304",
+          "ProductID": "P1",
+          "OrderTime": "2026-10-09 11:30",
+          "CustomerID": "C1",
+          "CustomerName": "陈明远",
+          "CustomerPhone": "00000000001",
+          "ProductName": "黔阳冰糖橙",
+          "CategoryID": "FR",
+          "CategoryName": "鲜果",
+          "CoopID": "COOP_A",
+          "CoopName": "桥头合作社",
+          "CoopPhone": "0745-0000002",
+          "Quantity": 1,
+          "UnitPrice": 59
+        },
+        {
+          "OrderID": "O1305",
+          "ProductID": "P1",
+          "OrderTime": "2026-10-09 16:45",
+          "CustomerID": "C2",
+          "CustomerName": "陈志强",
+          "CustomerPhone": "00000000002",
+          "ProductName": "黔阳冰糖橙",
+          "CategoryID": "FR",
+          "CategoryName": "鲜果",
+          "CoopID": "COOP_A",
+          "CoopName": "桥头合作社",
+          "CoopPhone": "0745-0000003",
+          "Quantity": 2,
+          "UnitPrice": 59
+        },
+        {
+          "OrderID": "O1306",
+          "ProductID": "P1",
+          "OrderTime": "2026-10-10 08:30",
+          "CustomerID": "C3",
+          "CustomerName": "李梅",
+          "CustomerPhone": "00000000003",
+          "ProductName": "黔阳冰糖橙",
+          "CategoryID": "FR",
+          "CategoryName": "鲜果",
+          "CoopID": "COOP_A",
+          "CoopName": "桥头合作社",
+          "CoopPhone": "0745-0000003",
+          "Quantity": 1,
+          "UnitPrice": 59
+        },
+        {
+          "OrderID": "O1307",
+          "ProductID": "P1",
+          "OrderTime": "2026-10-10 10:10",
+          "CustomerID": "C1",
+          "CustomerName": "陈明远",
+          "CustomerPhone": "00000000001",
+          "ProductName": "黔阳冰糖橙",
+          "CategoryID": "FR",
+          "CategoryName": "鲜果",
+          "CoopID": "COOP_A",
+          "CoopName": "桥头合作社",
+          "CoopPhone": "0745-0000001",
+          "Quantity": 4,
+          "UnitPrice": 55
+        },
+        {
+          "OrderID": "O1308",
+          "ProductID": "P1",
+          "OrderTime": "2026-10-10 15:00",
+          "CustomerID": "C1",
+          "CustomerName": "陈明远",
+          "CustomerPhone": "00000000001",
+          "ProductName": "黔阳冰糖橙",
+          "CategoryID": "FR",
+          "CategoryName": "鲜果",
+          "CoopID": "COOP_A",
+          "CoopName": "桥头合作社",
+          "CoopPhone": "0745-0000002",
+          "Quantity": 2,
+          "UnitPrice": 55
+        },
+        {
+          "OrderID": "O1308",
+          "ProductID": "P4",
+          "OrderTime": "2026-10-10 15:00",
+          "CustomerID": "C1",
+          "CustomerName": "陈明远",
+          "CustomerPhone": "00000000001",
+          "ProductName": "山南生态蜜柚",
+          "CategoryID": "FR",
+          "CategoryName": "鲜果",
+          "CoopID": "COOP_C",
+          "CoopName": "山南合作社",
+          "CoopPhone": "0745-0000021",
+          "Quantity": 1,
+          "UnitPrice": 68
+        }
+      ],
+      "anomalies": [
+        {
+          "type": "update",
+          "demoAction": "将桥头合作社（COOP_A）联系电话统一更新为 0745-0000003；另测试将顾客 C1 电话改为 00000000009",
+          "issue": "宽表中 COOP_A 重复出现 8 行并留下 3 个矛盾号码（0000001/0000002/0000003），漏改任一行即产生脏数据；顾客 C1 重复出现 6 行明细（4 笔订单），改一次电话需多行同步修改。"
+        },
+        {
+          "type": "insert",
+          "demoAction": "登记新签约合作社 COOP_D（桃源合作社，0745-0000031），该社尚未上架商品也未产生订单",
+          "issue": "宽表主码 (OrderID, ProductID) 不能为空，在没有订单和商品记录前无法录入新合作社档案。"
+        },
+        {
+          "type": "delete",
+          "demoAction": "取消并删除山南合作社唯一明细行 (O1308, P4)",
+          "issue": "删除该行明细的同时，连带永久丢失山南合作社（COOP_C）的名称、商品 P4 及联系电话 0745-0000021。"
+        }
+      ],
+      "candidateKeyAnalysis": {
+        "allAttributesCount": 14,
+        "lClass": [
+          "OrderID",
+          "ProductID"
+        ],
+        "lrClass": [
+          "CustomerID",
+          "CategoryID",
+          "CoopID"
+        ],
+        "rClass": [
+          "OrderTime",
+          "CustomerName",
+          "CustomerPhone",
+          "ProductName",
+          "CategoryName",
+          "CoopName",
+          "CoopPhone",
+          "Quantity",
+          "UnitPrice"
+        ],
+        "candidateKeys": [
+          [
+            "OrderID",
+            "ProductID"
+          ]
+        ],
+        "primeAttributes": [
+          "OrderID",
+          "ProductID"
+        ],
+        "nonPrimeAttributesCount": 12,
+        "closureProof": {
+          "OrderID_plus": [
+            "OrderID",
+            "OrderTime",
+            "CustomerID",
+            "CustomerName",
+            "CustomerPhone"
+          ],
+          "ProductID_plus": [
+            "ProductID",
+            "ProductName",
+            "CategoryID",
+            "CategoryName",
+            "CoopID",
+            "CoopName",
+            "CoopPhone"
+          ],
+          "OrderID_ProductID_plus_count": 14
+        }
+      },
+      "fds": [
+        {
+          "id": "FD1",
+          "lhs": [
+            "OrderID",
+            "ProductID"
+          ],
+          "rhs": [
+            "Quantity",
+            "UnitPrice"
+          ],
+          "kind": "full",
+          "note": "数量与历史成交单价完全函数依赖于复合码，必须保留在订单明细表"
+        },
+        {
+          "id": "FD2",
+          "lhs": [
+            "OrderID"
+          ],
+          "rhs": [
+            "OrderTime",
+            "CustomerID"
+          ],
+          "kind": "partial",
+          "note": "部分函数依赖：仅依赖复合码的真子集 OrderID，违反 2NF"
+        },
+        {
+          "id": "FD3",
+          "lhs": [
+            "CustomerID"
+          ],
+          "rhs": [
+            "CustomerName",
+            "CustomerPhone"
+          ],
+          "kind": "transitive",
+          "note": "叠加 OrderID -> CustomerID 构成传递函数依赖，违反 3NF"
+        },
+        {
+          "id": "FD4",
+          "lhs": [
+            "ProductID"
+          ],
+          "rhs": [
+            "ProductName",
+            "CategoryID",
+            "CoopID"
+          ],
+          "kind": "partial",
+          "note": "部分函数依赖：仅依赖复合码的真子集 ProductID，违反 2NF"
+        },
+        {
+          "id": "FD5",
+          "lhs": [
+            "CategoryID"
+          ],
+          "rhs": [
+            "CategoryName"
+          ],
+          "kind": "transitive",
+          "note": "叠加 ProductID -> CategoryID 构成传递函数依赖，违反 3NF"
+        },
+        {
+          "id": "FD6",
+          "lhs": [
+            "CoopID"
+          ],
+          "rhs": [
+            "CoopName",
+            "CoopPhone"
+          ],
+          "kind": "transitive",
+          "note": "叠加 ProductID -> CoopID 构成传递函数依赖，导致改电话要改八遍，违反 3NF"
+        }
+      ],
+      "stages": [
+        {
+          "nf": "1NF",
+          "summary": "每个字段不可再分，但存在大量部分函数依赖和传递函数依赖；改 COOP_A 电话需改 8 行，改 C1 电话需改 6 行。",
+          "eliminatedIssues": [
+            "消除了单格多品拼接字符串（ItemsSummary）"
+          ],
+          "remainingIssues": [
+            "存在 OrderID 与 ProductID 引起的两类部分依赖",
+            "存在 CustomerID、CategoryID、CoopID 引起的三条传递依赖"
+          ],
+          "tables": [
+            {
+              "name": "RawOrderSheet",
+              "pk": [
+                "OrderID",
+                "ProductID"
+              ],
+              "columns": [
+                "OrderID",
+                "ProductID",
+                "OrderTime",
+                "CustomerID",
+                "CustomerName",
+                "CustomerPhone",
+                "ProductName",
+                "CategoryID",
+                "CategoryName",
+                "CoopID",
+                "CoopName",
+                "CoopPhone",
+                "Quantity",
+                "UnitPrice"
+              ],
+              "rowCountInSample": 10,
+              "coopAUpdateRows": 8,
+              "c1PhoneUpdateRows": 6
+            }
+          ]
+        },
+        {
+          "nf": "2NF",
+          "summary": "按部分依赖拆出订单明细表，所有非主属性完全依赖于各自表的主码；但仍残留三条传递依赖，改 C1 电话仍需改 4 行订单，删 P4 仍丢失山南社。",
+          "eliminatedIssues": [
+            "消除了非主属性对复合码 (OrderID, ProductID) 的部分函数依赖",
+            "明确将 Quantity 与历史成交单价 UnitPrice 留在 OrderItem"
+          ],
+          "remainingIssues": [
+            "OrderWithCustomer 残留 OrderID -> CustomerID -> CustomerPhone（C1 出现 4 行）",
+            "ProductWithCoop 残留 ProductID -> CoopID -> CoopPhone 与 CategoryID -> CategoryName"
+          ],
+          "tables": [
+            {
+              "name": "OrderItem",
+              "pk": [
+                "OrderID",
+                "ProductID"
+              ],
+              "fk": [
+                "OrderID -> OrderWithCustomer(OrderID)",
+                "ProductID -> ProductWithCoop(ProductID)"
+              ],
+              "columns": [
+                "OrderID",
+                "ProductID",
+                "Quantity",
+                "UnitPrice"
+              ],
+              "rowCountInSample": 10
+            },
+            {
+              "name": "OrderWithCustomer",
+              "pk": [
+                "OrderID"
+              ],
+              "columns": [
+                "OrderID",
+                "OrderTime",
+                "CustomerID",
+                "CustomerName",
+                "CustomerPhone"
+              ],
+              "rowCountInSample": 8,
+              "c1PhoneUpdateRows": 4
+            },
+            {
+              "name": "ProductWithCoop",
+              "pk": [
+                "ProductID"
+              ],
+              "columns": [
+                "ProductID",
+                "ProductName",
+                "CategoryID",
+                "CategoryName",
+                "CoopID",
+                "CoopName",
+                "CoopPhone"
+              ],
+              "rowCountInSample": 3,
+              "note": "当同一合作社上架多款商品（如 COOP_B 上架 P2/P3）时改电话仍需改多行，删掉 P4 仍连带丢掉 COOP_C"
+            }
+          ]
+        },
+        {
+          "nf": "3NF",
+          "summary": "斩断全部传递函数依赖，拆出 6 张核心业务表（并预留财务对账表 SettlementLog 组成 E14 七表）。COOP_A 与 C1 改电话全部降至 1 行，三类异常归零。",
+          "eliminatedIssues": [
+            "COOP_A 改电话由 8 行降至 1 行（Cooperative 表唯一维护）",
+            "C1 改电话由 6 行（宽表）/4 行（2NF）降至 1 行（Customer 表唯一维护）",
+            "新签 COOP_D 无订单可直接建档，删 O1308 不再丢失 COOP_C 信息"
+          ],
+          "remainingIssues": [
+            "拆表后需通过 E14 机房验证无损连接与保持函数依赖，确认拼回 O1301 不丢箱、不生假行"
+          ],
+          "tables": [
+            {
+              "name": "Cooperative",
+              "pk": [
+                "CoopID"
+              ],
+              "columns": [
+                "CoopID",
+                "CoopName",
+                "CoopPhone"
+              ],
+              "rowCountInSample": 3,
+              "coopAUpdateRows": 1
+            },
+            {
+              "name": "Category",
+              "pk": [
+                "CategoryID"
+              ],
+              "columns": [
+                "CategoryID",
+                "CategoryName"
+              ],
+              "rowCountInSample": 1
+            },
+            {
+              "name": "Product",
+              "pk": [
+                "ProductID"
+              ],
+              "fk": [
+                "CategoryID -> Category(CategoryID)",
+                "CoopID -> Cooperative(CoopID)"
+              ],
+              "columns": [
+                "ProductID",
+                "ProductName",
+                "CategoryID",
+                "CoopID"
+              ],
+              "rowCountInSample": 3
+            },
+            {
+              "name": "Customer",
+              "pk": [
+                "CustomerID"
+              ],
+              "columns": [
+                "CustomerID",
+                "CustomerName",
+                "CustomerPhone"
+              ],
+              "rowCountInSample": 3,
+              "c1PhoneUpdateRows": 1
+            },
+            {
+              "name": "Orders",
+              "pk": [
+                "OrderID"
+              ],
+              "fk": [
+                "CustomerID -> Customer(CustomerID)"
+              ],
+              "columns": [
+                "OrderID",
+                "OrderTime",
+                "CustomerID"
+              ],
+              "rowCountInSample": 8
+            },
+            {
+              "name": "OrderItem",
+              "pk": [
+                "OrderID",
+                "ProductID"
+              ],
+              "fk": [
+                "OrderID -> Orders(OrderID)",
+                "ProductID -> Product(ProductID)"
+              ],
+              "columns": [
+                "OrderID",
+                "ProductID",
+                "Quantity",
+                "UnitPrice"
+              ],
+              "rowCountInSample": 10
+            }
+          ]
+        }
+      ],
+      "bcnfCase": {
+        "relationName": "CoopWarehouseDispatch(County, CategoryID, WarehouseID)",
+        "businessRules": [
+          "每个县的每一类生鲜只对应 1 个集货冷库：(County, CategoryID) -> WarehouseID",
+          "每个集货冷库只专管 1 类生鲜（防止鲜果与干茶串味），但可服务多个县：WarehouseID -> CategoryID"
+        ],
+        "candidateKeys": [
+          [
+            "County",
+            "CategoryID"
+          ],
+          [
+            "County",
+            "WarehouseID"
+          ]
+        ],
+        "primeAttributes": [
+          "County",
+          "CategoryID",
+          "WarehouseID"
+        ],
+        "nonPrimeAttributes": [],
+        "highestNF": "3NF",
+        "isBCNF": false,
+        "violatingFD": "WarehouseID -> CategoryID（决定因素 WarehouseID 不是超码）",
+        "sampleRows": [
+          {
+            "County": "黔阳县",
+            "CategoryID": "FR",
+            "WarehouseID": "WH_01"
+          },
+          {
+            "County": "麻阳县",
+            "CategoryID": "FR",
+            "WarehouseID": "WH_01"
+          },
+          {
+            "County": "通道县",
+            "CategoryID": "TE",
+            "WarehouseID": "WH_02"
+          }
+        ],
+        "bcnfSplitTradeoff": "拆成 WarehouseCategory(WarehouseID, CategoryID) 与 CountyWarehouse(County, WarehouseID) 可达 BCNF，但单表不再直接保持 (County, CategoryID) -> WarehouseID，需在 E14 权衡依赖保持。"
+      },
+      "orderComparison": {
+        "focusOrderId": "O1301",
+        "historicalTotal": 149,
+        "wrongCurrentPriceTotal": 157,
+        "priceGap": 8,
+        "chenDraft": {
+          "label": "陈一航保守微调稿（宽表+RowID 或拼长主键）",
+          "coopAUpdateRows": 8,
+          "c1PhoneUpdateRows": 6,
+          "canInsertNewCoopWithoutOrder": false,
+          "survivesDeleteO1308P4": false
+        },
+        "tangDraft": {
+          "label": "唐悦规范拆表稿（3NF 六表核心 + 保留 UnitPrice）",
+          "coopAUpdateRows": 1,
+          "c1PhoneUpdateRows": 1,
+          "canInsertNewCoopWithoutOrder": true,
+          "survivesDeleteO1308P4": true
+        }
+      }
+    },
+    "steps": [
+      {
+        "stepId": "STEP_E13_01",
+        "title": "第一步：核查 1NF（拆分单格多品）",
+        "prompt": "对比 UnnormalizedOrderNote 与 RawOrderSheet，指出哪一列违反了原子性并确认展开后的 10 行样例。",
+        "expectedOutcome": "确认 ItemsSummary 不可再分原则受损，展开后每行仅对应订单内 1 款商品（1NF）。"
+      },
+      {
+        "stepId": "STEP_E13_02",
+        "title": "第二步：求候选码并证伪“加长主键”",
+        "prompt": "用 6 条函数依赖计算属性闭包，找出唯一候选码并检验加自增 RowID 或拼入 CoopID 能否减少 COOP_A 的 8 行改动。",
+        "expectedOutcome": "求得唯一候选码 (OrderID, ProductID)，证实加长主键或加代理键仍需改 8 行。"
+      },
+      {
+        "stepId": "STEP_E13_03",
+        "title": "第三步：消除部分依赖至 2NF 并保住 UnitPrice",
+        "prompt": "将仅依赖 OrderID 与仅依赖 ProductID 的属性剥离，核对混合订单 O1301 保留历史成交价（55×2+39=149元）的必要性。",
+        "expectedOutcome": "拆为 2NF 三表，确认 OrderItem(OrderID, ProductID, Quantity, UnitPrice) 为完全函数依赖。"
+      },
+      {
+        "stepId": "STEP_E13_04",
+        "title": "第四步：消除传递依赖至 3NF 并量化核对",
+        "prompt": "斩断 CustomerID、CategoryID、CoopID 三条传递依赖链，复算改 COOP_A 电话、改 C1 电话、新签 COOP_D 与删 O1308 四项结果。",
+        "expectedOutcome": "输出 3NF 六表核心结构，COOP_A 改动由 8 行降为 1 行，C1 改动由 6 行降为 1 行，插入与删除异常归零。"
+      },
+      {
+        "stepId": "STEP_E13_05",
+        "title": "第五步：冷链专仓 BCNF 辨析与四步法收口",
+        "prompt": "求 CoopWarehouseDispatch 的双候选码，说明为何无非主属性仍不满足 BCNF，并整理评审回信发给许岚。",
+        "expectedOutcome": "准确指出 WarehouseID -> CategoryID 决定因素非超码，形成可保留字段与 E14 待验清单。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VAL_E13_01",
+        "description": "RawOrderSheet 的唯一候选码必须精确为 [OrderID, ProductID]，不得多包含 CoopID 或仅写单列 OrderID。",
+        "checkType": "exact_set_match",
+        "expected": [
+          "OrderID",
+          "ProductID"
+        ]
+      },
+      {
+        "ruleId": "VAL_E13_02",
+        "description": "混合订单 O1301 历史成交总额必须精确为 149 元（55×2 + 39×1），且与误用现价 157 元相差 8 元。",
+        "checkType": "numeric_closure",
+        "expected": {
+          "historicalTotal": 149,
+          "wrongCurrentPriceTotal": 157
+        }
+      },
+      {
+        "ruleId": "VAL_E13_03",
+        "description": "3NF 拆分后修改 COOP_A 电话与 C1 电话的影响行数均必须为 1 行。",
+        "checkType": "impact_rowcount",
+        "expected": {
+          "coopAUpdateRows": 1,
+          "c1PhoneUpdateRows": 1
+        }
+      },
+      {
+        "ruleId": "VAL_E13_04",
+        "description": "冷链专仓表 CoopWarehouseDispatch 最高范式判定为 3NF 且非 BCNF，违规依赖为 WarehouseID -> CategoryID。",
+        "checkType": "nf_verdict",
+        "expected": {
+          "highestNF": "3NF",
+          "isBCNF": false
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E13_01",
+        "title": "误区一：给宽表加自增 RowID 或拼入 CoopID 当更长主键",
+        "wrongAssumption": "只要把主键换得更长或加一个唯一行号 RowID，就不会有部分依赖，改电话的问题也就解决了。",
+        "observedFailure": "COOP_A 电话依然在 8 行订单明细中重复出现；加 RowID 只是把部分依赖伪装成了传递依赖（RowID -> ProductID -> CoopID -> CoopPhone），三类异常纹丝不动。",
+        "rootCause": "更换代理码或人为拉长超码并未拆分不同业务实体的函数依赖源头。"
+      },
+      {
+        "id": "CE_E13_02",
+        "title": "误区二：为了减少列数，删掉 OrderItem.UnitPrice 改读商品现价",
+        "wrongAssumption": "Product 表里已经有 Price 了，OrderItem 再存一个 UnitPrice 属于数据冗余。",
+        "observedFailure": "今日冰糖橙涨价到 59 元后，昨日按 55 元成交的混合订单 O1301 金额从 149 元被篡改为 157 元，账目凭空多出 8 元。",
+        "rootCause": "商品现价由 ProductID 决定，而历史成交单价冻结在下单瞬间，完全依赖于 (OrderID, ProductID)，并非由 ProductID 决定的冗余列。"
+      },
+      {
+        "id": "CE_E13_03",
+        "title": "误区三：以为“没有非主属性就一定是最高范式 BCNF”",
+        "wrongAssumption": "既然 CoopWarehouseDispatch 三个字段全都是主属性，已经满足 3NF，就不会再有更新异常。",
+        "observedFailure": "当 WH_01 专管品类变更时，黔阳县与麻阳县两行记录必须同时修改；新冷库未分配县时也无法登记其专管品类。",
+        "rootCause": "非平凡依赖 WarehouseID -> CategoryID 的左部 WarehouseID 不是超码，违反 BCNF“每个非平凡依赖决定因素必含候选码”的要求。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "点击工作台顶部“重置规范化视图”，一键恢复至 1NF 初始 10 行宽表快照（COOP_A=8行3号，O1301=149元），清空已勾选的函数依赖标注与临时拆分草稿。",
+      "verificationAfterRecovery": "核对 RawOrderSheet 恢复为 10 行、COOP_A 冲突电话数为 3 个、当前视图阶段指示器回到 1NF。"
+    }
+  },
+  "auxiliaryWidgets": [
+    {
+      "widgetId": "AUX_E13_FOUR_STEP_CHECKLIST",
+      "title": "K056 四步范式判断流程速查卡",
+      "steps": [
+        "1. 查原子性（1NF）：所有列值是否不可再分？",
+        "2. 求候选码与主属性：用属性闭包求出全部极小候选码，标记主/非主属性。",
+        "3. 查非主属性依赖（2NF / 3NF）：是否存在对复合码的部分依赖？是否存在通过非主属性转接的传递依赖？",
+        "4. 查所有决定因素（BCNF）：每条非平凡函数依赖的左部是否都包含候选码？"
+      ]
+    }
+  ],
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

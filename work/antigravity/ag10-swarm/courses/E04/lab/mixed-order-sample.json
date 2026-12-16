@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "episodeId": "E04",
+    "stageId": "stage1",
+    "ticketId": "T01",
+    "datasetName": "湘农鲜达 · E04 混合订单与多批发货扩展脱敏合成样本",
+    "verificationLabel": "教学模拟",
+    "privacyNote": "全部编号、姓名、地址与联系电话均为虚构教学合成样例（手机号统一为 00000000001 等脱敏占位号，座机为 0745-0000001 等虚拟号），不含任何真实个人信息或真实订单。"
+  },
+  "cooperatives": [
+    {
+      "CoopID": "COOP_A",
+      "CoopName": "桥头合作社",
+      "County": "黔阳县",
+      "ContactPhone": "0745-0000001"
+    },
+    {
+      "CoopID": "COOP_B",
+      "CoopName": "青溪合作社",
+      "County": "麻阳县",
+      "ContactPhone": "0745-0000002"
+    },
+    {
+      "CoopID": "COOP_C",
+      "CoopName": "山南合作社",
+      "County": "通道县",
+      "ContactPhone": "0745-0000003",
+      "note": "已签约合作社，本批混合订单暂未产生其商品下单"
+    }
+  ],
+  "products": [
+    {
+      "ProductID": "P1",
+      "ProductName": "黔阳冰糖橙",
+      "CoopID": "COOP_A",
+      "CurrentPrice": 59,
+      "Unit": "箱",
+      "priceHistoryNote": "2026-09-10 活动成交价 55 元/箱，2026-09-11 起恢复现价 59 元/箱"
+    },
+    {
+      "ProductID": "P3",
+      "ProductName": "湘西高山猕猴桃",
+      "CoopID": "COOP_B",
+      "CurrentPrice": 39,
+      "Unit": "箱"
+    },
+    {
+      "ProductID": "P5",
+      "ProductName": "永兴黄桃",
+      "CoopID": "COOP_B",
+      "CurrentPrice": 48,
+      "Unit": "箱"
+    }
+  ],
+  "customers": [
+    {
+      "CustomerID": "C1",
+      "CustomerName": "陈明远",
+      "PaperSlipAlias": "陈老师",
+      "Phone": "00000000001",
+      "Address": "麓山路 18 号"
+    },
+    {
+      "CustomerID": "C2",
+      "CustomerName": "陈志强",
+      "PaperSlipAlias": "陈老师",
+      "Phone": "00000000002",
+      "Address": "芙蓉路 28 号"
+    }
+  ],
+  "orders": [
+    {
+      "OrderID": "O0401",
+      "CustomerID": "C1",
+      "OrderTime": "2026-09-10 14:00:00",
+      "Status": "待发货",
+      "businessSummary": "跨两家合作社（COOP_A 与 COOP_B）的混合水果订单，验证一单多品与历史成交价冻结"
+    },
+    {
+      "OrderID": "O0402",
+      "CustomerID": "C2",
+      "OrderTime": "2026-09-11 09:30:00",
+      "Status": "已支付",
+      "businessSummary": "次日混合订单，同样包含 P1 黔阳冰糖橙（按当日现价 59 元成交），与 O0401 共同验证一品多单"
+    }
+  ],
+  "orderItems": [
+    {
+      "OrderID": "O0401",
+      "ProductID": "P1",
+      "Quantity": 5,
+      "UnitPrice": 55,
+      "LineAmount": 275
+    },
+    {
+      "OrderID": "O0401",
+      "ProductID": "P5",
+      "Quantity": 2,
+      "UnitPrice": 48,
+      "LineAmount": 96
+    },
+    {
+      "OrderID": "O0402",
+      "ProductID": "P1",
+      "Quantity": 3,
+      "UnitPrice": 59,
+      "LineAmount": 177
+    },
+    {
+      "OrderID": "O0402",
+      "ProductID": "P3",
+      "Quantity": 1,
+      "UnitPrice": 39,
+      "LineAmount": 39
+    }
+  ],
+  "expectedCalculations": {
+    "orderTotals": {
+      "O0401_historicalAmount": 371,
+      "O0401_wrongCurrentPriceAmount": 391,
+      "O0401_priceDriftIfMissingUnitPrice": 20,
+      "O0401_totalBoxes": 7,
+      "O0401_distinctProducts": 2,
+      "O0401_distinctCoops": 2,
+      "O0402_historicalAmount": 216,
+      "O0402_totalBoxes": 4,
+      "allOrdersTotalAmount": 587,
+      "allOrdersTotalBoxes": 11
+    },
+    "productCrossOrderMetrics": {
+      "P1_orderCount": 2,
+      "P1_totalOrderedBoxes": 8,
+      "P1_distinctUnitPrices": [
+        55,
+        59
+      ]
+    }
+  },
+  "outOfScopeExtension": {
+    "topic": "多批发货（核心五表与未来七表之外的扩展记录）",
+    "targetOrderItem": {
+      "OrderID": "O0401",
+      "ProductID": "P1",
+      "OrderedBoxes": 5
+    },
+    "shipmentBatches": [
+      {
+        "ShipmentID": "SH01",
+        "BatchNo": 1,
+        "ShippedQty": 3,
+        "ShipDate": "2026-09-10 17:30:00",
+        "Status": "已签收",
+        "WarehouseRemark": "本车已发完"
+      },
+      {
+        "ShipmentID": "SH02",
+        "BatchNo": 2,
+        "ShippedQty": 2,
+        "ShipDate": null,
+        "Status": "待发运",
+        "WarehouseRemark": "安排次日冷链补发"
+      }
+    ],
+    "sumOfBatches": 5,
+    "designBoundaryNote": "首期核心关系模式不强行纳入 Shipment / ShipmentItem 物流表，但在实验一交付说明中必须记录该边界并写明需另向仓库老赵核实发运批次。"
+  }
+}

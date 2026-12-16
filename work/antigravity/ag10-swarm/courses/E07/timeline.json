@@ -1,0 +1,234 @@
+{
+  "episodeId": "E07",
+  "totalMinutes": 90,
+  "bufferMinutes": 6,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第 1 节：咖啡赌约争议、关系演算转写与安全性边界（K036–K038）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E07_01",
+          "title": "工位争议开场：两套回访写法碰巧查出同一名单",
+          "startMin": 0,
+          "endMin": 6,
+          "durationMinutes": 6,
+          "teachingStep": "opening",
+          "owner": "教师主导 + 剧情对白切入",
+          "classroomAction": "展示测试组收到的两条回访筛选规则（规则甲“从未下过单” vs 规则乙“没有已支付成交”）及基础样例 Dataset A（COOP_A/B 已支付，COOP_TEST_ZERO 无订单）。两条规则结果完全一致，陈一航与唐悦各押一杯咖啡，苏瑾要求停止嘴仗，用严谨表达式和反例说话。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "在当前这张只有三家样例社的测试表里，两条规则算出来的名单一字不差——这能说明以后换成任意真实数据也一定相同吗？"
+          ],
+          "fallbackNote": "跳课进入时直接展示两条规则卡片与 Dataset A 表格，不追问 E06 过程细节。"
+        },
+        {
+          "id": "SEG_E07_02",
+          "title": "全班预测：从没下单与没有成交永远是一回事吗？",
+          "startMin": 6,
+          "endMin": 12,
+          "durationMinutes": 6,
+          "teachingStep": "prediction",
+          "owner": "全班举手预测 + 教师记板书",
+          "classroomAction": "全班先预测“两条规则是否等价”并尝试口头举例。若已有同学立刻想到“下过单但取消或退款了”，立即切入主动识破分支（isStudentProactiveCatch: true），由苏瑾当场点赞并请全班用严格数学语言证明与构造标准测试反例，绝不强迫先猜等价。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果让你往订单表里塞进一条合法测试数据，把这两条规则拆开，你会给这条订单填什么状态？"
+          ],
+          "fallbackNote": "若全班暂时想不到取消单，保留预测记录，直接进入形式化拆解环节自然暴露状态维度。"
+        },
+        {
+          "id": "SEG_E07_03",
+          "title": "元组关系演算（TRC）精讲与双规则转写（K036）",
+          "startMin": 12,
+          "endMin": 25,
+          "durationMinutes": 13,
+          "teachingStep": "operation",
+          "owner": "教师精讲 + 学生同步书写",
+          "classroomAction": "讲清元组变量 t/u、原子公式、存在量词 ∃ 与全称量词 ∀ 的读法；带全班把规则甲写成 `{ t.CoopID | Cooperative(t) ∧ ¬∃u(OrderRecord(u) ∧ u.CoopID = t.CoopID) }`，把规则乙写成 `{ t.CoopID | Cooperative(t) ∧ ¬∃u(OrderRecord(u) ∧ u.CoopID = t.CoopID ∧ u.Status = '已支付') }`，并演练德摩根律转写为等价的 ∀ 写法。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "把这两条元组关系演算上下对齐，唯一多出来的那半句条件是什么？它过滤掉了哪类订单？"
+          ],
+          "fallbackNote": "强调先读懂自然语言与量词对应关系，不陷入偏门数理逻辑符号堆砌。"
+        },
+        {
+          "id": "SEG_E07_04",
+          "title": "域关系演算（DRC）对照与行/列视角切换（K037）",
+          "startMin": 25,
+          "endMin": 35,
+          "durationMinutes": 10,
+          "teachingStep": "operation",
+          "owner": "教师示范 + 同桌互写核对",
+          "classroomAction": "对比元组变量（整行视角）与域变量（单列标量视角），将规则甲和规则乙改写为域关系演算 `{ <cid, cname> | ∃cty (Cooperative(cid, cname, cty) ∧ ¬∃oid, amt, st (...)) }`，说明安全 TRC、安全 DRC 与关系代数具有等价表达能力（Codd 定理）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "在域关系演算里，为什么要把没放进结果集的县名 cty 和金额 amt 用 ∃ 绑起来？"
+          ],
+          "fallbackNote": "进度紧张时示范规则甲完整 DRC，规则乙仅标出增量条件 `∧ st = '已支付'`。"
+        },
+        {
+          "id": "SEG_E07_05",
+          "title": "关系运算安全性反例：去掉范围限定会算出什么？（K038）",
+          "startMin": 35,
+          "endMin": 45,
+          "durationMinutes": 10,
+          "teachingStep": "counterexample",
+          "owner": "教师反例推演 + 学生判别",
+          "classroomAction": "故意删掉 `Cooperative(t)` 展示不安全表达式 `{ t | ¬∃u(OrderRecord(u) ∧ u.CoopID = t.CoopID) }`，追问“虚拟编码 COOP_99999 或火星水果社满不满足该条件？”；总结安全表达式定义（所有结果分量必须取自有限活动域 dom(P)），完成 3 组安全/不安全快速辨认。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么电脑永远算不完 `{ t | ¬OrderRecord(t) }`？我们加上的 `Cooperative(t)` 起到了什么闸门作用？"
+          ],
+          "fallbackNote": "用“有限签约花名册 vs 宇宙所有可能字符串”的直白比喻确保全班理解安全性。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第 2 节：等价变换法则、取消单反例证伪与手册归档（K038–K039）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E07_06",
+          "title": "关系代数等价变换法则与查询优化预告（K039）",
+          "startMin": 45,
+          "endMin": 60,
+          "durationMinutes": 15,
+          "teachingStep": "root_cause",
+          "owner": "教师精讲 + 算式推演",
+          "classroomAction": "梳理核心关系代数等价变换律：选择串接与交换律、投影串接律、选择下推 `σ_F(R ⋈ S) ≡ σ_F(R) ⋈ S`、连接交换与结合律；对比真等价（可由定律严格证明）与伪等价（`π(C) - π(O)` vs `π(C) - π(σ_{Status='已支付'}(O))` 无法互推），点明选择下推正是未来 SQL 查询优化器的核心思想。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "先把已支付订单筛出来再去连接商品表，和先全量连接完再筛选，结果等价吗？哪一种中间产生的废行更少？"
+          ],
+          "fallbackNote": "配合简洁行数对照卡片演示选择下推收益，避免纯公式枯燥朗读。"
+        },
+        {
+          "id": "SEG_E07_07",
+          "title": "沙盒实算证伪：投入“仅有取消单”合成测试社分叉结果",
+          "startMin": 60,
+          "endMin": 73,
+          "durationMinutes": 13,
+          "teachingStep": "observation",
+          "owner": "教师大屏运行/交互切换 + 学生记录",
+          "classroomAction": "在预览器或离线脚本 `lab/02-eval-calculus-e07.mjs` 中切换至 Dataset B：加入仅有一笔已取消订单 `O703（Status='已取消'）` 的合成测试社 `COOP_TEST_CANCEL`。实算比对：规则甲返回 `{COOP_TEST_ZERO}`（1 行，剔除取消单测试社），规则乙返回 `{COOP_TEST_ZERO, COOP_TEST_CANCEL}`（2 行，保留取消单测试社）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "只需要这一条合法的取消单测试记录，两条规则的结果就已经分道扬镳——这说明证明等价和推翻等价各需要什么条件？"
+          ],
+          "fallbackNote": "断网或无控制台时，直接用 `lab/01-samples-e07.json` 表格手工逐行打钩对照。"
+        },
+        {
+          "id": "SEG_E07_08",
+          "title": "值班手册反例归档、不臆测实情原则与 E08 试运行预告",
+          "startMin": 73,
+          "endMin": 80,
+          "durationMinutes": 7,
+          "teachingStep": "business_explanation",
+          "owner": "学生填写归档模板 + 教师讲评边界",
+          "classroomAction": "指导学生将“仅有取消单”测试反例录入值班手册测试库；郑重强调科学实证红线——**本课反例仅在合成测试社上推翻规则等价性，绝不据此提前猜测或断定真实山南合作社（COOP_C）本月到底是没下单还是有取消单，真实情况留待后续月报核查**。随后切出下集伏笔：老周约定试运行演示，陆工发来两组名字几乎一样的数据库连接信息（预告 E08）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "既然我们证明了“有取消单”会让两条规则结果不同，现在能直接写报告说山南合作社本月一定有取消单吗？为什么不能？"
+          ],
+          "fallbackNote": "严守信息视野红线，绝不在 E07 提前剧透 E17 的山南合作社月报真相。"
+        },
+        {
+          "id": "SEG_E07_09",
+          "title": "咖啡赌约落幕彩蛋与课后提交清单确认",
+          "startMin": 80,
+          "endMin": 84,
+          "durationMinutes": 4,
+          "teachingStep": "handover_summary",
+          "owner": "教师收尾",
+          "classroomAction": "呈现邻座私信记录咖啡赌约（为 E17 回收埋下轻伏笔）；核对本课两项个人产出（安全关系演算对照单、取消单反例入册记录），提醒下周第 8 次课转战机房直面 SQL Server 与 SSMS 实操。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "下周进入机房看到两个名字几乎一模一样的练习库，第一件事该拿 E01 手册里的哪条查询先核对？"
+          ],
+          "fallbackNote": "时间紧时允许跳过私信彩蛋，直接确认提交清单与下周机房要求。"
+        },
+        {
+          "id": "SEG_E07_10",
+          "title": "弹性缓冲与量词/等价变换现场答疑",
+          "startMin": 84,
+          "endMin": 90,
+          "durationMinutes": 6,
+          "teachingStep": "buffer",
+          "owner": "教师机动控场",
+          "classroomAction": "吸收前面 TRC/DRC 书写与反例讨论耗时；若有余量，针对学生最易混淆的“¬∃ 与 ∀ 互换”“自由变量与约束变量区分”进行 1–2 道短题点拨。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "对于全称量词 ∀ 和否定存在 ¬∃ 之间的转换，哪一步大家觉得最容易漏写括号或条件？"
+          ],
+          "fallbackNote": "若前面环节已占用缓冲时间，本段压缩至 1 分钟准点下课。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "第 1 节 45 分钟结束前尚未讲完关系运算安全性（K038），或第 2 节超过 70 分钟仍未完成取消单反例实算。",
+    "cuttableSegments": [
+      "SEG_E07_04：域关系演算仅示范规则甲完整式，规则乙用高亮增量条件快速对比（可省 4 分钟）",
+      "SEG_E07_06：关系代数等价变换聚焦“选择下推”与“差集不可随意去筛选”两条核心，其余律以手册速查表替代板书推导（可省 5 分钟）",
+      "SEG_E07_09：跳过咖啡私信彩蛋，1 分钟口头交待提交物（可省 3 分钟）",
+      "SEG_E07_10：压缩弹性缓冲时间至 1 分钟（可省 5 分钟）"
+    ],
+    "minimumCorePath": "争议开场与预测（10分）→ TRC 双规则转写（13分）→ DRC 核心对照（6分）→ 安全性反例（10分）→ 核心等价变换与取消单反例证伪（23分）→ 手册归档与不臆测边界（7分）→ 收口（4分），共 73 分钟保底覆盖 K036–K039 全部核心要求。",
+    "timeSavedMinutes": 17
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "阿里云百炼云端临场语音合成",
+      "按需调用文本大模型的角色临场追问"
+    ],
+    "localSubstitutes": [
+      "离线运行本地零依赖脚本 lab/02-eval-calculus-e07.mjs 完成沙盒实算输出",
+      "大屏使用 preview/widgets.js 离线卡片流切换测试社状态（无单 / 仅取消单 / 已支付单）",
+      "角色提示与反例点评全部读取 dialogue.json 内置 offlineFallbackText 与三级提示阶梯"
+    ],
+    "continuitySteps": "断网环境下全程不依赖外网与云端模型：教师按 F7 切仅字幕模式，通过本地预览器卡片或命令行离线运行 lab/02-eval-calculus-e07.mjs 展示 Dataset A 与 Dataset B 的精确分叉输出，并配合纸质学生任务单完成全部 90 分钟授课。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E07_02",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "停在赌约界面先让全班预测：从没下单和没有成交，在任意业务数据上一定等价吗？若有人提前想到取消单，直接肯定并转入形式化证明。"
+    },
+    {
+      "segmentId": "SEG_E07_05",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class",
+        "step_back"
+      ],
+      "promptForClass": "遮住 Cooperative(t) 后暂停：请学生试举一个不在表里的虚拟名字，检验不安全否定式为何会返回无限多无意义记录。"
+    },
+    {
+      "segmentId": "SEG_E07_07",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "reset_lab",
+        "trigger_ai"
+      ],
+      "promptForClass": "先切 Dataset A 确认两规则结果巧合一致，再一键注入“仅取消单测试社”切至 Dataset B，请全班观察哪条规则丢掉了它、哪条保留了它。"
+    },
+    {
+      "segmentId": "SEG_E07_08",
+      "allowedActions": [
+        "pause_F8",
+        "quiet_F7",
+        "ask_class"
+      ],
+      "promptForClass": "强化红线提问：手头只有逻辑反例、还没看真实月度订单全表时，能不能直接断定山南合作社就是取消单？"
+    }
+  ]
+}

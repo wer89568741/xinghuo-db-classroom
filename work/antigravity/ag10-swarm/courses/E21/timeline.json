@@ -1,0 +1,228 @@
+{
+  "episodeId": "E21",
+  "totalMinutes": 90,
+  "bufferMinutes": 6,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第一节 · 批处理 GO 作用域与控制流漏测排查（45 分钟）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E21_01",
+          "title": "衔接 E20 与许岚新需求派单",
+          "startMin": 0,
+          "endMin": 5,
+          "durationMinutes": 5,
+          "teachingStep": "opening",
+          "owner": "教师主持 + 大屏开场",
+          "classroomAction": "展示两页开场：回扣 E20 确认的定点小数口径，弹出许岚邮箱与 IM“需求只改一点点：整单退、部分退、刚好退完都试一下”。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "需求评审里最让人警惕的一句话是什么？“只改一点点”背后通常藏着哪类边界风险？"
+          ],
+          "fallbackNote": "跳课进入时直接朗读 page2 前情摘要，30 秒同步实付 100.00 元基准样例。"
+        },
+        {
+          "id": "SEG_E21_02",
+          "title": "苏瑾反手递出脚本与边界清单",
+          "startMin": 5,
+          "endMin": 13,
+          "durationMinutes": 8,
+          "teachingStep": "business_problem",
+          "owner": "苏瑾剧情触发 + 全班审阅",
+          "classroomAction": "打开星火邮箱附件《苏瑾退款试算脚本v1.sql》与边界测试清单，明确本课“反客为主”任务：替测试师姐找出三处漏测与语法隐患。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "看苏瑾发来的脚本：第 1 段声明了 @discountRate，中间有一行 GO，第 2 段又用了它——你能直接看出风险吗？",
+            "退款金额刚好等于实付 100.00 元时，清单里有没有写明它该进哪个分支？"
+          ],
+          "fallbackNote": "若网络不可用，直接在大屏打开本地 lab/01 与 lab/02 脚本代码对照。"
+        },
+        {
+          "id": "SEG_E21_03",
+          "title": "执行前定格预测三处陷阱",
+          "startMin": 13,
+          "endMin": 21,
+          "durationMinutes": 8,
+          "teachingStep": "prediction",
+          "owner": "全班分组讨论 + 教师定格板书",
+          "classroomAction": "教师按 F8 定格，在运行模拟器前请学生在实验单写下三项预测：① 跨 GO 引用 @discountRate 会报错还是沿用 0.10；② IF 缺 BEGIN...END 时正常部分退款 30.00 会不会误写拒绝日志；③ 100.00 元会落进 CASE 的哪个分支。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "把第二行语句缩进 4 个空格，SQL Server 会因为缩进把它当成 IF 里面的一部分吗？",
+            "如果全班现在就能指出全部三处漏洞，怎么用测试证据让苏瑾心服口服？"
+          ],
+          "fallbackNote": "若学生提前全部识破，直接切入 story.json 的主动识破分支，进入对照自证。"
+        },
+        {
+          "id": "SEG_E21_04",
+          "title": "GO 批次切分与控制流修复实操",
+          "startMin": 21,
+          "endMin": 35,
+          "durationMinutes": 14,
+          "teachingStep": "operation",
+          "owner": "师生共操 tsql_batch_scope_sim + 机房对照",
+          "classroomAction": "运行互动器 tsql_batch_scope_sim 观察第 1/2 批次变量作用域切分，再逐一验证 0.00、30.00、100.00、100.01 四组退款边界；学生在各自实验单完成合并批次、补 BEGIN...END 与补齐等号分支的修订。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "GO 是 T-SQL 语句吗？为什么发给 SQL Server 引擎时引擎根本看不到 GO 这两个字母？"
+          ],
+          "fallbackNote": "机房若暂未开 SSMS，以离线预览器教学模拟 + lab/01、02 静态语法核对完成，并标“尚待机房验证”。"
+        },
+        {
+          "id": "SEG_E21_05",
+          "title": "观察反例结果与锁定苏瑾漏测项",
+          "startMin": 35,
+          "endMin": 45,
+          "durationMinutes": 10,
+          "teachingStep": "observation",
+          "owner": "全班汇报 + 苏瑾摘耳机节点",
+          "classroomAction": "对比修复前后的输出证据：跨 GO 报 137、缺 BEGIN...END 导致 30.00 元误插异常日志、100.00 元因漏等号落入 ELSE；展示苏瑾摘下耳机承认“这关算你们赢”的成长线高光节点。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "光说“这里少了等号”够不够？为什么测试验收必须附上输入值、实际输出和期望输出三列对照？"
+          ],
+          "fallbackNote": "若时间偏紧，合并展示 0.00 与 100.01，把重点牢牢留在 100.00 等号边界和 30.00 误写日志。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第二节 · 内置函数、三类自定义函数、WHILE 边界与回信交接（45 分钟）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "SEG_E21_06",
+          "title": "系统内置函数与标量函数封装",
+          "startMin": 45,
+          "endMin": 57,
+          "durationMinutes": 12,
+          "teachingStep": "operation",
+          "owner": "教师精讲 + 学生动手改写",
+          "classroomAction": "结合湘农鲜达订单号清洗、7 天售后窗判断、TRY_CAST 安全转换讲解 K119/K120/K121；将刚修好的退款 CASE 封装为标量函数 dbo.fn_CalcRefundStatus（K122），并强调调用标量函数必须带架构前缀 dbo.。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "为什么把字符串 '100元' 转成 DECIMAL 时，推荐用 TRY_CAST 而不是直接 CAST？",
+            "为什么调用自定义标量函数必须写 dbo.fn_CalcRefundStatus 而不是省略 dbo.？"
+          ],
+          "fallbackNote": "离线环境按 lab/03 脚本逐段走查语法与三组输入样例手算结果。"
+        },
+        {
+          "id": "SEG_E21_07",
+          "title": "两类表值函数与 WHILE 循环反例对照",
+          "startMin": 57,
+          "endMin": 70,
+          "durationMinutes": 13,
+          "teachingStep": "counterexample",
+          "owner": "教师演示对照 + 学生辨析",
+          "classroomAction": "并排对照内联表值函数 tvf_CoopPeriodSummary（K123，单条 RETURN SELECT，复用 LEFT JOIN 保留零成交 COOP_C）与多语句表值函数 mstvf_RefundAuditDetail（K124，表变量多步填充）；再用 WHILE 漏写计数器递增的死循环反例讲解 K129 及集合写法优势。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "同样返回一张合作社结算结果表，为什么统计报表优先写内联表值函数而不是多语句表值函数？",
+            "在 WHILE 循环里如果忘记写 SET @idx = @idx + 1，会发生什么？什么时候其实根本不需要 WHILE？"
+          ],
+          "fallbackNote": "进度落后时，多语句表值函数以结构对比图和现成脚本读解为主，不再让学生从零敲全表定义。"
+        },
+        {
+          "id": "SEG_E21_08",
+          "title": "根因归纳与四条编码守则",
+          "startMin": 70,
+          "endMin": 78,
+          "durationMinutes": 8,
+          "teachingStep": "root_cause",
+          "owner": "陆工总结引导 + 师生提炼",
+          "classroomAction": "系统收束本课 11 个 K 号，形成写入值班手册的四条 T-SQL 编码守则：① 变量不跨 GO；② IF/WHILE 永远显式加 BEGIN...END；③ 数值区间 CASE 必须闭合等号与 NULL/越界；④ 优先内联表值函数与集合查询、慎用标量函数套大表与 WHILE 循环。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果下周换一位新同事接手你的结算脚本，这四条守则里哪一条最容易因为“肉眼缩进”而被误判？"
+          ],
+          "fallbackNote": "直接对照 handbook.md 中的值班自检清单逐项打勾。"
+        },
+        {
+          "id": "SEG_E21_09",
+          "title": "提交补测报告并触发 E22 伏笔",
+          "startMin": 78,
+          "endMin": 84,
+          "durationMinutes": 6,
+          "teachingStep": "business_explanation",
+          "owner": "学生完成回信模板 + 剧情收尾",
+          "classroomAction": "学生完善《苏瑾脚本漏测排查报告》并起草给苏瑾与许岚的回复邮件，明确区分“已完成教学模拟/静态语法核对”与“尚待机房 SSMS 正式实测”。收尾弹出苏瑾 IM 新发现：试算对上了，但一次下单扣了两次库存（衔接 E22）。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "今天验证了结算试算函数，能顺便向岚姐担保“下单扣库存绝对没问题”吗？为什么？"
+          ],
+          "fallbackNote": "断网状态下使用本地离线回信模板提交，不依赖云端邮件服务。"
+        },
+        {
+          "id": "SEG_E21_10",
+          "title": "弹性缓冲、个别答疑与机房归档",
+          "startMin": 84,
+          "endMin": 90,
+          "durationMinutes": 6,
+          "teachingStep": "buffer",
+          "owner": "教师巡场 + 学生整理交付",
+          "classroomAction": "处理机房实操卡点（如函数已存在需先 DROP OR ALTER、SSMS 批处理选中部分执行导致变量未定义），核对学生独立实验单与排查报告是否留存并区分未实测项。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "在 SSMS 里如果只用鼠标拖选了下半段脚本按 F5，为什么也会报和跨 GO 一样的 137 错误？"
+          ],
+          "fallbackNote": "若前面环节超支，此 6 分钟优先用于收口答疑，不影响核心教学闭环。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "第 1 节结束时已超出第 45 分钟，或机房环境打开缓慢导致可用时间少于 75 分钟。",
+    "cuttableSegments": [
+      "SEG_E21_07 中的多语句表值函数完整手写环节改为结构走读（省 5 分钟）",
+      "SEG_E21_06 中的字符串/日期函数扩展练习改为只演示核心 3 个函数（省 3 分钟）",
+      "SEG_E21_10 缓冲时间压缩至 2 分钟（省 4 分钟）"
+    ],
+    "minimumCorePath": "保底完成：GO 批次作用域（K125）+ IF 漏 BEGIN...END 与 CASE 100.00 等号边界修复（K126–K128）+ 标量与内联表值函数核心结构（K122–K123）+ WHILE 防死循环要点（K129）+ 补测报告核心四格。",
+    "timeSavedMinutes": 12
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "在线 AI 角色临场追问",
+      "阿里云百炼云端临场语音合成"
+    ],
+    "localSubstitutes": [
+      "本地预览器 tsql_batch_scope_sim 离线交互模拟器",
+      "dialogue.json 内置离线提示与三级提示阶梯字幕",
+      "lab/01–04 静态 SQL 脚本与本地 SSMS 单机练习"
+    ],
+    "continuitySteps": "断网时自动切换为仅字幕与本地离线提示；教师按 F7 静音或保持纯字幕推进剧情，使用本地预览器与 lab/*.sql 完整走完 90 分钟七步闭环，不中断任何实操与验收记录。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "SEG_E21_03",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai"
+      ],
+      "promptForClass": "先不点运行！请把三项预测写到记录单：跨 GO 后 @discountRate 还在吗？30.00 元退款会触发拒绝日志吗？100.00 元会进哪个 CASE 分支？"
+    },
+    {
+      "segmentId": "SEG_E21_05",
+      "allowedActions": [
+        "quiet_F7",
+        "ask_class",
+        "reset_lab",
+        "step_back"
+      ],
+      "promptForClass": "现在证据摆在屏幕上了，请用一分钟替陈一航和唐悦向苏瑾说明：为什么这条 100.00 元明细能直接击穿原测试清单？"
+    },
+    {
+      "segmentId": "SEG_E21_07",
+      "allowedActions": [
+        "pause_F8",
+        "ask_class",
+        "trigger_ai",
+        "skip_to_next"
+      ],
+      "promptForClass": "对比内联表值函数和多语句表值函数：如果老板让你查三家合作社整月汇总，为什么不要轻易套一层 WHILE 循环？"
+    }
+  ]
+}

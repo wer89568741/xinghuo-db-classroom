@@ -1,0 +1,150 @@
+{
+  "episodeId": "E17",
+  "storyTitle": "消失的第三家合作社",
+  "storylines": ["value", "bond", "career"],
+  "pacingArchetype": "重点剧情 · 账面对齐却漏人的反转破案",
+  "opening": {
+    "page1": {
+      "title": "消失的第三家合作社",
+      "episodeBadge": "E17 · 第 9 周 · 工单 T06 · 实验五",
+      "sceneSummary": "2026 年 10 月底的研发一组，唐悦刚排好一份漂亮的合作社月报——桥头 100 元、青溪 200 元，社均 150 元，逐笔流水严丝合缝。直到陈一航把三家签约合作社的名单拖到屏幕旁边，许岚把笔尖轻轻停在县里邮件的“全部”二字下面。",
+      "hookQuestion": "账目一分钱都没算错，为什么第三家签约合作社却从报表里消失了？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": ["tang", "chen", "xu"],
+      "animationBeats": [
+        "白色微缩办公室切入：老周带着两份邮件站在入口，唐悦工位屏幕亮起月报图表",
+        "画面并排切分：左侧 2 行月报（社均 150 元） vs 右侧 3 行签约名单（COOP_C 山南合作社空缺高亮）",
+        "停顿定格：许岚推开蓝文件夹，把笔尖点在“全部签约合作社”下方，交由教师翻至目标页"
+      ]
+    },
+    "page2": {
+      "title": "本课目标与机房实验任务（K175 · 综合高级查询）",
+      "coreBusinessProblem": "用多表连接与子查询查清山南合作社（COOP_C）本月仅剩取消单、有效成交 0 元的事实，避开 LEFT JOIN+WHERE 与 NULL 均值陷阱，向运营和县助农办分别给出写清分母的 150 元与 100 元月报及零成交回访名单。",
+      "objectiveBullets": [
+        "复现内连接（150 元）与 LEFT JOIN+WHERE 右表过滤陷阱，按 SQL 执行顺序说清 C 社在哪一步被过滤",
+        "写出正确全量月报（CTE/ON + COALESCE 补零得 100/200/0 元与 100 元均值）及 NOT EXISTS 零成交名单",
+        "分清 150 元与 100 元各自回答的业务问题，并通过交叉订单集独立验证查询无硬编码"
+      ],
+      "keyKPoints": ["K175"],
+      "reviewKPoints": ["K089", "K090"],
+      "previewArtifacts": [
+        "三社月报口径对比器（INNER JOIN / LEFT JOIN+WHERE 陷阱 / 正确补零 100 元）",
+        "机房七表精简实验脚本（01–05）与学生独立实验指导书",
+        "《口径对比记录表》与《县里月报说明》回信模板"
+      ],
+      "readyCta": "进入主角电脑 · 接手 2026-10 月报对账"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E17_01",
+      "title": "第一幕 · 看起来很完美的 150 元月报",
+      "sceneType": "comic_portrait",
+      "location": "研发一组工位区",
+      "sevenStepStage": "business_problem",
+      "summary": "老周催着要给运营和县助农办发 10 月销售月报；唐悦基于 INNER JOIN 交出“社均 150 元”的报表，陈一航拿出签约名单比对，发现少了第三家山南合作社（COOP_C）。",
+      "cast": ["zhou", "tang", "chen", "xu"],
+      "plotBeats": [
+        {
+          "beatId": "B17_01",
+          "visual": "老周发来两封并列邮件截图：运营问“成交社平均卖多少”，县里问“全部签约社销售情况”",
+          "action": "唐悦核对已支付流水：桥头社 100 元、青溪社 200 元，合计 300 元、社均 150 元，单看两笔流水全对得上。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "B17_02",
+          "visual": "陈一航把 9 月签约的三社名单拖到月报窗口旁边，标出缺失的 COOP_C 山南合作社",
+          "action": "陈一航半开玩笑问“还有一家今天请假了？”，许岚笑着翻开蓝文件夹把笔停在县里来信的“全部”二字下方。",
+          "teacherStopHere": true,
+          "classQuestion": "唐悦的 150 元算术上没错，为什么现在还不能发给县里？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E17_02",
+      "title": "第二幕 · 换成左连接，屏幕为什么还是两行",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 · SQL 工作台与口径对比器",
+      "sevenStepStage": "prediction",
+      "summary": "唐悦迅速将 INNER JOIN 改为 LEFT JOIN，但保留了 WHERE o.Status = N'已支付'。在全班先预测结果后，查出 C 社当月有一笔 60 元取消单 O1703，同时提供“学生提前识破陷阱”的平滑承接分支。",
+      "cast": ["tang", "chen", "lu", "su"],
+      "plotBeats": [
+        {
+          "beatId": "B17_03",
+          "visual": "SQL 编辑器展示 LEFT JOIN + WHERE o.Status = N'已支付' 草稿，执行按钮暂未按下",
+          "action": "在按下执行前，全班先预测：改完左连接后，山南合作社会不会回到结果表里？",
+          "teacherStopHere": true,
+          "classQuestion": "先预测再运行：LEFT JOIN 后面跟着 WHERE o.Status = N'已支付'，会返回 2 行还是 3 行？"
+        },
+        {
+          "beatId": "B17_04",
+          "visual": "回查 Orders 与 OrderItem：显示 O1703（COOP_C，山南生态蜜柚 2 箱×30 元=60 元，Status=已取消）",
+          "action": "若经历过 E07，陈一航翻出第 7 集的取消单测试记录轻笑“你那杯咖啡，我好像欠到今天”；若为跳课班，则直接对照附带测试单核实 O1703 为已取消单。",
+          "teacherStopHere": true,
+          "classQuestion": "沿着 O1703 这张取消单往下看，它在 SQL 执行的哪一步被筛掉了？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E17_PROACTIVE_CATCH",
+          "label": "学生提前识破 WHERE 过滤陷阱与 NULL 补零问题",
+          "condition": "在运行反例前，全班直接指出 WHERE 会把 LEFT JOIN 退化为 INNER JOIN，并提前用 CTE/ON + COALESCE 写出三社全量月报。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "唐悦立刻点赞并在发送前拦截了问题草稿，陆工肯定全班看穿了 SQL 执行顺序；随后苏瑾仍请大家对照反例脚本确认“如果当初漏移 WHERE 或漏写 COALESCE，数字会错成什么样”，完成同口径复盘与迁移验收，全程不制造虚假返工事故。",
+          "reconvergeTo": "ACT_E17_03"
+        },
+        {
+          "branchId": "BR_E17_EXPERIENCE_TRAP",
+          "label": "学生先复现 WHERE 退化（仍为 2 行）再逐步修复",
+          "condition": "部分学生预测改成 LEFT JOIN 就会出 3 行，运行后看到屏幕仍只有 2 行产生认知冲突。",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "陆工引导大家按 FROM/JOIN → WHERE 顺序追踪 O1703 的去向，接着排查四表直接 SUM 误算 60 元与 NULL 导致 AVG 仍为 150 元的两处细节，最终独立重构出 100/200/0 元与 100 元全量社均。",
+          "reconvergeTo": "ACT_E17_03"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E17_03",
+      "title": "第三幕 · 150 元还是 100 元，以及零成交背后的助农回访",
+      "sceneType": "split_comparison",
+      "location": "研发一组讨论区与星火邮箱",
+      "sevenStepStage": "business_explanation",
+      "summary": "三社 100、200、0 元与双口径均值 150 vs 100 并排呈现。许岚追问业务口径与零成交明细，全班通过交叉订单集独立自证后发回更正月报；老周联系山南合作社，埋下助农直播伏笔。",
+      "cast": ["xu", "zhou", "tang", "chen", "su", "lu"],
+      "plotBeats": [
+        {
+          "beatId": "B17_05",
+          "visual": "大屏左侧显示 150 元（分母=2，已成交社），右侧显示 100 元（分母=3，全部签约社）及零成交回访卡（COOP_C）",
+          "action": "许岚追问：“150 元和 100 元都能算出来，到底哪个对？县里要看哪一群人？光给一个 100 元的平均数，能看出有几家没卖出去吗？”",
+          "teacherStopHere": true,
+          "classQuestion": "如果你是实习生，怎么在回信里同时把 150 元、100 元和 COOP_C 的情况向运营和县里讲清楚？"
+        },
+        {
+          "beatId": "B17_06",
+          "visual": "苏瑾抛出交叉订单测试集（A=122、B=0、C=207），校验查询是否真正通用",
+          "action": "学生独立完成迁移验证并发送更正月报邮件，把“月报四步核对清单”写入值班手册。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "B17_07",
+          "visual": "星火 IM 弹出老周回信：已将更正名单交县里并致电山南合作社，对方回复“要是上直播，我们要准备多少箱？”",
+          "action": "镜头停在山南合作社愿意参加直播的喜讯上，同时老周顺口问起新报表刷新怎么有点慢，自然衔接 E18《视图与索引》。",
+          "teacherStopHere": false
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "选择陈一航视角时，你作为发现少了 COOP_C 的协作者，在唐悦卡在左连接仍只出两行时帮她对照签约名单和 O1703 取消单，并一起补齐双口径月报；初版内连接漏行仍归属唐悦，不改变人物犯错归属。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "选择唐悦视角时，你面对自己刚算出的 150 元报表与陈一航递来的三社名单，亲自排查“为什么换了 LEFT JOIN 还是两行”，并在复盘中养成先核对分母和全集行数的习惯。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

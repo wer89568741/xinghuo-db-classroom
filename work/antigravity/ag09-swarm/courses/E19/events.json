@@ -1,0 +1,82 @@
+{
+  "episodeId": "E19",
+  "events": [
+    {
+      "eventId": "EVT_E19_CROSS_COOP_CURSOR",
+      "title": "跨社订单退货对账（157→118）与游标/集合架构规范确立",
+      "storyline": "career",
+      "firstAppearsIn": "E19",
+      "prerequisiteEvents": [],
+      "triggerCondition": "完成跨社订单 O1901（COOP_A=118, COOP_B=39 退 39 得 0, 净额 118）与三社池（净额 265）的游标步进跟踪、集合查询复算及三大反例排查",
+      "involvedRoles": [
+        "zhou",
+        "su",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "确立“跨社货款与退款必须追溯至原 OrderItem 明细与所属合作社”的结算口径，并将“集合查询优先、游标严格 LOCAL FAST_FORWARD 且必 CLOSE/DEALLOCATE”写入值班手册，沉淀为工单 08 的试算基准样本。",
+      "knowledgeIds": [
+        "K107",
+        "K108"
+      ],
+      "followUpEpisodes": [
+        "E20",
+        "E21",
+        "E22"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E19 完成跨社订单 O1901 退货对账（157→118 元，COOP_A=118、COOP_B=0）与游标五步/集合替代规范核验，已沉淀工单 08 试算样本。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当本班跳过 E17 或 E18 直接进入 E19 时启用",
+        "injectedContext": "直接提供七表跨社订单 O1901 与对照单 O1902 样本，说明运营报表已就绪，今日专门攻克按社逐笔结算与退货冲回问题。",
+        "suppressJokesOrCallbacks": [
+          "E18 老周不断刷新报表转圈圈的语音调侃",
+          "E17 咖啡赌约回扣"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E19_PENNY_HOOK_FOR_T08",
+      "title": "工单 08 待确认边界登记与“少了一分钱”试算悬念",
+      "storyline": "growth",
+      "firstAppearsIn": "E19",
+      "prerequisiteEvents": [
+        "EVT_E19_CROSS_COOP_CURSOR"
+      ],
+      "triggerCondition": "提交包含退款归属、优惠分摊与跨月冲回待确认项的交接清单后，陆工出示 10 元三等分差一分钱的试算单引出 E20",
+      "involvedRoles": [
+        "lu",
+        "su",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "把原价单品退货边界推进到 T-SQL 数值精度与优惠分摊测试，避免直接带着模糊金额口径进入直播下单封装。",
+      "knowledgeIds": [
+        "K107",
+        "K108"
+      ],
+      "followUpEpisodes": [
+        "E20",
+        "E21"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班已登记工单 08 退款与分摊待确认边界，准备在 E20 排查 T-SQL 数值精度与一分钱尾差。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "当本班单独抽取 E19 讲授游标语法时启用",
+        "injectedContext": "以标准单品退货 157→118 收尾，并将优惠分摊作为下一课思考题留白。",
+        "suppressJokesOrCallbacks": [
+          "未展开的 E20 完整金额类型代码细节"
+        ]
+      }
+    }
+  ]
+}

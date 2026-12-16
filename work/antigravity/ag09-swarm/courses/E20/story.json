@@ -1,0 +1,205 @@
+{
+  "episodeId": "E20",
+  "storyTitle": "少了一分钱",
+  "storylines": [
+    "career",
+    "growth"
+  ],
+  "pacingArchetype": "双账单勘误与业务口径请示型",
+  "opening": {
+    "page1": {
+      "title": "第 20 集 · 少了一分钱",
+      "episodeBadge": "E20 · T08A（上）· 第四幕",
+      "sceneSummary": "离县里助农直播更近了一步，合作社结算试算刚出第一版草稿。陆沉把两张试算单叠在台灯下皱起了眉：一笔 10 元优惠平分三份，账上合计只分出 9.99 元；陈一航凑近一看，指着旁边另一组数据倒吸一口凉气——实付 60 元除以原价 100 元，比例居然直接算成了 0！",
+      "hookQuestion": "程序一行错误都没报，为什么一笔账凭空少了一分钱，另一笔账的实付比例干脆归了零？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": [
+        "lu",
+        "chen",
+        "tang",
+        "xu"
+      ],
+      "animationBeats": [
+        "微缩白色办公室暖光定场，陆沉拿着两张结算试算单走到实习生 A/B 工位旁",
+        "画面切换双试算单并排特写：左侧圈出 3.33×3 = 9.99（差 0.01 元），右侧圈出 60/100 = 0（比例归零）",
+        "视角平滑推入主角电脑，打开 T-SQL 结算表达式试算工作区"
+      ]
+    },
+    "page2": {
+      "title": "本课目标与业务边界",
+      "coreBusinessProblem": "湘农鲜达合作社结算脚本在无报错情况下出现两类隐蔽失真：整数除法把实付比例截断成 0，逐行两位小数舍入让 10 元优惠分摊少了 0.01 元。研发团队必须从数据类型、变量赋值、NULL 传播与运算符优先级逐层排雷，并把无法靠技术消除的尾差归属提请业务方拍板。",
+      "objectiveBullets": [
+        "分清 T-SQL 标识符、常量与精确数据类型（DECIMAL vs INT/FLOAT、NVARCHAR vs VARCHAR、DATETIME2），彻底修复 60/100=0 整数截断与浮点误差（K109–K112）",
+        "掌握 DECLARE 局部变量默认 NULL、SET 与 SELECT 赋值在 0 行/多行查询时的关键差异及只读全局变量 @@ROWCOUNT（K113–K114）",
+        "规避 NULL 传染与 AND/OR 运算符优先级误筛，用中间值表格拆分“技术截断”与“0.01 元舍入尾差”并向许岚提交业务确认请示（K115–K118）"
+      ],
+      "keyKPoints": [
+        "K109",
+        "K110",
+        "K111",
+        "K112",
+        "K113",
+        "K114",
+        "K115",
+        "K116",
+        "K117",
+        "K118"
+      ],
+      "previewArtifacts": [
+        "七步试算交互卡片流（教学模拟）",
+        "四份 T-SQL 数据类型与表达式核对脚本（静态语法核对 / 尚待机房验证）",
+        "向许岚提交的《0.01 元尾差归属确认请示函》"
+      ],
+      "readyCta": "打开两张异常试算单，开始追查一分钱"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT_E20_01",
+      "title": "第一幕 · 灯下的两张异常试算单",
+      "sceneType": "office_chibi",
+      "location": "研发一组白色微缩办公室 · 实习生工位",
+      "sevenStepStage": "business_problem",
+      "summary": "陆沉拿着刚跑出来的两张结算单找两位实习生核账：一张 10 元优惠分三份少了 0.01 元，另一张实付比例 60/100 直接变 0。两人原以为是同一个舍入毛病，陆沉提醒先看中间值别急着下结论。",
+      "cast": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E20_01_01",
+          "visual": "办公室工位镜头，陆沉将两张试算单并排贴在白板磁贴上，保温杯放在桌角。",
+          "action": "陆沉指着第一张单：10 元满减券分给三笔订单，每笔 3.33 元，加起来只有 9.99 元，财务对账差一分钱怎么都平不了。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E20_01_02",
+          "visual": "切至陈一航与唐悦双人立绘，屏幕局部放大 60 / 100 = 0 的红色标记框。",
+          "action": "陈一航眼尖翻出第二张单：“陆工，这张更离谱，顾客实付 60 元、原价 100 元，算出来的实付比例居然是 0！”",
+          "teacherStopHere": true,
+          "classQuestion": "同样是没报错却算歪了账，大家先猜猜：60/100 变 0 和 10 元分三份得 9.99，背后的原因一样吗？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E20_02",
+      "title": "第二幕 · 先预测再试算：数据类型与隐式截断",
+      "sceneType": "virtual_pc",
+      "location": "主角电脑 · T-SQL 数据类型与精度对比区",
+      "sevenStepStage": "prediction",
+      "summary": "全班在运行脚本前对整数除法、浮点累加和中文字符长度做出预测，再对照 INT、FLOAT 与 DECIMAL(10,2) 的中间结果，把“技术截断”从“尾差谜案”中精准剥离出来。",
+      "cast": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E20_02_01",
+          "visual": "主角电脑并排呈现三组表达式：`60 / 100`、`CAST(0.1 AS FLOAT) + CAST(0.2 AS FLOAT)`、`CAST(60 AS DECIMAL(10,4)) / 100`。",
+          "action": "唐悦提出先别把浮点当救星：用 FLOAT 虽然不是 0，但二进制浮点累加有微小误差，货款必须锁定定点小数 DECIMAL。",
+          "teacherStopHere": true,
+          "classQuestion": "执行前填好预测：INT 相除 60/100 等于几？FLOAT 计算 0.1+0.2 严格等于 0.3 吗？VARCHAR(4) 放得下“黔阳冰糖橙”吗？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E20_PROACTIVE_SPLIT",
+          "label": "全班提前识破整数除法截断与循环小数尾差并非同一成因",
+          "condition": "学生在运行试算前即明确区分：60/100=0 源于 INT/INT 整数除法截断，而 10/3 产生 9.99 源于十进制无限循环小数逐行保留两位的舍入尾差。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆沉立刻点头肯定全班的类型直觉，不再演示基础弯路，直接要求学生写出带中间值的对比表达式，并同时排查 SET/SELECT 赋值与 NULL 传染隐患，起草尾差归属备选方案。",
+          "reconvergeTo": "ACT_E20_03"
+        },
+        {
+          "branchId": "BR_E20_EMPIRICAL_CHECK",
+          "label": "按直觉把两类偏差混作一谈后通过中间值拆因",
+          "condition": "部分学生认为换成 DECIMAL 或改四舍五入就能同时消灭比例为 0 与 9.99 尾差。",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "运行对比后发现：换成 DECIMAL(10,4) 立刻把 60/100 从 0 修成了 0.6000，但 10.00/3 保留两位小数三份相加依旧是 9.99，由此彻底理解两类问题的本质分界。",
+          "reconvergeTo": "ACT_E20_03"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E20_03",
+      "title": "第三幕 · 变量串单、NULL 传染与括号优先级排雷",
+      "sceneType": "split_comparison",
+      "location": "主角电脑 · 反例脚本与修复脚本分屏对照",
+      "sevenStepStage": "counterexample",
+      "summary": "排查完金额类型后，陆沉趁热放出三个自己在旧项目里踩过的坑：SELECT 查 0 行保留上一单残留金额、NULL 优惠券把实付金额整项清成 NULL、漏加括号让 AND 抢在 OR 前面漏筛低价订单。",
+      "cast": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E20_03_01",
+          "visual": "分屏左侧高亮：订单 O2099 不存在时 `SELECT @amt = Amount` 仍输出上一单的 200.00；右侧改用 `SET` 后安全归 NULL。",
+          "action": "陈一航倒吸凉气：“如果用 SELECT 赋值，查不到订单居然还拿着上一单的 200 块继续往下算，这也太隐蔽了！”",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E20_03_02",
+          "visual": "分屏展示 `100.00 - NULL = NULL`、`N'桥头社-' + NULL = NULL` 及无括号 `OR ... AND` 错筛记录对照。",
+          "action": "唐悦逐一补上 `COALESCE(@coupon, 0.00)` 和逻辑括号 `(Status = N'已支付' OR Status = N'已完成') AND Amount >= 100`，并用紧邻 `@@ROWCOUNT` 核对行数。",
+          "teacherStopHere": true,
+          "classQuestion": "在刚才三个隐患里，哪一个既不报错、又会把前一笔客户的数据串到后一笔上？怎么避免？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E20_PROACTIVE_NULL_GUARD",
+          "label": "学生主动补齐 COALESCE 与显式括号",
+          "condition": "学生在编写金额与备注拼接表达式前即主动套用 COALESCE/ISNULL 并在混合逻辑条件外加括号。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆沉把这两条直接标成团队样板写法，请学生重点把精力投入到 0.01 元尾差归属的业务请示说明中。",
+          "reconvergeTo": "ACT_E20_04"
+        }
+      ]
+    },
+    {
+      "actId": "ACT_E20_04",
+      "title": "第四幕 · 谁来决定那一分钱？向许岚呈报口径请示",
+      "sceneType": "comic_portrait",
+      "location": "研发一组主管工位 · 蓝文件夹评审",
+      "sevenStepStage": "business_explanation",
+      "summary": "两位实习生带着完整的中间值对照表找许岚汇报：技术层面已确立 DECIMAL 精确结算、清零与 NULL 防护规范；对 0.01 元分摊尾差列出三种备选方案请业务方定夺。许岚认可后抛出下一集需求微调钩子。",
+      "cast": [
+        "xu",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "BEAT_E20_04_01",
+          "visual": "正常比例立绘：许岚翻开蓝文件夹，目光落在“技术立即修复 vs 业务书面确认”两栏分界线上。",
+          "action": "许岚点头称赞：“研发没替合作社私自决定那一分钱归谁，还把原始比例、逐行舍入和三种补齐方案列齐了，这份请示我拿去跟业务方拍板。”",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "BEAT_E20_04_02",
+          "visual": "许岚微笑合上文件夹，顺手在群里发出下集预告消息。",
+          "action": "许岚补了一句：“对了，业务方刚顺口提了句退款规则只改一点点——整单退、部分退、刚好退完，下次课麻烦都试一下。”陆沉闻言默默把保温杯盖拧紧了。",
+          "teacherStopHere": false
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "以陈一航视角主导排查：我一眼盯出第二张单实付比例 60/100 竟然归零，邻座唐悦马上把 0.01 元舍入尾差和 NULL 传染一起拉表核对，两人合力交出分栏请示函。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "以唐悦视角主导排查：我先拿定点小数和二进制浮点对比把 9.99 尾差账目理顺，邻座陈一航敏锐发现 60/100 截断成 0 和 SELECT 零行残留风险，两人合力向许岚呈报。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "E03",
+  "lessonNo": 3,
+  "week": 2,
+  "title": "数据模型、实体与联系",
+  "storyTitle": "两位陈老师，五箱橙子",
+  "subtitle": "从同名纸单拆出顾客、商品、订单与订单明细，守住主外码、历史成交价与三类完整性防线",
+  "tickets": [
+    "T01"
+  ],
+  "stageId": "stage1",
+  "act": 1,
+  "room": "教室",
+  "calendarFormat": "理论",
+  "durationMinutes": 90,
+  "periods": 2,
+  "knowledgePoints": [
+    "K010",
+    "K011",
+    "K012",
+    "K013",
+    "K014",
+    "K015",
+    "K016",
+    "K017",
+    "K018",
+    "K019",
+    "K020",
+    "K021",
+    "K022",
+    "K023",
+    "K024"
+  ],
+  "prerequisites": {
+    "episodes": [
+      "E02"
+    ],
+    "knowledge": [
+      "K003",
+      "K004",
+      "K005"
+    ],
+    "skipEntryNotice": "支持独立跳过 E01/E02 直接进入 E03：开场自动加载 1 分钟两位陈老师双纸单速览卡（5 箱接单 vs 3 箱实发、今日冰糖橙 55→59 元调价），不依赖前序班级记忆。"
+  },
+  "roles": [
+    "chen",
+    "tang",
+    "zhou",
+    "lu",
+    "xu",
+    "warehouse"
+  ],
+  "heroPerspectiveSupported": true,
+  "storyPacingType": "普通剧情 · 实体拆解与完整性守门型",
+  "environment": {
+    "primaryEngine": "classroom_workshop",
+    "databaseName": "XiangNong_Stage1_EntityModel",
+    "schemaStage": "stage1",
+    "verificationLabels": [
+      "教学模拟"
+    ],
+    "offlineCapable": true,
+    "requiresRealSqlServerInPreview": false
+  },
+  "skipEntry": {
+    "supported": true,
+    "recapSummary": "9 月 8 日桥头合作社（COOP_A）两张无编号纸单均写着收货人“陈老师”和“黔阳冰糖橙”，接单记 5 箱（当时活动价 55 元/箱）、仓库记 3 箱且备注“本车已发完”。回电刚证实同一天有两位同名陈老师下单，且次日该商品已涨价至 59 元/箱。",
+    "injectedArtifacts": [
+      "9 月 8 日两位同名陈老师无编号双纸单速览卡",
+      "黔阳冰糖橙昨日活动价（55元）与今日目录价（59元）对照便签"
+    ],
+    "defaultPriorState": {
+      "coopId": "COOP_A",
+      "productId": "P1",
+      "yesterdayPrice": 55,
+      "todayPrice": 59,
+      "twoTeacherChensConfirmed": true,
+      "suppressPriorCourseCallbacks": true
+    }
+  }
+}

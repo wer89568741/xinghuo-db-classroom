@@ -1,0 +1,135 @@
+{
+  "episodeId": "E03",
+  "manifestVersion": "1.0.0",
+  "pathBaseNote": "所有 relativePath 以本文件所在目录（courses/E03/assets/）为基准，全部使用正斜杠相对路径，零盘符绝对路径。",
+  "reusedAssets": [
+    {
+      "assetId": "bg-handoff-desk",
+      "kind": "background",
+      "usage": "开场第 1 页双纸单交接主视觉背景",
+      "relativePath": "../../../../../../public/e24/assets/handoff.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "bg-office-main",
+      "kind": "background",
+      "usage": "常驻白色微缩办公室背景",
+      "relativePath": "../../../../../../public/e24/assets/office.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "logo-spark",
+      "kind": "icon",
+      "usage": "星火数科桌面与邮箱角标",
+      "relativePath": "../../../../../../public/e24/assets/spark.svg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "avatar-chen",
+      "kind": "avatar",
+      "usage": "陈一航头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-chen.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "avatar-tang",
+      "kind": "avatar",
+      "usage": "唐悦头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-tang.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "avatar-zhou",
+      "kind": "avatar",
+      "usage": "产品经理老周头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-zhou.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "avatar-lu",
+      "kind": "avatar",
+      "usage": "技术导师陆工头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-lu.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "avatar-xu",
+      "kind": "avatar",
+      "usage": "研发主管许岚头像",
+      "relativePath": "../../../../../../public/e24/assets/avatar-xu.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "portrait-chen",
+      "kind": "portrait",
+      "usage": "陈一航收起补发便签立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-chen.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "portrait-tang",
+      "kind": "portrait",
+      "usage": "唐悦拦单与尾声混合订单预告立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-tang.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "portrait-zhou",
+      "kind": "portrait",
+      "usage": "老周核实客户信息立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-zhou.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "portrait-lu",
+      "kind": "portrait",
+      "usage": "陆工讲解三层模型与完整性立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-lu.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "portrait-xu",
+      "kind": "portrait",
+      "usage": "许岚审核拆单边界立绘",
+      "relativePath": "../../../../../../public/e24/assets/portrait-xu.jpg",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "seat-chen",
+      "kind": "chibi_seat",
+      "usage": "陈一航 A 桌 Q 版工位",
+      "relativePath": "../../../../../../public/e24/assets/seat-chen.png",
+      "status": "reused_existing"
+    },
+    {
+      "assetId": "seat-tang",
+      "kind": "chibi_seat",
+      "usage": "唐悦 B 桌 Q 版工位",
+      "relativePath": "../../../../../../public/e24/assets/seat-tang.png",
+      "status": "reused_existing"
+    }
+  ],
+  "plannedNewAssets": [
+    {
+      "assetId": "e03-dual-slips-card",
+      "kind": "illustration",
+      "usage": "两位陈老师并排手写双纸单高清卡片插画",
+      "fallbackStrategy": "当前预览器用双栏纸单文字卡片实时渲染，不阻塞上课",
+      "status": "planned_optional"
+    },
+    {
+      "assetId": "e03-mixed-order-teaser",
+      "kind": "keyframe",
+      "usage": "尾声一单两品混合订单预告卡",
+      "fallbackStrategy": "当前使用前端混合订单预览卡片配合 portrait-tang.jpg 呈现",
+      "status": "planned_optional"
+    },
+    {
+      "assetId": "e03-voice-fixed-pack",
+      "kind": "bailian_tts_audio",
+      "usage": "阿里云百炼预合成固定短句音频（严禁本地语音推理）",
+      "fallbackStrategy": "离线默认采用仅字幕授课模式",
+      "status": "planned_optional"
+    }
+  ]
+}

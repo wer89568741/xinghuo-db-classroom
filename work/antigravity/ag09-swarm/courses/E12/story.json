@@ -1,0 +1,196 @@
+{
+  "episodeId": "E12",
+  "storyTitle": "全场一元，老板知道吗",
+  "storylines": [
+    "career",
+    "growth",
+    "bond"
+  ],
+  "pacingArchetype": "事故复盘与止损实操型",
+  "opening": {
+    "page1": {
+      "title": "全场一元，老板知道吗",
+      "episodeBadge": "E12 · 第 12 课 · 工单 T05 · 机房实验三",
+      "sceneSummary": "湘农鲜达测试商城刚把三款农产品标好试卖价（黔阳冰糖橙 2 元、湘西猕猴桃 3 元、炎陵黄桃 4 元）。陈一航本想只把 P1 橙子调成 1 元做活动测验，执行一条 UPDATE 后回头一刷商城页——三款水果齐刷刷全变成了“1 元”！唐悦一边按下截屏键，一边拉过椅子：“别急着重敲，先看刚才动了几行。”",
+      "hookQuestion": "SQL 明明执行成功没有报错，却显示 3 rows affected——现在能直接向商家报喜吗？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": [
+        "chen",
+        "tang",
+        "xu",
+        "lu"
+      ],
+      "animationBeats": [
+        "镜头推入测试商城三款商品价格栏从 2/3/4 瞬间齐刷刷翻牌为 1/1/1",
+        "唐悦截下“全场一元”现场图，并排弹出受影响行数 = 3 提示条",
+        "许岚在邮件窗口发来急询：先留现场，在独立副本复原并证明只改目标款"
+      ]
+    },
+    "page2": {
+      "title": "实验三 · 表的数据操作（可检验学习目标）",
+      "coreBusinessProblem": "保留测试商城误改现场，在个人独立练习副本中复原初始价格 (2,3,4)，遵循“先 SELECT 核对范围再改写”铁律，完成定向 UPDATE、显式列名 INSERT 与定向 DELETE，用受影响行数和全表回查向许岚证明修改范围未扩大。",
+      "objectiveBullets": [
+        "区分无 WHERE 更新（影响 3 行：1,1,1）与按主键定向更新（影响 1 行：1,3,4），并用显式事务 ROLLBACK 复原误改现场。",
+        "严格执行“先查后改”：先用同一 WHERE 查出唯一目标行 P1（原价 2），再改价并回查证明 P2=3、P3=4 保持不变。",
+        "完成显式列名 INSERT 新品（3→4 行）与先查后删定向 DELETE（4→3 行），向许岚提交含证据链的说明回信并补录值班手册防呆项。"
+      ],
+      "keyKPoints": [
+        "K173",
+        "K078",
+        "K079",
+        "K080"
+      ],
+      "previewArtifacts": [
+        "独立副本增删改脚本与前后回查记录",
+        "给许岚的事故说明与修复范围回信",
+        "值班手册《改价与删改前先查四步清单》"
+      ],
+      "readyCta": "打开个人独立副本，开始先查后改演练"
+    }
+  },
+  "acts": [
+    {
+      "actId": "ACT1",
+      "title": "截屏保现场：三款商品齐变一元",
+      "sceneType": "split_comparison",
+      "location": "研发一组测试商城与双人相邻工位",
+      "sevenStepStage": "business_problem",
+      "summary": "陈一航运行不带 WHERE 的改价语句后，测试商城三款水果全部标价 1 元；唐悦第一时间保留截图并阻拦盲目覆盖，明确第一原则是“保现场、看行数、换独立副本验证”。",
+      "cast": [
+        "chen",
+        "tang",
+        "xu"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B1_1",
+          "visual": "测试商城价格卡片对照：初始 (2,3,4) 翻转为 (1,1,1)",
+          "action": "展示原始语句 `UPDATE Product SET Price = 1;` 与反馈消息 `(3 rows affected)`。",
+          "teacherStopHere": true,
+          "classQuestion": "只打算调 P1 一款商品，为什么终端显示受影响行数是 3？"
+        },
+        {
+          "beatId": "B1_2",
+          "visual": "星火邮件弹出许岚指示",
+          "action": "许岚要求保留误改截图，不允许直接凭记忆乱改回去，须在独立副本核查清楚再汇报。",
+          "teacherStopHere": false
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "BR_E12_PROACTIVE_CATCH",
+          "label": "学生提前识破漏写 WHERE，拦截全店一元事故",
+          "condition": "在教师展示草稿语句尚未执行前，学生主动指出缺少 WHERE ProductID = 'P1' 并提出先 SELECT 验证。",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "陆工与唐悦当场肯定班级的风险意识：测试商城未被改乱！随后仍将原草稿作为“历史截屏反例”在显式事务的隔离副本里观察影响 3 行并立刻 ROLLBACK，确保同样练透事务止损与回查取证。",
+          "reconvergeTo": "ACT2"
+        },
+        {
+          "branchId": "BR_E12_INCIDENT_RECOVERY",
+          "label": "按原始事故路线复现并止损",
+          "condition": "班级按原草稿先在副本观察全场一元现象，再进入事务回滚与独立副本复位。",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "亲眼看到 3 行齐变 1 元后，全班体会到“无报错却造事故”的隐蔽性，顺理成章切入事务回滚与先查后改。",
+          "reconvergeTo": "ACT2"
+        }
+      ]
+    },
+    {
+      "actId": "ACT2",
+      "title": "事务回滚与“先查后改”定向修复",
+      "sceneType": "virtual_pc",
+      "location": "个人独立练习库 XiangNong_Stage4_PriceSandbox",
+      "sevenStepStage": "operation",
+      "summary": "在陆工引导下，学生在独立副本建立 (2,3,4) 起点，先演练 BEGIN TRANSACTION + 误改发现 3 行 + ROLLBACK 救回原价，再严格执行 SELECT 锁定 P1 后定向 UPDATE，回查全表证明为 (1,3,4)。",
+      "cast": [
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B2_1",
+          "visual": "查询窗口上下分屏：事务内影响 3 行与 ROLLBACK 后回查 (2,3,4)",
+          "action": "演练把高风险 UPDATE 包在显式事务里，看到影响行数不等于预期值 1 时立即执行 ROLLBACK。",
+          "teacherStopHere": true,
+          "classQuestion": "如果刚才没有开启显式事务、也没提前记下 P2 和 P3 的原价，事故发生后为什么会非常被动？"
+        },
+        {
+          "beatId": "B2_2",
+          "visual": "先查 1 行再定向改 1 行，价格向量精确变为 (1,3,4)",
+          "action": "先跑 `SELECT ProductID, Price FROM Product WHERE ProductID = 'P1';` 验证 1 行原价 2，紧接着带完全一致的 WHERE 执行 UPDATE，最后查全表证明 P2=3、P3=4 纹丝不动。",
+          "teacherStopHere": false
+        }
+      ]
+    },
+    {
+      "actId": "ACT3",
+      "title": "显式插入与先查后删：补齐增删改闭环",
+      "sceneType": "virtual_pc",
+      "location": "个人独立练习库与测试检查清单",
+      "sevenStepStage": "counterexample",
+      "summary": "苏瑾加入验收，要求在独立副本补做显式列名 INSERT 新品（P4 山南生态蜜柚 5 元）与定向 DELETE 清理，并构造主键冲突、负价格与无 WHERE 整表删除三组反例检验防线。",
+      "cast": [
+        "su",
+        "chen",
+        "tang"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B3_1",
+          "visual": "Product 表行数 3 → 4 → 3 与异常报错对照栏",
+          "action": "完成显式列名 INSERT P4（3→4 行），再故意尝试重复插入 P1 与插入价格 -2 验证实体完整性与 CHECK 约束拦截。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "B3_2",
+          "visual": "事务内无 WHERE DELETE 触发 3 行警报并 ROLLBACK 救回",
+          "action": "先查后删定向清除 P4（4→3 行），并在显式事务中演示无 WHERE DELETE 的危害与 ROLLBACK 恢复。",
+          "teacherStopHere": true,
+          "classQuestion": "日常测试造完数据要清理时，为什么绝不能偷懒按商品名称模糊删或漏写 WHERE？"
+        }
+      ]
+    },
+    {
+      "actId": "ACT4",
+      "title": "把“一元购”贴进值班手册：向许岚交付证据链",
+      "sceneType": "comic_portrait",
+      "location": "研发一组工位与星火邮箱",
+      "sevenStepStage": "business_explanation",
+      "summary": "两人并肩整理好事故原因、测试环境隔离说明、前后价格回查证据与预防清单回复许岚；唐悦把“全场一元”截图贴进值班手册配文“改价前先查”，陈一航看到她桌边已画好的拆表草图，首次认真安静下来——自然铺垫 E13。",
+      "cast": [
+        "xu",
+        "tang",
+        "chen",
+        "lu"
+      ],
+      "plotBeats": [
+        {
+          "beatId": "B4_1",
+          "visual": "许岚审阅回信并在蓝文件夹勾选“测试事故闭环”",
+          "action": "许岚确认本次仅影响独立测试副本且已凭行数与回查证明修复范围，批准补录团队操作规范。",
+          "teacherStopHere": false
+        },
+        {
+          "beatId": "B4_2",
+          "visual": "值班手册贴图特写“改价前先查”与桌角 E13 规范化拆表草图",
+          "action": "唐悦把“一元购”截图夹进值班手册，两人约定把“先查后改”写死成团队红线，并自然引出下节课的宽表重构分歧。",
+          "teacherStopHere": false
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "以陈一航第一视角面对漏写 WHERE 后的紧张与迅速复盘，唐悦在旁截屏提醒先看行数并陪着整理回信；陈一航主动承担本次漏写 WHERE 责任。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "以唐悦第一视角第一时间截下测试商城“全场一元”现场图，稳住急着重改的陈一航并共同梳理先查后改流程；本次漏写 WHERE 的归属依然是陈一航，绝不因选角互换而改写。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

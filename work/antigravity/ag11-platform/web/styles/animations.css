@@ -1,0 +1,146 @@
+/* ==========================================================================
+   星火数科全平台公共界面 · 克制动态光影与转场动效 (Animations)
+   原则：电影式克制节奏、零廉价粒子、低配模式 (.low-perf) 与系统减动效自动降级
+   维护者：art-design (AG11)
+   ========================================================================== */
+
+@keyframes agFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes agFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes agSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes agModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 电影主视觉极慢镜头呼吸（模拟晨光微移，不眩晕） */
+@keyframes agCinemaBreath {
+  0% {
+    transform: scale(1.0);
+  }
+  50% {
+    transform: scale(1.032);
+  }
+  100% {
+    transform: scale(1.0);
+  }
+}
+
+/* 暖晨光光晕克制呼吸 */
+@keyframes agWarmGlowPulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+/* 状态指示点轻脉冲（如课堂运行中/预演中） */
+@keyframes agStatusPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 166, 74, 0.5);
+  }
+  60% {
+    box-shadow: 0 0 0 8px rgba(245, 166, 74, 0);
+  }
+}
+
+/* ==========================================================================
+   实用动效类名
+   ========================================================================== */
+.ag-anim-fade-in {
+  animation: agFadeIn var(--ag-duration-base) var(--ag-ease-out) both;
+}
+
+.ag-anim-fade-up {
+  animation: agFadeUp var(--ag-duration-slow) var(--ag-ease-out) both;
+}
+
+.ag-anim-slide-left {
+  animation: agSlideInLeft var(--ag-duration-slow) var(--ag-ease-out) both;
+}
+
+.ag-anim-modal-in {
+  animation: agModalIn var(--ag-duration-base) var(--ag-ease-out) both;
+}
+
+.ag-anim-cinema-bg {
+  animation: agCinemaBreath 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ag-anim-warm-glow {
+  animation: agWarmGlowPulse 9s ease-in-out infinite;
+}
+
+.ag-anim-status-dot {
+  animation: agStatusPulse 2.4s ease-in-out infinite;
+}
+
+/* 错峰入场延迟（最多 5 档，用于启动页 5 入口与课程卡片） */
+.ag-stagger-1 { animation-delay: 40ms; }
+.ag-stagger-2 { animation-delay: 90ms; }
+.ag-stagger-3 { animation-delay: 140ms; }
+.ag-stagger-4 { animation-delay: 190ms; }
+.ag-stagger-5 { animation-delay: 240ms; }
+
+/* ==========================================================================
+   低配模式与无障碍减动效：强制零重绘动画
+   ========================================================================== */
+.low-perf .ag-anim-fade-in,
+.low-perf .ag-anim-fade-up,
+.low-perf .ag-anim-slide-left,
+.low-perf .ag-anim-modal-in,
+.low-perf .ag-anim-cinema-bg,
+.low-perf .ag-anim-warm-glow,
+.low-perf .ag-anim-status-dot {
+  animation: none !important;
+  will-change: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag-anim-fade-in,
+  .ag-anim-fade-up,
+  .ag-anim-slide-left,
+  .ag-anim-modal-in,
+  .ag-anim-cinema-bg,
+  .ag-anim-warm-glow,
+  .ag-anim-status-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+}

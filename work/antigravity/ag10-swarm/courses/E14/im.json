@@ -1,0 +1,125 @@
+{
+  "episodeId": "E14",
+  "channels": [
+    {
+      "channelId": "ch_dm_neighbor",
+      "type": "dm",
+      "name": "邻座私聊（陈一航 / 唐悦）",
+      "members": [
+        "chen",
+        "tang"
+      ]
+    },
+    {
+      "channelId": "ch_team_dev1",
+      "type": "project_group",
+      "name": "湘农鲜达 · 研发一组",
+      "members": [
+        "chen",
+        "tang",
+        "lu",
+        "xu",
+        "zhou"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E14_01",
+      "channelId": "ch_dm_neighbor",
+      "sender": "chen",
+      "order": 1,
+      "triggerCondition": "ACT_E14_01_TEST_SLIP_OPENED",
+      "text": "O1401 测试单我发邮箱了：2 箱冰糖橙按昨天 55 元算，1 箱猕猴桃按 39 元算，合计 149 元。你拆完我来拼，少一箱或多一块钱都算我赢。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "你给唐悦发了条私信：O1401 测试单发你了，历史总额 149 元，你拆完我来回连检验，保证一箱不丢。",
+        "tang": "陈一航发来私信：O1401 测试单发你邮箱了，实付 149 元。你负责拆，我来想办法证明一箱都没丢。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E14_01"
+      }
+    },
+    {
+      "msgId": "IM_E14_02",
+      "channelId": "ch_dm_neighbor",
+      "sender": "tang",
+      "order": 2,
+      "triggerCondition": "ACT_E14_02_SPURIOUS_TUPLES_FOUND",
+      "text": "刚才那个 2 行变 4 行的反例太吓人了，要不是先做交集判定，真上生产肯定拼出一堆假跨社账单。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦发来私信：刚才那个 2 行变 4 行的反例太吓人了，还好陆工让我们先做交集判定，不然真上生产就拼出假账了。",
+        "tang": "你给陈一航发了条私信：2 行拼成 4 行这个反例一定要记进笔记，拆表前必须先拿公共属性做无损检验。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E14_02"
+      }
+    },
+    {
+      "msgId": "IM_E14_03",
+      "channelId": "ch_team_dev1",
+      "sender": "lu",
+      "order": 3,
+      "triggerCondition": "ACT_E14_03_SEVEN_TABLE_CHECK",
+      "text": "七表定稿回连验算时请核清三项：0 条虚假元组、O1401 历史总额 149.00 元等于结算日志两行之和、旧三表到七表迁移严禁用当前商品价倒推历史单价。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E14_03"
+      }
+    },
+    {
+      "msgId": "IM_E14_04",
+      "channelId": "ch_dm_neighbor",
+      "sender": "tang",
+      "order": 4,
+      "triggerCondition": "ACT_E14_04_DUAL_SIGNATURE",
+      "text": "七表定稿署名页存好了，这是咱们俩第一次签在同一份正式设计底下，记得把新旧对照表一并附进邮件。",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "唐悦发来私信：七表定稿署名页存好了，第一次并排签在同一份正式设计底下，新旧对照表别忘附进邮件。",
+        "tang": "你给陈一航发了条私信：七表定稿署名页存好了，咱们第一次并排签在同一份设计底下，把旧新对照一起交陆工吧。"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E14_04"
+      }
+    },
+    {
+      "msgId": "IM_E14_05",
+      "channelId": "ch_team_dev1",
+      "sender": "zhou",
+      "order": 5,
+      "triggerCondition": "ACT_E14_04_NEXT_HOOK",
+      "text": "七表定稿辛苦啦！顺手转了封县里月报邮件过去，附件是咱们三家签约合作社名单，下节课麻烦帮我看看能不能用一个平均数同时回运营和县里。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E14_04"
+      }
+    }
+  ]
+}

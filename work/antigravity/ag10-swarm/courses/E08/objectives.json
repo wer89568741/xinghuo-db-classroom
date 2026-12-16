@@ -1,0 +1,90 @@
+{
+  "episodeId": "E08",
+  "summary": "围绕“同事宣称建好表、自己刷新三次却一片空白”的真实职场插曲，学生能够掌握 SQL Server 版本、核心服务、实例隔离、身份验证与配置管理器排错要点，熟练使用 SSMS 对象资源管理器与查询编辑器核对四项连接身份，明确四大系统库禁区、课堂沙盒与机房实机边界以及 DTA 的真实定位，并沉淀可交接的值班手册操作前核对页。",
+  "objectives": [
+    {
+      "id": "OBJ_E08_01",
+      "title": "辨析 SQL Server 版本、核心服务、实例与身份验证安全边界",
+      "description": "准确区分 Enterprise/Standard/Developer/Express 四个主要版本定位，识别数据库引擎、Agent 与 Browser 服务分工，阐明默认实例与命名实例的隔离机制，说明 Windows 身份验证与混合模式差异及禁用 sa 做日常练习的安全底线。",
+      "measurableAction": "在记录单中解释为何同主机两个命名实例下的同名数据库互不可见，并指出 Express 10GB 限制与 Developer 禁用于生产的区别。",
+      "knowledgeIds": [
+        "K060",
+        "K061",
+        "K062",
+        "K063"
+      ],
+      "bloomLevel": "理解",
+      "verificationMethod": "检查记录单概念辨析作答与双窗口案例 1（不同实例）口头/书面归因",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "business_explanation",
+          "description": "能用通俗工程语言解释默认实例与命名实例隔离机制及身份验证最小权限要求"
+        }
+      ],
+      "ideologicalFocus": "系统全局观与安全底线意识：拒绝使用最高权限账户走捷径，尊重共享实例与生产许可边界。"
+    },
+    {
+      "id": "OBJ_E08_02",
+      "title": "运用配置管理器排查服务与网络连接故障",
+      "description": "熟悉 SQL Server 配置管理器的核心排错职责，能够在遇到“无法连接到服务器”时依次定位服务运行状态、SQL Server Browser 及 Shared Memory / TCP/IP 协议与监听端口。",
+      "measurableAction": "针对“本机 SSMS 报无法连接到命名实例”的故障情景，独立写出在配置管理器中必须核查的 2 项以上关键设置。",
+      "knowledgeIds": [
+        "K061",
+        "K064"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "课堂情景抽问与记录单第四节第 2 题检查",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "business_explanation",
+          "description": "准确指出需核查数据库引擎与 Browser 服务状态及 TCP/IP 协议端口"
+        }
+      ],
+      "ideologicalFocus": "科学排错思维：面对连接失败不盲目重装，按服务层→网络协议层→客户端层逐级定位。"
+    },
+    {
+      "id": "OBJ_E08_03",
+      "title": "在 SSMS 中核对四项连接身份并排查四类“找不到表”反例",
+      "description": "熟练读懂 SSMS 对象资源管理器、查询编辑器底部状态栏与只读系统元数据函数（@@SERVERNAME / DB_NAME / SUSER_SNAME / SCHEMA_NAME），区分四大系统库与个人练习库，快速分辨不同实例、误落 master、跨架构与沙盒混用四类故障，同时厘清数据库引擎优化顾问（DTA）的真实定位。",
+      "measurableAction": "独立完成 5 组脱敏双窗口快照的差异定位与修复说明，准确辨认四大系统库用途并驳斥“用 DTA 修复连错库”的误解。",
+      "knowledgeIds": [
+        "K065",
+        "K066",
+        "K067"
+      ],
+      "bloomLevel": "分析",
+      "verificationMethod": "对照 lab/env-diagnostic-sim.mjs 教学模拟结果核验学生记录单 5 组归因与 DTA 辨析题",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "5 组快照差异归因全部准确，清楚标注两段式对象名（dbo.Product）与沙盒/机房环境口径"
+        },
+        {
+          "evidenceType": "db_query_result",
+          "description": "掌握只读四项环境核对查询语句及其返回列语义（机房实机运行标注尚待机房验证）"
+        }
+      ],
+      "ideologicalFocus": "操作前自检的职业素养：把每一条语句的落点看清楚再执行，绝不把试错垃圾留进系统库。"
+    },
+    {
+      "id": "OBJ_E08_04",
+      "title": "产出脱敏连接记录并补写值班手册动手前核对页",
+      "description": "按团队交接标准对连接信息进行脱敏记录（不暴露密码与敏感主机细节），将“辨工具→看实例→核库名→明架构”四步核对清单整理成可供后续同事接班复用的值班手册插页。",
+      "measurableAction": "提交一份零敏感信息的脱敏连接核对记录单和一份可操作的值班手册动手前核对插页。",
+      "knowledgeIds": [
+        "K063",
+        "K065",
+        "K066"
+      ],
+      "bloomLevel": "综合",
+      "verificationMethod": "检查 student/ 两份填报模板的完整性、脱敏合规性与步骤可执行性",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "完整填写动手前四步检查动作、四大系统库禁区与交接脱敏守则"
+        }
+      ],
+      "ideologicalFocus": "团队协作与交接责任：把个人踩过的坑沉淀成团队可复用的检查单，让下一位接班人少走弯路。"
+    }
+  ]
+}

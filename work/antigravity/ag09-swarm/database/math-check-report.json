@@ -1,0 +1,183 @@
+{
+  "reportVersion": "1.0.0",
+  "generatedAtUtc": "2026-12-15T08:18:28Z",
+  "verificationScope": "沙盒实算/离线算术复核",
+  "sqlServerTouched": false,
+  "protectedDatabasesTouched": [],
+  "pythonVersion": "3.12.10",
+  "sqliteVersion": "3.49.1",
+  "summary": {
+    "totalChecks": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "checkId": "stage1_e01_e05",
+      "verificationLabel": "离线算术复核",
+      "status": "PASS",
+      "details": {
+        "e01GapBoxes": 2,
+        "e02BaseTotalBoxes": 8,
+        "e04HistoricalOrderTotal": 353.0,
+        "e04WrongCurrentPriceTotal": 373.0,
+        "e04ShipmentBatchSum": 5,
+        "e05MissingCoops": [
+          "COOP_C"
+        ]
+      }
+    },
+    {
+      "checkId": "stage2_e06_e07",
+      "verificationLabel": "沙盒实算",
+      "status": "PASS",
+      "details": {
+        "hongjiangOnSaleProducts": [
+          "P1"
+        ],
+        "zeroPaidCoops": [
+          "COOP_C"
+        ],
+        "neverOrderedCoops": [],
+        "equivalenceDisproved": true
+      }
+    },
+    {
+      "checkId": "stage3_e09_e10",
+      "verificationLabel": "沙盒实算",
+      "status": "PASS",
+      "details": {
+        "e09RunsVerified": 10,
+        "e10FirstAndSecondRunIdentical": [
+          1,
+          2,
+          4,
+          5,
+          "黔阳"
+        ],
+        "e10PersonalOrderItemTests": [
+          {
+            "case": "valid",
+            "status": "ok"
+          },
+          {
+            "case": "zero_qty",
+            "status": "error"
+          },
+          {
+            "case": "missing_product",
+            "status": "error"
+          }
+        ]
+      }
+    },
+    {
+      "checkId": "stage4_e11_e14",
+      "verificationLabel": "沙盒实算",
+      "status": "PASS",
+      "details": {
+        "e11CoopARows": 8,
+        "e11CoopADistinctPhones": 3,
+        "e12MistakePrices": [
+          1,
+          1,
+          1
+        ],
+        "e12FixedPrices": [
+          1,
+          3,
+          4
+        ],
+        "e14SevenTableLosslessO1401Total": 149.0,
+        "e14SettlementMatch": true
+      }
+    },
+    {
+      "checkId": "stage5_e15_e23",
+      "verificationLabel": "沙盒实算/离线算术复核",
+      "status": "PASS",
+      "details": {
+        "e17Primary": {
+          "A": 100,
+          "B": 200,
+          "C": 0,
+          "total": 300,
+          "soldAvg": 150,
+          "allAvg": 100
+        },
+        "e17AlternateTotal": 329,
+        "ap03NullNotInTrapConfirmed": true,
+        "e19NetSettlement": {
+          "COOP_A": 118,
+          "COOP_B": 0,
+          "netTotal": 118
+        },
+        "e20CouponSplit": {
+          "each": "3.33",
+          "sum": "9.99",
+          "remainder": "0.01"
+        },
+        "e21BoundaryCasesPassed": 4,
+        "e22SingleDeductStocks": {
+          "P1": 38,
+          "P2": 57,
+          "orderTotal": 235
+        },
+        "e23LastBoxAtomicResult": {
+          "successOrders": 1,
+          "finalStock": 0
+        }
+      }
+    },
+    {
+      "checkId": "stage6_e24_xiangnong_lab_sandbox",
+      "verificationLabel": "沙盒实算/离线算术复核",
+      "note": "仅核对四表算术与表结构闭合；真实备份链/STOPAT/229权限须参照 SQL Server 实测报告或机房验证，绝不以本沙盒冒充 SQL Server 实测。",
+      "status": "PASS",
+      "details": {
+        "full": [
+          3,
+          4,
+          155
+        ],
+        "diff": [
+          4,
+          6,
+          152
+        ],
+        "time": [
+          5,
+          8,
+          148
+        ],
+        "lisiAmount": 206.0,
+        "wangwuAmount": 185.0,
+        "accidentAffected": 4,
+        "maskedPhone": "000****0002"
+      }
+    },
+    {
+      "checkId": "schema_kcode_and_hygiene",
+      "verificationLabel": "静态语法核对/离线算术复核",
+      "status": "PASS",
+      "details": {
+        "stageCount": 6,
+        "lessonCount": 24,
+        "officialKCodeCount": 175,
+        "coveredKCodeCount": 175,
+        "antiPatternCount": 13,
+        "hygieneScannedFiles": [
+          "DATA_EVOLUTION_MASTER.md",
+          "HANDOFF.md",
+          "schema-evolution.json",
+          "sql-anti-patterns.json",
+          "SQL_LAB_STANDARDS.md",
+          "synthetic-datasets.json"
+        ],
+        "placeholdersFound": 0,
+        "absolutePathsFound": 0,
+        "privacyViolationsFound": 0
+      }
+    }
+  ]
+}

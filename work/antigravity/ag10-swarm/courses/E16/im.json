@@ -1,0 +1,91 @@
+{
+  "episodeId": "E16",
+  "channels": [
+    {
+      "channelId": "CH_E16_INTERN_DM",
+      "type": "dm",
+      "name": "邻座私聊（A桌 ↔ B桌）",
+      "members": ["chen", "tang"]
+    },
+    {
+      "channelId": "CH_E16_PROJECT",
+      "type": "project_group",
+      "name": "湘农鲜达 · 月报自查群",
+      "members": ["chen", "tang", "lu", "su", "xu", "zhou"]
+    }
+  ],
+  "messages": [
+    {
+      "msgId": "IM_E16_01",
+      "channelId": "CH_E16_INTERN_DM",
+      "sender": "chen",
+      "order": 1,
+      "triggerCondition": "进入第一幕、唐悦即将点击发送月报草稿前",
+      "text": "等等，别急着点发送！我刚把三家签约合作社名单发你了——你表里只有桥头和青溪两家，山南社去哪了？",
+      "heroDependent": true,
+      "heroVariant": {
+        "chen": "我刚把三家签约合作社名单拖到你窗口旁边了——先别点发送，数数表里一共才两家！",
+        "tang": "等等，别急着点发送！我刚把三家签约合作社名单发你了——你表里只有桥头和青溪两家，山南社去哪了？"
+      },
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E16_01"
+      }
+    },
+    {
+      "msgId": "IM_E16_02",
+      "channelId": "CH_E16_PROJECT",
+      "sender": "su",
+      "order": 2,
+      "triggerCondition": "学生在第三幕首次运行 Origin = NULL 返回 0 行时",
+      "text": "查出来 0 行对吧？不是表里没缺产地，是 SQL 里任何东西跟 NULL 用等号比都不会返回 TRUE，换 IS NULL 再试一次。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E16_03"
+      }
+    },
+    {
+      "msgId": "IM_E16_03",
+      "channelId": "CH_E16_PROJECT",
+      "sender": "lu",
+      "order": 3,
+      "triggerCondition": "学生在第四幕对比 WHERE OrderAmount >= 100 与 HAVING SUM(OrderAmount) >= 100 时",
+      "text": "拿 10 月那 4 笔明细（60、40、120、80）自己手算一遍：WHERE 是在分组前把小于 100 的行先剔掉，HAVING 是分完组算完总和再筛。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E16_04"
+      }
+    },
+    {
+      "msgId": "IM_E16_04",
+      "channelId": "CH_E16_PROJECT",
+      "sender": "xu",
+      "order": 4,
+      "triggerCondition": "学生提交单表自查回信草稿并进入第五幕收尾时",
+      "text": "明细和异常单核得很实。县里要的是“全部签约社”，今天先在草稿里写清统计范围仅限已有成交 2 社，下一次课用多表查询把第三家合作社彻底追回来。",
+      "heroDependent": false,
+      "interruptible": true,
+      "silentByDefault": true,
+      "expirePolicy": {
+        "dropOnLessonSwitch": true,
+        "dropOnRerun": true,
+        "dropOnReset": true,
+        "ttlPhase": "ACT_E16_05"
+      }
+    }
+  ]
+}

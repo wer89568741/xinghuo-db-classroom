@@ -1,0 +1,98 @@
+{
+  "episodeId": "E10",
+  "summary": "学生能在独立空库中按父子表依赖顺序建立商品、客户、订单三张试运行表并落地主键、外键与非负检查约束；能在保留原有记录的前提下通过 ALTER TABLE 增补产地列并回填；能通过同伴异库首跑与本人同库幂等再跑双重检验交付可维护脚本，并独立迁移设计订单明细表。",
+  "objectives": [
+    {
+      "id": "OBJ_E10_01",
+      "title": "独立核对环境并按依赖顺序从空库建三表",
+      "description": "在机房 SSMS 中先核对实例、版本、当前练习库与建表权限（避开系统库），画出商品、客户、订单的依赖顺序图，独立建表并写入 1/2/4 行合法样本，同时验证先写订单后写客户被外键拦截。",
+      "measurableAction": "产出三表依赖顺序说明与可执行的建表初始化脚本，回查确认 Product=1 行、Customer=2 行、Orders=4 行且 P1 库存为 5。",
+      "knowledgeIds": [
+        "K172"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "核对只读环境核查输出、三表建表脚本及初始行数与边界（-5/0/8、C999/C1）回查记录。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "包含主键、非空、CHECK (Stock >= 0) 与客户外键的三表建表顺序与 DDL 脚本"
+        },
+        {
+          "evidenceType": "db_query_result",
+          "description": "三表行数 1 / 2 / 4 与 P1 库存为 5 的回查结果集"
+        },
+        {
+          "evidenceType": "db_error_message",
+          "description": "客户表为空先插订单或写入 -5 / C999 时的原始约束拒绝反馈"
+        }
+      ],
+      "ideologicalFocus": "工程交付前先查环境、守依赖顺序，不为图省事跳过检查或误操作他人库。"
+    },
+    {
+      "id": "OBJ_E10_02",
+      "title": "保留已有记录完成结构变更并补全产地值",
+      "description": "在不删表、不丢失既有 5 箱库存与 4 张订单的前提下，使用 ALTER TABLE 为 Product 增加 Origin 列，并将已有商品 P1 的产地回填为“黔阳”，区分加列后未回填（NULL）与回填完成两种状态。",
+      "measurableAction": "对比改表前后的三表行数（均为 1/2/4）、P1 库存（仍为 5）与 Origin 列值（由缺列/NULL 变为“黔阳”）。",
+      "knowledgeIds": [
+        "K172"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "检查改表前后两次快照回查结果，核实原库存与订单无损。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "改表前（缺列）与改表后（Origin='黔阳'、Stock=5、行数 1/2/4 不变）的对照回查"
+        },
+        {
+          "evidenceType": "rowcount_proof",
+          "description": "回填语句仅影响目标行（1 行）且未清空历史记录的受影响行数证据"
+        }
+      ],
+      "ideologicalFocus": "系统演化必须保护线上存量数据，严禁动辄删库重建让客户与业务蒙受损失。"
+    },
+    {
+      "id": "OBJ_E10_03",
+      "title": "通过异库首跑与同库幂等再跑完成脚本交接",
+      "description": "将脚本交给同桌在另一份独立空库盲跑（原作者不口头提示），记录首个卡点并修订；再在本人已跑过的库中二次执行同一版本脚本，确保对象已存在不报错、数据不重复写入、已有修改不丢失。",
+      "measurableAction": "交付同伴签字的异库首跑记录与本人同库再跑记录，两次运行后三表均为 1/2/4 行且 P1 库存为 5、产地为“黔阳”。",
+      "knowledgeIds": [
+        "K172"
+      ],
+      "bloomLevel": "分析",
+      "verificationMethod": "对照异库首跑卡点记录、脚本修订说明及同库再跑后的行数与产地回查，分别注明沙盒实算与机房 SQL Server 验证口径。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "包含首个失败位置、修订理由与两次运行回查证据的同伴复跑交接记录"
+        },
+        {
+          "evidenceType": "db_query_result",
+          "description": "异库首跑与同库再跑结果完全一致（1/2/4 行、Stock=5、Origin='黔阳'）的回查证明"
+        }
+      ],
+      "ideologicalFocus": "好代码不是“我电脑上能跑”，而是换一位同事在空环境也能一次跑通、重复执行也不破坏现场。"
+    },
+    {
+      "id": "OBJ_E10_04",
+      "title": "独立迁移设计订单明细表并验证双反例",
+      "description": "在个人独立练习副本中，参照三表建模经验自主建立 OrderItem（关联 Orders 与 Product，含购买数量 Quantity），完成合法写入后，分别验证数量为零与商品不存在两种异常并解释约束选型。",
+      "measurableAction": "在末尾 15 分钟独立产出 OrderItem 建表语句、正常样例 (1,'P1',2) 回查以及 Quantity=0 与 ProductID='P999' 两条反例证据和简短理由。",
+      "knowledgeIds": [
+        "K172"
+      ],
+      "bloomLevel": "综合",
+      "verificationMethod": "审查个人实验报告中的 OrderItem DDL、预测与实际反馈对照及设计说明（无真实机房结果则如实标未验）。",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "含复合主键 (OrderID, ProductID)、双外键及 CHECK (Quantity > 0) 的 OrderItem 个人设计"
+        },
+        {
+          "evidenceType": "business_explanation",
+          "description": "区分为何商品库存允许为 0（Stock >= 0）而订单购买数量必须大于 0（Quantity > 0）的业务解释"
+        }
+      ],
+      "ideologicalFocus": "约束边界来自真实业务逻辑而非死记公式：能把同类方法迁移到新表才算真正掌握。"
+    }
+  ]
+}

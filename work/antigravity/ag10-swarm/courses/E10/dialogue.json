@@ -1,0 +1,214 @@
+{
+  "episodeId": "E10",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E10_01",
+      "actId": "ACT_E10_01",
+      "speaker": "lu",
+      "emotion": "steady_smile",
+      "text": "把你们俩的建表脚本换一下。今天换到空库从零跑，谁写的代码谁先把嘴闭紧，不许在旁边远程指挥。",
+      "spokenText": "把你们俩的建表脚本换一下。今天换到空库从零跑，谁写的代码谁先把嘴闭紧，不许在旁边远程指挥。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E10_02",
+      "actId": "ACT_E10_01",
+      "speaker": "chen",
+      "emotion": "confident",
+      "text": "陆工放心，我昨晚在我自己电脑上 F5 一气呵成，一二四行全齐，冰糖橙五箱稳稳的。",
+      "spokenText": "陆工放心，我昨晚在我自己电脑上按 F5 一气呵成，一二四行全齐，冰糖橙五箱稳稳的。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "陆工放心，我昨晚在我自己电脑上 F5 一气呵成，商品一行、客户两行、订单四行全齐，冰糖橙五箱稳稳的。",
+        "tang": "（隔壁工位小陈自信拍桌）陆工放心，我昨晚在自己电脑上 F5 一气呵成，一二四行全齐，冰糖橙五箱稳稳的。"
+      }
+    },
+    {
+      "id": "DLG_E10_03",
+      "actId": "ACT_E10_01",
+      "speaker": "su",
+      "emotion": "sharp_amused",
+      "text": "“我电脑上能跑”这六个字，在测试组值班日志里已经连冠三年了。先查查你连的是个人空库还是 master，再按 F5。",
+      "spokenText": "我电脑上能跑这六个字，在测试组值班日志里已经连冠三年了。先查查你连的是个人空库还是主系统库，再按 F5。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E10_04",
+      "actId": "ACT_E10_02",
+      "speaker": "tang",
+      "emotion": "thinking",
+      "text": "等一下，业务刚说要给冰糖橙补“产地”这一列。要是删表重建，那五箱库存和四张订单不就跟着没了？先加列再回填才对吧。",
+      "spokenText": "等一下，业务刚说要给冰糖橙补产地这一列。要是删表重建，那五箱库存和四张订单不就跟着没了？先加列再回填才对吧。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "（唐悦探过头指着屏幕）等一下，业务刚说要给冰糖橙补产地这一列。删表重建的话那五箱库存不就丢了？得先加列再回填。",
+        "tang": "等一下，业务刚说要给冰糖橙补“产地”这一列。要是删表重建，那五箱库存和四张订单不就跟着没了？得保留数据先加列再回填。"
+      }
+    },
+    {
+      "id": "DLG_E10_05",
+      "actId": "ACT_E10_03",
+      "speaker": "tang",
+      "emotion": "deadpan",
+      "text": "小陈，你发来的脚本我照着在空库跑完了。一行商品、两行客户、四行订单都对——但是你昨天顺手补的产地列去哪儿了？",
+      "spokenText": "小陈，你发来的脚本我照着在空库跑完了。一行商品、两行客户、四行订单都对，但是你昨天顺手补的产地列去哪儿了？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E10_06",
+      "actId": "ACT_E10_03",
+      "speaker": "lu",
+      "emotion": "mentor_calm",
+      "text": "别光笑他，你自己的脚本在同一个库里再按一次 F5 试试。换人空库能首跑叫可移植，同库再跑不炸也不重行，才算能交班。",
+      "spokenText": "别光笑他，你自己的脚本在同一个库里再按一次 F5 试试。换人空库能首跑叫可移植，同库再跑不炸也不重行，才算能交班。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E10_07",
+      "actId": "ACT_E10_04",
+      "speaker": "su",
+      "emotion": "focused",
+      "text": "三张表过关了，最后十五分钟来道迁移题：订单明细表自己建，先插一条正常的，再分别拿数量为零和不存在的商品号来撞一下。",
+      "spokenText": "三张表过关了，最后十五分钟来道迁移题：订单明细表自己建，先插一条正常的，再分别拿数量为零和不存在的商品号来撞一下。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E10_08",
+      "actId": "ACT_E10_04",
+      "speaker": "xu",
+      "emotion": "warm_firm",
+      "text": "今天这份脚本交接记录我收进蓝文件夹了。记住把沙盒实算和机房实测分开写，没测到的地方留“待验”比硬写“通过”值钱。",
+      "spokenText": "今天这份脚本交接记录我收进蓝文件夹了。记住把沙盒实算和机房实测分开写，没测到的地方留待验比硬写通过值钱。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": false
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E10_ORDER_CHECK",
+      "label": "请陆工点评：建表/写入顺序错位",
+      "targetRole": "lu",
+      "promptTemplate": "结合当前学生遇到的父子表建表或写入报错，请陆工以带教口吻追问外键引用方向，不直接给出完整建表脚本。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "trial_build",
+      "offlineFallbackText": "陆工：先别急着改语法，看看报错提到的是哪张表引用了哪张表？客户还没建档，订单上的客户号该指向谁呢？"
+    },
+    {
+      "triggerId": "TRG_E10_ALTER_NULL",
+      "label": "请苏瑾挑刺：加了产地列但仍是 NULL",
+      "targetRole": "su",
+      "promptTemplate": "针对学生只做了 ALTER TABLE ADD Origin 却未回填或交换脚本漏掉该步骤的现象，请苏瑾从测试验收视角追问回查结果。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "trial_alter",
+      "offlineFallbackText": "苏瑾：行数 1/2/4 确实没变，可你看回查表的“产地”那一格——NULL 可不等于“黔阳”。记得把改表和回填一起写进交接脚本。"
+    },
+    {
+      "triggerId": "TRG_E10_IDEMPOTENT_RERUN",
+      "label": "请陆工验收：同库再跑为何不能删库重建",
+      "targetRole": "lu",
+      "promptTemplate": "围绕同库二次执行脚本，请陆工引导学生用存在性判断保护原有合法记录，并核对 1/2/4 行与 P1 库存 5。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "trial_peer",
+      "offlineFallbackText": "陆工：如果靠 DROP TABLE 先清库，同事已经录进去的真单子就全没了。想想怎么先判断表、列和主键在不在，再决定建不建、插不插。"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "E08–E10 三表试运行库结构（Product/Customer/Orders，1/2/4 行，P1=5）",
+        "ALTER TABLE 保留数据加 Origin 列与回填“黔阳”的工程规范",
+        "异库首跑可移植性与同库再跑幂等性验收标准"
+      ],
+      "doesNotKnowYet": [
+        "E11 宽表一个电话改八遍的具体数据",
+        "E12 全场一元购误改价事故",
+        "E14 规范化七表定稿细节与 E17 月报 C 社真相",
+        "E23 最后一箱超卖与 E24 休假交接"
+      ],
+      "allowedFocus": "引导排错顺序、工程可交接习惯与保留旧数据的安全意识",
+      "forbiddenActions": [
+        "代学生直接运行 SQL 或修改数据库",
+        "在学生独立完成 OrderItem 迁移前直接贴出完整建表答案",
+        "剧透后续规范化七表或未发生的事故剧情"
+      ],
+      "hintLadder": [
+        "先看原始报错指出的是对象冲突、主键冲突，还是外键找不到父记录？",
+        "按依赖顺序检查：Customer 在 Orders 之前建并写入；ALTER TABLE 之后要确认老记录是否已回填。",
+        "在 SQL Server 中可用 IF OBJECT_ID(...) IS NULL、IF COL_LENGTH(...) IS NULL 与 IF NOT EXISTS (...) 让脚本同库再跑也不报错不重行。"
+      ]
+    },
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "E09 已验证的 -5/0/8 库存边界与 C999/C1 客户外键对照结论",
+        "E10 同桌盲跑检验可移植性、同库再跑检验幂等性",
+        "OrderItem 个人迁移需覆盖合法样例、数量为零和商品不存在三项测试"
+      ],
+      "doesNotKnowYet": [
+        "E12 一元购改价截图",
+        "E17 第三家合作社月报漏行",
+        "E21–E24 结算函数、触发器双扣、直播抢购与备份恢复"
+      ],
+      "allowedFocus": "构造边界反例、追问回查证据与验收口径（区分沙盒实算与机房实测）",
+      "forbiddenActions": [
+        "代跑 SQL 或替学生打分",
+        "越权直接给学生写出 OrderItem 完整参考解",
+        "把沙盒实算结果说成已通过机房 SQL Server 验收"
+      ],
+      "hintLadder": [
+        "只看到“命令已成功完成”够吗？三张表现在各几行、P1 产地是不是 NULL？",
+        "把“换台空库第一次跑”和“在同一个库跑第二次”分开记录，两次分别测了什么风险？",
+        "OrderItem 里想想：库存为 0 代表卖光了，但订单明细里买 0 箱有业务意义吗？商品号不存在该靠哪类约束拦？"
+      ]
+    },
+    {
+      "roleId": "xu",
+      "knowsInThisEpisode": [
+        "E09 蓝文件夹“可以演示 / 可以上线”两栏规范",
+        "E10 试运行三表脚本需做到换人可复跑并写清已测与待验范围"
+      ],
+      "doesNotKnowYet": [
+        "E11 合作社换号引发的宽表争议",
+        "E12–E24 未发生事件"
+      ],
+      "allowedFocus": "确认交接范围、验收证据真实性与未测项的风险披露",
+      "forbiddenActions": [
+        "代替技术导师讲大段 SQL 语法课",
+        "直接给出学生个人实验报告答案"
+      ],
+      "hintLadder": [
+        "如果明天换另一位同事接手你的脚本，他只看说明不问你，能一步步跑通吗？",
+        "把沙盒验证结果和机房 SQL Server 实测结果拆成两栏写清楚，缺哪项就老实写“尚待机房验证”。",
+        "交接回信只需说清三件事：脚本版本与覆盖表、两次复跑证据、个人迁移与待验风险。"
+      ]
+    }
+  ]
+}

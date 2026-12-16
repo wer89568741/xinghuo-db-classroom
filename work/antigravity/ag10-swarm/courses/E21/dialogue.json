@@ -1,0 +1,314 @@
+{
+  "episodeId": "E21",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E21_01",
+      "actId": "ACT_E21_01",
+      "speaker": "xu",
+      "emotion": "calm_smile",
+      "text": "上一回那一分钱的尾差口径业务方确认好了。退款结算这边需求只改一点点——整单退、部分退、刚好退完、超额退，麻烦都试一下，下班前给我一份边界记录。",
+      "spokenText": "上一回那一分钱的尾差口径业务方确认好了。退款结算这边需求只改一点点，整单退、部分退、刚好退完、超额退，麻烦都试一下，下班前给我一份边界记录。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E21_02",
+      "actId": "ACT_E21_01",
+      "speaker": "lu",
+      "emotion": "wry_smile",
+      "text": "听见没，岚姐说“只改一点点”的时候，保温杯盖子最好先拧紧。",
+      "spokenText": "听见没，岚姐说只改一点点的时候，保温杯盖子最好先拧紧。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E21_03",
+      "actId": "ACT_E21_01",
+      "speaker": "su",
+      "emotion": "playful_challenge",
+      "text": "正好我手头赶着测下单流程，退款试算的初版脚本和边界清单我先发邮箱了。前二十集都是我挑你们的刺，这回换你们找我的漏洞。",
+      "spokenText": "正好我手头赶着测下单流程，退款试算的初版脚本和边界清单我先发邮箱了。前二十集都是我挑你们的刺，这回换你们找我的漏洞。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E21_04",
+      "actId": "ACT_E21_02",
+      "speaker": "chen",
+      "emotion": "curious",
+      "text": "等等，这份脚本第 1 段声明了 @discountRate 和 @paidAmount，中间隔了一行 GO，第 2 段直接拿来算折后净额——都在同一个文件里，这还能读不到吗？",
+      "spokenText": "等等，这份脚本第一段声明了折扣率和实付金额两个变量，中间隔了一行批次分隔符，第二段直接拿来算折后净额，都在同一个文件里，这还能读不到吗？",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "等等，第 1 段声明了 @discountRate 和 @paidAmount，中间隔了一行 GO，第 2 段直接拿来算折后净额——都在同一个文件里，这还能读不到吗？",
+        "tang": "唐悦你快看，第 1 段声明了 @discountRate 和 @paidAmount，中间隔了一行 GO，第 2 段直接拿来算折后净额——都在同一个文件里，这还能读不到吗？"
+      }
+    },
+    {
+      "id": "DLG_E21_05",
+      "actId": "ACT_E21_02",
+      "speaker": "tang",
+      "emotion": "focused",
+      "text": "先别急着点运行，你再往下看两处：第一，CASE 写了小于实付和大于实付，那刚好等于 100.00 元的明细落哪儿了？第二，下面那个 IF 没写 BEGIN 和 END，第二行缩进只是看起来对齐吧？",
+      "spokenText": "先别急着点运行，你再往下看两处：第一，分支条件写了小于实付和大于实付，那刚好等于一百元的明细落哪儿了？第二，下面那个条件判断没写代码块起止符，第二行缩进只是看起来对齐吧？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "一航先别急着点运行！你看 CASE 少了等于 100.00 元那一头，下面那个 IF 还没写 BEGIN 和 END，第二行缩进只是看起来对齐吧？",
+        "tang": "先别急着点运行，你看 CASE 少了等于 100.00 元那一头，下面那个 IF 还没写 BEGIN 和 END，第二行缩进只是看起来对齐吧？"
+      }
+    },
+    {
+      "id": "DLG_E21_06",
+      "actId": "ACT_E21_03",
+      "speaker": "su",
+      "emotion": "impressed",
+      "text": "行，你们先拿实付 100.00 元、退款 0.00、30.00、100.00 和 100.01 四组数据跑一遍。光嘴上挑刺不算数，把报错、误写日志和修复对照表摆我桌上。",
+      "spokenText": "行，你们先拿实付一百元、退款零元、三十元、一百元和一百点零一元四组数据跑一遍。光嘴上挑刺不算数，把报错、误写日志和修复对照表摆我桌上。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E21_07",
+      "actId": "ACT_E21_03",
+      "speaker": "chen",
+      "emotion": "excited",
+      "text": "全复现出来了！跨 GO 直接触发 137 未声明变量；30.00 元正常部分退款，结果因为 IF 没加 BEGIN...END 把异常拦截日志给写进去了；100.00 元恰好退完直接掉进 ELSE 未知状态！",
+      "spokenText": "全复现出来了！跨批次分隔符直接触发一三七号未声明变量错误；三十元正常部分退款，因为条件判断没加代码块起止符，把异常拦截日志也写进去了；一百元恰好退完直接掉进了兜底分支的未知状态！",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E21_08",
+      "actId": "ACT_E21_03",
+      "speaker": "su",
+      "emotion": "admiring",
+      "text": "我把耳机摘了。清单里确实漏了等号那一边，那句图省事的 IF 也确实会误写日志。这关算你们赢——记住今天的感觉，写完边界表再说“测过了”。",
+      "spokenText": "我把耳机摘了。清单里确实漏了等号那一边，那句图省事的条件判断也确实会误写日志。这关算你们赢，记住今天的感觉，写完边界表再说测过了。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E21_09",
+      "actId": "ACT_E21_04",
+      "speaker": "lu",
+      "emotion": "steady_mentor",
+      "text": "漏洞补完别散在临时脚本里。单条退款状态封装成标量函数 fn_CalcRefundStatus，三家合作社的区间汇总写成内联表值函数 tvf_CoopPeriodSummary。多语句表值函数留给需要多步标注的审计明细，千万别拿 WHILE 循环替代能一句写完的集合汇总。",
+      "spokenText": "漏洞补完别散在临时脚本里。单条退款状态封装成标量函数，三家合作社的区间汇总写成内联表值函数。多语句表值函数留给需要多步标注的审计明细，千万别拿循环语句替代能一句写完的集合汇总。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E21_10",
+      "actId": "ACT_E21_04",
+      "speaker": "tang",
+      "emotion": "thoughtful",
+      "text": "明白，而且输入金额和日期先过一遍 TRY_CAST 和日期函数检查，非法字符就不会把整个批处理直接炸断。内联表值函数继续用 LEFT JOIN 加 COALESCE，COOP_C 哪怕当期零成交也不会丢行。",
+      "spokenText": "明白，而且输入金额和日期先过一遍安全类型转换和日期函数检查，非法字符就不会把整个批处理直接炸断。内联表值函数继续用左连接加空值补零，山南合作社哪怕当期零成交也不会丢行。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E21_11",
+      "actId": "ACT_E21_05",
+      "speaker": "xu",
+      "emotion": "satisfied",
+      "text": "这份补测报告写得清楚：已完成静态语法核对与模拟推演、SSMS 执行计划和 137 报错待机房实测，边界值一栏不缺。工单 08A 到这里可以收口了。",
+      "spokenText": "这份补测报告写得清楚：已完成静态语法核对与模拟推演，机房环境实测和执行计划待验证，边界值一栏不缺。工单零八 A 到这里可以收口了。",
+      "ttsVoicePreset": "bailian_xu_calm_lead",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E21_12",
+      "actId": "ACT_E21_05",
+      "speaker": "su",
+      "emotion": "alert",
+      "text": "先别急着庆祝。试算函数是对上了，但我刚在测试库跑了一笔下单，后台日志里居然冒出两条扣库存记录。明天咱们把存储过程和触发器拉出来挨个对账。",
+      "spokenText": "先别急着庆祝。试算函数是对上了，但我刚在测试库跑了一笔下单，后台日志里居然冒出两条扣库存记录。明天咱们把存储过程和触发器拉出来挨个对账。",
+      "ttsVoicePreset": "bailian_su_sharp_qa",
+      "audioFile": null,
+      "pauseAfter": true
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E21_SU_SCOPE",
+      "label": "请苏瑾追问 GO 批次作用域",
+      "targetRole": "su",
+      "promptTemplate": "结合当前屏幕上的两批次 T-SQL 脚本，用测试工程师口吻向全班追问：为什么把 GO 删掉就能跑通，而留着 GO 就会在第二批报 137？不直接给出完整代码。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "tsql_batch_scope_sim.batches",
+      "offlineFallbackText": "苏瑾敲了敲屏幕上的 GO：“别把一个文件当成一次发送。SSMS 看到 GO 就会把上下两段拆成两趟发给服务器——第一趟结束时，局部变量去哪了？”"
+    },
+    {
+      "triggerId": "TRG_E21_SU_BOUNDARY",
+      "label": "请苏瑾追问等号与缩进边界",
+      "targetRole": "su",
+      "promptTemplate": "针对实付 100.00 元的退款测试，引导全班检查 CASE 表达式是否闭合了 <=0、部分退、=实付、>实付以及 NULL，并追问 IF 下方缩进第二行的真实归属。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "tsql_batch_scope_sim.boundaryCases",
+      "offlineFallbackText": "苏瑾指着 100.00 这一行：“数轴上 100 刚好卡在小于和大于中间。再看下面那段 IF，SQL Server 认的是缩进，还是 BEGIN 和 END？”"
+    },
+    {
+      "triggerId": "TRG_E21_LU_UDF",
+      "label": "请陆工点评三类自定义函数选型",
+      "targetRole": "lu",
+      "promptTemplate": "用技术导师陆沉的口吻，对比标量函数、内联表值函数与多语句表值函数的语法与适用场景，强调不要用 WHILE 替代简单集合查询。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "lab/03-内置函数与三类自定义函数核对.sql",
+      "offlineFallbackText": "陆工晃了晃保温杯：“标量函数一次吐一个值；能一句 SELECT 算完的汇总表用内联表值函数，优化器能直接展开；实在要多步插表变量再选多语句表值函数。能写集合，就别急着上 WHILE。”"
+    },
+    {
+      "triggerId": "TRG_E21_XU_ACCEPT",
+      "label": "请许岚验收补测回信口径",
+      "targetRole": "xu",
+      "promptTemplate": "以研发主管许岚口吻审阅学生的补测报告草稿，核查是否区分了静态语法核对、教学模拟与尚待机房 SQL Server 实测，以及是否清晰列出 4 组边界值。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "mail.replyTemplate",
+      "offlineFallbackText": "许岚把笔停在“已验证”三个字下面：“模拟器和静态核对通过了，机房 SQL Server 实测跑过了吗？分开写清楚，我才好签字收口。”"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "su",
+      "knowsInThisEpisode": [
+        "自己编写的初版退款试算脚本与三组基础用例（缺少 100.00 等号边界）",
+        "SQL Server GO 批分隔符特性与 Msg 137 常见报错机制",
+        "IF 缺少 BEGIN...END 引发越权执行的历史测试案例",
+        "本课末尾发现一次下单疑似出现两条扣库存流水（仅作悬念，不提前剧透 E22 解法）"
+      ],
+      "doesNotKnowYet": [
+        "E22 中存储过程与触发器双扣库存的具体代码位置与修复方案",
+        "E23 直播夜最后一箱并发超卖事故",
+        "E24 陆工休假后的交接与权限核验"
+      ],
+      "allowedFocus": "从测试边界与反例视角追问学生，鼓励学生用 0.00/30.00/100.00/100.01 四组用例和错误证据反驳原脚本",
+      "forbiddenActions": [
+        "代学生写出完整可复制的修复脚本或标量/表值函数完整答案",
+        "替教师打分或强行要求提前识破问题的班级故意犯错",
+        "提前剧透 E22 触发器双扣库存的技术细节"
+      ],
+      "hintLadder": [
+        "现象追问：把实付 100.00 元、退款 100.00 元代入原脚本，看看哪一条 WHEN 条件接住了它？",
+        "概念提示：先查 K125 批处理分隔符对局部变量作用域的影响，再查 K126 语句块与 K128 CASE 区间闭合。",
+        "局部思路：确认同一批次内声明并使用 @discountRate，给 IF 多条语句套上 BEGIN...END，并单独为 @RefundAmount = @PaidAmount 补一条分支。"
+      ]
+    },
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "E20 已确认的 DECIMAL(10,2) 金额精度规范与尾差口径",
+        "T-SQL 内置函数（字符串/日期/TRY_CAST）及三类自定义函数的语法与性能取舍",
+        "WHILE 循环防死循环护栏与集合查询优先的工程原则"
+      ],
+      "doesNotKnowYet": [
+        "E22 存储过程与触发器最终定稿",
+        "E23 并发压测与 1205 死锁现场",
+        "E24 自己休假期间的值班电话内容"
+      ],
+      "allowedFocus": "站在带教导师立场解释原理、提醒机房实测与静态核对的边界，引导学生总结可写进值班手册的编码守则",
+      "forbiddenActions": [
+        "直接输出整份教师参考脚本",
+        "把前端教学模拟结果说成已在真实 SQL Server 实测通过",
+        "越权修改实验副本或班级存档"
+      ],
+      "hintLadder": [
+        "现象追问：你写的表值函数里是直接 RETURN (SELECT ...)，还是先声明了一个 @Result TABLE 变量？",
+        "概念提示：对照 K122 标量函数、K123 内联表值函数与 K124 多语句表值函数的返回声明和调用方式。",
+        "局部思路：单值判定用 RETURNS NVARCHAR(20) 的标量函数（调用加 dbo.）；区间分社汇总用 RETURNS TABLE 的内联表值函数，保留 LEFT JOIN 防止漏社。"
+      ]
+    },
+    {
+      "roleId": "xu",
+      "knowsInThisEpisode": [
+        "E20 上报的尾差口径已由业务方确认",
+        "本课退款结算的新增业务口径（整单退/部分退/刚好退完/超额拒绝）",
+        "研发一组“区分模拟核对与机房实测”的验收红线"
+      ],
+      "doesNotKnowYet": [
+        "E22 下单封装双扣库存的具体原因",
+        "E23 直播夜是否发生正式线上事故"
+      ],
+      "allowedFocus": "从研发主管视角追问口径闭合、影响范围与验收证据的诚实标注",
+      "forbiddenActions": [
+        "替学生讲解底层 SQL 语法细节",
+        "放行未区分“尚待机房验证”和“已完成实测”的含混报告"
+      ],
+      "hintLadder": [
+        "现象追问：这份回信里写了四组退款测试，哪一组证明了“刚好退完”不会落错状态？",
+        "概念提示：检查验收报告是否明确区分了“教学模拟/静态语法核对”与“尚待机房验证”。",
+        "局部思路：按“发现的 3 处隐患—对应修复思路—4 组边界结果—待机房 SSMS 复核项”四栏补齐回信。"
+      ]
+    },
+    {
+      "roleId": "chen",
+      "knowsInThisEpisode": [
+        "E20 的精度排查过程与当前手头的苏瑾初版脚本",
+        "自己曾误以为同一文件内变量可跨 GO 共用的直觉"
+      ],
+      "doesNotKnowYet": [
+        "E22 触发器双扣库存的底层原因",
+        "E23 与 E24 的后续剧情"
+      ],
+      "allowedFocus": "作为同龄实操搭档给出简短实操提醒或对照反例点子，不抢课堂主导权",
+      "forbiddenActions": [
+        "直接贴出完整答案代码",
+        "改变自身“动手快、直觉试探”的人设归属"
+      ],
+      "hintLadder": [
+        "现象追问：我在 SSMS 里只框选下半段脚本跑的时候也见过 137，你猜和中间插 GO 是不是一回事？",
+        "概念提示：看看第一批和第二批之间那行 GO，以及 WHILE 循环里计数器有没有每次加一。",
+        "局部思路：先把两个批次合成同一批跑通变量，再单独拎出 30.00 元测一下 IF 下面第二行到底执不执行。"
+      ]
+    },
+    {
+      "roleId": "tang",
+      "knowsInThisEpisode": [
+        "E17 三社零成交左连接写法与 E20 定点小数规范",
+        "苏瑾边界清单缺少等号一侧的逻辑疑点"
+      ],
+      "doesNotKnowYet": [
+        "E22 触发器双扣库存的底层原因",
+        "E23 与 E24 的后续剧情"
+      ],
+      "allowedFocus": "作为逻辑核对搭档提醒边界闭合、NULL 防护与表值函数保留零成交合作社",
+      "forbiddenActions": [
+        "直接给出整套完整参考解",
+        "在学生编辑 SQL 时反复弹窗打断"
+      ],
+      "hintLadder": [
+        "现象追问：小于 100 和大于 100 都写了，那正好等于 100.00 和传进 NULL 怎么办？",
+        "概念提示：对照 K128 CASE 表达式的区间完整性，以及 K123 内联表值函数里对 COOP_C 的左连接保护。",
+        "局部思路：把 0.00、30.00、100.00、100.01 和 NULL 排成五格验证表，逐格核对实际分支和期望分支。"
+      ]
+    }
+  ]
+}

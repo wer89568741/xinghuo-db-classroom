@@ -1,0 +1,104 @@
+{
+  "episodeId": "E11",
+  "criteria": [
+    {
+      "id": "ACC_E11_01",
+      "category": "db_result",
+      "description": "准确诊断 RawOrderSheet（10 行宽表）中的三类设计异常：指出 COOP_A 占 8 行且残留 3 个冲突电话（0745-0000001/002/003）、说明新社 COOP_D 因主码为空触发插入异常、指出删除 O1110 后 COOP_C 信息永久丢失触发删除异常。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "对照 lab/fd-analyzer.mjs 实算指标与学生宽表异常诊断单"
+    },
+    {
+      "id": "ACC_E11_02",
+      "category": "db_result",
+      "description": "写出符合业务语义的函数依赖图，准确区分完全依赖（Quantity/UnitPrice）、部分依赖（OrderTime/ProductName 等）与传递依赖（ProductID→CoopID→CoopPhone 等），并用实例驳斥 CustomerName→CustomerID 与 ProductID→UnitPrice。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "核对学生依赖图分类标注及两条反例证伪说明"
+    },
+    {
+      "id": "ACC_E11_03",
+      "category": "db_result",
+      "description": "正确算出三组属性闭包（{ProductID}+=7属性、{OrderID}+=4属性、{OrderID,ProductID}+=13属性），经三步法化简得到 11 条最小函数依赖集 Fm，并用 L/R/LR/N 分类法证明唯一候选码 (OrderID, ProductID) 及双候选码对照题 {ProductID}/{Barcode}。",
+      "verificationLabel": "沙盒实算",
+      "mustPass": true,
+      "checkMethod": "对照 lab/fd-analyzer.mjs 闭包、最小覆盖与候选码求解输出"
+    },
+    {
+      "id": "ACC_E11_04",
+      "category": "business_evidence",
+      "description": "在回复老周的宽表诊断汇报单中，明确圈出本应只维护一次的合作社信息（CoopID → CoopName, CoopPhone），用数据证据说明改漏电话是结构冗余所致而非员工粗心。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "审核学生汇报模板中的唯一维护点说明与业务沟通表述"
+    },
+    {
+      "id": "ACC_E11_05",
+      "category": "handover_artifact",
+      "description": "完整交付个人宽表异常与依赖诊断单，并在值班手册留存供 E13 拆表直接引用的最小函数依赖清单。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核查学生交付文件完整度与师生隔离红线"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E11_01",
+      "name": "E11 学生课堂任务书与原始宽表样本",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/任务书与原始宽表样本.md"
+    },
+    {
+      "id": "DEL_E11_02",
+      "name": "设计异常诊断与函数依赖演算记录单",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/异常诊断与函数依赖记录单.md"
+    },
+    {
+      "id": "DEL_E11_03",
+      "name": "宽表诊断回信与唯一维护点汇报模板",
+      "audience": "class",
+      "required": true,
+      "relativePath": "./student/宽表诊断汇报模板.md"
+    },
+    {
+      "id": "DEL_E11_04",
+      "name": "E11 教师专用走课单与应急预案",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student-handbook.md",
+      "./student/任务书与原始宽表样本.md",
+      "./student/异常诊断与函数依赖记录单.md",
+      "./student/宽表诊断汇报模板.md"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-guide.md",
+      "./teacher-runbook.md",
+      "./lab/counterexamples.md",
+      "./teaching-plan.md",
+      "./handbook.md"
+    ],
+    "forbiddenInStudent": [
+      "教师走课单",
+      "teacher-runbook",
+      "完整教师参考解",
+      "标准答案",
+      "评分参考答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

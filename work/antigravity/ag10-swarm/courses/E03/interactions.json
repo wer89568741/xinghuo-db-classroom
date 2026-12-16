@@ -1,0 +1,266 @@
+{
+  "episodeId": "E03",
+  "primaryWidget": {
+    "widgetId": "WGT_E03_ENTITY_CLASSIFIER",
+    "widgetType": "entity_field_classifier",
+    "title": "两位陈老师纸单字段实体归类、历史价验证与完整性守门",
+    "description": "将 9 月 8 日两位同名“陈老师”双纸单及补全字段（共 12 项）拖拽或点选归入顾客、商品、订单、订单明细四张候选表，同步验算商品今日涨价（55→59 元）引发的 32 元偏差，并完成 4 组三类完整性违规数据拦截。",
+    "verificationLabel": "沙盒实算",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "verificationNote": "本交互与涨价账目复核均属教学模拟 / 离线算术复核，使用两位陈老师合成纸单，不连接真实 SQL Server。",
+      "sourceDataFile": "./lab/paper-slips-raw.json",
+      "entities": [
+        "顾客",
+        "商品",
+        "订单",
+        "订单明细"
+      ],
+      "sourceSlip": {
+        "title": "09-08 桥头合作社两位陈老师双纸单字段拆解池",
+        "fields": [
+          {
+            "id": "f_cust_id",
+            "label": "顾客编号 (CustomerID · PK)",
+            "sampleValue": "C1 / C2",
+            "targetEntity": "顾客",
+            "explanation": "区分陈明远与陈志强两位同名“陈老师”的唯一主码（K020/K022）。"
+          },
+          {
+            "id": "f_cust_name",
+            "label": "顾客姓名 (CustomerName)",
+            "sampleValue": "陈明远 / 陈志强",
+            "targetEntity": "顾客",
+            "explanation": "顾客实体的普通属性，现实中可重名，绝不可单独充当主码。"
+          },
+          {
+            "id": "f_cust_addr",
+            "label": "收货地址 (Address)",
+            "sampleValue": "麓山南路18号 / 芙蓉路28号",
+            "targetEntity": "顾客",
+            "explanation": "归属顾客档案的基本属性，与两位陈老师分别绑定。"
+          },
+          {
+            "id": "f_cust_phone",
+            "label": "合成专线 (ContactCode)",
+            "sampleValue": "合成专线-0001 / 0002",
+            "targetEntity": "顾客",
+            "explanation": "顾客联系属性，集中存于顾客表便于维护。"
+          },
+          {
+            "id": "f_prod_id",
+            "label": "商品编号 (ProductID · PK)",
+            "sampleValue": "P1",
+            "targetEntity": "商品",
+            "explanation": "唯一标识一款在售农产品的主码。"
+          },
+          {
+            "id": "f_prod_name",
+            "label": "商品名称 (ProductName)",
+            "sampleValue": "黔阳冰糖橙",
+            "targetEntity": "商品",
+            "explanation": "商品实体的固有品名属性。"
+          },
+          {
+            "id": "f_prod_price",
+            "label": "今日目录现价 (CurrentCatalogPriceYuan)",
+            "sampleValue": "59 元/箱（今早刚调价）",
+            "targetEntity": "商品",
+            "explanation": "反映商品当前对外售价，会随市场行情波动，不应用于覆盖昨日旧单。"
+          },
+          {
+            "id": "f_order_id",
+            "label": "订单编号 (OrderID · PK)",
+            "sampleValue": "O0301 / O0302",
+            "targetEntity": "订单",
+            "explanation": "唯一标识每一笔交易单头，解决两张纸缺少共同单号的问题。"
+          },
+          {
+            "id": "f_order_cust",
+            "label": "下单顾客号 (CustomerID · FK)",
+            "sampleValue": "O0301→C1 / O0302→C2",
+            "targetEntity": "订单",
+            "explanation": "订单表的外码（K021），引用顾客表主码，体现“顾客 1:N 订单”联系并受参照完整性保护（K023）。"
+          },
+          {
+            "id": "f_order_date",
+            "label": "下单日期 (OrderDate)",
+            "sampleValue": "2026-09-08",
+            "targetEntity": "订单",
+            "explanation": "记录整笔订单的成交日期，归属订单头。"
+          },
+          {
+            "id": "f_item_qty",
+            "label": "购买数量 (Quantity)",
+            "sampleValue": "O0301买5箱 / O0302买3箱",
+            "targetEntity": "订单明细",
+            "explanation": "属于“订单—商品”M:N 联系的属性，须满足用户定义完整性（Quantity > 0，K024）。"
+          },
+          {
+            "id": "f_item_deal_price",
+            "label": "历史成交单价 (DealUnitPriceYuan)",
+            "sampleValue": "55 元/箱（昨日活动价锁定）",
+            "targetEntity": "订单明细",
+            "explanation": "必须固化在订单明细中，避免商品今日涨至 59 元后把昨日 440 元老账错算成 472 元（虚增 32 元）。"
+          }
+        ]
+      },
+      "priceFreezeComparison": {
+        "yesterdayPriceYuan": 55,
+        "todayCatalogPriceYuan": 59,
+        "orders": [
+          {
+            "orderId": "O0301",
+            "customerId": "C1",
+            "qty": 5,
+            "historicalTotal": 275,
+            "wrongCurrentTotal": 295,
+            "delta": 20
+          },
+          {
+            "orderId": "O0302",
+            "customerId": "C2",
+            "qty": 3,
+            "historicalTotal": 165,
+            "wrongCurrentTotal": 177,
+            "delta": 12
+          }
+        ],
+        "sumHistoricalYuan": 440,
+        "sumWrongCurrentYuan": 472,
+        "totalOverchargeYuan": 32
+      },
+      "integrityGatekeeperCases": [
+        {
+          "id": "IG_E03_01",
+          "sample": "Customer(CustomerID = NULL, CustomerName = '王老师')",
+          "shouldReject": true,
+          "integrityType": "实体完整性（K022）",
+          "reason": "主码 CustomerID 不允许取空值 NULL。"
+        },
+        {
+          "id": "IG_E03_02",
+          "sample": "Orders(OrderID = 'O0301', CustomerID = 'C2')（O0301 已存在）",
+          "shouldReject": true,
+          "integrityType": "实体完整性（K022）",
+          "reason": "主码 OrderID 必须唯一，不能重复录入两张 O0301。"
+        },
+        {
+          "id": "IG_E03_03",
+          "sample": "Orders(OrderID = 'O0303', CustomerID = 'C999')（顾客表无 C999）",
+          "shouldReject": true,
+          "integrityType": "参照完整性（K023）",
+          "reason": "外码 CustomerID 必须指向顾客表中已存在的有效主码，拦住无主孤儿单。"
+        },
+        {
+          "id": "IG_E03_04",
+          "sample": "OrderItem(OrderID = 'O0301', ProductID = 'P1', Quantity = -2, DealUnitPriceYuan = 55)",
+          "shouldReject": true,
+          "integrityType": "用户定义完整性（K024）",
+          "reason": "订购箱数违反业务取值范围（Quantity 必须大于 0）。"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "stepId": "STEP_E03_01",
+        "title": "第 1 步：完成同名与涨价双预测",
+        "prompt": "拆表前先判断：仅靠“陈老师”能否区分两笔订单？冰糖橙涨到 59 元后，昨天订单金额要不要改？",
+        "expectedOutcome": "记录全班初始判断；提前识破者直接进入字段拆解挑战。"
+      },
+      {
+        "stepId": "STEP_E03_02",
+        "title": "第 2 步：12 个纸单字段精准归位",
+        "prompt": "把待归类字段池中的 12 项逐一送入顾客、商品、订单、订单明细四个实体框并点击核验。",
+        "expectedOutcome": "12/12 归类通过，明晰 1:N 与 M:N 联系属性位置。"
+      },
+      {
+        "stepId": "STEP_E03_03",
+        "title": "第 3 步：切换涨价对照并复核 32 元偏差",
+        "prompt": "触发商品今日调价（55→59 元），核对冻结历史成交价 440 元与误用现价 472 元的差异。",
+        "expectedOutcome": "用数字实证为何必须将 DealUnitPriceYuan 存入 OrderItem。"
+      },
+      {
+        "stepId": "STEP_E03_04",
+        "title": "第 4 步：三类完整性守门员判定与物流追问",
+        "prompt": "逐条拦截 4 条违规记录并标明触犯的完整性类型，列出待找仓库确认的三项物流事实。",
+        "expectedOutcome": "4/4 拦截判定正确，收起补发便签，产出可交付草图。"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VAL_E03_01",
+        "description": "12 个纸单字段全部归入正确实体（特别是 Quantity 与 DealUnitPriceYuan 归入订单明细）。",
+        "checkType": "exact_match_count",
+        "expected": 12
+      },
+      {
+        "ruleId": "VAL_E03_02",
+        "description": "涨价账目离线算术闭合：历史总额 440 元、误用现价 472 元、虚增偏差 32 元。",
+        "checkType": "arithmetic_invariant",
+        "expected": {
+          "sumHistoricalYuan": 440,
+          "sumWrongCurrentYuan": 472,
+          "totalOverchargeYuan": 32
+        }
+      },
+      {
+        "ruleId": "VAL_E03_03",
+        "description": "4 组三类完整性违规样例全部判定拦截并准确匹配 K022/K023/K024。",
+        "checkType": "exact_match_count",
+        "expected": 4
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E03_NAME_AS_PK",
+        "title": "反例 1：直接拿“顾客姓名”作主码",
+        "wrongAssumption": "每条顾客记录本来就有姓名，用姓名当主码可以少建一个编号字段。",
+        "observedFailure": "9 月 8 日两位陈老师姓名碰撞，第二位无法录入或两单混成一人，补发极易发错地址。",
+        "rootCause": "姓名不具备现实唯一性，不是候选码（K020），必须使用独立 CustomerID。"
+      },
+      {
+        "id": "CE_E03_NO_HISTORY_PRICE",
+        "title": "反例 2：订单明细不存历史成交价，只查商品现价",
+        "wrongAssumption": "商品表已有单价列，订单明细再存单价属于数据冗余。",
+        "observedFailure": "次日冰糖橙由 55 元涨至 59 元，昨日两单总账由 440 元被篡改至 472 元，凭空多收老顾客 32 元。",
+        "rootCause": "混淆了“当前目录价（商品属性）”与“下单历史成交价（订单—商品联系属性）”。"
+      },
+      {
+        "id": "CE_E03_BLIND_RESHIP",
+        "title": "反例 3：看见 5 箱减 3 箱直接让仓库补发 2 箱",
+        "wrongAssumption": "拆出四张表算清两单后，5 减 3 等于 2 就可以立刻下令补发。",
+        "observedFailure": "仓库所记 3 箱“本车已发完”可能是 C2 整单，盲目补发给 C1 会造成重复发货或货损。",
+        "rootCause": "四张核心业务表不自动包含分批装车与签收事实，必须按单号向仓库核实物流凭据。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "教师点击“重置归类”将 12 个字段退回待选池、关闭涨价对比开关，清空课堂演示状态且不删已保存班级存档。",
+      "verificationAfterRecovery": "确认待归类字段池恢复 12 项、四实体容器清空、标价恢复 55 元基准，可随时重演。"
+    },
+    "executionMode": "[沙盒实时计算]",
+    "sourceDatasetRef": "lab/paper-slips-raw.json",
+    "classroomPredictionPrompt": "全班先算一笔账：昨天两位陈老师按 55 元活动价分别买了 5 箱和 3 箱，今早冰糖橙涨到 59 元。如果系统里只存商品表里的当前价格，今天查昨日总额会多出多少钱？这笔账该怎么记才不坑老客户？",
+    "businessValueSummary": "通过唯一编号解开重名死结、通过订单明细冻结历史成交价避免 32 元账目篡改，并划清“关系模型能管账”与“签收凭据须向仓库核实”的工程边界。"
+  },
+  "auxiliaryWidgets": [
+    {
+      "widgetId": "WGT_E03_INTEGRITY_GATE",
+      "title": "三类完整性守门员自查卡（K022–K024）",
+      "purpose": "下半场逐条演示实体完整性、参照完整性与用户定义完整性拦截过程。"
+    }
+  ],
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "suite": "AG12 Real Browser E2E Regression & Visual Evidence",
+  "startedAt": "2026-12-15T14:44:23.378Z",
+  "finishedAt": "2026-12-15T14:45:28.439Z",
+  "port": 4330,
+  "browser": "Microsoft Edge (Playwright Chromium)",
+  "verificationScope": "Offline Mock Fixture & Teaching Simulation Browser E2E ONLY (Zero Live SQL Server Writes)",
+  "liveSqlServerWrites": false,
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "passRate": "100%",
+    "screenshotCount": 20
+  },
+  "checks": [
+    {
+      "scenario": "B",
+      "name": "Legacy 4-table DB read-only Object Explorer expand",
+      "status": "PASS",
+      "detail": "XiangNong_Lab without E24FourTables expanded to all 4 tables"
+    },
+    {
+      "scenario": "B",
+      "name": "Protected DB Properties dialog",
+      "status": "PASS",
+      "detail": "Opens cleanly with clear Chinese read-only protection banner"
+    },
+    {
+      "scenario": "C/J",
+      "name": "Protected DB write protection & clear Chinese disabled reason",
+      "status": "PASS",
+      "detail": "Backup disabled with reason: 当前是已有实验数据库，已进入只读保护。"
+    },
+    {
+      "scenario": "F",
+      "name": "Web SSMS Backup History distinct states",
+      "status": "PASS",
+      "detail": "Displays native_ssms, prior_round, current_round, history_without_file, file_without_complete_history without generic empty message"
+    },
+    {
+      "scenario": "E",
+      "name": "Win11 File Explorer navigation, sorting, properties, filtering & delete protection",
+      "status": "PASS",
+      "detail": "Verified 5 entries, breadcrumbs, Back/Forward/Up, 4-column sort, F5, Properties, real file read-only, virtual bin isolation"
+    },
+    {
+      "scenario": "G/H",
+      "name": "SSMS Restore Device Picker & Header/Chain Verification",
+      "status": "PASS",
+      "detail": "Matched Explorer file list, verified HEADERONLY plan, REPLACE unchecked by default"
+    },
+    {
+      "scenario": "D/M",
+      "name": "Teacher 3-choice switcher, independent space XN24_S2 & browser reload persistence",
+      "status": "PASS",
+      "detail": "Persisted {\"spaceId\":\"XN24_S2\",\"root\":\"XN24_S2\",\"envMode\":\"real\"} after reload"
+    },
+    {
+      "scenario": "D",
+      "name": "Mode switching between existing read-only and simulation",
+      "status": "PASS",
+      "detail": "Cleanly switched XN24_S2 -> view_existing -> simulation"
+    },
+    {
+      "scenario": "L",
+      "name": "Zero console/page errors (Mock Fixture 1920x1080)",
+      "status": "PASS",
+      "detail": "0 pageerrors, 0 console.errors"
+    },
+    {
+      "scenario": "L",
+      "name": "Non-regression: Opening, Living Office, Role Q&A, Shoulder Transition, F7 & F8",
+      "status": "PASS",
+      "detail": "All cinema, office, transition, and pause controls verified"
+    },
+    {
+      "scenario": "L",
+      "name": "Desktop window management",
+      "status": "PASS",
+      "detail": "Drag, 4-edge & 4-corner resize, maximize, restore, taskbar switching"
+    },
+    {
+      "scenario": "I/K",
+      "name": "Simulation 4-table setup, Backup Dialog & cross-window Explorer refresh",
+      "status": "PASS",
+      "detail": "Created XiangNong_Lab, ran 01, backed up XiangNong_Lab.bak, verified in Explorer"
+    },
+    {
+      "scenario": "L",
+      "name": "Resolution 1920x1080 layout & zero-error check",
+      "status": "PASS",
+      "detail": "Zero horizontal overflow, dialogs within bounds, 0 console/page errors"
+    },
+    {
+      "scenario": "L",
+      "name": "Resolution 1366x768 layout & zero-error check",
+      "status": "PASS",
+      "detail": "Zero horizontal overflow, dialogs within bounds, 0 console/page errors"
+    },
+    {
+      "scenario": "L",
+      "name": "Resolution 1024x768 layout & zero-error check",
+      "status": "PASS",
+      "detail": "Zero horizontal overflow, dialogs within bounds, 0 console/page errors"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-mock-db-properties-readonly.png",
+      "label": "Protected Legacy DB Properties (Read-Only)",
+      "viewport": "1920x1080",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/02-mock-disabled-backup-reason.png",
+      "label": "Protected DB Tasks->Backup Disabled with Chinese Reason",
+      "viewport": "1920x1080",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/03-mock-backup-history-states.png",
+      "label": "Web SSMS Backup History 6-State Distinction",
+      "viewport": "1920x1080",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/04-mock-explorer-backup-dir.png",
+      "label": "Windows 11 File Explorer Authorized Backup Directory",
+      "viewport": "1920x1080",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/05-mock-explorer-properties.png",
+      "label": "Explorer Right-Click Properties on Real Backup File",
+      "viewport": "1920x1080",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/06-mock-ssms-device-picker.png",
+      "label": "SSMS Restore Device Picker (Identical File List to Explorer)",
+      "viewport": "1920x1080",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/07-mock-ssms-restore-verified.png",
+      "label": "SSMS Restore Dialog Verified Header & Unchecked REPLACE",
+      "viewport": "1920x1080",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/08-mock-env-switcher-3choice.png",
+      "label": "Teacher 3-Choice Environment Switcher",
+      "viewport": "1920x1080",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/09-mock-independent-space-xn24s2.png",
+      "label": "Independent Lab Space XN24_S2 Active",
+      "viewport": "1920x1080",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/10-sim-opening-cover.png",
+      "label": "Opening Animation & Cover",
+      "viewport": "1920x1080",
+      "mode": "simulation"
+    },
+    {
+      "file": "screenshots/11-sim-living-office-qa.png",
+      "label": "Living Office & Role Q&A UI",
+      "viewport": "1920x1080",
+      "mode": "simulation"
+    },
+    {
+      "file": "screenshots/12-sim-shoulder-transition.png",
+      "label": "Over-the-Shoulder Transition to Desktop",
+      "viewport": "1920x1080",
+      "mode": "simulation"
+    },
+    {
+      "file": "screenshots/13-sim-f7-f8-pause.png",
+      "label": "F7 Quiet & F8 Full Pause Overlay",
+      "viewport": "1920x1080",
+      "mode": "simulation"
+    },
+    {
+      "file": "screenshots/14-sim-ssms-backup-dialog.png",
+      "label": "Simulation SSMS Backup Dialog",
+      "viewport": "1920x1080",
+      "mode": "simulation"
+    },
+    {
+      "file": "screenshots/15-vp-1920x1080-ssms.png",
+      "label": "SSMS Layout at 1920x1080",
+      "viewport": "1920x1080",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/16-vp-1920x1080-explorer.png",
+      "label": "Explorer Layout at 1920x1080",
+      "viewport": "1920x1080",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/15-vp-1366x768-ssms.png",
+      "label": "SSMS Layout at 1366x768",
+      "viewport": "1366x768",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/16-vp-1366x768-explorer.png",
+      "label": "Explorer Layout at 1366x768",
+      "viewport": "1366x768",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/15-vp-1024x768-ssms.png",
+      "label": "SSMS Layout at 1024x768",
+      "viewport": "1024x768",
+      "mode": "offline_mock_fixture"
+    },
+    {
+      "file": "screenshots/16-vp-1024x768-explorer.png",
+      "label": "Explorer Layout at 1024x768",
+      "viewport": "1024x768",
+      "mode": "offline_mock_fixture"
+    }
+  ],
+  "defects": []
+}

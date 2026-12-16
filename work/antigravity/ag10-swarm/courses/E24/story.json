@@ -1,0 +1,269 @@
+{
+  "episodeId": "E24",
+  "storyTitle": "陆工今天休假",
+  "storylines": ["career", "growth", "bond", "value"],
+  "pacingArchetype": "独立接班与四线总收官型",
+  "opening": {
+    "page1": {
+      "title": "第 24 课 · 陆工今天休假",
+      "episodeBadge": "终幕 · 工单 T10 · 实习最后一天",
+      "sceneSummary": "清晨的研发一组办公室，陆工工位上的格子衫不见了，只剩那只带磕痕的保温杯静静放在桌边。许岚拿出夹着入职首日两张纸单的蓝文件夹，苏瑾把值班手册翻回第一页：“今天你们只能在旁边看。”",
+      "hookQuestion": "陆工不在岗的这一天，如果突发故障或误操作，你留下的备份和权限方案能经得起同事独立接班吗？",
+      "visualRef": "../../../../../public/e24/assets/office.jpg",
+      "speakers": ["xu", "su", "chen", "tang"],
+      "animationBeats": [
+        "引用并适配 AG06 两页开场独立样片接口（work/ag06-opening/index.html）：opening.go(1) 展示陆工空座与值班接班氛围",
+        "宿主通过 openingchange 同步页号与安静/暂停态，绝不在时间到达时自动跳进工位"
+      ]
+    },
+    "page2": {
+      "title": "今日值班任务与可检验目标",
+      "coreBusinessProblem": "在四表练习库 XiangNong_Lab 中，既要证明完整、差异与事务日志备份能另库还原并精准躲过全店一元误改价，又要在满足客服核对配送的同时守住顾客表隐私，最终交付一份让同事照着就能独立走通的值班交接单。",
+      "objectiveBullets": [
+        "区分三种恢复模式，建立完整（3单/155库存）、差异（4单/152库存）与连续事务日志备份链",
+        "不覆盖原库，运用 NORECOVERY/RECOVERY、文件重定位 MOVE 与本机 STOPAT 完成四库对比验证（含李四 206 元与王五 185 元）",
+        "辨析分离/附加、导入/导出与整库备份还原的适用边界",
+        "用四级安全模型、脱敏视图与 GRANT/REVOKE 验证最小权限（229 拒绝与同连接 REVERT），并分清可证数据与待仓库核实的物流事实"
+      ],
+      "keyKPoints": [
+        "K163", "K164", "K165", "K166", "K167", "K168", "K169", "K170",
+        "K144", "K145", "K146", "K147", "K148", "K149", "K150", "K151",
+        "K152", "K153", "K154", "K155", "K156"
+      ],
+      "previewArtifacts": [
+        "四库对照结果（XiangNong_Lab / _Full / _Diff / _Time）",
+        "客服最小权限 6 步验证记录（教师演示）",
+        "值班交接回信与六项学期成果归档索引"
+      ],
+      "readyCta": "进入研发一组工位（由教师手动触发 openingend / 去工位）"
+    },
+    "ag06OpeningAdapter": {
+      "entryPath": "../../../../../work/ag06-opening/index.html",
+      "specDocPath": "../../../../../work/ag06-opening/正式课件接入.md",
+      "hostEvents": ["opening.ready", "opening.go(1)", "opening.go(2)", "opening.command", "openingchange", "openingend", "opening.stop()"]
+    }
+  },
+  "acts": [
+    {
+      "actId": "act_01",
+      "title": "第 1 幕 · 空着的工位与课前预测",
+      "sceneType": "office_chibi",
+      "location": "研发一组微缩办公室（陆工工位锁定空座）",
+      "sevenStepStage": "business_problem",
+      "summary": "陆工休假获批，保温杯留在桌上。许岚发来交班邮件，夹回入职首日两张纸单，要求在独立练习库准备备份并先回答“只有昨晚备份时今天的新单去哪了”。",
+      "cast": ["xu", "su", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "b01_1",
+          "visual": "办公室后排左侧陆工椅子保持空座（复位也不可回座），主角桌屏幕弹出新邮件徽标",
+          "action": "学生打开星火邮箱读许岚《陆工今天休假，你们接班》并回看存档的首日两张纸单",
+          "teacherStopHere": true,
+          "classQuestion": "如果只有昨晚的完整备份，今天刚下的新订单能找回来吗？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "br_01_proactive",
+          "label": "学生主动提出需要差异/日志备份兜底",
+          "condition": "全班在预测阶段直接指出单靠昨晚完整备份会丢今日新单，须结合差异或事务日志备份",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "许岚点头认可判断方向，要求学生别停在口头判断，立刻在独立练习库用四库实物验证能找回哪几笔生意。",
+          "reconvergeTo": "act_02"
+        },
+        {
+          "branchId": "br_01_common",
+          "label": "学生误以为有完整备份即可全找回",
+          "condition": "部分学生认为只要做过完整备份就能恢复今天全部订单",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "苏瑾暂不点破，约定等第 4 幕另库还原 _Full 后，拿李四的单号当场对照答案。",
+          "reconvergeTo": "act_02"
+        }
+      ]
+    },
+    {
+      "actId": "act_02",
+      "title": "第 2 幕 · 核对环境、四表建库与首次完整备份",
+      "sceneType": "virtual_pc",
+      "location": "主角虚拟电脑 · 网页/机房 SSMS",
+      "sevenStepStage": "operation",
+      "summary": "跑 00 检查实例与备份目录，按四表手册新建 XiangNong_Lab（恢复模式 FULL），执行 01 初始化 3 订单 / 4 明细 / 155 库存并完成首次完整备份 XiangNong_Lab.bak。",
+      "cast": ["chen", "tang", "su"],
+      "plotBeats": [
+        {
+          "beatId": "b02_1",
+          "visual": "SSMS 对象资源管理器展开 XiangNong_Lab 四张表与备份成功回执",
+          "action": "确认恢复模式为 FULL 并生成基线完整备份，记下当前 3 单、4 明细、155 库存",
+          "teacherStopHere": false,
+          "classQuestion": "如果实例里已经存在同名库，为什么脚本要直接拦停而不覆盖？"
+        }
+      ]
+    },
+    {
+      "actId": "act_03",
+      "title": "第 3 幕 · 李四 O24051 报单、差异备份与“此电脑”查文件",
+      "sceneType": "virtual_pc",
+      "location": "主角虚拟电脑 · 星火 IM + SSMS + 此电脑",
+      "sevenStepStage": "observation",
+      "summary": "客服小林报单 O24051（李四：冰糖橙 2 箱 + 安化黑茶 1 盒 = 206 元）。执行 02 后变为 4 单 / 6 明细 / 152 库存；做差异备份并到“此电脑”核对两份 .bak 文件大小与时间。",
+      "cast": ["kefu", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "b03_1",
+          "visual": "此电脑目录并排展示 XiangNong_Lab.bak 与 XiangNong_Lab_diff.bak 属性",
+          "action": "核对删除 SSMS 目标行不会删掉磁盘原文件，比较两份备份大小与修改时间",
+          "teacherStopHere": true,
+          "classQuestion": "差异备份文件更小，它能不靠完整备份单独还原成一个新库吗？"
+        }
+      ]
+    },
+    {
+      "actId": "act_04",
+      "title": "第 4 幕 · 另库还原（_Full/_Diff）与两库/三库对比",
+      "sceneType": "split_comparison",
+      "location": "主角虚拟电脑 · SSMS 还原对话框与结果对比区",
+      "sevenStepStage": "counterexample",
+      "summary": "按许岚邮件要求证明两份备份可用：先另库还原 _Full（RECOVERY）跑 03，看到李四 206 元不在其中；再用完整（NORECOVERY）接差异（RECOVERY）还原 _Diff 跑 04，证实两库差异与重定位防 1834 的必要性。",
+      "cast": ["xu", "su", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "b04_1",
+          "visual": "三库对比结果表：原库 4/6/152、_Full 3/4/155、_Diff 4/6/152",
+          "action": "逐项比对 O24051 在三个库中的存在状态与库存变化，同时辨析分离/附加与导入/导出局限",
+          "teacherStopHere": true,
+          "classQuestion": "为什么还原 _Diff 的第一步必须选 NORECOVERY 让库停在“正在还原”状态？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "br_04_proactive",
+          "label": "学生提前勾选重定位与 NORECOVERY 一次走通",
+          "condition": "学生在还原 _Diff 前主动指出要修改 .mdf/.ldf 新路径且第一步必须保持 NORECOVERY",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "苏瑾在值班手册里调出独立恢复顺序推演台，让学生用 3117 与 1834 反例说明“如果同事照着漏勾这一步会看到什么报错”。",
+          "reconvergeTo": "act_05"
+        },
+        {
+          "branchId": "br_04_error",
+          "label": "学生漏选 NORECOVERY 或未改物理文件名触发 3117/1834",
+          "condition": "操作或推演中触发 3117/1834 拦截提示",
+          "isStudentProactiveCatch": false,
+          "outcomeSummary": "对照值班手册错误码速查表定位成因，重新从完整基线按 NORECOVERY → 差异 RECOVERY 完成 _Diff 还原。",
+          "reconvergeTo": "act_05"
+        }
+      ]
+    },
+    {
+      "actId": "act_05",
+      "title": "第 5 幕 · 日志备份一与王五 O24052 记录本机时钟",
+      "sceneType": "virtual_pc",
+      "location": "主角虚拟电脑 · SSMS",
+      "sevenStepStage": "prediction",
+      "summary": "先备第 1 段事务日志 XiangNong_Lab_Log1.trn；执行 05 写入王五订单 O24052（185 元，变为 5 单 / 8 明细 / 148 库存），并抄录本机服务器提交后时间。",
+      "cast": ["chen", "tang", "zhou"],
+      "plotBeats": [
+        {
+          "beatId": "b05_1",
+          "visual": "结果区高亮“请记住这个恢复时间”与 5 单 / 8 明细 / 148 库存",
+          "action": "学生手写抄录本机时间戳，预测如果稍后发生批量误操作该怎么同时保住原价和王五订单",
+          "teacherStopHere": true,
+          "classQuestion": "日志备份记录的是整库拷贝还是连续事务变更？为何不能抄别人屏幕上的时间？"
+        }
+      ]
+    },
+    {
+      "actId": "act_06",
+      "title": "第 6 幕 · 全店一元改价演练与工作群紧急响应",
+      "sceneType": "comic_portrait",
+      "location": "主角虚拟电脑 · 研发一组工作群",
+      "sevenStepStage": "counterexample",
+      "summary": "在教师发令后仅对练习原库执行 06 模拟误改价（4 款商品全变 1 元）。工作群连续响起四条消息：客服汇报客户询问、老周强调王五 185 元不能丢、邻座意识到差异备份里没有王五、许岚拍板保留事故原库另库验证。",
+      "cast": ["kefu", "zhou", "xu", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "b06_1",
+          "visual": "研发一组工作群 4 条消息按教师节奏依次出现，原库商品价格列全变为 1.00",
+          "action": "全班确认两个硬恢复条件：找回 4 商品原价 + 保住王五 O24052（185 元），绝不覆盖事故原库",
+          "teacherStopHere": true,
+          "classQuestion": "既不能直接用 _Diff（会丢王五），又不能留原库（全是一元），下一步必须先做什么备份？"
+        }
+      ]
+    },
+    {
+      "actId": "act_07",
+      "title": "第 7 幕 · 日志备份二、时间线 STOPAT 还原与四库对比",
+      "sceneType": "split_comparison",
+      "location": "主角虚拟电脑 · SSMS 时间线 + 07 四库对比",
+      "sevenStepStage": "root_cause",
+      "summary": "对事故原库做第 2 段日志备份 XiangNong_Lab_Log2.trn，通过时间线指定 05 正常时间另库还原至 XiangNong_Lab_Time，执行 07 四库对比，用确凿数字证明四库各自装下了哪一时刻的业务事实。",
+      "cast": ["xu", "su", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "b07_1",
+          "visual": "四库对比四行齐亮：原库 5/8/148(1元)、_Full 3/4/155(原价)、_Diff 4/6/152(原价)、_Time 5/8/148(原价)",
+          "action": "核对 _Time 中 O24052 金额 185 元与 4 款商品原价（59/39/88/68）全部吻合",
+          "teacherStopHere": true,
+          "classQuestion": "为什么连续多段日志都能写同一个 STOPAT，而 4326 报错时库为什么仍停在 RESTORING？"
+        }
+      ]
+    },
+    {
+      "actId": "act_08",
+      "title": "第 8 幕 · 客服索要顾客表与最小权限核验",
+      "sceneType": "comic_portrait",
+      "location": "研发一组 IM + 教师大屏权限演示",
+      "sevenStepStage": "business_explanation",
+      "summary": "客服小林发消息索要整张 Customer 表方便查配送，许岚当场叫停并追问“查配送需要看全部手机号和改价格吗？”。教师大屏运行 08 演示脱敏视图、kefu_role、db_datareader 对照、229 拒绝与 REVOKE 后同一身份复查及 REVERT。",
+      "cast": ["kefu", "xu", "su", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "b08_1",
+          "visual": "权限验证表展示 6 步实测结果：视图允许、底表 229、改单 229、对账可读全表/删明细 229、回收后视图 229",
+          "action": "学生辨析登录名 vs 用户、固定角色 vs 自定义角色、GRANT/REVOKE/DENY 与 sa 最小权限原则",
+          "teacherStopHere": true,
+          "classQuestion": "db_datareader 已经不能修改数据了，为什么还不能直接授给客服？"
+        }
+      ],
+      "branches": [
+        {
+          "branchId": "br_08_proactive",
+          "label": "学生主动拒绝发整表并提出脱敏视图方案",
+          "condition": "客服提出要整张顾客表时，学生立即提出只提供含订单号、状态、城市和脱敏电话的视图",
+          "isStudentProactiveCatch": true,
+          "outcomeSummary": "许岚赞许后追问“如何向苏瑾证明客服真的打不开底表，而且离岗回收权限后立刻失效？”，自然引入 08 的六步前后对照实证。",
+          "reconvergeTo": "act_09"
+        }
+      ]
+    },
+    {
+      "actId": "act_09",
+      "title": "第 9 幕 · 换手签收、陆工电话与双主角终幕",
+      "sceneType": "phone_call",
+      "location": "研发一组办公室 → 通话栏 → 楼下玻璃门",
+      "sevenStepStage": "business_explanation",
+      "summary": "苏瑾按值班手册换手验收，只签收已核实部分；学生回复许岚交接邮件，清晰区分四表已证订单金额/库存与待仓库核实的发货车次。许岚合上蓝文件夹，镜头留在办公室拨通休假中的陆工（“保温杯里还有”），随后展示四份终幕文件、双主角私信与玻璃门“拉”字首尾呼应。",
+      "cast": ["xu", "su", "lu", "chen", "tang"],
+      "plotBeats": [
+        {
+          "beatId": "b09_1",
+          "visual": "蓝文件夹合上；屏幕出现通话栏（陆工不回办公室，仅语音/字幕通话）",
+          "action": "完成交接邮件签收（或部分交接登记待办）；播陆工三句通话；展示四份文件与“拉”字玻璃门收束全季四条主线",
+          "teacherStopHere": true,
+          "classQuestion": "从第一天的两张纸单到今天的交接单，哪些问题已经由数据库回答，哪一件事仍然必须找仓库核实？"
+        }
+      ]
+    }
+  ],
+  "heroPerspectiveRules": {
+    "chenSelected": {
+      "player": "chen",
+      "deskNeighbor": "tang",
+      "toneNote": "A 桌署名陈一航；唐悦在秘密周报写“第一天，他把我往停车场带。今天换人接手，照着他写的说明，一步也没走错。”最后私信约明早吃早餐。"
+    },
+    "tangSelected": {
+      "player": "tang",
+      "deskNeighbor": "chen",
+      "toneNote": "B 桌署名唐悦；陈一航在秘密周报写“第一天，她没跟着我走。后来我每次说‘肯定没问题’，都会等她看完再点确认。”最后私信约明早米粉店认得路。"
+    },
+    "mistakeAttributionFixed": true
+  }
+}

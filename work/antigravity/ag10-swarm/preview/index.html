@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星火数科 · 湘农鲜达｜全学期 24 课候选运行平台（AG10）</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-size='28' font-family='sans-serif' font-weight='700'%3E%E6%98%9F%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./openings-player.css" />
+</head>
+<body class="view-teacher font-normal">
+  <!-- Win11 企业虚拟办公桌面顶栏 · 教师控场与全局切换 -->
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">星火</div>
+      <div class="brand-text">
+        <div class="brand-title">星火数科 · 湘农鲜达｜全学期 24 课候选平台</div>
+        <div class="brand-sub" id="topbar-subtitle">数据库原理与应用（D7310260）· 离线沙盒候选版 · 端口 4310</div>
+      </div>
+    </div>
+
+    <div class="control-group" role="toolbar" aria-label="课堂控制栏">
+      <div class="pill-switch" title="切换学生视图 / 教师控场视图">
+        <button id="btn-view-student" type="button" data-view="student">学生视图</button>
+        <button id="btn-view-teacher" type="button" data-view="teacher" class="teacher-btn active">教师视图</button>
+      </div>
+
+      <div class="pill-switch" title="切换双主角工位视角">
+        <button id="btn-hero-chen" type="button" data-hero="chen" class="active">陈一航 (A座)</button>
+        <button id="btn-hero-tang" type="button" data-hero="tang" class="tang-btn">唐悦 (B座)</button>
+      </div>
+
+      <button id="btn-quiet" class="ctrl-btn" type="button" title="快捷键 F7：安静模式（仅静音语音与提示音，不暂停操作）">🔇 F7 安静</button>
+      <button id="btn-pause" class="ctrl-btn" type="button" title="快捷键 F8：完全暂停（冻结开场、动画与队列）">⏸ F8 暂停</button>
+      <button id="btn-font-scale" class="ctrl-btn" type="button" title="切换教室字号：标准 / 大字投屏 / 超大后排">🔤 字号: 标准</button>
+      <button id="btn-reset-lesson" class="ctrl-btn" type="button" title="重置当前课次的互动、对话与开场状态">↺ 重置本课</button>
+      <button id="btn-teacher-cheatsheet" class="ctrl-btn teacher-only" type="button" title="展开/收起教师 30 秒控场速查">📋 控场速查</button>
+    </div>
+  </header>
+
+  <!-- 视图隔离与离线状态提示条 -->
+  <div id="status-banner" class="status-banner teacher" role="status">
+    <div class="status-banner-left">
+      <span id="isolation-text">【教师控场视图】已解锁教师 90 分钟走课指南与全套核查（切至“学生视图”将严格隐藏所有教师资料）</span>
+    </div>
+    <div class="status-banner-right">
+      <span id="badge-quiet-state" class="badge badge-warn hidden">🔇 安静中 (F7 · 操作正常)</span>
+      <span id="badge-offline-audio" class="badge badge-teal">离线模式 · 语音自动字幕降级</span>
+      <span id="badge-loaded-count" class="badge badge-blue teacher-only">课程扫描中…</span>
+    </div>
+  </div>
+
+  <!-- 教师 30 秒控场速查（仅教师视图可见，默认折叠） -->
+  <section id="teacher-cheatsheet" class="teacher-cheatsheet hidden teacher-only" aria-label="教师控场速查">
+    <div class="cheatsheet-grid">
+      <div class="cheatsheet-item">
+        <strong>🔇 F7 安静模式</strong>
+        <span>仅静音角色语音与提示音、切为字幕，<strong>不中断</strong>学生互动与鼠标操作。</span>
+      </div>
+      <div class="cheatsheet-item">
+        <strong>⏸ F8 完全暂停</strong>
+        <span>全屏定格遮罩，冻结两页开场、动画与自动流转；恢复后无缝续播，与 F7 严格分离。</span>
+      </div>
+      <div class="cheatsheet-item">
+        <strong>⏱ 弹性节奏（无硬倒计时）</strong>
+        <span>本平台永久禁用每幕硬性倒计时，老师可随时跳课、展开“30 秒前情速览”或点“重置本课”。</span>
+      </div>
+      <div class="cheatsheet-item">
+        <strong>🛡 师生视图隔离</strong>
+        <span>切至“学生视图”后，教师指南、内部脚本与答案自动剥离，确保投屏与学生体验安全。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主导航栏与任意跳课选择器 -->
+  <nav class="nav-bar" aria-label="平台主导航">
+    <div class="tab-list" id="main-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview" role="tab" type="button">① 24 课总览</button>
+      <button class="tab-btn" data-tab="opening" role="tab" type="button">② 两页开场</button>
+      <button class="tab-btn" data-tab="story" role="tab" type="button">③ 剧情与办公台</button>
+      <button class="tab-btn" data-tab="widget" role="tab" type="button">④ 专属互动实验</button>
+      <button class="tab-btn" data-tab="materials" role="tab" type="button">⑤ 材料与脚本</button>
+      <button class="tab-btn" data-tab="gallery" role="tab" type="button">⑥ 美术与动画</button>
+      <button class="tab-btn" data-tab="readiness" role="tab" type="button">⑦ 实现程度清单</button>
+    </div>
+
+    <div class="lesson-quick-picker">
+      <label for="quick-lesson-select">当前课次：</label>
+      <select id="quick-lesson-select" aria-label="快速切换课次"></select>
+      <button id="btn-refresh-courses" class="btn btn-sm teacher-only" type="button" title="重新扫描磁盘 24 课数据">↻ 刷新</button>
+    </div>
+  </nav>
+
+  <!-- 课内线性步骤引导条（进入单课后自动显示，降低新手与跳课学生迷路概率） -->
+  <div id="lesson-stepper" class="lesson-stepper hidden" aria-label="本课学习步骤引导">
+    <div class="stepper-left">
+      <span id="stepper-episode-badge" class="badge badge-blue">E01</span>
+      <span id="stepper-episode-title" class="stepper-title">课程标题</span>
+      <div class="stepper-steps" id="stepper-steps"></div>
+    </div>
+    <div class="stepper-right">
+      <button id="btn-toggle-recap" class="btn btn-sm btn-outline" type="button">📖 30 秒前情速览</button>
+      <button id="btn-next-step" class="btn btn-sm btn-primary" type="button">下一步 →</button>
+    </div>
+  </div>
+
+  <!-- 页内随时可展开的 30 秒前情速览（解决跳课/缺席学生听不懂背景） -->
+  <section id="inline-recap-panel" class="inline-recap hidden" aria-label="30秒前情速览"></section>
+
+  <!-- 主内容区 -->
+  <main class="main-wrap" id="app-root" tabindex="-1">
+    <div class="card">正在加载星火数科全学期 24 课数据与平台架构模块……</div>
+  </main>
+
+  <!-- Win11 风格企业桌面底部任务栏状态条 -->
+  <footer class="win11-taskbar" role="contentinfo">
+    <div class="taskbar-left">
+      <span class="win-start-dot" aria-hidden="true">⊞</span>
+      <span>星火数科虚拟实习桌面 · AG10 候选平台</span>
+      <span class="taskbar-sep">|</span>
+      <span id="taskbar-lesson-info">就绪</span>
+    </div>
+    <div class="taskbar-right">
+      <span>严禁直连真实 SQL Server · 零外部依赖</span>
+      <span class="taskbar-sep">|</span>
+      <span id="taskbar-clock">--:--</span>
+    </div>
+  </footer>
+
+  <!-- 模态框容器 -->
+  <div id="modal-root"></div>
+
+  <!-- F8 完全暂停全屏定格遮罩（严格独立于 F7 安静模式） -->
+  <div id="pause-overlay" class="pause-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="pause-card">
+      <div class="pause-icon" aria-hidden="true">⏸</div>
+      <h2 id="pause-title">课堂已完全暂停（F8）</h2>
+      <p>已冻结双页动态开场、动画播放与剧情队列流转。当前课次实验进度与桌面现场已安全保留；如需仅静音但继续操作，请改用 <strong>F7 安静模式</strong>。</p>
+      <div class="pause-actions">
+        <button id="btn-resume-pause" class="btn btn-primary btn-lg" type="button">▶ 恢复授课（F8）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻量提示栈 -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="./openings.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+[
+  {
+    "channel": "msedge",
+    "width": 1920,
+    "height": 1080,
+    "fixture": "file://",
+    "fullPlay": false,
+    "pausedFreeze": true,
+    "quietPlayback": true,
+    "heroSwap": true,
+    "skipReplay": true,
+    "detach": true,
+    "errors": []
+  },
+  {
+    "channel": "chrome",
+    "width": 1366,
+    "height": 768,
+    "fixture": "Playwright 拦截模拟 HTTP 与 CSP",
+    "fullPlay": true,
+    "pausedFreeze": true,
+    "quietPlayback": true,
+    "heroSwap": true,
+    "skipReplay": true,
+    "detach": true,
+    "errors": []
+  },
+  {
+    "channel": "msedge",
+    "width": 1024,
+    "height": 768,
+    "fixture": "file://",
+    "fullPlay": false,
+    "pausedFreeze": true,
+    "quietPlayback": true,
+    "heroSwap": true,
+    "skipReplay": true,
+    "detach": true,
+    "errors": []
+  }
+]

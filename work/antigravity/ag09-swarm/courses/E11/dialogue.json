@@ -1,0 +1,165 @@
+{
+  "episodeId": "E11",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E11_01",
+      "actId": "ACT_E11_01",
+      "speaker": "zhou",
+      "emotion": "casual",
+      "text": "桥头合作社刚才来电话说换了新座机号。我就改个电话号码，两分钟够了吧？别耽误下午仓库联系发货。",
+      "spokenText": "桥头合作社刚才来电话说换了新座机号。我就改个电话号码，两分钟够了吧？别耽误下午仓库联系发货。",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E11_02",
+      "actId": "ACT_E11_01",
+      "speaker": "tang",
+      "emotion": "sharp",
+      "text": "老周你先看一眼旧宽表！光是桥头合作社 COOP_A，在这十行里就反复出现了八遍，而且已经留下了三个互相打架的电话——零零一、零零二、零零三全在里面，仓库该打哪一个？",
+      "spokenText": "老周你先看一眼旧宽表！光是桥头合作社 A 社，在这十行里就反复出现了八遍，而且已经留下了三个互相打架的电话，尾号零零一、零零二、零零三全在里面，仓库该打哪一个？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "一航你别急着猜谁填错表了，自己数数屏幕——桥头社重复了八行，留了三个不同座机号，这哪是手滑能解释的？",
+        "tang": "老周、一航，你们看我在旧宽表上圈出的这八处：桥头社一个电话在表里存了八份，已经改出三个版本了，仓库现在该打哪一个？"
+      }
+    },
+    {
+      "id": "DLG_E11_03",
+      "actId": "ACT_E11_02",
+      "speaker": "chen",
+      "emotion": "thoughtful",
+      "text": "等等，那要是反过来呢？山南合作社 COOP_C 在这张宽表里只有 O1110 这一条记录。如果把这最后一条记录删掉，是不是连山南社的电话也跟着没了？",
+      "spokenText": "等等，那要是反过来呢？山南合作社 C 社在这张宽表里只有最后这一条记录。如果把这最后一条记录删掉，是不是连山南社的电话也跟着没了？",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "等等唐悦，你看表尾最后一行：山南社在这张宽表里就占 O1110 这一行，要是把这最后一条记录删掉，岂不是连山南社的电话也一块丢了？",
+        "tang": "等等，山南社 COOP_C 在表里只剩 O1110 这一条了，要是删掉它，山南社的电话岂不是也没地方找了？"
+      }
+    },
+    {
+      "id": "DLG_E11_04",
+      "actId": "ACT_E11_03",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "对味了。别急着怪录单的同事粗心——先拿这张十行宽表把更新、插入、删除三笔账逐一算清，再把字段之间到底谁决定谁画出来，看看是不是表结构自己在给一线埋雷。",
+      "spokenText": "对味了。别急着怪录单的同事粗心，先拿这张十行宽表把更新、插入、删除三笔账逐一算清，再把字段之间到底谁决定谁画出来，看看是不是表结构自己在给一线埋雷。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E11_05",
+      "actId": "ACT_E11_03",
+      "speaker": "tang",
+      "emotion": "focused",
+      "text": "差点掉坑里！我看第一行和第七行，都是 P1 黔阳冰糖橙，单价却从五十九块变成了五十五块——还好没把历史成交价 UnitPrice 错画成只依赖 ProductID！",
+      "spokenText": "差点掉坑里！我看第一行和第七行，都是 P1 黔阳冰糖橙，单价却从五十九块变成了五十五块，还好没把历史成交价错画成只依赖商品编号！",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E11_06",
+      "actId": "ACT_E11_04",
+      "speaker": "lu",
+      "emotion": "amused",
+      "text": "画完依赖图别停，把重复和多余的箭头清干净。拿属性闭包验一遍，十一条最小依赖、唯一候选码一摆上桌，下回争论要不要拆表就不用靠嗓门大了。",
+      "spokenText": "画完依赖图别停，把重复和多余的箭头清干净。拿属性闭包验一遍，十一条最小依赖、唯一候选码一摆上桌，下回争论要不要拆表就不用靠嗓门大了。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E11_07",
+      "actId": "ACT_E11_05",
+      "speaker": "zhou",
+      "emotion": "relieved",
+      "text": "原来问题出在旧表把合作社电话绑进了每一笔订单！行，拆表方案咱们下周接着敲定。不过先借一步——测试商城有款商品的试卖价急着调，下一回上机能不能先帮我处理一下？",
+      "spokenText": "原来问题出在旧表把合作社电话绑进了每一笔订单！行，拆表方案咱们下周接着敲定。不过先借一步，测试商城有款商品的试卖价急着调，下一回上机能不能先帮我处理一下？",
+      "ttsVoicePreset": "bailian_zhou_product_pm",
+      "audioFile": null,
+      "pauseAfter": true
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E11_LU_ANOMALY_DIAG",
+      "label": "请陆工点评：为什么三个电话不能怪员工粗心",
+      "targetRole": "lu",
+      "promptTemplate": "结合 RawOrderSheet 中 COOP_A 占 8 行且残留 3 个冲突电话的事实，引导学生区分“操作失误”与“模式冗余引发的结构性异常”，绝不直接报出完整拆表答案。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "interactions.primaryWidget.config.anomalies",
+      "offlineFallbackText": "陆工把保温杯放下：“如果一张表逼着一线同事每次换电话都得手动改八处，迟早会漏改一处。你再看看：新签一家没出单的合作社，往这张表里插得进去吗？”"
+    },
+    {
+      "triggerId": "TRG_E11_LU_FD_CHECK",
+      "label": "请陆工追问：历史成交价与顾客姓名的函数依赖误判",
+      "targetRole": "lu",
+      "promptTemplate": "针对学生可能误写 ProductID → UnitPrice 或 CustomerName → CustomerID 的情况，只用样本行（O1101 的 59 元 vs O1107 的 55 元）或同名顾客事实追问，不直接代写依赖集。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "interactions.primaryWidget.counterexamples[CE_E11_UNITPRICE_FD]",
+      "offlineFallbackText": "陆工指了指第 1 行和第 7 行：“同样都是 P1 冰糖橙，为什么一行 59 块、一行 55 块？只给一个 ProductID，能唯一锁定它的成交价吗？”"
+    },
+    {
+      "triggerId": "TRG_E11_LU_MINCOVER_KEY",
+      "label": "请陆工引导：最小覆盖消冗余与候选码闭包验证",
+      "targetRole": "lu",
+      "promptTemplate": "当学生在最小函数依赖集三步法或 L/R/LR/N 候选码求解卡壳时，按三级阶梯给出提示，不直接念出 11 条完整最小集。",
+      "allowedHintLevels": [1, 2, 3],
+      "expectedEvidenceRef": "interactions.primaryWidget.config.fds",
+      "offlineFallbackText": "陆工在草稿纸上圈出 ProductID → CoopPhone：“试着先盖住这条箭头。仅靠剩下的两条箭头，从 ProductID 出发还能一路推到 CoopPhone 吗？能推出来说明它是不是冗余的？”"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "10 行原始宽表 RawOrderSheet（COOP_A 8 行 3 冲突电话、COOP_B 1 行、COOP_C 1 行）与 E10 试运行三表结构",
+        "设计异常（K040–K043）、函数依赖分类（K044–K047）、Armstrong 公理、属性闭包、最小覆盖与候选码求解（K048–K051）"
+      ],
+      "doesNotKnowYet": [
+        "E12 陈一航漏写 WHERE 导致全场一元误改价事故",
+        "E13 两人就范式拆分与工期展开的正面争执结果",
+        "E14 正式定稿七表回连验证记录"
+      ],
+      "allowedFocus": "按现象→关键词→局部推导步骤三阶梯引导学生自己找出三类异常、画依赖图、算闭包与最小覆盖，绝不直接剧透或替学生写出全部 11 条最小集。",
+      "forbiddenActions": [
+        "禁止直接公布完整 11 条最小函数依赖集标准答案",
+        "禁止提前剧透 E12 全场一元误改价事故",
+        "禁止把本课的宽表诊断直接跳讲成 E13/E14 完整 BCNF/七表建表脚本"
+      ],
+      "hintLadder": [
+        "一级（现象追问）：先圈出宽表里重复了 8 次的是哪些列？如果只删掉 O1110，表里还能查到 COOP_C 的座机号吗？",
+        "二级（关键词提示）：把主码 (OrderID, ProductID) 拆开看：只靠半边主码就能决定的叫部分依赖，通过非主属性中转一跳决定的叫传递依赖。",
+        "三级（局部结构提示）：检查 ProductID → CoopID 与 CoopID → CoopPhone，先算 {ProductID}+ 有哪 7 个属性，再用 L/R/LR/N 找出必在码中的 L 类属性。"
+      ]
+    },
+    {
+      "roleId": "zhou",
+      "knowsInThisEpisode": [
+        "桥头合作社来电更换联系电话的业务请求",
+        "仓库和客服反馈同一个合作社有三个电话不知道打哪一个",
+        "下一阶段测试商城急需调整一款商品试卖价"
+      ],
+      "doesNotKnowYet": [
+        "E12 误改价事故、E17 月报社均口径争议与 E23 直播抢购超卖"
+      ],
+      "allowedFocus": "站在产品与合作社对接视角追问改电话的影响范围和一线成本，绝不替教师讲解 Armstrong 公理或最小覆盖算法。",
+      "forbiddenActions": [
+        "禁止变成理论老师讲解函数依赖数学定义",
+        "禁止替研发强行决定数据库拆表方案"
+      ],
+      "hintLadder": [
+        "一级（现象追问）：合作社只换了一个号码，怎么让我的人在表里改八回还改出三个版本？",
+        "二级（关键词提示）：你告诉我哪几项合作社信息应该单独放在一起，以后换号只改一次就行？",
+        "三级（局部结构提示）：把不需要跟着订单反复抄写的合作社字段圈出来写进诊断回执，好让我跟老板说明为什么要改造表结构。"
+      ]
+    }
+  ]
+}

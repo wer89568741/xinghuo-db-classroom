@@ -1,0 +1,240 @@
+{
+  "episodeId": "E24",
+  "totalMinutes": 90,
+  "bufferMinutes": 8,
+  "sections": [
+    {
+      "sectionNo": 1,
+      "title": "第 1 节（45 分钟）：接班预测、四表备份基线与另库差异还原（第 1–4 幕 + 推演缓冲）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E24_S1_01",
+          "title": "第 1 幕 · 两页动态开场、陆工休假接班与课前预测",
+          "startMin": 0,
+          "endMin": 5,
+          "durationMinutes": 5,
+          "teachingStep": "opening",
+          "owner": "教师主控 / 许岚邮件",
+          "classroomAction": "播放 AG06 两页开场（封面情境与学习目标），进入办公室确认陆工空座；打开许岚任务邮件《陆工今天休假，你们接班》，在执行前定格全班预测：如果此刻硬盘损坏，只有昨晚的备份能否找回今天的新单？",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "陆工今天休假不在岗，如果硬盘现在坏了，只有昨晚的备份，今天刚下的单子还能找回来吗？",
+            "点完“备份成功”弹窗，就等于可以向合作社保证数据万无一失了吗？"
+          ],
+          "fallbackNote": "跳课班级直接展示首日两张纸单存档，30 秒补齐入职背景。"
+        },
+        {
+          "id": "E24_S1_02",
+          "title": "第 2 幕 · 环境核对（00）、新建四表库（01）与首次完整备份",
+          "startMin": 5,
+          "endMin": 17,
+          "durationMinutes": 12,
+          "teachingStep": "operation",
+          "owner": "师生同步（SSMS / 路径A或C）",
+          "classroomAction": "在 master 执行 00 检查实例并记下默认备份目录；新建 XiangNong_Lab 并设为完整恢复模式（FULL），在原库整页执行 01 初始化四表（3 订单 / 4 明细 / 155 库存），随后通过 GUI 执行首次常规完整备份 XiangNong_Lab.bak。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "为什么必须先把恢复模式设为 FULL，再做第一次常规完整备份？",
+            "已有同名库时为什么严禁直接覆盖，而应核对归属或切独立模拟？"
+          ],
+          "fallbackNote": "若学生机无建库权限，立即切路径 B（教师实连演示 + 学生只读对比）或路径 C（纯离线模拟）。"
+        },
+        {
+          "id": "E24_S1_03",
+          "title": "第 3 幕 · 李四下单（02）、差异备份与文件属性核对",
+          "startMin": 17,
+          "endMin": 27,
+          "durationMinutes": 10,
+          "teachingStep": "observation",
+          "owner": "客服报单 + 师生操作",
+          "classroomAction": "接收客服小林 IM 报单 O24051（李四：P1×2 + P3×1 = 206 元），跑 02 核对变为 4 订单 / 6 明细 / 152 库存；通过 GUI 新建差异备份 XiangNong_Lab_diff.bak（先删旧目标行再添新文件名），最小化 SSMS 打开“此电脑”逐层核对两份 .bak 文件名、字节数与时间，证实删除目标行未删原文件。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "刚在 SSMS 目标列表里点了“删除”，磁盘上的完整备份文件还在吗？回收站会多文件吗？",
+            "为什么差异备份不能单独脱离完整备份使用？它靠哪两个元数据识别基线？"
+          ],
+          "fallbackNote": "断网或无磁盘演示条件时，用教学模拟资源管理器直接对照两份虚拟备份文件属性。"
+        },
+        {
+          "id": "E24_S1_04",
+          "title": "第 4 幕 · 两次另库还原（_Full/_Diff）与两库/三库对比（03/04）",
+          "startMin": 27,
+          "endMin": 40,
+          "durationMinutes": 13,
+          "teachingStep": "counterexample",
+          "owner": "许岚来信 + 师生另库验证",
+          "classroomAction": "按设备逐层选回备份文件，不覆盖原库：先仅还原完整备份至 XiangNong_Lab_Full（重定位 .mdf/.ldf + RECOVERY）并跑 03 两库对比；再演示 NORECOVERY 保持 RESTORING 接续差异备份至 XiangNong_Lab_Diff（RECOVERY）并跑 04 三库对比；穿插对照分离/附加与导入/导出边界（K167–K170）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "如果第一步还原完整备份就勾了 RECOVERY，第二步接差异备份会报什么错（3117）？",
+            "为什么把 _Full 和 _Diff 另库还原时，必须在“文件”页修改物理文件名（防 1834）？",
+            "直接用导出向导把四张表导成 CSV，能替代整库备份还原吗？"
+          ],
+          "fallbackNote": "若单人机房操作耗时偏长，由教师大屏走通 _Full 与 _Diff 后发令统一核对 04 三库对比结果。"
+        },
+        {
+          "id": "E24_S1_05",
+          "title": "上半场缓冲 · 独立恢复顺序推演台与中场答疑",
+          "startMin": 40,
+          "endMin": 45,
+          "durationMinutes": 5,
+          "teachingStep": "buffer",
+          "owner": "全体学生 + 教师巡视",
+          "classroomAction": "利用值班手册独立推演台抽查 1–2 组恢复顺序（如 SIMPLE 模式能否用日志、差异②是否需先还差异①），并收拢上半场进度偏差。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "已有 08:00 完整、12:30 差异①、17:00 差异②，要恢复到 17:00 必须先还差异①吗？"
+          ],
+          "fallbackNote": "上半场若滞后，可压缩本缓冲段至 1 分钟，将推演台延至课后自测。"
+        }
+      ]
+    },
+    {
+      "sectionNo": 2,
+      "title": "第 2 节（45 分钟）：日志链时间点恢复、最小权限核验与四线总交接（第 5–9 幕 + 收口缓冲）",
+      "durationMinutes": 45,
+      "segments": [
+        {
+          "id": "E24_S2_01",
+          "title": "第 5 幕 · 三种恢复模式、日志备份一与王五下单记时（05）",
+          "startMin": 45,
+          "endMin": 53,
+          "durationMinutes": 8,
+          "teachingStep": "business_problem",
+          "owner": "师生操作（05）",
+          "classroomAction": "先对原库做第 1 次事务日志备份 XiangNong_Lab_Log1.trn；执行 05 写入王五订单 O24052（P2×3 + P4×1 = 185 元，变为 5 单 / 8 明细 / 148 库存），等 2 秒后抄下各自本机服务器时间（严禁抄他人屏幕）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "为什么每个人必须抄自己本机 SQL Server 返回的时间，而不能抄投影仪或同桌截图？",
+            "如果没有先做第 2 幕的完整备份，直接备事务日志会遇到什么错误（4214）？"
+          ],
+          "fallbackNote": "路径 C 模式下由模拟引擎生成本轮独立时间戳供后续时间线选用。"
+        },
+        {
+          "id": "E24_S2_02",
+          "title": "第 6 幕 · 模拟全店一元误改价（06）与工作群止损响应",
+          "startMin": 53,
+          "endMin": 60,
+          "durationMinutes": 7,
+          "teachingStep": "counterexample",
+          "owner": "教师发令 + 工作群突发",
+          "classroomAction": "教师确认全员记好 05 时间后统一发令执行 06（将练习原库 4 商品改价为 1 元）；研发一组工作群弹出 4 条紧急消息（客服报异常、老周保王五 185 元账、邻座发现差异备份里没有王五、许岚下令保留事故原库另库验证）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "误改价已经 COMMIT 提交了，现在直接 ROLLBACK 还有用吗？",
+            "如果图省事直接拿第 3 幕的差异备份覆盖原库，哪一笔正常业务会永久丢失？"
+          ],
+          "fallbackNote": "教师可按 F7 安静或手动“下一句”控制工作群节奏，确保后排看清四条业务诉求。"
+        },
+        {
+          "id": "E24_S2_03",
+          "title": "第 7 幕 · 日志备份二、时间线 STOPAT 还原（_Time）与四库对比（07）",
+          "startMin": 60,
+          "endMin": 75,
+          "durationMinutes": 15,
+          "teachingStep": "root_cause",
+          "owner": "师生实操（07）",
+          "classroomAction": "对事故原库做第 2 次事务日志备份 XiangNong_Lab_Log2.trn（保持原库在线不选尾日志）；经由“时间线”指定 05 正常时间另库还原至 XiangNong_Lab_Time（核对 MOVE 重定位 + 取消结尾日志 + RECOVERY）；执行 07 四库对比，验证 _Time 找回原价（59/39/88/68）且保住 O24051（206元）与 O24052（185元）。同步辨析 4305/4326/4327 规则。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "观察四库对比表：哪一个库同时满足“商品原价正常”且“王五 185 元订单未丢”？",
+            "如果在大容量日志模式（BULK_LOGGED）下某段日志含最小日志导入，还能在该段内按 STOPAT 停止吗（4327）？"
+          ],
+          "fallbackNote": "若时间紧张，允许学生看懂教师大屏时间线配置后先核对 07 四库数值逻辑，课后在实验记录补齐截图。"
+        },
+        {
+          "id": "E24_S2_04",
+          "title": "第 8 幕 · 客服索要顾客表、四级安全模型与最小权限演示（08 教师专用）",
+          "startMin": 75,
+          "endMin": 82,
+          "durationMinutes": 7,
+          "teachingStep": "business_explanation",
+          "owner": "教师演示（08 绝不入学生包）",
+          "classroomAction": "客服小林请求发送整张 Customer 表，许岚拦截追问最小权限；教师讲解四级安全模型（Windows/混合验证、登录名 Login vs 数据库用户 User、固定角色 vs 自定义角色、sa 最小权限、GRANT/REVOKE/DENY），大屏演示 08 脚本（vw_DeliveryLookup 脱敏视图、xn_kefu 与 xn_audit 对照、229 越权拒绝、REVOKE 后同一身份复查及同连接 REVERT）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "db_datareader 不能改也不能删，为什么许岚仍说“整库只读不等于最小权限”？",
+            "收回权限（REVOKE）之后，为什么要再用同一个 xn_kefu 身份查一次，并在同一连接里 REVERT？"
+          ],
+          "fallbackNote": "无权限实连时使用教学模拟权限验证矩阵，逐行对照 6 条 #PermLog 执行反馈。"
+        },
+        {
+          "id": "E24_S2_05",
+          "title": "第 9 幕 · 换手验收、交接回信、陆工电话与双主角终幕",
+          "startMin": 82,
+          "endMin": 87,
+          "durationMinutes": 5,
+          "teachingStep": "handover_summary",
+          "owner": "全班协作 / 许岚与苏瑾验收",
+          "classroomAction": "对照首日两张纸单填写值班交接回信（明确四表可证事实 vs 仓库分车物流待核、未验项责任人与下一步）；苏瑾按手册换手核验，证据齐备则许岚合上蓝文件夹并拨通休假中陆工的电话（仅通话栏，陆工不出镜），展示四份终幕文件与双主角私信、玻璃门“拉”收尾（教师可选择跳过私信直接收课）。",
+          "teacherPausePoint": true,
+          "questioningPrompts": [
+            "回头看入职第一天的两张纸单，今天的四表数据库已经能证明什么？哪件事依然必须找仓库核实？"
+          ],
+          "fallbackNote": "若有未完成实测项，走“部分交接”登记责任人与复测安排，不强行签收通关。"
+        },
+        {
+          "id": "E24_S2_06",
+          "title": "下半场机动缓冲 · 六项学期成果归档与机房实验提交交代",
+          "startMin": 87,
+          "endMin": 90,
+          "durationMinutes": 3,
+          "teachingStep": "buffer",
+          "owner": "教师收口",
+          "classroomAction": "布置个人学生包（含手册 PDF、00–07 脚本与实验记录，不含 08/99）的课后核对与六项学期项目成果归档要求，区分课堂示范记录与个人独立作业。",
+          "teacherPausePoint": false,
+          "questioningPrompts": [
+            "课后个人提交时，需要额外保留哪些环境版本与回查证据？"
+          ],
+          "fallbackNote": "若第 7 幕或第 9 幕超时，本段可压缩为 1 分钟口头收口。"
+        }
+      ]
+    }
+  ],
+  "behindSchedulePlan": {
+    "triggerCondition": "当第 4 幕结束已超过第 43 分钟，或机房环境网络/权限故障导致全员建库耗时超出预期 8 分钟以上时触发。",
+    "cuttableSegments": ["E24_S1_05", "E24_S2_06"],
+    "minimumCorePath": "保住第 1 幕预测 → 第 2–4 幕（教师大屏快速演示完整+差异另库还原与 04 三库数值）→ 第 5–7 幕（完整走通 05 记时、06 改价、07 四库时间点恢复对比）→ 第 8 幕（教师演示 08 最小权限与 229/REVERT）→ 第 9 幕（完成交接回信边界确认与陆工电话收官）。",
+    "timeSavedMinutes": 10
+  },
+  "offlineFallback": {
+    "disabledCapabilities": [
+      "在线 AI 角色问答（DeepSeek API）",
+      "阿里云百炼云端实时流式 TTS 合成"
+    ],
+    "localSubstitutes": [
+      "本地 AG06 离线课件（路径 C 纯前端教学模拟 + 23 句已预生成百炼 WAV 或纯字幕）",
+      "AG09 轻量预览器 `preview/`（全离线运行七步闭环卡片、12 组恢复推演与四库/权限对照表）",
+      "本地 `dialogue.json` 离线预写对白与 `handbook.md` 13 类官方错误码速查表"
+    ],
+    "continuitySteps": "断外网或机房学生机无建库/备份权限时：1）保持本地静态页面离线运行，绝不启动本地 TTS 推理；2）切换路径 B（教师实连 + 学生观察记录）或路径 C（全离线教学模拟），并在交接记录中显式标注“教学模拟，尚待机房实测”；3）按原 90 分钟节奏完成四库逻辑、最小权限与交接边界验收。"
+  },
+  "teacherControlPoints": [
+    {
+      "segmentId": "E24_S1_01",
+      "allowedActions": ["pause_F8", "quiet_F7", "ask_class"],
+      "promptForClass": "先不点执行：如果只有昨晚的完整备份，今天刚下的单子能找回吗？"
+    },
+    {
+      "segmentId": "E24_S1_04",
+      "allowedActions": ["pause_F8", "ask_class", "trigger_ai", "step_back"],
+      "promptForClass": "对比 _Full 和 _Diff 的订单数与库存数，为什么 _Diff 必须先 NORECOVERY 再 RECOVERY？"
+    },
+    {
+      "segmentId": "E24_S2_02",
+      "allowedActions": ["quiet_F7", "pause_F8", "ask_class", "reset_lab"],
+      "promptForClass": "全店已提交改成 1 元，为什么不能直接用差异备份覆盖原库？"
+    },
+    {
+      "segmentId": "E24_S2_04",
+      "allowedActions": ["pause_F8", "ask_class", "trigger_ai"],
+      "promptForClass": "客服核对配送最少需要哪几列？为什么 db_datareader 仍然超出了最小权限？"
+    },
+    {
+      "segmentId": "E24_S2_05",
+      "allowedActions": ["pause_F8", "skip_to_next", "ask_class"],
+      "promptForClass": "教师可在终幕自主决定是否展示双主角私信，或直接跳过私信收课。"
+    }
+  ]
+}

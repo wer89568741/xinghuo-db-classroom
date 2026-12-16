@@ -1,0 +1,459 @@
+{
+  "episodeId": "E23",
+  "primaryWidget": {
+    "widgetId": "WDG_E23_CONCURRENCY",
+    "widgetType": "concurrency_dual_session",
+    "title": "最后一箱双会话并发时序步进器 · 隔离级别与死锁对照台",
+    "description": "继承并升级自独立课件《事务并发与隔离级别》的教学模型，离线步进演示双会话（S1/S2）争抢 P1 最后 1 箱时的三种实现（先读后改超卖、条件扣减原子更新、先锁后读 UPDLOCK），并内置 SQL Server 四种隔离级别矩阵与 P1/P2 交叉死锁 1205 推演。",
+    "verificationLabel": "教学模拟",
+    "sevenStepBinding": [
+      "business_problem",
+      "prediction",
+      "operation",
+      "observation",
+      "counterexample",
+      "root_cause",
+      "business_explanation"
+    ],
+    "config": {
+      "product": {
+        "productId": "P1",
+        "productName": "黔阳冰糖橙",
+        "coopId": "COOP_A",
+        "unit": "箱"
+      },
+      "initialStock": 1,
+      "simulationDisclaimer": "教学模拟：锁等待按 SQL Server 行级锁（S/X/U 锁）与范围锁规则简化演示，真实并发延迟与 1205 牺牲者代价判定须在机房 SQL Server / SSMS 实测。",
+      "modes": [
+        {
+          "id": "unsafe_read_then_update",
+          "label": "反例：先读后改（丢失修改导致超卖）",
+          "isolationLevel": "READ COMMITTED",
+          "timeline": [
+            {
+              "step": 1,
+              "session": "S1",
+              "sql": "BEGIN TRAN; SELECT Stock FROM dbo.Product WHERE ProductID = 'P1';",
+              "lockState": "申请并立即释放 P1 共享锁（S 锁）",
+              "stockRead": 1,
+              "stockAfter": 1,
+              "rowcount": 1,
+              "noticeSent": false
+            },
+            {
+              "step": 2,
+              "session": "S2",
+              "sql": "BEGIN TRAN; SELECT Stock FROM dbo.Product WHERE ProductID = 'P1';",
+              "lockState": "申请并立即释放 P1 共享锁（S 锁），与 S1 互不阻塞",
+              "stockRead": 1,
+              "stockAfter": 1,
+              "rowcount": 1,
+              "noticeSent": false
+            },
+            {
+              "step": 3,
+              "session": "S1",
+              "sql": "UPDATE dbo.Product SET Stock = 0 WHERE ProductID = 'P1'; INSERT INTO dbo.Orders VALUES ('O23002','C1',GETDATE(),N'已支付');",
+              "lockState": "持有 P1 排他锁（X 锁），修改未提交",
+              "stockRead": 1,
+              "stockAfter": 0,
+              "rowcount": 1,
+              "noticeSent": false
+            },
+            {
+              "step": 4,
+              "session": "S2",
+              "sql": "UPDATE dbo.Product SET Stock = 0 WHERE ProductID = 'P1';",
+              "lockState": "请求 P1 排他锁（X 锁），被 S1 阻塞等待",
+              "stockRead": 1,
+              "stockAfter": 0,
+              "rowcount": 0,
+              "noticeSent": false
+            },
+            {
+              "step": 5,
+              "session": "S1",
+              "sql": "COMMIT TRANSACTION;",
+              "lockState": "S1 提交并释放 P1 排他锁，向顾客 C1 发送成功通知",
+              "stockRead": 1,
+              "stockAfter": 0,
+              "rowcount": 1,
+              "noticeSent": true
+            },
+            {
+              "step": 6,
+              "session": "S2",
+              "sql": "UPDATE dbo.Product SET Stock = 0 WHERE ProductID = 'P1'; INSERT INTO dbo.Orders VALUES ('O23003','C2',GETDATE(),N'已支付'); COMMIT TRANSACTION;",
+              "lockState": "S2 获得 P1 排他锁，仍按旧读数 1 计算写 0 并提交，向顾客 C2 发送成功通知",
+              "stockRead": 1,
+              "stockAfter": 0,
+              "rowcount": 1,
+              "noticeSent": true
+            }
+          ],
+          "finalStock": 0,
+          "successOrders": 2,
+          "noticesSent": 2,
+          "oversoldQty": 1,
+          "verdict": "超卖 1 箱：两次都把库存写成 0（未触发 CHECK (Stock >= 0)），实际卖出 2 单、发出 2 条成功通知，属于典型丢失修改（K141）。"
+        },
+        {
+          "id": "guarded_conditional_update",
+          "label": "推荐修复：显式事务 + 原子条件扣减 + @@ROWCOUNT 核验",
+          "isolationLevel": "READ COMMITTED",
+          "timeline": [
+            {
+              "step": 1,
+              "session": "S1",
+              "sql": "BEGIN TRAN; UPDATE dbo.Product SET Stock = Stock - 1 WHERE ProductID = 'P1' AND Stock >= 1;",
+              "lockState": "申请 U 锁并升级为 P1 排他锁（X 锁），满足 Stock >= 1，@@ROWCOUNT = 1",
+              "stockRead": 1,
+              "stockAfter": 0,
+              "rowcount": 1,
+              "noticeSent": false
+            },
+            {
+              "step": 2,
+              "session": "S2",
+              "sql": "BEGIN TRAN; UPDATE dbo.Product SET Stock = Stock - 1 WHERE ProductID = 'P1' AND Stock >= 1;",
+              "lockState": "请求 P1 更新锁（U 锁），因 S1 持有 X 锁而阻塞等待",
+              "stockRead": null,
+              "stockAfter": 0,
+              "rowcount": 0,
+              "noticeSent": false
+            },
+            {
+              "step": 3,
+              "session": "S1",
+              "sql": "IF @@ROWCOUNT = 1 BEGIN INSERT INTO dbo.Orders VALUES ('O23002','C1',GETDATE(),N'已支付'); INSERT INTO dbo.OrderItem VALUES ('O23002','P1',1,59.00); COMMIT TRAN; END",
+              "lockState": "S1 提交成功并释放 P1 排他锁，确认后仅向 C1 发送成功通知",
+              "stockRead": 1,
+              "stockAfter": 0,
+              "rowcount": 1,
+              "noticeSent": true
+            },
+            {
+              "step": 4,
+              "session": "S2",
+              "sql": "-- 恢复执行条件评估：此时 P1 Stock 已为 0，WHERE Stock >= 1 不成立",
+              "lockState": "S2 重新读取最新已提交值 Stock = 0，更新影响 0 行（@@ROWCOUNT = 0）",
+              "stockRead": 0,
+              "stockAfter": 0,
+              "rowcount": 0,
+              "noticeSent": false
+            },
+            {
+              "step": 5,
+              "session": "S2",
+              "sql": "ELSE BEGIN ROLLBACK TRAN; END -- 返回“已售罄”，不写订单、不发成功通知",
+              "lockState": "S2 事务回滚结束，无新增订单",
+              "stockRead": 0,
+              "stockAfter": 0,
+              "rowcount": 0,
+              "noticeSent": false
+            }
+          ],
+          "finalStock": 0,
+          "successOrders": 1,
+          "noticesSent": 1,
+          "oversoldQty": 0,
+          "verdict": "未超卖：扣减与条件检查在同一原子语句内加锁完成，@@ROWCOUNT = 1 确保严格只成交 1 单、库存 0、通知 1 条。"
+        },
+        {
+          "id": "lock_before_read_updlock",
+          "label": "对照修复：先锁后读 WITH (UPDLOCK, ROWLOCK)",
+          "isolationLevel": "READ COMMITTED",
+          "timeline": [
+            {
+              "step": 1,
+              "session": "S1",
+              "sql": "BEGIN TRAN; SELECT Stock FROM dbo.Product WITH (UPDLOCK, ROWLOCK) WHERE ProductID = 'P1';",
+              "lockState": "读 P1 时直接加行级更新锁（U 锁），读到 Stock = 1",
+              "stockRead": 1,
+              "stockAfter": 1,
+              "rowcount": 1,
+              "noticeSent": false
+            },
+            {
+              "step": 2,
+              "session": "S2",
+              "sql": "BEGIN TRAN; SELECT Stock FROM dbo.Product WITH (UPDLOCK, ROWLOCK) WHERE ProductID = 'P1';",
+              "lockState": "请求 P1 更新锁（U 锁），与 S1 的 U 锁互斥而等待",
+              "stockRead": null,
+              "stockAfter": 1,
+              "rowcount": 0,
+              "noticeSent": false
+            },
+            {
+              "step": 3,
+              "session": "S1",
+              "sql": "UPDATE dbo.Product SET Stock = Stock - 1 WHERE ProductID = 'P1'; INSERT INTO dbo.Orders ...; COMMIT TRAN;",
+              "lockState": "U 锁升级为 X 锁扣减并提交，释放锁，向 C1 发成功通知",
+              "stockRead": 1,
+              "stockAfter": 0,
+              "rowcount": 1,
+              "noticeSent": true
+            },
+            {
+              "step": 4,
+              "session": "S2",
+              "sql": "-- 获得 U 锁后读到 Stock = 0，判定库存不足，执行 ROLLBACK TRAN;",
+              "lockState": "读到 0 后主动回滚释放 U 锁，未下单、未发成功通知",
+              "stockRead": 0,
+              "stockAfter": 0,
+              "rowcount": 0,
+              "noticeSent": false
+            }
+          ],
+          "finalStock": 0,
+          "successOrders": 1,
+          "noticesSent": 1,
+          "oversoldQty": 0,
+          "verdict": "未超卖：UPDLOCK 在读阶段即阻止第二会话并发读入过期库存，适合扣减前需做复杂业务校验的场景。"
+        }
+      ],
+      "isolationLevels": {
+        "initialSnapshot": {
+          "stock": 5,
+          "ordersCount": 4,
+          "description": "会话 B 在同一事务内连续读四次（两次 COUNT 订单、两次 SELECT P1 库存），会话 A 在其间插入新单并两次修改 P1 库存（5→4→3）。"
+        },
+        "levels": [
+          {
+            "id": "READ_UNCOMMITTED",
+            "name": "读未提交（READ UNCOMMITTED）",
+            "dirtyRead": true,
+            "nonRepeatableRead": true,
+            "phantomRead": true,
+            "bOrderCounts": [4, 5],
+            "bStockReads": [4, 3],
+            "summary": "读操作不申请共享锁，直接读到会话 A 尚未提交的新订单（5 单）与未提交库存（4 箱），三类读异常全部发生。"
+          },
+          {
+            "id": "READ_COMMITTED",
+            "name": "读已提交（READ COMMITTED · SQL Server 默认）",
+            "dirtyRead": false,
+            "nonRepeatableRead": true,
+            "phantomRead": true,
+            "bOrderCounts": [4, 5],
+            "bStockReads": [4, 3],
+            "summary": "读操作等待写事务提交后再读，彻底杜绝脏读；但读完即释放共享锁，因此仍可能出现不可重复读（4→3）与幻读（4 单→5 单）。"
+          },
+          {
+            "id": "REPEATABLE_READ",
+            "name": "可重复读（REPEATABLE READ）",
+            "dirtyRead": false,
+            "nonRepeatableRead": false,
+            "phantomRead": true,
+            "bOrderCounts": [4, 5],
+            "bStockReads": [4, 4],
+            "summary": "对已读数据行（P1）保持共享锁直至事务结束，挡住脏读与不可重复读（两次均读到 4 箱）；但无法阻止范围外新行插入，仍可能出现幻读（4 单→5 单）。"
+          },
+          {
+            "id": "SERIALIZABLE",
+            "name": "可串行化（SERIALIZABLE）",
+            "dirtyRead": false,
+            "nonRepeatableRead": false,
+            "phantomRead": false,
+            "bOrderCounts": [4, 4],
+            "bStockReads": [5, 5],
+            "summary": "通过键范围锁阻止会话 A 在查询范围内插入或修改，三类读异常全部拦截，但并发吞吐量显著下降、阻塞与死锁风险最高。"
+          }
+        ]
+      },
+      "deadlockExperiment": {
+        "initialSnapshot": {
+          "p1Stock": 5,
+          "p2Stock": 5
+        },
+        "errorCode": 1205,
+        "victimPolicyNote": "教学中固定展示会话 B 为牺牲者；真实 SQL Server 根据事务已写日志回滚代价及 SET DEADLOCK_PRIORITY 自动裁决。",
+        "steps": [
+          {
+            "step": 1,
+            "session": "S1",
+            "action": "UPDATE dbo.Product SET Stock = Stock - 1 WHERE ProductID = 'P1';（未提交）",
+            "locksHeld": "S1 持 P1 X 锁",
+            "deadlockState": "正常"
+          },
+          {
+            "step": 2,
+            "session": "S2",
+            "action": "UPDATE dbo.Product SET Stock = Stock - 1 WHERE ProductID = 'P2';（未提交）",
+            "locksHeld": "S1 持 P1 X 锁；S2 持 P2 X 锁",
+            "deadlockState": "正常"
+          },
+          {
+            "step": 3,
+            "session": "S1",
+            "action": "UPDATE dbo.Product SET Stock = Stock - 1 WHERE ProductID = 'P2';",
+            "locksHeld": "S1 持 P1，阻塞等待 S2 释放 P2",
+            "deadlockState": "单向等待"
+          },
+          {
+            "step": 4,
+            "session": "S2",
+            "action": "UPDATE dbo.Product SET Stock = Stock - 1 WHERE ProductID = 'P1';",
+            "locksHeld": "S2 持 P2，阻塞等待 S1 释放 P1（形成循环等待）",
+            "deadlockState": "死锁触发"
+          },
+          {
+            "step": 5,
+            "session": "S2",
+            "action": "SQL Server 死锁检测器选中 S2 作为牺牲者，抛出 1205 错误并强制 ROLLBACK，释放 P2 锁",
+            "locksHeld": "S1 获得 P1、P2 两把 X 锁",
+            "deadlockState": "死锁解除（S2 回滚）"
+          },
+          {
+            "step": 6,
+            "session": "S1",
+            "action": "COMMIT TRANSACTION;（结果：P1=4 箱、P2=4 箱；S2 事务已撤销）",
+            "locksHeld": "全部释放",
+            "deadlockState": "已恢复"
+          }
+        ],
+        "preventionRule": "所有涉及多商品更新的事务统一按 ProductID 升序（先 P1 后 P2）申请锁，彻底打破循环等待条件；同时保持事务短小、避免在事务中等待人工确认。"
+      },
+      "checkpointQuizzes": [
+        {
+          "id": "QZ_E23_01",
+          "question": "库存只剩 1 箱。S1、S2 都先 SELECT 读到 1，各自把库存 UPDATE 为 0 并提交，各 INSERT 1 笔订单。最终数据库结果是？",
+          "options": [
+            "库存 0 箱，成功订单 2 单",
+            "库存 -1 箱，成功订单 2 单",
+            "库存 0 箱，成功订单 1 单",
+            "库存 1 箱，成功订单 2 单"
+          ],
+          "answerIndex": 0,
+          "explanation": "两次都把库存写成 0（不违反 Stock >= 0），第二单没有真正扣减库存却生成了订单，卖出 2 单仅 1 箱货，属于丢失修改。"
+        },
+        {
+          "id": "QZ_E23_02",
+          "question": "会话 B 在同一事务里两次统计订单总数，第一次 4 单，第二次 5 单。这种并发异常称为？",
+          "options": [
+            "脏读",
+            "不可重复读",
+            "幻读",
+            "死锁"
+          ],
+          "answerIndex": 2,
+          "explanation": "同一事务内两次范围/聚合查询因其他事务插入新行导致行数变化，属于幻读。"
+        },
+        {
+          "id": "QZ_E23_03",
+          "question": "要保证会话 B 读不到会话 A 尚未提交的库存修改，在 SQL Server 中至少需要选择哪个隔离级别？",
+          "options": [
+            "READ UNCOMMITTED",
+            "READ COMMITTED",
+            "REPEATABLE READ",
+            "SERIALIZABLE"
+          ],
+          "answerIndex": 1,
+          "explanation": "READ COMMITTED（SQL Server 默认级别）要求读操作等待未提交的写事务结束，即可杜绝脏读。"
+        },
+        {
+          "id": "QZ_E23_04",
+          "question": "两笔混合订单都要同时扣减 P1 和 P2 库存，下列哪项措施能从根源上消除两会话互相等待导致的 1205 死锁？",
+          "options": [
+            "把隔离级别降低为 READ UNCOMMITTED",
+            "规定所有事务严格按 ProductID 升序（先 P1 后 P2）更新商品行",
+            "把 UPDATE 拆成先 SELECT 再 UPDATE",
+            "删除商品表的 CHECK 约束"
+          ],
+          "answerIndex": 1,
+          "explanation": "统一资源加锁顺序可彻底打破死锁四大必要条件中的“循环等待”。"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "stepId": "STEP_E23_01",
+        "title": "预测先读后改结果",
+        "prompt": "P1 库存为 1 箱时，S1 和 S2 都先 SELECT Stock 再分别 UPDATE SET Stock = 0 并插入订单，预测最终库存与订单数。",
+        "expectedOutcome": "识别库存归零但生成 2 笔成功单的超卖丢失修改风险"
+      },
+      {
+        "stepId": "STEP_E23_02",
+        "title": "切换条件扣减原子更新",
+        "prompt": "切换到“条件扣减 + @@ROWCOUNT”模式，逐步观察 S2 等待 S1 释放锁后影响行数变为 0 并回滚。",
+        "expectedOutcome": "确认三证闭环：Stock=0、成功订单=1、成功通知=1"
+      },
+      {
+        "stepId": "STEP_E23_03",
+        "title": "横评四种隔离级别",
+        "prompt": "依次切换 READ UNCOMMITTED 至 SERIALIZABLE，对照四次读数记录三类读异常的拦截边界。",
+        "expectedOutcome": "准确填写四种隔离级别防护矩阵并解释为何默认选用 READ COMMITTED"
+      },
+      {
+        "stepId": "STEP_E23_04",
+        "title": "独立死锁实验与按序修复",
+        "prompt": "在 P1=5、P2=5 独立初态下走查交叉加锁死锁（1205）与按主键升序消除策略。",
+        "expectedOutcome": "说明牺牲者回滚机制并写出防死锁加锁规范"
+      }
+    ],
+    "validationRules": [
+      {
+        "ruleId": "VR_E23_01",
+        "description": "先读后改模式必须暴露超卖：finalStock === 0 且 successOrders === 2",
+        "checkType": "mode_outcome_assert",
+        "expected": {
+          "modeId": "unsafe_read_then_update",
+          "finalStock": 0,
+          "successOrders": 2
+        }
+      },
+      {
+        "ruleId": "VR_E23_02",
+        "description": "条件扣减修复模式必须严格防超卖：finalStock === 0 且 successOrders === 1",
+        "checkType": "mode_outcome_assert",
+        "expected": {
+          "modeId": "guarded_conditional_update",
+          "finalStock": 0,
+          "successOrders": 1
+        }
+      },
+      {
+        "ruleId": "VR_E23_03",
+        "description": "先锁后读对照模式必须严格防超卖：finalStock === 0 且 successOrders === 1",
+        "checkType": "mode_outcome_assert",
+        "expected": {
+          "modeId": "lock_before_read_updlock",
+          "finalStock": 0,
+          "successOrders": 1
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "CE_E23_01",
+        "title": "先读后改绕过 CHECK (Stock >= 0) 导致超卖",
+        "wrongAssumption": "只要数据库加了 CHECK (Stock >= 0) 约束，就绝不可能发生最后一箱超卖。",
+        "observedFailure": "S1 与 S2 都先读到 Stock = 1，各自将 Stock 写成 0 并插入订单，数据库未报任何约束错误，却卖出了 2 单。",
+        "rootCause": "CHECK 约束只检验单条写入后的列值是否非负，无法阻止两个并发事务基于同一过期快照覆写同一行（丢失修改）。"
+      },
+      {
+        "id": "CE_E23_02",
+        "title": "仅看 Stock = 0 就误判修复成功",
+        "wrongAssumption": "复测完查到 P1 库存从 1 变成 0，就能向主管汇报超卖已修复。",
+        "observedFailure": "先读后改与原子条件扣减跑完后 Stock 都是 0，只看库存会掩盖多出来的第 2 笔订单与第 2 条成功通知。",
+        "rootCause": "并发下单验收必须同时核对三证（库存余额、成功订单数、发出通知数）及各会话 @@ROWCOUNT。"
+      },
+      {
+        "id": "CE_E23_03",
+        "title": "盲目交叉加锁引发 SQL Server 1205 死锁",
+        "wrongAssumption": "只要开了事务并在代码里加锁，并发问题就一劳永逸解决了。",
+        "observedFailure": "会话 A 先锁 P1 再请求 P2，会话 B 先锁 P2 再请求 P1，形成循环等待，系统被迫中断一个事务抛出 1205 错误。",
+        "rootCause": "缺乏统一资源访问顺序导致死锁；必须约定多行更新按主键升序加锁，并配合客户端重试机制。"
+      }
+    ],
+    "recoveryGuide": {
+      "resetAction": "保留原事故现场与日志快照，在独立测试副本中复位 P1 Stock = 1（死锁实验独立复位 P1 = 5、P2 = 5），严禁在正式表上直接删单伪造账平。",
+      "verificationAfterRecovery": "复位后重新执行双会话条件扣减复测，验证 S1 返回 @@ROWCOUNT = 1 且提交、S2 返回 @@ROWCOUNT = 0 且回滚，回查三证严格为 Stock = 0、成功订单 = 1、通知 = 1。"
+    }
+  },
+  "previewContract": {
+    "supportsOffline": true,
+    "allowsTeacherReset": true,
+    "exposesEvidencePayload": true
+  }
+}

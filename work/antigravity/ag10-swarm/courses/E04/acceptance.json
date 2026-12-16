@@ -1,0 +1,86 @@
+{
+  "episodeId": "E04",
+  "criteria": [
+    {
+      "id": "ACC_E04_01",
+      "category": "db_result",
+      "description": "五表关系模式（Cooperative、Product、Customer、Orders、OrderItem）转换完整，OrderItem 主码为复合主码 (OrderID, ProductID)，4 条外码全部指向有效父表主码，且无重复列反例。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "对照 lab/correct-relation-schemas.json 及 lab/schema-mapping-check.mjs 校验主码、外码参照闭合与联系属性保留。"
+    },
+    {
+      "id": "ACC_E04_02",
+      "category": "business_evidence",
+      "description": "同桌不靠口头提示，仅凭关系模式与样例行即可读回一单多品（O0401 含 P1 5箱×55元 + P5 2箱×48元 = 371元，区分现价误算 391元）与一品多单（P1 出现在 O0401/O0402 共 8 箱）。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "核查学生提交的同桌互检与关系模式记录表中的回算步骤与反例诊断结论。"
+    },
+    {
+      "id": "ACC_E04_03",
+      "category": "risk_statement",
+      "description": "在实验交付与星火邮箱回信中明确单列“多批发货（O0401 的 5 箱冰糖橙拆首车 3 箱与次车 2 箱）”不属于核心五表/未来七表范围，注明需扩展 Shipment 表或另向仓库老赵核实。",
+      "verificationLabel": "教学模拟",
+      "mustPass": true,
+      "checkMethod": "检查学生回信草稿与互检记录表是否清晰区分“模型能回答”与“模型外需另行核实”的边界。"
+    },
+    {
+      "id": "ACC_E04_04",
+      "category": "handover_artifact",
+      "description": "个人 E-R 图、五表关系模式清单、同桌互检记录表及星火邮箱回信草稿齐备，严禁夹带真实个人信息或泄露教师专用解析。",
+      "verificationLabel": "静态语法核对",
+      "mustPass": true,
+      "checkMethod": "运行 tests/verify-e04.mjs 与 tests/validate-all.mjs --lesson E04 核验交付物完整性与师生包隔离。"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL_E04_01",
+      "name": "实验一独立绘图与转换指导书",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/实验一-E-R图转关系模型指导书.md"
+    },
+    {
+      "id": "DEL_E04_02",
+      "name": "同桌互检与关系模式记录表",
+      "audience": "student",
+      "required": true,
+      "relativePath": "./student/同桌互检与关系模式记录表.md"
+    },
+    {
+      "id": "DEL_E04_03",
+      "name": "教师专用实验一走课单",
+      "audience": "teacher",
+      "required": true,
+      "relativePath": "./teacher-runbook.md"
+    }
+  ],
+  "isolationBoundary": {
+    "studentPackageWhitelist": [
+      "./student-handbook.md",
+      "./student/实验一-E-R图转关系模型指导书.md",
+      "./student/同桌互检与关系模式记录表.md"
+    ],
+    "teacherOnlyFiles": [
+      "./teacher-runbook.md",
+      "./lab/correct-relation-schemas.json",
+      "./lab/wrong-models-counterexamples.md"
+    ],
+    "forbiddenInStudent": [
+      "教师走课单",
+      "teacher-runbook",
+      "完整教师参考解",
+      "标准答案",
+      "教师专用答案",
+      "真实手机号",
+      "身份证号"
+    ]
+  },
+  "privacyAndSafetyChecks": {
+    "syntheticDataOnly": true,
+    "noRealSqlServerRequiredForPreview": true,
+    "noSecretsOrStudentPii": true
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "versionId": "v3",
+  "filename": "湘农鲜达_进销存_真的最终版.xlsx",
+  "sampleFile": "lab/v3_仓库改数量_最终版.csv",
+  "savedAt": "09:18",
+  "baseVersionId": "v1",
+  "editor": "仓库值班员（基于09:10旧副本改数量）",
+  "editorRole": "warehouse_clerk",
+  "verificationMode": "教学模拟 / 离线算术复核",
+  "summary": "09:18 同样基于 09:10 底表修改 R01 数量（E2）为 3 箱并写“本车已发完”，但因未读到 09:15 改动，直接把 G2 地址盖回旧址麓山南路18号；同时越权将单价（H2）误改为 50 元，并整行误删 R02 待发草稿。",
+  "changesFromBase": [
+    {
+      "cell": "E2",
+      "record_id": "R01",
+      "field": "qty_boxes",
+      "before": 5,
+      "after": 3,
+      "kind": "legitimate_update_with_business_pending",
+      "note": "仓库登记本车实发 3 箱（仍待核对是否与合作社 5 箱为同单或分车发货）"
+    },
+    {
+      "cell": "I2",
+      "record_id": "R01",
+      "field": "note",
+      "before": "合作社已接单",
+      "after": "本车已发完",
+      "kind": "legitimate_update_with_business_pending",
+      "note": "仓库登记本车装车状态"
+    },
+    {
+      "cell": "G2",
+      "record_id": "R01",
+      "field": "shipping_address",
+      "before": "梅溪湖路66号（v2于09:15写入）",
+      "after": "麓山南路18号（沿用v1旧值覆盖）",
+      "kind": "lost_update",
+      "note": "典型丢失更新：09:18 后保存直接覆盖掉 09:15 的新收货地址"
+    },
+    {
+      "cell": "H2",
+      "record_id": "R01",
+      "field": "unit_price_yuan",
+      "before": 58,
+      "after": 50,
+      "kind": "unauthorized_modification",
+      "note": "权限失控：仓库岗位无权修改商品成交单价，但共享 Excel 无权限拦截"
+    },
+    {
+      "cell": "A3:I3",
+      "record_id": "R02",
+      "field": "entire_row",
+      "before": "R02 桥头合作社 黔阳冰糖橙礼盒 2箱 林老师 橘子洲街道9号 ¥52",
+      "after": null,
+      "kind": "unauthorized_deletion_no_audit",
+      "note": "权限失控与无日志恢复：待发草稿整行被删，无系统拦截也无删除留痕"
+    }
+  ],
+  "rows": [
+    {
+      "rowNumber": 2,
+      "record_id": "R01",
+      "record_hint": "09-08 陈老师单",
+      "coop_name": "桥头合作社",
+      "coop_phone": "模拟专线-0101",
+      "item_name": "黔阳冰糖橙",
+      "qty_boxes": 3,
+      "receiver_name": "陈老师",
+      "shipping_address": "麓山南路18号",
+      "unit_price_yuan": 50,
+      "note": "本车已发完"
+    }
+  ]
+}

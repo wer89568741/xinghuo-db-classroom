@@ -1,0 +1,93 @@
+{
+  "episodeId": "E21",
+  "summary": "围绕湘农鲜达退款结算新需求，完成 T-SQL 批处理 GO 与变量作用域核验、IF...ELSE/BEGIN...END/CASE/WHILE 控制流排错，以及内置函数与标量、内联表值、多语句表值三类自定义函数封装与边界补测。",
+  "objectives": [
+    {
+      "id": "OBJ_E21_01",
+      "title": "辨析批处理分隔符 GO 与局部变量生命周期",
+      "description": "准确指出 GO 是 SSMS/sqlcmd 等客户端工具的批处理分隔符而非 T-SQL 关键字，复现并修复跨 GO 引用局部变量 @discountRate 触发 SQL Server 错误 137 的故障。",
+      "measurableAction": "在模拟器和静态脚本中准确切分批处理边界，定位第 2 批次失效变量并合并批次或重声明修复。",
+      "knowledgeIds": [
+        "K125"
+      ],
+      "bloomLevel": "分析",
+      "verificationMethod": "对照 tsql_batch_scope_sim 两批次执行日志与 lab/01 脚本静态核对，标明机房 SSMS 实测核验点",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_error_message",
+          "description": "准确记录跨 GO 引用 @discountRate 预期的 SQL Server Msg 137 报错成因与修复前后批次划分对比"
+        }
+      ],
+      "ideologicalFocus": "严谨区分工具约定与语言标准，面对报错先查作用范围与执行边界，不靠猜测盲改脚本。"
+    },
+    {
+      "id": "OBJ_E21_02",
+      "title": "消除 IF 漏 BEGIN...END 与 CASE 漏等号边界缺陷",
+      "description": "识别缩进误导下 IF 仅控制紧随单条语句引发的越权写入风险，并用 0.00、30.00、100.00、100.01 四组边界值修复 CASE 表达式遗漏等号（恰好退完）的逻辑漏洞。",
+      "measurableAction": "补齐 BEGIN...END 代码块并补全 WHEN @RefundAmount = @PaidAmount THEN N'整单退款' 分支，逐笔核对 4 组边界输出。",
+      "knowledgeIds": [
+        "K126",
+        "K127",
+        "K128"
+      ],
+      "bloomLevel": "应用",
+      "verificationMethod": "通过边界对照表独立复算 4 组输入在原脚本与修复脚本下的分支归属与日志写入影响",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "db_query_result",
+          "description": "提交 0.00/30.00/100.00/100.01 四组边界在修复前后的分支输出对照表，证明 100.00 准确归入整单退款"
+        },
+        {
+          "evidenceType": "risk_and_handover",
+          "description": "在补测报告中说明漏写 BEGIN...END 对正常部分退款订单造成误写异常日志的生产后果"
+        }
+      ],
+      "ideologicalFocus": "“只改一点点”往往藏着最隐蔽的边界事故；把等号边界与语句块写实，是对合作社每一笔货款负责。"
+    },
+    {
+      "id": "OBJ_E21_03",
+      "title": "运用系统内置函数与三类自定义函数封装结算规则",
+      "description": "综合运用字符串函数、日期时间函数与 TRY_CAST/CONVERT 类型转换函数清洗校验输入，并分别编写标量函数、内联表值函数与多语句表值函数实现退款判定、分社区间结算与异常审计明细。",
+      "measurableAction": "按 SQL Server 官方 T-SQL 规范写出 fn_CalcRefundStatus、tvf_CoopPeriodSummary 与 mstvf_RefundAuditDetail，并能说清内联表值函数与多语句表值函数的选型依据。",
+      "knowledgeIds": [
+        "K119",
+        "K120",
+        "K121",
+        "K122",
+        "K123",
+        "K124"
+      ],
+      "bloomLevel": "综合",
+      "verificationMethod": "静态核对三类自定义函数 DDL 语法（SCHEMABINDING/RETURNS TABLE/@Result TABLE/调用方式）并对照三社样本复算结果",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "schema_artifact",
+          "description": "输出包含参数类型、返回值定义与调用示例的标量函数、内联表值函数与多语句表值函数脚本"
+        },
+        {
+          "evidenceType": "business_explanation",
+          "description": "用三社结算样例解释何时优先选用内联表值函数，以及多语句表值函数在多步规则标注时的代价与边界"
+        }
+      ],
+      "ideologicalFocus": "把易错的口头业务口径固化为可复用、可审阅的函数资产，减少团队成员重复造轮子与口径漂移。"
+    },
+    {
+      "id": "OBJ_E21_04",
+      "title": "规范编写 WHILE 循环防死循环护栏并与集合查询对照",
+      "description": "在模拟退款申请批处理队列时正确使用 WHILE、迭代步进、BREAK/CONTINUE 与最大轮次护栏，同时辨明能用集合查询解决的汇总任务应避免滥用逐行循环。",
+      "measurableAction": "写出带计数器递增与退出条件的 WHILE 试算片段，并给出等价的集合查询对照与性能差异说明。",
+      "knowledgeIds": [
+        "K129"
+      ],
+      "bloomLevel": "评价",
+      "verificationMethod": "对照 lab/04 缺失步进变量的死循环反例与修复版，结合集合查询核对三笔申请的汇总一致性",
+      "acceptanceEvidence": [
+        {
+          "evidenceType": "business_explanation",
+          "description": "写出 WHILE 循环的终止条件证明、防死循环措施，以及与 GROUP BY 集合写法的适用边界对比"
+        }
+      ],
+      "ideologicalFocus": "不盲目用过程式思维硬写循环，先守住系统可用性底线（防死循环），再追求数据库集合思维的工程简洁性。"
+    }
+  ]
+}

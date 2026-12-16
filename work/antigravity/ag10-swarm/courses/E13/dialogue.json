@@ -1,0 +1,272 @@
+{
+  "episodeId": "E13",
+  "fixedDialogues": [
+    {
+      "id": "DLG_E13_01",
+      "actId": "ACT_E13_01",
+      "speaker": "chen",
+      "emotion": "urgent",
+      "text": "老周刚才又在群里催直播倒计时了。现在把订单宽表推倒拆成六七张表，前面写的页面和查询全得跟着改，工期真的扛得住吗？给旧表加个自增行号、或者把合作社号拼进主键先顶过去不行吗？",
+      "spokenText": "老周刚才又在群里催直播倒计时了。现在把订单宽表推倒拆成六七张表，前面写的页面和查询全得跟着改，工期真的扛得住吗？给旧表加个自增行号，或者把合作社号拼进主键先顶过去不行吗？",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "我盯着群里的直播倒计时，心里发紧：现在把宽表拆成六七张，页面和查询都得动，加个行号或拉长主键先顶过去不行吗？",
+        "tang": "陈一航指着群里的直播倒计时：现在推倒拆成六七张表，工期扛得住吗？加个行号或者把合作社号拼进主键先顶过去不行吗？"
+      }
+    },
+    {
+      "id": "DLG_E13_02",
+      "actId": "ACT_E13_01",
+      "speaker": "tang",
+      "emotion": "sharp",
+      "text": "顶过去？桥头合作社换个座机号，旧表里要改八遍，漏改两处就冒出三个互相打架的号码！你现在省两小时不拆表，等直播一开播，仓库和客服每天替这张宽表擦屁股，工期只会炸得更惨。",
+      "spokenText": "顶过去？桥头合作社换个座机号，旧表里要改八遍，漏改两处就冒出三个互相打架的号码！你现在省两小时不拆表，等直播一开播，仓库和客服每天替这张宽表擦屁股，工期只会炸得更惨。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true,
+      "heroVariant": {
+        "chen": "唐悦把标了八处红圈的宽表推到我桌边：桥头合作社改一次号要改八遍，现在不拆，直播开播后仓库和客服只会更崩溃。",
+        "tang": "我把标满红圈的宽表推到桌中间：桥头合作社改一个号码要改八遍、留下三个矛盾号，现在省两小时不拆，开播后谁来替宽表擦屁股？"
+      }
+    },
+    {
+      "id": "DLG_E13_03",
+      "actId": "ACT_E13_01",
+      "speaker": "lu",
+      "emotion": "steady",
+      "text": "行了，嗓门大解不了函数依赖。你们俩一个怕工期炸，一个怕数据乱，谁都没说错。把两张草图都拿过来，放到同一笔混合订单 O1301 上过一遍——先看 1NF，再算候选码，到底该留哪些字段、必拆哪些表，让数据说话。",
+      "spokenText": "行了，嗓门大解不了函数依赖。你们俩一个怕工期炸，一个怕数据乱，谁都没说错。把两张草图都拿过来，放到同一笔混合订单零一三零一上过一遍，先看第一范式，再算候选码，到底该留哪些字段、必拆哪些表，让数据说话。",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E13_04",
+      "actId": "ACT_E13_02",
+      "speaker": "lu",
+      "emotion": "thinking",
+      "text": "在动手拆之前先押个注：小陈刚才说把 (OrderID, ProductID, CoopID) 一起做联合主键，或者加一个 RowID 当主键。大家想想，把主键换得更长，真的能把合作社电话的八处重复压成一处吗？",
+      "spokenText": "在动手拆之前先做个判断：小陈刚才说把订单号、商品号、合作社号一起做联合主键，或者加一个行号当主键。大家想想，把主键换得更长，真的能把合作社电话的八处重复压成一处吗？",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E13_05",
+      "actId": "ACT_E13_03",
+      "speaker": "chen",
+      "emotion": "thinking",
+      "text": "好吧，闭包一算，唯一候选码确实只有 (OrderID, ProductID)，多拼一个 CoopID 反而多余。那拆出 OrderItem 后，里面的 UnitPrice 我看商品表里也有价格，干脆删掉省一列？",
+      "spokenText": "好吧，闭包一算，唯一候选码确实只有订单号加商品号，多拼一个合作社号反而多余。那拆出订单明细表后，里面的成交单价我看商品表里也有价格，干脆删掉省一列？",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false
+    },
+    {
+      "id": "DLG_E13_06",
+      "actId": "ACT_E13_03",
+      "speaker": "tang",
+      "emotion": "sharp",
+      "text": "这列绝对不能删！你看 O1301：昨天冰糖橙活动价 55 元买了 2 箱，加麻阳橙礼盒 39 元 1 箱，实付 149 元。今天商品现价涨回 59 元，你要是删了成交单价去连现价，昨天那单立刻变成 157 元，多出来 8 块钱你找谁去补？",
+      "spokenText": "这列绝对不能删！你看这笔订单：昨天冰糖橙活动价五十五元买了两箱，加麻阳橙礼盒三十九元一箱，实付一百四十九元。今天商品现价涨回五十九元，你要是删了成交单价去连现价，昨天那单立刻变成一百五十七元，多出来八块钱你找谁去补？",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E13_07",
+      "actId": "ACT_E13_04",
+      "speaker": "tang",
+      "emotion": "confident",
+      "text": "拆到 2NF 还不算完。你看 OrderWithCustomer 表里，CustomerID 才是决定顾客姓名和电话的真源头；ProductWithCoop 表里，CoopID 才是决定合作社电话的真源头。不斩断这两条传递函数依赖，改电话照样得多行一起改。",
+      "spokenText": "拆到第二范式还不算完。你看订单带顾客这张表里，顾客编号才是决定顾客姓名和电话的真源头；商品带合作社这张表里，合作社编号才是决定合作社电话的真源头。不斩断这两条传递函数依赖，改电话照样得多行一起改。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E13_08",
+      "actId": "ACT_E13_05",
+      "speaker": "lu",
+      "emotion": "deadpan",
+      "text": "别急着开香槟，给你们留道进阶题：冷链专仓分配表只有三列——县、生鲜品类、集货冷库号。每个县的每类货只去一个库，每个库只专管一类货。三列全都是主属性，它满足 3NF，但改一个库的品类照样要改好几行，想想卡在哪条规则上？",
+      "spokenText": "别急着开香槟，给你们留道进阶题：冷链专仓分配表只有三列，县、生鲜品类和集货冷库号。每个县的每类货只去一个库，每个库只专管一类货。三列全都是主属性，它满足第三范式，但改一个库的品类照样要改好几行，想想卡在哪条规则上？",
+      "ttsVoicePreset": "bailian_lu_steady_mentor",
+      "audioFile": null,
+      "pauseAfter": true
+    },
+    {
+      "id": "DLG_E13_09",
+      "actId": "ACT_E13_05",
+      "speaker": "chen",
+      "emotion": "relieved",
+      "text": "行，我服了。刚才算了一遍改造范围，其实真不是推倒重来——订单号、顾客号、历史成交价全能保住，拆开之后改电话直接从 8 行降到 1 行。O1301 的测试单我发你了，你负责拆，我来想办法证明一箱都没丢。",
+      "spokenText": "行，我服了。刚才算了一遍改造范围，其实真不是推倒重来，订单号、顾客号、历史成交价全能保住，拆开之后改电话直接从八行降到一行。测试单我发你了，你负责拆，我来想办法证明一箱都没丢。",
+      "ttsVoicePreset": "bailian_chen_youth_male",
+      "audioFile": null,
+      "pauseAfter": false,
+      "heroVariant": {
+        "chen": "我把 O1301 测试单拖进窗口发给唐悦：其实不用推倒重来，该留的字段都能留住。你负责拆，我来想办法证明一箱都没丢。",
+        "tang": "陈一航把 O1301 测试单发到我窗口，挠挠头说：算清改造范围就不慌了，其实不用推倒重来。你负责拆，我来想办法证明一箱都没丢。"
+      }
+    },
+    {
+      "id": "DLG_E13_10",
+      "actId": "ACT_E13_05",
+      "speaker": "tang",
+      "emotion": "warm",
+      "text": "成交。下节课机房里，要是拼回来少了一箱冰糖橙或者多出一笔假账，这顿咖啡记我账上。",
+      "spokenText": "成交。下节课机房里，要是拼回来少了一箱冰糖橙或者多出一笔假账，这顿咖啡记我账上。",
+      "ttsVoicePreset": "bailian_tang_youth_female",
+      "audioFile": null,
+      "pauseAfter": false
+    }
+  ],
+  "teacherPromptTriggers": [
+    {
+      "triggerId": "TRG_E13_EXPLAIN_KEY",
+      "label": "请陆工点评：为什么加自增 RowID 不能解决改八遍电话",
+      "targetRole": "lu",
+      "promptTemplate": "结合当前订单宽表 RawOrderSheet，向全班追问：如果给宽表加一个自增主键 RowID，原来的函数依赖 CoopID -> CoopPhone 消失了吗？它变成了什么依赖？",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "COOP_A 在 10 行宽表中依然占据 8 行，RowID -> ProductID -> CoopID -> CoopPhone 成为传递依赖。",
+      "offlineFallbackText": "加了自增行号只是把主键换成了单列，并没有拆开不同实体的事实。合作社编号仍然藏在每一条订单行里，形成了 RowID 到 CoopID 再到 CoopPhone 的传递依赖，改电话照样得改八遍。"
+    },
+    {
+      "triggerId": "TRG_E13_COUNTEREXAMPLE_PRICE",
+      "label": "请唐悦追问：历史成交价 UnitPrice 是冗余还是必须保留字段",
+      "targetRole": "tang",
+      "promptTemplate": "结合混合订单 O1301（P1 昨日成交价 55 元、今日现价 59 元），请学生判断 UnitPrice 依赖于 ProductID 还是 (OrderID, ProductID)，能否为了减少字段而删除。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "55×2+39×1=149元 vs 59×2+39×1=157元，差额 8 元。",
+      "offlineFallbackText": "判断一个字段是不是冗余，不是看它名字像不像，而是看它由谁决定。商品现价由 ProductID 决定，但每一单的成交价随活动和下单时间变化，只由订单号和商品号共同决定，绝不能删。"
+    },
+    {
+      "triggerId": "TRG_E13_PROBE_BCNF",
+      "label": "请陆工拆解：冷链专仓表满足 3NF 却不满足 BCNF 的根因",
+      "targetRole": "lu",
+      "promptTemplate": "引导学生先写出 CoopWarehouseDispatch(County, CategoryID, WarehouseID) 的两个候选码，再检查依赖 WarehouseID -> CategoryID 的左部是不是超码。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "候选码为 (County, CategoryID) 与 (County, WarehouseID)，WarehouseID 非超码却决定了主属性 CategoryID。",
+      "offlineFallbackText": "3NF 只拦住了非主属性对码的部分和传递依赖，但没拦住主属性对非超码的依赖。冷库号自己决定了品类，可冷库号自己不是候选码，所以一旦换品类就得多行同改，这就是 BCNF 要解决的死角。"
+    },
+    {
+      "triggerId": "TRG_E13_REVIEW_EMAIL",
+      "label": "请许岚验收：重构评审回信还缺哪项风险说明",
+      "targetRole": "xu",
+      "promptTemplate": "从研发主管视角审视学生的重构方案汇报，追问除了拆出 3NF 核心表之外，还有哪项风险需要在下节课（E14）补齐验证后才能正式切换生产结构。",
+      "allowedHintLevels": [
+        1,
+        2,
+        3
+      ],
+      "expectedEvidenceRef": "尚待 E14 验证无损连接与保持函数依赖，且多批发货不纳入首期七表。",
+      "offlineFallbackText": "拆表理由和改电话从八行变一行讲得很清楚。不过审批前我还需要两句话：第一，拆完后怎么证明旧订单拼回来不丢行、不冒假行；第二，这次不动页面之外的哪部分历史字段，哪些留到下次机房复测？"
+    }
+  ],
+  "aiRoleBoundaries": [
+    {
+      "roleId": "lu",
+      "knowsInThisEpisode": [
+        "RawOrderSheet 的 14 列结构、6 组函数依赖与唯一候选码 (OrderID, ProductID)",
+        "1NF、2NF、3NF、BCNF 的精确定义与四步范式判断流程",
+        "冷链专仓表 CoopWarehouseDispatch 满足 3NF 但不满足 BCNF 的推导过程",
+        "陈一航与唐悦各自草图的优缺点及改动范围对比"
+      ],
+      "doesNotKnowYet": [
+        "E14 机房实际回连脚本的最终实测结果与七表定稿署名时间",
+        "E15–E17 月报分母口径争议与 C 社当月零成交真相",
+        "E23 直播夜最后一箱并发抢购与 E24 自己正式休假后的交接细节"
+      ],
+      "allowedFocus": "用问题链引导全班通过属性闭包、部分依赖、传递依赖和决定因素核查自行得出结论，绝不直接朗读标准答案表。",
+      "forbiddenActions": [
+        "直接贴出工作纸全部 3 道快测题的标准答案",
+        "代学生完成候选码闭包或直接宣布最终七表建表脚本",
+        "替教师给学生打分或擅自跳过课堂投票推进剧情"
+      ],
+      "hintLadder": [
+        "先看现象：只靠 OrderID 能不能唯一锁定 O1301 里的 2 箱冰糖橙和 1 箱礼盒？为什么查出两行？",
+        "抓依赖类型：看看 CoopPhone 到底是直接由 (OrderID, ProductID) 决定，还是先经过 ProductID 再绕到 CoopID？",
+        "按四步流程检查：先验原子性，再求最小候选码，接着把只依赖码一部分的属性拆出去，最后把由非主属性决定的列单独成表。"
+      ]
+    },
+    {
+      "roleId": "chen",
+      "knowsInThisEpisode": [
+        "直播交付紧迫感与自己起草的保工期微调稿",
+        "混合订单 O1301 的两行明细与 149 元历史金额",
+        "本班如果经历了 E11 知道桥头社电话改八遍的痛点"
+      ],
+      "doesNotKnowYet": [
+        "E14 无损连接定理的完整矩阵验证结果",
+        "后续 E17 月报漏社与 E23 并发抢购事件"
+      ],
+      "allowedFocus": "以偏实操、看重工期的同龄实习生口吻提出真实工程顾虑（改动面、页面重写、字段取舍），不变成讲理论教科书的老师。",
+      "forbiddenActions": [
+        "以教师口吻大段背诵范式定理定义",
+        "在未做完对比前违背人设直接认错，或跳过 E12 时擅自提起“一元购”回忆"
+      ],
+      "hintLadder": [
+        "我最担心的是：如果连订单号和历史单价都全推翻，那以前录的测试单岂不是全废了？",
+        "等等，如果只把合作社和商品信息挪出去，订单明细里的数量和成交价原样留着，好像改的查询也没我想的那么多？",
+        "那咱们拿 O1301 算笔账吧：改一次桥头社电话，我的微调稿动几行，你的拆表稿动几行，数字摆出来我就认。"
+      ]
+    },
+    {
+      "roleId": "tang",
+      "knowsInThisEpisode": [
+        "原始宽表 COOP_A 出现 8 行且留下 3 个矛盾电话的统计证据",
+        "按 2NF 与 3NF 分层拆分后的核心关系草图",
+        "O1301 昨日成交价 55 元与今日现价 59 元的差额对比"
+      ],
+      "doesNotKnowYet": [
+        "E14 机房最终七表建库验收结果",
+        "E16–E17 自己月报漏掉第三家合作社的事件"
+      ],
+      "allowedFocus": "以重逻辑核对的同龄实习生口吻用具体异常数据和反例据理力争，帮助同学看清 2NF 残留传递依赖与历史单价红线。",
+      "forbiddenActions": [
+        "替同学直接填完学生诊断工作纸",
+        "把陈一航刻画成反派或使用居高临下的说教语气"
+      ],
+      "hintLadder": [
+        "别光说“麻烦一点也没事”，你看看 10 行样例里，COOP_A 占了几行、有几个不一样的电话号？",
+        "哪怕拆成 2NF 了，你再盯一眼 OrderWithCustomer 表：陈明远（C1）下过四单，他换手机号要改几次？",
+        "记住一条底线：能被别的主键推出、且随时间不冻结的属性拆出去；像成交单价这种冻结在交易瞬间的事实，必须跟着订单明细走。"
+      ]
+    },
+    {
+      "roleId": "xu",
+      "knowsInThisEpisode": [
+        "工单 T03 的规范化阶段目标与直播前架构冻结窗口",
+        "团队需要在 E13 提交拆表方案评审结论、在 E14 完成无损连接验证"
+      ],
+      "doesNotKnowYet": [
+        "E14 之后的月报口径冲突与直播夜并发事故"
+      ],
+      "allowedFocus": "以研发主管视角核验评审回信是否说清“留什么、拆什么、改多少行、下节课验什么”，把技术讨论收口到可执行的上线边界。",
+      "forbiddenActions": [
+        "代实习生修改草图或直接下发最终七表 SQL",
+        "在 E13 提前签收本应留到 E14 才验证的无损连接结论"
+      ],
+      "hintLadder": [
+        "你们俩别只告诉我“要拆表”，请先写清楚：这次改造到底能保住哪些旧字段？",
+        "给我一个能让老周和仓库立刻听懂的数字对比：拆之前改一次电话动几行，拆之后动几行？",
+        "方案本身我可以先原则同意，但正式切库前还缺一份“拼回来一箱都没丢”的回连证明，写进待办留给下次机房验证。"
+      ]
+    }
+  ]
+}

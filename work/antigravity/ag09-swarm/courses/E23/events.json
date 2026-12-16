@@ -1,0 +1,209 @@
+{
+  "episodeId": "E23",
+  "events": [
+    {
+      "eventId": "EVT_E23_COOP_C_FIRST_PAID_ORDER",
+      "title": "山南合作社（COOP_C）2026-12 直播期首笔有效订单到账",
+      "storyline": "value",
+      "firstAppearsIn": "E23",
+      "prerequisiteEvents": [
+        "EVT_E17_REPORT_DENOMINATOR_FIX"
+      ],
+      "triggerCondition": "进入 E23 开场第 1 幕，展示 2026-12 直播期实时后台流水时触发",
+      "involvedRoles": [
+        "zhou",
+        "coop_c_rep",
+        "chen",
+        "tang",
+        "xu"
+      ],
+      "businessImpact": "验证前期名单补全与月报口径纠偏的实际助农价值：COOP_C 在新一期直播售出商品 P4 山南生态蜜柚（订单 O23001，已支付），与 E17 2026-10 月报仅存取消单分属不同期间，历史月报保持只读不回写。",
+      "knowledgeIds": [
+        "K139",
+        "K140"
+      ],
+      "followUpEpisodes": [
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在 E23 核实了 COOP_C（山南合作社）2026-12 直播期首笔有效订单 O23001，明确其与上期零成交月报分属不同会计期间。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "本班跳过 E06/E17 直接进入 E23，班级记忆中无前期月报与咖啡赌约记录。",
+        "injectedContext": "开场直接提供简明业务卡片：湘农鲜达签约三家合作社，山南合作社（COOP_C）此前未曾产生有效成交，今晚 2026-12 直播期迎来首笔有效订单 O23001。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E07 咖啡赌约",
+          "不假装本班亲手修改过 E17 月报"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E23_PROACTIVE_REHEARSAL_CATCH",
+      "title": "彩排压测提前拦截最后一箱超卖风险（无正式受害者路线）",
+      "storyline": "career",
+      "firstAppearsIn": "E23",
+      "prerequisiteEvents": [
+        "EVT_E23_COOP_C_FIRST_PAID_ORDER"
+      ],
+      "triggerCondition": "全班在 E22 已主动质疑“100 箱库存通过不能代表 1 箱并发安全”，或在 E23 开场预测前即指出先读后改超卖风险时触发",
+      "involvedRoles": [
+        "su",
+        "xu",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "苏瑾在彩排测试副本复现 1 箱双成功通知，许岚暂缓开放该轮抢购入口直至条件扣减与 @@ROWCOUNT 复测通过；正式直播无超卖受害者，不生成虚假顾客道歉或补偿工单，严格遵守 R22 验收口径。",
+      "knowledgeIds": [
+        "K139",
+        "K140",
+        "K141",
+        "K142",
+        "K143"
+      ],
+      "followUpEpisodes": [
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在彩排阶段提前识别最后一箱并发超卖风险，经副本复现与条件扣减事务修复后放行抢购，正式直播未产生超卖受害者。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "跳课进入 E23 但学生在开场即敏锐提出 1 箱并发漏洞。",
+        "injectedContext": "教师可一键切入彩排拦截路线：系统将当前环境标为“直播前彩排压测副本”，完整走完双会话复现、事务修复与死锁验证，仅核验彩排证据与放行条件。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E22 双扣库存旧账",
+          "不编造线上受害顾客"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E23_LAST_BOX_CONCURRENCY",
+      "title": "直播抢购最后一箱冰糖橙出现双成功通知与应急止损",
+      "storyline": "career",
+      "firstAppearsIn": "E23",
+      "prerequisiteEvents": [
+        "EVT_E23_COOP_C_FIRST_PAID_ORDER"
+      ],
+      "triggerCondition": "常规直播推进路线：COOP_A 商品 P1 黔阳冰糖橙抢购至最后 1 箱，两位合成顾客（C1、C2）同时收到成功通知，许岚暂停 P1 抢购入口并交由全班取证修复",
+      "involvedRoles": [
+        "xu",
+        "lu",
+        "su",
+        "zhou",
+        "chen",
+        "tang",
+        "system"
+      ],
+      "businessImpact": "保留原订单与两条通知现场，在独立测试副本复现丢失修改并用条件扣减事务修复至仅成交 1 单；正式入口恢复前提为“副本复测通过 + 原单库存核清 + 老周联系两位顾客处置方案落地”，证据不足则保持暂停。",
+      "knowledgeIds": [
+        "K139",
+        "K140",
+        "K141",
+        "K142",
+        "K143"
+      ],
+      "followUpEpisodes": [
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班处理了直播期 P1 最后一箱并发双通知事件，完成现场保全、条件扣减事务修复复测，并向许岚提交了恢复前提与受影响顾客（C1/C2）跟进清单。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "本班跳过 E22 直接进入 E23 直播夜场景。",
+        "injectedContext": "注入标准背景单：常规 100 箱库存下的单步下单流程已上线，但未在 1 箱边界压测双会话并发，此刻 P1 抢购出现双成功通知。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E12 全场一元购历史",
+          "不假装本班写过 E22 的触发器"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E23_DEADLOCK_1205_VERIFY",
+      "title": "独立实验组复现双会话交叉加锁死锁（1205）并按序消除",
+      "storyline": "growth",
+      "firstAppearsIn": "E23",
+      "prerequisiteEvents": [
+        "EVT_E23_COOP_C_FIRST_PAID_ORDER"
+      ],
+      "triggerCondition": "完成最后一箱超卖修复后，在独立初态（P1=5 箱、P2=5 箱）执行双会话交叉更新实验",
+      "involvedRoles": [
+        "su",
+        "lu",
+        "chen",
+        "tang"
+      ],
+      "businessImpact": "避免团队为了防超卖盲目乱加锁而引发线上死锁；通过统一按 ProductID 升序加锁规范写入值班手册，为下一位接班同事提供并发防死锁准则。",
+      "knowledgeIds": [
+        "K142",
+        "K143"
+      ],
+      "followUpEpisodes": [
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "本班在独立测试初态完成了双会话死锁复现与按主键升序加锁修复，并如实区分了教学模拟与机房 SQL Server 1205 实测边界。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "教师单独跳至本节讲授封锁协议与死锁。",
+        "injectedContext": "直接提供独立死锁测试起点（P1 库存 5 箱、P2 库存 5 箱），无需依赖前半节超卖分支状态。",
+        "suppressJokesOrCallbacks": [
+          "不强绑定前半节特定超卖支线台词"
+        ]
+      }
+    },
+    {
+      "eventId": "EVT_E23_LU_HANDOVER_PRE_VACATION",
+      "title": "陆工在岗协查收尾并夹入首日纸单，预告次日休假",
+      "storyline": "bond",
+      "firstAppearsIn": "E23",
+      "prerequisiteEvents": [
+        "EVT_E23_DEADLOCK_1205_VERIFY"
+      ],
+      "triggerCondition": "学生提交恢复建议并通过许岚核验后触发收尾交班剧情",
+      "involvedRoles": [
+        "lu",
+        "xu",
+        "chen",
+        "tang",
+        "su",
+        "zhou"
+      ],
+      "businessImpact": "四条主线正式汇合并向 E24 终幕过渡：两名实习生学会先汇报再分工，一人保留现场、一人核对账目；陆工在岗核对完最后一页手册，夹入第一天折过的纸单并宣布“明天我真休假了”。",
+      "knowledgeIds": [
+        "K139",
+        "K140",
+        "K142",
+        "K143"
+      ],
+      "followUpEpisodes": [
+        "E24"
+      ],
+      "memoryWriteRule": {
+        "eligibleForClassMemory": true,
+        "requiresTeacherConfirm": true,
+        "summaryTemplate": "E23 交班完成：陆工在岗核查并移交值班手册，约定次日（E24）正式休假由团队独立接班。",
+        "revokeOnRollback": true
+      },
+      "skipModeFallback": {
+        "whenPrerequisiteSkipped": "本班未上过 E01 或 E05，不了解第一天纸单与抽屉休假单细节。",
+        "injectedContext": "由系统卡片简短说明：陆工把项目第一天的原始纸质订单夹进已补全十张工单的值班手册，意味着明天（E24）将由接班同事独立验证全流程。",
+        "suppressJokesOrCallbacks": [
+          "不提及 E01 玻璃门拉错细节",
+          "不提及 E05 抽屉改日期休假单细节"
+        ]
+      }
+    }
+  ]
+}
