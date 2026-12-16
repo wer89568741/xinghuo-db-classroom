@@ -1,6 +1,7 @@
 // AG11 + AG12 integration regression. The SQL adapter is always a local test double.
 import {chromium} from 'playwright'
-import {pathToFileURL,fileURLToPath} from 'node:url'
+import {pathToFileURL} from 'node:url'
+import {tmpdir} from 'node:os'
 import fs from 'node:fs'
 import path from 'node:path'
 import assert from 'node:assert/strict'
@@ -12,12 +13,12 @@ const sql={
   async connect(){throw Error('测试替身：实例连接中断')},
   async listSpaces(){return {spaces:[]}}
 }
-const server=createAg11Server({sql})
+const out=fs.mkdtempSync(path.join(tmpdir(),'hall-regression-'))
+const server=createAg11Server({sql,dataDir:path.join(out,'data')})
 server.prependListener('request',req=>{if(req.url.includes('/api/'))log.push(req.url)})
 await new Promise(r=>server.listen(0,'127.0.0.1',r))
 const url='http://127.0.0.1:'+server.address().port
 let browser,p
-const out=path.dirname(fileURLToPath(import.meta.url))
 try{
  browser=await chromium.launch({channel:'msedge',headless:true})
  p=await browser.newPage({viewport:{width:1366,height:768}})
@@ -80,8 +81,8 @@ try{
  assert(await probe.isVisible())
  assert(!log.some(x=>x.includes('api/env/status')))
  await probe.click()
- await p.waitForSelector('[data-action="use-real"]')
- await click('[data-action="use-real"]')
+ await click('[data-testid="tp-env-center"] [data-testid="env-center-switch-real"]')
+ await p.waitForSelector('[data-testid="env-center-switch-real"].is-active:not(:disabled)')
  await p.keyboard.press('Escape')
  await begin()
  assert(log.some(x=>x.endsWith('/api/connect')),'未触达 AG12 connect')
@@ -95,7 +96,7 @@ try{
  await p.waitForSelector('#overlay-console.is-open')
  await p.screenshot({path:path.join(out,'console.png')})
  await click('#overlay-console button:has-text("实验环境")')
- await p.waitForSelector('[data-mode-id="real"]')
+ await p.waitForSelector('#overlay-console [data-testid="env-center-switch-real"]')
  await p.screenshot({path:path.join(out,'env.png')})
  await click('[data-action="lesson-tools"]')
  await frame().waitForSelector('.esc-quickbar')
@@ -132,6 +133,10 @@ try{
  await frame().waitForSelector('#living[data-living=ready] canvas',{timeout:15000})
  assert(await frame().evaluate(()=>UI24.R.quiet),'续讲应保留 F7 安静模式')
  assert.equal(await frame().locator('.conversation').count(),0)
+ assert(await p.locator('#quiet-badge.is-active').count(), '控制台与课堂安静状态应一致')
+ await frame().locator('body').press('F7')
+ await frame().waitForFunction(()=>!UI24.R.quiet)
+ await p.waitForSelector('#quiet-badge.is-active',{state:'detached'})
  if(process.argv.includes('--tang')){
   await frame().locator('body').press('Escape')
   await p.waitForSelector('#overlay-console.is-open')

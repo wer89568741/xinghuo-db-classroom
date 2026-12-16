@@ -84,7 +84,13 @@ function position(el,x,y){
   el.style.left=b.x+'%';el.style.top=b.y+'%'
 }
 function fit(){
-  for(const el of $$('#stage .frame:not(.max)'))position(el,el.offsetLeft,el.offsetTop)
+  for(const el of $$('#stage .frame:not(.max)')){
+    const a=el.parentElement, b=S.desk.bounds[el.dataset.window]
+    // Keep the fractional coordinates of a saved window when it still fits.
+    if(b && b.x>=0 && b.y>=0 && el.offsetLeft+el.offsetWidth<=a.clientWidth &&
+       el.offsetTop+el.offsetHeight<=a.clientHeight)continue
+    position(el,el.offsetLeft,el.offsetTop)
+  }
 }
 function drag(d,e){
   if(!d.frame.isConnected)return

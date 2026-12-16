@@ -61,6 +61,10 @@ function enrichDb(m,d){
 }
 
 function enrichAll(m){
+  const expId=m.experimentId||m.context?.round||''
+  const expName=m.experimentName||''
+  m.experimentId=expId
+  m.mode='simulation'
   for(const d of m.databases)enrichDb(m,d)
   for(const h of m.history){
     const entry=C.diskEntry(m,h.file)
@@ -73,28 +77,67 @@ function enrichAll(m){
     h.chainStatus=h.chainStatus||'unverified'
     h.chainReason=h.chainReason||(h.chainStatus==='chain_verified'?'模拟文件头与恢复链已校验（未连接真实 SQL Server）':'教学模拟备份集（未连接真实 SQL Server）')
     h.source='simulation'
+    h.sourceMode='simulation'
+    h.mode='simulation'
+    h.experimentId=h.experimentId||expId
+    h.experimentName=h.experimentName||expName
+    h.backupSetId=h.backupSetId||h.id
+    h.isCurrentRun=!expId||h.experimentId===expId
+    h.runScope=h.isCurrentRun?'current_run':'historical'
+  }
+  for(const e of m.disk||[]){
+    e.experimentId=e.experimentId||expId
+    e.experimentName=e.experimentName||expName
+    e.mode='simulation'
+    e.source='simulation'
+    e.sourceMode='simulation'
+    e.sim=true
+    e.fileStatus=e.fileStatus||e.status||'ok'
+    e.chainStatus=e.chainVerified?'chain_verified':(e.chainStatus||'unverified')
+    e.backupSetId=e.backupSetId||(Array.isArray(e.historyIds)?e.historyIds[0]:'')
+    e.isCurrentRun=!expId||e.experimentId===expId
+    e.runScope=e.isCurrentRun?'current_run':'historical'
+  }
+  const curCount=(m.disk||[]).filter(e=>e.isCurrentRun!==false).length
+  const histCount=Number(m.fileFilterMeta?.historicalCount||0)
+  const prevScope=m.fileFilterMeta?.scope==='all'?'all':'current_run'
+  m.fileFilterMeta={
+    scope:prevScope,
+    filteredToCurrentRun:prevScope==='current_run',
+    currentRunCount:curCount,
+    historicalCount:histCount,
+    totalCount:curCount+histCount,
+    experimentId:expId,
+    spaceId:m.spaceId||'simulation'
   }
   return m
 }
 
 const normPath=p=>String(p||'').replace(/\\{2,}/g,'\\')
-function newSim(sid=crypto.randomUUID(),root=g.Course24.database,spaceId='simulation'){
+function newSim(sid=crypto.randomUUID(),root=g.Course24.database,spaceId='simulation',opts={}){
   const config=g.Course24,home=normPath(config.simulationRoot)
+  const expId=opts?.experimentId||sid
+  const expName=opts?.experimentName||''
   const subdir=spaceId&&spaceId!=='simulation'&&spaceId!=='default'?spaceId+'\\':''
   const backupPath=normPath(home+'Backup\\'+subdir)
   const mounts=[{id:'backup-0',path:backupPath,label:subdir?spaceId:'Backup',readOnly:true,error:'',status:'ok'}]
   if(subdir)mounts.unshift({id:'backup-root',path:normPath(home+'Backup\\'),label:'Backup',readOnly:true,error:'',status:'ok'})
   return {
-    root,spaceId,mockFixture:false,activeSpace:makeSpace(root,spaceId,sid),
-    context:config.scope('simulation',sid,'sim-'+sid+(spaceId&&spaceId!=='simulation'?'-'+spaceId:'')),
-    disk:[],mounts,version:'教学模拟',server:'LOCALHOST\\SQLEXPRESS (教学模拟)',edition:'四表操作手册版',engineKey:'offline',
-    databases:[],restores:[],history:[],safe:'',before:'',ticks:0,events:[],checked:false,canCreate:true,existingFiles:[],
+    root,spaceId,experimentId:expId,experimentName:expName,mode:'simulation',
+    mockFixture:false,activeSpace:makeSpace(root,spaceId,sid),
+    context:{...config.scope('simulation',sid,'sim-'+sid+(spaceId&&spaceId!=='simulation'?'-'+spaceId:'')),experimentId:expId},
+    disk:[],historicalDisk:[],mounts,version:'教学模拟',server:'LOCALHOST\\SQLEXPRESS (教学模拟)',edition:'四表操作手册版',engineKey:'offline',
+    actions:[],databases:[],restores:[],history:[],safe:'',before:'',ticks:0,events:[],checked:false,canCreate:true,existingFiles:[],
+    fileFilterMeta:{scope:'current_run',filteredToCurrentRun:true,currentRunCount:0,historicalCount:0,totalCount:0,experimentId:expId,spaceId},
     paths:{data:normPath(home+'Data\\'),log:normPath(home+'Data\\'),backup:[backupPath]}
   }
 }
 function tick(m,step=1000){
-  m.ticks=Math.max(Date.now(),m.ticks+step)
-  m.now=C.clock(new Date(m.ticks),true)
+  // 模拟业务钟独立于授课计时和机器时区，新模拟首步取主管邮件日期时间，之后按模拟操作前进。
+  if(!m.ticks&&Array.isArray(m.actions))m.ticks=Date.UTC(2026,11,16,8,45)
+  else if(!Array.isArray(m.actions))m.ticks=Math.max(Date.now(),m.ticks+step)
+  else m.ticks+=step
+  m.now=Array.isArray(m.actions)?new Date(m.ticks).toISOString().slice(0,23).replace('T',' '):C.clock(new Date(m.ticks),true)
   return m.now
 }
 function emptyDb(m,name,model){
@@ -106,6 +149,13 @@ function initial(m,d){
   d.round='StudentLab_v1'
   d.tables=[...C.tables]
   d.columns=Object.fromEntries(C.tables.map(k=>[k,C.fields[k]]))
+  // 对照 01 的表定义。约束是课程数据，不执行保存的 SQL。
+  d.constraints={
+    Product:{primary:['ProductID'],checks:[['Stock','>=',0]],nullable:[]},
+    Customer:{primary:['CustomerID'],nullable:['Phone','City']},
+    Orders:{primary:['OrderID'],references:{CustomerID:'Customer.CustomerID'},nullable:[]},
+    OrderItem:{primary:['OrderID','ProductID'],references:{OrderID:'Orders.OrderID',ProductID:'Product.ProductID'},checks:[['Quantity','>',0]],nullable:[]}
+  }
   d.data={
     Product:clone(C.products),
     Customer:[['C1','张三','00000000001','长沙市'],['C2','李四','00000000002','株洲市'],['C3','王五','00000000003','湘潭市']],
@@ -252,7 +302,7 @@ function runFile(m,r,p){
   return results
 }
 
-function backup(m,r){
+function backup(m,r,guid){
   const src=dbAt(m,m.root),prev=m.history.at(-1)
   const anchor=m.history.filter(h=>h.type==='D'&&!h.copy).at(-1)
   const lastLog=m.history.filter(h=>h.type==='L'&&!h.copy).at(-1)
@@ -260,12 +310,16 @@ function backup(m,r){
   const seq=BigInt(start),stamp=String(seq+10n)
   const pages=Math.ceil(new TextEncoder().encode(JSON.stringify(r.kind==='L'?m.events:src.data)).length/8192)
   const size=(pages+({D:400,I:112,L:12})[r.kind])*8192
-  const h={type:r.kind,file:r.file,id:String(m.history.length+1),label:r.label,copy:!!r.copy,position:1,checks:!!r.checksum,
-    guid:crypto.randomUUID(),family:src.round,fork:src.round,first:r.kind==='L'?lastLog?.last||anchor?.checkpoint||start:start,
+  const expId=m.experimentId||m.context?.round||''
+  const expName=m.experimentName||''
+  const nextId=String(m.history.length+1)
+  const h={type:r.kind,file:r.file,id:nextId,backupSetId:nextId,label:r.label,copy:!!r.copy,position:1,checks:!!r.checksum,
+    guid:guid||crypto.randomUUID(),family:src.round,fork:src.round,first:r.kind==='L'?lastLog?.last||anchor?.checkpoint||start:start,
     last:String(seq+20n),base:anchor?.checkpoint||'0',checkpoint:stamp,diffBase:r.kind==='I'?anchor.checkpoint:null,
     baseGuid:r.kind==='I'?anchor.guid:null,start:m.now,finish:tick(m),size,logicalSize:size,
     databaseName:m.root,fileStatus:'ok',historyState:'current_round',historyStateLabel:C.HISTORY_STATE_LABELS.current_round,
-    chainStatus:'unverified',chainReason:'教学模拟备份集（未连接真实 SQL Server）',source:'simulation',
+    chainStatus:'unverified',chainReason:'教学模拟备份集（未连接真实 SQL Server）',source:'simulation',sourceMode:'simulation',
+    mode:'simulation',experimentId:expId,experimentName:expName,isCurrentRun:true,runScope:'current_run',
     snapshot:clone(src),events:r.kind==='L'?clone(m.events):[]}
   m.history.push(h)
   const entry=virtualFile(h,m)
@@ -299,22 +353,54 @@ function virtualFile(h,m){
   const name=idx>=0?h.file.slice(idx+1):h.file
   const ext=name.toLowerCase().endsWith('.trn')?'.trn':'.bak'
   const mount=m?.mounts?.find(x=>x.path===dir)||m?.mounts?.[0]
+  const expId=h.experimentId||m?.experimentId||m?.context?.round||''
+  const expName=h.experimentName||m?.experimentName||''
   return {
     id:h.file,file:h.file,name,dir,mountId:mount?.id||'backup-0',ext,
     fileType:ext==='.trn'?'事务日志备份 (.trn)':'数据库备份 (.bak)',
-    bytes,modified:h.finish,mtimeMs:Date.parse(h.finish.replace(' ','T')),
-    attributes:'模拟备份文件',readOnly:true,source:'simulation',
-    status:'ok',statusLabel:'模拟正常',error:'',
-    historyState:h.historyState||'current_round',historyIds:[h.id],
+    bytes,modified:h.finish,mtimeMs:Date.parse(h.finish.replace(' ','T')+'Z'),
+    attributes:'模拟备份文件',readOnly:true,source:'simulation',sourceMode:'simulation',mode:'simulation',
+    status:'ok',fileStatus:'ok',statusLabel:'模拟正常',error:'',
+    historyState:h.historyState||'current_round',historyIds:[h.id],backupSetId:h.id,
     databaseName:h.databaseName||m?.root||'',backupType:h.type||'',
-    chainVerified:h.chainStatus==='chain_verified',spaceId:m?.spaceId||'simulation',
+    chainVerified:h.chainStatus==='chain_verified',chainStatus:h.chainStatus||'unverified',
+    spaceId:m?.spaceId||'simulation',experimentId:expId,experimentName:expName,
+    isCurrentRun:true,runScope:'current_run',
     guid:h.guid,sim:true
   }
+}
+
+function formatHistoricalSimFiles(m,rawHistorical,targetDir=''){
+  const expId=m.experimentId||m.context?.round||''
+  const list=Array.isArray(rawHistorical)?rawHistorical:(Array.isArray(m.historicalDisk)?m.historicalDisk:[])
+  const out=[]
+  for(const f of list){
+    if(!f||!f.file)continue
+    if(expId&&f.experimentId&&String(f.experimentId)===String(expId))continue
+    const dir=f.dir||f.file.slice(0,f.file.lastIndexOf('\\')+1)
+    if(targetDir&&dir.toLowerCase()!==targetDir.toLowerCase())continue
+    const name=f.name||f.file.slice(f.file.lastIndexOf('\\')+1)
+    const ext=name.toLowerCase().endsWith('.trn')?'.trn':'.bak'
+    out.push({
+      ...f,
+      id:(f.experimentId?f.experimentId+':':'hist:')+f.file,
+      file:f.file,name,dir,ext,
+      fileType:f.fileType||(ext==='.trn'?'事务日志备份 (.trn)':'数据库备份 (.bak)'),
+      attributes:f.experimentName?'历史模拟备份（'+f.experimentName+'）':'历史模拟备份文件',
+      readOnly:true,source:'simulation',sourceMode:'simulation',mode:'simulation',
+      status:f.status||'ok',fileStatus:f.fileStatus||f.status||'ok',statusLabel:f.statusLabel||'历史模拟备份',
+      historyState:'prior_round',historyStateLabel:C.HISTORY_STATE_LABELS.prior_round,
+      isCurrentRun:false,runScope:'historical',sim:true
+    })
+  }
+  return out
 }
 
 function inspect(meta,files=[],extra={}){
   const m=clone(meta)
   const list=Array.isArray(files)?files:[]
+  const scope=extra.scope==='all'?'all':'current_run'
+  const expId=extra.experimentId||m.experimentId||m.context?.round||''
   const diskEntries=[],backupSets=[],chainErrors=[],targetConflicts=[],checked=[]
   for(const file of list){
     const entry=C.diskEntry(m,file)
@@ -362,32 +448,59 @@ function inspect(meta,files=[],extra={}){
     }
     for(const e of diskEntries){
       e.chainVerified=true
+      e.chainStatus='chain_verified'
       e.historyState='chain_verified'
     }
   }
+  const currentDisk=(m.disk||[]).map(e=>({...e,experimentId:e.experimentId||expId,mode:'simulation',sourceMode:'simulation',isCurrentRun:true,runScope:'current_run'}))
+  const histDisk=formatHistoricalSimFiles(m,extra.historicalFiles)
+  const visibleItems=scope==='all'?[...currentDisk,...histDisk]:currentDisk
+  const fileFilterMeta={
+    scope,filteredToCurrentRun:scope==='current_run',
+    currentRunCount:currentDisk.length,historicalCount:histDisk.length,
+    totalCount:currentDisk.length+histDisk.length,
+    experimentId:expId,spaceId:m.spaceId||'simulation'
+  }
   return {
-    root:m.root,engineKey:m.engineKey,
+    root:m.root,engineKey:m.engineKey,experimentId:expId,spaceId:m.spaceId||'simulation',mode:'simulation',
     files:clone(diskEntries),backupSets:clone(backupSets),
     fileList:m.root?[{logicalName:m.root,physicalName:C.targets(m,m.root)[0],type:'D',size:8388608},{logicalName:m.root+'_log',physicalName:C.targets(m,m.root)[1],type:'L',size:8388608}]:[],
     chainValid,
     chainStatus:chainErrors.some(x=>x.code==='FILE_MISSING')?'missing_file':chainValid?'chain_verified':'chain_broken',
     chainErrors,targetConflicts,checked,
-    disk:clone(meta.disk),mounts:clone(meta.mounts),history:clone(meta.history)
+    scope,filteredToCurrentRun:scope==='current_run',
+    currentRunCount:currentDisk.length,historicalCount:histDisk.length,totalCount:currentDisk.length+histDisk.length,
+    items:clone(visibleItems),fileFilterMeta,
+    disk:clone(currentDisk),historicalDisk:clone(histDisk),mounts:clone(m.mounts),history:clone(m.history)
   }
 }
 
-function backupHistory(m,db){
+function backupHistory(m,db,opts={}){
   const rows=db?m.history.filter(h=>(h.databaseName||m.root)===db):m.history
   const counts={current_round:0,prior_round:0,native_ssms:0,history_without_file:0,file_without_complete_history:0,chain_verified:0}
   for(const h of rows)if(Object.hasOwn(counts,h.historyState))counts[h.historyState]++
-  return {root:m.root,history:clone(rows),disk:clone(m.disk),counts}
+  return {root:m.root,experimentId:m.experimentId||m.context?.round||'',mode:'simulation',scope:opts?.scope==='all'?'all':'current_run',history:clone(rows),disk:clone(m.disk),counts}
 }
 
-function fsList(m,dirPath){
-  const targetDir=dirPath||m.mounts[0]?.path||m.paths.backup[0]
+function fsList(m,dirPath,opts={}){
+  const opt=(typeof dirPath==='object'&&dirPath!==null)?dirPath:(opts||{})
+  const targetDir=(typeof dirPath==='string'&&dirPath)?dirPath:(opt.path||m.mounts[0]?.path||m.paths.backup[0])
+  const scope=opt.scope==='all'?'all':'current_run'
+  const expId=opt.experimentId||m.experimentId||m.context?.round||''
   const folders=m.mounts.filter(x=>x.path!==targetDir&&x.path.startsWith(targetDir)).map(x=>({name:x.label,path:x.path,mountId:x.id}))
-  const files=m.disk.filter(f=>f.dir===targetDir)
-  return {mounts:clone(m.mounts),currentPath:targetDir,folders,files:clone(files),readOnly:true}
+  const currentFiles=(m.disk||[]).filter(f=>f.dir===targetDir).map(f=>({
+    ...f,experimentId:f.experimentId||expId,mode:'simulation',sourceMode:'simulation',isCurrentRun:true,runScope:'current_run'
+  }))
+  const histFiles=formatHistoricalSimFiles(m,opt.historicalFiles,targetDir)
+  const visible=scope==='all'?[...currentFiles,...histFiles]:currentFiles
+  return {
+    mounts:clone(m.mounts),currentPath:targetDir,folders,
+    files:clone(visible),items:clone(visible),
+    scope,filteredToCurrentRun:scope==='current_run',
+    currentRunCount:currentFiles.length,historicalCount:histFiles.length,
+    totalCount:currentFiles.length+histFiles.length,
+    experimentId:expId,spaceId:m.spaceId||'simulation',mode:'simulation',readOnly:true
+  }
 }
 
 function fsProperties(m,file){
@@ -427,10 +540,14 @@ function createSpace(sid,prefix=''){
   return {space:m.activeSpace,meta:m,envStatus:envStatus(m,sid)}
 }
 
-function resume(m,sid,spaceId){
+function resume(m,sid,spaceId,opts={}){
   // 兼容原九幕模拟存档，已存在的虚拟磁盘状态不会由历史反向补全。
   assert(m.engineKey==='offline','真实实验不能当作模拟快照。')
   m.mockFixture=false
+  m.mode='simulation'
+  m.experimentId=opts?.experimentId||m.experimentId||sid
+  if(opts?.experimentName!==undefined)m.experimentName=opts.experimentName
+  else m.experimentName=m.experimentName||''
   m.spaceId=m.spaceId||spaceId||'simulation'
   m.activeSpace=m.activeSpace||makeSpace(m.root,m.spaceId,sid)
   m.mounts=(m.mounts||m.paths.backup.map((path,i)=>({id:'backup-'+i,path}))).map(x=>({
@@ -441,22 +558,43 @@ function resume(m,sid,spaceId){
     const h=m.history.find(x=>x.file===e.file)
     return h?{...virtualFile(h,m),...e}:e
   })
-  m.context=Course24.scope('simulation',sid,'sim-'+sid+(m.spaceId!=='simulation'?'-'+m.spaceId:''))
+  m.historicalDisk=Array.isArray(m.historicalDisk)?m.historicalDisk:[]
+  m.context={...Course24.scope('simulation',sid,'sim-'+sid+(m.spaceId!=='simulation'?'-'+m.spaceId:'')),experimentId:m.experimentId}
   enrichAll(m)
   return m
 }
-function simulate(meta,request,scripts=g.LAB24){
+function simulate(meta,request,scripts=g.LAB24,replay){
   const m=clone(meta),p=C.validate(m,request,scripts)
+  if(replay)m.ticks=replay.at-1000
+  else if(Array.isArray(m.actions)){
+    // 对齐 story.js 的剧情班次。异常顺序也不得让业务时钟倒退。
+    const log2=m.history.some(h=>h.type==='L')
+    const slot=p.id||(request.op==='backup'?request.kind+(request.kind==='L'&&log2?'2':''):request.op==='restore'?request.target.slice(m.root.length):'')
+    const hm={'00':[9,15],D:[9,40],'02':[9,42],I:[10,18],_Full:[10,25],L:[11,5],'05':[11,8],'06':[14,8],L2:[14,32],_Time:[14,35],'08':[16,10]}[slot]
+    if(hm)m.ticks=Math.max(m.ticks,Date.UTC(2026,11,16,...hm)-1000)
+  }
   tick(m)
+  const at=m.ticks
   let results=[]
   if(request.op==='exec'){
     results=runFile(m,request,p)
     if(p.id==='00')m.checked=true
   }
   else if(request.op==='create')m.databases.push(emptyDb(m,m.root,request.model))
-  else if(request.op==='backup')results=backup(m,request)
+  else if(request.op==='backup')results=backup(m,request,replay?.guid)
   else if(request.op==='model')dbAt(m,m.root).model=request.model
   else if(request.op==='restore')restore(m,request,p)
+  // 只记录已成功的受限操作。查询文本、任意 SQL 和真实文件均不进入操作记录。
+  if(Array.isArray(m.actions)&&p.id!=='read'){
+    const a={at,op:p.id||request.op}
+    if(a.op==='create'||a.op==='model')a.model=request.model
+    if(a.op==='backup'){
+      const h=m.history.at(-1)
+      Object.assign(a,{kind:h.type,guid:h.guid,copy:h.copy,checksum:h.checks,name:m.disk.at(-1).name,label:h.label})
+    }
+    if(a.op==='restore')Object.assign(a,{slot:p.slot,ids:request.ids.map(String),recover:request.recover})
+    m.actions.push(a)
+  }
   enrichAll(m)
   if(!results.length){
     const d=dbAt(m,request.target||request.db)

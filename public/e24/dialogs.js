@@ -4,11 +4,11 @@ const U=g.UI24,C=g.X24,T=g.Studio24,F=g.Explorer24,P=g.Platform24
 const {S,R,$,$$,esc,btn,opts,mapOpts,icon,prettySize,grid,tag,toast}=U
 const title={create:'新建数据库',props:'数据库属性',backup:'备份数据库',restore:'还原数据库',history:'备份历史记录',load:'打开文件',incident:'执行改价演练',trace:'本轮操作记录'}
 const HISTORY_STATES={
-  current_round:'本轮新建备份',
-  prior_round:'先前轮次备份',
+  current_round:'本次实验新建备份',
+  prior_round:'历史实验备份',
   native_ssms:'原生 SSMS 已有备份',
   history_without_file:'仅有历史（文件已缺失）',
-  file_without_complete_history:'仅有磁盘文件（历史不完整）',
+  file_without_complete_history:'磁盘文件（待核验历史）',
   chain_verified:'已通过恢复链校验'
 }
 const CHAIN_LABELS={
@@ -22,7 +22,7 @@ const FILE_STATUS_LABELS={
   missing:'文件缺失',
   moved:'文件已移走',
   permission_denied:'权限不足',
-  history_incomplete:'历史不完整'
+  history_incomplete:'待核验'
 }
 const field=(label,body)=>`<div class="field"><span>${label}</span><div>${body}</div></div>`
 const box=(name,label,value,disabled=false,reason='')=>`<label class="check" ${disabled&&reason?'title="'+esc(reason)+'"':''}><input type="checkbox" data-w="${name}" ${value?'checked':''} ${disabled?'disabled':''}><span>${label}${disabled&&reason?`<small class="inline-reason">（${esc(reason)}）</small>`:''}</span></label>`
@@ -53,6 +53,8 @@ function isProtectedTarget(target){
   if(existing)return T.isReadOnlyDb(existing)
   if(S.meta.protectedDbsPresent?.some(n=>n.toLowerCase()===target.toLowerCase()))return true
   if(T.isProtectedName(target)){
+    const isStandardSpace=String(S.meta.root||'').toLowerCase()==='xiangnong_lab'
+    if(!isStandardSpace)return true
     const rootDb=C.dbAt(S.meta,S.meta.root)
     return rootDb?.ownership!=='active_round'
   }
@@ -222,7 +224,8 @@ function targetChanged(w){
 function inPool(w){
   if(w.source==='history'){
     if(!w.database)return []
-    return normalizeHistory(S.meta).filter(h=>!h.databaseName||h.databaseName.toLowerCase()===w.database.toLowerCase())
+    const byDb=normalizeHistory(S.meta).filter(h=>!h.databaseName||h.databaseName.toLowerCase()===w.database.toLowerCase())
+    return F.filterHistoryList?F.filterHistoryList(byDb).items:byDb
   }
   if(w.inspectResult?.backupSets?.length){
     return w.inspectResult.backupSets
@@ -339,22 +342,36 @@ function backupView(w){
 
 function evaluateRestoreState(w){
   const m=S.meta,pool=inPool(w),selected=pool.filter(h=>w.ids.includes(h.id))
-  const errors=[],conflicts=[]
+  const errors=[],conflicts=[],warnings=[]
   const rootDb=C.dbAt(m,m.root)
   const readOnlySpace=rootDb&&T.isReadOnlyDb(rootDb)
   const existingTarget=w.target?C.dbAt(m,w.target):null
   let planOk=false
+  let planErr=''
   if(selected.length){
-    try{C.plan(m,selected.map(h=>h.id),w.point||'',existingTarget?.applied||[]);planOk=true}catch{}
+    try{C.plan(m,selected.map(h=>h.id),w.point||'',existingTarget?.applied||[]);planOk=true}
+    catch(e){planErr=e?.message||''}
   }
   if(w.inspectResult?.chainErrors?.length){
     for(const e of w.inspectResult.chainErrors){
       if(planOk&&(e.code==='CHAIN_ERROR'||e.code==='CHAIN_INVALID'))continue
-      errors.push(e.message)
+      if(!errors.includes(e.message))errors.push(e.message)
+    }
+  }
+  if(planErr&&!errors.includes(planErr)){
+    errors.push(planErr)
+  }
+  if(selected.length&&!(existingTarget?.state==='RESTORING'&&(existingTarget.applied||[]).length)){
+    const hasFull=selected.some(h=>h.type==='D')
+    if(!hasFull){
+      const msg='所选备份集缺少基准完整备份，无法单独还原差异或事务日志备份。请先勾选或添加对应的完整备份文件。'
+      if(!errors.includes(msg))errors.push(msg)
     }
   }
   if(w.inspectResult?.targetConflicts?.length&&(!w.target||(w.inspectResult.checkedTarget||'')===w.target)){
-    for(const c of w.inspectResult.targetConflicts)conflicts.push(c.message)
+    for(const c of w.inspectResult.targetConflicts){
+      if(!conflicts.includes(c.message))conflicts.push(c.message)
+    }
   }
   if(w.target){
     if(isProtectedTarget(w.target)){
@@ -375,6 +392,8 @@ function evaluateRestoreState(w){
     const msg='本课还原到新库并保留原库在线，禁止勾选“覆盖现有数据库 (WITH REPLACE)”。'
     if(!conflicts.includes(msg))conflicts.push(msg)
   }
+  let hasMissingMsdb=false
+  let hasUnverified=false
   for(const h of selected){
     if(h.fileStatus==='missing'||h.fileStatus==='moved'){
       const msg='备份文件已缺失或被移走，无法用于还原。'
@@ -382,12 +401,26 @@ function evaluateRestoreState(w){
     }else if(h.fileStatus==='permission_denied'){
       const msg='当前账号缺少备份目录读取权限，请检查目录权限。'
       if(!errors.includes(msg))errors.push(msg)
+    }else{
+      if(h.fileStatus==='history_incomplete'||h.historyState==='file_without_complete_history')hasMissingMsdb=true
+      if(!planOk&&h.chainStatus==='chain_broken'){
+        const msg=h.chainReason||'所选备份集恢复链校验未通过，请补充完整备份或重新选择。'
+        if(!errors.includes(msg))errors.push(msg)
+      }else if(!planOk&&h.chainStatus!=='chain_verified'){
+        hasUnverified=true
+      }
     }
+  }
+  if(hasMissingMsdb){
+    warnings.push('所选备份文件缺少完整的 msdb 备份历史记录（这不代表文件已损坏），但尚未通过恢复链校验。建议点击“重新校验文件头”确认恢复链，核验通过前不可视为安全可还原。')
+  }else if(hasUnverified&&selected.length&&S.path!=='C'){
+    warnings.push('所选备份集尚未完成文件头与恢复链校验，核验通过前不可直接判定为安全可还原。')
   }
   let chainStatus=w.inspectResult?.chainStatus||'unverified'
   if(errors.length)chainStatus=errors.some(x=>x.includes('缺失')||x.includes('移走'))?'missing_file':'chain_broken'
-  else if(selected.length&&selected.every(h=>h.chainStatus==='chain_verified'))chainStatus='chain_verified'
-  return {selected,errors,conflicts,chainStatus,readOnlySpace}
+  else if(selected.length&&((planOk&&!hasMissingMsdb)||selected.every(h=>h.chainStatus==='chain_verified')))chainStatus='chain_verified'
+  else if(hasMissingMsdb||hasUnverified)chainStatus='unverified'
+  return {selected,errors,conflicts,warnings,chainStatus,readOnlySpace}
 }
 
 function planRows(w){
@@ -456,6 +489,17 @@ function restoreView(w){
   const deviceDbName=w.inspectResult?.backupSets?.[0]?.databaseName||m.root
   const options=Object.fromEntries(C.suffixes.slice(1).map(s=>[m.root+s,m.root+s]))
   const chainPills=check.selected.map(h=>`<span class="chain-step">${esc(C.kinds[h.type]||'未知')}${h.position>1?' #'+h.position:''}</span>`).join(' <span class="chain-arrow">→</span> ')
+  const curOnly=F.isCurrentRunOnly?F.isCurrentRunOnly():true
+  let histScopeNote=''
+  if(historyMode&&w.database&&F.filterHistoryList){
+    const byDb=normalizeHistory(m).filter(h=>!h.databaseName||h.databaseName.toLowerCase()===w.database.toLowerCase())
+    const stats=F.filterHistoryList(byDb)
+    if(stats.filteredToCurrentRun&&stats.historicalCount>0){
+      histScopeNote=`<div class="dlg-scope-bar"><span>当前处于本轮实验文件视图，已隐藏 ${stats.historicalCount} 条历史备份记录 — 并非备份目录为空。</span>${winBtn('dlg-scope-all','显示历史实验文件')}</div>`
+    }else if(!stats.filteredToCurrentRun&&stats.historicalCount>0){
+      histScopeNote=`<div class="dlg-scope-bar"><span>当前显示全部备份记录（本轮 ${stats.currentRunCount} 条，历史 ${stats.historicalCount} 条）。</span>${winBtn('dlg-scope-current','仅显示本次实验文件')}</div>`
+    }
+  }
   return readOnlyBanner+set('源',
     `<div class="restore-source">${radio('source','数据库(D)','history',w.source)}${choice('database',dbChoices,w.database,'源数据库',!historyMode,'切换到“数据库”源后可选。')}
       ${radio('source','设备(E)','device',w.source)}<div class="flex">${input('selected-devices',w.devices.join('；'),'设备路径','readonly '+(historyMode?'disabled':''))+winBtn('devices','…','',historyMode,false,'请先选择“设备(E)”单选框。')}</div>
@@ -463,34 +507,51 @@ function restoreView(w){
     set('目标',field('数据库(B)',input('target',w.target,'目标数据库','maxlength="60" list="targetNames" autocomplete="off" placeholder="例如 '+esc(m.root)+'_Full"')+`<datalist id="targetNames">${opts(options,'')}</datalist>`)+
       field('还原到(R)',`<div class="flex">${textVal(w.point||'上次进行的备份')+winBtn('timeline','时间线(T)…','',!inPool(w).length,false,'请先选择包含备份集的源。')}</div>`))+
     set('还原计划',`<div class="plan-title"><span>要还原的备份集(C)${found?.state==='RESTORING'?'　正在还原':''}</span>
-      <span class="spacer"></span>${w.devices.length&&!historyMode?winBtn('re-inspect','重新校验文件头'):''}${winBtn('recommend','重新选择','',!inPool(w).length,false,'暂无可选备份集。')}</div>${planRows(w)}
+      <span class="spacer"></span>${w.devices.length&&!historyMode?winBtn('re-inspect','重新校验文件头'):''}${winBtn('recommend','重新选择','',!inPool(w).length,false,'暂无可选备份集。')}</div>${histScopeNote}${planRows(w)}
       <div class="chain-summary">
         <div class="chain-head"><b>恢复链状态：</b><span class="badge badge-${check.chainStatus==='chain_verified'?'ok':check.chainStatus==='unverified'?'warn':'bad'}">${esc(CHAIN_LABELS[check.chainStatus]||'尚未验证恢复链')}</span>${chainPills?`<span class="chain-flow">${chainPills}</span>`:''}</div>
         ${check.errors.map(msg=>`<div class="chain-err">● ${esc(msg)}</div>`).join('')}
         ${check.conflicts.map(msg=>`<div class="chain-err">● ${esc(msg)}</div>`).join('')}
+        ${(check.warnings||[]).map(msg=>`<div class="chain-warn">▲ ${esc(msg)}</div>`).join('')}
       </div>`)
 }
 
 function historyView(w){
   const m=S.meta
-  const all=normalizeHistory(m)
+  const allUnfiltered=normalizeHistory(m)
+  const scopeStats=F.filterHistoryList?F.filterHistoryList(allUnfiltered):{filteredToCurrentRun:false,currentRunCount:allUnfiltered.length,historicalCount:0,totalCount:allUnfiltered.length,items:allUnfiltered}
+  const all=scopeStats.items
+  const curOnly=scopeStats.filteredToCurrentRun
   const counts={all:all.length}
   for(const k of Object.keys(HISTORY_STATES))counts[k]=0
   const dbNames=new Set()
+  for(const h of allUnfiltered){
+    if(h.databaseName)dbNames.add(h.databaseName)
+  }
   for(const h of all){
     counts[h.historyState]=(counts[h.historyState]||0)+1
-    if(h.databaseName)dbNames.add(h.databaseName)
   }
   for(const d of m.databases||[])dbNames.add(d.name)
   const filtered=all.filter(h=>(w.filterState==='all'||h.historyState===w.filterState)&&(!w.filterDb||h.databaseName===w.filterDb))
-  const sourceBanner=m.mockFixture?'当前为离线夹具验证环境（未连接真实 SQL Server）。':
-    S.path==='C'?'教学模拟 · 大小与 LSN 为示意，不代表本机 SQL Server 真实文件。':
-    '来自本机 SQL Server 的 msdb 备份历史与授权目录真实磁盘扫描结果，已按 6 类状态区分显示。'
+  const modePill=S.path==='C'
+    ?'<span class="dlg-mode-badge is-sim">教学模拟 · 虚拟路径</span>'
+    :'<span class="dlg-mode-badge is-real">真实数据库 · 实际磁盘</span>'
+  const scopeMsg=curOnly
+    ?(scopeStats.historicalCount>0
+      ?`当前处于本轮实验文件视图，已隐藏 ${scopeStats.historicalCount} 条历史实验记录 — 并非物理目录为空。`
+      :`当前仅显示本次实验产生的备份记录（本轮 ${scopeStats.currentRunCount} 条）。`)
+    :`当前显示全部备份记录（本轮 ${scopeStats.currentRunCount} 条，历史 ${scopeStats.historicalCount} 条）。`
   const dbOpts={'':'全部数据库',...Object.fromEntries([...dbNames].map(x=>[x,x]))}
   const pills=[['all','全部'],...Object.entries(HISTORY_STATES)].map(([k,lbl])=>
     btn('hist-filter',`${esc(lbl)} <b>${counts[k]||0}</b>`,k,'hist-pill'+(w.filterState===k?' on':'')+' state-'+k)
   ).join('')
-  return `<div class="win-note">${sourceBanner}</div>
+  return `<div class="dlg-scope-bar">
+      ${modePill}
+      <label class="check dlg-scope-check"><input type="checkbox" data-w="dlg-scope-current-run" ${curOnly?'checked':''}><span>仅显示本次实验文件</span></label>
+      <span class="dlg-scope-msg">${esc(scopeMsg)}</span>
+      <span class="spacer"></span>
+      ${curOnly?winBtn('dlg-scope-all','显示历史实验文件'):winBtn('dlg-scope-current','仅显示本次实验文件')}
+    </div>
     <div class="hist-toolbar">
       <div class="hist-pills">${pills}</div>
       <div class="hist-controls">
@@ -499,7 +560,7 @@ function historyView(w){
       </div>
     </div>
     ${w.verifyInfo?`<div class="win-banner ${w.verifyInfo.ok?'ok':'warn'}">${esc(w.verifyInfo.text)}</div>`:''}
-    ${!all.length?note('当前未发现本轮备份记录、已有 msdb 备份历史或授权目录中的备份文件。'):
+    ${!all.length?note(curOnly&&scopeStats.historicalCount>0?`本次实验尚未产生备份记录（已隐藏 ${scopeStats.historicalCount} 条历史记录，并非物理目录为空）。点击上方“显示历史实验文件”可查看历史记录。`:'本次实验尚未产生备份记录。执行完整、差异或日志备份后将在此显示。'):
       !filtered.length?note('当前筛选条件下没有匹配记录，可点击上方“全部”查看所有状态的备份历史与磁盘文件。'):
       `<div class="history-list">${filtered.map(h=>{
         const missing=h.fileStatus==='missing'||h.fileStatus==='moved'||h.fileStatus==='permission_denied'
@@ -577,13 +638,36 @@ function timeView(w){
 }
 function locator(p){
   const dir=F.byPath(p.path),write=p.mode==='write'
-  const allFiles=F.filesAt(p.path)
+  const stats=F.getFilterStats?F.getFilterStats(p.path):{filteredToCurrentRun:true,currentRunCount:0,historicalCount:0,visibleItems:F.filesAt(p.path)}
+  const curOnly=stats.filteredToCurrentRun
+  const allFiles=stats.visibleItems
   const files=allFiles.filter(x=>p.filter==='all'||x.name.toLowerCase().endsWith('.'+p.filter))
   const children=F.children(p.path)
   const selectedEntry=files.find(x=>x.name===p.file)
   const message=dir?.mount?.error||files.find(x=>x.status==='permission_denied')?.error
-  return `<div class="locator-title">${icon('server')} ${esc(serverDisplay())}　<span>${write?'定位备份目标文件':'定位真实备份文件（与“此电脑”共享授权目录）'}</span></div>
+  const modeBadge=S.path==='C'
+    ?'<span class="dlg-mode-badge is-sim">教学模拟 · 虚拟路径</span>'
+    :'<span class="dlg-mode-badge is-real">真实数据库 · 实际磁盘</span>'
+  const scopeMsg=curOnly
+    ?(stats.historicalCount>0
+      ?`当前处于本轮实验文件视图，已隐藏 ${stats.historicalCount} 个历史实验文件 — 并非物理目录为空`
+      :`当前仅显示本次实验产生的文件（本轮 ${stats.currentRunCount} 个项目）`)
+    :`当前显示全部实验文件（本轮 ${stats.currentRunCount} 个，历史 ${stats.historicalCount} 个）`
+  const emptyLocText=dir?.mount
+    ?(curOnly&&stats.historicalCount>0
+      ?`本次实验尚未产生符合条件的备份文件（已隐藏 ${stats.historicalCount} 个历史实验文件，并非物理目录为空）。点击上方“显示历史实验文件”可查看。`
+      :curOnly
+        ?'本次实验尚未产生符合条件的备份文件（当前仅显示本次实验产生的文件）。'
+        :'此授权目录中没有符合当前文件类型筛选的备份文件。')
+    :'请在左侧逐层展开本地磁盘，进入授权的 SQL Server 备份目录。'
+  return `<div class="locator-title">${icon('server')} ${esc(serverDisplay())}　<span>${write?'定位备份目标文件':'定位备份文件（与“此电脑”共享文件筛选）'}</span><span class="spacer"></span>${modeBadge}</div>
     ${field('所选路径(P)',`<div class="flex">${input('pick-path',dir?.id||'此电脑','所选路径','readonly')}${winBtn('loc-up','↑','',!dir,false,!dir?'已位于最顶层目录。':'')}${winBtn('loc-refresh','刷新','',!!p.loading,false,'正在刷新目录…')}</div>`)}
+    ${dir?.mount?`<div class="dlg-scope-bar">
+      <label class="check dlg-scope-check"><input type="checkbox" data-w="dlg-scope-current-run" ${curOnly?'checked':''}><span>仅显示本次实验文件</span></label>
+      <span class="dlg-scope-msg">${esc(scopeMsg)}</span>
+      <span class="spacer"></span>
+      ${curOnly?winBtn('dlg-scope-all','显示历史实验文件'):winBtn('dlg-scope-current','仅显示本次实验文件')}
+    </div>`:''}
     <div class="locator">
       <div class="loc-folders" data-scroll="loc-folders-${p.mode}">${F.tree(p.path,'loc-dir',S.meta.server)}</div>
       <div class="loc-files" data-scroll="loc-${esc(p.path)}"><table class="grid">
@@ -593,18 +677,19 @@ function locator(p){
           const st=x.status||(x.error?'missing':'ok')
           const unreadable=st==='missing'||st==='moved'||st==='permission_denied'
           const reason=unreadable?(x.error||(st==='permission_denied'?'当前账号缺少备份目录读取权限，请检查目录权限。':'备份文件已缺失或被移走，无法用于还原。')):
-            st==='history_incomplete'?'该备份文件存在，但尚未验证恢复链。':x.file
-          const badgeCls=st==='ok'?'ok':st==='history_incomplete'?'warn':'bad'
+            st==='history_incomplete'?'该备份文件存在，未查到完整 msdb 历史（不代表文件损坏）；选择后将核验文件头与恢复链。':x.file
+          const badgeCls=unreadable?'bad':st==='history_incomplete'?'muted':'ok'
+          const statusLbl=st==='history_incomplete'?'待核验':(x.statusLabel||FILE_STATUS_LABELS[st]||'正常')
           return `<tr class="${p.file===x.name?'picked':''} ${unreadable?'row-missing':''}" data-medium="${esc(x.file)}" title="${esc(reason)}">
             <td>${btn('loc-file',DesktopIcons.icon('media')+esc(x.name),x.name,'',unreadable?'disabled title="'+esc(reason)+'"':'')}</td>
             <td>${esc(x.fileType||x.type||(x.name.toLowerCase().endsWith('.trn')?'事务日志备份 (.trn)':'数据库备份 (.bak)'))}</td>
             <td data-bytes="${x.bytes??''}" title="${F.fmt(x.bytes)}">${unreadable?'不可用':F.size(x.bytes)}</td>
             <td data-time="${esc(x.modified)}">${esc(F.stamp(x.modified))}</td>
-            <td><span class="badge badge-${badgeCls}">${esc(x.statusLabel||FILE_STATUS_LABELS[st]||'正常')}</span></td></tr>`
+            <td><span class="badge badge-${badgeCls}">${esc(statusLbl)}</span></td></tr>`
         }).join('')}</tbody></table>
-        ${children.length||files.length?'':note(dir?.mount?'此授权目录中没有符合当前文件类型筛选的备份文件。':'请在左侧逐层展开本地磁盘，进入授权的 SQL Server 备份目录。')}</div>
+        ${children.length||files.length?'':note(emptyLocText)}</div>
     </div>
-    ${selectedEntry&&selectedEntry.status==='history_incomplete'&&!p.error?'<div class="win-banner warn">该备份文件存在，但尚未验证恢复链。点击“确定”后将读取文件头并核验恢复链。</div>':''}
+    ${selectedEntry&&selectedEntry.status==='history_incomplete'&&!p.error?'<div class="win-banner warn">该备份文件存在，但未在 msdb 中查到完整备份历史（这不代表文件已损坏）。点击“确定”后将读取文件头并核验恢复链，核验通过前不可视为安全可还原。</div>':''}
     ${message&&!p.error?`<div class="win-alert">${esc(message)}</div>`:''}
     ${field('文件名(N)',input('pick-name',p.file,'文件名','maxlength="90" autocomplete="off"'))}
     ${field('文件类型(T)',choice('pick-filter',{all:'备份文件 (*.bak, *.trn)',bak:'数据库备份 (*.bak)',trn:'事务日志备份 (*.trn)'},p.filter,'文件类型'))}`
@@ -730,6 +815,15 @@ function change(el){
   if(['text','date','time','range'].includes(el.type)){inputChanged(el);return}
   s.error=''
   if(key==='hist-db'){w.filterDb=v;U.render();return}
+  if(key==='dlg-scope-current-run'){
+    if(F.setFileScope)F.setFileScope(!!v,{triggerRefresh:false})
+    if(!v&&S.meta?.fileFilterMeta?.filteredToCurrentRun){
+      checkMedia(w,s,undefined,()=>{})
+      return
+    }
+    if(w.type==='restore'&&w.source==='history')recommend(w)
+    U.render();return
+  }
   if(key==='kind'){
     w.kind=v;w.copy=w.tail=false
     w.label=S.meta.root+'-'+C.kinds[v]+(v==='L'?' 日志 备份':' 数据库 备份')
@@ -761,7 +855,7 @@ async function checkMedia(w,s,files,then,opts={}){
     const result=opts.headerInspect?await inspectBackupFiles(files,w.target,w.point):await F.inspect(files)
     if(w!==R.dialog||active(w)!==s||R.paused)return
     then(result)
-  }catch(e){s.error=e.message}
+  }catch(e){s.error=e.message;if(w===R.dialog)R.failedOperation=true}
   finally{
     s.loading=false
     if(w===R.dialog&&!R.paused)U.render()
@@ -786,7 +880,9 @@ function acceptSub(w){
       C.fileCheck(S.meta,{file,kind:w.kind})
       w.sub.output=file
     }else{
-      const entry=F.filesAt(s.path).find(x=>samePath(x.file,file))
+      const lookup=F.rawFilesAt?F.rawFilesAt(s.path):F.filesAt(s.path)
+      const trimmed=s.file.trim().toLowerCase()
+      const entry=lookup.find(x=>samePath(x.file,file))||lookup.find(x=>String(x.name||'').toLowerCase()===trimmed)
       C.assert(entry,'文件不存在或不在授权备份目录中。请刷新后重新选择。')
       const st=entry.status||(entry.error?'missing':'ok')
       C.assert(st!=='missing'&&st!=='moved',entry.error||'备份文件已缺失或被移走，无法用于还原。')
@@ -910,6 +1006,15 @@ function action(a,v){
   try{
     if(a==='dlg-back'&&w.sub)closeSub(w)
     else if(a==='sub-ok'&&w.sub)acceptSub(w)
+    else if(a==='dlg-scope-all'||a==='dlg-scope-current'){
+      const curOnly=a==='dlg-scope-current'
+      if(F.setFileScope)F.setFileScope(curOnly,{triggerRefresh:false})
+      if(!curOnly&&S.meta?.fileFilterMeta?.filteredToCurrentRun){
+        checkMedia(w,s,undefined,()=>{})
+        return true
+      }
+      if(w.type==='restore'&&w.source==='history')recommend(w)
+    }
     else if(s.type==='picker'){
       s.error=''
       if(a==='loc-dir'||a==='loc-up'){
@@ -947,7 +1052,7 @@ function action(a,v){
     }else if(s.type==='timeline'&&a==='mark'){
       Object.assign(s,{mode:'point',date:v.slice(0,10),time:v.slice(11)})
     }else if(!w.sub)return mainAction(w,a,v)
-  }catch(e){s.error=e.message}
+  }catch(e){s.error=e.message;if(w===R.dialog)R.failedOperation=true}
   U.render()
   return true
 }

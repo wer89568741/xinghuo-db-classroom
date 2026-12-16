@@ -4,6 +4,35 @@
 const {request,registerLab,env,fs,backup}=g.Platform24,C=g.X24
 const offline=s=>s.path==='C'
 const basename=p=>p.slice(p.lastIndexOf('\\')+1)
+const resolveScope=(s,extra={})=>{
+  if(extra?.scope==='all'||extra?.scope==='current_run')return extra.scope
+  return s?.desk?.fileFilterCurrentRun===false?'all':'current_run'
+}
+function attachFilterMeta(s,m,scope){
+  const expId=s.experimentId||s.sid||m.experimentId||''
+  const spaceId=m.spaceId||s.spaceId||(offline(s)?'simulation':'default')
+  if(offline(s)){
+    const hist=g.Platform24.getHistoricalSimFiles(expId)
+    m.historicalDisk=hist
+    const cur=(m.disk||[]).filter(f=>f.isCurrentRun!==false)
+    m.fileFilterMeta={
+      scope,filteredToCurrentRun:scope==='current_run',
+      currentRunCount:cur.length,historicalCount:hist.length,
+      totalCount:cur.length+hist.length,
+      experimentId:expId,spaceId
+    }
+    return m.fileFilterMeta
+  }
+  if(!m.fileFilterMeta&&typeof C.filterFilesByScope==='function'){
+    const f=C.filterFilesByScope(m.disk||[],{scope,experimentId:expId,spaceId})
+    m.fileFilterMeta={
+      scope:f.scope,filteredToCurrentRun:f.filteredToCurrentRun,
+      currentRunCount:f.currentRunCount,historicalCount:f.historicalCount,
+      totalCount:f.totalCount,experimentId:expId,spaceId
+    }
+  }
+  return m.fileFilterMeta
+}
 function toCommand(m,r){
   const {file,devices,files,...command}=r
   if(r.op==='backup'){
@@ -29,11 +58,13 @@ function toCommand(m,r){
   return {...command,engineKey:m.engineKey,spaceId:m.spaceId||undefined}
 }
 function connect(s){
+  const expId=s.experimentId||s.sid
   if(offline(s)){
-    const meta=Sim24.resume(s.meta,s.sid,s.spaceId)
+    const meta=Sim24.resume(s.meta,s.sid,s.spaceId,{experimentId:expId,experimentName:s.experimentName})
+    attachFilterMeta(s,meta,resolveScope(s))
     return Promise.resolve({meta,envStatus:Sim24.envStatus(meta,s.sid),spaces:Sim24.spaces(meta,s.sid),busy:false})
   }
-  return request('connect',{sid:s.sid,...(s.spaceId&&s.spaceId!=='simulation'?{spaceId:s.spaceId}:{})})
+  return request('connect',{sid:s.sid,experimentId:expId,...(s.spaceId&&s.spaceId!=='simulation'?{spaceId:s.spaceId}:{})})
 }
 // 接续同一轮时只采用服务确认的库、空间和介质。旧证据不能跨实例、工作空间或库重建复用。
 function synchronize(s,data){
@@ -52,6 +83,11 @@ function synchronize(s,data){
     delete s.sql.lastDevice
   }
   m.spaceId=nextSpace
+  s.experimentId=s.experimentId||s.sid
+  m.experimentId=m.experimentId||s.experimentId
+  if(s.experimentName)m.experimentName=s.experimentName
+  if(offline(s))m.mode='simulation'
+  attachFilterMeta(s,m,resolveScope(s))
   s.meta=m
   s.spaceId=nextSpace
   s.envMode=offline(s)?'simulation':'real'
@@ -73,19 +109,30 @@ function submit(s,p){
 }
 async function inspect(s,files,extra={}){
   const {meta:m,sid}=s
+  const scope=resolveScope(s,extra)
+  const expId=extra.experimentId||s.experimentId||sid
   if(offline(s)){
-    if(Array.isArray(files)&&files.length){
-      return Sim24.inspect(m,files,extra)
-    }
-    return {disk:m.disk,mounts:m.mounts,history:m.history,checked:[]}
+    const historicalFiles=g.Platform24.getHistoricalSimFiles(expId)
+    const res=Sim24.inspect(m,Array.isArray(files)?files:[],{...extra,scope,experimentId:expId,historicalFiles})
+    m.fileFilterMeta=res.fileFilterMeta
+    m.historicalDisk=res.historicalDisk
+    return res
   }
   if(Array.isArray(files)&&files.length){
-    const data=await backup.inspect({sid,engineKey:m.engineKey,spaceId:s.spaceId||undefined,files,...extra})
+    const data=await backup.inspect({sid,experimentId:expId,engineKey:m.engineKey,spaceId:s.spaceId||undefined,scope,files,...extra})
     C.assert(data.root===m.root&&data.engineKey===m.engineKey,'工作空间已切换，请刷新。')
+    if(!data.fileFilterMeta&&typeof C.filterFilesByScope==='function'){
+      const f=C.filterFilesByScope(data.disk||[],{scope,experimentId:expId,spaceId:s.spaceId||''})
+      data.fileFilterMeta={scope:f.scope,filteredToCurrentRun:f.filteredToCurrentRun,currentRunCount:f.currentRunCount,historicalCount:f.historicalCount,totalCount:f.totalCount,experimentId:expId,spaceId:s.spaceId||''}
+    }
     return data
   }
-  const data=await request('files',{sid,engineKey:m.engineKey,spaceId:s.spaceId||undefined})
+  const data=await request('files',{sid,experimentId:expId,engineKey:m.engineKey,spaceId:s.spaceId||undefined,scope})
   C.assert(data.root===m.root&&data.engineKey===m.engineKey,'工作空间已切换，请刷新。')
+  if(!data.fileFilterMeta&&typeof C.filterFilesByScope==='function'){
+    const f=C.filterFilesByScope(data.disk||[],{scope,experimentId:expId,spaceId:s.spaceId||''})
+    data.fileFilterMeta={scope:f.scope,filteredToCurrentRun:f.filteredToCurrentRun,currentRunCount:f.currentRunCount,historicalCount:f.historicalCount,totalCount:f.totalCount,experimentId:expId,spaceId:s.spaceId||''}
+  }
   return data
 }
 function envStatus(s){
@@ -111,17 +158,26 @@ function setMode(s,mode){
   if(!g.Platform24.service)return Promise.resolve({mode,envStatus:Sim24.envStatus(s.meta,s.sid)})
   return env.setMode(s.sid,mode)
 }
-function backupHistory(s,db){
-  if(offline(s))return Promise.resolve(Sim24.backupHistory(s.meta,db))
-  return backup.history({sid:s.sid,spaceId:s.spaceId||undefined,...(db?{db}:{})})
+function backupHistory(s,db,opts={}){
+  const scope=resolveScope(s,opts)
+  const expId=opts?.experimentId||s.experimentId||s.sid
+  if(offline(s))return Promise.resolve(Sim24.backupHistory(s.meta,db,{...opts,scope,experimentId:expId}))
+  return backup.history({sid:s.sid,experimentId:expId,spaceId:s.spaceId||undefined,scope,...(db?{db}:{})})
 }
-function fsList(s,dirPath){
-  if(offline(s))return Promise.resolve(Sim24.fsList(s.meta,dirPath))
-  return fs.list({sid:s.sid,spaceId:s.spaceId||undefined,...(dirPath?{path:dirPath}:{})})
+function fsList(s,dirPath,opts={}){
+  const opt=(typeof dirPath==='object'&&dirPath!==null)?dirPath:(opts||{})
+  const pathArg=typeof dirPath==='string'?dirPath:opt.path
+  const scope=resolveScope(s,opt)
+  const expId=opt.experimentId||s.experimentId||s.sid
+  if(offline(s)){
+    const historicalFiles=g.Platform24.getHistoricalSimFiles(expId)
+    return Promise.resolve(Sim24.fsList(s.meta,pathArg,{scope,experimentId:expId,historicalFiles}))
+  }
+  return fs.list({sid:s.sid,experimentId:expId,spaceId:s.spaceId||undefined,scope,...(pathArg?{path:pathArg}:{})})
 }
 function fsProperties(s,file){
   if(offline(s))return Promise.resolve(Sim24.fsProperties(s.meta,file))
-  return fs.properties({sid:s.sid,spaceId:s.spaceId||undefined,file})
+  return fs.properties({sid:s.sid,experimentId:s.experimentId||s.sid,spaceId:s.spaceId||undefined,file})
 }
 function record(s,r,result){
   const receipt=Proof24.capture(s,r,result)
@@ -141,8 +197,8 @@ function modeLabel(s,ready){
 registerLab('sqlserver',{
   connect,synchronize,validate,submit,inspect,record,toCommand,
   envStatus,envSpaces,createSpace,selectSpace,setMode,backupHistory,fsList,fsProperties,
-  initial:(sid,root,spaceId)=>Sim24.newSim(sid,root,spaceId),
-  resume:s=>synchronize(s,{meta:Sim24.resume(s.meta,s.sid,s.spaceId),envStatus:Sim24.envStatus(s.meta,s.sid)}),
+  initial:(sid,root,spaceId,opts)=>Sim24.newSim(sid,root,spaceId,opts),
+  resume:s=>synchronize(s,{meta:Sim24.resume(s.meta,s.sid,s.spaceId,{experimentId:s.experimentId||s.sid,experimentName:s.experimentName}),envStatus:Sim24.envStatus(s.meta,s.sid)}),
   receipt:(s,id)=>Proof24.receipt(s,id),
   hasSource:s=>!!C.dbAt(s.meta,s.meta.root)?.owned,
   modeLabel,

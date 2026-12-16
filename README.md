@@ -6,9 +6,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.16-ag13/Xinghuo-AG13-Teacher-20261216.zip"><strong>下载教师整合包</strong></a>　·　
-  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.16-ag13/Xinghuo-E24-Student-SQL-20261216.zip">学生 SQL 实验包</a>　·　
-  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.16-ag13/Xinghuo-E24-Quick-Reference-20261216.pdf">讲台速查表 PDF</a>
+  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-ag16/Xinghuo-AG16-Teacher-20261217.zip"><strong>下载教师整合包</strong></a>　·　
+  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-ag16/Xinghuo-E24-Student-SQL-20261216.zip">学生 SQL 实验包</a>　·　
+  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-ag16/Xinghuo-E24-Quick-Reference-20261216.pdf">讲台速查表 PDF</a>　·　
+  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-ag16/Xinghuo-AG16-Save-Guide-20261217.pdf">存读档速查表 PDF</a>
 </p>
 
 ![第 24 课运行截图。研发一组的办公室里，唐悦提醒陈一航查看主管刚发的邮件](work/antigravity/ag13-classroom-polish/evidence/screenshots/02-office-chen.png)
@@ -39,7 +40,7 @@
 
 ## 第一次上课
 
-[当前发行版 AG13](https://github.com/wer89568741/xinghuo-db-classroom/releases/tag/2026.12.16-ag13) 的课程大厅收录 **24 次课**。第 24 课已接入完整办公室、虚拟电脑和数据库实训，其余 23 次课在大厅提供内容预览。可先翻阅 [全学期课程设计 PDF](work/lesson-demo/湘农鲜达-24次课设计.pdf)。
+[当前发行版 AG14-B + AG16](https://github.com/wer89568741/xinghuo-db-classroom/releases/tag/2026.12.17-ag16) 的课程大厅收录 **24 次课**。第 24 课已接入完整办公室、虚拟电脑和数据库实训，其余 23 次课在大厅提供内容预览。可先翻阅 [全学期课程设计 PDF](work/lesson-demo/湘农鲜达-24次课设计.pdf)。
 
 1. **教师机**　使用 Windows x64，完整解压教师整合包，双击根目录的 `双击启动课程大厅.cmd`。包内自带 Node.js。
 2. **备课**　选择第 24 课，进入「教学准备」。可先读 [90 分钟讲稿](work/antigravity/ag13-classroom-polish/docs/AG13-第24课-90分钟修订教师讲稿.md)，再按 [应急手册](work/antigravity/ag13-classroom-polish/docs/AG13-操作路径变化对照表与应急手册.md) 检查机房环境。
@@ -51,6 +52,14 @@
 | **教师机 SQL Server** | 在「教学准备」完成检测后手动选择 | 在获准的独立练习环境执行 SQL，生成真实备份文件。遇到同名库请保留原库 |
 
 课堂中按 <kbd>Esc</kbd> 逐层关闭弹窗，回到主画面后再按可打开控场菜单。<kbd>F7</kbd> 让同事安静下来，教师仍可操作。<kbd>F8</kbd> 暂停画面和计时并阻止新的 SQL 提交，**已提交的 SQL 会继续执行**。
+
+### 换班、续讲与重演
+
+在「教学准备 → 实验环境」中为每个班新建实验。换班时选回该班实验，点「继续授课」。旧版大厅如仍在运行，先保存进度并关闭旧服务，再启动新版。
+
+在第 24 课的教学模拟中按 <kbd>Esc</kbd>，选择「保存进度」给现场命名。选「章节选择 → 第六幕」会重建改价事故前的课堂，选「读取存档」则回到保存时的现场。跨电脑授课时，先导出模拟档，再到另一台电脑导入副本。真实 SQL Server 数据库和备份不会随模拟档迁移。
+
+[实验环境操作手册](work/codex/ag16-save-system/教师实验环境管理简明操作手册.md) · [九幕起点](work/codex/ag16-save-system/CHAPTER_STATE_MATRIX.md) · [19 个实验检查点](work/codex/ag16-save-system/CHECKPOINT_MATRIX.md)
 
 ## 从源码启动课程大厅
 

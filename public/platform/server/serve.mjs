@@ -4,10 +4,14 @@ import {createAppServer} from '../../e24/server.mjs';
 import {spawn} from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dbEnvAdapter } from '../adapters/db-env-adapter.js';
 import { pythonSampleAdapter, PYTHON_SAMPLE_COURSE } from '../adapters/python-sample-adapter.js';
+import { evaluateDefaultCleanupPlan, REAL_DELETE_ENABLED } from '../adapters/env-adapter-interface.js';
+import { createSaveStore } from './save-store.mjs';
+import { DEFAULT_ENV_PREFERENCES, EXP_STATUS, createSchoolReservationFields } from '../core/env-center.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -764,6 +768,7 @@ async function handleApi(req, res, urlObj) {
       ok: true,
       service: 'ag11-platform',
       version: '1.0.0',
+      classroomSaveVersion: 1,
       mode: 'teacher-local',
       environmentCheck: 'on-request',
       timestamp: new Date().toISOString(),
@@ -928,9 +933,499 @@ async function handleApi(req, res, urlObj) {
   return sendJson(res, 404, { error: `Unknown API route: ${pathname}` });
 }
 
+// ============================================================================
+// AG14-B 实验环境管理中心服务端持久化与 REST API（回环本地 JSON，零实库触碰）
+// ============================================================================
+
+const ENV_CENTER_FORBIDDEN_RE = /(api[_-]?key|secret|access[_-]?token|password|passwd|credential|student[_-]?id|student[_-]?name|id[_-]?card|phone|mobile|score|grade)/i;
+
+function stripSensitiveFields(value, depth = 0) {
+  if (depth > 8 || value === null || value === undefined) return value;
+  if (typeof value !== 'object') return value;
+  if (Array.isArray(value)) return value.map((item) => stripSensitiveFields(item, depth + 1));
+  const out = {};
+  for (const [k, v] of Object.entries(value)) {
+    if (ENV_CENTER_FORBIDDEN_RE.test(k)) continue;
+    out[k] = stripSensitiveFields(v, depth + 1);
+  }
+  return out;
+}
+
+function resolveDefaultDataDir(explicitDir) {
+  if (explicitDir && typeof explicitDir === 'string' && explicitDir.trim()) {
+    return path.resolve(explicitDir.trim());
+  }
+  if (process.env.XINGHUO_DATA_DIR && process.env.XINGHUO_DATA_DIR.trim()) {
+    return path.resolve(process.env.XINGHUO_DATA_DIR.trim());
+  }
+  const base = process.env.LOCALAPPDATA || os.homedir();
+  return path.join(base, 'XinghuoPlatform');
+}
+
+function getCourseEnvAdapter(courseId) {
+  if (courseId === 'db-principles') return dbEnvAdapter;
+  if (courseId === PYTHON_SAMPLE_COURSE.id) return pythonSampleAdapter;
+  return null;
+}
+
+function envScopeKey(courseId, episodeId) {
+  return `${String(courseId || 'default')}::${String(episodeId || 'default')}`;
+}
+
+function parseJsonBody(req, maxBytes = 2 * 1024 * 1024) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let total = 0;
+    req.on('data', (chunk) => {
+      total += chunk.length;
+      if (total > maxBytes) {
+        reject(new Error('请求体过大。'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      const text = Buffer.concat(chunks).toString('utf8').trim();
+      if (!text) return resolve({});
+      try {
+        const parsed = JSON.parse(text);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          return reject(new Error('请求体必须为 JSON 对象。'));
+        }
+        resolve(parsed);
+      } catch (_) {
+        reject(new Error('JSON 格式错误。'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function createEnvCenterStore(dataDir) {
+  const resolvedDir = resolveDefaultDataDir(dataDir);
+  const storePath = path.join(resolvedDir, 'env-center-store.json');
+
+  const data = {
+    schemaVersion: 1,
+    experiments: [],
+    activeByScope: {},
+    preferences: { ...DEFAULT_ENV_PREFERENCES, realResourceDeletionEnabled: false },
+    updatedAt: null,
+  };
+
+  function load() {
+    try {
+      if (!fs.existsSync(storePath)) return;
+      const raw = fs.readFileSync(storePath, 'utf8');
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        if (Array.isArray(parsed.experiments)) data.experiments = parsed.experiments;
+        if (parsed.activeByScope && typeof parsed.activeByScope === 'object') data.activeByScope = parsed.activeByScope;
+        if (parsed.preferences && typeof parsed.preferences === 'object') {
+          data.preferences = {
+            ...DEFAULT_ENV_PREFERENCES,
+            ...parsed.preferences,
+            realResourceDeletionEnabled: false,
+          };
+        }
+        data.updatedAt = parsed.updatedAt || null;
+      }
+    } catch (_) {
+      // 损坏或不可读时保留默认空状态，不阻塞启动
+    }
+  }
+
+  function save() {
+    data.updatedAt = new Date().toISOString();
+    data.preferences.realResourceDeletionEnabled = false;
+    fs.mkdirSync(resolvedDir, { recursive: true });
+    const tmpPath = `${storePath}.tmp.${process.pid}.${Date.now()}`;
+    const payload = JSON.stringify(stripSensitiveFields(data), null, 2);
+    fs.writeFileSync(tmpPath, payload, 'utf8');
+    fs.renameSync(tmpPath, storePath);
+  }
+
+  load();
+
+  return {
+    dataDir: resolvedDir,
+    storePath,
+    data,
+    save,
+  };
+}
+
+async function handleEnvCenterApi(req, res, urlObj, store) {
+  const pathname = decodeURIComponent(urlObj.pathname);
+  const method = req.method.toUpperCase();
+
+  // 1. GET /api/env-center/capabilities
+  if (pathname === '/api/env-center/capabilities' && method === 'GET') {
+    return sendJson(res, 200, {
+      ok: true,
+      version: '1.0.0',
+      realDeleteEnabled: REAL_DELETE_ENABLED,
+      persistence: {
+        kind: 'local-json',
+        restoresAcrossRestart: true,
+      },
+      schoolReservation: {
+        deploymentMode: 'local-loopback-only',
+        schoolServerDeployed: false,
+        fields: ['teacherId', 'classId', 'courseId', 'experimentOwner', 'tenantScope'],
+        honestNotice: '当前运行于教师机本机回环模式；学校内网服务器、多教师多班级与统一身份接口已预留，暂未接入校内服务端。',
+      },
+    });
+  }
+
+  // 2. GET /api/env-center/preferences
+  if (pathname === '/api/env-center/preferences' && method === 'GET') {
+    return sendJson(res, 200, {
+      ok: true,
+      preferences: { ...store.data.preferences, realResourceDeletionEnabled: false },
+    });
+  }
+
+  // 3. PATCH / PUT /api/env-center/preferences
+  if (pathname === '/api/env-center/preferences' && (method === 'PATCH' || method === 'PUT')) {
+    const body = stripSensitiveFields(await parseJsonBody(req));
+    store.data.preferences = {
+      ...DEFAULT_ENV_PREFERENCES,
+      ...store.data.preferences,
+      ...body,
+      realResourceDeletionEnabled: false,
+      updatedAt: new Date().toISOString(),
+    };
+    store.save();
+    return sendJson(res, 200, {
+      ok: true,
+      preferences: store.data.preferences,
+    });
+  }
+
+  // 4. GET /api/env-center/experiments
+  if (pathname === '/api/env-center/experiments' && method === 'GET') {
+    const courseId = urlObj.searchParams.get('courseId') || '';
+    const episodeId = urlObj.searchParams.get('episodeId') || '';
+    const includeArchived = urlObj.searchParams.get('includeArchived') === '1';
+    const includeHidden = urlObj.searchParams.get('includeHidden') === '1';
+
+    const list = store.data.experiments.filter((exp) => {
+      if (courseId && exp.courseId !== courseId) return false;
+      if (episodeId && exp.episodeId !== episodeId) return false;
+      if (!includeArchived && exp.archived) return false;
+      if (!includeHidden && exp.hidden) return false;
+      return true;
+    });
+
+    const scope = courseId && episodeId ? envScopeKey(courseId, episodeId) : null;
+    const activeExperimentId = scope ? (store.data.activeByScope[scope] || null) : null;
+
+    return sendJson(res, 200, {
+      ok: true,
+      activeExperimentId,
+      activeByScope: store.data.activeByScope,
+      experiments: list,
+      preferences: { ...store.data.preferences, realResourceDeletionEnabled: false },
+      realDeleteEnabled: REAL_DELETE_ENABLED,
+    });
+  }
+
+  // 5. POST /api/env-center/experiments
+  if (pathname === '/api/env-center/experiments' && method === 'POST') {
+    const body = stripSensitiveFields(await parseJsonBody(req));
+    const nowIso = new Date().toISOString();
+    const courseId = String(body.courseId || 'default-course');
+    const episodeId = String(body.episodeId || 'default-episode');
+    const scope = envScopeKey(courseId, episodeId);
+    const adapter = getCourseEnvAdapter(courseId);
+    const mode = String(body.mode || store.data.preferences.defaultEnvMode || adapter?.defaultRunMode || 'simulation');
+
+    let previousExperiment = null;
+    const prevId = store.data.activeByScope[scope];
+    if (body.autoSaveCurrent !== false && prevId) {
+      const prev = store.data.experiments.find((e) => e.id === prevId);
+      if (prev) {
+        if (prev.status === EXP_STATUS.ACTIVE) prev.status = EXP_STATUS.PRESERVED;
+        prev.updatedAt = nowIso;
+        previousExperiment = { ...prev };
+      }
+    }
+
+    const expId = typeof body.id === 'string' && body.id.trim()
+      ? body.id.trim()
+      : `exp_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+
+    const existingSpaces = store.data.experiments
+      .filter((e) => e.courseId === courseId && e.workspace?.spaceId)
+      .map((e) => e.workspace.spaceId);
+
+    const workspace = body.workspace && typeof body.workspace === 'object'
+      ? body.workspace
+      : (adapter && typeof adapter.createWorkspaceDescriptor === 'function'
+        ? adapter.createWorkspaceDescriptor({ mode, courseId, episodeId, experimentId: expId, existingSpaces })
+        : {
+            spaceId: `${mode}_${expId}`,
+            displayLabel: mode === 'real' ? '真实环境' : '教学模拟',
+            ownership: mode === 'simulation' ? 'simulation' : 'platform_created',
+            readOnly: false,
+            protected: false,
+            protectionReason: '',
+            resources: [],
+            technicalDetails: { mode },
+          });
+
+    const record = {
+      id: expId,
+      courseId,
+      episodeId,
+      courseTitle: body.courseTitle || adapter?.getUiMeta?.().courseDisplayName || courseId,
+      episodeTitle: body.episodeTitle || episodeId,
+      name: String(body.name || `${nowIso.slice(0, 16).replace('T', ' ')} · ${body.episodeTitle || episodeId}`).trim(),
+      autoNamed: Boolean(body.autoNamed),
+      mode,
+      modeLabel: body.modeLabel || adapter?.getUiMeta?.().modeLabels?.[mode] || (mode === 'real' ? '真实环境' : '教学模拟'),
+      status: EXP_STATUS.ACTIVE,
+      important: Boolean(body.important),
+      archived: false,
+      hidden: false,
+      createdAt: body.createdAt || nowIso,
+      updatedAt: nowIso,
+      lastAccessedAt: nowIso,
+      progress: {
+        actIndex: 0,
+        actTitle: '',
+        percent: 0,
+        completedSteps: [],
+        elapsedSeconds: 0,
+        ...(body.progress && typeof body.progress === 'object' ? body.progress : {}),
+      },
+      workspace,
+      simSnapshot: mode === 'simulation' ? (body.simSnapshot ?? null) : null,
+      reservation: createSchoolReservationFields({
+        ...(body.reservation && typeof body.reservation === 'object' ? body.reservation : {}),
+        courseId,
+      }),
+    };
+
+    const existingIdx = store.data.experiments.findIndex((e) => e.id === record.id);
+    if (existingIdx >= 0) {
+      store.data.experiments[existingIdx] = record;
+    } else {
+      store.data.experiments.unshift(record);
+    }
+    store.data.activeByScope[scope] = record.id;
+    store.save();
+
+    return sendJson(res, 201, {
+      ok: true,
+      experiment: record,
+      previousExperiment,
+    });
+  }
+
+  // 6. POST /api/env-center/cleanup-plan
+  if (pathname === '/api/env-center/cleanup-plan' && method === 'POST') {
+    const body = await parseJsonBody(req);
+    const targetIds = Array.isArray(body.experimentIds) && body.experimentIds.length > 0
+      ? new Set(body.experimentIds.map(String))
+      : null;
+
+    const scoped = store.data.experiments.filter((exp) => {
+      if (targetIds && !targetIds.has(exp.id)) return false;
+      if (body.courseId && exp.courseId !== body.courseId) return false;
+      if (body.episodeId && exp.episodeId !== body.episodeId) return false;
+      return true;
+    });
+
+    const activeIds = Object.values(store.data.activeByScope).filter(Boolean);
+    const courseId = body.courseId || scoped[0]?.courseId || 'db-principles';
+    const adapter = getCourseEnvAdapter(courseId);
+    const plan = adapter && typeof adapter.evaluateCleanupPlan === 'function'
+      ? adapter.evaluateCleanupPlan(scoped, { allExperiments: store.data.experiments, activeExperimentIds: activeIds })
+      : evaluateDefaultCleanupPlan(scoped, { allExperiments: store.data.experiments, activeExperimentIds: activeIds });
+
+    plan.realDeleteEnabled = REAL_DELETE_ENABLED;
+    if (plan.categories?.real) {
+      plan.categories.real.executable = false;
+      plan.categories.real.locked = true;
+    }
+
+    return sendJson(res, 200, { ok: true, plan });
+  }
+
+  // 7. POST /api/env-center/cleanup-execute
+  if (pathname === '/api/env-center/cleanup-execute' && method === 'POST') {
+    const body = await parseJsonBody(req);
+    const action = String(body.action || '');
+    const experimentIds = Array.isArray(body.experimentIds) ? body.experimentIds.map(String) : [];
+
+    // 硬红线：真实资源删除永久锁定关闭，任何绕过尝试均返回 403
+    if (action !== 'clear_sim_data' && action !== 'hide_history') {
+      return sendJson(res, 403, {
+        ok: false,
+        errorCode: 'REAL_DELETE_LOCKED',
+        message: '真实实验资源删除功能默认已关闭，仅支持清理教学模拟数据或隐藏历史显示记录。',
+        affectedIds: [],
+      });
+    }
+
+    if (!body.confirmed) {
+      return sendJson(res, 400, {
+        ok: false,
+        errorCode: 'CONFIRMATION_REQUIRED',
+        message: '请先确认清理操作后再执行。',
+        affectedIds: [],
+      });
+    }
+
+    const activeSet = new Set(Object.values(store.data.activeByScope).filter(Boolean));
+    const affectedIds = [];
+    const skipped = [];
+    const nowIso = new Date().toISOString();
+
+    for (const id of experimentIds) {
+      const exp = store.data.experiments.find((e) => e.id === id);
+      if (!exp) continue;
+      if (activeSet.has(exp.id) || exp.status === EXP_STATUS.ACTIVE) {
+        skipped.push({ id: exp.id, reason: '当前正在使用该实验，已跳过。' });
+        continue;
+      }
+      if (action === 'clear_sim_data') {
+        if (exp.mode !== 'simulation') {
+          skipped.push({ id: exp.id, reason: '非教学模拟实验，禁止在此清理。' });
+          continue;
+        }
+        exp.simSnapshot = null;
+        exp.updatedAt = nowIso;
+        affectedIds.push(exp.id);
+      } else if (action === 'hide_history') {
+        if (exp.important) {
+          skipped.push({ id: exp.id, reason: '已标记为重要实验，取消重要标记后才可隐藏。' });
+          continue;
+        }
+        exp.hidden = true;
+        exp.updatedAt = nowIso;
+        affectedIds.push(exp.id);
+      }
+    }
+
+    store.save();
+    return sendJson(res, 200, {
+      ok: true,
+      action,
+      affectedIds,
+      skipped,
+      message: action === 'clear_sim_data'
+        ? `已清除 ${affectedIds.length} 条教学模拟数据（未触碰任何真实资源）。`
+        : `已隐藏 ${affectedIds.length} 条历史显示记录（真实数据完整保留）。`,
+    });
+  }
+
+  // 8. /api/env-center/experiments/:id(/(continue|restart))?
+  const itemMatch = pathname.match(/^\/api\/env-center\/experiments\/([^/]+)(?:\/(continue|restart))?$/);
+  if (itemMatch) {
+    const expId = decodeURIComponent(itemMatch[1]);
+    const subAction = itemMatch[2] || null;
+    const target = store.data.experiments.find((e) => e.id === expId);
+
+    if (!target) {
+      return sendJson(res, 404, { ok: false, error: '未找到指定的实验记录。' });
+    }
+
+    if (!subAction && method === 'GET') {
+      return sendJson(res, 200, { ok: true, experiment: target });
+    }
+
+    if (!subAction && method === 'PATCH') {
+      const body = stripSensitiveFields(await parseJsonBody(req));
+      const allowedFields = [
+        'name', 'autoNamed', 'mode', 'modeLabel', 'status',
+        'important', 'archived', 'hidden', 'lastAccessedAt',
+        'progress', 'workspace', 'simSnapshot', 'reservation',
+      ];
+      for (const field of allowedFields) {
+        if (Object.prototype.hasOwnProperty.call(body, field)) {
+          if (field === 'progress' && body.progress && typeof body.progress === 'object') {
+            target.progress = { ...(target.progress || {}), ...body.progress };
+          } else if (field === 'workspace' && body.workspace && typeof body.workspace === 'object') {
+            target.workspace = { ...(target.workspace || {}), ...body.workspace };
+          } else {
+            target[field] = body[field];
+          }
+        }
+      }
+      target.updatedAt = new Date().toISOString();
+      store.save();
+      return sendJson(res, 200, { ok: true, experiment: target });
+    }
+
+    if (subAction === 'continue' && method === 'POST') {
+      const body = await parseJsonBody(req);
+      const nowIso = new Date().toISOString();
+      const scope = envScopeKey(target.courseId, target.episodeId);
+      const prevId = store.data.activeByScope[scope];
+      let previousExperiment = null;
+
+      if (body.autoSaveCurrent !== false && prevId && prevId !== target.id) {
+        const prev = store.data.experiments.find((e) => e.id === prevId);
+        if (prev) {
+          if (prev.status === EXP_STATUS.ACTIVE) prev.status = EXP_STATUS.PRESERVED;
+          prev.updatedAt = nowIso;
+          previousExperiment = { ...prev };
+        }
+      }
+
+      target.status = EXP_STATUS.ACTIVE;
+      target.archived = false;
+      target.hidden = false;
+      target.lastAccessedAt = nowIso;
+      target.updatedAt = nowIso;
+      store.data.activeByScope[scope] = target.id;
+      store.save();
+
+      return sendJson(res, 200, {
+        ok: true,
+        experiment: target,
+        previousExperiment,
+      });
+    }
+
+    if (subAction === 'restart' && method === 'POST') {
+      const body = await parseJsonBody(req);
+      const kind = String(body.kind || 'story-only');
+      const nowIso = new Date().toISOString();
+
+      if (kind === 'story-only') {
+        target.progress = {
+          ...(target.progress || {}),
+          actIndex: 0,
+          actTitle: '',
+          percent: 0,
+        };
+        target.updatedAt = nowIso;
+        store.save();
+        return sendJson(res, 200, {
+          ok: true,
+          kind,
+          preservesLabData: true,
+          experiment: target,
+        });
+      }
+
+      return sendJson(res, 400, { ok: false, error: `不支持的重开类型：${kind}` });
+    }
+  }
+
+  return sendJson(res, 404, { ok: false, error: `Unknown env-center route: ${pathname}` });
+}
+
 export function createAg11Server(options = {}) {
-  const lesson = createAppServer({fixture:options.fixture,sql:options.sql});
-  return http.createServer(async (req, res) => {
+  const lesson = createAppServer({qa:options.qa || process.argv.includes('--qa'),fixture:options.fixture,sql:options.sql});
+  const envStore = createEnvCenterStore(options.dataDir);
+  const saveStore = createSaveStore(envStore.dataDir);
+  const server = http.createServer(async (req, res) => {
     try {
       const host = req.headers.host;
       if(!['127.0.0.1:'+req.socket.localPort, 'localhost:'+req.socket.localPort].includes(host)) return sendJson(res,403,{});
@@ -944,6 +1439,16 @@ export function createAg11Server(options = {}) {
         return;
       }
       const pathname = decodeURIComponent(urlObj.pathname);
+      if (pathname === '/api/classroom-saves') return saveStore.handle(req, res, parseJsonBody, sendJson);
+
+      // AG14-B 实验环境管理中心 API（允许 GET/HEAD/POST/PATCH/PUT，严禁 DELETE）
+      if (pathname.startsWith('/api/env-center/')) {
+        if (!['GET', 'HEAD', 'POST', 'PATCH', 'PUT'].includes(req.method)) {
+          return sendJson(res, 405, { ok: false, error: 'Method Not Allowed' });
+        }
+        await handleEnvCenterApi(req, res, urlObj, envStore);
+        return;
+      }
 
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         return sendJson(res, 405, { error: 'Method Not Allowed (read-only platform server)' });
@@ -1041,11 +1546,37 @@ export function createAg11Server(options = {}) {
       sendJson(res, 500, { error: 'Internal Server Error', message: err?.message || String(err) });
     }
   });
+  server.envStore = envStore;
+  server.on('close', saveStore.close);
+  return server;
+}
+
+function parseServerCli(argv) {
+  let port = 4326;
+  let dataDir = null;
+  let fixture = null;
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--port' && argv[i + 1]) {
+      port = Number(argv[++i]) || 4326;
+    } else if (arg.startsWith('--port=')) {
+      port = Number(arg.slice(7)) || 4326;
+    } else if (arg === '--data-dir' && argv[i + 1]) {
+      dataDir = argv[++i];
+    } else if (arg.startsWith('--data-dir=')) {
+      dataDir = arg.slice(11);
+    } else if (arg === '--fixture' && argv[i + 1]) {
+      fixture = argv[++i];
+    } else if (arg.startsWith('--fixture=')) {
+      fixture = arg.slice(10);
+    }
+  }
+  return { port, dataDir, fixture };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
-  const port = Number(process.argv[process.argv.indexOf('--port')+1]) || 4326;
-  const server = createAg11Server();
+  const { port, dataDir, fixture } = parseServerCli(process.argv.slice(2));
+  const server = createAg11Server({ dataDir, fixture });
   const url = 'http://127.0.0.1:'+port+'/';
   function launch(){
     console.log('星火数科 · 课程大厅 '+url);
@@ -1057,7 +1588,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   server.on('error',async err=>{
     if(err.code==='EADDRINUSE'){
       const health=await fetch(url+'api/health',{redirect:'error',signal:AbortSignal.timeout(1500)}).then(r=>r.json()).catch(()=>null);
-      if(health?.service==='ag11-platform' && health.mode==='teacher-local')return launch();
+      if(health?.service==='ag11-platform' && health.mode==='teacher-local' && health.classroomSaveVersion===1)return launch();
     }
     console.error('课程大厅启动失败，请检查本机端口 '+port,err.code);
     process.exitCode=1;

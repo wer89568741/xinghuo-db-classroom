@@ -1,6 +1,6 @@
 /**
- * AG11 开发验收用 Python 最小样例课程适配器与课程数据（Node 与浏览器双端兼容）
- * 用途：严格证明全平台公共内核、大厅、启动页、教学准备、Esc 菜单与课堂壳
+ * AG11/AG14-B 开发验收用 Python 最小样例课程适配器与课程数据（Node 与浏览器双端兼容）
+ * 用途：严格证明全平台公共内核、实验环境管理中心、大厅、启动页、教学准备、Esc 菜单与课堂壳
  *      无需修改任何一行公共源码，即可接入非数据库专业课程。
  * 红线：明确标记 devSample: true，严禁混入默认正式开放课程列表，仅在 ?includeDevSamples=1 时可见。
  */
@@ -9,7 +9,7 @@ import { createEnvAdapter, createCheckItem, ENV_STATUS } from './env-adapter-int
 
 export const PYTHON_RUN_MODES = Object.freeze([
   {
-    id: 'python_sandbox',
+    id: 'simulation',
     label: '教学沙盒',
     description: '内置浏览器级 Python 语法演练沙盒，免安装零配置，适合开发验收与课堂演示。',
     available: true,
@@ -18,7 +18,7 @@ export const PYTHON_RUN_MODES = Object.freeze([
     badgeText: '已就绪',
   },
   {
-    id: 'local_python',
+    id: 'real',
     label: '本机解释器',
     description: '连接本机 Python 3 解释器执行实机脚本（开发验收样例暂未启用本机执行）。',
     available: false,
@@ -32,16 +32,60 @@ export const pythonSampleAdapter = createEnvAdapter({
   id: 'python-sample-adapter',
   courseId: 'python-dev-sample',
   displayName: 'Python 编程实验环境（开发验收样例）',
-  defaultRunMode: 'python_sandbox',
+  defaultRunMode: 'simulation',
   runModes: PYTHON_RUN_MODES,
+  protectedIdentifiers: ['system-python', 'base-venv'],
+  uiMeta: {
+    courseDisplayName: 'Python 程序设计（开发验收样例）',
+    modeLabels: {
+      simulation: '教学沙盒',
+      python_sandbox: '教学沙盒',
+      real: '本机解释器',
+      local_python: '本机解释器',
+    },
+    namePlaceholders: [
+      '课前试讲',
+      '计科2301班',
+      'CSV清洗演示',
+      '第一次演练',
+    ],
+    defaultFileFilterLabel: '仅显示本次实验脚本',
+    showHistoricalFilesLabel: '显示历史实验脚本',
+    simDescription: '在独立 Python 教学沙盒中演练，不读写本机磁盘脚本。',
+    realDescription: '使用本机 Python 解释器隔离工作目录（开发验收样例未启用本机执行）。',
+    emptyStateHint: '点击「开始新实验」创建干净的 Python 样例实验记录。',
+    resourceKindLabels: {
+      workspace: 'Python 工作区',
+      file: '脚本文件（.py / .csv）',
+      snapshot: '沙盒状态快照',
+    },
+  },
   honestNotice: '此为多课程架构开发验收样例：本机 Python 解释器未接入，内置【教学沙盒】已就绪，用于验证零公共代码改动切换学科。',
-  getConsoleDescriptor({ activeMode = 'python_sandbox' } = {}) {
+  createWorkspaceDescriptor(context = {}) {
+    const mode = context.mode === 'real' || context.mode === 'local_python' ? 'real' : 'simulation';
+    const spaceId = context.spaceId || `py_${mode}_${context.experimentId || Date.now()}`;
+    return {
+      spaceId,
+      displayLabel: mode === 'simulation' ? 'Python 教学沙盒（独立空间）' : `本机 Python 工作区（${spaceId}）`,
+      ownership: mode === 'simulation' ? 'simulation' : 'platform_created',
+      readOnly: mode !== 'simulation',
+      protected: false,
+      protectionReason: '',
+      resources: [],
+      technicalDetails: {
+        adapterId: 'python-sample-adapter',
+        runtime: mode === 'simulation' ? 'browser-sandbox' : 'local-python3',
+        spaceId,
+      },
+    };
+  },
+  getConsoleDescriptor({ activeMode = 'simulation' } = {}) {
     return {
       adapterId: 'python-sample-adapter',
       title: 'Python 实验环境（开发验收样例）',
       activeMode,
       runModes: PYTHON_RUN_MODES,
-      honestNotice: '当前运行于 Python 教学沙盒，验证非数据库课程复用同一套 Esc 教师控制台。',
+      honestNotice: '当前运行于 Python 教学沙盒，验证非数据库课程复用同一套实验环境管理中心与 Esc 教师控制台。',
       actions: [
         {
           id: 'switch-simulation',
@@ -248,7 +292,7 @@ export const PYTHON_SAMPLE_COURSE = Object.freeze({
 export const pythonPluginDefinition = {
   id: 'plugin-python-sample',
   name: 'Python 程序设计样例插件（开发验收）',
-  version: '1.0.0',
+  version: '1.1.0',
   category: 'programming',
   runtimeKind: 'unified-story',
   devSample: true,
@@ -258,6 +302,7 @@ export const pythonPluginDefinition = {
     hasHeroSwitch: false,
     hasRehearsal: true,
     hasStudentIsolation: true,
+    hasEnvManagementCenter: true,
   },
 };
 

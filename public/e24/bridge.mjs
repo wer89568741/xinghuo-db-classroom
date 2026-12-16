@@ -7,7 +7,7 @@ const {assert,batches}=globalThis.X24
 const script=fileURLToPath(new URL('sql-exec.ps1',import.meta.url))
 export const instance=process.env.E24_INSTANCE||process.env.SQL_SERVER||'localhost'
 const local=/^(?:localhost|127\.0\.0\.1|\.|\(local\))(?:\\[a-z0-9_]{1,32})?$/i
-export const DB_NAME_ALLOWLIST=/^(?:master|(?:XiangNong_Lab|XN24_01|XN24_S[1-9]\d{0,3}|XH24_T[A-F0-9]{12})(?:_Full|_Diff|_Time)?)$/
+export const DB_NAME_ALLOWLIST=/^(?:master|(?:XiangNong_Lab(?:_(?:0[2-9]|[1-9]\d{1,3}))?|XN24_01|XN24_S[1-9]\d{0,3}|XH24_T[A-F0-9]{12})(?:_Full|_Diff|_Time)?)$/
 export function isAllowedDatabase(db){
   return typeof db==='string'&&DB_NAME_ALLOWLIST.test(db)
 }

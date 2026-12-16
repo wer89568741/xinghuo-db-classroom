@@ -20,8 +20,13 @@ export function mountE24Bridge(container, options = {}) {
 
   const origin = window.location.origin;
   const real = mode === 'official' && options.runMode === 'real';
-  const query = new URLSearchParams({ag11:'1', mode, practice:real?'real':'simulation'});
-  if (startMode==='resume' && initialSnapshot?.sid) query.set('resume',initialSnapshot.sid);
+  const query = new URLSearchParams({ ag11: '1', mode, practice: real ? 'real' : 'simulation' });
+  const expId = options.experimentId || (startMode === 'resume' ? initialSnapshot?.experimentId || initialSnapshot?.sid : '');
+  if (expId) query.set('exp', expId);
+  if (options.experimentName) query.set('expName', options.experimentName);
+  if (startMode === 'resume' && (initialSnapshot?.sid || expId)) {
+    query.set('resume', initialSnapshot?.sid || expId);
+  }
   let destroyed = false;
   let ready = false;
   let pendingQueue = [];
@@ -205,7 +210,29 @@ export function mountE24Bridge(container, options = {}) {
       send('ag11:e24:set-settings', nextSettings);
     },
     restartStory({ resetLab = false } = {}) {
-      send('ag11:e24:restart-story', { resetLab });
+      if (resetLab) {
+        send('ag11:e24:restart-experiment', { mode: 'simulation' });
+      } else {
+        send('ag11:e24:restart-story-only', {});
+      }
+    },
+    restartStoryOnly() {
+      send('ag11:e24:restart-story-only', {});
+    },
+    restartExperiment(opts = {}) {
+      send('ag11:e24:restart-experiment', opts);
+    },
+    restartWholeLesson(opts = {}) {
+      send('ag11:e24:restart-whole-lesson', opts);
+    },
+    loadExperiment(opts = {}) {
+      send('ag11:e24:load-experiment', opts);
+    },
+    switchEnvMode(targetMode, opts = {}) {
+      send('ag11:e24:switch-env-mode', { mode: targetMode, ...opts });
+    },
+    saveNow() {
+      send('ag11:e24:save-now', {});
     },
     focusFrame() {
       if (destroyed) return;

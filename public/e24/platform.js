@@ -36,6 +36,43 @@ const backup={
   history:(data)=>request('backup/history',data),
   inspect:(data)=>request('backup/inspect',data)
 }
+async function platformRequest(path,opts={}){
+  if(!service)return null
+  try{
+    const url=new URL(path,location.origin)
+    if(url.origin!==location.origin)return null
+    const fetchOpts={
+      method:opts.method||'GET',
+      signal:opts.signal||AbortSignal.timeout(10000),
+      redirect:'error',
+      cache:'no-store',
+      mode:'same-origin'
+    }
+    if(opts.body!==undefined){
+      fetchOpts.headers={'Content-Type':'application/json'}
+      fetchOpts.body=JSON.stringify(opts.body)
+    }
+    const resp=await fetch(url,fetchOpts)
+    if(!resp.ok)return null
+    return await resp.json()
+  }catch{
+    return null
+  }
+}
+const envCenterApi={
+  listExperiments:(params={})=>{
+    const q=new URLSearchParams()
+    for(const [k,v] of Object.entries(params||{}))if(v!==undefined&&v!==null&&v!=='')q.set(k,String(v))
+    const qs=q.toString()
+    return platformRequest('/api/env-center/experiments'+(qs?'?'+qs:''))
+  },
+  getExperiment:(id)=>id?platformRequest('/api/env-center/experiments/'+encodeURIComponent(id)):Promise.resolve(null),
+  createExperiment:(payload)=>platformRequest('/api/env-center/experiments',{method:'POST',body:payload}),
+  patchExperiment:(id,payload)=>id?platformRequest('/api/env-center/experiments/'+encodeURIComponent(id),{method:'PATCH',body:payload}):Promise.resolve(null),
+  continueExperiment:(id,payload={})=>id?platformRequest('/api/env-center/experiments/'+encodeURIComponent(id)+'/continue',{method:'POST',body:payload}):Promise.resolve(null),
+  restartExperiment:(id,payload={})=>id?platformRequest('/api/env-center/experiments/'+encodeURIComponent(id)+'/restart',{method:'POST',body:payload}):Promise.resolve(null),
+  getPreferences:()=>platformRequest('/api/env-center/preferences')
+}
 function emitFilesChanged(detail={}){
   if(typeof window!=='undefined'&&typeof CustomEvent==='function'){
     window.dispatchEvent(new CustomEvent('e24:files-changed',{detail}))
@@ -64,8 +101,8 @@ function lab(){
   if(!provider)throw Error('本课未加载实验服务。')
   return provider
 }
-// 按作用域区分课堂剧情、个人实训和工位视图。当前同一次本地写入可一并恢复（含 AG12 实验空间与模式）。
-const practiceKeys=new Set(['meta','pending','book','trace','signed','reviewDue','deferred','hand','notes','prediction','spaceId','envMode','viewMode','envChosen',...(g.Course24?.practiceKeys||[])])
+// 按作用域区分课堂剧情、个人实训和工位视图。当前同一次本地写入可一并恢复（含 AG12/AG14-B 实验空间、模式与实验标识）。
+const practiceKeys=new Set(['meta','pending','book','trace','signed','reviewDue','deferred','hand','notes','prediction','spaceId','envMode','viewMode','envChosen','experimentId','experimentName','incident',...(g.Course24?.practiceKeys||[])])
 const viewKeys=new Set(['desk','font','volume','voice','ai','quiet','phase','seconds','timing','doc'])
 function snapshot(state){
   const context=state.meta.context||g.Course24.scope(state.path==='C'?'simulation':'local',state.sid,null)
@@ -92,15 +129,36 @@ function localArchive(course,onError,legacy=''){
   const read=k=>{
     try{
       const raw=localStorage.getItem(prefix+k)??(legacy?localStorage.getItem(legacy+k):null)
+      if(raw==null)return null
       return restore(JSON.parse(raw))
-    }catch{onError();return null}
+    }catch{onError?.();return null}
   }
   const write=(k,v)=>{
     try{localStorage.setItem(prefix+k,JSON.stringify(k.startsWith(':run:')?snapshot(v):v))}
-    catch{onError()}
+    catch{onError?.()}
   }
-  return {read,write}
+  const remove=k=>{
+    try{localStorage.removeItem(prefix+k)}catch{onError?.()}
+  }
+  const listRunIds=()=>{
+    const out=[]
+    try{
+      const runPrefix=prefix+':run:'
+      for(let i=0;i<localStorage.length;i++){
+        const key=localStorage.key(i)
+        if(key&&key.startsWith(runPrefix))out.push(key.slice(runPrefix.length))
+      }
+    }catch{}
+    return out
+  }
+  return {read,write,remove,listRunIds,prefix}
+}
+let simFileIndexProvider=null
+function setSimFileIndexProvider(fn){simFileIndexProvider=typeof fn==='function'?fn:null}
+function getHistoricalSimFiles(excludeExperimentId=''){
+  if(!simFileIndexProvider)return []
+  try{return simFileIndexProvider(excludeExperimentId)||[]}catch{return []}
 }
 const timestamp=(d=new Date())=>new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,19).replace('T',' ')
-g.Platform24={timestamp,service,request,agents,env,fs,backup,emitFilesChanged,registry,apps,registerLab,lab,snapshot,restore,localArchive}
+g.Platform24={timestamp,service,request,platformRequest,envCenterApi,agents,env,fs,backup,emitFilesChanged,registry,apps,registerLab,lab,snapshot,restore,localArchive,setSimFileIndexProvider,getHistoricalSimFiles}
 })(globalThis)

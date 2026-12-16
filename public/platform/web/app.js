@@ -8,6 +8,7 @@ import {environmentReport,classroomEnvironment} from '/modules/e24-environment.j
 
 import { platformBus } from '/core/platform-bus.js';
 import { storage } from '/core/storage.js';
+import { SaveManager } from '/core/save-manager.js';
 import { createShortcutManager } from '/core/shortcut-manager.js';
 import { pluginRegistry } from '/core/plugin-registry.js';
 import { dbPluginDefinition } from '/adapters/db-env-adapter.js';
@@ -279,12 +280,14 @@ function openTeachingPrep({ initialTab = 'materials' } = {}) {
       playSfx('close');
       closeTeachingPrep();
     },
-    startRehearsal({ actIndex, stageIndex, fromStart } = {}) {
-      const targetStage = Number(actIndex || stageIndex || 1);
+    startRehearsal({ actIndex, stageIndex, fromStart, resume } = {}) {
+      const targetStage = Number(actIndex ?? stageIndex ?? 0) + 1;
+      const record = resume && storage.getRehearsalSave(state.course.id, state.episode.id);
       closeTeachingPrep();
       enterClassroom({
         mode: 'rehearsal',
-        startMode: fromStart ? 'opening' : targetStage > 1 ? 'jump' : 'opening',
+        startMode: record ? 'resume' : fromStart ? 'opening' : 'jump',
+        initialSnapshot: record?.snapshot || null,
         initialStage: targetStage,
       });
     },
@@ -413,6 +416,7 @@ function ensureEscConsoleMounted() {
     getEpisodeInfo: () => state.episode || {},
     isRehearsal: () => state.classroomMode === 'rehearsal',
     getChapters: () => buildConsoleChapters(),
+    getSaves: () => state.instances.classroom?.getSaves?.() || null,
     getCurrentStageIndex: () => Math.max(0, Number(state.latestSnapshot?.step || 1) - 1),
     getHeroes: () => buildConsoleHeroes(),
     getActiveHeroId: () => state.latestSnapshot?.hero || buildConsoleHeroes()[0]?.id || '',
@@ -571,6 +575,17 @@ function openLaunchView(course, episode) {
   state.nextEnvironment='simulation';
   appRoot.dataset.view = 'launch';
 
+  // A fresh browser has no local shortcut. Look up the last formal simulation on this host.
+  if (episode.runtimeType==='e24-iframe' && !storage.getOfficialSave(course.id,episode.id)) {
+    SaveManager.recent('database/'+episode.id,'official').then(last=>{
+      if (!last || state.view!=='launch' || state.episode!==episode || storage.getOfficialSave(course.id,episode.id)) return;
+      storage.saveOfficial(course.id,episode.id,{
+        sid:last.id, experimentId:last.id, runMode:'simulation', step:last.step
+      },{stageIndex:last.step,stageTitle:'第 '+last.step+' 幕 · 本机教学模拟',
+        courseTitle:course.title,episodeTitle:episode.title});
+      state.instances.launch?.updateSaveState();
+    }).catch(err=>showToast(err.message));
+  }
   // 后台静默预取本课 bundle，供控制台与课堂运行壳秒开使用
   fetchEpisodeBundle(course.id, episode.id, 'teacher').then((b) => {
     if (state.course?.id === course.id && state.episode?.id === episode.id) {
@@ -648,6 +663,10 @@ async function enterClassroom({
   }
 
   shortcutManager.setClassroomActive(true);
+  // F7 belongs to the classroom controls, outside portable experiment saves.
+  if (startMode === 'resume' && initialSnapshot?.quiet && !shortcutManager.getState().quietMode) {
+    shortcutManager.toggleQuiet(true, { bypassThrottle: true, source: 'resume' });
+  }
   const scState = shortcutManager.getState();
 
   state.instances.classroom = mountClassroomShell(viewRoot, {

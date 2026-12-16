@@ -249,9 +249,21 @@ function results(t){
       ${!result?'<p class="idle">执行查询后，在这里查看结果和消息。</p>':view==='messages'?`<div class="messages">${messages||'未收到其他服务器消息。'}</div>`:sets.length?sets.map(tableMarkup).join(''):'<p class="idle">无结果集，请查看消息。</p>'}`}
     </div></div>`
 }
+function availableDbNames(){
+  return ['master',...(S.meta.databases||[]).filter(d=>canReadDb(d)).map(d=>d.name)]
+}
+function syncActiveDb(){
+  const names=availableDbNames()
+  const cur=String(S.sql.db||'')
+  const matched=names.find(n=>n.toLowerCase()===cur.toLowerCase())
+  if(matched){S.sql.db=matched;return {names,db:matched}}
+  const rootMatch=names.find(n=>n.toLowerCase()===String(S.meta.root||'').toLowerCase())
+  S.sql.db=rootMatch||'master'
+  return {names,db:S.sql.db}
+}
 function render(){
   const q=S.sql,t=tab(),e=t.result
-  const names=['master',...(S.meta.databases||[]).filter(d=>canReadDb(d)).map(d=>d.name)]
+  const {names}=syncActiveDb()
   const runReason=disabledReason('sql-run')
   const refreshReason=disabledReason('sql-refresh')
   const histReason=disabledReason('history')
@@ -366,6 +378,7 @@ function context(ev){
 function run(){
   if(!canRun())return
   remember()
+  syncActiveDb()
   const t=tab(),[a,b]=t.sel,body=tabBody(t),text=a===b?body:body.slice(a,b)
   const req={op:'exec',db:S.sql.db,script:t.script,text}
   let isIncident=false
@@ -399,7 +412,7 @@ async function track(pending){
   }
 }
 function finish(pending,result){
-  const req=pending.req
+  const prevMeta=S.meta,req=pending.req
   S.pending=null
   R.busy=false
   if(!result)return
@@ -420,7 +433,7 @@ function finish(pending,result){
     if(req.op==='backup'||req.op==='restore'){
       try{
         g.dispatchEvent(new CustomEvent('e24:files-changed',{
-          detail:{reason:req.op,spaceId:S.spaceId||S.meta.spaceId||'default',file:req.file||''}
+          detail:{reason:req.op,spaceId:S.spaceId||S.meta.spaceId||'default',experimentId:S.experimentId||S.sid||'',file:req.file||''}
         }))
       }catch{}
     }
@@ -433,7 +446,7 @@ function finish(pending,result){
   const messages=[...result.messages]
   if(!result.error)messages.push({kind:'info',text:title+'完成。'+(record?.note||'')})
   if(result.completed!=null)messages.push({kind:'info',text:'已完成批次 '+result.completed+(result.error?'。已停止，后续批次未执行。':'。')})
-  t.result={messages,id:result.id,error:result.error,mismatch:result.mismatch,results:result.results,elapsedMs:result.elapsedMs,db:req.target||req.db,from}
+  t.result={messages,id:result.id,error:result.error,mismatch:result.mismatch,results:result.results,elapsedMs:result.elapsedMs,db:result.db||req.target||req.db,from}
   t.changed=pending.draft!==tabBody(t)
   t.page=result.error?'messages':'results'
   if(S.sql.active===t.key)S.sql.panel='both'
@@ -453,6 +466,7 @@ function finish(pending,result){
       R.dialog={...pending.dialog,error:messages.find(x=>x.kind==='error')?.text||'操作失败，请查消息。',sub:null}
     }else R.dialog={type:'feedback',title,failed:!!result.error,body:result.error?messages[0].text:outcome(S.meta,req)}
   }
+  if(S.path==='C')g.ClassSaves?.operation(prevMeta,result)
   U.save()
   if(!R.paused){
     U.render()

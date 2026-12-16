@@ -101,10 +101,22 @@
     const U = getUI();
     const S = U?.S || {};
     const R = U?.R || {};
+    const disk = Array.isArray(S.meta?.disk) ? S.meta.disk : [];
+    const currentRunFiles = disk.filter((f) => f && f.isCurrentRun !== false).length;
     return {
-      sid:S.sid, runMode:S.path==='C'?'simulation':'real', root:S.meta?.root,
-      isFixture:!!S.meta?.mockFixture, connected:!!R.sqlReady, readOnly:S.viewMode==='view_existing'||!!R.envStatus?.activeSpace?.isProtectedLegacy,
-      hasAI:!!R.hasAI, busy:!!(R.busy||S.pending), phase: S.phase || 'cover',
+      sid: S.sid,
+      experimentId: S.experimentId || S.sid || '',
+      experimentName: S.experimentName || '',
+      spaceId: S.spaceId || S.meta?.root || '',
+      filesCount: currentRunFiles,
+      runMode: S.path === 'C' ? 'simulation' : 'real',
+      root: S.meta?.root,
+      isFixture: !!S.meta?.mockFixture,
+      connected: !!R.sqlReady,
+      readOnly: S.viewMode === 'view_existing' || !!R.envStatus?.activeSpace?.isProtectedLegacy,
+      hasAI: !!R.hasAI,
+      busy: !!(R.busy || S.pending),
+      phase: S.phase || 'cover',
       step: Number(S.step || 1),
       hero: S.hero || 'chen',
       seconds: Number(S.seconds || 0),
@@ -118,6 +130,7 @@
   }
 
   let lastSig = '';
+  g.addEventListener('lesson-restored', () => emitState(true));
   function emitState(force = false) {
     const snap = buildSnapshot();
     const sig = JSON.stringify(snap);
@@ -279,7 +292,7 @@
           emitState(true);
           break;
         }
-        if(snap.sid===U.S.sid && U.S.phase===snap.phase && U.S.step===snap.step){
+        if(snap.sid===U.S.sid && (U.S.path==='C' || (U.S.phase===snap.phase && U.S.step===snap.step))){
           emitState(true);
           break;
         }
@@ -315,6 +328,10 @@
       }
       case 'ag11:e24:jump-act': {
         if (!U) break;
+        if (g.ClassSaves && !['cover','goals'].includes(msg.phase)) {
+          g.ClassSaves.chapter(Number(msg.step)).catch(err => U.toast(err.message));
+          break;
+        }
         const wasPaused = !!U.R?.paused;
         if (wasPaused) applyPause(false);
         if (U.R) {
@@ -376,10 +393,16 @@
           U.R.filePopup = null;
         }
         const hero = U.S?.hero || 'chen';
-        if (msg.resetLab && U.S.path!=='C')break;
+        if (msg.resetLab && U.S.path !== 'C') break;
         if (msg.resetLab) {
-          U.newRun?.('C', hero, '', false);
+          if (typeof U.restartExperiment === 'function') {
+            U.restartExperiment({ mode: 'simulation' });
+          } else {
+            U.newRun?.('C', hero, '', false);
+          }
           U.setPhase?.('cover');
+        } else if (typeof U.restartStoryOnly === 'function') {
+          U.restartStoryOnly();
         } else {
           if (U.S) {
             U.S.step = 1;
@@ -389,6 +412,120 @@
           U.setPhase?.('cover');
         }
         setTimeout(() => emitState(true), 80);
+        break;
+      }
+      case 'ag11:e24:restart-story-only': {
+        if (!U) break;
+        if (U.R?.paused) applyPause(false);
+        if (U.R) {
+          U.R.menu = null;
+          U.R.dialog = null;
+          U.R.popup = null;
+          U.R.fsMenu = null;
+          U.R.filePopup = null;
+        }
+        if (typeof U.restartStoryOnly === 'function') {
+          U.restartStoryOnly();
+        } else {
+          if (U.S) {
+            U.S.step = 1;
+            U.S.seen = {};
+            U.S.phone = -1;
+          }
+          U.setPhase?.('cover');
+        }
+        setTimeout(() => emitState(true), 80);
+        break;
+      }
+      case 'ag11:e24:restart-experiment': {
+        if (!U || U.R?.paused || U.R?.busy || U.S?.pending || g.Studio24?.busy?.()) break;
+        if (U.R) {
+          U.R.menu = null;
+          U.R.dialog = null;
+          U.R.popup = null;
+          U.R.fsMenu = null;
+          U.R.filePopup = null;
+        }
+        const targetMode = rehearsal ? 'simulation' : (msg.mode || (U.S?.path === 'C' ? 'simulation' : 'real'));
+        if (typeof U.restartExperiment === 'function') {
+          U.restartExperiment({
+            experimentId: msg.experimentId,
+            name: msg.name,
+            mode: targetMode,
+            keepStep: msg.keepStep !== false,
+          });
+        } else {
+          const hero = U.S?.hero || 'chen';
+          U.newRun?.(targetMode === 'real' ? 'B' : 'C', hero, msg.name || '', false);
+        }
+        setTimeout(() => emitState(true), 120);
+        break;
+      }
+      case 'ag11:e24:restart-whole-lesson': {
+        if (!U || U.R?.paused || U.R?.busy || U.S?.pending || g.Studio24?.busy?.()) break;
+        if (U.R) {
+          U.R.menu = null;
+          U.R.dialog = null;
+          U.R.popup = null;
+          U.R.fsMenu = null;
+          U.R.filePopup = null;
+        }
+        const targetMode = rehearsal ? 'simulation' : (msg.mode || (U.S?.path === 'C' ? 'simulation' : 'real'));
+        if (typeof U.restartWholeLesson === 'function') {
+          U.restartWholeLesson({
+            experimentId: msg.experimentId,
+            name: msg.name,
+            mode: targetMode,
+          });
+        } else {
+          const hero = U.S?.hero || 'chen';
+          U.newRun?.(targetMode === 'real' ? 'B' : 'C', hero, msg.name || '', false);
+          if (U.S) U.S.seconds = 0;
+          U.setPhase?.('cover');
+        }
+        setTimeout(() => emitState(true), 120);
+        break;
+      }
+      case 'ag11:e24:load-experiment': {
+        if (!U || U.R?.paused || U.R?.busy || U.S?.pending || g.Studio24?.busy?.()) break;
+        if (U.R) {
+          U.R.menu = null;
+          U.R.dialog = null;
+          U.R.popup = null;
+          U.R.fsMenu = null;
+          U.R.filePopup = null;
+        }
+        const targetMode = rehearsal ? 'simulation' : (msg.mode || 'simulation');
+        if (typeof U.loadExperiment === 'function') {
+          U.loadExperiment(msg.experimentId, {
+            mode: targetMode,
+            snapshot: msg.snapshot,
+            name: msg.name,
+            spaceId: msg.spaceId,
+          });
+        }
+        setTimeout(() => emitState(true), 120);
+        break;
+      }
+      case 'ag11:e24:switch-env-mode': {
+        if (!U || rehearsal || U.R?.paused || U.R?.busy || U.S?.pending || g.Studio24?.busy?.()) break;
+        const targetMode = msg.mode === 'real' ? 'real' : 'simulation';
+        if (typeof U.switchEnvMode === 'function') {
+          U.switchEnvMode(targetMode, {
+            experimentId: msg.experimentId,
+            name: msg.name,
+          });
+        } else {
+          U.newRun?.(targetMode === 'real' ? 'B' : 'C', U.S?.hero || 'chen', msg.name || '', true);
+        }
+        setTimeout(() => emitState(true), 120);
+        break;
+      }
+      case 'ag11:e24:save-now': {
+        if (U) {
+          try { U.save?.(); } catch {}
+          emitState(true);
+        }
         break;
       }
       case 'ag11:e24:exit-cleanup': {

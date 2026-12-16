@@ -1,15 +1,18 @@
 /**
  * AG11 全平台公共《教学准备》模块
- * 严格保持四个一级入口：教学资料 / 学生资料 / 环境检测 / 课堂预演
- * 全量数据由服务端接口与课程插件配置驱动，不含任何学科硬编码。
+ * 四个一级入口：教学资料 / 学生资料 / 实验环境管理 / 课堂预演
+ * 全量数据由服务端接口、实验环境管理中心（env-center）与课程插件配置驱动，不含任何学科硬编码。
  */
+
+import { envCenter } from '/core/env-center.js';
+import { mountEnvCenterUI } from './env-center-ui.js';
 
 const VALID_TABS = ['materials', 'student', 'env', 'rehearsal'];
 
 const TAB_META = [
   { id: 'materials', label: '教学资料', icon: '📘' },
   { id: 'student', label: '学生资料', icon: '🎒' },
-  { id: 'env', label: '环境检测', icon: '🩺' },
+  { id: 'env', label: '实验环境管理', icon: '🧪' },
   { id: 'rehearsal', label: '课堂预演', icon: '🎬' },
 ];
 
@@ -642,7 +645,7 @@ function resolveRehearsalStages(episode, teacherBundle) {
       }
       const actNum = typeof stage.actNo === 'number' ? stage.actNo : idx + 1;
       return {
-        actIndex: typeof stage.actIndex === 'number' ? stage.actIndex : typeof stage.index === 'number' ? stage.index : idx,
+        actIndex: idx,
         stageId: stage.id || stage.stageId || `stage-${idx}`,
         code: stage.code || stage.label || `第 ${actNum} 阶段`,
         title: stage.title || stage.name || `教学环节 ${actNum}`,
@@ -731,6 +734,18 @@ export function mountTeachingPrep(container, ctx = {}) {
 
   const abortController = new AbortController();
   let toastTimer = null;
+  let envCenterUiInstance = null;
+
+  const cleanupEnvCenterUi = () => {
+    if (envCenterUiInstance) {
+      try {
+        envCenterUiInstance.destroy?.();
+      } catch {
+        // ignore
+      }
+      envCenterUiInstance = null;
+    }
+  };
 
   const playSfx = (type) => {
     try {
@@ -1322,64 +1337,48 @@ export function mountTeachingPrep(container, ctx = {}) {
           </div>
           <div class="tp-banner-actions">
             <button type="button" class="tp-btn" data-action="recheck-env" ${state.envLoading ? 'disabled' : ''}>
-              ${state.envLoading ? '检测中…' : (ctx.hasLocalSql?'检测本机 SQL Server':'重新检测')}
-            </button>
-            ${ctx.hasLocalSql && env.realConnected ? '<button type="button" class="tp-btn tp-btn-primary" data-action="use-real" '+(state.envLoading?'disabled':'')+'>'+(state.selectedEnvMode==='real'?'已选真实数据库':'使用真实数据库')+'</button>' : ''}
-            <button type="button" class="tp-btn tp-btn-primary" data-action="use-simulation">
-              使用${escapeHtml(env.simulationLabel)}
+              ${state.envLoading ? '检测中…' : '重新检测本机环境'}
             </button>
           </div>
         </div>
 
         <div class="tp-scroll-area">
-          <div class="tp-env-modes" aria-label="实验环境状态">
-            <div class="tp-env-mode-card ${state.selectedEnvMode === 'real' && env.realConnected ? 'is-current' : ''}">
-              <div class="tp-env-mode-head">
-                <span class="tp-env-mode-name">${escapeHtml(env.realLabel)}</span>
-                <span class="tp-tag ${env.realConnected ? 'is-ok' : 'is-warn'}">
-                  ${escapeHtml(env.realBadge || (env.realConnected ? '已连接' : '尚未连接'))}
-                </span>
-              </div>
-              <p class="tp-env-mode-desc">${escapeHtml(env.realHint)}</p>
-            </div>
+          <div class="tp-env-center-slot" data-slot="tp-env-center" data-testid="tp-env-center"></div>
 
-            <div class="tp-env-mode-card ${state.selectedEnvMode === 'simulation' || !env.realConnected ? 'is-current' : ''}">
-              <div class="tp-env-mode-head">
-                <span class="tp-env-mode-name">${escapeHtml(env.simulationLabel)}</span>
-                <span class="tp-tag is-ok">
-                  ${state.selectedEnvMode === 'simulation' || !env.realConnected ? '当前使用 · 已就绪' : '随时可用'}
-                </span>
+          <details class="tp-section-card" style="margin-top: 16px;">
+            <summary class="tp-section-summary">
+              <span>本机环境分项检测详情（共 ${env.checks.length} 项）</span>
+              <span class="tp-section-chevron" aria-hidden="true">▸</span>
+            </summary>
+            <div class="tp-section-content">
+              <div class="tp-check-grid" aria-label="分项检测详情">
+                ${
+                  env.checks.length > 0
+                    ? env.checks
+                        .map(
+                          (item) => `
+                            <article class="tp-check-card is-${item.status}">
+                              <div class="tp-check-head">
+                                <span class="tp-check-name">${escapeHtml(item.name)}</span>
+                                <span class="tp-tag ${item.status === 'ok' ? 'is-ok' : 'is-warn'}">
+                                  ${escapeHtml(item.statusLabel)}
+                                </span>
+                              </div>
+                              <p class="tp-check-summary">${escapeHtml(item.problem)}</p>
+                              <div class="tp-check-facts">
+                                <div class="tp-check-fact"><strong>是否影响授课：</strong><span>${escapeHtml(item.impact)}</span></div>
+                                <div class="tp-check-fact"><strong>怎样解决：</strong><span>${escapeHtml(item.solution)}</span></div>
+                                <div class="tp-check-fact"><strong>能否继续预演：</strong><span>${escapeHtml(item.canRehearse)}</span></div>
+                              </div>
+                            </article>
+                          `
+                        )
+                        .join('')
+                    : `<div class="tp-empty">暂无分项检测记录，点击上方【重新检测本机环境】即可自动核查。</div>`
+                }
               </div>
-              <p class="tp-env-mode-desc">${escapeHtml(env.simulationHint)}</p>
             </div>
-          </div>
-
-          <div class="tp-check-grid" aria-label="分项检测详情">
-            ${
-              env.checks.length > 0
-                ? env.checks
-                    .map(
-                      (item) => `
-                        <article class="tp-check-card is-${item.status}">
-                          <div class="tp-check-head">
-                            <span class="tp-check-name">${escapeHtml(item.name)}</span>
-                            <span class="tp-tag ${item.status === 'ok' ? 'is-ok' : 'is-warn'}">
-                              ${escapeHtml(item.statusLabel)}
-                            </span>
-                          </div>
-                          <p class="tp-check-summary">${escapeHtml(item.problem)}</p>
-                          <div class="tp-check-facts">
-                            <div class="tp-check-fact"><strong>是否影响授课：</strong><span>${escapeHtml(item.impact)}</span></div>
-                            <div class="tp-check-fact"><strong>怎样解决：</strong><span>${escapeHtml(item.solution)}</span></div>
-                            <div class="tp-check-fact"><strong>能否继续预演：</strong><span>${escapeHtml(item.canRehearse)}</span></div>
-                          </div>
-                        </article>
-                      `
-                    )
-                    .join('')
-                : `<div class="tp-empty">暂无分项检测记录，点击上方【重新检测】即可自动核查。</div>`
-            }
-          </div>
+          </details>
         </div>
       </div>
     `;
@@ -1410,7 +1409,7 @@ export function mountTeachingPrep(container, ctx = {}) {
             <div class="tp-rehearsal-hero-info">
               <h2 class="tp-rehearsal-hero-title">课前快速排练</h2>
               <p class="tp-rehearsal-hero-desc">
-                适合在正式上课前快速走一遍开场动画、剧情推进与课堂关键互动；您也可以直接从下方选择任意阶段切入。
+                可从开场排练，也可选下方章节直接预演。支持章节存档的课程会同时准备好本幕实验。
               </p>
             </div>
             <div class="tp-banner-actions">
@@ -1524,12 +1523,55 @@ export function mountTeachingPrep(container, ctx = {}) {
 
   const renderMain = () => {
     if (state.destroyed) return;
+    cleanupEnvCenterUi();
     if (state.activeTab === 'materials') {
       mainEl.innerHTML = renderMaterialsPanel();
     } else if (state.activeTab === 'student') {
       mainEl.innerHTML = renderStudentPanel();
     } else if (state.activeTab === 'env') {
       mainEl.innerHTML = renderEnvPanel();
+      const slot = mainEl.querySelector('[data-slot="tp-env-center"]');
+      if (slot) {
+        envCenterUiInstance = mountEnvCenterUI(slot, {
+          envCenter,
+          courseId,
+          episodeId: epId,
+          courseTitle: course.title || '',
+          episodeTitle: episode.title || '',
+          entry: 'teaching-prep',
+          mode: 'full',
+          isRehearsal: false,
+          activeRunMode: state.selectedEnvMode,
+          realConnected: Boolean(state.envResult?.realConnected),
+          shortcutManager: ctx.shortcutManager,
+          onExperimentActivated(exp, action) {
+            if (exp?.mode) {
+              state.selectedEnvMode = exp.mode;
+              try {
+                ctx.onSelectEnvMode?.(exp.mode);
+              } catch {
+                // ignore
+              }
+            }
+            const label = exp?.name || '已选实验';
+            showToast(
+              action === 'create'
+                ? `已创建新实验「${label}」，返回启动页点击「开始授课」即可进入。`
+                : `已切换至实验「${label}」，返回启动页点击「继续授课」或「开始授课」即可继续。`
+            );
+          },
+          onModeSwitched(mode) {
+            state.selectedEnvMode = mode;
+            try {
+              ctx.onSelectEnvMode?.(mode);
+            } catch {
+              // ignore
+            }
+          },
+          onToast: showToast,
+          playSfx,
+        });
+      }
     } else {
       mainEl.innerHTML = renderRehearsalPanel();
     }
@@ -1725,6 +1767,7 @@ export function mountTeachingPrep(container, ctx = {}) {
         if (typeof ctx.startRehearsal === 'function') {
           ctx.startRehearsal({
             actIndex,
+            fromStart: !stageId,
             stageId,
             mode: 'rehearsal',
             envMode: 'simulation',
@@ -1791,6 +1834,7 @@ export function mountTeachingPrep(container, ctx = {}) {
     setTab,
     destroy() {
       state.destroyed = true;
+      cleanupEnvCenterUi();
       closeModalDoc();
       abortController.abort();
       if (toastTimer) clearTimeout(toastTimer);

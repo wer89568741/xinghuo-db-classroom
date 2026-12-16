@@ -58,10 +58,27 @@
 .fs-table td .d-icon{width:1.4em;height:1.4em;flex:none}
 .fs-table .fs-row-err td:first-child{color:#8f2424}
 .fs-table .fs-row-warn td:first-child{color:#6f4508}
+.fs-table .fs-row-hist td{color:#5b6778}
 .fs-badge{display:inline-flex;align-items:center;padding:.05em .45em;border-radius:999px;font-size:.78em;line-height:1.45;font-weight:500;flex:none}
 .fs-badge-ok{background:#e6f6ec;color:#146c38;border:1px solid #b8e3c7}
 .fs-badge-warn{background:#fff4db;color:#8a4f06;border:1px solid #f0d08a}
 .fs-badge-err{background:#fdecec;color:#a51d24;border:1px solid #f3bcbc}
+.fs-badge-muted{background:#eef2f7;color:#4a5d73;border:1px solid #cfd8e3}
+.fs-badge-hist{background:#f1f4f9;color:#4e6077;border:1px solid #d5dde8}
+.fs-scope-toggle{display:inline-flex;align-items:center;gap:.42em;padding:.28em .62em;border-radius:5px;background:#eef5fd;border:1px solid #c5daf2;color:#183a61;font-size:.93em;font-weight:500;cursor:pointer;flex:none}
+.fs-scope-toggle:hover{background:#e1eefb;border-color:#9fc2ea}
+.fs-scope-toggle input{margin:0;accent-color:#0067c0;cursor:pointer}
+.fs-filter-banner{display:flex;align-items:center;flex-wrap:wrap;gap:.55em;padding:.46em .82em;background:#f3f7fc;border-bottom:1px solid #d7e2f0;color:#223a56;font-size:.9em;line-height:1.45}
+.fs-filter-banner.is-all{background:#f7f8fa;border-bottom-color:#dde2ea;color:#33465c}
+.fs-mode-badge{display:inline-flex;align-items:center;padding:.1em .55em;border-radius:999px;font-size:.84em;font-weight:600;white-space:nowrap;flex:none}
+.fs-mode-sim{background:#fef6dc;color:#854d0e;border:1px solid #ead087}
+.fs-mode-real{background:#e5f5eb;color:#146c38;border:1px solid #a9dcbb}
+.fs-filter-text{min-width:0;overflow-wrap:anywhere}
+.fs-banner-btn{padding:.22em .68em;border-radius:4px;border:1px solid #9dbce0;background:#fff;color:#144985;font-size:.88em;font-weight:500;flex:none;white-space:nowrap}
+.fs-banner-btn:hover:not(:disabled){background:#e5f1fd;border-color:#689fd8}
+.fs-prop-diag{margin-top:.85em;padding:.55em .75em;background:#f8fafd;border:1px solid #d6dfeb;border-radius:6px}
+.fs-prop-diag summary{cursor:pointer;font-weight:600;color:#264263;user-select:none;padding:.15em 0}
+.fs-prop-diag dl{margin:.6em 0 0}
 .fs [data-entry]{cursor:default;outline-offset:-1px}
 .fs [data-entry]:hover{background:#eaf4ff}
 .fs [data-entry][aria-selected=true]{background:#c8e5ff;outline:1px solid #90c6f7;outline-offset:-1px}

@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
 import {engine,identity} from './engine.mjs'
 import {classroomMessage,READ_ONLY_ERROR} from './file-service.mjs'
+import {REAL_DELETE_ENABLED,REAL_DELETE_LOCKED_CODE,REAL_DELETE_LOCKED_REASON,assertRealDeleteBlocked} from './env-ownership.mjs'
 import {ask,speak,setKeys,keyStatus} from './agents.mjs'
 
 const root=path.dirname(fileURLToPath(import.meta.url))
@@ -160,10 +161,14 @@ export function createAppServer({qa=false,fixture=null,sql:customSql=null}={}){
         return send(res,403,{error:READ_ONLY_ERROR})
       }
     }
+    // 拦截任何企图通过 HTTP DELETE 删除真实实验资源的请求（真实删除总开关硬锁定关闭）
+    if(name.startsWith('/api/env/')&&req.method==='DELETE'){
+      return send(res,403,{ok:false,error:REAL_DELETE_LOCKED_REASON,code:REAL_DELETE_LOCKED_CODE,realDeleteEnabled:false})
+    }
 
-    // 只读 GET 探针（含 AG11 公共控制台只读接口）
+    // 只读 GET 探针（含 AG11 / AG14-B 公共控制台只读接口）
     if(name==='/api/version'&&req.method==='GET'){
-      return send(res,200,{edition,...keyStatus(),port:req.socket.localPort,mockFixture,apiVersion:'ag12-1'})
+      return send(res,200,{edition,...keyStatus(),port:req.socket.localPort,mockFixture,realDeleteEnabled:REAL_DELETE_ENABLED,apiVersion:'ag14b-1'})
     }
     if(name==='/api/env/status'&&req.method==='GET'){
       const sid=u.searchParams.get('sid')||PROBE_SID
@@ -192,14 +197,14 @@ export function createAppServer({qa=false,fixture=null,sql:customSql=null}={}){
         return send(res,200,setKeys(data,{persist:!qa}))
       }
       if(name==='/api/connect'){
-        const m=await sql.meta(data.sid,{spaceId:data.spaceId})
+        const m=await sql.meta(data.sid,{spaceId:data.spaceId,experimentId:data.experimentId})
         let envStatus=null,spaces=null
         try{envStatus=await sql.envStatus(data.sid,{spaceId:data.spaceId})}catch(err){envStatus=fallbackOfflineEnvStatus(err.message,mockFixture)}
         try{
           const sp=await sql.listSpaces(data.sid)
           spaces=Array.isArray(sp)?sp:(sp?.spaces||[])
         }catch{}
-        return send(res,200,{meta:m,envStatus,spaces,...keyStatus(),busy:locks.has(data.sid)})
+        return send(res,200,{meta:m,envStatus,spaces,...keyStatus(),busy:locks.has(data.sid),realDeleteEnabled:REAL_DELETE_ENABLED})
       }
       if(name==='/api/files'){
         if(locks.has(data.sid))throw Error('本轮操作尚未结束，请稍后刷新文件。')
@@ -232,14 +237,33 @@ export function createAppServer({qa=false,fixture=null,sql:customSql=null}={}){
       }
       if(name==='/api/env/create-space'){
         if(locks.has(data.sid))throw Error('此实验还有一项操作未结束，请先等待完成后再创建新空间。')
-        return send(res,200,await sql.createSpace(data.sid,{prefix:data.prefix}))
+        return send(res,200,await sql.createSpace(data.sid,{prefix:data.prefix,experimentId:data.experimentId}))
       }
       if(name==='/api/env/select-space'){
         if(locks.has(data.sid))throw Error('此实验还有一项操作未结束，请先等待完成后再切换空间。')
-        return send(res,200,await sql.selectSpace(data.sid,data.spaceId))
+        return send(res,200,await sql.selectSpace(data.sid,data.spaceId,{experimentId:data.experimentId}))
       }
       if(name==='/api/env/mode'){
         return send(res,200,await sql.setMode(data.sid,data.mode))
+      }
+      if(name==='/api/env/cleanup-plan'){
+        return send(res,200,await sql.cleanupPlan({
+          sid:data.sid||PROBE_SID,
+          spaceId:data.spaceId,
+          experiments:Array.isArray(data.experiments)?data.experiments:[],
+          selectedExperimentIds:data.selectedExperimentIds,
+          activeExperimentId:data.activeExperimentId
+        }))
+      }
+      if(name==='/api/env/cleanup-execute'){
+        // 绝不允许通过 query 参数或 body 参数绕过真实删除锁定开关
+        const queryBypass=u.searchParams.get('allowRealDelete')==='1'||u.searchParams.get('realDelete')==='1'||u.searchParams.get('enableRealDelete')==='1'
+        const guard=assertRealDeleteBlocked(queryBypass?{...data,allowRealDelete:true}:data)
+        if(!guard.allowed){
+          return send(res,403,guard)
+        }
+        const out=await sql.cleanupExecute(data)
+        return send(res,out.ok?200:403,out)
       }
       if(name==='/api/submit'){
         submit(data)

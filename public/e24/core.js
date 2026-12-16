@@ -128,6 +128,7 @@ function clock(t=new Date(),ms=false) {
 const dbAt=(meta,name)=>meta.databases.find(d=>d.name===name)
 const backupAt=(meta,id)=>meta.history.find(h=>h.id===String(id))
 function requireOnline(meta,name) {
+  assert(name!=='master','当前选中 master。请在查询窗口左上角切换到原练习库 '+meta.root+'，再执行脚本。')
   const d=dbAt(meta,name)
   assert(d, '找不到数据库 '+name+'。请先新建或完成还原并刷新对象资源管理器。')
   assert(d.state==='ONLINE',name+' 当前为 '+d.state+'，不能查询。请检查还原顺序并完成 RECOVERY。')
@@ -219,7 +220,49 @@ function isClassroomFileName(leaf,root=''){
   if(typeof leaf!=='string'||!leaf)return false
   if(/^XH24_T[A-F0-9]+/i.test(leaf))return false
   if(root&&new RegExp('^'+root.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:[._-][A-Za-z0-9._\\-\\u4e00-\\u9fff]{1,64})?\\.(?:bak|trn)$','i').test(leaf))return true
-  return /^(?:XiangNong_Lab|XN24_01|XN24_S[1-9]\d{0,3})(?:[._-][A-Za-z0-9._\-\u4e00-\u9fff]{1,64})?\.(?:bak|trn)$/i.test(leaf)
+  return /^(?:XiangNong_Lab(?:_(?:0[2-9]|[1-9]\d{1,3}))?|XN24_01|XN24_S[1-9]\d{0,3})(?:[._-][A-Za-z0-9._\-\u4e00-\u9fff]{1,64})?\.(?:bak|trn)$/i.test(leaf)
+}
+function isCurrentRunFile(entry,ctx={}){
+  if(!entry||typeof entry!=='object')return false
+  const expId=ctx.experimentId?String(ctx.experimentId):''
+  const spaceId=ctx.spaceId?String(ctx.spaceId):''
+  if(expId&&entry.experimentId){
+    return String(entry.experimentId)===expId
+  }
+  if(typeof entry.isCurrentRun==='boolean')return entry.isCurrentRun
+  if(entry.runScope==='current_run')return true
+  if(entry.runScope==='historical')return false
+  if(entry.historyState==='current_round')return true
+  if(entry.historyState==='prior_round'||entry.historyState==='native_ssms'||entry.historyState==='file_without_complete_history')return false
+  if(spaceId&&entry.spaceId&&spaceId!=='default')return String(entry.spaceId)===spaceId
+  return false
+}
+function filterFilesByScope(files,opts={}){
+  const scope=opts.scope==='all'?'all':'current_run'
+  const experimentId=opts.experimentId?String(opts.experimentId):''
+  const spaceId=opts.spaceId?String(opts.spaceId):''
+  const list=Array.isArray(files)?files:[]
+  const annotated=list.map(f=>{
+    const cur=isCurrentRunFile(f,{experimentId,spaceId})
+    return {
+      ...f,
+      isCurrentRun:cur,
+      runScope:cur?'current_run':'historical'
+    }
+  })
+  const currentItems=annotated.filter(f=>f.isCurrentRun)
+  const historicalItems=annotated.filter(f=>!f.isCurrentRun)
+  const items=scope==='all'?annotated:currentItems
+  return {
+    scope,
+    filteredToCurrentRun:scope==='current_run',
+    currentRunCount:currentItems.length,
+    historicalCount:historicalItems.length,
+    totalCount:annotated.length,
+    items,
+    experimentId,
+    spaceId
+  }
 }
 // 只接受服务给出的授权目录与本课单层文件名。任何页面传入的地址都不能扩大范围。
 function courseFile(meta,path,kind) {
@@ -246,7 +289,8 @@ function fileCheck(meta,r){
   assert(dir,'仅使用本实例已核对的备份目录。')
   assert(courseFile(meta,r.file,r.kind),'文件名请以 '+meta.root+' 开头，日志用 .trn，完整/差异用 .bak。')
   const same=p=>typeof p==='string'&&p.toLowerCase()===r.file.toLowerCase()
-  assert(!meta.history.some(h=>same(h.file))&&!meta.existingFiles?.some(same)&&!meta.disk?.some(f=>same(f.file)&&f.status!=='missing'&&f.status!=='moved'),
+  const isSim=meta.engineKey==='offline'||meta.mode==='simulation'
+  assert(!meta.history.some(h=>(!isSim||h.isCurrentRun!==false)&&same(h.file))&&!meta.existingFiles?.some(same)&&!meta.disk?.some(f=>(!isSim||f.isCurrentRun!==false)&&same(f.file)&&f.status!=='missing'&&f.status!=='moved'),
     '同名文件已存在或有备份记录。保留原文件，请删除目标行，添加未使用的新文件名。')
 }
 const decimal=s=>/^\d+$/.test(String(s)) ? BigInt(s) : -1n
@@ -420,6 +464,7 @@ g.X24={
   models,kinds,fields,tables,suffixes,products,clients,business,
   PROTECTED_LEGACY_DBS,REASONS,HISTORY_STATE_LABELS,
   isProtectedLegacyDb,hasFourTables,isReadVerified,isWriteAllowed,adaptScript,buildCapabilities,isClassroomFileName,
+  isCurrentRunFile,filterFilesByScope,
   assert,group,objects,find,listing,token,clock,dbAt,backupAt,requireOnline,batches,sqlId,readOnly,
   device,targets,courseFile,diskEntry,available,fileCheck,sameBase,plan,recommend,validate
 }

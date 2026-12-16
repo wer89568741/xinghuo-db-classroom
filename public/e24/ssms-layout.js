@@ -157,16 +157,19 @@ function resolveEnvInfo(opts){
   const path = S?.path || 'C'
   const ready = typeof opts?.ready === 'boolean' ? opts.ready : !!R?.sqlReady
   const db = S?.sql?.db || 'master'
+  const root = S?.meta?.root || ''
+  const spaceSuffix = root ? ` · 当前空间：${root}` : ''
   const server = S?.meta?.server || ''
   const version = S?.meta?.version || ''
 
   if(path === 'C'){
     return {
       env: 'sim',
-      badge: `课堂模拟 · ${db}`,
+      badge: `教学模拟 · ${db}`,
       statusAuth: '教学模拟环境',
-      footLeft: '本地演练实例 · 四表实验环境',
-      db
+      footLeft: `本地演练实例 · 四表实验环境${spaceSuffix}`,
+      db,
+      root
     }
   }
   if(ready){
@@ -174,18 +177,20 @@ function resolveEnvInfo(opts){
     const ver = version && version !== '教学模拟' ? `SQL Server ${version}` : 'SQL Server'
     return {
       env: 'live',
-      badge: `SQL Server 实测 · ${inst} · ${db}`,
+      badge: `真实数据库 · ${inst} · ${db}`,
       statusAuth: 'Windows 身份验证',
-      footLeft: `${inst} · ${ver}`,
-      db
+      footLeft: `${inst} · ${ver}${spaceSuffix}`,
+      db,
+      root
     }
   }
   return {
     env: 'pending',
     badge: `实连待核对 · ${db}`,
     statusAuth: '等待连接确认',
-    footLeft: server && server !== '离线课堂' ? `${server} · 未连接` : '本机 SQL Server · 待核对',
-    db
+    footLeft: (server && server !== '离线课堂' ? `${server} · 未连接` : '本机 SQL Server · 待核对') + spaceSuffix,
+    db,
+    root
   }
 }
 

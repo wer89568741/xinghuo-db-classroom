@@ -9,11 +9,14 @@
  *   返回：{ setGroup, refresh, destroy }
  */
 
+import { envCenter } from '/core/env-center.js';
+import { mountEnvCenterUI } from './env-center-ui.js';
+
 const GROUPS = [
   { id: 'general', label: '常规设置', desc: '全屏、界面缩放、鼠标高亮与投影可读性' },
   { id: 'av', label: '声音与画面', desc: '音量、字幕/代码/结果字号、画质与动效' },
   { id: 'ai-voice', label: 'AI 与语音', desc: '本机服务端托管状态与离线语音试听' },
-  { id: 'environment', label: '实验环境', desc: '由当前课程环境适配器提供的专业设置' },
+  { id: 'environment', label: '实验环境', desc: '跨课程实验偏好与历史实验管理入口' },
   { id: 'advanced', label: '高级设置', desc: '预演存档清理、恢复默认偏好与快捷键' },
 ];
 
@@ -115,6 +118,8 @@ export function mountSystemSettings(container, initialCtx = {}) {
   let audioPlayer = null;
   let confirmAction = null; // 'clear-rehearsal' | 'reset-prefs' | null
   let envCheckState = { loading: false, result: null, error: '' };
+  let envViewMode = 'preferences'; // 'preferences' | 'full'
+  let envCenterUiInstance = null;
   let customEnvCleanup = null;
 
   const rootEl = document.createElement('div');
@@ -271,6 +276,14 @@ export function mountSystemSettings(container, initialCtx = {}) {
   };
 
   const cleanupEnvPanel = () => {
+    if (envCenterUiInstance) {
+      try {
+        envCenterUiInstance.destroy?.();
+      } catch {
+        // ignore
+      }
+      envCenterUiInstance = null;
+    }
     if (typeof customEnvCleanup === 'function') {
       try {
         customEnvCleanup();
@@ -595,74 +608,6 @@ function verifyClassroomStep(stepId, mode) {
   };
 
   const renderEnvironmentGroup = () => {
-    const adapters = getEnvAdapters();
-
-    const adaptersHtml = adapters.length
-      ? adapters
-          .map((adapter) => {
-            const desc =
-              typeof adapter.getConsoleDescriptor === 'function'
-                ? adapter.getConsoleDescriptor({})
-                : {
-                    title: adapter.displayName || '课程实验环境适配器',
-                    runModes: typeof adapter.getRunModes === 'function' ? adapter.getRunModes() : [],
-                    honestNotice: '',
-                  };
-            const modes = Array.isArray(desc.runModes) ? desc.runModes : [];
-            return `
-              <div class="ag-settings-card">
-                <div class="ag-settings-card-head">
-                  <div>
-                    <h2 class="ag-settings-card-title">${escHtml(desc.title || adapter.displayName || '课程实验环境')}</h2>
-                    <p class="ag-settings-card-sub">适配器标识：${escHtml(adapter.id || desc.adapterId || 'default')}</p>
-                  </div>
-                  <span class="ag-set-badge ag-set-badge--ok">插件驱动</span>
-                </div>
-
-                ${
-                  modes.length
-                    ? modes
-                        .map(
-                          (m) => `
-                            <div class="ag-settings-row">
-                              <div class="ag-settings-row-info">
-                                <div class="ag-settings-label">${escHtml(m.label)}</div>
-                                <div class="ag-settings-desc">${escHtml(m.description || '')}</div>
-                              </div>
-                              <span class="ag-set-badge ${m.available ? 'ag-set-badge--ok' : 'ag-set-badge--offline'}">
-                                ${escHtml(m.badgeText || (m.available ? '已就绪' : '待接入'))}
-                              </span>
-                            </div>
-                          `
-                        )
-                        .join('')
-                    : `<div class="ag-settings-desc">当前适配器未声明额外运行模式项。</div>`
-                }
-
-                ${
-                  desc.honestNotice
-                    ? `<div class="ag-set-notice">${escHtml(desc.honestNotice)}</div>`
-                    : ''
-                }
-              </div>
-            `;
-          })
-          .join('')
-      : `
-        <div class="ag-settings-card">
-          <div class="ag-settings-card-head">
-            <div>
-              <h2 class="ag-settings-card-title">专业实验环境设置</h2>
-              <p class="ag-settings-card-sub">具体实验配置随所选课程的环境适配器自动加载</p>
-            </div>
-            <span class="ag-set-badge ag-set-badge--muted">未选定课程</span>
-          </div>
-          <div class="ag-set-notice ag-set-notice--info">
-            公共系统设置不硬编码任何具体学科软件。进入某门课程后，将自动展示该课程适配器提供的运行方式与只读环境检测。
-          </div>
-        </div>
-      `;
-
     const checkResultHtml = envCheckState.result
       ? `
         <div class="ag-settings-card">
@@ -695,17 +640,38 @@ function verifyClassroomStep(stepId, mode) {
       : '';
 
     return `
-      ${adaptersHtml}
+      <div class="ag-settings-card">
+        <div class="ag-settings-card-head">
+          <div>
+            <h2 class="ag-settings-card-title">实验环境管理中心</h2>
+            <p class="ag-settings-card-sub">
+              ${
+                envViewMode === 'full'
+                  ? '查看并管理历史实验记录、新建实验或切换教学模拟与真实环境'
+                  : '设置默认实验偏好，或直接打开全平台实验环境管理中心'
+              }
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            ${
+              envViewMode === 'full'
+                ? `<button type="button" class="ag-set-btn" data-action="env-view-prefs">返回偏好设置</button>`
+                : `<button type="button" class="ag-set-btn ag-set-btn--primary" data-action="env-view-full" data-testid="settings-open-env-manager">管理实验</button>`
+            }
+          </div>
+        </div>
+        <div data-slot="settings-env-center" data-testid="settings-env-center"></div>
+      </div>
       ${
         typeof ctx.runEnvCheck === 'function'
           ? `
             <div class="ag-settings-card">
               <div class="ag-settings-row">
                 <div class="ag-settings-row-info">
-                  <div class="ag-settings-label">执行安全只读环境自检</div>
-                  <div class="ag-settings-desc">仅检查本机资源、服务与适配器状态，绝不修改任何外部环境。</div>
+                  <div class="ag-settings-label">执行安全只读环境检测</div>
+                  <div class="ag-settings-desc">仅检查本机教学资源、服务与环境状态，绝不修改任何已有数据或备份文件。</div>
                 </div>
-                <button type="button" class="ag-set-btn ag-set-btn--primary" data-action="run-env-check" ${envCheckState.loading ? 'disabled' : ''}>
+                <button type="button" class="ag-set-btn" data-action="run-env-check" ${envCheckState.loading ? 'disabled' : ''}>
                   ${envCheckState.loading ? '检测中...' : '运行只读检测'}
                 </button>
               </div>
@@ -871,6 +837,31 @@ function verifyClassroomStep(stepId, mode) {
     `;
 
     if (activeGroup === 'environment') {
+      const centerSlot = rootEl.querySelector('[data-slot="settings-env-center"]');
+      if (centerSlot) {
+        envCenterUiInstance = mountEnvCenterUI(centerSlot, {
+          envCenter,
+          courseId: ctx.course?.id || ctx.courseId || '',
+          episodeId: ctx.episode?.id || ctx.episodeId || '',
+          courseTitle: ctx.course?.title || '',
+          episodeTitle: ctx.episode?.title || '',
+          entry: 'system-settings',
+          mode: envViewMode,
+          isRehearsal: false,
+          realConnected: Boolean(envCheckState.result?.realConnected),
+          shortcutManager: ctx.shortcutManager,
+          onOpenFullManager() {
+            envViewMode = 'full';
+            render();
+          },
+          onExperimentActivated(exp) {
+            if (exp?.name) {
+              voiceStatusText = `已切换至实验「${exp.name}」。`;
+            }
+          },
+          playSfx,
+        });
+      }
       const slot = rootEl.querySelector('[data-slot="settings-env-adapter"]');
       const adapters = getEnvAdapters();
       const customAdapter = adapters.find((a) => typeof a.renderSettingsPanel === 'function');
@@ -934,6 +925,18 @@ function verifyClassroomStep(stepId, mode) {
 
     if (action === 'audition-voice') {
       await handleVoiceAudition(actionEl.dataset.voiceId);
+      return;
+    }
+
+    if (action === 'env-view-full') {
+      envViewMode = 'full';
+      render();
+      return;
+    }
+
+    if (action === 'env-view-prefs') {
+      envViewMode = 'preferences';
+      render();
       return;
     }
 

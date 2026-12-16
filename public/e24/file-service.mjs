@@ -1,17 +1,18 @@
-// SQL Server 本机文件适配器（AG12）。
+// SQL Server 本机文件适配器（AG12 + AG14-B）。
 // 仅在获准的 SQL Server 默认备份目录（及最多 1 层获准独立实验空间子目录）内执行真实磁盘扫描，
 // 严格执行路径收口（realpath/resolve），绝不枚举任意宿主机目录，绝不删除/重命名/移动真实备份文件。
 import {lstatSync,realpathSync,readdirSync,mkdirSync} from 'node:fs'
 import {win32 as path} from 'node:path'
 import './core.js'
+import {canonicalizeSpaceId,extractSpaceRootFromFileName} from './env-ownership.mjs'
 const C=globalThis.X24
 const {assert}=C
 
 export const READ_ONLY_ERROR='真实备份文件已进入只读保护，不能在此删除、重命名或移动。'
 export const SYSTEM_DB_NAMES=new Set(['master','model','msdb','tempdb','resource','distribution'])
-export const CLASSROOM_BACKUP_RE=/^(?:XiangNong_Lab|XN24_01|XN24_S[1-9]\d{0,3})(?:[._-][A-Za-z0-9._\-\u4e00-\u9fff]{1,64})?\.(?:bak|trn)$/i
+export const CLASSROOM_BACKUP_RE=/^(?:XiangNong_Lab(?:_(?:0[2-9]|[1-9]\d{1,3}))?|XN24_01|XN24_S[1-9]\d{0,3})(?:[._-][A-Za-z0-9._\-\u4e00-\u9fff]{1,64})?\.(?:bak|trn)$/i
 export const QA_LEFTOVER_RE=/^XH24_T[A-F0-9]+/i
-export const SPACE_SUBDIR_RE=/^XN24_S[1-9]\d{0,3}$/i
+export const SPACE_SUBDIR_RE=/^(?:XiangNong_Lab_(?:0[2-9]|[1-9]\d{1,3})|XN24_S[1-9]\d{0,3})$/i
 
 const clean=p=>path.normalize(String(p||'')).replace(/\\+$/,'').toLowerCase()
 const ensureSlash=p=>path.normalize(String(p||'')+'\\')
@@ -79,10 +80,84 @@ export function isClassroomBackupName(filename,{qa=false,root='',knownFiles=null
 }
 
 function inferSpaceId(filename,mountSpaceId=''){
-  if(mountSpaceId&&SPACE_SUBDIR_RE.test(mountSpaceId))return mountSpaceId.toUpperCase()
-  const m=/^(XN24_S[1-9]\d{0,3})(?:[._-]|\.)/i.exec(filename)
-  if(m)return m[1].toUpperCase()
+  if(mountSpaceId&&SPACE_SUBDIR_RE.test(mountSpaceId))return canonicalizeSpaceId(mountSpaceId)||mountSpaceId
+  const extracted=extractSpaceRootFromFileName(filename)
+  if(extracted)return extracted
   return 'default'
+}
+
+export function buildFileDiagnostics(entry={}){
+  const historyState=entry.historyState||'file_without_complete_history'
+  const fileStatus=entry.status||entry.fileStatus||'ok'
+  const chainVerified=Boolean(entry.chainVerified||entry.chainStatus==='chain_verified'||historyState==='chain_verified')
+  const isMissing=fileStatus==='missing'||fileStatus==='moved'||fileStatus==='permission_denied'||historyState==='history_without_file'
+  const isOrphan=historyState==='file_without_complete_history'
+  let preRestoreWarning=''
+  if(fileStatus==='permission_denied'){
+    preRestoreWarning='当前账号缺少读取该备份文件的目录权限，无法用于还原。'
+  }else if(isMissing){
+    preRestoreWarning='磁盘上找不到该备份文件（已缺失或被移走），无法用于还原。'
+  }else if(isOrphan&&!chainVerified){
+    preRestoreWarning='该备份文件在当前实例的 msdb 备份历史中缺少完整记录（不代表文件损坏，但还原前须先执行备份头与恢复链校验）。'
+  }else if(!chainVerified&&(historyState==='prior_round'||historyState==='native_ssms')){
+    preRestoreWarning='该备份来自先前实验或原生 SSMS，还原前需核验完整恢复链与目标库冲突。'
+  }
+  return {
+    historyState,
+    fileStatus,
+    statusLabel:entry.statusLabel||statusLabelOf(fileStatus),
+    chainStatus:entry.chainStatus||(isMissing?'missing_file':chainVerified?'chain_verified':'unverified'),
+    chainVerified,
+    needsPreRestoreCheck:Boolean(isMissing||!chainVerified),
+    preRestoreWarning,
+    sourceMode:entry.sourceMode||entry.source||'real_disk'
+  }
+}
+
+export function filterFilesByScope(rawItems=[],{scope='current_run',experimentId=null,spaceId='default'}={}){
+  const list=Array.isArray(rawItems)?rawItems:[]
+  const normalizedScope=scope==='all'?'all':'current_run'
+  const normalizedItems=list.map(item=>{
+    const isCurrentRun=typeof item?.isCurrentRun==='boolean'
+      ?item.isCurrentRun
+      :(item?.runScope==='current_run'||item?.historyState==='current_round')
+    return {
+      ...item,
+      isCurrentRun,
+      runScope:isCurrentRun?'current_run':'historical'
+    }
+  })
+  const currentRunItems=normalizedItems.filter(item=>item.isCurrentRun===true)
+  const totalCount=normalizedItems.length
+  const currentRunCount=currentRunItems.length
+  const historicalCount=totalCount-currentRunCount
+  const filteredToCurrentRun=normalizedScope==='current_run'
+  const items=filteredToCurrentRun?currentRunItems:normalizedItems
+
+  let honestFilterNotice=''
+  if(filteredToCurrentRun&&currentRunCount===0&&historicalCount>0){
+    honestFilterNotice=`当前处于本轮实验文件视图，已隐藏 ${historicalCount} 个历史实验文件（并非物理目录为空）。`
+  }else if(filteredToCurrentRun&&totalCount===0){
+    honestFilterNotice='当前仅显示本次实验产生的文件，本轮尚未生成备份文件。'
+  }else if(filteredToCurrentRun&&historicalCount>0){
+    honestFilterNotice=`当前仅显示本次实验产生的 ${currentRunCount} 个文件（已隐藏 ${historicalCount} 个历史实验文件）。`
+  }else if(filteredToCurrentRun){
+    honestFilterNotice=`当前仅显示本次实验产生的 ${currentRunCount} 个文件。`
+  }else{
+    honestFilterNotice=`当前显示全部 ${totalCount} 个文件（本轮 ${currentRunCount} 个，历史 ${historicalCount} 个）。`
+  }
+
+  return {
+    scope:normalizedScope,
+    filteredToCurrentRun,
+    currentRunCount,
+    historicalCount,
+    totalCount,
+    items,
+    experimentId:experimentId||null,
+    spaceId:spaceId||'default',
+    honestFilterNotice
+  }
 }
 
 function fileTypeLabel(ext){
@@ -173,9 +248,10 @@ export function localFiles(info,{extra=process.env.E24_BACKUP_DIR,display,io=hos
       const subChk=directoryCheck(subPhys,io)
       if(subChk.status==='ok'&&!isStrictlyInside(subPhys,d.physical,io))return
       if(subChk.status!=='ok'&&!subdirs.some(s=>s.toLowerCase()===key))return
+      const canonicalSub=canonicalizeSpaceId(sub)||sub
       internalMounts.push({
-        id:`${d.id}/${sub}`,path:subVis,parentPath:d.visible,physical:subPhys,rootPhysical:d.physical,
-        label:sub,readOnly:true,error:subChk.error,status:subChk.status,isSubdir:true,spaceId:sub.toUpperCase()
+        id:`${d.id}/${canonicalSub}`,path:subVis,parentPath:d.visible,physical:subPhys,rootPhysical:d.physical,
+        label:canonicalSub,readOnly:true,error:subChk.error,status:subChk.status,isSubdir:true,spaceId:canonicalSub
       })
     }
     for(const s of subdirs)addSub(s)
@@ -324,7 +400,9 @@ export function localFiles(info,{extra=process.env.E24_BACKUP_DIR,display,io=hos
         }
         const firstHist=histList[0]
         const backupType=firstHist?.type||(ext==='.trn'?'L':'')
-        diskMap.set(key,{
+        const isCurrentRun=histList.some(h=>h.isCurrentRun===true||h.historyState==='current_round')
+        const entrySpaceId=inferSpaceId(name,mount.spaceId)
+        const baseEntry={
           id:displayFile,
           file:displayFile,
           name,
@@ -338,16 +416,25 @@ export function localFiles(info,{extra=process.env.E24_BACKUP_DIR,display,io=hos
           attributes:isFixture?'只读 · 离线夹具备份文件':'只读 · 真实备份文件',
           readOnly:true,
           source:diskSource,
+          sourceMode:diskSource,
           status,
+          fileStatus:status,
           statusLabel:statusLabelOf(status),
           error,
           historyState,
           historyIds:histList.map(h=>String(h.id)),
+          backupSetId:firstHist?String(firstHist.id):'',
           databaseName:firstHist?.databaseName||'',
           backupType,
           chainVerified,
-          spaceId:inferSpaceId(name,mount.spaceId)
-        })
+          chainStatus:chainVerified?'chain_verified':(status==='missing'||status==='moved'||status==='permission_denied'?'missing_file':'unverified'),
+          isCurrentRun,
+          runScope:isCurrentRun?'current_run':'historical',
+          experimentId:firstHist?.experimentId||m?.experimentId||null,
+          spaceId:entrySpaceId
+        }
+        baseEntry.diagnostics=buildFileDiagnostics(baseEntry)
+        diskMap.set(key,baseEntry)
       }
     }
 
@@ -384,7 +471,8 @@ export function localFiles(info,{extra=process.env.E24_BACKUP_DIR,display,io=hos
           error=problem('ENOENT')
         }
       }
-      diskMap.set(key,{
+      const isCurrentRun=histList.some(h=>h.isCurrentRun===true||h.historyState==='current_round')
+      const msdbEntry={
         id:displayFile,
         file:displayFile,
         name,
@@ -398,16 +486,25 @@ export function localFiles(info,{extra=process.env.E24_BACKUP_DIR,display,io=hos
         attributes:isFixture?'只读 · 离线夹具备份文件':'只读 · 真实备份文件',
         readOnly:true,
         source:status==='ok'?diskSource:'msdb_only',
+        sourceMode:status==='ok'?diskSource:'msdb_only',
         status,
+        fileStatus:status,
         statusLabel:statusLabelOf(status),
         error,
         historyState:status==='ok'?(firstHist.historyState||'native_ssms'):'history_without_file',
         historyIds:histList.map(h=>String(h.id)),
+        backupSetId:String(firstHist.id||''),
         databaseName:firstHist.databaseName||activeRoot||'',
         backupType:firstHist.type||(ext==='.trn'?'L':''),
         chainVerified:false,
+        chainStatus:status==='ok'?'unverified':'missing_file',
+        isCurrentRun,
+        runScope:isCurrentRun?'current_run':'historical',
+        experimentId:firstHist.experimentId||m?.experimentId||null,
         spaceId:inferSpaceId(name,mount?.spaceId)
-      })
+      }
+      msdbEntry.diagnostics=buildFileDiagnostics(msdbEntry)
+      diskMap.set(key,msdbEntry)
     }
 
     return [...diskMap.values()].sort((a,b)=>a.dir.localeCompare(b.dir,'zh-CN')||a.name.localeCompare(b.name,'zh-CN',{numeric:true}))
@@ -440,16 +537,29 @@ export function localFiles(info,{extra=process.env.E24_BACKUP_DIR,display,io=hos
     return [...nodes.values()]
   }
 
-  function listDirectory(m,requestedPath=''){
+  function listDirectory(m,requestedPath='',opts={}){
     const nodes=buildFolderTreeNodes()
     const disk=Array.isArray(m?.disk)?m.disk:inventory(m)
+    const scope=opts?.scope==='all'?'all':'current_run'
+    const expId=opts?.experimentId??m?.experimentId??null
+    const spId=opts?.spaceId||m?.spaceId||spaceId||'default'
     const raw=String(requestedPath||'').trim()
     if(!raw||raw==='home'){
+      const summary=filterFilesByScope(disk,{scope,experimentId:expId,spaceId:spId})
       return {
         mounts,
         currentPath:'home',
         folders:nodes.filter(n=>n.parent==='home'),
         files:[],
+        items:[],
+        scope:summary.scope,
+        filteredToCurrentRun:summary.filteredToCurrentRun,
+        currentRunCount:summary.currentRunCount,
+        historicalCount:summary.historicalCount,
+        totalCount:summary.totalCount,
+        experimentId:summary.experimentId,
+        spaceId:summary.spaceId,
+        honestFilterNotice:summary.honestFilterNotice,
         readOnly:true
       }
     }
@@ -457,12 +567,22 @@ export function localFiles(info,{extra=process.env.E24_BACKUP_DIR,display,io=hos
     const currentNode=nodes.find(n=>clean(n.id)===clean(normalized))
     assert(currentNode,'找不到此位置。此电脑只显示已获准的课堂目录。')
     const folders=nodes.filter(n=>n.parent===currentNode.id)
-    const files=currentNode.mount?disk.filter(f=>clean(f.dir)===clean(currentNode.id)):[]
+    const dirFiles=currentNode.mount?disk.filter(f=>clean(f.dir)===clean(currentNode.id)):[]
+    const filtered=filterFilesByScope(dirFiles,{scope,experimentId:expId,spaceId:spId})
     return {
       mounts,
       currentPath:currentNode.id,
       folders,
-      files,
+      files:filtered.items,
+      items:filtered.items,
+      scope:filtered.scope,
+      filteredToCurrentRun:filtered.filteredToCurrentRun,
+      currentRunCount:filtered.currentRunCount,
+      historicalCount:filtered.historicalCount,
+      totalCount:filtered.totalCount,
+      experimentId:filtered.experimentId,
+      spaceId:filtered.spaceId,
+      honestFilterNotice:filtered.honestFilterNotice,
       readOnly:true
     }
   }

@@ -7,6 +7,8 @@
 
 import { mountE24Bridge } from './e24-bridge.js';
 import { audioFx } from './audio-fx.js';
+import { envCenter } from '/core/env-center.js';
+import { platformBus } from '/core/platform-bus.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -115,6 +117,19 @@ export function mountClassroomShell(container, ctx = {}) {
     onExitToLaunch = () => {},
   } = ctx;
 
+  const courseId = course?.id || 'default';
+  const episodeId = episode?.id || episode?.code || 'E01';
+
+  const matchesThisLesson = (payload) => {
+    const exp = payload?.experiment || payload;
+    if (!exp) return true;
+    const pCourse = exp.courseId || payload?.courseId;
+    const pEp = exp.episodeId || payload?.episodeId;
+    if (pCourse && pCourse !== courseId) return false;
+    if (pEp && pEp !== episodeId) return false;
+    return true;
+  };
+
   // 1. 专属精细版 iframe 适配分支（由课次配置驱动，非硬编码课号判断）
   const useIframeBridge =
     episode?.runtimeType === 'e24-iframe' ||
@@ -122,8 +137,39 @@ export function mountClassroomShell(container, ctx = {}) {
     episode?.runtime?.type === 'e24-iframe';
 
   if (useIframeBridge) {
+    const active = mode === 'official' ? envCenter.getActiveExperiment?.(courseId, episodeId) : null;
+    const activeExp = active && active.mode === (prefs.runMode || 'simulation') ? active : null;
+    let copying = false;
+    let currentExperimentId = activeExp?.id || initialSnapshot?.experimentId || initialSnapshot?.sid || '';
+    let lastProgressSyncAt = 0;
+
+    const syncProgressToEnvCenter = (snap, force = false) => {
+      if (mode !== 'official' || !snap) return;
+      const expId = snap.experimentId || currentExperimentId;
+      if (!expId) return;
+      currentExperimentId = expId;
+      const now = Date.now();
+      if (!force && now - lastProgressSyncAt < 5000) return;
+      lastProgressSyncAt = now;
+      Promise.resolve(
+        envCenter.saveExperimentProgress?.(expId, {
+          progress: {
+            actIndex: Math.max(0, Number(snap.step || 1) - 1),
+            elapsedSeconds: Number(snap.seconds || 0),
+          },
+        })
+      ).catch(() => {});
+    };
+
+    const effectiveRunMode =
+      mode === 'rehearsal'
+        ? 'simulation'
+        : prefs.runMode || activeExp?.mode || initialSnapshot?.runMode || 'simulation';
+
     const bridge = mountE24Bridge(container, {
-      runMode:prefs.runMode,
+      runMode: effectiveRunMode,
+      experimentId: mode === 'official' ? currentExperimentId : '',
+      experimentName: mode === 'official' ? activeExp?.name || '' : '',
       mode,
       startMode,
       initialSnapshot,
@@ -138,10 +184,14 @@ export function mountClassroomShell(container, ctx = {}) {
         lowPerf: !!prefs.lowPerf,
       },
       onReady(snap) {
+        if (snap?.experimentId) currentExperimentId = snap.experimentId;
         onStateChange(snap);
+        syncProgressToEnvCenter(snap, true);
       },
       onStateChange(snap) {
+        if (snap?.experimentId) currentExperimentId = snap.experimentId;
         onStateChange(snap);
+        syncProgressToEnvCenter(snap, false);
       },
       onEscMenu() {
         onRequestEscConsole();
@@ -157,8 +207,100 @@ export function mountClassroomShell(container, ctx = {}) {
       },
     });
 
+    // 异步从服务端同步实验中心状态（保障刷新/重启后一致）
+    if (mode === 'official') {
+      Promise.resolve(envCenter.init?.({ courseId, episodeId })).catch(() => {});
+    }
+
+    // 订阅实验环境管理中心事件，双向联动 E24 iframe
+    const busScope = platformBus.createScope();
+    busScope.on('env-center:restart-story', (payload) => {
+      if (mode === 'rehearsal' || copying || !matchesThisLesson(payload)) return;
+      bridge.restartStoryOnly();
+    });
+    busScope.on('env-center:restart-experiment', (payload) => {
+      if (mode === 'rehearsal' || copying || !matchesThisLesson(payload)) return;
+      const exp = payload?.experiment;
+      if (exp?.id) currentExperimentId = exp.id;
+      bridge.saveNow();
+      bridge.restartExperiment({
+        experimentId: exp?.id,
+        name: exp?.name,
+        mode: mode === 'rehearsal' ? 'simulation' : exp?.mode || effectiveRunMode,
+        keepStep: true,
+      });
+    });
+    busScope.on('env-center:restart-lesson', (payload) => {
+      if (mode === 'rehearsal' || copying || !matchesThisLesson(payload)) return;
+      const exp = payload?.experiment;
+      if (exp?.id) currentExperimentId = exp.id;
+      bridge.saveNow();
+      bridge.restartWholeLesson({
+        experimentId: exp?.id,
+        name: exp?.name,
+        mode: mode === 'rehearsal' ? 'simulation' : exp?.mode || effectiveRunMode,
+      });
+    });
+    busScope.on('env-center:experiment-created', (payload) => {
+      if (mode === 'rehearsal' || copying || !matchesThisLesson(payload)) return;
+      const exp = payload?.experiment;
+      if (!exp || exp.id === currentExperimentId) return;
+      currentExperimentId = exp.id;
+      bridge.saveNow();
+      bridge.restartExperiment({
+        experimentId: exp.id,
+        name: exp.name,
+        mode: mode === 'rehearsal' ? 'simulation' : exp.mode || 'simulation',
+        keepStep: false,
+      });
+    });
+    busScope.on('env-center:experiment-switched', (payload) => {
+      if (mode === 'rehearsal' || copying || !matchesThisLesson(payload)) return;
+      const exp = payload?.experiment;
+      if (!exp || exp.id === currentExperimentId) return;
+      currentExperimentId = exp.id;
+      bridge.saveNow();
+      bridge.loadExperiment({
+        experimentId: exp.id,
+        name: exp.name,
+        mode: mode === 'rehearsal' ? 'simulation' : exp.mode || 'simulation',
+        snapshot: exp.simSnapshot || null,
+        spaceId: exp.workspace?.spaceId || '',
+      });
+    });
+    busScope.on('env-center:mode-switched', (payload) => {
+      if (mode === 'rehearsal' || !matchesThisLesson(payload)) return;
+      const exp = payload?.experiment;
+      const nextMode = payload?.mode || exp?.mode || 'simulation';
+      if (exp?.id) currentExperimentId = exp.id;
+      bridge.saveNow();
+      bridge.switchEnvMode(nextMode, {
+        experimentId: exp?.id,
+        name: exp?.name,
+      });
+    });
+
     return {
       type: 'e24-iframe',
+      getSaves() {
+        const saves = bridge.getIframe().contentWindow?.ClassSaves;
+        if (!saves || !saves.real) return saves;
+        return {
+          real: true, chapters: saves.chapters, step: saves.step, points: [],
+          async chapter(step) {
+            saves.checkReady();
+            if (copying) throw Error('正在创建模拟副本。');
+            copying = true;
+            try {
+              const {experiment} = await envCenter.createExperiment({
+                courseId, episodeId, mode: 'simulation', name: '第 ' + step + ' 幕 · 独立教学模拟'
+              });
+              await saves.copyChapter(step, experiment.id, experiment.name);
+              currentExperimentId = experiment.id;
+            } finally { copying = false; }
+          }
+        };
+      },
       requestEnvironment: bridge.requestEnvironment,
       getSnapshot: () => bridge.getSnapshot(),
       setPause: (p) => bridge.setPause(p),
@@ -168,6 +310,10 @@ export function mountClassroomShell(container, ctx = {}) {
       },
       switchHero: (hero) => bridge.switchHero(hero),
       restartStory: (opts) => bridge.restartStory(opts),
+      restartStoryOnly: () => bridge.restartStoryOnly(),
+      restartExperiment: (opts) => bridge.restartExperiment(opts),
+      restartWholeLesson: (opts) => bridge.restartWholeLesson(opts),
+      loadExperiment: (opts) => bridge.loadExperiment(opts),
       applyPrefs(nextPrefs) {
         bridge.setSettings({
           volume: nextPrefs.voiceVolume ?? nextPrefs.masterVolume ?? 0.75,
@@ -177,7 +323,11 @@ export function mountClassroomShell(container, ctx = {}) {
         });
       },
       focusContent: () => bridge.focusFrame(),
-      destroy: () => bridge.destroy(),
+      destroy() {
+        syncProgressToEnvCenter(bridge.getSnapshot(), true);
+        busScope.dispose();
+        bridge.destroy();
+      },
     };
   }
 
@@ -559,6 +709,44 @@ export function mountClassroomShell(container, ctx = {}) {
 
   container.addEventListener('click', handleClick);
   window.addEventListener('keydown', handleKeydown);
+
+  const genericBusScope = platformBus.createScope();
+  genericBusScope.on('env-center:restart-story', (payload) => {
+    if (mode === 'rehearsal' || copying || !matchesThisLesson(payload)) return;
+    state.phase = 'cover';
+    state.step = 1;
+    render();
+    emitSnapshot();
+  });
+  genericBusScope.on('env-center:restart-experiment', (payload) => {
+    if (mode === 'rehearsal' || copying || !matchesThisLesson(payload)) return;
+    state.sandboxOutput = '';
+    render();
+    emitSnapshot();
+  });
+  genericBusScope.on('env-center:restart-lesson', (payload) => {
+    if (mode === 'rehearsal' || copying || !matchesThisLesson(payload)) return;
+    state.phase = 'cover';
+    state.step = 1;
+    state.seconds = 0;
+    state.sandboxOutput = '';
+    render();
+    emitSnapshot();
+  });
+  genericBusScope.on('env-center:experiment-switched', (payload) => {
+    if (mode === 'rehearsal' || copying || !matchesThisLesson(payload)) return;
+    const exp = payload?.experiment;
+    if (exp?.progress?.actIndex != null) {
+      state.step = Math.max(1, Math.min(stages.length, Number(exp.progress.actIndex) + 1));
+    }
+    if (typeof exp?.progress?.elapsedSeconds === 'number') {
+      state.seconds = exp.progress.elapsedSeconds;
+    }
+    state.sandboxOutput = '';
+    render();
+    emitSnapshot();
+  });
+
   render();
   startClock();
   emitSnapshot();
@@ -621,6 +809,7 @@ export function mountClassroomShell(container, ctx = {}) {
     },
     destroy() {
       state.destroyed = true;
+      genericBusScope.dispose();
       if (timerId) clearInterval(timerId);
       container.removeEventListener('click', handleClick);
       window.removeEventListener('keydown', handleKeydown);

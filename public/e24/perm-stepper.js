@@ -553,7 +553,12 @@ function createController(initialOpts){
     }
   }
 
-  return { mount, update, unmount, setStep, predict, reveal, next, prev, reset, getState }
+  function restore(saved){
+    stepIndex=saved.stepIndex
+    predictions={...saved.predictions}
+    revealed={...saved.revealed}
+  }
+  return { mount, update, unmount, setStep, predict, reveal, next, prev, reset, getState, restore }
 }
 
 // 单例便捷接口，方便 studio.js 二波低侵入挂载
@@ -591,6 +596,16 @@ g.PermStepper24 = {
   sync,
   close,
   isOpen: () => sharedOpen,
-  getController: () => sharedCtrl
+  getController: () => sharedCtrl,
+  snapshot: () => sharedCtrl ? {...sharedCtrl.getState(),open:sharedOpen} : null,
+  restore(saved){
+    close()
+    sharedCtrl=null
+    if(saved){
+      sharedCtrl=createController()
+      sharedCtrl.restore(saved)
+      sharedOpen=!!saved.open
+    }
+  }
 }
 })(globalThis)

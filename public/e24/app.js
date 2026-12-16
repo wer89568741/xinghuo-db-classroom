@@ -1,4 +1,4 @@
-// 教师一台电脑、全班一条时间线。切段只改剧情，真实实验绝不自动复位。
+// F9 顺序推进保留实验，主动选章重建教学模拟。真实实验绝不自动复位。
 ;(function(g){
 'use strict'
 const U=g.UI24,T=g.Studio24,D=g.Dialogs24,O=g.Room24,A=g.Story24,H=g.Book24,C=g.X24
@@ -7,38 +7,156 @@ const P=g.Platform24,lab=P.lab(),course=g.Course24,W=g.Desktop24,F=g.Explorer24
 const activeApp=()=>P.apps.get(current())
 const movie=g.Cinema24
 const paths={A:'学生独立实操',B:'真实数据库演示',C:'独立教学模拟'}
-const {read,write}=P.localArchive(course,()=>{R.storageError=true},'xinghuo-e24-v3.1')
-function save(){
+const archive=P.localArchive(course,()=>{R.storageError=true},'xinghuo-e24-v3.1')
+const {read,write}=archive
+function readSimFilesIndex(){
+  const idx=read(':sim-files-index')
+  return idx&&typeof idx==='object'&&!Array.isArray(idx)?idx:{}
+}
+function updateSimFilesIndex(state){
+  if(!state||state.path!=='C'||!state.sid)return
+  const expId=state.experimentId||state.sid
+  const idx=readSimFilesIndex()
+  const files=(state.meta?.disk||[]).filter(f=>f&&f.file&&f.isCurrentRun!==false).map(f=>({
+    file:f.file,name:f.name||f.file.split('\\').at(-1),dir:f.dir||f.file.slice(0,f.file.lastIndexOf('\\')+1),
+    ext:f.ext||(f.file.toLowerCase().endsWith('.trn')?'.trn':'.bak'),
+    fileType:f.fileType,bytes:f.bytes,modified:f.modified,mtimeMs:f.mtimeMs,
+    backupType:f.backupType||'',databaseName:f.databaseName||state.meta?.root||course.database,
+    spaceId:state.spaceId||'simulation',experimentId:expId,experimentName:state.experimentName||'',
+    mode:'simulation',source:'simulation',sourceMode:'simulation',status:f.status||'ok',
+    fileStatus:f.fileStatus||f.status||'ok',chainVerified:!!f.chainVerified,
+    chainStatus:f.chainStatus||'unverified',backupSetId:f.backupSetId||'',guid:f.guid||''
+  }))
+  idx[expId]={experimentId:expId,experimentName:state.experimentName||'',updatedAt:C.clock(),files}
+  // Keep up to 64 runs in index
+  const keys=Object.keys(idx)
+  if(keys.length>64){
+    keys.sort((a,b)=>String(idx[b]?.updatedAt||'').localeCompare(String(idx[a]?.updatedAt||'')))
+    for(const k of keys.slice(64))delete idx[k]
+  }
+  write(':sim-files-index',idx)
+}
+P.setSimFileIndexProvider(excludeExpId=>{
+  const idx=readSimFilesIndex()
+  const out=[]
+  for(const [id,rec] of Object.entries(idx)){
+    if(excludeExpId&&String(id)===String(excludeExpId))continue
+    for(const f of rec?.files||[]){
+      out.push({...f,experimentId:f.experimentId||id,experimentName:f.experimentName||rec.experimentName||''})
+    }
+  }
+  return out
+})
+let serverSyncTimer=null
+function buildServerSyncPayload(state){
+  if(!state||!state.sid)return null
+  const isSim=state.path==='C'
+  const items=(g.Proof24?.checklist?.(state)||[]).filter(x=>x.id!=='ship')
+  const doneCount=items.filter(x=>x.proof).length
+  const percent=items.length?Math.round((doneCount/items.length)*100):0
+  return {
+    progress:{
+      actIndex:Math.max(0,Number(state.step||1)-1),
+      actTitle:'第 '+Number(state.step||1)+' 幕',
+      percent,
+      completedSteps:doneCount,
+      elapsedSeconds:Number(state.seconds||0)
+    },
+    workspace:{
+      spaceId:state.spaceId||(isSim?'simulation':'default'),
+      displayLabel:isSim?'教学模拟沙盒（'+(state.meta?.root||course.database)+'）':(state.meta?.root||course.database),
+      ownership:isSim?'simulation':(state.viewMode==='view_existing'?'protected':'active_round'),
+      readOnly:state.viewMode==='view_existing',
+      resources:(state.meta?.disk||[]).filter(f=>f.isCurrentRun!==false).map(f=>({
+        id:f.file,name:f.name||f.file.split('\\').at(-1),bytes:f.bytes||0,type:f.backupType||''
+      })),
+      technicalDetails:{rootDb:state.meta?.root||course.database}
+    },
+    ...(isSim?{simSnapshot:P.snapshot(g.ClassSaves?g.ClassSaves.local(state):state)}:{})
+  }
+}
+function syncExperimentToServer(immediate=false){
+  if(!service||!S.sid||R.starting||g.__AG11_E24_SESSION__?.rehearsal)return
+  const expId=S.experimentId||S.sid
+  const run=()=>{
+    if(expId!==S.sid)return
+    const payload=buildServerSyncPayload(S)
+    if(!payload)return
+    P.envCenterApi.patchExperiment(expId,payload).catch(()=>{})
+  }
+  clearTimeout(serverSyncTimer)
+  if(immediate)run()
+  else serverSyncTimer=setTimeout(run,800)
+}
+function save(opts={}){
   if(!S.sid||R.starting)return
   T.remember()
-  write(':run:'+S.sid,S)
+  S.experimentId=S.experimentId||S.sid
+  if(S.meta)S.meta.experimentId=S.experimentId
+  if(S.path==='C')g.ClassSaves?.changed()
+  write(':run:'+S.sid,S.path==='C'&&g.ClassSaves?g.ClassSaves.local(S):S)
   const history=(read(':recent')||[]).filter(x=>x.sid!==S.sid)
-  history.unshift({sid:S.sid,step:S.step,hero:S.hero,path:S.path,root:S.meta.root,spaceId:S.spaceId,viewMode:S.viewMode,stamp:C.clock(),seat:S.seat})
-  write(':recent',history.slice(0,16));write(':current',S.sid)
+  history.unshift({sid:S.sid,experimentId:S.experimentId,experimentName:S.experimentName||'',step:S.step,hero:S.hero,path:S.path,root:S.meta.root,spaceId:S.spaceId,viewMode:S.viewMode,stamp:C.clock(),seat:S.seat,filesCount:(S.meta?.disk||[]).filter(f=>f.isCurrentRun!==false).length})
+  write(':recent',history.slice(0,64));write(':current',S.sid)
+  write(':mode-last:'+(S.path==='C'?'simulation':'real'),S.sid)
+  if(S.path==='C')updateSimFilesIndex(S)
+  if(!opts?.skipServerSync)syncExperimentToServer(!!opts?.immediateServerSync)
 }
 let saveTimer
-function defer(){clearTimeout(saveTimer);saveTimer=setTimeout(save,220)}
+function defer(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(),220)}
+const validRootDb=v=>typeof v==='string'&&/^[A-Za-z_][A-Za-z0-9_]*$/.test(v.trim())?v.trim():''
 const newState=(path,hero='chen',seat='',extra={})=>{
-  const sid=crypto.randomUUID()
+  const sid=extra.experimentId||extra.sid||crypto.randomUUID()
+  const experimentId=sid
+  const experimentName=extra.experimentName||extra.name||''
   const isSim=path==='C'
   const spaceId=extra.spaceId||(isSim?'simulation':'default')
-  return {sid,path,hero,seat,phase:'cover',step:1,seen:{},seconds:0,timing:false,
+  const root=validRootDb(extra.root)||course.database
+  return {sid,experimentId,experimentName,path,hero,seat,phase:'cover',step:1,seen:{},seconds:0,timing:false,
     spaceId,envMode:isSim?'simulation':'real',viewMode:isSim?'simulation':(extra.viewMode||'active_space'),envChosen:!!extra.envChosen,
-    meta:lab.initial(sid),sql:T.fresh(),desk:{stack:[],opened:[],bounds:{}},book:{},trace:[],signed:null,deferred:null,
+    meta:lab.initial(sid,root,spaceId,{experimentId,experimentName}),sql:T.fresh(),desk:{stack:[],opened:[],bounds:{},fileFilterCurrentRun:true},book:{},trace:[],signed:null,deferred:null,
     messages:{},reads:{},rounds:{},drafts:{},contact:'group',sent:[],mail:'task',mailRead:{},inbox:'in',
     hand:{request:'',next:'',owner:'',warehouse:'',dispatch:'',sender:'',paper:'',peer:'',brief:'',limit:''},
     prediction:'',doc:'procedure',drill:H.fresh(),notes:{},font:S.font||1,volume:S.volume??.7,voice:S.voice||'cached',
     ai:true,autoStory:true,quiet:false,channel:'',pending:null,phone:-1,wrap:'',incident:false,groupCursor:0}
 }
-function install(next){
+function replaceLesson(next,chapter=false,point=false){
+  clearTimeout(saveTimer);clearTimeout(serverSyncTimer)
+  interrupt();T.closePop()
+  g.Events24?.cancelPending('restore')
+  R.note=false;R.typing=null;R.imPulse=null;R.focus='';R.toBottom=false
+  const script=next.nextScript
+  delete next.nextScript
+  install(next,!chapter)
+  if(chapter){
+    if(point){
+      if(script)T.open(script)
+      else if(next.step===9)A.stage(9)
+      else openApp(course.software)
+    }else goStep(next.step,true)
+  }
+  P.emitFilesChanged({reason:'restore',experimentId:S.sid,spaceId:S.spaceId})
+}
+function install(next,paint=true){
+  R.generation=(R.generation||0)+1
+  R.failedOperation=false
+  g.PermStepper24.restore(next.permission)
+  if(next.panes)g.SSMSLayout24.setPrefs(next.panes)
+  next.font??=S.font??1;next.volume??=S.volume??.7;next.voice??=S.voice??'cached'
+  next.quiet??=R.quiet??false
+  next.seat??='';next.pending??=null
   for(const key of Object.keys(S))delete S[key]
   Object.assign(S,next)
+  S.experimentId=S.experimentId||S.sid
+  if(typeof S.experimentName!=='string')S.experimentName=''
   if(S.signed?.partial){S.deferred=S.signed;S.signed=null}
   if(typeof S.ai!=='boolean')S.ai=true
   if(typeof S.autoStory!=='boolean')S.autoStory=true
   if(!S.spaceId)S.spaceId=S.path==='C'?'simulation':'default'
   if(!S.envMode)S.envMode=S.path==='C'?'simulation':'real'
   if(!S.viewMode)S.viewMode=S.path==='C'?'simulation':'active_space'
+  if(!S.desk||typeof S.desk!=='object')S.desk={stack:[],opened:[],bounds:{},fileFilterCurrentRun:true}
+  if(typeof S.desk.fileFilterCurrentRun!=='boolean')S.desk.fileFilterCurrentRun=true
   Object.assign(R,{starting:false,menu:null,keyPanel:false,advMenu:false,envChoice:false,envStatus:null,spaces:[],
     popup:null,dialog:null,talk:null,tip:null,quiet:S.quiet,slack:null,
     paused:false,sqlReady:S.path==='C',busy:false,bar:false,notice:'',answer:null,pendingText:'',hasAI:false,hasVoice:false})
@@ -47,7 +165,7 @@ function install(next){
   g.Events24?.restoreState?.(S,R)
   g.SFX24?.syncState?.({quiet:R.quiet,paused:R.paused,volume:S.volume})
   g.Desktop24.install()
-  setBar(false);render()
+  setBar(false);if(paint)render()
   g.OfficeMood24?.syncFromHost?.(S,R)
 }
 async function syncService(){
@@ -148,13 +266,19 @@ async function switchEnvAction(kind,spaceId){
     }else if(kind==='use_simulation'){
       if(service){try{await lab.setMode(S,'simulation')}catch{}}
       const fromReal=S.path!=='C'||S.meta?.engineKey!=='offline'
+      if(fromReal){
+        R.busy=false
+        await switchEnvMode('simulation',{keepStep:true})
+        toast('已切换到模拟数据库（教学模拟环境，原真实实验进度已自动保存）。',4800)
+        return
+      }
       S.path='C';S.envMode='simulation';S.viewMode='simulation';S.spaceId='simulation';S.envChosen=true;S.pending=null
-      const nextMeta=fromReal?lab.initial(S.sid):Sim24.resume(S.meta,S.sid,'simulation')
+      const nextMeta=Sim24.resume(S.meta,S.sid,'simulation',{experimentId:S.experimentId||S.sid,experimentName:S.experimentName})
       lab.synchronize(S,{meta:nextMeta,envStatus:Sim24.envStatus(nextMeta,S.sid)})
       R.envStatus=Sim24.envStatus(S.meta,S.sid)
       R.spaces=Sim24.spaces(S.meta,S.sid)
       R.sqlReady=true;R.envChoice=false;R.menu=null
-      P.emitFilesChanged({reason:'mode-switch',spaceId:'simulation'})
+      P.emitFilesChanged({reason:'mode-switch',spaceId:'simulation',experimentId:S.experimentId})
       toast('已切换到模拟数据库（教学模拟环境，未连接真实 SQL Server）。',4800)
     }
   }catch(e){
@@ -177,19 +301,181 @@ function maybePromptLegacyEnv(){
 }
 async function start(next,isNew=false){
   if(T.busy()||R.paused)return
-  if(S.sid){interrupt();save()}
+  if(S.sid){interrupt();save({immediateServerSync:true})}
   clearTimeout(saveTimer)
   R.starting=true
+  if(g.ClassSaves)next=await g.ClassSaves.connect(next)
   install(next)
   if(S.pending){await T.resumeTracking();await syncService()}
   else{await connect(isNew)}
   save()
+  P.emitFilesChanged({reason:isNew?'new-experiment':'load-experiment',experimentId:S.experimentId,spaceId:S.spaceId})
 }
-function newRun(path,hero,seat,keepStep=false){
+function newRun(path,hero,seat,keepStep=false,extra={}){
   if(!service)path='C'
-  const next=newState(path,hero,seat)
+  const next=newState(path,hero,seat,extra)
   if(keepStep){next.step=S.step;next.phase=S.phase==='desk'?'desk':S.phase==='end'?'office':S.phase;next.quiet=S.quiet}
-  start(next,true)
+  return start(next,true)
+}
+function exportSnapshot(){
+  if(!S.sid)return null
+  T.remember()
+  return P.snapshot(S)
+}
+function restartStoryOnly(){
+  if(R.paused||T.busy())return {ok:false,reason:'busy'}
+  save({immediateServerSync:true})
+  interrupt()
+  T.closePop()
+  setBar(false)
+  g.Events24?.cancelPending?.('restart-story')
+  Object.assign(R,{menu:null,dialog:null,popup:null,fsMenu:null,filePopup:null,envChoice:false,talk:null,note:false})
+  // Reset story/act/dialogue to lesson opening while KEEPING DB state, backup files, SQL editor, incident state & lab results intact!
+  S.phase='cover'
+  S.step=1
+  S.seen={}
+  S.messages={}
+  S.reads={}
+  S.rounds={}
+  S.drafts={}
+  S.contact='group'
+  S.sent=[]
+  S.mail='task'
+  S.mailRead={}
+  S.inbox='in'
+  S.phone=-1
+  S.wrap=''
+  S.groupCursor=0
+  S.reply=''
+  if(S.eventLog)delete S.eventLog
+  g.Events24?.restoreState?.(S,R)
+  save({immediateServerSync:true})
+  render()
+  g.OfficeMood24?.syncFromHost?.(S,R)
+  return {ok:true,experimentId:S.experimentId||S.sid,keptLab:true}
+}
+async function restartExperiment(opts={}){
+  if(R.paused||T.busy())return {ok:false,reason:'busy'}
+  if(S.sid)save({immediateServerSync:true})
+  const mode=opts.mode||(S.path==='C'?'simulation':'real')
+  const path=mode==='real'?(service?'B':'C'):'C'
+  const hero=opts.hero||S.hero||'chen'
+  const next=newState(path,hero,opts.seat||'',{
+    experimentId:opts.experimentId,
+    experimentName:opts.name||opts.experimentName||'',
+    spaceId:opts.spaceId,
+    root:opts.root,
+    envChosen:true
+  })
+  const keepStep=opts.keepStep!==false
+  if(keepStep&&S.sid){
+    next.step=S.step
+    next.phase=opts.phase||(S.phase==='desk'?'desk':S.phase==='end'?'office':S.phase)
+    next.quiet=S.quiet
+    next.seconds=S.seconds
+    next.timing=S.timing
+  }
+  await start(next,true)
+  return {ok:true,experimentId:S.experimentId,mode:S.envMode}
+}
+async function restartWholeLesson(opts={}){
+  if(R.paused||T.busy())return {ok:false,reason:'busy'}
+  if(S.sid)save({immediateServerSync:true})
+  const mode=opts.mode||(S.path==='C'?'simulation':'real')
+  const path=mode==='real'?(service?'B':'C'):'C'
+  const hero=opts.hero||S.hero||'chen'
+  const next=newState(path,hero,opts.seat||'',{
+    experimentId:opts.experimentId,
+    experimentName:opts.name||opts.experimentName||'',
+    spaceId:opts.spaceId,
+    root:opts.root,
+    envChosen:true
+  })
+  next.phase='cover'
+  next.step=1
+  next.seconds=0
+  next.timing=false
+  await start(next,true)
+  return {ok:true,experimentId:S.experimentId,mode:S.envMode}
+}
+function hydrateSnapshot(raw,experimentId,opts={}){
+  if(!raw||typeof raw!=='object')return null
+  const restored=raw.schema!=null?P.restore(raw):raw
+  if(!restored||typeof restored!=='object'||!restored.meta)return null
+  restored.sid=experimentId||restored.sid
+  restored.experimentId=restored.sid
+  if(opts.name||opts.experimentName)restored.experimentName=opts.name||opts.experimentName
+  if(restored.meta)restored.meta.experimentId=restored.experimentId
+  if(restored.meta?.context)restored.meta.context.round=restored.sid
+  return restored
+}
+async function loadExperiment(experimentId,opts={}){
+  if(!experimentId)return {ok:false,reason:'missing_experiment_id'}
+  if(R.paused||T.busy())return {ok:false,reason:'busy'}
+  if(S.sid===experimentId&&!opts.force){
+    if(opts.name||opts.experimentName){
+      S.experimentName=opts.name||opts.experimentName
+      if(S.meta)S.meta.experimentName=S.experimentName
+      save()
+    }
+    return {ok:true,experimentId,alreadyActive:true}
+  }
+  if(S.sid)save({immediateServerSync:true})
+  let next=null
+  let hydrated=false
+  if(opts.snapshot){
+    next=hydrateSnapshot(opts.snapshot,experimentId,opts)
+    hydrated=!!next
+  }
+  if(!next){
+    const local=read(':run:'+experimentId)
+    if(local&&local.meta){
+      next=hydrateSnapshot(local,experimentId,opts)
+      hydrated=!!next
+    }
+  }
+  let serverExp=null
+  if(!next&&service&&!g.__AG11_E24_SESSION__?.rehearsal){
+    const res=await P.envCenterApi.getExperiment(experimentId)
+    serverExp=res?.experiment||res||null
+    if(serverExp?.simSnapshot){
+      next=hydrateSnapshot(serverExp.simSnapshot,experimentId,{...opts,name:opts.name||serverExp.name})
+      hydrated=!!next
+    }
+  }
+  if(next&&opts.mode==='simulation'&&next.path!=='C')next=null
+  if(!next){
+    const mode=opts.mode||serverExp?.mode||'simulation'
+    const path=mode==='real'?(service?'B':'C'):'C'
+    next=newState(path,opts.hero||S.hero||'chen','',{
+      experimentId,
+      experimentName:opts.name||opts.experimentName||serverExp?.name||'',
+      spaceId:opts.spaceId||serverExp?.workspace?.spaceId,
+      root:validRootDb(opts.root)||validRootDb(serverExp?.workspace?.technicalDetails?.rootDb)||course.database,
+      envChosen:true
+    })
+  }
+  await start(next,!hydrated)
+  return {ok:true,experimentId:S.experimentId,mode:S.envMode,hydrated}
+}
+async function switchEnvMode(mode,opts={}){
+  const targetMode=mode==='real'?'real':'simulation'
+  if(R.paused||T.busy())return {ok:false,reason:'busy'}
+  if(S.sid)save({immediateServerSync:true})
+  if(opts.experimentId){
+    return loadExperiment(opts.experimentId,{...opts,mode:targetMode})
+  }
+  if(opts.createNew){
+    return restartExperiment({...opts,mode:targetMode,keepStep:opts.keepStep??true})
+  }
+  const lastId=read(':mode-last:'+targetMode)
+  if(lastId&&lastId!==S.sid){
+    const local=read(':run:'+lastId)
+    if(local&&((targetMode==='simulation'&&local.path==='C')||(targetMode==='real'&&local.path!=='C'))){
+      return loadExperiment(lastId,{mode:targetMode})
+    }
+  }
+  return restartExperiment({...opts,mode:targetMode,keepStep:opts.keepStep??true})
 }
 function interrupt(keepCamera=false){
   R.channel++;R.fsMenu=null;R.startMenu=false
@@ -465,7 +751,7 @@ function click(e){
   if(a==='menu'||a==='menu-close'){menuOpen();return}
   if(a==='toggle-auto-story'){S.autoStory=!S.autoStory;render();toast(S.autoStory?'已开启自动剧情响应（依据已验证操作触发）。':'已关闭自动剧情，可按 F9 或菜单手动推进。');return}
   if(a==='menu-next'){R.menu=null;advance(1);return}
-  if(a==='menu-retry'){R.menu=null;goStep(S.step,true);return}
+  if(a==='menu-retry'){R.menu=null;selectChapter(S.step);return}
   if(a==='fire-trigger'){
     R.menu=null;render()
     g.Events24?.firePendingTrigger?.(v,{state:S,runtime:R})
@@ -541,14 +827,14 @@ function click(e){
   }
   if(a==='recent'){const next=read(':run:'+$('#recent').value);if(next)start(next);return}
   if(a==='export'){A.exportText();return}
-  if(a==='step'){goStep(Number(v));return}
+  if(a==='step'){selectChapter(Number(v));return}
   if(a==='phase'){
     if(!R.menu&&v==='office'&&S.phase==='desk')movie.cross('office')
     else setPhase(v)
     return
   }
   if(R.menu||R.envChoice)return
-  if(a==='retry'){goStep(S.step,true);return}
+  if(a==='retry'){selectChapter(S.step);return}
   if(a==='next'||a==='prev'){advance(a==='next'?1:-1);return}
   if(W.action(a,v,el,e))return
   if(a==='open-script'){T.open(v);return}
@@ -558,6 +844,10 @@ function click(e){
   if(A.action(a,v,el))return
   H.action(a,v,el)
 }
+function selectChapter(step){
+  if(g.ClassSaves&&S.path==='C')g.ClassSaves.chapter(step).catch(e=>toast(e.message))
+  else goStep(step,true)
+}
 function keys(e){
   const k=e.key,typing=e.target.matches('input,textarea,select,[contenteditable=true]'),execute=k==='F5'||(k==='Enter'&&(e.ctrlKey||e.metaKey))
   if(k==='F8'){e.preventDefault();if(!e.repeat)pause();return}
@@ -565,7 +855,7 @@ function keys(e){
   if(k==='F7'){e.preventDefault();if(!e.repeat)quiet();return}
   if(R.transition){
     if(e.altKey&&k.toLowerCase()==='m'){e.preventDefault();menuOpen();return}
-    if(e.altKey&&/^[1-9]$/.test(k)){e.preventDefault();goStep(+k);return}
+    if(e.altKey&&/^[1-9]$/.test(k)){e.preventDefault();selectChapter(+k);return}
     if(['Escape',' ','Enter','F9'].includes(k)&&!e.repeat)movie.skip()
     e.preventDefault();return
   }
@@ -581,8 +871,8 @@ function keys(e){
   if(R.popup){if(k==='Enter'&&e.target.dataset.act==='submenu'){e.preventDefault();T.submenu(e.target)}return}
   if(e.altKey&&k.toLowerCase()==='m'){e.preventDefault();menuOpen();return}
   if(k==='F9'||e.altKey&&['ArrowRight','ArrowLeft'].includes(k)){e.preventDefault();if(!e.repeat)advance(k==='ArrowLeft'?-1:1);return}
-  if(e.altKey&&/^[1-9]$/.test(k)){e.preventDefault();goStep(+k);return}
-  if(e.altKey&&k.toLowerCase()==='r'){e.preventDefault();goStep(S.step,true);return}
+  if(e.altKey&&/^[1-9]$/.test(k)){e.preventDefault();selectChapter(+k);return}
+  if(e.altKey&&k.toLowerCase()==='r'){e.preventDefault();selectChapter(S.step);return}
   if(activeApp()?.keys?.(e))return
   if(k==='Enter'&&!e.shiftKey&&!e.ctrlKey&&e.target.matches('#chatInput,#officeInput')){
     e.preventDefault();A.send(e.target.id==='officeInput'?'office':'im');return
@@ -656,7 +946,11 @@ function move(e){
   else if(R.bar&&e.clientY>$('#controls').offsetHeight+10&&!R.barTimerActive){setBar(false)}
 }
 function init(){
-  Object.assign(U,{beforeWindow,silence:A.stopSound,save,defer,render,interrupt,setPhase,openApp,goStep,advance,quiet,newRun,zoom,startGroup:A.startGroup,afterLi:A.afterLi,setBar,openEnvPanel,switchEnvAction})
+  Object.assign(U,{
+    beforeWindow,silence:A.stopSound,save,defer,render,interrupt,setPhase,openApp,goStep,advance,quiet,
+    newRun,zoom,startGroup:A.startGroup,afterLi:A.afterLi,setBar,openEnvPanel,switchEnvAction,
+    restartStoryOnly,restartExperiment,restartWholeLesson,loadExperiment,switchEnvMode,exportSnapshot
+  })
   if(g.Events24){
     g.Events24.bind?.(S,R)
     g.StoryAG13?.install?.(g.Events24,{onRender:()=>{if(!R.paused&&!R.dialog&&!R.menu&&!R.envChoice)render()}})
@@ -685,14 +979,58 @@ function init(){
   })
   $('#controls').addEventListener('pointerleave',hideSoon)
   $('#controls').addEventListener('pointerenter',()=>clearTimeout(R.barTimer))
-  window.addEventListener('pagehide',()=>{save();interrupt()})
+  window.addEventListener('pagehide',()=>{save({immediateServerSync:true});interrupt()})
   window.addEventListener('resize',()=>{if(!R.paused)render()})
-  const existing=read(':run:'+read(':current'))
-  // 本机联机排练入口保留在线角色，直接进入 C，不自动连接实库或续入实连轮次。
-  if(service&&new URLSearchParams(location.search).get('practice')==='simulation'&&existing?.path!=='C')
-    start(newState('C'),true)
-  else if(existing&&(service||existing.path==='C'))start(existing)
-  else start(newState(service?'B':'C'),true)
+  ;(async()=>{
+    if(g.__AG11_E24_SESSION__){
+      const {createSaves}=await import('./class-saves.js')
+      g.ClassSaves=createSaves({newState,replace:replaceLesson})
+    }
+    const params=new URLSearchParams(location.search)
+    const expParam=params.get('exp')||params.get('resume')||''
+    const expNameParam=params.get('expName')||''
+    const practiceParam=params.get('practice')||''
+    const spaceParam=params.get('spaceId')||''
+    if(expParam){
+      const localExp=read(':run:'+expParam)
+      if(localExp&&(service||localExp.path==='C')&&(practiceParam!=='simulation'||localExp.path==='C')){
+        await start(hydrateSnapshot(localExp,expParam,{name:expNameParam}))
+      }else{
+        await loadExperiment(expParam,{
+          mode:practiceParam==='real'?'real':'simulation',
+          name:expNameParam,
+          spaceId:spaceParam||undefined
+        })
+      }
+      return
+    }
+    const existing=read(':run:'+read(':current'))
+    // 本机联机排练入口保留在线角色，直接进入 C，不自动连接实库或续入实连轮次。
+    if(g.__AG11_E24_SESSION__?.rehearsal){
+      await start(newState('C'),true)
+      return
+    }
+    if(service&&practiceParam==='simulation'&&existing?.path!=='C'){
+      const lastSimId=read(':mode-last:simulation')
+      const lastSim=lastSimId?read(':run:'+lastSimId):null
+      if(lastSim&&lastSim.path==='C')await start(lastSim)
+      else await start(newState('C'),true)
+      return
+    }
+    if(existing&&(service||existing.path==='C')){
+      await start(existing)
+      return
+    }
+    if(service){
+      const list=await P.envCenterApi.listExperiments({courseId:course.id,episodeId:course.episode})
+      const activeExp=list?.activeExperiment
+      if(activeExp?.id){
+        await loadExperiment(activeExp.id,{mode:activeExp.mode,name:activeExp.name,snapshot:activeExp.simSnapshot,spaceId:activeExp.workspace?.spaceId})
+        return
+      }
+    }
+    await start(newState(service&&practiceParam!=='simulation'?'B':'C'),true)
+  })()
   setInterval(()=>{
     if(!R.paused&&S.timing){S.seconds++;if($('#timer'))$('#timer').textContent=timing();if(S.seconds%15===0)save()}
   },1000)

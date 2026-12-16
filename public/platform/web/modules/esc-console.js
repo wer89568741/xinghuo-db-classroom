@@ -2,20 +2,24 @@
  * AG11 游戏式 Esc 教师控制台（web/modules/esc-console.js）
  *
  * 全平台公共模块：严禁硬编码任何具体学科、实验软件或课次内容。
- * 实验环境面板完全由当前课程的环境适配器驱动。
+ * 实验环境面板与重新开始选项统一接入实验环境管理中心（env-center / env-center-ui）。
  *
  * 导出接口：
  *   export function mountEscConsole(container, ctx)
  *   返回：{ open, close, toggle, isOpen, setSection, update, destroy }
  */
 
+import { saveMenu, createSaveConsole } from './save-console.js';
+import { envCenter } from '/core/env-center.js';
+import { mountEnvCenterUI } from './env-center-ui.js';
+
 const MENU_ITEMS = [
   { id: 'resume', num: '01', label: '继续授课', hint: 'Esc', primary: true },
   { id: 'progress', num: '02', label: '教学进度', hint: '章节跳转' },
   { id: 'interaction', num: '03', label: '角色与互动', hint: 'F7 联动' },
-  { id: 'environment', num: '04', label: '实验环境', hint: '适配器' },
+  { id: 'environment', num: '04', label: '实验环境', hint: '管理实验' },
   { id: 'av', num: '05', label: '声音与画面', hint: '投影/全屏' },
-  { id: 'restart', num: '06', label: '重新开始', hint: '安全确认' },
+  { id: 'restart', num: '06', label: '重新开始', hint: '4 项可选' },
   { id: 'exit', num: '07', label: '返回课程大厅', hint: '保存退出' },
 ];
 
@@ -90,11 +94,12 @@ export function mountEscConsole(container, initialCtx = {}) {
   let isOpenState = Boolean(ctx.initialOpen);
   let activeSection = 'overview'; // overview | progress | interaction | environment | av | restart | exit
   let pendingJumpIndex = null;
-  let pendingRestartType = null;  // 'story' | 'sim-env' | null
+  let pendingRestartType = null;  // 'story' | 'experiment' | 'whole-lesson' | null
   let pendingEnvActionId = null;
   let fullscreenNotice = '';
   let toastTimer = null;
   let tickTimer = null;
+  let envCenterUiInstance = null;
   let customAdapterCleanup = null;
 
   const rootEl = document.createElement('div');
@@ -141,6 +146,8 @@ export function mountEscConsole(container, initialCtx = {}) {
     const course = typeof ctx.getCourseInfo === 'function' ? ctx.getCourseInfo() : (ctx.course || {});
     const episode = typeof ctx.getEpisodeInfo === 'function' ? ctx.getEpisodeInfo() : (ctx.episode || {});
     return {
+      courseId: course.id || ctx.courseId || 'default',
+      episodeId: episode.id || episode.code || ctx.episodeCode || 'E01',
       courseTitle: course.title || ctx.courseTitle || '当前授课课程',
       episodeCode: episode.code || episode.id || ctx.episodeCode || '',
       episodeTitle: episode.title || ctx.episodeTitle || '进行中的教学课时',
@@ -264,29 +271,41 @@ export function mountEscConsole(container, initialCtx = {}) {
     }));
 
     const activeModeObj = modes.find((m) => m.active) || modes[0] || null;
+    const isReal = Boolean(descriptor.isReal || activeModeId === 'real');
     const modeLabel =
       descriptor.modeLabel ||
       descriptor.currentModeLabel ||
       activeModeObj?.label ||
-      '模拟实验环境';
+      (isReal ? '真实数据库' : '教学模拟');
 
     return {
-      adapter, canManage:descriptor.canManage,
-      adapterName: descriptor.adapterName || descriptor.title || adapter?.displayName || '当前课程实验环境适配器',
+      adapter,
+      canManage: descriptor.canManage !== false,
+      currentModeId: isReal ? 'real' : 'simulation',
+      isReal,
+      connected: Boolean(descriptor.connected),
+      busy: Boolean(descriptor.busy),
+      paused: Boolean(descriptor.paused),
+      experimentId: descriptor.experimentId || '',
+      experimentName: descriptor.experimentName || '',
+      spaceId: descriptor.spaceId || '',
+      realResetHint:
+        descriptor.realResetHint ||
+        '当前正在使用真实数据库。如需重新实验，可以创建新的独立实验，原有数据库和备份文件将继续保留。',
+      adapterName: descriptor.adapterName || descriptor.title || '实验环境管理中心',
       modeLabel,
       status: descriptor.status || (activeModeObj && !activeModeObj.disabled ? 'simulated-ready' : 'offline'),
-      statusLabel: descriptor.statusLabel || activeModeObj?.statusText || '模拟环境已就绪',
+      statusLabel: descriptor.statusLabel || activeModeObj?.statusText || '教学模拟已就绪',
       description:
         descriptor.description ||
         descriptor.honestNotice ||
-        '由当前课程的环境适配器提供运行方式与只读状态检测，公共控制台不硬编码具体专业软件。',
+        '可在教学模拟与真实环境之间安全切换，新建或切换实验前会自动保存当前进度。',
       modes,
       actions: Array.isArray(descriptor.actions) ? descriptor.actions : [],
       supportsSimReset:
         descriptor.supportsSimReset !== undefined
           ? Boolean(descriptor.supportsSimReset)
-          : typeof ctx.resetSimulatedEnv === 'function' ||
-            typeof adapter?.resetSimulation === 'function',
+          : !isReal,
     };
   };
 
@@ -328,6 +347,14 @@ export function mountEscConsole(container, initialCtx = {}) {
   };
 
   const cleanupAdapterPanel = () => {
+    if (envCenterUiInstance) {
+      try {
+        envCenterUiInstance.destroy?.();
+      } catch {
+        // ignore
+      }
+      envCenterUiInstance = null;
+    }
     if (typeof customAdapterCleanup === 'function') {
       try {
         customAdapterCleanup();
@@ -583,7 +610,7 @@ export function mountEscConsole(container, initialCtx = {}) {
     `;
   };
 
-  const renderEnvironmentPanel = (envInfo) => {
+  const renderEnvironmentPanel = (envInfo, course, flags) => {
     const statusPillClass =
       envInfo.status === 'ready' || envInfo.status === 'simulated-ready'
         ? 'ag-esc-pill--ok'
@@ -591,98 +618,41 @@ export function mountEscConsole(container, initialCtx = {}) {
           ? 'ag-esc-pill--warn'
           : 'ag-esc-pill--offline';
 
-    const modesHtml = envInfo.modes.length
+    const pauseNotice = flags.paused
       ? `
-        <div class="ag-esc-section-card">
-          <h3 class="ag-esc-section-title"><span>运行方式</span></h3>
-          ${envInfo.canManage?'<button type="button" class="ag-esc-btn" data-action="select-env-mode" data-mode-id="real">管理实验空间</button>':''}
-          ${envInfo.modes
-            .map(
-              (m) => `
-                <div class="ag-esc-row">
-                  <div class="ag-esc-row-info">
-                    <div class="ag-esc-row-label">
-                      ${escHtml(m.label)}
-                      ${m.active ? '<span class="ag-esc-pill ag-esc-pill--ok" style="margin-left:8px;">当前使用</span>' : ''}
-                    </div>
-                    <div class="ag-esc-row-desc">${escHtml(m.description || m.reason || '')}</div>
-                  </div>
-                  ${
-                    m.selectable && !m.active && !m.disabled
-                      ? `<button type="button" class="ag-esc-btn" data-action="select-env-mode" data-mode-id="${escHtml(m.id)}">切换</button>`
-                      : `<span class="ag-esc-pill ag-esc-pill--offline">${escHtml(m.statusText || (m.active ? '已启用' : '待接入'))}</span>`
-                  }
-                </div>
-              `
-            )
-            .join('')}
+        <div class="ag-esc-notice">
+          <span class="ag-esc-notice-icon">⏸</span>
+          <span>当前课堂处于 <strong>F8 完全暂停</strong> 状态，已冻结画面与新操作。请先按 F8 解除暂停后再切换或新建实验。</span>
         </div>
       `
-      : '';
-
-    const actionsHtml = envInfo.actions.length
-      ? `
-        <div class="ag-esc-section-card">
-          <h3 class="ag-esc-section-title"><span>适配器允许的环境操作</span></h3>
-          ${envInfo.actions
-            .map((act) => {
-              const needsConfirm = pendingEnvActionId === act.id;
-              return `
-                <div class="ag-esc-row">
-                  <div class="ag-esc-row-info">
-                    <div class="ag-esc-row-label">${escHtml(act.label)}</div>
-                    <div class="ag-esc-row-desc">${escHtml(act.description || act.reason || '')}</div>
-                  </div>
-                  ${
-                    needsConfirm
-                      ? `
-                        <div class="ag-esc-confirm-actions">
-                          <button type="button" class="ag-esc-btn ag-esc-btn--primary" data-action="confirm-env-action" data-env-action-id="${escHtml(act.id)}">确认执行</button>
-                          <button type="button" class="ag-esc-btn ag-esc-btn--ghost" data-action="cancel-env-action">取消</button>
-                        </div>
-                      `
-                      : `
-                        <button
-                          type="button"
-                          class="ag-esc-btn ${act.kind === 'danger' ? 'ag-esc-btn--danger' : ''}"
-                          data-action="trigger-env-action"
-                          data-env-action-id="${escHtml(act.id)}"
-                          ${act.disabled ? 'disabled' : ''}
-                        >
-                          ${escHtml(act.buttonText || act.label)}
-                        </button>
-                      `
-                  }
-                </div>
-              `;
-            })
-            .join('')}
-        </div>
-      `
-      : '';
+      : envInfo.busy
+        ? `
+          <div class="ag-esc-notice">
+            <span class="ag-esc-notice-icon">⏳</span>
+            <span>当前有实验操作正在执行，请等待本次操作完成后再切换或新建实验。</span>
+          </div>
+        `
+        : '';
 
     return `
       <div class="ag-esc-panel" data-panel="environment">
         <div class="ag-esc-panel-header">
           <div class="ag-esc-panel-title-wrap">
-            <h2 class="ag-esc-panel-title">实验环境状态</h2>
-            <p class="ag-esc-panel-subtitle">${escHtml(envInfo.adapterName)}</p>
+            <h2 class="ag-esc-panel-title">实验环境与实验管理</h2>
+            <p class="ag-esc-panel-subtitle">统一管理教学模拟与真实环境，自动保存并保留所有历史实验</p>
           </div>
-          <span class="ag-esc-pill ${statusPillClass}">${escHtml(envInfo.statusLabel)}</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            ${
+              ctx.openLessonTools
+                ? '<button type="button" class="ag-esc-btn" data-action="lesson-tools">本课工具</button>'
+                : ''
+            }
+            <span class="ag-esc-pill ${statusPillClass}">${escHtml(envInfo.statusLabel)}</span>
+          </div>
         </div>
         <div class="ag-esc-panel-body">
-          <div class="ag-esc-section-card">
-            <div class="ag-esc-row">
-              <div class="ag-esc-row-info">
-                <div class="ag-esc-row-label">当前运行方式：${escHtml(envInfo.modeLabel)}</div>
-                <div class="ag-esc-row-desc">${escHtml(envInfo.description)}</div>
-              </div>
-              <span class="ag-esc-pill ${statusPillClass}">${escHtml(envInfo.statusLabel)}</span>
-            </div>
-          </div>
-          ${ctx.openLessonTools ? '<div class="ag-esc-section-card"><button type="button" class="ag-esc-btn" data-action="lesson-tools">本课工具 · 剧情、实验进度与交接</button></div>' : ''}
-          ${modesHtml}
-          ${actionsHtml}
+          ${pauseNotice}
+          <div class="ag-esc-env-center-slot" data-slot="esc-env-center" data-testid="esc-env-center"></div>
           <div class="ag-esc-adapter-slot" data-slot="env-adapter"></div>
         </div>
       </div>
@@ -810,7 +780,11 @@ export function mountEscConsole(container, initialCtx = {}) {
     `;
   };
 
-  const renderRestartPanel = (course, envInfo) => {
+  const renderRestartPanel = (course, envInfo, flags) => {
+    const isBlockedByPause = Boolean(flags.paused);
+    const isBlockedByBusy = Boolean(envInfo.busy);
+    const labRestartLocked = isBlockedByPause || isBlockedByBusy;
+
     const storyConfirm =
       pendingRestartType === 'story'
         ? `
@@ -819,13 +793,13 @@ export function mountEscConsole(container, initialCtx = {}) {
             <div class="ag-esc-confirm-desc">
               ${
                 course.isRehearsal
-                  ? '当前处于「课堂预演」模式，仅重置预演进度，不会影响正式课堂存档，也不会触碰任何真实数据或备份文件。'
-                  : '将把本课剧情进度重置回开场阶段，并更新本课正式存档；实验数据与外部备份文件均会被安全保留。'
+                  ? '当前处于「课堂预演」模式，仅从开场重新播放预演剧情，不影响正式课堂存档，当前实验数据与备份成果也会继续保留。'
+                  : '将从本课开场重新播放剧情，当前实验数据、数据库状态与备份成果都会被安全保留。'
               }
             </div>
             <div class="ag-esc-confirm-actions">
               <button type="button" class="ag-esc-btn ag-esc-btn--primary" data-action="confirm-restart-story">
-                确认重开本课剧情
+                确认重新开始剧情
               </button>
               <button type="button" class="ag-esc-btn ag-esc-btn--ghost" data-action="cancel-restart">
                 取消
@@ -835,17 +809,21 @@ export function mountEscConsole(container, initialCtx = {}) {
         `
         : '';
 
-    const simConfirm =
-      pendingRestartType === 'sim-env'
+    const experimentConfirm =
+      pendingRestartType === 'experiment'
         ? `
-          <div class="ag-esc-confirm-box" data-testid="esc-restart-sim-confirm">
-            <div class="ag-esc-confirm-title">确认重置模拟实验环境？</div>
+          <div class="ag-esc-confirm-box" data-testid="esc-restart-experiment-confirm">
+            <div class="ag-esc-confirm-title">确认创建干净的新实验环境？</div>
             <div class="ag-esc-confirm-desc">
-              仅清空当前<strong>模拟</strong>实验环境中的临时演示状态，绝不会清空真实实验环境、删除备份文件或覆盖正式剧情存档。
+              ${
+                envInfo.isReal
+                  ? escHtml(envInfo.realResetHint)
+                  : '系统将先自动保存当前实验进度与成果，再为您创建一个全新的干净实验环境，不会删除任何历史实验记录。'
+              }
             </div>
             <div class="ag-esc-confirm-actions">
-              <button type="button" class="ag-esc-btn ag-esc-btn--danger" data-action="confirm-restart-sim">
-                确认重置模拟环境
+              <button type="button" class="ag-esc-btn ag-esc-btn--primary" data-action="confirm-restart-experiment">
+                确认创建新实验
               </button>
               <button type="button" class="ag-esc-btn ag-esc-btn--ghost" data-action="cancel-restart">
                 取消
@@ -853,27 +831,59 @@ export function mountEscConsole(container, initialCtx = {}) {
             </div>
           </div>
         `
+        : '';
+
+    const wholeLessonConfirm =
+      pendingRestartType === 'whole-lesson'
+        ? `
+          <div class="ag-esc-confirm-box" data-testid="esc-restart-lesson-confirm">
+            <div class="ag-esc-confirm-title">确认重新开始整节课？</div>
+            <div class="ag-esc-confirm-desc">
+              系统会先安全保存当前课堂记录与已有实验，随后重新开始本课剧情、创建干净的新实验环境并重置课堂计时。原有数据库和备份文件将继续保留。
+            </div>
+            <div class="ag-esc-confirm-actions">
+              <button type="button" class="ag-esc-btn ag-esc-btn--danger" data-action="confirm-restart-whole-lesson">
+                确认重新开始整节课
+              </button>
+              <button type="button" class="ag-esc-btn ag-esc-btn--ghost" data-action="cancel-restart">
+                取消
+              </button>
+            </div>
+          </div>
+        `
+        : '';
+
+    const blockedReasonText = isBlockedByPause
+      ? '当前课堂已按 F8 完全暂停，请先解除暂停后再执行此操作。'
+      : isBlockedByBusy
+        ? '当前有实验操作正在执行，请等待本次操作完成后再试。'
         : '';
 
     return `
       <div class="ag-esc-panel" data-panel="restart">
         <div class="ag-esc-panel-header">
           <div class="ag-esc-panel-title-wrap">
-            <h2 class="ag-esc-panel-title">重新开始与安全重置</h2>
-            <p class="ag-esc-panel-subtitle">严格分离“剧情重开”与“模拟环境重置”，绝不自动清空真实数据或无确认覆盖正式存档</p>
+            <h2 class="ag-esc-panel-title">重新开始</h2>
+            <p class="ag-esc-panel-subtitle">所有重开操作都会自动保护历史实验与已有备份，请按课堂需要选择</p>
           </div>
         </div>
         <div class="ag-esc-panel-body">
-          <div class="ag-esc-section-card">
+          ${
+            blockedReasonText
+              ? `<div class="ag-esc-notice"><span class="ag-esc-notice-icon">ℹ</span><span>${escHtml(blockedReasonText)}</span></div>`
+              : ''
+          }
+
+          <div class="ag-esc-section-card" data-testid="esc-restart-option-story">
             <h3 class="ag-esc-section-title">
-              <span>1. 重新开始本课剧情</span>
+              <span>① 重新开始剧情</span>
               <span class="ag-esc-pill ag-esc-pill--ok">保留实验数据</span>
             </h3>
             <div class="ag-esc-row">
               <div class="ag-esc-row-info">
-                <div class="ag-esc-row-label">从本课开场重新讲授</div>
+                <div class="ag-esc-row-label">从本课开场重新播放</div>
                 <div class="ag-esc-row-desc">
-                  仅将本课剧情节点回到开场，保留外部实验数据与备份文件；正式课堂需二次确认后才会重置本课剧情存档。
+                  从本课开场重新播放，保留当前实验数据和备份成果。
                 </div>
               </div>
               <button type="button" class="ag-esc-btn" data-action="ask-restart-story">
@@ -883,30 +893,76 @@ export function mountEscConsole(container, initialCtx = {}) {
             ${storyConfirm}
           </div>
 
-          <div class="ag-esc-section-card">
+          <div class="ag-esc-section-card" data-testid="esc-restart-option-experiment">
             <h3 class="ag-esc-section-title">
-              <span>2. 重置模拟实验环境</span>
-              <span class="ag-esc-pill ${envInfo.supportsSimReset ? 'ag-esc-pill--warn' : 'ag-esc-pill--offline'}">
-                ${envInfo.supportsSimReset ? '仅作用于模拟环境' : '当前适配器未提供'}
+              <span>② 重新开始实验</span>
+              <span class="ag-esc-pill ${envInfo.isReal ? 'ag-esc-pill--warn' : 'ag-esc-pill--ok'}">
+                ${envInfo.isReal ? '新建独立实验' : '保留历史实验'}
               </span>
             </h3>
             <div class="ag-esc-row">
               <div class="ag-esc-row-info">
-                <div class="ag-esc-row-label">恢复模拟实验初始演示状态</div>
+                <div class="ag-esc-row-label">创建干净的新实验环境</div>
                 <div class="ag-esc-row-desc">
-                  仅重置本机浏览器内的模拟演示数据，绝不连接或修改真实环境，也绝不删除任何备份文件。
+                  ${
+                    envInfo.isReal
+                      ? escHtml(envInfo.realResetHint)
+                      : '保留历史实验，创建干净的新实验环境。'
+                  }
+                </div>
+              </div>
+              <button
+                type="button"
+                class="ag-esc-btn"
+                data-action="ask-restart-experiment"
+                ${labRestartLocked ? 'disabled' : ''}
+              >
+                重新开始实验
+              </button>
+            </div>
+            ${experimentConfirm}
+          </div>
+
+          <div class="ag-esc-section-card" data-testid="esc-restart-option-lesson">
+            <h3 class="ag-esc-section-title">
+              <span>③ 重新开始整节课</span>
+              <span class="ag-esc-pill ag-esc-pill--warn">自动保存原课堂</span>
+            </h3>
+            <div class="ag-esc-row">
+              <div class="ag-esc-row-info">
+                <div class="ag-esc-row-label">保存当前课堂并全新开始</div>
+                <div class="ag-esc-row-desc">
+                  保存当前课堂，重新开始剧情、实验和课堂计时。
                 </div>
               </div>
               <button
                 type="button"
                 class="ag-esc-btn ag-esc-btn--danger"
-                data-action="ask-restart-sim"
-                ${envInfo.supportsSimReset ? '' : 'disabled'}
+                data-action="ask-restart-whole-lesson"
+                ${labRestartLocked ? 'disabled' : ''}
               >
-                重置模拟环境
+                重新开始整节课
               </button>
             </div>
-            ${simConfirm}
+            ${wholeLessonConfirm}
+          </div>
+
+          <div class="ag-esc-section-card" data-testid="esc-restart-option-history">
+            <h3 class="ag-esc-section-title">
+              <span>④ 管理历史实验</span>
+              <span class="ag-esc-pill ag-esc-pill--ok">实验环境管理中心</span>
+            </h3>
+            <div class="ag-esc-row">
+              <div class="ag-esc-row-info">
+                <div class="ag-esc-row-label">打开历史实验列表与环境管理</div>
+                <div class="ag-esc-row-desc">
+                  查看、继续、重命名、归档或管理已有实验。
+                </div>
+              </div>
+              <button type="button" class="ag-esc-btn ag-esc-btn--primary" data-action="open-history-manager">
+                管理历史实验
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -957,6 +1013,10 @@ export function mountEscConsole(container, initialCtx = {}) {
     </div>
   `;
 
+  const getSaves = () => ctx.getSaves?.();
+  const saves = createSaveConsole(rootEl, escHtml, getSaves, () => close(), id => setSection(id),
+    showToast, () => getRuntimeFlags().paused);
+
   const render = () => {
     cleanupAdapterPanel();
     syncLowPerfClass();
@@ -972,17 +1032,22 @@ export function mountEscConsole(container, initialCtx = {}) {
     const currentChapter =
       chapters.find((c) => c.status === 'current') || chapters[0] || null;
 
+    const api = getSaves();
+    const savePanel = saves.view(activeSection,api,course);
+    rootEl.classList.toggle('has-saves', Boolean(api));
     let rightHtml = '';
-    if (activeSection === 'progress') {
+    if (savePanel) {
+      rightHtml = savePanel;
+    } else if (activeSection === 'progress') {
       rightHtml = renderProgressPanel(chapters);
     } else if (activeSection === 'interaction') {
       rightHtml = renderInteractionPanel(heroInfo, flags, aiStatus, prefs);
     } else if (activeSection === 'environment') {
-      rightHtml = renderEnvironmentPanel(envInfo);
+      rightHtml = renderEnvironmentPanel(envInfo, course, flags);
     } else if (activeSection === 'av') {
       rightHtml = renderAvPanel(prefs);
     } else if (activeSection === 'restart') {
-      rightHtml = renderRestartPanel(course, envInfo);
+      rightHtml = renderRestartPanel(course, envInfo, flags);
     } else if (activeSection === 'exit') {
       rightHtml = renderExitPanel(course);
     } else {
@@ -1010,7 +1075,7 @@ export function mountEscConsole(container, initialCtx = {}) {
             </div>
 
             <nav class="ag-esc-nav">
-              ${MENU_ITEMS.map((item) => {
+              ${saveMenu(MENU_ITEMS, api).map((item) => {
                 const isActive =
                   (item.id === 'resume' && activeSection === 'overview') ||
                   activeSection === item.id;
@@ -1025,7 +1090,7 @@ export function mountEscConsole(container, initialCtx = {}) {
                       <span class="ag-esc-nav-num">${item.num}</span>
                       <span class="ag-esc-nav-label">${item.label}</span>
                     </span>
-                    <span class="ag-esc-nav-hint">${item.hint}</span>
+                    ${item.hint ? '<span class="ag-esc-nav-hint">' + escHtml(item.hint) + '</span>' : ''}
                   </button>
                 `;
               }).join('')}
@@ -1066,8 +1131,43 @@ export function mountEscConsole(container, initialCtx = {}) {
       </footer>
     `;
 
-    // 若处于实验环境面板且适配器提供自定义面板渲染器，则挂载
+    if (savePanel && isOpenState) saves.afterRender(activeSection);
+
+    // 若处于实验环境面板，统一挂载公共实验环境管理中心（env-center-ui）
     if (activeSection === 'environment') {
+      const centerSlot = rootEl.querySelector('[data-slot="esc-env-center"]');
+      if (centerSlot) {
+        envCenterUiInstance = mountEnvCenterUI(centerSlot, {
+          envCenter,
+          courseId: course.courseId,
+          episodeId: course.episodeId,
+          courseTitle: course.courseTitle,
+          episodeTitle: course.episodeTitle,
+          entry: 'esc-console',
+          mode: 'full',
+          isRehearsal: course.isRehearsal,
+          activeRunMode: envInfo.currentModeId,
+          realConnected: envInfo.connected,
+          shortcutManager: ctx.shortcutManager,
+          onExperimentActivated(exp, action) {
+            ctx.saveBeforeExit?.();
+            const label = exp?.name || '已选实验';
+            showToast(
+              action === 'create'
+                ? `已创建新实验「${label}」，正在进入干净实验环境`
+                : `已切换至历史实验「${label}」`
+            );
+            close();
+          },
+          onModeSwitched(mode) {
+            if (typeof ctx.setEnvMode === 'function') {
+              ctx.setEnvMode(mode);
+            }
+          },
+          onToast: showToast,
+          playSfx,
+        });
+      }
       const slot = rootEl.querySelector('[data-slot="env-adapter"]');
       if (slot && typeof envInfo.adapter?.renderConsolePanel === 'function') {
         const res = envInfo.adapter.renderConsolePanel(slot, {
@@ -1086,6 +1186,13 @@ export function mountEscConsole(container, initialCtx = {}) {
 
   // 事件委托
   const handleClick = (e) => {
+    if (saves.busy) return;
+    const command = e.target.closest('[data-sv]');
+    if (command) {
+      playSfx('click');
+      saves.run(command.dataset.sv, command.dataset.key);
+      return;
+    }
     const menuBtn = e.target.closest('[data-menu-id]');
     if (menuBtn) {
       const id = menuBtn.dataset.menuId;
@@ -1095,6 +1202,10 @@ export function mountEscConsole(container, initialCtx = {}) {
       pendingEnvActionId = null;
       if (id === 'resume') {
         close();
+        return;
+      }
+      if (id === 'previous' || id === 'replay') {
+        saves.run(id);
         return;
       }
       activeSection = id;
@@ -1248,8 +1359,21 @@ export function mountEscConsole(container, initialCtx = {}) {
       return;
     }
 
-    if (action === 'ask-restart-sim') {
-      pendingRestartType = 'sim-env';
+    if (action === 'ask-restart-experiment') {
+      pendingRestartType = 'experiment';
+      render();
+      return;
+    }
+
+    if (action === 'ask-restart-whole-lesson') {
+      pendingRestartType = 'whole-lesson';
+      render();
+      return;
+    }
+
+    if (action === 'open-history-manager') {
+      pendingRestartType = null;
+      activeSection = 'environment';
       render();
       return;
     }
@@ -1262,22 +1386,61 @@ export function mountEscConsole(container, initialCtx = {}) {
 
     if (action === 'confirm-restart-story') {
       pendingRestartType = null;
-      ctx.restartStory?.();
-      showToast('已重新开始本课剧情');
+      const course = getCourseInfo();
+      Promise.resolve(
+        envCenter.restartStoryOnly({
+          courseId: course.courseId,
+          episodeId: course.episodeId,
+        })
+      ).catch(() => {
+        if (typeof ctx.restartStoryOnly === 'function') {
+          ctx.restartStoryOnly();
+        } else {
+          ctx.restartStory?.();
+        }
+      });
+      showToast('已重新开始本课剧情（当前实验数据与备份成果已保留）');
       close();
       return;
     }
 
-    if (action === 'confirm-restart-sim') {
+    if (action === 'confirm-restart-experiment') {
       pendingRestartType = null;
+      const course = getCourseInfo();
       const envInfo = getEnvDescriptor();
-      if (typeof ctx.resetSimulatedEnv === 'function') {
-        ctx.resetSimulatedEnv();
-      } else if (typeof envInfo.adapter?.resetSimulation === 'function') {
-        envInfo.adapter.resetSimulation();
-      }
-      showToast('已重置模拟实验环境（真实数据与正式存档未受影响）');
-      render();
+      ctx.saveBeforeExit?.();
+      Promise.resolve(
+        envCenter.restartExperiment({
+          courseId: course.courseId,
+          episodeId: course.episodeId,
+          mode: course.isRehearsal ? 'simulation' : envInfo.currentModeId,
+        })
+      ).catch(() => {
+        if (!envInfo.isReal && typeof ctx.resetSimulatedEnv === 'function') {
+          ctx.resetSimulatedEnv();
+        }
+      });
+      showToast('已保存当前实验，正在创建干净的新实验环境');
+      close();
+      return;
+    }
+
+    if (action === 'confirm-restart-whole-lesson') {
+      pendingRestartType = null;
+      const course = getCourseInfo();
+      const envInfo = getEnvDescriptor();
+      ctx.saveBeforeExit?.();
+      Promise.resolve(
+        envCenter.restartWholeLesson({
+          courseId: course.courseId,
+          episodeId: course.episodeId,
+          mode: course.isRehearsal ? 'simulation' : envInfo.currentModeId,
+        })
+      ).catch(() => {
+        ctx.restartStory?.();
+      });
+      showToast('已保存当前课堂，正在重新开始整节课');
+      close();
       return;
     }
 
@@ -1323,6 +1486,11 @@ export function mountEscConsole(container, initialCtx = {}) {
 
   const handleKeyDown = (e) => {
     if (!isOpenState) return;
+    if (e.key === 'Enter' && !e.isComposing && e.target.matches('[name="save-name"]')) {
+      e.preventDefault();
+      e.target.nextElementSibling.click();
+      return;
+    }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       const items = Array.from(rootEl.querySelectorAll('.ag-esc-nav-item'));
       const currentIdx = items.indexOf(document.activeElement);
@@ -1386,6 +1554,7 @@ export function mountEscConsole(container, initialCtx = {}) {
 
   const close = () => {
     if (!isOpenState) return;
+    saves.reset();
     isOpenState = false;
     pendingJumpIndex = null;
     pendingRestartType = null;
@@ -1408,6 +1577,16 @@ export function mountEscConsole(container, initialCtx = {}) {
 
   const update = (partialCtx = {}) => {
     ctx = { ...ctx, ...partialCtx };
+    // Keep a focused input, open file picker, or scroll position during classroom ticks.
+    if (isOpenState && rootEl.querySelector('.sv-panel') && getSaves() && !Object.keys(partialCtx).length) {
+      const flags = getRuntimeFlags();
+      const status = rootEl.querySelectorAll('.ag-esc-status-group:last-child .ag-esc-status-item');
+      for (const [idx,label,on,cls] of [[1,'F7 安静',flags.quiet,'is-on'],[2,'F8 定格',flags.paused,'is-warn']]) {
+        status[idx].querySelector('.ag-esc-status-dot').classList.toggle(cls,on);
+        status[idx].lastChild.textContent = ' ' + label + '：' + (idx===1 ? (on?'开启':'关闭') : (on?'已定格':'运行'));
+      }
+      return;
+    }
     if (isOpenState) {
       render();
     }

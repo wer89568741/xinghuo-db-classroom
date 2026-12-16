@@ -1,10 +1,26 @@
-// 四表操作手册本机 SQL Server 引擎（AG12 多级只读识别、6 态备份历史、恢复链核验、独立实验空间与离线注入）。
+// 四表操作手册本机 SQL Server 引擎（AG12 多级只读识别、6 态备份历史、恢复链核验、AG14-B 可读实验空间、本轮文件过滤与归属保护）。
 import {createHash} from 'node:crypto'
 import {readdirSync,readFileSync} from 'node:fs'
 import {win32 as winPath} from 'node:path'
 import './course.js'
-import {localFiles,classroomMessage} from './file-service.mjs'
+import {localFiles,classroomMessage,filterFilesByScope,buildFileDiagnostics} from './file-service.mjs'
 import {bridge,instance as defaultInstance} from './bridge.mjs'
+import {
+  REAL_DELETE_ENABLED,
+  REAL_DELETE_LOCKED_CODE,
+  REAL_DELETE_LOCKED_REASON,
+  READABLE_SPACE_RE,
+  LEGACY_SPACE_RE,
+  SPACE_PREFIX_RE,
+  canonicalizeSpaceId,
+  extractSpaceRootFromDbName,
+  allocateNextSpaceId,
+  createOwnershipRegistry,
+  buildCleanupPlan,
+  executeCleanupAction
+} from './env-ownership.mjs'
+
+export {REAL_DELETE_ENABLED,REAL_DELETE_LOCKED_CODE,REAL_DELETE_LOCKED_REASON,READABLE_SPACE_RE,LEGACY_SPACE_RE,SPACE_PREFIX_RE}
 
 const C=globalThis.X24
 const {assert,objects,dbAt,backupAt}=C
@@ -19,7 +35,6 @@ export const PROTECTED_LEGACY_DBS=Object.freeze([
 ])
 const PROTECTED_SET=new Set(PROTECTED_LEGACY_DBS.map(s=>s.toLowerCase()))
 export const isProtectedLegacyDbName=name=>typeof name==='string'&&PROTECTED_SET.has(name.toLowerCase())
-export const SPACE_PREFIX_RE=/^XN24_S[1-9]\d{0,3}$/
 
 export const DISABLED_REASONS=Object.freeze({
   protectedReadOnly:'当前是已有实验数据库，已进入只读保护。',
@@ -138,8 +153,9 @@ export function identity(sid,qa=false,spaceId=''){
   assert(typeof sid==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(sid),'课堂实验编号无效。')
   if(qa)return 'XH24_T'+sid.replaceAll('-','').slice(0,12).toUpperCase()
   if(spaceId&&spaceId!=='default'){
-    assert(SPACE_PREFIX_RE.test(spaceId),'独立实验空间编号无效：'+spaceId)
-    return spaceId
+    const canonical=canonicalizeSpaceId(spaceId)
+    assert(canonical&&SPACE_PREFIX_RE.test(canonical),'独立实验空间编号无效：'+spaceId)
+    return canonical
   }
   return globalThis.Course24?.database||'XiangNong_Lab'
 }
@@ -152,7 +168,7 @@ function historyQuery(root,names){
     f.name AS logicalName,f.physical_name AS physical,f.type AS fileType
   FROM sys.databases d LEFT JOIN sys.master_files f ON d.database_id=f.database_id
   LEFT JOIN sys.database_recovery_status drs ON drs.database_id=d.database_id
-  WHERE d.name IN (${names}) OR d.name IN (${protectedList}) OR d.name LIKE N'XN24[_]S%'
+  WHERE d.name IN (${names}) OR d.name IN (${protectedList}) OR d.name LIKE N'XN24[_]S%' OR d.name LIKE N'XiangNong[_]Lab[_][0-9]%'
   ORDER BY d.name, f.file_id;
   SELECT b.backup_set_id AS id,b.database_name AS databaseName,b.[type], b.is_copy_only AS [copy], b.name AS label,b.description AS ownerTag,
     m.physical_device_name AS [file], b.position, b.compressed_backup_size AS size,b.backup_size AS logicalSize,
@@ -175,7 +191,7 @@ function historyQuery(root,names){
 function detailsQuery(){
   return `SET NOCOUNT ON;
   SELECT name AS marker,CONVERT(nvarchar(64),value) AS val FROM sys.extended_properties
-    WHERE class=0 AND name IN (N'E24FourTables',N'E24.Safe',N'E24.Before',N'E24.Web',N'E24.WorkspaceVersion',N'E24.SpaceId');
+    WHERE class=0 AND name IN (N'E24FourTables',N'E24.Safe',N'E24.Before',N'E24.Web',N'E24.WorkspaceVersion',N'E24.SpaceId',N'E24.ExperimentId');
   SELECT t.name AS obj,c.name AS col, TYPE_NAME(c.user_type_id) AS dataType, c.is_nullable AS nullable,t.type AS objType
   FROM sys.objects t JOIN sys.columns c ON c.object_id=t.object_id
   WHERE t.schema_id=SCHEMA_ID('dbo') AND t.type IN ('U','V') AND t.is_ms_shipped=0
@@ -295,9 +311,11 @@ function emptySchemaMatch(summary='未联机，无法核验表结构'){
 
 function fillDetails(db,sets,sid){
   const m=Object.fromEntries(objects(sets[0]).map(r=>[r.marker,r.val]))
+  db.extendedProperties=m
   db.hasExtendedProperty=m['E24FourTables']==='StudentLab_v1'
   db.round=db.hasExtendedProperty?'StudentLab_v1':''
   db.owned=m['E24.Web']===sid&&m['E24.WorkspaceVersion']==='4'
+  db.experimentId=m['E24.ExperimentId']||null
   db.safe=m['E24.Safe']||''
   db.before=m['E24.Before']||''
   const colRows=objects(sets[1])
@@ -434,7 +452,8 @@ function normalizeDiskEntry(raw,mounts,spaceId){
   const ext=raw.ext||(name.toLowerCase().endsWith('.trn')?'.trn':'.bak')
   const mount=mounts.find(m=>normPath(file).startsWith(normPath(m.path)))
   const status=raw.status||(raw.error?(raw.code==='EACCES'||raw.code==='EPERM'?'permission_denied':'missing'):'ok')
-  return {
+  const isCurrentRun=typeof raw.isCurrentRun==='boolean'?raw.isCurrentRun:(raw.runScope==='current_run'||raw.historyState==='current_round')
+  const entry={
     id:file,
     file,
     name,
@@ -448,16 +467,28 @@ function normalizeDiskEntry(raw,mounts,spaceId){
     attributes:raw.attributes||'只读 · 真实备份文件',
     readOnly:true,
     source:raw.source||'real_disk',
+    sourceMode:raw.sourceMode||raw.source||'real_disk',
     status,
+    fileStatus:raw.fileStatus||status,
     statusLabel:raw.statusLabel||STATUS_LABELS[status]||'正常',
     error:raw.error||'',
     historyState:raw.historyState||'file_without_complete_history',
     historyIds:Array.isArray(raw.historyIds)?[...raw.historyIds]:[],
+    backupSetId:raw.backupSetId||(Array.isArray(raw.historyIds)&&raw.historyIds[0]?String(raw.historyIds[0]):''),
+    backupSetGuid:raw.backupSetGuid||'',
+    dbGuid:raw.dbGuid||'',
+    ownerTag:raw.ownerTag||'',
     databaseName:raw.databaseName||'',
     backupType:raw.backupType||(ext==='.trn'?'L':''),
     chainVerified:Boolean(raw.chainVerified),
+    chainStatus:raw.chainStatus||(raw.chainVerified?'chain_verified':(status==='missing'||status==='moved'||status==='permission_denied'?'missing_file':'unverified')),
+    isCurrentRun,
+    runScope:isCurrentRun?'current_run':'historical',
+    experimentId:raw.experimentId||null,
     spaceId:raw.spaceId||spaceId||'default'
   }
+  entry.diagnostics=raw.diagnostics||buildFileDiagnostics(entry)
+  return entry
 }
 
 function parseHeaderRow(row,filePath,diskEntry){
@@ -640,14 +671,15 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
   const serverLabel=instanceName||defaultInstance
 
   const marks=new Map()          // sid -> { checked, safe, before }
-  const sessions=new Map()       // sid -> { activeSpaceId, mode, createdSpaces: Map<spaceId, LabSpace> }
+  const sessions=new Map()       // sid -> { activeSpaceId, mode, experimentId, createdSpaces: Map<spaceId, LabSpace> }
   const verifiedChains=new Map() // sid -> Set<backupIdOrFileKey>
+  const ownershipRegistry=createOwnershipRegistry()
   const stores=new WeakMap()
 
   function getSession(sid){
     let s=sessions.get(sid)
     if(!s){
-      s={activeSpaceId:'default',mode:'real',createdSpaces:new Map()}
+      s={activeSpaceId:'default',mode:'real',experimentId:null,createdSpaces:new Map()}
       sessions.set(sid,s)
     }
     return s
@@ -658,8 +690,9 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
     const explicit=typeof opts==='string'?opts:(opts?.spaceId||'')
     if(explicit){
       if(explicit==='default')return 'default'
-      assert(SPACE_PREFIX_RE.test(explicit),'独立实验空间编号无效：'+explicit)
-      return explicit
+      const canonical=canonicalizeSpaceId(explicit)
+      assert(canonical&&SPACE_PREFIX_RE.test(canonical),'独立实验空间编号无效：'+explicit)
+      return canonical
     }
     return getSession(sid).activeSpaceId||'default'
   }
@@ -668,13 +701,15 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
     const spaceId=resolveSpaceId(sid,opts)
     const root=identity(sid,qa,spaceId==='default'||spaceId==='qa'?'':spaceId)
     const session=getSession(sid)
+    const experimentId=opts?.experimentId||session.experimentId||null
+    if(opts?.experimentId)session.experimentId=opts.experimentId
     const list=C.suffixes.map(s=>root+s)
     const names=list.map(lit).join(',')
     const raw=check(await query('master',infoQuery+historyQuery(root,names))).results
     const info=objects(raw[0])[0]
     const engineKey=createHash('sha256').update(info.serverId+'|'+info.userId).digest('hex').slice(0,16)
 
-    // 发现所有已有保护库和 XN24_S* 空间根目录
+    // 发现所有已有保护库、新版可读空间（XiangNong_Lab_02+）及兼容旧版空间（XN24_S*）根目录
     const allDbRows=objects(raw[1])
     const discoveredSpaceRoots=new Set()
     const allDbMap=new Map()
@@ -685,8 +720,8 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
       const entry=allDbMap.get(row.name)
       if(row.physical)entry.physicalFiles.push(row.physical)
       if(row.logicalName)entry.logical.push(row.logicalName)
-      const baseMatch=/^(XN24_S[1-9]\d{0,3})(?:_Full|_Diff|_Time)?$/.exec(row.name)
-      if(baseMatch)discoveredSpaceRoots.add(baseMatch[1])
+      const baseRoot=extractSpaceRootFromDbName(row.name)
+      if(baseRoot)discoveredSpaceRoots.add(baseRoot)
     }
     for(const spId of session.createdSpaces.keys())discoveredSpaceRoots.add(spId)
 
@@ -699,6 +734,7 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
     const out={
       root,
       spaceId:qa?'qa':spaceId,
+      experimentId,
       mode:session.mode,
       mockFixture,
       engineKey,
@@ -722,6 +758,15 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
       safe:mem.safe||'',
       before:mem.before||'',
       databases:[],
+      allDiscoveredDatabases:[...allDbMap.values()].map(d=>({
+        name:d.name,
+        state:d.state,
+        model:d.model,
+        dbGuid:d.dbGuid,
+        family:d.family,
+        physicalFiles:[...d.physicalFiles],
+        spaceId:extractSpaceRootFromDbName(d.name)||'default'
+      })),
       history:[],
       restores:[],
       existingFiles:[],
@@ -870,10 +915,13 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
         diskByPath.set(key,d)
       }
       const ownerTag=rawOwnerTags.get(h.id)||''
+      h.ownerTag=ownerTag
+      h.backupSetId=h.id
       h.diskBytes=d.bytes
       h.fileStatus=d.status
       const isFileBad=d.status==='missing'||d.status==='moved'||d.status==='permission_denied'
       const isChainVerified=verifiedSet.has(h.id)||verifiedSet.has(key)
+      const matchesCurrentTag=ownerTag==='E24-'+sid&&(!src?.dbGuid||!h.dbGuid||h.dbGuid===src.dbGuid)
 
       if(isFileBad){
         h.historyState='history_without_file'
@@ -883,7 +931,7 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
         h.historyState='chain_verified'
         h.chainStatus='chain_verified'
         h.chainReason='已通过文件头与恢复链核验'
-      }else if(ownerTag==='E24-'+sid&&(!src?.dbGuid||!h.dbGuid||h.dbGuid===src.dbGuid)){
+      }else if(matchesCurrentTag){
         h.historyState='current_round'
         h.chainStatus='unverified'
         h.chainReason='本轮已创建备份，还原前将核验文件头与恢复链'
@@ -897,17 +945,36 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
         h.chainReason=DISABLED_REASONS.chainUnverified
       }
       h.historyStateLabel=HISTORY_STATE_LABELS[h.historyState]
+      h.isCurrentRun=Boolean(matchesCurrentTag&&!isFileBad&&(h.historyState==='current_round'||h.historyState==='chain_verified'))
+      h.runScope=h.isCurrentRun?'current_run':'historical'
+      h.experimentId=h.isCurrentRun?out.experimentId:null
+      h.diagnostics=buildFileDiagnostics({
+        ...h,
+        status:h.fileStatus,
+        chainVerified:h.historyState==='chain_verified',
+        sourceMode:d.sourceMode||d.source
+      })
       delete h._projected
 
       if(!d.historyIds.includes(h.id))d.historyIds.push(h.id)
+      if(!d.backupSetId)d.backupSetId=h.id
+      if(!d.backupSetGuid&&h.guid)d.backupSetGuid=h.guid
+      if(!d.dbGuid&&h.dbGuid)d.dbGuid=h.dbGuid
+      if(!d.ownerTag&&ownerTag)d.ownerTag=ownerTag
       if(!d.databaseName&&h.databaseName)d.databaseName=h.databaseName
       if(!d.backupType&&h.type)d.backupType=h.type
       d.historyState=h.historyState
       d.chainVerified=h.historyState==='chain_verified'
+      d.chainStatus=h.chainStatus
+      d.isCurrentRun=Boolean(d.isCurrentRun||h.isCurrentRun)
+      d.runScope=d.isCurrentRun?'current_run':'historical'
+      if(h.isCurrentRun&&out.experimentId)d.experimentId=out.experimentId
       if(d.status==='history_incomplete'&&h.source==='msdb'){
         d.status='ok'
+        d.fileStatus='ok'
         d.statusLabel=STATUS_LABELS.ok
       }
+      d.diagnostics=buildFileDiagnostics(d)
     }
 
     // 对磁盘存在但 msdb 无完整记录的合法课堂备份文件，补充 file_without_complete_history 条目
@@ -918,13 +985,20 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
         const diskId='disk:'+createHash('sha256').update(normPath(d.file)).digest('hex').slice(0,8)
         d.historyState=hState
         d.chainVerified=isChainVerified
+        d.chainStatus=isChainVerified?'chain_verified':'unverified'
+        d.isCurrentRun=false
+        d.runScope='historical'
         if(d.status==='ok'&&!isChainVerified){
           d.status='history_incomplete'
+          d.fileStatus='history_incomplete'
           d.statusLabel=STATUS_LABELS.history_incomplete
         }
         d.historyIds=[diskId]
+        d.backupSetId=diskId
+        d.diagnostics=buildFileDiagnostics(d)
         out.history.push({
           id:diskId,
+          backupSetId:diskId,
           type:d.backupType||(d.ext==='.trn'?'L':''),
           copy:false,
           label:d.name,
@@ -947,6 +1021,7 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
           damaged:false,
           checks:false,
           dbGuid:'',
+          ownerTag:'',
           databaseName:d.databaseName||'',
           diskBytes:d.bytes,
           fileStatus:d.status,
@@ -954,9 +1029,26 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
           historyStateLabel:HISTORY_STATE_LABELS[hState],
           chainStatus:isChainVerified?'chain_verified':'unverified',
           chainReason:isChainVerified?'已通过文件头与恢复链核验':DISABLED_REASONS.chainUnverified,
+          isCurrentRun:false,
+          runScope:'historical',
+          experimentId:null,
+          diagnostics:d.diagnostics,
           source:'disk_header'
         })
       }
+    }
+
+    // 统一诚实文件过滤元数据（绝不伪装过滤后的空列表为物理目录为空）
+    const filterSummary=filterFilesByScope(out.disk,{scope:'current_run',experimentId:out.experimentId,spaceId:out.spaceId})
+    out.fileFilterMeta={
+      scope:filterSummary.scope,
+      filteredToCurrentRun:filterSummary.filteredToCurrentRun,
+      currentRunCount:filterSummary.currentRunCount,
+      historicalCount:filterSummary.historicalCount,
+      totalCount:filterSummary.totalCount,
+      experimentId:filterSummary.experimentId,
+      spaceId:filterSummary.spaceId,
+      honestFilterNotice:filterSummary.honestFilterNotice
     }
 
     // 分类每个数据库并生成 capabilities / disabledReasons
@@ -1155,6 +1247,9 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
       }
     }else if(resolvedReq.op==='create'){
       const [data,log]=store.targetFiles(before,root,true)
+      const expProp=before.experimentId
+        ?`\nEXEC [${root}].sys.sp_addextendedproperty @name=N'E24.ExperimentId', @value=${lit(before.experimentId)};`
+        :''
       const body=`IF DB_ID(${lit(root)}) IS NOT NULL THROW 51103,N'库名已存在，绝不覆盖。',1;
 ${noFile(data)}
 ${noFile(log)}
@@ -1164,7 +1259,7 @@ CREATE DATABASE [${root}] ON PRIMARY (NAME=${lit(root)}, FILENAME=${lit(data)})
 GO
 EXEC [${root}].sys.sp_addextendedproperty @name=N'E24.Web', @value=${lit(sid)};
 EXEC [${root}].sys.sp_addextendedproperty @name=N'E24.WorkspaceVersion', @value=N'4';
-EXEC [${root}].sys.sp_addextendedproperty @name=N'E24.SpaceId', @value=${lit(before.spaceId)};
+EXEC [${root}].sys.sp_addextendedproperty @name=N'E24.SpaceId', @value=${lit(before.spaceId)};${expProp}
 ALTER DATABASE [${root}] SET RECOVERY ${resolvedReq.model};`
       res=await query('master',body)
     }else if(resolvedReq.op==='model'){
@@ -1176,8 +1271,48 @@ ALTER DATABASE [${root}] SET RECOVERY ${resolvedReq.model};`
     }
 
     try{
-      res.meta=await meta(sid,{spaceId})
-      if(!res.error)postcheck(res,resolvedReq)
+      res.meta=await meta(sid,{spaceId,experimentId:opts?.experimentId||request?.experimentId})
+      if(!res.error){
+        postcheck(res,resolvedReq)
+        // 多因子服务端归属登记（绝不凭名称或前缀推断）
+        if(resolvedReq.op==='create'||resolvedReq.op==='restore'){
+          const targetName=resolvedReq.target||resolvedReq.db||res.meta.root
+          const createdDb=dbAt(res.meta,targetName)
+          const rawDisc=res.meta.allDiscoveredDatabases?.find(d=>d.name===targetName)
+          if(createdDb?.owned){
+            ownershipRegistry.registerDatabase({
+              dbName:createdDb.name,
+              spaceId:res.meta.spaceId,
+              sid,
+              experimentId:res.meta.experimentId,
+              engineKey:res.meta.engineKey,
+              dbGuid:createdDb.dbGuid||'',
+              family:createdDb.family||'',
+              physicalFiles:rawDisc?.physicalFiles||createdDb.files||[]
+            })
+          }
+        }else if(resolvedReq.op==='backup'){
+          const h=res.meta.history.find(x=>normPath(x.file)===normPath(resolvedReq.file)&&x.source==='msdb')
+          const d=res.meta.disk.find(x=>normPath(x.file)===normPath(resolvedReq.file))
+          if(h){
+            ownershipRegistry.registerBackupFile({
+              file:h.file,
+              name:d?.name,
+              spaceId:res.meta.spaceId,
+              dbName:h.databaseName||res.meta.root,
+              sid,
+              experimentId:res.meta.experimentId,
+              engineKey:res.meta.engineKey,
+              backupSetId:h.id,
+              backupSetGuid:h.guid||'',
+              dbGuid:h.dbGuid||'',
+              bytes:d?.bytes??null,
+              mtimeMs:d?.mtimeMs??null,
+              ownerTag:h.ownerTag||('E24-'+sid)
+            })
+          }
+        }
+      }
     }catch(error){
       res.error=true
       res.messages=res.messages||[]
@@ -1463,8 +1598,8 @@ BACKUP ${r.kind==='L'?'LOG':'DATABASE'} [${root}] TO DISK=${lit(physical)} WITH 
     }
   }
 
-  async function media({sid,engineKey,spaceId,ids,files,dir}={}){
-    const m=await meta(sid,{spaceId})
+  async function media({sid,engineKey,spaceId,ids,files,dir,scope='current_run',experimentId}={}){
+    const m=await meta(sid,{spaceId,experimentId})
     if(engineKey)assert(engineKey===m.engineKey,'实例已更换，请重新核对课堂目录。')
     let checked=[]
     let backupSets
@@ -1475,8 +1610,28 @@ BACKUP ${r.kind==='L'?'LOG':'DATABASE'} [${root}] TO DISK=${lit(physical)} WITH 
     }else if(Array.isArray(ids)&&ids.length>0){
       checked=await readHeaders(m,ids)
     }
-    const disk=dir?m.disk.filter(d=>normPath(d.dir)===normPath(dir)):m.disk
-    return {root:m.root,engineKey:m.engineKey,disk,mounts:m.mounts,history:m.history,checked,backupSets}
+    const rawDisk=dir?m.disk.filter(d=>normPath(d.dir)===normPath(dir)):m.disk
+    const expId=experimentId??m.experimentId??null
+    const filteredDisk=filterFilesByScope(rawDisk,{scope,experimentId:expId,spaceId:m.spaceId})
+    const filteredHist=filterFilesByScope(m.history,{scope,experimentId:expId,spaceId:m.spaceId})
+    return {
+      root:m.root,
+      engineKey:m.engineKey,
+      disk:filteredDisk.items,
+      items:filteredDisk.items,
+      mounts:m.mounts,
+      history:filteredHist.items,
+      checked,
+      backupSets,
+      scope:filteredDisk.scope,
+      filteredToCurrentRun:filteredDisk.filteredToCurrentRun,
+      currentRunCount:filteredDisk.currentRunCount,
+      historicalCount:filteredDisk.historicalCount,
+      totalCount:filteredDisk.totalCount,
+      experimentId:filteredDisk.experimentId,
+      spaceId:filteredDisk.spaceId,
+      honestFilterNotice:filteredDisk.honestFilterNotice
+    }
   }
 
   async function restore(m,r,confirm){
@@ -1574,27 +1729,17 @@ ${noFile(log)}`)
     }
   }
 
-  async function createSpace(sid,{prefix}={}){
+  async function createSpace(sid,{prefix,experimentId}={}){
     identity(sid,qa)
     const session=getSession(sid)
-    const currentMeta=await meta(sid,{spaceId:'default'})
+    if(experimentId)session.experimentId=experimentId
+    const currentMeta=await meta(sid,{spaceId:'default',experimentId:session.experimentId})
     const usedRoots=new Set([
-      ...currentMeta.discoveredSpaceRoots.map(s=>s.toUpperCase()),
-      ...[...session.createdSpaces.keys()].map(s=>s.toUpperCase()),
-      'XN24_S1'
+      ...currentMeta.discoveredSpaceRoots,
+      ...(currentMeta.allDiscoveredDatabases||[]).map(d=>extractSpaceRootFromDbName(d.name)).filter(Boolean),
+      ...session.createdSpaces.keys()
     ])
-    let chosen=''
-    if(prefix){
-      assert(SPACE_PREFIX_RE.test(prefix),'独立实验空间前缀须符合 XN24_S2 格式。')
-      assert(!usedRoots.has(prefix.toUpperCase()),'该独立实验空间编号已存在，请换用新的编号。')
-      chosen=prefix
-    }else{
-      for(let n=2;n<=9999;n++){
-        const candidate='XN24_S'+n
-        if(!usedRoots.has(candidate)){chosen=candidate;break}
-      }
-      assert(chosen,'无法分配新的独立实验空间编号。')
-    }
+    const chosen=allocateNextSpaceId(usedRoots,{prefix})
     const space=buildSpaceObject({
       spaceId:chosen,
       rootDb:chosen,
@@ -1609,19 +1754,29 @@ ${noFile(log)}`)
     session.createdSpaces.set(chosen,space)
     session.activeSpaceId=chosen
     session.mode='real'
-    const nextMeta=await meta(sid,{spaceId:chosen})
+    ownershipRegistry.registerSpace({
+      spaceId:chosen,
+      rootDb:chosen,
+      sid,
+      experimentId:session.experimentId,
+      engineKey:currentMeta.engineKey,
+      createdAt:space.createdAt
+    })
+    const nextMeta=await meta(sid,{spaceId:chosen,experimentId:session.experimentId})
     const status=await envStatus(sid,{spaceId:chosen,_meta:nextMeta})
     return {space,meta:nextMeta,envStatus:status}
   }
 
-  async function selectSpace(sid,spaceId){
+  async function selectSpace(sid,spaceId,opts={}){
     identity(sid,qa)
-    assert(spaceId==='default'||SPACE_PREFIX_RE.test(spaceId),'无效的实验空间编号：'+spaceId)
+    const canonical=spaceId==='default'?'default':canonicalizeSpaceId(spaceId)
+    assert(canonical==='default'||(canonical&&SPACE_PREFIX_RE.test(canonical)),'无效的实验空间编号：'+spaceId)
     const session=getSession(sid)
-    session.activeSpaceId=spaceId
+    session.activeSpaceId=canonical
     session.mode='real'
-    const nextMeta=await meta(sid,{spaceId})
-    const status=await envStatus(sid,{spaceId,_meta:nextMeta})
+    if(opts?.experimentId)session.experimentId=opts.experimentId
+    const nextMeta=await meta(sid,{spaceId:canonical,experimentId:session.experimentId})
+    const status=await envStatus(sid,{spaceId:canonical,_meta:nextMeta})
     return {activeSpace:nextMeta.activeSpace,meta:nextMeta,envStatus:status}
   }
 
@@ -1872,9 +2027,12 @@ ${noFile(log)}`)
     }
   }
 
-  async function backupHistory({sid,spaceId,db}={}){
-    const m=await meta(sid,{spaceId})
-    const history=db?m.history.filter(h=>!h.databaseName||h.databaseName.toLowerCase()===db.toLowerCase()):m.history
+  async function backupHistory({sid,spaceId,db,scope='current_run',experimentId}={}){
+    const m=await meta(sid,{spaceId,experimentId})
+    const scopedByDb=db?m.history.filter(h=>!h.databaseName||h.databaseName.toLowerCase()===db.toLowerCase()):m.history
+    const expId=experimentId??m.experimentId??null
+    const filteredHist=filterFilesByScope(scopedByDb,{scope,experimentId:expId,spaceId:m.spaceId})
+    const filteredDisk=filterFilesByScope(m.disk,{scope,experimentId:expId,spaceId:m.spaceId})
     const counts={
       current_round:0,
       prior_round:0,
@@ -1883,25 +2041,56 @@ ${noFile(log)}`)
       file_without_complete_history:0,
       chain_verified:0
     }
-    for(const h of history){
+    for(const h of scopedByDb){
       if(Object.hasOwn(counts,h.historyState))counts[h.historyState]++
     }
-    return {root:m.root,history,disk:m.disk,counts}
+    return {
+      root:m.root,
+      history:filteredHist.items,
+      items:filteredHist.items,
+      disk:filteredDisk.items,
+      counts,
+      scope:filteredHist.scope,
+      filteredToCurrentRun:filteredHist.filteredToCurrentRun,
+      currentRunCount:filteredHist.currentRunCount,
+      historicalCount:filteredHist.historicalCount,
+      totalCount:filteredHist.totalCount,
+      experimentId:filteredHist.experimentId,
+      spaceId:filteredHist.spaceId,
+      honestFilterNotice:filteredHist.honestFilterNotice
+    }
   }
 
-  async function fsList({sid,spaceId,path:dirPath}={}){
-    const m=await meta(sid,{spaceId})
+  async function fsList({sid,spaceId,path:dirPath,scope='current_run',experimentId}={}){
+    const m=await meta(sid,{spaceId,experimentId})
     const store=stores.get(m)
+    const expId=experimentId??m.experimentId??null
     if(typeof store.listDirectory==='function'){
-      return store.listDirectory(m,dirPath)
+      return store.listDirectory(m,dirPath,{scope,experimentId:expId,spaceId:m.spaceId})
     }
     const currentPath=dirPath||m.mounts[0]?.path||''
     const normCur=normPath(currentPath)
     const folders=m.mounts.filter(mt=>mt.parentPath&&normPath(mt.parentPath)===normCur).map(mt=>({
       name:mt.label,path:mt.path,mountId:mt.id,readOnly:true,status:mt.status,error:mt.error
     }))
-    const files=m.disk.filter(d=>!currentPath||normPath(d.dir)===normCur)
-    return {mounts:m.mounts,currentPath,folders,files,readOnly:true}
+    const dirFiles=m.disk.filter(d=>!currentPath||normPath(d.dir)===normCur)
+    const filtered=filterFilesByScope(dirFiles,{scope,experimentId:expId,spaceId:m.spaceId})
+    return {
+      mounts:m.mounts,
+      currentPath,
+      folders,
+      files:filtered.items,
+      items:filtered.items,
+      scope:filtered.scope,
+      filteredToCurrentRun:filtered.filteredToCurrentRun,
+      currentRunCount:filtered.currentRunCount,
+      historicalCount:filtered.historicalCount,
+      totalCount:filtered.totalCount,
+      experimentId:filtered.experimentId,
+      spaceId:filtered.spaceId,
+      honestFilterNotice:filtered.honestFilterNotice,
+      readOnly:true
+    }
   }
 
   async function fsProperties({sid,spaceId,file}={}){
@@ -1912,9 +2101,44 @@ ${noFile(log)}`)
     const relatedHistory=m.history.filter(h=>normPath(h.file)===normPath(file))
     if(typeof store.fileProperties==='function'){
       const base=store.fileProperties(m,file)
-      return {...base,entry,history:relatedHistory,readOnlyNote:DISABLED_REASONS.fileReadOnly}
+      return {...base,entry,history:relatedHistory,diagnostics:entry.diagnostics||buildFileDiagnostics(entry),readOnlyNote:DISABLED_REASONS.fileReadOnly}
     }
-    return {entry,history:relatedHistory,readOnlyNote:DISABLED_REASONS.fileReadOnly}
+    return {entry,history:relatedHistory,diagnostics:entry.diagnostics||buildFileDiagnostics(entry),readOnlyNote:DISABLED_REASONS.fileReadOnly}
+  }
+
+  async function cleanupPlan({sid,spaceId,experiments=[],selectedExperimentIds=null,activeExperimentId=null}={}){
+    const session=sid?getSession(sid):{activeSpaceId:'default',experimentId:null}
+    let m=null
+    if(sid){
+      try{m=await meta(sid,{spaceId:spaceId||session.activeSpaceId})}catch{}
+    }
+    const dbByName=new Map()
+    for(const d of (m?.allDiscoveredDatabases||[])){
+      dbByName.set(d.name.toLowerCase(),{...d,owned:false,isProtectedLegacy:isProtectedLegacyDbName(d.name)})
+    }
+    for(const d of (m?.databases||[])){
+      const prev=dbByName.get(d.name.toLowerCase())||{}
+      dbByName.set(d.name.toLowerCase(),{
+        ...prev,
+        ...d,
+        physicalFiles:prev.physicalFiles?.length?prev.physicalFiles:(d.files||[])
+      })
+    }
+    return buildCleanupPlan({
+      experiments,
+      selectedExperimentIds,
+      activeExperimentId:activeExperimentId??session.experimentId,
+      activeSpaceId:spaceId||session.activeSpaceId,
+      databases:[...dbByName.values()],
+      backupFiles:m?.disk||[],
+      ownershipRegistry,
+      engineKey:m?.engineKey||'',
+      sid:sid||''
+    })
+  }
+
+  async function cleanupExecute(request={}){
+    return executeCleanupAction(request)
   }
 
   return {
@@ -1932,6 +2156,10 @@ ${noFile(log)}`)
     fsList,
     listFs:fsList,
     fsProperties,
+    cleanupPlan,
+    cleanupExecute,
+    ownershipRegistry,
+    realDeleteEnabled:REAL_DELETE_ENABLED,
     stop:worker.stop
   }
 }

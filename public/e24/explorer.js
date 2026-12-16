@@ -9,14 +9,14 @@ const STATUS_LABELS={
   missing:'文件缺失',
   moved:'文件已移走',
   permission_denied:'权限不足',
-  history_incomplete:'历史不完整'
+  history_incomplete:'待核验'
 }
 const HISTORY_LABELS={
-  current_round:'本轮新建备份',
-  prior_round:'先前轮次备份',
+  current_round:'本次实验新建备份',
+  prior_round:'历史实验备份',
   native_ssms:'原生 SSMS 已有备份',
-  history_without_file:'仅有历史（文件已缺失）',
-  file_without_complete_history:'仅有磁盘文件（历史不完整）',
+  history_without_file:'仅有历史记录（磁盘文件已缺失）',
+  file_without_complete_history:'磁盘文件存在，未查到完整 msdb 历史（不代表文件损坏）',
   chain_verified:'已通过恢复链校验'
 }
 let provider
@@ -32,6 +32,166 @@ const normFile=p=>String(p||'').trim().replaceAll('/','\\')
 const samePath=(a,b)=>normFile(a).toLowerCase()===normFile(b).toLowerCase()
 const startsPath=(fullPath,prefix)=>normDir(fullPath).toLowerCase().startsWith(normDir(prefix).toLowerCase())
 const isDir=x=>x?.dir===true
+
+function currentExperimentId(){
+  return String(S.experimentId||S.meta?.experimentId||S.sid||'')
+}
+function isCurrentRunOnly(){
+  if(S.desk&&typeof S.desk.fileFilterCurrentRun==='boolean')return S.desk.fileFilterCurrentRun
+  return true
+}
+function getFileScope(){
+  return isCurrentRunOnly()?'current_run':'all'
+}
+function setFileScope(currentRunOnly,{triggerRefresh=true}={}){
+  const next=!!currentRunOnly
+  if(S.desk)S.desk.fileFilterCurrentRun=next
+  try{
+    g.dispatchEvent(new CustomEvent('e24:file-scope-changed',{detail:{scope:next?'current_run':'all',currentRunOnly:next}}))
+  }catch{}
+  if(triggerRefresh&&!next&&S.meta?.fileFilterMeta?.filteredToCurrentRun&&provider?.ready()&&!provider.busy()){
+    refresh({keepSelection:true,silent:true})
+  }
+}
+function isCurrentRunHistory(h){
+  if(!h)return false
+  if(typeof h.isCurrentRun==='boolean')return h.isCurrentRun
+  if(h.runScope==='current_run')return true
+  if(h.runScope==='historical')return false
+  const curExp=currentExperimentId()
+  if(h.experimentId&&curExp)return String(h.experimentId)===curExp
+  if(h.round&&S.sid)return String(h.round)===String(S.sid)
+  if(h.historyState==='current_round')return true
+  if(['prior_round','native_ssms','file_without_complete_history'].includes(h.historyState))return false
+  if(S.path==='C')return true
+  if(S.meta?.fileFilterMeta?.scope==='current_run')return true
+  const rootDb=(S.meta?.databases||[]).find(d=>d.name?.toLowerCase()===String(S.meta?.root||'').toLowerCase())
+  if(h.chainStatus==='chain_verified'&&rootDb?.ownership==='active_round'&&(!h.databaseName||h.databaseName.toLowerCase()===String(S.meta?.root||'').toLowerCase()))return true
+  return false
+}
+function isCurrentRunFile(x){
+  if(!x||isDir(x)||x.practice||x.kind!=='media')return true
+  if(typeof x.isCurrentRun==='boolean')return x.isCurrentRun
+  if(x.runScope==='current_run')return true
+  if(x.runScope==='historical')return false
+  const curExp=currentExperimentId()
+  if(x.experimentId&&curExp)return String(x.experimentId)===curExp
+  if(x.roundId&&S.sid)return String(x.roundId)===String(S.sid)
+  if(x.historyState==='current_round')return true
+  if(['prior_round','native_ssms','file_without_complete_history'].includes(x.historyState))return false
+  const hist=x.file?info(x.file):[]
+  if(hist.length){
+    if(hist.some(h=>isCurrentRunHistory(h)))return true
+    return false
+  }
+  if(S.path==='C')return true
+  if(S.meta?.fileFilterMeta?.scope==='current_run'&&S.meta.fileFilterMeta.filteredToCurrentRun)return true
+  return false
+}
+function normalizeMediaEntry(f,forceHistorical=false){
+  const filePath=String(f.file||f.id||'')
+  const name=f.name||normFile(filePath).split('\\').at(-1)||''
+  const isTrn=name.toLowerCase().endsWith('.trn')
+  return {
+    ...f,
+    file:filePath,
+    id:f.id||((forceHistorical&&f.experimentId)?`${filePath}#${f.experimentId}`:filePath),
+    name,
+    kind:'media',
+    type:f.type||(isTrn?'事务日志备份':'数据库备份'),
+    ...(forceHistorical?{isCurrentRun:false,runScope:'historical',historyState:f.historyState||'prior_round'}:{})
+  }
+}
+function rawFilesAt(path){
+  const node=byPath(path)
+  if(!node?.mount)return []
+  const matchesNode=f=>{
+    if(f.dir)return samePath(f.dir,node.id)
+    const fName=f.name||normFile(f.file).split('\\').at(-1)||''
+    return samePath(node.id+fName,f.file)
+  }
+  const backupRootOf=p=>{
+    const s=normDir(p)
+    const m=/^(.*\\Backup\\)/i.exec(s)
+    return m?m[1]:s
+  }
+  const nodeRoot=backupRootOf(node.id)
+  const matchesHistorical=f=>{
+    if(matchesNode(f))return true
+    const fFile=normFile(f.file)
+    if(!fFile)return false
+    if(startsPath(fFile,node.id))return true
+    const fDir=f.dir?normDir(f.dir):normDir(fFile.slice(0,fFile.lastIndexOf('\\')+1))
+    if(fDir&&startsPath(node.id,fDir))return true
+    if(S.path==='C'||f.mode==='simulation'||f.sourceMode==='simulation'){
+      if(fDir&&backupRootOf(fDir).toLowerCase()===nodeRoot.toLowerCase())return true
+    }
+    return false
+  }
+  const primary=provider.media().filter(matchesNode)
+  const histRaw=Array.isArray(S.meta?.historicalDisk)&&S.meta.historicalDisk.length
+    ?S.meta.historicalDisk
+    :(S.path==='C'&&typeof g.Platform24?.getHistoricalSimFiles==='function'?g.Platform24.getHistoricalSimFiles(S.sid):[])
+  if(!histRaw||!histRaw.length)return primary
+  const seen=new Set(primary.map(f=>`${normFile(f.file).toLowerCase()}|${f.experimentId||''}`))
+  const merged=[...primary]
+  for(const raw of histRaw){
+    const item=normalizeMediaEntry(raw,true)
+    if(!item.file||!matchesHistorical(item))continue
+    const key=`${normFile(item.file).toLowerCase()}|${item.experimentId||''}`
+    if(seen.has(key))continue
+    seen.add(key)
+    merged.push(item)
+  }
+  return merged
+}
+function getFilterStats(path,opts={}){
+  const currentRunOnly=typeof opts.currentRunOnly==='boolean'?opts.currentRunOnly:isCurrentRunOnly()
+  const allItems=rawFilesAt(path)
+  const currentRunItems=allItems.filter(isCurrentRunFile)
+  const historicalItems=allItems.filter(f=>!isCurrentRunFile(f))
+  const node=byPath(path)
+  const meta=S.meta?.fileFilterMeta||node?.mount?.fileFilterMeta||null
+  let currentRunCount=currentRunItems.length
+  let historicalCount=historicalItems.length
+  let totalCount=allItems.length
+  if(meta&&meta.filteredToCurrentRun&&currentRunOnly){
+    if(Number.isFinite(meta.currentRunCount))currentRunCount=Math.max(currentRunCount,meta.currentRunCount)
+    if(Number.isFinite(meta.historicalCount))historicalCount=Math.max(historicalCount,meta.historicalCount)
+    if(Number.isFinite(meta.totalCount))totalCount=Math.max(totalCount,meta.totalCount)
+    else totalCount=Math.max(totalCount,currentRunCount+historicalCount)
+  }
+  const visibleItems=currentRunOnly?currentRunItems:allItems
+  return {
+    scope:currentRunOnly?'current_run':'all',
+    filteredToCurrentRun:currentRunOnly,
+    currentRunCount,
+    historicalCount,
+    totalCount,
+    visibleItems,
+    allItems,
+    experimentId:currentExperimentId(),
+    spaceId:S.spaceId||S.meta?.spaceId||'default'
+  }
+}
+function filterMediaFiles(list,opts={}){
+  const currentRunOnly=typeof opts.currentRunOnly==='boolean'?opts.currentRunOnly:isCurrentRunOnly()
+  return currentRunOnly?(list||[]).filter(isCurrentRunFile):(list||[])
+}
+function filterHistoryList(list,opts={}){
+  const currentRunOnly=typeof opts.currentRunOnly==='boolean'?opts.currentRunOnly:isCurrentRunOnly()
+  const all=list||[]
+  const currentRunItems=all.filter(isCurrentRunHistory)
+  const historicalItems=all.filter(h=>!isCurrentRunHistory(h))
+  return {
+    scope:currentRunOnly?'current_run':'all',
+    filteredToCurrentRun:currentRunOnly,
+    currentRunCount:currentRunItems.length,
+    historicalCount:historicalItems.length,
+    totalCount:all.length,
+    items:currentRunOnly?currentRunItems:all
+  }
+}
 
 function mounted(){
   const nodes=new Map()
@@ -54,14 +214,8 @@ const byPath=path=>mounted().find(n=>samePath(n.id,path))
 const mounts=()=>provider.mounts()
 const branch=path=>mounted().filter(n=>startsPath(path,n.id))
 const children=path=>mounted().filter(n=>path==='home'?n.parent==='home':samePath(n.parent,path))
-function filesAt(path){
-  const node=byPath(path)
-  if(!node?.mount)return []
-  return provider.media().filter(f=>{
-    if(f.dir)return samePath(f.dir,node.id)
-    const fName=f.name||normFile(f.file).split('\\').at(-1)||''
-    return samePath(node.id+fName,f.file)
-  })
+function filesAt(path,opts={}){
+  return getFilterStats(path,opts).visibleItems
 }
 function info(file){
   const direct=provider.history?.(file)||[]
@@ -111,17 +265,22 @@ function entryStatus(x){
   if(x.error)return /权限|拒绝/.test(x.error)?'permission_denied':/找不到|缺失|不存在|移走/.test(x.error)?'missing':'history_incomplete'
   return 'ok'
 }
+function isSimFile(x){
+  return S.path==='C'||x?.mode==='simulation'||x?.sourceMode==='simulation'
+}
 function attrText(x){
   if(x.practice)return '虚拟练习'
-  if(isDir(x))return x.mount?'只读目录':'目录'
+  if(isDir(x))return x.mount?(S.path==='C'?'教学模拟 · 虚拟目录':'真实数据库 · 只读目录'):'目录'
   if(x.attributes)return x.attributes
-  return x.kind==='media'?(S.path==='C'?'只读 · 模拟备份':'只读 · 真实备份'):'只读'
+  if(x.kind==='media')return isSimFile(x)?'教学模拟 · 虚拟路径':'真实数据库 · 只读'
+  return '只读'
 }
 function fullAttrText(x){
   if(x.practice)return '虚拟练习文件（可在练习文件夹与回收站中模拟删除和还原）'
-  if(isDir(x))return x.mount?'只读 · 获准 SQL Server 备份目录':'只读 · 课堂目录'
+  if(isDir(x))return x.mount?(S.path==='C'?'教学模拟（虚拟备份目录，仅保存于本次模拟实验）':'真实数据库（获准 SQL Server 备份目录，只读浏览）'):'只读 · 课堂目录'
   if(x.attributes)return x.attributes
-  return x.kind==='media'?(S.path==='C'?'只读 · 模拟备份文件':'只读 · 真实备份文件'):'只读'
+  if(x.kind==='media')return isSimFile(x)?'教学模拟（虚拟路径，仅属于本次模拟实验，不触碰本机磁盘）':'真实数据库（本机实际备份文件，只读保护，展示真实路径、大小与修改时间）'
+  return '只读'
 }
 function typeText(x){
   return x.fileType||x.type||''
@@ -147,13 +306,21 @@ const stamp=t=>t?.slice(0,19).replaceAll('-','/')||''
 function statusBadge(x){
   if(isDir(x)||x.practice||x.kind!=='media')return ''
   const st=entryStatus(x)
+  if(st==='missing'||st==='moved'||st==='permission_denied'){
+    const lbl=x.statusLabel||STATUS_LABELS[st]||st
+    return `<span class="fs-badge fs-badge-err" title="${esc(x.error||lbl)}">${esc(lbl)}</span>`
+  }
+  if(st==='history_incomplete'){
+    // 默认本轮视图不铺满黄色“历史不完整”警告；仅在查看历史文件时给中性“待核验”提示，详情见属性与还原前核验
+    if(isCurrentRunOnly())return ''
+    return '<span class="fs-badge fs-badge-muted" title="磁盘备份文件存在，未查到完整 msdb 历史（不代表文件损坏；还原前需核验恢复链，右键“属性”查看详情）">待核验</span>'
+  }
   if(st==='ok'){
     if(x.chainVerified||x.historyState==='chain_verified')return '<span class="fs-badge fs-badge-ok" title="已通过恢复链校验">已验链</span>'
+    if(!isCurrentRunOnly()&&!isCurrentRunFile(x))return '<span class="fs-badge fs-badge-hist" title="历史实验产生的备份文件">历史</span>'
     return ''
   }
-  const lbl=x.statusLabel||STATUS_LABELS[st]||st
-  const cls=st==='history_incomplete'?'fs-badge-warn':'fs-badge-err'
-  return `<span class="fs-badge ${cls}" title="${esc(x.error||lbl)}">${esc(lbl)}</span>`
+  return ''
 }
 function sizeCell(x){
   if(isDir(x))return ''
@@ -174,10 +341,8 @@ function folderAlerts(v,dir){
     const list=filesAt(v.path)
     const missing=list.filter(f=>['missing','moved'].includes(entryStatus(f)))
     const denied=list.filter(f=>entryStatus(f)==='permission_denied')
-    const incomplete=list.filter(f=>entryStatus(f)==='history_incomplete')
     if(missing.length)push('error',missing.length===1&&missing[0].error?missing[0].error:'检测到部分备份文件已缺失或被移走，相关条目不可用于还原。')
     if(denied.length&&!dir.mount.error&&dir.mount.status!=='permission_denied')push('error',denied.length===1&&denied[0].error?denied[0].error:'当前账号缺少部分备份文件的读取权限，请检查目录权限。')
-    if(incomplete.length)push('warn','检测到磁盘备份文件缺少完整的 msdb 备份历史记录；可查看属性，但在恢复链校验通过前不可标记为安全可还原。')
   }
   return alerts
 }
@@ -204,12 +369,29 @@ function onFocus(){
     refresh({keepSelection:true,silent:true})
   }
 }
-async function inspect(files){
+async function inspect(files,extra={}){
   if(R.paused||provider.busy())throw Error('操作未结束。请稍后刷新。')
-  const before=provider.version(),round=S.sid
-  const result=await provider.refresh(files)
-  if(S.sid!==round||provider.version()!==before||provider.busy())throw Error('实验状态已更新，请重新选择文件。')
-  if(result&&Array.isArray(result.disk)&&Array.isArray(result.mounts)&&Array.isArray(result.history))provider.update(result)
+  const generation=R.generation,before=provider.version(),round=S.sid
+  const scope=extra.scope||getFileScope()
+  const lab=g.Platform24?.lab?.()
+  const result=(lab&&typeof lab.inspect==='function')
+    ?await lab.inspect(S,files,{scope,...extra})
+    :await provider.refresh(files)
+  if(generation!==R.generation||S.sid!==round||provider.version()!==before||provider.busy())throw Error('实验状态已更新，请重新选择文件。')
+  if(result&&Array.isArray(result.disk)&&Array.isArray(result.mounts)&&Array.isArray(result.history)){
+    provider.update(result)
+    if(typeof result.filteredToCurrentRun==='boolean'||Number.isFinite(result.historicalCount)){
+      S.meta.fileFilterMeta={
+        scope:result.scope||scope,
+        filteredToCurrentRun:typeof result.filteredToCurrentRun==='boolean'?result.filteredToCurrentRun:scope==='current_run',
+        currentRunCount:Number.isFinite(result.currentRunCount)?result.currentRunCount:result.disk.length,
+        historicalCount:Number.isFinite(result.historicalCount)?result.historicalCount:0,
+        totalCount:Number.isFinite(result.totalCount)?result.totalCount:result.disk.length,
+        experimentId:result.experimentId||currentExperimentId(),
+        spaceId:result.spaceId||S.spaceId||S.meta?.spaceId||'default'
+      }
+    }
+  }
   return result
 }
 async function refresh({keepSelection=true,silent=false}={}){
@@ -312,23 +494,76 @@ function address(v){
   return `<div class="fs-crumbs">${btn('fs-address','…','','crumb-ellipsis','hidden title="查看完整路径"')}${btn('fs-go',icon('pc')+' 此电脑','home')}${parts.map(n=>`<span>›</span>${btn('fs-go',esc(n.name),n.id)}`).join('')}
     ${btn('fs-address','<span></span>','','crumb-fill','title="编辑地址 (Ctrl+L)" aria-label="地址"')}</div>`
 }
+function filterBanner(v,dir){
+  if(!dir?.mount)return ''
+  const stats=getFilterStats(v.path)
+  const curOnly=stats.filteredToCurrentRun
+  const isSim=S.path==='C'
+  const modeBadge=isSim
+    ?'<span class="fs-mode-badge fs-mode-sim" title="虚拟路径与模拟备份文件，不修改本机磁盘">教学模拟 · 虚拟路径</span>'
+    :'<span class="fs-mode-badge fs-mode-real" title="本机 SQL Server 授权备份目录中的真实文件（真实路径、大小与修改时间）">真实数据库 · 实际磁盘</span>'
+  let msg=''
+  let switchBtn=''
+  if(curOnly){
+    if(stats.historicalCount>0){
+      msg=`当前处于本轮实验文件视图，已隐藏 ${stats.historicalCount} 个历史实验文件 — 并非物理目录为空`
+    }else{
+      msg=`当前仅显示本次实验产生的文件（本轮 ${stats.currentRunCount} 个项目）`
+    }
+    switchBtn=btn('fs-scope-all','显示历史实验文件','','fs-banner-btn','title="切换查看本轮及历史实验备份文件"')
+  }else{
+    msg=`当前显示全部实验文件（本轮 ${stats.currentRunCount} 个，历史 ${stats.historicalCount} 个）`
+    switchBtn=btn('fs-scope-current','仅显示本次实验文件','','fs-banner-btn','title="仅显示本次实验新产生的文件"')
+  }
+  return `<div class="fs-filter-banner ${curOnly?'is-filtered':'is-all'}" data-fs-filter-banner data-scope="${esc(stats.scope)}" data-current-count="${stats.currentRunCount}" data-historical-count="${stats.historicalCount}" role="status">
+    ${modeBadge}<span class="fs-filter-text">${esc(msg)}</span><span class="spacer"></span>${switchBtn}
+  </div>`
+}
+function statusCountText(v,dir){
+  const n=rows(v).length
+  if(dir?.mount&&isCurrentRunOnly()){
+    const stats=getFilterStats(v.path)
+    return `${n} 个本轮项目`+(stats.historicalCount>0?`（已隐藏 ${stats.historicalCount} 个历史文件）`:'')
+  }
+  return `${n} 个项目`
+}
+function emptyFolderText(v,dir){
+  if(v.search)return '没有符合条件的项目。'
+  if(v.path==='bin')return '回收站为空。'
+  if(dir?.mount){
+    const stats=getFilterStats(v.path)
+    if(stats.filteredToCurrentRun&&stats.historicalCount>0){
+      return `本次实验尚未产生备份文件（已隐藏 ${stats.historicalCount} 个历史实验文件，并非物理目录为空）。完成备份后将在此逐步显示，也可点击上方“显示历史实验文件”查看。`
+    }
+    if(stats.filteredToCurrentRun){
+      return '本次实验尚未产生备份文件（当前仅显示本次实验产生的文件）。完成完整、差异或日志备份后将在此显示。'
+    }
+    return '此授权备份目录当前没有可显示的课堂备份文件。'
+  }
+  return '此文件夹为空。'
+}
 function details(v){
   const isBin=v.path==='bin'
+  const dir=locationOf(v.path)
   const fields=isBin
     ?[['name','名称'],['from','原位置'],['deleted','删除日期'],['bytes','大小']]
     :[['name','名称'],['modified','修改日期'],['type','类型'],['bytes','大小'],['attributes','属性']]
   const list=rows(v)
+  const curOnly=isCurrentRunOnly()
   return `<table class="fs-table"><thead><tr>${fields.map(([key,lbl])=>`<th class="col-${key}" aria-sort="${v.sort===key?v.descending?'descending':'ascending':'none'}">${btn('fs-sort',lbl+(v.sort===key?(v.descending?' ﹀':' ︿'):''),key)}</th>`).join('')}</tr></thead>
     <tbody>${list.map(x=>{
       const st=entryStatus(x)
-      const rowCls=st==='missing'||st==='moved'||st==='permission_denied'?'fs-row-err':st==='history_incomplete'?'fs-row-warn':''
-      return `<tr class="${rowCls}" tabindex="0" data-entry="${esc(x.id)}" aria-selected="${v.sel.includes(x.id)}" title="${esc(x.error||x.file||x.name)}">
+      const isErr=st==='missing'||st==='moved'||st==='permission_denied'
+      const isHist=!curOnly&&x.kind==='media'&&!isCurrentRunFile(x)
+      const rowCls=isErr?'fs-row-err':isHist?'fs-row-hist':''
+      const tipText=isErr?(x.error||x.file||x.name):(x.file||x.name)
+      return `<tr class="${rowCls}" tabindex="0" data-entry="${esc(x.id)}" aria-selected="${v.sel.includes(x.id)}" title="${esc(tipText)}">
       <td><span>${icon(x.kind)}<span class="fs-name-text">${esc(x.name)}</span>${statusBadge(x)}</span></td>
       ${isBin?`<td>${esc(x.from)}</td><td>${esc(stamp(x.deleted))}</td>`:`<td data-time="${esc(x.modified||'')}">${esc(stamp(x.modified))}</td><td>${esc(typeText(x))}</td>`}
       <td ${Number.isFinite(x.bytes)?`data-bytes="${x.bytes}"`:''} title="${fmt(x.bytes)}">${sizeCell(x)}</td>
       ${isBin?'':`<td class="col-attributes" title="${esc(fullAttrText(x))}">${esc(attrText(x))}</td>`}</tr>`
     }).join('')}</tbody></table>
-    ${list.length?'':`<p class="fs-empty">${v.search?'没有符合条件的项目。':isBin?'回收站为空。':'此文件夹为空。'}</p>`}`
+    ${list.length?'':`<p class="fs-empty">${esc(emptyFolderText(v,dir))}</p>`}`
 }
 function home(v){
   const list=rows(v)
@@ -338,7 +573,7 @@ function home(v){
       const subMounts=mounts().filter(m=>startsPath(m.path,x.id))
       if(subMounts.some(m=>m.status==='permission_denied'))return '<small class="danger">目录权限不足 · 点击查看</small>'
       if(subMounts.some(m=>m.status==='missing'))return '<small class="danger">目录不可访问 · 点击查看</small>'
-      return S.path==='C'?'<small>模拟备份目录 · 只读浏览</small>':'<small>获准 SQL Server 备份目录 · 只读浏览</small>'
+      return S.path==='C'?'<small>教学模拟（虚拟备份目录 · 只读浏览）</small>':'<small>真实数据库（获准 SQL Server 备份目录 · 只读浏览）</small>'
     }
     return `<h3 class="fs-group">⌄　${lbl} (${group.length})</h3><div class="fs-tiles">${group.map(x=>
       `<div tabindex="0" role="button" data-entry="${esc(x.id)}" aria-selected="${v.sel.includes(x.id)}">${icon(x.kind)}<div>${esc(x.name)}${folder?'':driveSub(x)}</div></div>`).join('')}
@@ -350,6 +585,8 @@ function view(id){
   const parent=dir.parent,readOnly=!bin&&v.path!=='practice'
   const alerts=folderAlerts(v,dir)
   const delTip=readOnly&&sel.length?READONLY_MSG:'删除'
+  const curOnly=isCurrentRunOnly()
+  const showScopeToggle=!bin&&(!!byPath(v.path)?.mount||v.path==='home')
   return `<div class="fs" data-fs="${id}">
     <div class="fs-location">${tool('fs-back','back','返回','',!v.back.length)}${tool('fs-forward','forward','前进','',!v.forward.length)}${tool('fs-go','up','向上',parent||'',!parent,false,'上一级')}${tool('fs-refresh','refresh','刷新 (F5)')}
       <div class="fs-address" title="${esc(label(v.path))}">${address(v)}</div>
@@ -358,15 +595,16 @@ function view(id){
       tool('fs-delete','trash','删除','',readOnly||!sel.length,true,delTip)}
       ${tool('fs-props','info','属性','',sel.length!==1,true)}
       ${v.path==='home'?'':'<i></i>'+tool('fs-sort-menu','sort','排序','',false,true)}
+      ${showScopeToggle?`<i></i><label class="fs-scope-toggle" title="默认仅显示本次实验新产生的文件；取消勾选可查看历史实验文件"><input type="checkbox" data-fs-scope-toggle ${curOnly?'checked':''}><span>仅显示本次实验文件</span></label>`:''}
       <span class="spacer"></span><span class="fs-layout">${icon('list')} ${v.path==='home'?'平铺':'详细信息'}</span></div>
     <div class="fs-panels">${sidebar(id,v)}
-      <section class="fs-content">${alerts.length?`<div class="fs-alerts">${alerts.map(a=>`<div class="fs-error fs-alert-${a.level}" role="alert">${esc(a.text)}</div>`).join('')}</div>`:''}
+      <section class="fs-content">${filterBanner(v,dir)}${alerts.length?`<div class="fs-alerts">${alerts.map(a=>`<div class="fs-error fs-alert-${a.level}" role="alert">${esc(a.text)}</div>`).join('')}</div>`:''}
         <div class="fs-items" data-scroll="fs-${esc(id+'-'+v.path)}">${v.path==='home'?home(v):details(v)}</div>
       </section></div>
-    <footer class="fs-status"><span>${rows(v).length} 个项目</span>
+    <footer class="fs-status"><span class="fs-total-count">${esc(statusCountText(v,dir))}</span>
       <span class="fs-count">${countText(v)}</span><span class="spacer"></span>
       ${byPath(v.path)?.mount?`<span class="fs-path-hint" title="${esc(label(v.path))}">${esc(label(v.path))}</span>`:''}
-      <span>${R.fileState?.path===v.path?'正在刷新…':bin?'仅虚拟练习文件':readOnly?'课堂文件只读保护':'虚拟练习文件'}</span></footer>
+      <span>${R.fileState?.path===v.path?'正在刷新…':bin?'仅虚拟练习文件':S.path==='C'?'教学模拟 · 虚拟路径':readOnly?'真实数据库 · 只读保护':'虚拟练习文件'}</span></footer>
   </div>`
 }
 function countText(v){
@@ -413,6 +651,16 @@ function attach(){
     }
     const input=$('.fs-address-edit',el)
     if(input&&current()===id&&!R.dialog&&!R.filePopup){input.focus();input.select()}
+    const scopeBox=$('[data-fs-scope-toggle]',el)
+    if(scopeBox&&!scopeBox.dataset.bound){
+      scopeBox.dataset.bound='1'
+      scopeBox.addEventListener('change',()=>{
+        if(R.paused||R.dialog||R.filePopup||R.menu)return
+        setFileScope(scopeBox.checked,{triggerRefresh:true})
+        v.sel=[]
+        U.render()
+      })
+    }
     $('.fs-items',el).addEventListener('click',e=>{
       if(R.paused||R.dialog||R.filePopup||R.menu||e.target.closest('button'))return
       select(id,e.target.closest('[data-entry]')?.dataset.entry||'',e)
@@ -450,24 +698,48 @@ function popup(){
     const sizeText=Number.isFinite(x.bytes)
       ?size(x.bytes)+'（'+fmt(x.bytes)+'）'
       :isDir(x)?'':st==='missing'||st==='moved'?'不可用（文件已缺失或被移走）':st==='permission_denied'?'不可用（缺少读取权限）':x.error?'不可用':''
-    const histLabel=x.historyStateLabel||HISTORY_LABELS[x.historyState]||(hist.length?'已有 msdb 备份历史记录':'仅有磁盘文件（历史不完整）')
-    const chainText=x.chainVerified||x.historyState==='chain_verified'?'已通过恢复链校验':'尚未验证恢复链'
+    const sim=isSimFile(x)
+    const sourceText=x.practice?'虚拟练习文件':sim?'教学模拟（虚拟路径，不触碰本机磁盘）':'真实数据库（本机实际磁盘文件）'
+    const roundText=x.kind==='media'?(isCurrentRunFile(x)?'本次实验产生':'历史实验文件'):''
+    const missingMsdb=st==='history_incomplete'||x.historyState==='file_without_complete_history'||(!hist.length&&!sim&&x.kind==='media')
+    const histLabel=missingMsdb
+      ?'磁盘文件存在，当前未查到完整 msdb 备份历史记录（不代表文件已损坏；还原前需校验文件头与恢复链）'
+      :(x.historyStateLabel||HISTORY_LABELS[x.historyState]||(hist.length?'已有完整备份历史记录':'本轮实验新建备份'))
+    const chainText=(st==='missing'||st==='moved')?'备份文件已缺失，无法用于还原'
+      :(x.chainVerified||x.historyState==='chain_verified')?'已通过恢复链校验'
+      :'尚未验证恢复链（核验通过前不可视为安全可还原）'
     const dbName=x.databaseName||hist[0]?.databaseName||''
+    const backupSetId=x.backupSetId||hist[0]?.backupSetId||hist[0]?.guid||hist[0]?.id||''
+    const expTag=x.experimentName||x.experimentId||hist[0]?.experimentId||''
+    const spaceTag=x.spaceId||S.spaceId||S.meta?.spaceId||''
+    const orphanHint=x.orphanReason||x.chainReason||(missingMsdb?'缺少 msdb 历史记录时，请在 SSMS 还原对话框中通过“设备”添加此文件并点击“重新校验文件头”核验恢复链。':'')
+    const statusText=st==='history_incomplete'
+      ?'文件存在（待核验恢复链）'
+      :(x.statusLabel||STATUS_LABELS[st]||st)+(x.error?' — '+x.error:'')
+    const diagBlock=x.kind==='media'?`<details class="fs-prop-diag" ${missingMsdb||st!=='ok'?'open':''}><summary>诊断与恢复链详情</summary><dl>
+      ${item('关联数据库',dbName||'尚未读取文件头')}
+      ${item('备份历史',histLabel+(hist.length?'（'+hist.length+' 个备份集）':''))}
+      ${item('恢复链状态',chainText)}
+      ${backupSetId?item('备份集标识',String(backupSetId)):''}
+      ${spaceTag?item('所属空间',String(spaceTag)):''}
+      ${expTag?item('实验标识',String(expTag)):''}
+      ${x.physicalPath&&x.physicalPath!==fullPath?item('物理路径',x.physicalPath):''}
+      ${orphanHint?item('诊断说明',orphanHint):''}
+      </dl></details>`:''
     propBody=`<div class="fs-properties"><b>常规</b><section>
       <h3>${icon(x.kind)}<span>${esc(x.name)}</span>${statusBadge(x)}</h3><dl>
       ${item('文件名称',x.name)}
       ${item('文件类型',typeText(x)||x.name)}
+      ${item('数据来源',sourceText)}
+      ${roundText?item('归属轮次',roundText):''}
       ${item('所在路径',fullPath)}
       ${sizeText?item('实际文件大小',sizeText):''}
       ${x.modified?item('修改日期',stamp(x.modified)):''}
       ${x.deleted?item('原位置',x.from)+item('删除日期',stamp(x.deleted)):''}
       ${item('属性',fullAttrText(x))}
-      ${x.kind==='media'?item('文件状态',(x.statusLabel||STATUS_LABELS[st]||st)+(x.error?' — '+x.error:'')):''}
-      ${x.kind==='media'&&dbName?item('关联数据库',dbName):''}
-      ${x.kind==='media'?item('备份历史',histLabel+(hist.length?'（'+hist.length+' 个备份集）':'')):''}
-      ${x.kind==='media'?item('恢复链状态',chainText):''}
+      ${x.kind==='media'?item('文件状态',statusText):''}
       ${x.body?item('内容',x.body):''}
-      </dl>${x.practice?'':`<p class="fs-readonly-note">${esc(READONLY_MSG)}</p>`}</section></div>`
+      </dl>${diagBlock}${x.practice?'':`<p class="fs-readonly-note">${esc(READONLY_MSG)}</p>`}</section></div>`
   }
   return `<div class="fs-shade"><section role="dialog" aria-modal="true" aria-label="${esc(titleText)}" class="fs-popup">
     <header>${icon(props?x.kind:'bin')} ${esc(titleText)}<span class="spacer"></span>${tool('fs-cancel','close','关闭')}</header>
@@ -552,6 +824,9 @@ function action(a,val,el,e){
   else if(a==='fs-forward'&&v.forward.length)navigate(id,v.forward.pop(),'forward')
   else if(a==='fs-refresh'){v.error='';pendingRefresh=false;U.render();if(id==='pc')refresh({keepSelection:true,silent:false})}
   else if(a==='fs-address'){v.address=true;U.render()}
+  else if(a==='fs-scope-all'){setFileScope(false,{triggerRefresh:true});v.sel=[];U.render()}
+  else if(a==='fs-scope-current'){setFileScope(true,{triggerRefresh:false});v.sel=[];U.render()}
+  else if(a==='fs-toggle-scope'){setFileScope(!isCurrentRunOnly(),{triggerRefresh:true});v.sel=[];U.render()}
   else if(a==='fs-open'&&sel.length===1)openEntry(id,sel[0])
   else if(a==='fs-sort-menu'){
     const b=el.getBoundingClientRect()
@@ -578,9 +853,11 @@ function action(a,val,el,e){
 function input(el){
   if(!el.hasAttribute('data-fs-search'))return false
   const id=itemOf(el),v=state(id),parent=el.closest('[data-fs]')
+  const dir=locationOf(v.path)||locationOf('home')
   v.search=el.value
   $('.fs-items',parent).innerHTML=v.path==='home'?home(v):details(v)
-  $('.fs-status>span',parent).textContent=rows(v).length+' 个项目'
+  const totalEl=$('.fs-total-count',parent)||$('.fs-status>span',parent)
+  if(totalEl)totalEl.textContent=statusCountText(v,dir)
   select(id,'');U.defer()
   return true
 }
@@ -623,5 +900,7 @@ function keys(e){
   return false
 }
 g.Explorer24={configure,view,attach,shown,onFocus,title,action,input,keys,context,contextView,dismiss,back,double,popup,full,
-  tree,mounts,byPath,children,filesAt,inspect,info,fmt,stamp,size,refresh}
+  tree,mounts,byPath,children,filesAt,rawFilesAt,getFilterStats,filterMediaFiles,filterHistoryList,
+  getFileScope,setFileScope,isCurrentRunOnly,isCurrentRunFile,isCurrentRunHistory,
+  inspect,info,fmt,stamp,size,refresh}
 })(globalThis)

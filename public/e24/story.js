@@ -696,8 +696,9 @@ function action(a,v){
       if(!R.quiet){
         g.SFX24?.playPhoneRing?.()
         const first=getPhoneScript().lines[0]
+        const generation=R.generation
         setTimeout(()=>{
-          if(S.phone===0&&!R.paused){
+          if(generation===R.generation&&S.phone===0&&!R.paused){
             g.SFX24?.stopPhoneRing?.()
             if(first&&!first.subtitleOnly&&first.cue)voice(first.cue)
           }
