@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "ag14.shoulder-calibration.v1",
+  "officeCanvas": {
+    "w": 1344,
+    "h": 756
+  },
+  "rigs": {
+    "A": {
+      "seat": "A",
+      "side": "left",
+      "rigPrefix": "chen",
+      "aliases": ["chen", "A", "seat-a"],
+      "officeScreen": { "x": 468.65, "y": 399.7, "w": 112, "h": 71.4 },
+      "seatBox": [377.01, 355.52, 187.02, 332.29],
+      "durations": { "first": 3000, "daily": 700, "drama": 1650, "exit": 980 },
+      "mouseImg": { "x": 1326, "y": 856 },
+      "restFocusX": 625,
+      "otsFocusX": 662,
+      "povFocusRatio": { "x": 0.5, "y": 0.58, "zoom": 1.04 },
+      "handBase": { "tx": 3.2, "ty": 14.5, "scale": 0.72 },
+      "shoulderOrigin": "22% 76%",
+      "otsPlate": {
+        "w": 1344,
+        "h": 756,
+        "file": "chen-ots-plate.png",
+        "bezelInnerQuad": [[598.03, 189.66], [1073.81, 204.83], [1058.94, 519.33], [581.48, 480.41]],
+        "desktopQuad": [[596.33, 187.8], [1075.69, 203.09], [1060.65, 521.27], [579.58, 482.06]]
+      },
+      "povPlate": {
+        "w": 1672,
+        "h": 941,
+        "file": "chen-pov-plate.png",
+        "bezelInnerQuad": [[324.2, 92.2], [1345.8, 92.2], [1345.8, 623.8], [324.2, 623.8]],
+        "desktopQuad": [[322.4, 90.4], [1347.6, 90.4], [1347.6, 625.6], [322.4, 625.6]]
+      },
+      "povHandFile": "chen-pov-hand.png",
+      "shoulderFgFile": "chen-shoulder-fg.png",
+      "seatFallbackFile": "../portraits/seat-chen.png"
+    },
+    "B": {
+      "seat": "B",
+      "side": "right",
+      "rigPrefix": "tang",
+      "aliases": ["tang", "B", "seat-b"],
+      "officeScreen": { "x": 738.5, "y": 400.05, "w": 113.4, "h": 70.7 },
+      "seatBox": [766.62, 365.89, 171.21, 321.92],
+      "durations": { "first": 3120, "daily": 720, "drama": 1700, "exit": 1020 },
+      "mouseImg": { "x": 1018, "y": 716 },
+      "restFocusX": 719,
+      "otsFocusX": 682,
+      "povFocusRatio": { "x": 0.66, "y": 0.66, "zoom": 1.22 },
+      "handBase": { "tx": -1.5, "ty": 15.5, "scale": 0.74 },
+      "shoulderOrigin": "78% 76%",
+      "otsPlate": {
+        "w": 1344,
+        "h": 756,
+        "file": "tang-ots-plate.png",
+        "bezelInnerQuad": [[207.78, 204.7], [635.93, 214.78], [650.02, 483.73], [223.81, 532.22]],
+        "desktopQuad": [[205.89, 202.85], [637.64, 213.02], [651.91, 485.33], [222.11, 534.23]]
+      },
+      "povPlate": {
+        "w": 1344,
+        "h": 756,
+        "file": "tang-pov-plate.png",
+        "bezelInnerQuad": [[268.2, 158.2], [887.8, 158.2], [887.8, 526.8], [268.2, 526.8]],
+        "desktopQuad": [[266.4, 156.4], [889.6, 156.4], [889.6, 528.6], [266.4, 528.6]]
+      },
+      "povHandFile": "tang-pov-hand.png",
+      "shoulderFgFile": "tang-shoulder-fg.png",
+      "seatFallbackFile": "../portraits/seat-tang.png"
+    }
+  }
+}

@@ -141,5 +141,5 @@ function action(a,v){
   }else return false
   U.render();return true
 }
-g.Room24={action,view,idle,shop}
+g.Room24={action,view,idle,shop,syncAudio:syncOfficeMoodAndAudio}
 })(globalThis)

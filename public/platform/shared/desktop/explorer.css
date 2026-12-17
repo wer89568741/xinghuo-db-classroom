@@ -1,0 +1,650 @@
+/* ==========================================================================
+   AG14 共享文件资源管理器（此电脑）与虚拟回收站样式
+   模拟模式标注虚拟路径，真实模式只展示后端许可范围内核实的文件与只读保护提示
+   ========================================================================== */
+
+.frame:is(.frame-pc, .frame-bin) {
+  width: min(76em, 86%);
+  height: min(44em, 85%);
+}
+
+.frame:is(.frame-pc, .frame-bin) .frame-title {
+  background: #dce8f6;
+  padding: 0.3em 0 0 0.6em;
+}
+
+.frame:is(.frame-pc, .frame-bin) .frame-title > .d-icon {
+  height: 2.35em;
+  width: 2.25em;
+  padding: 0.47em 0 0.47em 0.65em;
+  border-radius: 8px 0 0;
+  background: #f5f8fc;
+}
+
+.frame:is(.frame-pc, .frame-bin) .frame-title strong {
+  display: flex;
+  align-items: center;
+  height: 2.35em;
+  min-width: min(13em, 40vw);
+  margin: 0;
+  padding: 0 1.1em 0 0.6em;
+  background: #f5f8fc;
+  border-radius: 0 8px 0 0;
+}
+
+.frame:is(.frame-pc, .frame-bin) .frame-title button {
+  margin-bottom: 0.2em;
+}
+
+.fs,
+.fs-popup,
+.fs-menu {
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  font-size: var(--ui, 15px);
+  line-height: 1.45;
+  color: #1c2330;
+}
+
+.fs {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  user-select: none;
+  background: #ffffff;
+}
+
+.fs button:hover:not(:disabled),
+.fs-menu button:hover:not(:disabled),
+.fs-popup .fs-tool:hover {
+  background: #e3edf6;
+}
+
+.fs-location,
+.fs-command,
+.fs-status,
+.fs-popup header,
+.fs-popup footer {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.48em 0.72em;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.fs-location {
+  background: #f5f8fc;
+  padding-block: 0.62em;
+}
+
+.fs-command {
+  padding-block: 0.44em;
+  border-bottom: 1px solid #e6e6e6;
+  gap: 0.52em;
+}
+
+.fs-command > i {
+  height: 1.45em;
+  width: 1px;
+  background: #dedede;
+}
+
+.fs-tool {
+  padding: 0.38em 0.52em;
+  border-radius: 4px;
+  display: inline-flex;
+  gap: 0.42em;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.3;
+  flex: none;
+}
+
+.fs-tool .d-line,
+.fs-layout .d-line {
+  width: 1.24em;
+  height: 1.24em;
+}
+
+.fs-command .d-line {
+  color: #2264af;
+}
+
+.fs-search,
+.fs-address {
+  display: flex;
+  gap: 0.32em;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e1e5e9;
+  border-radius: 6px;
+  min-width: 0;
+  padding: 0.2em 0.55em;
+  box-shadow: 0 1px 2px rgba(23, 45, 90, 0.04);
+}
+
+.fs-address {
+  flex: 1;
+  padding-inline: 0.2em;
+}
+
+.fs-search {
+  width: 26%;
+  flex: none;
+}
+
+.fs-search input,
+.fs-address-edit {
+  background: none;
+  border: none;
+  min-width: 0;
+  width: 100%;
+  height: 1.82em;
+  outline: none;
+  color: inherit;
+}
+
+.fs-address-edit {
+  padding-inline: 0.6em;
+}
+
+.fs-search:focus-within,
+.fs-address:has(input:focus) {
+  border-bottom: 2px solid #0067c0;
+}
+
+.fs-crumbs {
+  display: flex;
+  gap: 0.16em;
+  align-items: center;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.fs-crumbs button {
+  flex: none;
+  border-radius: 4px;
+  height: 1.82em;
+  padding: 0 0.42em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+}
+
+.fs-crumbs > span {
+  color: #526375;
+}
+
+.fs-crumbs button.crumb-fill {
+  min-width: 1.6em;
+  flex: 1;
+}
+
+.fs-crumbs button.crumb-fill:hover {
+  background: transparent;
+}
+
+.fs-crumbs > *[hidden] {
+  display: none;
+}
+
+.fs-crumbs .crumb-ellipsis {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #53677c;
+}
+
+.fs-layout {
+  padding: 0 0.65em 0 0.82em;
+  border-left: 1px solid #dddddd;
+  margin-left: 0.65em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+}
+
+.fs-panels {
+  display: grid;
+  grid-template-columns: clamp(10em, 22%, 17.5em) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.fs-nav {
+  padding: 0.62em 0.36em;
+  overflow: auto;
+  scrollbar-width: thin;
+  border-right: 1px solid #e4e4e4;
+}
+
+.fs-nav hr,
+.fs-menu hr {
+  border: none;
+  border-top: 1px solid #e3e5ea;
+  margin: 0.62em;
+}
+
+.fs-nav button,
+.fs-tree-node {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  white-space: nowrap;
+  width: 100%;
+  min-width: 0;
+  padding: 0.4em 0.52em 0.4em min(calc(0.2em + var(--level, 0) * 0.72em), 24%);
+  border-radius: 4px;
+  gap: 0.38em;
+  line-height: 1.4;
+}
+
+.fs-nav > button {
+  padding-left: 1.2em;
+}
+
+.fs-nav .on {
+  background: #e9f2fb;
+}
+
+.fs-tree .tree-caret {
+  width: 1.12em;
+  color: #757f8c;
+  text-align: center;
+  flex: none;
+}
+
+.fs-tree-node .d-icon {
+  height: 1.24em;
+  width: 1.24em;
+  flex: none;
+}
+
+.fs-tree-node > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fs-content {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-flow: column;
+  container: filepane / inline-size;
+}
+
+.fs-items {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  padding: 0 0.4em 0.4em 0.7em;
+}
+
+.fs-group {
+  font-size: 1em;
+  font-weight: 600;
+  padding: 0.48em 0.25em;
+  margin: 0.52em 0 0.32em;
+  color: #1d3045;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.fs-group::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #e7ebf1;
+}
+
+.fs-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  padding: 0 0.48em 0.8em;
+}
+
+.fs-tiles > [data-entry] {
+  display: flex;
+  align-items: center;
+  gap: 0.72em;
+  min-width: min(16em, 96%);
+  padding: 0.55em 0.7em;
+  border-radius: 4px;
+}
+
+.fs-tiles .d-icon {
+  width: 3.3em;
+  height: 3.3em;
+}
+
+.fs-tiles small {
+  display: block;
+  color: #606979;
+  margin-top: 0.2em;
+}
+
+.fs-tiles small.danger {
+  color: #a82424;
+}
+
+.fs-table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: left;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.fs-table th {
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  font-weight: 400;
+  z-index: 1;
+  color: #364c68;
+  border-right: 1px solid #e6e8ec;
+}
+
+.fs-table th button {
+  width: 100%;
+  text-align: left;
+  padding: 0.48em 0.68em;
+}
+
+.fs-table .col-name { width: 35%; }
+.fs-table .col-modified,
+.fs-table .col-deleted { width: 19%; }
+.fs-table .col-type { width: 17%; }
+.fs-table .col-bytes { width: 13%; }
+.fs-table .col-attributes { width: 16%; }
+
+.fs-table .col-bytes,
+.fs-table .col-bytes button,
+.fs-table td[data-bytes] {
+  text-align: right;
+}
+
+.fs-table td {
+  height: 2.38em;
+  padding: 0.25em 0.66em;
+  color: #4c5462;
+}
+
+.fs-table td:first-child {
+  color: #14202c;
+}
+
+.fs-table td > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.44em;
+  flex-wrap: wrap;
+}
+
+.fs-table td .d-icon {
+  width: 1.38em;
+  height: 1.38em;
+  flex: none;
+}
+
+.fs-table .fs-row-err td:first-child { color: #8f2424; }
+.fs-table .fs-row-warn td:first-child { color: #6f4508; }
+
+.fs-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05em 0.44em;
+  border-radius: 999px;
+  font-size: 0.78em;
+  line-height: 1.42;
+  font-weight: 500;
+  flex: none;
+}
+
+.fs-badge-ok { background: #e6f6ec; color: #146c38; border: 1px solid #b8e3c7; }
+.fs-badge-warn { background: #fff4db; color: #8a4f06; border: 1px solid #f0d08a; }
+.fs-badge-err { background: #fdecec; color: #a51d24; border: 1px solid #f3bcbc; }
+.fs-badge-sim { background: #edf5fc; color: #13538a; border: 1px solid #bdd9f2; }
+
+.fs [data-entry] {
+  cursor: default;
+  outline-offset: -1px;
+}
+
+.fs [data-entry]:hover {
+  background: #eaf4ff;
+}
+
+.fs [data-entry][aria-selected="true"] {
+  background: #c8e5ff;
+  outline: 1px solid #90c6f7;
+  outline-offset: -1px;
+}
+
+.fs [data-entry]:focus-visible {
+  outline: 1px dotted #153568;
+  outline-offset: -1px;
+}
+
+.fs-status {
+  border-top: 1px solid #e7e9ed;
+  padding: 0.52em 1em;
+  font-size: 0.9em;
+  color: #40536c;
+  gap: 0.8em;
+}
+
+.fs-path-hint {
+  max-width: 42%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #5a6b80;
+}
+
+.fs-empty {
+  margin: 1.6em auto;
+  text-align: center;
+  color: #667588;
+}
+
+.fs-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border-bottom: 1px solid #e8d9c0;
+}
+
+.fs-error {
+  padding: 0.45em 0.8em;
+  background: #fff3df;
+  color: #8c3e0a;
+  overflow-wrap: anywhere;
+  font-size: 0.92em;
+}
+
+.fs-alert-error { background: #fdeeee; color: #991b1b; }
+.fs-alert-warn { background: #fff6e0; color: #824906; }
+.fs-alert-info { background: #eef6fd; color: #164f82; }
+
+/* 右键菜单与属性/确认弹窗 */
+.fs-menu {
+  position: fixed;
+  z-index: 80;
+  box-shadow: 0 7px 18px rgba(13, 29, 51, 0.22);
+  background: rgba(249, 251, 254, 0.98);
+  padding: 0.3em;
+  width: 14.5em;
+  border-radius: 8px;
+  border: 1px solid #bbc4ce;
+}
+
+.fs-menu button {
+  width: 100%;
+  text-align: left;
+  padding: 0.46em 0.9em;
+  border-radius: 5px;
+}
+
+.fs-menu button:disabled {
+  color: #8c96a4;
+}
+
+.fs-shade {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 46, 77, 0.14);
+  display: grid;
+  place-items: center;
+  z-index: 65;
+}
+
+.fs-popup {
+  width: min(35em, 94vw);
+  background: #f1f4f9;
+  border: 1px solid #b0bbc8;
+  box-shadow: 0 15px 54px rgba(6, 19, 39, 0.35);
+  border-radius: 9px;
+  max-height: 92vh;
+  overflow: auto;
+}
+
+.fs-popup header {
+  padding: 0.25em 0.35em 0.3em 0.75em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.fs-popup .fs-tool {
+  padding: 0.55em 0.75em;
+}
+
+.fs-popup .fs-tool:hover {
+  background: #ce2424;
+  color: #ffffff;
+}
+
+.fs-popup > p {
+  padding: 1em;
+  margin: 0;
+  background: #ffffff;
+  line-height: 1.75;
+}
+
+.fs-popup footer {
+  justify-content: flex-end;
+  gap: 0.55em;
+}
+
+.fs-popup footer button {
+  background: #ffffff;
+  border: 1px solid #a8b5c5;
+  border-radius: 4px;
+  min-width: 5.1em;
+  padding: 0.3em 0.82em;
+}
+
+.fs-popup footer button:first-of-type {
+  border-color: #006ac4;
+}
+
+.fs-popup footer button:hover {
+  background: #e0edff;
+}
+
+.fs-properties {
+  padding: 0.6em 0.8em 0;
+}
+
+.fs-properties > b {
+  display: inline-block;
+  background: #ffffff;
+  padding: 0.3em 0.84em;
+  font-weight: 500;
+  border: 1px solid #cfd4dc;
+  border-bottom: none;
+  border-radius: 5px 5px 0 0;
+}
+
+.fs-properties section {
+  background: #ffffff;
+  border: 1px solid #cfd4dc;
+  padding: 0.5em 1.2em 0.9em;
+  user-select: text;
+}
+
+.fs-properties h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e1e4e9;
+  padding-bottom: 0.75em;
+  margin: 0.3em 0 0.75em;
+  font-weight: 500;
+  font-size: 1em;
+  overflow-wrap: anywhere;
+}
+
+.fs-properties h3 .d-icon {
+  width: 2.35em;
+  height: 2.35em;
+  flex: none;
+}
+
+.fs-properties dl {
+  display: grid;
+  grid-template-columns: 6.8em minmax(0, 1fr);
+  gap: 0.62em 0.82em;
+  margin: 0;
+}
+
+.fs-properties dt { color: #4e5d70; }
+.fs-properties dd { margin: 0; overflow-wrap: anywhere; }
+
+.fs-readonly-note {
+  margin: 0.85em 0 0;
+  padding: 0.55em 0.75em;
+  background: #f4f8fd;
+  border: 1px solid #cfe0f4;
+  border-radius: 5px;
+  color: #27476e;
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+
+@container (max-width: 930px) {
+  .fs-search { width: 20%; }
+  .fs-panels { grid-template-columns: 10.2em minmax(0, 1fr); }
+  .fs-table td { padding-inline: 0.42em; }
+  .fs-layout { display: none; }
+  .fs-command { gap: 0.2em; }
+  .fs-path-hint { max-width: 30%; }
+}
+
+@container (max-width: 760px) {
+  .fs-search { display: none; }
+  .fs-command { overflow-x: auto; }
+  .fs-nav .fs-tree .fs-tree-node { padding-left: 0.1em; }
+  .fs-panels { grid-template-columns: 8.7em minmax(0, 1fr); }
+  .fs-status { overflow-x: auto; }
+  .fs-path-hint { display: none; }
+}
+
+@container filepane (max-width: 46em) {
+  .fs-items { padding-inline: 0.25em; }
+  .fs-table { table-layout: fixed; font-size: 0.93em; }
+  .fs-table th, .fs-table td { white-space: normal; overflow-wrap: anywhere; }
+  .fs-table th button, .fs-table td { padding: 0.42em 0.32em; }
+  .fs-table td { vertical-align: top; }
+  .fs-table tbody td { border-bottom: 1px solid #edf0f4; }
+}
+
+@container filepane (max-width: 34em) {
+  .fs-table .col-attributes { display: none; }
+  .fs-table .col-name { width: 40%; }
+  .fs-table .col-modified, .fs-table .col-deleted { width: 24%; }
+  .fs-table .col-type { width: 19%; }
+  .fs-table .col-bytes { width: 17%; }
+}

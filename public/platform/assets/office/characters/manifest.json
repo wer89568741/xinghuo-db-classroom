@@ -1,0 +1,836 @@
+{
+  "canvas": {
+    "w": 1344,
+    "h": 756
+  },
+  "characters": {
+    "chen": {
+      "seated": {
+        "work": {
+          "file": "chen/seat-work.png",
+          "x": 377.01,
+          "y": 355.52,
+          "w": 187.02,
+          "h": 332.29
+        },
+        "slack": {
+          "file": "chen/seat-slack.png",
+          "x": 363.67,
+          "y": 355.52,
+          "w": 184.31,
+          "h": 332.05
+        }
+      },
+      "sprites": {
+        "idle": {
+          "file": "chen/idle.png",
+          "w": 136,
+          "h": 262,
+          "ax": 68.0,
+          "ay": 262
+        },
+        "front_a": {
+          "file": "chen/front_a.png",
+          "w": 137,
+          "h": 262,
+          "ax": 68.5,
+          "ay": 262
+        },
+        "front_b": {
+          "file": "chen/front_b.png",
+          "w": 136,
+          "h": 262,
+          "ax": 68.0,
+          "ay": 262
+        },
+        "coffee": {
+          "file": "chen/coffee.png",
+          "w": 136,
+          "h": 262,
+          "ax": 68.0,
+          "ay": 262
+        },
+        "back_a": {
+          "file": "chen/back_a.png",
+          "w": 134,
+          "h": 262,
+          "ax": 67.0,
+          "ay": 262
+        },
+        "back_b": {
+          "file": "chen/back_b.png",
+          "w": 133,
+          "h": 262,
+          "ax": 66.5,
+          "ay": 262
+        },
+        "side_a": {
+          "file": "chen/side_a.png",
+          "w": 129,
+          "h": 262,
+          "ax": 64.5,
+          "ay": 262
+        },
+        "side_b": {
+          "file": "chen/side_b.png",
+          "w": 129,
+          "h": 262,
+          "ax": 64.5,
+          "ay": 262
+        },
+        "stand_ask": {
+          "file": "chen/stand_ask.png",
+          "w": 143,
+          "h": 264,
+          "ax": 71.5,
+          "ay": 264
+        },
+        "coffee_brew": {
+          "file": "chen/coffee_brew.png",
+          "w": 131,
+          "h": 260,
+          "ax": 65.5,
+          "ay": 260
+        },
+        "stand_wave": {
+          "file": "chen/stand_wave.png",
+          "w": 150,
+          "h": 264,
+          "ax": 75.0,
+          "ay": 264
+        },
+        "stand_rise": {
+          "file": "chen/stand_rise.png",
+          "w": 133,
+          "h": 255,
+          "ax": 66.5,
+          "ay": 255
+        },
+        "seat_stretch": {
+          "file": "chen/seat_stretch.png",
+          "w": 175,
+          "h": 258,
+          "ax": 87.5,
+          "ay": 258
+        },
+        "seat_look_neighbor": {
+          "file": "chen/seat_look_neighbor.png",
+          "w": 132,
+          "h": 244,
+          "ax": 66.0,
+          "ay": 244
+        },
+        "seat_scratch_head": {
+          "file": "chen/seat_scratch_head.png",
+          "w": 123,
+          "h": 240,
+          "ax": 61.5,
+          "ay": 240
+        },
+        "seat_snack": {
+          "file": "chen/seat_snack.png",
+          "w": 124,
+          "h": 242,
+          "ax": 62.0,
+          "ay": 242
+        },
+        "walk_side_0": {
+          "file": "chen/walk_side_0.png",
+          "w": 127,
+          "h": 260,
+          "ax": 63.5,
+          "ay": 260
+        },
+        "walk_side_1": {
+          "file": "chen/walk_side_1.png",
+          "w": 126,
+          "h": 262,
+          "ax": 63.0,
+          "ay": 262
+        },
+        "walk_side_2": {
+          "file": "chen/walk_side_2.png",
+          "w": 125,
+          "h": 264,
+          "ax": 62.5,
+          "ay": 264
+        },
+        "walk_side_3": {
+          "file": "chen/walk_side_3.png",
+          "w": 126,
+          "h": 262,
+          "ax": 63.0,
+          "ay": 262
+        },
+        "walk_side_4": {
+          "file": "chen/walk_side_4.png",
+          "w": 126,
+          "h": 262,
+          "ax": 63.0,
+          "ay": 262
+        },
+        "walk_side_5": {
+          "file": "chen/walk_side_5.png",
+          "w": 125,
+          "h": 260,
+          "ax": 62.5,
+          "ay": 260
+        },
+        "walk_side_6": {
+          "file": "chen/walk_side_6.png",
+          "w": 126,
+          "h": 263,
+          "ax": 63.0,
+          "ay": 263
+        },
+        "walk_side_7": {
+          "file": "chen/walk_side_7.png",
+          "w": 126,
+          "h": 262,
+          "ax": 63.0,
+          "ay": 262
+        }
+      }
+    },
+    "tang": {
+      "seated": {
+        "work": {
+          "file": "tang/seat-work.png",
+          "x": 766.62,
+          "y": 365.89,
+          "w": 171.21,
+          "h": 321.92
+        },
+        "slack": {
+          "file": "tang/seat-slack.png",
+          "x": 754.02,
+          "y": 365.89,
+          "w": 173.44,
+          "h": 321.92
+        }
+      },
+      "sprites": {
+        "idle": {
+          "file": "tang/idle.png",
+          "w": 116,
+          "h": 254,
+          "ax": 58.0,
+          "ay": 254
+        },
+        "front_a": {
+          "file": "tang/front_a.png",
+          "w": 110,
+          "h": 255,
+          "ax": 55.0,
+          "ay": 255
+        },
+        "front_b": {
+          "file": "tang/front_b.png",
+          "w": 112,
+          "h": 255,
+          "ax": 56.0,
+          "ay": 255
+        },
+        "coffee": {
+          "file": "tang/coffee.png",
+          "w": 111,
+          "h": 254,
+          "ax": 55.5,
+          "ay": 254
+        },
+        "back_a": {
+          "file": "tang/back_a.png",
+          "w": 123,
+          "h": 254,
+          "ax": 61.5,
+          "ay": 254
+        },
+        "back_b": {
+          "file": "tang/back_b.png",
+          "w": 111,
+          "h": 254,
+          "ax": 55.5,
+          "ay": 254
+        },
+        "side_a": {
+          "file": "tang/side_a.png",
+          "w": 131,
+          "h": 254,
+          "ax": 65.5,
+          "ay": 254
+        },
+        "side_b": {
+          "file": "tang/side_b.png",
+          "w": 130,
+          "h": 254,
+          "ax": 65.0,
+          "ay": 254
+        },
+        "walk_side_0": {
+          "file": "tang/walk_side_0.png",
+          "w": 133,
+          "h": 253,
+          "ax": 66.5,
+          "ay": 253
+        },
+        "walk_side_1": {
+          "file": "tang/walk_side_1.png",
+          "w": 131,
+          "h": 254,
+          "ax": 65.5,
+          "ay": 254
+        },
+        "walk_side_2": {
+          "file": "tang/walk_side_2.png",
+          "w": 131,
+          "h": 254,
+          "ax": 65.5,
+          "ay": 254
+        },
+        "walk_side_3": {
+          "file": "tang/walk_side_3.png",
+          "w": 130,
+          "h": 254,
+          "ax": 65.0,
+          "ay": 254
+        },
+        "walk_side_4": {
+          "file": "tang/walk_side_4.png",
+          "w": 133,
+          "h": 253,
+          "ax": 66.5,
+          "ay": 253
+        },
+        "walk_side_5": {
+          "file": "tang/walk_side_5.png",
+          "w": 131,
+          "h": 255,
+          "ax": 65.5,
+          "ay": 255
+        },
+        "walk_side_6": {
+          "file": "tang/walk_side_6.png",
+          "w": 131,
+          "h": 256,
+          "ax": 65.5,
+          "ay": 256
+        },
+        "walk_side_7": {
+          "file": "tang/walk_side_7.png",
+          "w": 130,
+          "h": 255,
+          "ax": 65.0,
+          "ay": 255
+        },
+        "stand_peek": {
+          "file": "tang/stand_peek.png",
+          "w": 132,
+          "h": 259,
+          "ax": 66.0,
+          "ay": 259
+        },
+        "coffee_brew": {
+          "file": "tang/coffee_brew.png",
+          "w": 138,
+          "h": 249,
+          "ax": 69.0,
+          "ay": 249
+        },
+        "stand_wave": {
+          "file": "tang/stand_wave.png",
+          "w": 119,
+          "h": 266,
+          "ax": 59.5,
+          "ay": 266
+        },
+        "stand_rise": {
+          "file": "tang/stand_rise.png",
+          "w": 121,
+          "h": 245,
+          "ax": 60.5,
+          "ay": 245
+        },
+        "seat_stretch": {
+          "file": "tang/seat_stretch.png",
+          "w": 146,
+          "h": 248,
+          "ax": 73.0,
+          "ay": 248
+        },
+        "seat_look_neighbor": {
+          "file": "tang/seat_look_neighbor.png",
+          "w": 123,
+          "h": 236,
+          "ax": 61.5,
+          "ay": 236
+        },
+        "seat_drink_coffee": {
+          "file": "tang/seat_drink_coffee.png",
+          "w": 142,
+          "h": 236,
+          "ax": 71.0,
+          "ay": 236
+        },
+        "seat_fix_hair": {
+          "file": "tang/seat_fix_hair.png",
+          "w": 115,
+          "h": 235,
+          "ax": 57.5,
+          "ay": 235
+        }
+      }
+    },
+    "lu": {
+      "seated": {
+        "work": {
+          "file": "lu/seat-work.png",
+          "x": 527.96,
+          "y": 225.32,
+          "w": 119.08,
+          "h": 224.58
+        },
+        "slack": {
+          "file": "lu/seat-slack.png",
+          "x": 527.96,
+          "y": 225.56,
+          "w": 139.09,
+          "h": 236.44
+        }
+      },
+      "sprites": {
+        "idle": {
+          "file": "lu/idle.png",
+          "w": 134,
+          "h": 275,
+          "ax": 67.0,
+          "ay": 275
+        },
+        "front_a": {
+          "file": "lu/front_a.png",
+          "w": 134,
+          "h": 275,
+          "ax": 67.0,
+          "ay": 275
+        },
+        "front_b": {
+          "file": "lu/front_b.png",
+          "w": 135,
+          "h": 275,
+          "ax": 67.5,
+          "ay": 275
+        },
+        "coffee": {
+          "file": "lu/coffee.png",
+          "w": 134,
+          "h": 275,
+          "ax": 67.0,
+          "ay": 275
+        },
+        "back_a": {
+          "file": "lu/back_a.png",
+          "w": 141,
+          "h": 275,
+          "ax": 70.5,
+          "ay": 275
+        },
+        "back_b": {
+          "file": "lu/back_b.png",
+          "w": 140,
+          "h": 275,
+          "ax": 70.0,
+          "ay": 275
+        },
+        "side_a": {
+          "file": "lu/side_a.png",
+          "w": 132,
+          "h": 275,
+          "ax": 66.0,
+          "ay": 275
+        },
+        "side_b": {
+          "file": "lu/side_b.png",
+          "w": 131,
+          "h": 275,
+          "ax": 65.5,
+          "ay": 275
+        },
+        "stand_guide": {
+          "file": "lu/stand_guide.png",
+          "w": 148,
+          "h": 278,
+          "ax": 74.0,
+          "ay": 278
+        },
+        "coffee_brew": {
+          "file": "lu/coffee_brew.png",
+          "w": 132,
+          "h": 275,
+          "ax": 66.0,
+          "ay": 275
+        },
+        "stand_wave": {
+          "file": "lu/stand_wave.png",
+          "w": 142,
+          "h": 276,
+          "ax": 71.0,
+          "ay": 276
+        },
+        "stand_rise": {
+          "file": "lu/stand_rise.png",
+          "w": 139,
+          "h": 270,
+          "ax": 69.5,
+          "ay": 270
+        },
+        "seat_stretch": {
+          "file": "lu/seat_stretch.png",
+          "w": 177,
+          "h": 274,
+          "ax": 88.5,
+          "ay": 274
+        },
+        "seat_glasses": {
+          "file": "lu/seat_glasses.png",
+          "w": 125,
+          "h": 257,
+          "ax": 62.5,
+          "ay": 257
+        },
+        "seat_think": {
+          "file": "lu/seat_think.png",
+          "w": 124,
+          "h": 255,
+          "ax": 62.0,
+          "ay": 255
+        },
+        "seat_look_camera": {
+          "file": "lu/seat_look_camera.png",
+          "w": 125,
+          "h": 253,
+          "ax": 62.5,
+          "ay": 253
+        }
+      }
+    },
+    "su": {
+      "seated": {
+        "work": {
+          "file": "su/seat-work.png",
+          "x": 669.28,
+          "y": 230.01,
+          "w": 167.26,
+          "h": 229.52
+        },
+        "slack": {
+          "file": "su/seat-slack.png",
+          "x": 669.28,
+          "y": 233.96,
+          "w": 167.75,
+          "h": 228.04
+        }
+      },
+      "sprites": {
+        "idle": {
+          "file": "su/idle.png",
+          "w": 130,
+          "h": 254,
+          "ax": 65.0,
+          "ay": 254
+        },
+        "front_a": {
+          "file": "su/front_a.png",
+          "w": 131,
+          "h": 254,
+          "ax": 65.5,
+          "ay": 254
+        },
+        "front_b": {
+          "file": "su/front_b.png",
+          "w": 130,
+          "h": 254,
+          "ax": 65.0,
+          "ay": 254
+        },
+        "coffee": {
+          "file": "su/coffee.png",
+          "w": 131,
+          "h": 254,
+          "ax": 65.5,
+          "ay": 254
+        },
+        "back_a": {
+          "file": "su/back_a.png",
+          "w": 125,
+          "h": 254,
+          "ax": 62.5,
+          "ay": 254
+        },
+        "back_b": {
+          "file": "su/back_b.png",
+          "w": 125,
+          "h": 254,
+          "ax": 62.5,
+          "ay": 254
+        },
+        "side_a": {
+          "file": "su/side_a.png",
+          "w": 120,
+          "h": 254,
+          "ax": 60.0,
+          "ay": 254
+        },
+        "side_b": {
+          "file": "su/side_b.png",
+          "w": 120,
+          "h": 254,
+          "ax": 60.0,
+          "ay": 254
+        },
+        "stand_wave": {
+          "file": "su/stand_wave.png",
+          "w": 134,
+          "h": 254,
+          "ax": 67.0,
+          "ay": 254
+        },
+        "coffee_brew": {
+          "file": "su/coffee_brew.png",
+          "w": 140,
+          "h": 256,
+          "ax": 70.0,
+          "ay": 256
+        },
+        "stand_rise": {
+          "file": "su/stand_rise.png",
+          "w": 130,
+          "h": 249,
+          "ax": 65.0,
+          "ay": 249
+        },
+        "stand_peek": {
+          "file": "su/stand_peek.png",
+          "w": 132,
+          "h": 254,
+          "ax": 66.0,
+          "ay": 254
+        },
+        "seat_stretch": {
+          "file": "su/seat_stretch.png",
+          "w": 176,
+          "h": 258,
+          "ax": 88.0,
+          "ay": 258
+        },
+        "seat_headphones": {
+          "file": "su/seat_headphones.png",
+          "w": 132,
+          "h": 245,
+          "ax": 66.0,
+          "ay": 245
+        },
+        "seat_startled": {
+          "file": "su/seat_startled.png",
+          "w": 122,
+          "h": 242,
+          "ax": 61.0,
+          "ay": 242
+        },
+        "seat_think": {
+          "file": "su/seat_think.png",
+          "w": 122,
+          "h": 242,
+          "ax": 61.0,
+          "ay": 242
+        }
+      }
+    },
+    "xu": {
+      "seated": {
+        "work": {
+          "file": "xu/seat-work.png",
+          "x": 1028.01,
+          "y": 273.49,
+          "w": 169.73,
+          "h": 274.48
+        },
+        "slack": {
+          "file": "xu/seat-slack.png",
+          "x": 1036.41,
+          "y": 273.74,
+          "w": 197.89,
+          "h": 275.72
+        }
+      },
+      "sprites": {
+        "idle": {
+          "file": "xu/idle.png",
+          "w": 118,
+          "h": 262,
+          "ax": 59.0,
+          "ay": 262
+        },
+        "front_a": {
+          "file": "xu/front_a.png",
+          "w": 119,
+          "h": 262,
+          "ax": 59.5,
+          "ay": 262
+        },
+        "front_b": {
+          "file": "xu/front_b.png",
+          "w": 119,
+          "h": 262,
+          "ax": 59.5,
+          "ay": 262
+        },
+        "coffee": {
+          "file": "xu/coffee.png",
+          "w": 118,
+          "h": 262,
+          "ax": 59.0,
+          "ay": 262
+        },
+        "back_a": {
+          "file": "xu/back_a.png",
+          "w": 114,
+          "h": 262,
+          "ax": 57.0,
+          "ay": 262
+        },
+        "back_b": {
+          "file": "xu/back_b.png",
+          "w": 118,
+          "h": 262,
+          "ax": 59.0,
+          "ay": 262
+        },
+        "side_a": {
+          "file": "xu/side_a.png",
+          "w": 125,
+          "h": 262,
+          "ax": 62.5,
+          "ay": 262
+        },
+        "side_b": {
+          "file": "xu/side_b.png",
+          "w": 125,
+          "h": 262,
+          "ax": 62.5,
+          "ay": 262
+        },
+        "stand_patrol": {
+          "file": "xu/stand_patrol.png",
+          "w": 127,
+          "h": 264,
+          "ax": 63.5,
+          "ay": 264
+        },
+        "stand_nod": {
+          "file": "xu/stand_nod.png",
+          "w": 144,
+          "h": 264,
+          "ax": 72.0,
+          "ay": 264
+        },
+        "coffee_brew": {
+          "file": "xu/coffee_brew.png",
+          "w": 139,
+          "h": 260,
+          "ax": 69.5,
+          "ay": 260
+        },
+        "stand_rise": {
+          "file": "xu/stand_rise.png",
+          "w": 133,
+          "h": 260,
+          "ax": 66.5,
+          "ay": 260
+        },
+        "seat_folder": {
+          "file": "xu/seat_folder.png",
+          "w": 126,
+          "h": 253,
+          "ax": 63.0,
+          "ay": 253
+        },
+        "seat_think": {
+          "file": "xu/seat_think.png",
+          "w": 124,
+          "h": 251,
+          "ax": 62.0,
+          "ay": 251
+        },
+        "seat_look_camera": {
+          "file": "xu/seat_look_camera.png",
+          "w": 120,
+          "h": 253,
+          "ax": 60.0,
+          "ay": 253
+        },
+        "seat_drink_coffee": {
+          "file": "xu/seat_drink_coffee.png",
+          "w": 117,
+          "h": 252,
+          "ax": 58.5,
+          "ay": 252
+        },
+        "walk_side_0": {
+          "file": "xu/walk_side_0.png",
+          "w": 130,
+          "h": 262,
+          "ax": 65.0,
+          "ay": 262
+        },
+        "walk_side_1": {
+          "file": "xu/walk_side_1.png",
+          "w": 125,
+          "h": 262,
+          "ax": 62.5,
+          "ay": 262
+        },
+        "walk_side_2": {
+          "file": "xu/walk_side_2.png",
+          "w": 125,
+          "h": 262,
+          "ax": 62.5,
+          "ay": 262
+        },
+        "walk_side_3": {
+          "file": "xu/walk_side_3.png",
+          "w": 125,
+          "h": 262,
+          "ax": 62.5,
+          "ay": 262
+        },
+        "walk_side_4": {
+          "file": "xu/walk_side_4.png",
+          "w": 129,
+          "h": 262,
+          "ax": 64.5,
+          "ay": 262
+        },
+        "walk_side_5": {
+          "file": "xu/walk_side_5.png",
+          "w": 125,
+          "h": 263,
+          "ax": 62.5,
+          "ay": 263
+        },
+        "walk_side_6": {
+          "file": "xu/walk_side_6.png",
+          "w": 125,
+          "h": 263,
+          "ax": 62.5,
+          "ay": 263
+        },
+        "walk_side_7": {
+          "file": "xu/walk_side_7.png",
+          "w": 125,
+          "h": 262,
+          "ax": 62.5,
+          "ay": 262
+        }
+      }
+    }
+  }
+}

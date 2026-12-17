@@ -6,6 +6,7 @@ import {environmentReport,classroomEnvironment} from '/modules/e24-environment.j
  * 鼠标点击高亮、投影字号缩放与低配模式切换。
  */
 
+import { envCenter } from '/core/env-center.js';
 import { platformBus } from '/core/platform-bus.js';
 import { storage } from '/core/storage.js';
 import { SaveManager } from '/core/save-manager.js';
@@ -13,6 +14,7 @@ import { createShortcutManager } from '/core/shortcut-manager.js';
 import { pluginRegistry } from '/core/plugin-registry.js';
 import { dbPluginDefinition } from '/adapters/db-env-adapter.js';
 import { pythonPluginDefinition } from '/adapters/python-sample-adapter.js';
+import { DUMMY_EXT_PLUGIN } from '/plugins/dummy-ext-test/index.js';
 
 import { mountCourseHall } from '/modules/course-hall.js';
 import { mountLaunchScreen } from '/modules/launch-screen.js';
@@ -28,6 +30,9 @@ if (!pluginRegistry.hasPlugin(dbPluginDefinition.id)) {
 }
 if (!pluginRegistry.hasPlugin(pythonPluginDefinition.id)) {
   pluginRegistry.registerPlugin(pythonPluginDefinition);
+}
+if (!pluginRegistry.hasPlugin(DUMMY_EXT_PLUGIN.id)) {
+  pluginRegistry.registerPlugin(DUMMY_EXT_PLUGIN);
 }
 
 const appRoot = document.getElementById('ag11-app');
@@ -224,12 +229,15 @@ function clearAllRehearsalSaves() {
   showToast('已清理全部课堂预演记录（正式课堂存档未受影响）');
 }
 
+let viewEpoch = 0;
 function destroyMainView() {
+  viewEpoch++;
   state.instances.hall?.destroy?.();
   state.instances.hall = null;
   state.instances.launch?.destroy?.();
   state.instances.launch = null;
   state.instances.classroom?.destroy?.();
+  runningLab = null;
   state.instances.classroom = null;
   destroyEscConsole();
   viewRoot.innerHTML = '';
@@ -269,8 +277,9 @@ function openTeachingPrep({ initialTab = 'materials' } = {}) {
         showToast(modeId==='real'?'开始授课将连接教师机，预演仍用模拟数据库':'开始授课将使用模拟数据库');
         return;
       }
+      state.nextEnvironment = modeId;
       storage.setCourseSettings(state.course.id, { runMode: modeId });
-      showToast('已切换为模拟实验环境，可安全开展教学与预演');
+      showToast(modeId === 'real' ? '仅可使用已配置的受控数据库，连接失败时请切回教学模拟。' : '已选择教学模拟');
     },
     getRehearsalSave: (cid, eid) => storage.getRehearsalSave(cid, eid),
     clearRehearsalSave: (cid, eid) => storage.clearRehearsalSave(cid, eid),
@@ -490,7 +499,7 @@ function ensureEscConsoleMounted() {
       showToast('已重置本课模拟实验环境');
     },
     saveBeforeExit() {
-      persistClassroomSnapshot(state.instances.classroom?.getSnapshot?.() || state.latestSnapshot);
+      persistClassroomSnapshot(state.instances.classroom?.getSnapshot?.() || state.latestSnapshot, true);
     },
     exitToLaunch() {
       shortcutManager.setMenuOpen(false, 'exit-to-launch');
@@ -510,7 +519,28 @@ function ensureEscConsoleMounted() {
   return state.instances.console;
 }
 
-function persistClassroomSnapshot(snapshot) {
+const unified = ep => ep?.runtimeType === 'unified-classroom';
+const activeLab = () => envCenter.getActiveExperiment(state.course.id, state.episode.id);
+
+function labSave(courseId, epId) {
+  if (!unified(state.episode)) return storage.getOfficialSave(courseId, epId);
+  const lab = activeLab();
+  if (!lab) return storage.getOfficialSave(courseId, epId);
+  const saved = storage.getOfficialSave(courseId, epId, lab.id);
+  if (saved) return { ...saved, stageTitle: [lab.name, saved.stageTitle].filter(Boolean).join(' · ') };
+  const snap = lab.simSnapshot;
+  if (snap?.episodeId === epId && snap.courseId === courseId && snap.experimentId === lab.id) {
+    return { classId: lab.id, snapshot: snap, stageIndex: snap.step, stageTitle: snap.stageTitle, updatedAt: lab.updatedAt };
+  }
+  return null;
+}
+
+// Bind writes to the running instance until it has finished saving. Selecting a
+// new lab updates the environment centre before the old classroom is unmounted.
+let runningLab = null;
+let lastSync = 0;
+let savingFailed = false;
+function persistClassroomSnapshot(snapshot, flush = false) {
   if (!snapshot || !state.course || !state.episode) return;
   state.latestSnapshot = snapshot;
   const meta = {
@@ -523,7 +553,20 @@ function persistClassroomSnapshot(snapshot) {
   if (state.classroomMode === 'rehearsal') {
     storage.saveRehearsal(state.course.id, state.episode.id, snapshot, meta);
   } else {
-    storage.saveOfficial(state.course.id, state.episode.id, snapshot, meta);
+    if (runningLab && unified(state.episode)) {
+      meta.classId = runningLab.id;
+      snapshot = { ...snapshot, experimentId: runningLab.id };
+    }
+    const saved = storage.saveOfficial(state.course.id, state.episode.id, snapshot, meta);
+    if (!saved && !savingFailed) showToast('浏览器存储空间不足，本次进度未能保存到本机。');
+    savingFailed = !saved;
+    if (saved && meta.classId && (flush || Date.now() - lastSync > 4000)) {
+      lastSync = Date.now();
+      envCenter.saveExperimentProgress(meta.classId, {
+        progress: { actIndex: meta.stageIndex - 1, actTitle: meta.stageTitle, elapsedSeconds: meta.elapsedSeconds },
+        ...(snapshot.runMode === 'simulation' ? {simSnapshot: saved.snapshot} : {}),
+      }).catch(() => showToast('本机已保存，实验中心同步暂未完成。'));
+    }
   }
 }
 
@@ -594,19 +637,52 @@ function openLaunchView(course, episode) {
   });
 
   state.instances.launch = mountLaunchScreen(viewRoot, {
+    getOfficialSave: labSave,
+    legacy: unified(episode) && storage.getOfficialSave(course.id, episode.id, null),
+    async importLegacy(record) {
+      if (state.starting || state.view !== 'launch' || state.episode !== episode) return;
+      if (record.snapshot.runMode === 'real') {
+        showToast('旧档使用真实环境，请在实验环境中核对原库。');
+        return;
+      }
+      state.starting = true;
+      try {
+        const {experiment} = await envCenter.createExperiment({
+          courseId:course.id, episodeId:episode.id, mode:'simulation', name:'旧版课堂副本',
+          courseTitle:course.title, episodeTitle:episode.title,
+        });
+        if (state.view !== 'launch' || state.episode !== episode || activeLab()?.id !== experiment.id) return;
+        await enterClassroom({mode:'official', startMode:'resume',
+          initialSnapshot:{...record.snapshot, experimentId:experiment.id, runMode:'simulation'}});
+      } finally { state.starting = false; }
+    },
     course,
     episode,
     storage,
     audioFx,
     lowPerf: state.prefs.quality === 'low' || state.prefs.animations === false,
     runEnvCheck,
-    onStartTeaching() {
-      playSfx('click');
-      enterClassroom({ mode: 'official', startMode: 'opening' });
+    async onStartTeaching() {
+      if (state.starting) return;
+      state.starting = true;
+      try {
+        playSfx('click');
+        const lab = activeLab();
+        if (unified(episode) || episode.runtimeType === 'e24-iframe') {
+          const runMode = state.nextEnvironment || 'simulation';
+          if (!lab || lab.mode !== runMode || lab.archived || lab.hidden ||
+              (unified(episode) && labSave(course.id, episode.id))) {
+            await envCenter.createExperiment({courseId:course.id, episodeId:episode.id,
+              courseTitle:course.title, episodeTitle:episode.title, mode:runMode});
+          }
+        }
+        if (state.view === 'launch' && state.episode === episode)
+          await enterClassroom({ mode: 'official', startMode: 'opening' });
+      } finally { state.starting = false; }
     },
     onContinueTeaching({ save } = {}) {
       playSfx('click');
-      const rec = save || storage.getOfficialSave(course.id, episode.id);
+      const rec = labSave(course.id, episode.id);
       if (!rec) {
         showToast('本课暂无课堂存档，请点击「开始授课」');
         return;
@@ -652,14 +728,21 @@ async function enterClassroom({
   closeSystemSettings();
   destroyMainView();
 
+  const epoch = viewEpoch;
   state.view = 'classroom';
   state.classroomMode = mode;
+  if (mode === 'official' && unified(state.episode)) {
+    runningLab = activeLab();
+    lastSync = 0;
+  }
   state.latestSnapshot = initialSnapshot || { phase: 'cover', step: initialStage || 1, seconds: 0 };
   appRoot.dataset.view = 'classroom';
   viewRoot.classList.add('is-classroom');
 
   if (!state.bundle) {
-    state.bundle = await fetchEpisodeBundle(state.course.id, state.episode.id, 'teacher');
+    const bundle = await fetchEpisodeBundle(state.course.id, state.episode.id, 'teacher');
+    if (viewEpoch !== epoch) return;
+    state.bundle = bundle;
   }
 
   shortcutManager.setClassroomActive(true);
@@ -679,6 +762,7 @@ async function enterClassroom({
     initialStage,
     quiet: scState.quietMode,
     paused: scState.frozen,
+    shortcutManager,
     prefs: {
       runMode:mode==='rehearsal'?'simulation':(startMode==='resume'?initialSnapshot?.runMode:state.nextEnvironment),
       voiceVolume: Number(state.prefs.voiceVolume ?? 85) / 100,
@@ -688,6 +772,7 @@ async function enterClassroom({
       lowPerf: state.prefs.quality === 'low' || state.prefs.animations === false,
     },
     onStateChange(snapshot) {
+      if (viewEpoch !== epoch) return;
       persistClassroomSnapshot(snapshot);
       state.instances.console?.update?.();
     },
@@ -701,12 +786,34 @@ async function enterClassroom({
       shortcutManager.toggleFreeze(undefined, { source: 'iframe-f8' });
     },
     onExitToLaunch() {
-      persistClassroomSnapshot(state.instances.classroom?.getSnapshot?.() || state.latestSnapshot);
+      persistClassroomSnapshot(state.instances.classroom?.getSnapshot?.() || state.latestSnapshot, true);
       openLaunchView(state.course, state.episode);
     },
   });
 
   ensureEscConsoleMounted();
+}
+
+// E24 handles its own iframe transitions. Shared lessons remount their engine
+// so that pending callbacks, windows and lab state cannot cross experiments.
+for (const event of ['env-center:experiment-created', 'env-center:experiment-switched']) {
+  envCenter.subscribe(event, ({experiment: lab}) => {
+    if (!lab || !unified(state.episode) || lab.courseId !== state.course.id || lab.episodeId !== state.episode.id) return;
+    if (state.view === 'launch') {
+      state.instances.launch?.updateSaveState();
+      return;
+    }
+    if (state.view !== 'classroom' || state.classroomMode !== 'official' || runningLab?.id === lab.id) return;
+    const previous = state.instances.classroom;
+    setTimeout(() => {
+      if (!previous || previous !== state.instances.classroom || lab.id !== activeLab()?.id) return;
+      persistClassroomSnapshot(previous.getSnapshot(), true);
+      const rec = labSave(lab.courseId, lab.episodeId);
+      state.nextEnvironment = lab.mode;
+      shortcutManager.setMenuOpen(false, 'experiment-change');
+      enterClassroom({ mode:'official', startMode:rec ? 'resume' : 'opening', initialSnapshot:rec?.snapshot || null });
+    }, 0);
+  });
 }
 
 // 绑定全局快捷键状态机响应（Esc 控制台 / F7 安静 / F8 完全暂停）

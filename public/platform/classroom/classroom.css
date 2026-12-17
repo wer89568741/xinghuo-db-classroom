@@ -1,0 +1,744 @@
+/* AG14 全平台统一正式课堂外壳样式（支持 1920x1080 / 1366x768 / 1024x768 投影可读） */
+
+.ag14-classroom {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0b1626;
+  color: #f4f7fb;
+  font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+
+.ag14-classroom input,
+.ag14-classroom textarea,
+.ag14-classroom select,
+.ag14-classroom pre,
+.ag14-classroom code,
+.ag14-classroom table {
+  user-select: text;
+}
+
+/* 顶部克制课堂状态条（45+45 弹性计时、幕次、双主角、环境标识、快捷操作；三档视口零重叠零裁切） */
+.ag14-topbar {
+  height: 46px;
+  flex: 0 0 46px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  background: rgba(10, 20, 36, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 40;
+  font-size: 12px;
+  overflow: hidden;
+}
+
+.ag14-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ag14-topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ag14-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.ag14-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e6eef9;
+  font-size: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ag14-pill-act {
+  display: block;
+  flex: 0 1 280px;
+  min-width: 68px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ag14-pill-ep {
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ag14-topbar-btn {
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 实验台亮底高对比可读容器（匹配 Win11 共享桌面亮白窗口底，彻底杜绝白底白字） */
+.ag14-lab-shell {
+  padding: 10px 14px;
+  background: #f8fafc;
+  color: #0f172a;
+  min-height: 100%;
+  box-sizing: border-box;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.ag14-lab-card {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  margin-bottom: 10px;
+  color: #0f172a;
+}
+
+.ag14-lab-card[data-prediction-card] {
+  padding: 10px 14px 8px;
+  margin-bottom: 8px;
+}
+
+.ag14-lab-card[data-prediction-card] .ag14-lab-card-desc {
+  margin-bottom: 6px;
+}
+
+.ag14-lab-card-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: #0f172a;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ag14-lab-card-desc {
+  font-size: 13.5px;
+  color: #334155;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.ag14-lab-choice-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #94a3b8;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.ag14-lab-choice-btn:hover {
+  background: #e2e8f0;
+  border-color: #64748b;
+}
+
+.ag14-lab-choice-btn.is-selected {
+  background: #1d4ed8;
+  border-color: #1e40af;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ag14-lab-feedback {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ag14-lab-feedback:empty {
+  display: none;
+}
+
+.ag14-lab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #10b981;
+  color: #065f46;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ag14-lab-badge.is-done {
+  background: #dbeafe;
+  border-color: #3b82f6;
+  color: #1e40af;
+}
+
+.ag14-pill.is-sim {
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+
+.ag14-pill.is-real {
+  border-color: rgba(245, 166, 74, 0.65);
+  color: #fbbf24;
+}
+
+.ag14-pill.is-sandbox {
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #6ee7b7;
+}
+
+.ag14-pill.is-warn {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde68a;
+}
+
+.ag14-stage-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 两页动态开场（首帧即刻可投影，严禁黑块闪白） */
+.ag14-opening {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 3.2vw, 48px);
+  box-sizing: border-box;
+  background: radial-gradient(ellipse at 20% 18%, rgba(245, 166, 74, 0.18), transparent 52%),
+    linear-gradient(135deg, #0c1a2e 0%, #152c4a 55%, #0c1729 100%);
+  background-size: cover;
+  background-position: center;
+  overflow-y: auto;
+}
+
+.ag14-opening-content {
+  max-width: 980px;
+  margin: auto 0;
+  z-index: 2;
+}
+
+.ag14-opening-title {
+  margin: 12px 0 10px;
+  font-size: clamp(28px, 3.6vw, 48px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff9ef;
+}
+
+.ag14-opening-sub {
+  margin: 0 0 18px;
+  font-size: clamp(16px, 1.8vw, 24px);
+  color: #f5a64a;
+  font-weight: 600;
+}
+
+.ag14-opening-tagline {
+  margin: 0 0 26px;
+  font-size: clamp(15px, 1.35vw, 19px);
+  line-height: 1.7;
+  color: #dbe6f5;
+  max-width: 780px;
+}
+
+.ag14-objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 26px;
+}
+
+.ag14-objective-card {
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(13, 27, 46, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.ag14-objective-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #f5a64a;
+}
+
+.ag14-objective-card p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #f2f6fc;
+}
+
+.ag14-objective-ev {
+  font-size: 12px;
+  color: #93c5fd;
+}
+
+/* 动态办公室场景 */
+.ag14-office {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: linear-gradient(160deg, #13233b 0%, #1d3557 52%, #0f1c30 100%);
+  overflow: hidden;
+}
+
+.ag14-office-scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 24px;
+  overflow-y: auto;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+
+.ag14-office-scene.is-zooming-in {
+  transform: scale(1.16) translateY(-4%);
+  opacity: 0.25;
+}
+
+.ag14-office-roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: stretch;
+  margin-top: 14px;
+}
+
+.ag14-char-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(11, 22, 38, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  min-width: 210px;
+}
+
+.ag14-char-card.is-hero {
+  border-color: rgba(245, 166, 74, 0.72);
+  box-shadow: 0 0 0 2px rgba(245, 166, 74, 0.2);
+}
+
+.ag14-char-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #1e3a5f;
+  flex: 0 0 52px;
+}
+
+.ag14-office-bottom {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 14px;
+  padding: 14px 20px;
+  background: rgba(8, 17, 30, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ag14-dialogue-box {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(20, 37, 62, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ag14-ai-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(15, 30, 50, 0.9);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Win11 虚拟办公桌面 */
+.ag14-desktop-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 75% 22%, rgba(56, 189, 248, 0.22), transparent 44%),
+    radial-gradient(circle at 18% 80%, rgba(245, 166, 74, 0.16), transparent 46%),
+    linear-gradient(145deg, #0d223f 0%, #102a4c 52%, #0a192f 100%);
+  overflow: hidden;
+}
+
+.ag14-desktop-canvas {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ag14-desktop-icons {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  z-index: 2;
+}
+
+.ag14-icon-btn {
+  width: 88px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #f4f8ff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 12px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+.ag14-icon-btn:hover,
+.ag14-icon-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+  outline: none;
+}
+
+.ag14-icon-glyph {
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* 可拖动、可缩放、可最大化/最小化窗口 */
+.ag14-win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 340px;
+  min-height: 240px;
+  background: rgba(15, 27, 45, 0.97);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 12px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52);
+  overflow: hidden;
+}
+
+.ag14-win.is-focused {
+  border-color: rgba(245, 166, 74, 0.65);
+}
+
+.ag14-win.is-maximized {
+  top: 6px !important;
+  left: 6px !important;
+  width: calc(100% - 12px) !important;
+  height: calc(100% - 12px) !important;
+  border-radius: 8px;
+}
+
+.ag14-win.is-minimized {
+  display: none;
+}
+
+.ag14-win-titlebar {
+  height: 38px;
+  flex: 0 0 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 0 14px;
+  background: rgba(23, 40, 66, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: move;
+}
+
+.ag14-win-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ag14-win-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ag14-win-ctrl {
+  width: 28px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.ag14-win-ctrl:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.ag14-win-ctrl.is-close:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.ag14-win-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ag14-win-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, rgba(148, 163, 184, 0.5) 50%);
+}
+
+/* Win11 任务栏 */
+.ag14-taskbar {
+  height: 44px;
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: rgba(9, 18, 32, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 35;
+  gap: 10px;
+}
+
+.ag14-taskbar-apps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.ag14-task-btn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ag14-task-btn.is-active {
+  background: rgba(245, 166, 74, 0.22);
+  border-color: rgba(245, 166, 74, 0.6);
+  color: #fff7ed;
+}
+
+/* 实验室、表单与数据表通用样式 */
+.ag14-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 12px;
+}
+
+.ag14-lab-banner {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.ag14-lab-banner.is-ok {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.42);
+  color: #dcfce7;
+}
+
+.ag14-lab-banner.is-err {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.48);
+  color: #fee2e2;
+}
+
+.ag14-data-table th,
+.ag14-data-table td {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.ag14-data-table th {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+.ag14-jump-banner {
+  padding: 8px 14px;
+  background: rgba(245, 166, 74, 0.16);
+  border-bottom: 1px solid rgba(245, 166, 74, 0.42);
+  color: #fde68a;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ag14-step-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ag14-step-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+}
+
+.ag14-step-chip.is-done {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.55);
+  color: #bbf7d0;
+}
+
+/* 1366x768 中等笔记本/教室投影紧凑适配 */
+@media (max-width: 1440px) {
+  .ag14-topbar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .ag14-pill {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+  .ag14-pill-act {
+    flex: 0 1 190px;
+  }
+  .ag14-pill-ep {
+    max-width: 155px;
+  }
+  .ag14-partner-suffix,
+  .ag14-clock-total {
+    display: none;
+  }
+  .ag14-topbar-btn {
+    padding: 4px 8px !important;
+  }
+}
+
+/* 1024x768 紧凑投影适配（零重叠、零右侧裁切） */
+@media (max-width: 1120px) {
+  .ag14-objectives-grid {
+    grid-template-columns: 1fr;
+  }
+  .ag14-office-bottom {
+    grid-template-columns: 1fr;
+  }
+  .ag14-topbar {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .ag14-topbar-left,
+  .ag14-topbar-center,
+  .ag14-topbar-right {
+    gap: 4px;
+  }
+  .ag14-pill {
+    padding: 2px 7px;
+    font-size: 11.5px;
+  }
+  .ag14-pill-ep {
+    max-width: 128px;
+  }
+  .ag14-pill-act {
+    flex: 0 0 auto;
+    max-width: 72px;
+  }
+  .ag14-act-long,
+  .ag14-five-prefix,
+  .ag14-hero-prefix {
+    display: none;
+  }
+  .ag14-topbar-btn {
+    padding: 3px 7px !important;
+    font-size: 11.5px !important;
+  }
+}

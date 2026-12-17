@@ -1,0 +1,77 @@
+{
+  "versionId": "v2",
+  "filename": "湘农鲜达_进销存_最终版_v2_改地址.xlsx",
+  "sampleFile": "lab/v2_合作社改地址.csv",
+  "savedAt": "09:15",
+  "baseVersionId": "v1",
+  "editor": "周明（老周 · 代桥头合作社核改地址）",
+  "editorRole": "zhou",
+  "verificationMode": "教学模拟 / 离线算术复核",
+  "summary": "09:15 基于 09:10 底表修改 R01 收货地址（G2）为梅溪湖路66号，并在 R02 顺手改了合作社电话（C3）为模拟专线-0999，但漏改 R01 电话（C2）；数量（E2）仍是旧值 5 箱。",
+  "changesFromBase": [
+    {
+      "cell": "G2",
+      "record_id": "R01",
+      "field": "shipping_address",
+      "before": "麓山南路18号",
+      "after": "梅溪湖路66号",
+      "kind": "legitimate_update",
+      "note": "合作社回电核实收货地址变更"
+    },
+    {
+      "cell": "I2",
+      "record_id": "R01",
+      "field": "note",
+      "before": "合作社已接单",
+      "after": "合作社确认新地址",
+      "kind": "legitimate_update",
+      "note": "同步更新地址确认备注"
+    },
+    {
+      "cell": "C3",
+      "record_id": "R02",
+      "field": "coop_phone",
+      "before": "模拟专线-0101",
+      "after": "模拟专线-0999",
+      "kind": "redundancy_inconsistency",
+      "note": "仅更新第3行电话而未更新第2行，导致同一桥头合作社在同表出现两套电话"
+    },
+    {
+      "cell": "I3",
+      "record_id": "R02",
+      "field": "note",
+      "before": "待下午确认",
+      "after": "更新合作社新专线但未同步R01",
+      "kind": "redundancy_inconsistency",
+      "note": "标注了粘贴新专线来源，但未联动 R01"
+    }
+  ],
+  "rows": [
+    {
+      "rowNumber": 2,
+      "record_id": "R01",
+      "record_hint": "09-08 陈老师单",
+      "coop_name": "桥头合作社",
+      "coop_phone": "模拟专线-0101",
+      "item_name": "黔阳冰糖橙",
+      "qty_boxes": 5,
+      "receiver_name": "陈老师",
+      "shipping_address": "梅溪湖路66号",
+      "unit_price_yuan": 58,
+      "note": "合作社确认新地址"
+    },
+    {
+      "rowNumber": 3,
+      "record_id": "R02",
+      "record_hint": "09-08 待发草稿",
+      "coop_name": "桥头合作社",
+      "coop_phone": "模拟专线-0999",
+      "item_name": "黔阳冰糖橙礼盒",
+      "qty_boxes": 2,
+      "receiver_name": "林老师",
+      "shipping_address": "橘子洲街道9号",
+      "unit_price_yuan": 52,
+      "note": "更新合作社新专线但未同步R01"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "ag14.opening-visual-catalog.v1",
+  "genericHeroPaths": [
+    "/assets/e24/office.jpg",
+    "/assets/e24/handoff.jpg"
+  ],
+  "episodes": {
+    "E01": {
+      "theme": "dawn-onboarding",
+      "artwork": "/assets/keyframes/e01_morning_arrival_slips.png",
+      "preserveCustomHero": true,
+      "sceneTag": "晨光入职 · 双纸单核验",
+      "layoutVariant": "editorial-left"
+    },
+    "E02": {
+      "theme": "office-chaos-grid",
+      "artwork": "/assets/keyframes/e02_excel_chaos_desk.png",
+      "sceneTag": "多版本台账碰撞 · 可信源定位",
+      "layoutVariant": "grid-framed"
+    },
+    "E03": {
+      "theme": "blueprint-modeling",
+      "artwork": "/assets/portraits/glass-door.jpg",
+      "sceneTag": "概念抽象 · 实体属性与基数",
+      "layoutVariant": "blueprint-framed"
+    },
+    "E04": {
+      "theme": "warm-lab-forge",
+      "artwork": "/assets/keyframes/e04_er_whiteboard.png",
+      "sceneTag": "白板建模 · E-R 转关系模式",
+      "layoutVariant": "blueprint-framed"
+    },
+    "E05": {
+      "theme": "blueprint-modeling",
+      "artwork": "/assets/portraits/handoff.jpg",
+      "sceneTag": "字段精度与约束 · 数据字典交付",
+      "layoutVariant": "editorial-left"
+    },
+    "E06": {
+      "theme": "algebra-lens",
+      "artwork": "/assets/keyframes/e17_missing_third_coop.png",
+      "sceneTag": "集合透镜 · 关系代数分步推演",
+      "layoutVariant": "lens-focus"
+    },
+    "E07": {
+      "theme": "calculus-matrix",
+      "artwork": "/assets/portraits/xiangjiang.png",
+      "sceneTag": "安全关系演算 · 反例证伪",
+      "layoutVariant": "lens-focus"
+    },
+    "E08": {
+      "theme": "terminal-guard",
+      "artwork": "/assets/keyframes/e08_wrong_db_master_warning.png",
+      "sceneTag": "机房双屏防线 · 实例与上下文诊断",
+      "layoutVariant": "terminal-framed"
+    },
+    "E09": {
+      "theme": "daylight-alert",
+      "artwork": "/assets/keyframes/e09_warehouse_negative_stock.png",
+      "sceneTag": "冷链仓负库存告警 · 约束拦截",
+      "layoutVariant": "terminal-framed"
+    },
+    "E10": {
+      "theme": "blueprint-modeling",
+      "artwork": "/assets/keyframes/e14_seven_table_blueprint.png",
+      "sceneTag": "空白环境独立建库 · 跨环境复跑",
+      "layoutVariant": "blueprint-framed"
+    },
+    "E11": {
+      "theme": "office-chaos-grid",
+      "artwork": "/assets/keyframes/e11_eight_phone_numbers_board.png",
+      "sceneTag": "宽表冗余八处电话 · 函数依赖剖析",
+      "layoutVariant": "grid-framed"
+    },
+    "E12": {
+      "theme": "daylight-alert",
+      "artwork": "/assets/keyframes/e12_one_yuan_flash_alert.png",
+      "sceneTag": "全场一元抢修 · 先查后改与隔离恢复",
+      "layoutVariant": "crisis-framed"
+    },
+    "E13": {
+      "theme": "office-chaos-grid",
+      "artwork": "/assets/keyframes/e04_er_whiteboard.png",
+      "sceneTag": "属性闭包与候选码 · 范式升级争论",
+      "layoutVariant": "grid-framed"
+    },
+    "E14": {
+      "theme": "blueprint-modeling",
+      "artwork": "/assets/keyframes/e14_seven_table_blueprint.png",
+      "sceneTag": "七表蓝图定稿 · 无损连接与依赖保持",
+      "layoutVariant": "blueprint-framed"
+    },
+    "E15": {
+      "theme": "query-pipeline",
+      "artwork": "/assets/keyframes/e17_missing_third_coop.png",
+      "sceneTag": "多表联查管线 · 漏行与重复统计诊断",
+      "layoutVariant": "lens-focus"
+    },
+    "E16": {
+      "theme": "warm-lab-forge",
+      "artwork": "/assets/keyframes/e02_excel_chaos_desk.png",
+      "sceneTag": "边界条件查询 · 空值与排序核验",
+      "layoutVariant": "editorial-left"
+    },
+    "E17": {
+      "theme": "daylight-alert",
+      "artwork": "/assets/keyframes/e17_missing_third_coop.png",
+      "sceneTag": "三社月报口径 · 150 元 vs 100 元",
+      "layoutVariant": "lens-focus"
+    },
+    "E18": {
+      "theme": "perf-pulse",
+      "artwork": "/assets/keyframes/e18_spinning_loader_night_tuning.png",
+      "sceneTag": "直播前夜调优 · 视图脱敏与 B+ 树索引",
+      "layoutVariant": "terminal-framed"
+    },
+    "E19": {
+      "theme": "cursor-stepper",
+      "artwork": "/assets/keyframes/e20_missing_one_cent_ledger.png",
+      "sceneTag": "跨社退货核算 · 游标逐行与集合对比",
+      "layoutVariant": "terminal-framed"
+    },
+    "E20": {
+      "theme": "precision-ledger",
+      "artwork": "/assets/keyframes/e20_missing_one_cent_ledger.png",
+      "sceneTag": "少了一分钱 · 精度转换与三等分尾差",
+      "layoutVariant": "editorial-left"
+    },
+    "E21": {
+      "theme": "terminal-guard",
+      "artwork": "/assets/keyframes/e08_wrong_db_master_warning.png",
+      "sceneTag": "批处理边界与控制流 · 函数等号验收",
+      "layoutVariant": "terminal-framed"
+    },
+    "E22": {
+      "theme": "terminal-guard",
+      "artwork": "/assets/keyframes/e22_double_deduction_trigger_test.png",
+      "sceneTag": "双扣库存排查 · 存储过程与触发器分工",
+      "layoutVariant": "crisis-framed"
+    },
+    "E23": {
+      "theme": "crisis-watch",
+      "artwork": "/assets/keyframes/e23_live_stream_last_box.png",
+      "preserveCustomHero": true,
+      "sceneTag": "助农直播夜 · 双会话并发锁竞争",
+      "layoutVariant": "crisis-framed"
+    },
+    "E24": {
+      "theme": "dusk-handoff",
+      "artwork": "/assets/keyframes/e24_glass_door_pull_epilogue.png",
+      "sceneTag": "独立值班终章 · 备份恢复与最小权限",
+      "layoutVariant": "editorial-left"
+    }
+  }
+}

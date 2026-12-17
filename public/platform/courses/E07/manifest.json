@@ -1,0 +1,587 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E07",
+    "lessonNo": 7,
+    "week": 4,
+    "title": "关系演算、安全性与等价性",
+    "storyTitle": "你确定这两种写法一样吗",
+    "subtitle": "咖啡赌约与取消单反例：元组/域关系演算、安全值域限定与等价性证伪",
+    "tickets": ["T02"],
+    "knowledgePoints": ["K036", "K037", "K038", "K039"],
+    "stageId": "stage2",
+    "stageLabel": "第二阶段 · 关系模型与代数演算",
+    "room": "教室",
+    "format": "理论",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "标准 90 分钟：45 分钟完成咖啡赌约预测与 TRC/DRC 转写 + 45 分钟完成不安全否定式拦截修复、取消单反例证伪、选择下推验证与手册归档。",
+        "simplified": "精简版：聚焦 TRC 规则对比、不安全表达补加 Cooperative(t) 修复与取消单反例分叉实算，DRC 留作拓展对照。",
+        "extended": "拓展版：追加全称量词与存在量词等价改写（¬∃u ↔ ∀u¬）及自定义多状态订单边界测试。",
+        "compressed": "赶课版：直接在关系演算验证器中对比 Dataset A/B 分叉、触发并修复 UNSAFE_UNBOUNDED_EXPRESSION 并归档反例卡。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "not_applicable",
+    "rationale": "本课教学目标为元组关系演算（TRC）、域关系演算（DRC）、表达式安全性（有限活动域约束）与查询等价性反例证伪，属于形式化关系演算理论与沙盒推演课，离线关系演算求值器即可完整验证，不适用 SQL Server 实机执行。",
+    "sandboxLabel": "沙盒实算"
+  },
+  "opening": {
+    "page1": {
+      "badge": "E07 · 第 4 周 · 工单 T02 · 关系演算与安全性",
+      "title": "你确定这两种写法一样吗",
+      "subtitle": "两条筛选规则在极简样本上碰巧输出同一张名单，用关系演算、安全值域限定与取消单反例定输赢",
+      "tagline": "样本上的偶然巧合不能证明普遍等价，一条合法反例即可推翻伪等价",
+      "heroImage": "/assets/e24/handoff.jpg",
+      "theme": "calculus-indigo"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E07_01",
+          "text": "用元组关系演算（TRC）与域关系演算（DRC）精确转写“从未下单”与“没有已支付成交”两条筛选规则并核对三引擎一致",
+          "knowledgePoints": ["K036", "K037"],
+          "observableEvidence": "在关系演算器中同步输出 TRC、DRC 与关系代数求值结果并定位状态谓词差异"
+        },
+        {
+          "id": "OBJ_E07_02",
+          "text": "识别缺少正向关系约束的不安全否定表达（如 ¬P(t) 无域限制），检出越界幻影元组并补全安全域限定",
+          "knowledgePoints": ["K038"],
+          "observableEvidence": "触发 UNSAFE_UNBOUNDED_EXPRESSION 拦截并补加 Cooperative(t) 域限定修正通过"
+        },
+        {
+          "id": "OBJ_E07_03",
+          "text": "在可控数据集上构造“仅含已取消订单”的合成反例元组证伪伪等价，验证选择下推合法等价变换并归档值班手册",
+          "knowledgePoints": ["K039"],
+          "observableEvidence": "注入 COOP_TEST_CANCEL 复现规则甲(1行)与规则乙(2行)分叉，并声明不臆测真实 COOP_C 状态"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": { "x": 0.36, "y": 0.52 }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": { "x": 0.64, "y": 0.52 }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "高级测试工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "zhou",
+        "name": "老周",
+        "title": "运营主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "curious"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "碰巧相同的名单与一杯咖啡的赌约",
+      "suggestedMinutes": 20,
+      "location": "office",
+      "summary": "测试组下发两条回访筛选规则——规则甲“从未下过单”与规则乙“没有已支付成交”。在只有已支付和无单社的极简样本 Dataset A 上，两者结果碰巧完全相同。{{hero.name}}与{{partner.name}}争论是否等价，苏瑾让全班先做预测。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "briefing", "mood": "calm" },
+        { "roleId": "zhou", "activity": "observing", "mood": "curious" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e07-1",
+          "speakerRoleId": "su",
+          "text": "{{hero.shortName}}、{{partner.shortName}}，昨天收尾留下的问题今天来定输赢：规则甲“从未下过单”和规则乙“没有已支付成交”，在 Dataset A 上都只查出 COOP_TEST_ZERO。你们觉得这两条写法永远等价吗？",
+          "mood": "calm"
+        },
+        {
+          "id": "dlg-e07-2",
+          "speakerRoleId": "zhou",
+          "text": "如果真等价我就少写一个状态条件了——不过先别急着押咖啡，拿关系演算和反例数据说话！",
+          "mood": "curious"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "起点状态：已注入基础样本 Dataset A（两条规则结果碰巧一致均为 {COOP_TEST_ZERO}），待预测等价性。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线关系演算沙盒实算，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": { "completedSteps": [], "labStatePatch": {} }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "写清 TRC/DRC 与拦截不安全无限表达式（K036–K038）",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "在关系演算验证器中对比 TRC 与 DRC 表达，先尝试省略正向关系约束 Cooperative(t) 直接写 ¬∃u(...)，亲眼触发不安全表达拦截与越界幻影元组泄漏，再补加 Cooperative(t) 修复为安全表达式。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.rel-calculus"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "guiding", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e07-3",
+          "speakerRoleId": "su",
+          "text": "{{hero.shortName}}，千万别图省事把 Cooperative(t) 删掉！没有正向关系域限定就直接取反，连火星冰糖橙社和 COOP_99999 都没下过单，都会被算进结果集里。",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐预测步骤，进入关系演算验证器演练安全域限定与不安全反例修复。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线沙盒实算，跳幕仅补齐模拟学习状态。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e07_prediction"],
+          "labStatePatch": { "predictionDone": true }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "构造取消单反例证伪伪等价与选择下推验证（K039）",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "向可控数据集注入仅有一笔“已取消”订单的合成测试社 COOP_TEST_CANCEL，动态求值见证规则甲(1行)与规则乙(2行)当场分叉；同时验证合法等价变换（选择下推）保证结果一致且减少中间行。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.rel-calculus"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "reviewing", "mood": "focused" },
+        { "roleId": "zhou", "activity": "checking", "mood": "surprised" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e07-4",
+          "speakerRoleId": "su",
+          "text": "看到了吗？只要加入一条状态为“已取消”的合成订单 O703，规则甲立刻漏掉 COOP_TEST_CANCEL，而规则乙精准命中它。顺手把状态改成“已支付”重算一次，体会反例条件的精确性。",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐安全性纠错步骤，进入取消单反例构造与等价性验证。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线沙盒实算，跳幕仅补齐模拟学习状态。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e07_prediction", "e07_safety_error_fix"],
+          "labStatePatch": { "unsafeTriggered": true, "safetyFixed": true }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "业务边界声明与反例卡归档交接",
+      "suggestedMinutes": 20,
+      "location": "desktop",
+      "summary": "总结口径差异对助农回访业务的真实影响，严守“反例仅证伪口径等价、绝不对真实 COOP_C 做无依据臆测”的数据实证底线，向苏瑾提交《E07 安全关系演算与反例归档卡》。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.rel-calculus", "handoff-desk"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "receiving", "mood": "relieved" },
+        { "roleId": "zhou", "activity": "confirming", "mood": "calm" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e07-5",
+          "speakerRoleId": "su",
+          "text": "干得漂亮，{{hero.shortName}}。把安全表达式和取消单反例卡归档到值班手册里，记得写清底线：在看到真实月报之前，我们绝不凭测试反例去猜真实山南合作社有没有取消单。",
+          "mood": "relieved"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐安全性纠错与取消单反例证伪，进入业务影响解释与交接归档。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线沙盒实算，跳幕仅补齐模拟学习状态。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e07_prediction", "e07_safety_error_fix", "e07_core_calculus"],
+          "labStatePatch": { "unsafeTriggered": true, "safetyFixed": true, "counterexampleFound": true }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "/assets/e24/handoff.jpg",
+    "theme": "spark-win11-light",
+    "icons": [
+      { "id": "ico-rel-calculus", "appId": "db.rel-calculus", "label": "关系演算验证器", "icon": "calculus", "visibleFromAct": "act-1" },
+      { "id": "ico-mail", "appId": "mail", "label": "星火邮箱", "icon": "mail", "visibleFromAct": "act-1" },
+      { "id": "ico-chat", "appId": "chat", "label": "研发工作群", "icon": "chat", "visibleFromAct": "act-1" },
+      { "id": "ico-biz", "appId": "business-viewer", "label": "规则与样本对照", "icon": "table", "visibleFromAct": "act-1" },
+      { "id": "ico-handbook", "appId": "handbook", "label": "值班手册", "icon": "book", "visibleFromAct": "act-1" },
+      { "id": "ico-handoff", "appId": "handoff-desk", "label": "交接验收台", "icon": "handoff", "visibleFromAct": "act-1" },
+      { "id": "ico-explorer", "appId": "file-explorer", "label": "此电脑 (V:)", "icon": "folder", "visibleFromAct": "act-1" },
+      { "id": "ico-recycle", "appId": "recycle-bin", "label": "回收站", "icon": "trash", "visibleFromAct": "act-1" }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科实习工作区",
+      "folders": [
+        { "path": "V:/E07_关系演算样本", "label": "E07 关系演算可控数据集" },
+        { "path": "V:/E07_草稿箱", "label": "测试草稿（可移入回收站）" }
+      ],
+      "files": [
+        {
+          "id": "vfs-e07-rules",
+          "path": "V:/E07_关系演算样本/规则甲乙对照.txt",
+          "name": "规则甲乙对照.txt",
+          "ext": "txt",
+          "sizeLabel": "0.5 KB",
+          "modifiedAt": "2026-09-21 09:00",
+          "content": "规则甲（从未下单）：{ t.CoopID | Cooperative(t) ∧ ¬∃u (OrderRecord(u) ∧ u.CoopID = t.CoopID) }\n规则乙（无已支付成交）：{ t.CoopID | Cooperative(t) ∧ ¬∃u (OrderRecord(u) ∧ u.CoopID = t.CoopID ∧ u.Status = '已支付') }",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e07-unsafe-draft",
+          "path": "V:/E07_草稿箱/不安全简写草稿.txt",
+          "name": "不安全简写草稿.txt",
+          "ext": "txt",
+          "sizeLabel": "0.2 KB",
+          "modifiedAt": "2026-09-21 09:10",
+          "content": "危险反例：{ t.CoopID | ¬∃u (OrderRecord(u) ∧ u.CoopID = t.CoopID) } —— 缺少 Cooperative(t) 域限定，结果无界！",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e07-su-task",
+          "fromRoleId": "su",
+          "subject": "工单 T02 复核：请用关系演算与反例定性规则甲、乙是否等价",
+          "timestamp": "09:05",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}：\n测试组收到两份回访口径——规则甲“从未下过单”与规则乙“没有已支付成交”。\n在基础样本 Dataset A 上两者的结果碰巧完全相同。\n请完成三件事后回信归档：\n1）写出安全的 TRC / DRC 表达式并验证省略 Cooperative(t) 的无限越界风险；\n2）构造合法合成反例元组证伪两者等价；\n3）明确声明本反例不用于臆测真实 COOP_C 月度经营状况。",
+          "attachments": ["规则甲乙对照.txt"],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt-e07-wrong-same",
+              "label": "Dataset A 结果一样，确认规则甲和规则乙可互换，且推断 COOP_C 一定有取消单",
+              "isCorrect": false,
+              "feedback": "苏瑾退回：犯了两条大忌——①用特例巧合当普遍等价；②在没看真实月报前凭假设臆测 COOP_C 实情。"
+            },
+            {
+              "id": "opt-e07-correct-card",
+              "label": "提交安全 TRC/DRC 表达式、COOP_TEST_CANCEL 取消单反例分叉记录及严守实证边界声明",
+              "isCorrect": true,
+              "feedback": "苏瑾签收：形式化表达严谨、安全域限定完整、取消单反例一针见血，已收录进值班手册测试反例卡 #07！",
+              "effects": { "evidenceKey": "e07_deliverable_card" }
+            }
+          ],
+          "requiredEvidenceKeys": ["e07_safety_error_fix", "e07_core_calculus", "e07_business_impact"]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        { "id": "rd-team", "name": "湘农鲜达 · 研发一组", "members": ["su", "zhou", "chen", "tang"] }
+      ],
+      "messages": [
+        {
+          "id": "chat-e07-1",
+          "channelId": "rd-team",
+          "senderRoleId": "su",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "@{{hero.name}} @{{partner.name}} 咖啡赌约开盘前，先在关系演算验证器里把规则甲、乙写规范，别忘了检查安全域！"
+        },
+        {
+          "id": "chat-e07-2",
+          "channelId": "rd-team",
+          "senderRoleId": "su",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e07:unsafe-caught",
+          "text": "抓到现行了！省略 Cooperative(t) 后系统立刻漏出越界幻影元组（如 COOP_99999、MARS_ORANGE）。补上正向关系限定 Cooperative(t) 才是安全表达。"
+        },
+        {
+          "id": "chat-e07-3",
+          "channelId": "rd-team",
+          "senderRoleId": "zhou",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "e07:counterexample-found",
+          "text": "服气！一条已取消订单 O703 直接让规则甲和规则乙分道扬镳，这杯咖啡我记账上，以后绝不随便省状态条件！"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "星火数科研发一组 · 关系演算与安全性速查卡",
+      "sections": [
+        {
+          "id": "hb-e07-trc-drc",
+          "title": "元组关系演算（TRC）与域关系演算（DRC）",
+          "content": "TRC 以元组变量 t 为基本单位，格式 { t.A | P(t) }；DRC 以列域变量 <cid, cname> 为基本单位。安全的关系演算与关系代数表达能力等价。",
+          "checklist": [
+            { "id": "chk-e07-1", "label": "核对规则甲/乙中状态谓词 u.Status = '已支付' 的精确位置", "stepId": "e07_core_calculus" }
+          ]
+        },
+        {
+          "id": "hb-e07-safety",
+          "title": "安全性（Safety）与反例证伪法则",
+          "content": "仅在任意有限数据库实例上都返回有限结果（取值落入活动域 dom(P)）的表达式才是安全的；否定式 ¬P(t) 必须与正向关系约束 Cooperative(t) 合取。证明两条查询等价需严格代数变换，推翻等价只需一条合法反例。",
+          "checklist": [
+            { "id": "chk-e07-2", "label": "拦截并修复无域限定的 ¬P(t) 不安全表达式", "stepId": "e07_safety_error_fix" },
+            { "id": "chk-e07-3", "label": "归档取消单反例并注明不对真实 COOP_C 做无依据臆测", "stepId": "e07_business_impact" }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "规则甲 / 规则乙 与可控数据集对照",
+      "items": [
+        {
+          "id": "bv-e07-dsA",
+          "label": "Dataset A（极简基础样例 · 两规则巧合一致）",
+          "kind": "table",
+          "data": {
+            "columns": ["OrderID", "CoopID", "Amount", "Status"],
+            "rows": [
+              { "OrderID": "O701", "CoopID": "COOP_A", "Amount": 100, "Status": "已支付" },
+              { "OrderID": "O702", "CoopID": "COOP_B", "Amount": 200, "Status": "已支付" }
+            ]
+          },
+          "notes": "Cooperative 包含 COOP_A、COOP_B、COOP_TEST_ZERO；所有订单均为“已支付”，两规则均返回 {COOP_TEST_ZERO}。"
+        },
+        {
+          "id": "bv-e07-dsB",
+          "label": "Dataset B（注入合成反例 COOP_TEST_CANCEL）",
+          "kind": "table",
+          "data": {
+            "columns": ["OrderID", "CoopID", "Amount", "Status"],
+            "rows": [
+              { "OrderID": "O701", "CoopID": "COOP_A", "Amount": 100, "Status": "已支付" },
+              { "OrderID": "O702", "CoopID": "COOP_B", "Amount": 200, "Status": "已支付" },
+              { "OrderID": "O703", "CoopID": "COOP_TEST_CANCEL", "Amount": 60, "Status": "已取消" }
+            ]
+          },
+          "notes": "新增仅含 1 笔“已取消”订单的合成测试社后，规则甲返回 1 行，规则乙返回 2 行。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E07 工单 T02 · 关系演算安全性与反例归档交接台",
+      "targetRoleId": "su",
+      "checklist": [
+        { "id": "hd-e07-1", "label": "完成初始预测：判断极简样本结果一致能否证明规则永久等价", "stepKind": "prediction", "evidenceKey": "e07_prediction" },
+        { "id": "hd-e07-2", "label": "在可控数据集上动态求值 TRC/DRC 并找出不等价反例元组 COOP_TEST_CANCEL", "stepKind": "coreAction", "evidenceKey": "e07_core_calculus" },
+        { "id": "hd-e07-3", "label": "复现无域限制 ¬P(t) 不安全表达式越界泄漏并补加 Cooperative(t) 修复", "stepKind": "reproducibleErrorAndFix", "evidenceKey": "e07_safety_error_fix" },
+        { "id": "hd-e07-4", "label": "阐明业务口径差异影响并严守不对真实 COOP_C 做无依据臆测底线", "stepKind": "businessImpact", "evidenceKey": "e07_business_impact" },
+        { "id": "hd-e07-5", "label": "向苏瑾提交《安全关系演算与反例归档卡》", "stepKind": "deliverable", "evidenceKey": "e07_deliverable_card" }
+      ],
+      "exportTitle": "E07_安全关系演算与反例归档卡"
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e07-predict",
+      "actId": "act-1",
+      "prompt": "在现有极简样例 Dataset A 上，规则甲（从未下单）与规则乙（没有已支付成交）输出完全同一张名单，这能证明两条规则永远等价吗？",
+      "choices": [
+        {
+          "id": "pred-not-equiv",
+          "label": "不能：如果存在“下过单但已取消/未支付”的记录，规则乙会选出该合作社而规则甲不会",
+          "feedback": "敏锐直觉！接下来我们用安全的 TRC/DRC 形式化表达，并注入合法合成反例元组实算证伪。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-equiv",
+          "label": "可以：既然跑出来的名单一模一样，省掉 Status='已支付' 判断更简洁",
+          "feedback": "样本偶合最容易让人踩坑！打开关系演算验证器，看看写出谓词后加入一条取消单会发生什么。"
+        }
+      ],
+      "evidenceKey": "e07_prediction"
+    },
+    "coreAction": {
+      "id": "step-e07-core",
+      "actId": "act-3",
+      "toolId": "db.rel-calculus",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在可控数据集上构造安全 TRC/DRC 表达式，注入含已取消订单的合成反例元组（COOP_TEST_CANCEL），动态求值验证规则甲与规则乙分叉并核对选择下推合法等价变换。",
+      "sampleValidInput": {
+        "action": "evaluate_equivalence",
+        "useDataset": "datasetB"
+      },
+      "passCriteria": "TRC/DRC/关系代数三引擎求值一致；Dataset B 上规则甲返回 ['COOP_TEST_ZERO']，规则乙返回 ['COOP_TEST_CANCEL', 'COOP_TEST_ZERO']，定位反例 COOP_TEST_CANCEL。",
+      "evidenceKey": "e07_core_calculus"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e07-errfix",
+      "actId": "act-2",
+      "toolId": "db.rel-calculus",
+      "errorPrompt": "尝试构造缺少正向关系约束 Cooperative(t) 的否定关系演算表达式 `{ t.CoopID | ¬∃u (OrderRecord(u) ∧ u.CoopID = t.CoopID) }`，观察系统检出越界幻影元组并拦截不安全表达。",
+      "errorInput": {
+        "action": "check_safety",
+        "hasDomainGuard": false,
+        "includePaidFilter": false
+      },
+      "expectedErrorCode": "UNSAFE_UNBOUNDED_EXPRESSION",
+      "fixGuidance": "在谓词头部补全正向关系取值范围限定 `Cooperative(t) ∧ ...`，将自由变量 t 严格约束在有限活动域 dom(P) 内。",
+      "fixedInput": {
+        "action": "check_safety",
+        "hasDomainGuard": true,
+        "includePaidFilter": true
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e07_safety_error_fix"
+    },
+    "businessImpact": {
+      "id": "step-e07-impact",
+      "actId": "act-4",
+      "prompt": "结合反例分叉与安全域限定结果，解释口径混淆与不安全查询分别会给助农业务带来什么风险，并明确对真实 COOP_C 的实证边界。",
+      "linkedResultKeys": ["e07_safety_error_fix", "e07_core_calculus"],
+      "rubricPoints": [
+        "若用规则甲替代规则乙，曾有下单但全部取消的困难合作社将被漏出帮扶回访名单",
+        "不安全否定表达式脱离有限关系域，既无法保证计算机终止求值，也会把表外非法编码拉入结果集",
+        "COOP_TEST_CANCEL 仅为证伪规则等价的合成测试社，绝不能在查看真实月报前臆测真实 COOP_C 的经营状态"
+      ],
+      "choicesOrPrompt": "选择或撰写业务风险分析与实证边界声明",
+      "evidenceKey": "e07_business_impact"
+    },
+    "deliverable": {
+      "id": "step-e07-deliver",
+      "actId": "act-4",
+      "kind": "counterexample_archive_card",
+      "targetRoleId": "su",
+      "title": "值班手册测试反例卡 #07：安全关系演算与取消单反例归档",
+      "requiredEvidenceKeys": [
+        "e07_prediction",
+        "e07_safety_error_fix",
+        "e07_core_calculus",
+        "e07_business_impact"
+      ],
+      "acceptanceSummary": "已完成安全表达修正、取消单反例分叉实算、选择下推验证与实证边界声明，获苏瑾签收。",
+      "evidenceKey": "e07_deliverable_card"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.rel-calculus",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "datasetId": "LAB_E07_CALCULUS_SAMPLES",
+      "antiSpoilerDeclaration": "COOP_TEST_ZERO 与 COOP_TEST_CANCEL 均为教学边界测试专用合成社，不代表也不提前推断真实山南合作社（COOP_C）的任何月度业务实情。",
+      "datasetA": {
+        "Cooperative": [
+          { "CoopID": "COOP_A", "CoopName": "桥头合作社", "County": "黔阳县" },
+          { "CoopID": "COOP_B", "CoopName": "青溪合作社", "County": "麻阳县" },
+          { "CoopID": "COOP_TEST_ZERO", "CoopName": "合成无单测试社", "County": "测试县" }
+        ],
+        "OrderRecord": [
+          { "OrderID": "O701", "CoopID": "COOP_A", "Amount": 100, "Status": "已支付" },
+          { "OrderID": "O702", "CoopID": "COOP_B", "Amount": 200, "Status": "已支付" }
+        ]
+      },
+      "datasetB": {
+        "Cooperative": [
+          { "CoopID": "COOP_A", "CoopName": "桥头合作社", "County": "黔阳县" },
+          { "CoopID": "COOP_B", "CoopName": "青溪合作社", "County": "麻阳县" },
+          { "CoopID": "COOP_TEST_ZERO", "CoopName": "合成无单测试社", "County": "测试县" },
+          { "CoopID": "COOP_TEST_CANCEL", "CoopName": "合成仅取消单测试社", "County": "测试县" }
+        ],
+        "OrderRecord": [
+          { "OrderID": "O701", "CoopID": "COOP_A", "Amount": 100, "Status": "已支付" },
+          { "OrderID": "O702", "CoopID": "COOP_B", "Amount": 200, "Status": "已支付" },
+          { "OrderID": "O703", "CoopID": "COOP_TEST_CANCEL", "Amount": 60, "Status": "已取消" }
+        ]
+      },
+      "unsafeDemoProbeTuples": [
+        { "CoopID": "COOP_99999", "CoopName": "越界虚拟编码社", "County": "不在表内" },
+        { "CoopID": "MARS_ORANGE", "CoopName": "火星冰糖橙社", "County": "不在表内" }
+      ]
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "星火数科实习生正在高测苏瑾和运营老周的见证下，用元组/域关系演算（TRC/DRC）、安全性限定（Cooperative(t)）与合成取消单反例检验“从未下单”和“没有已支付成交”是否等价。",
+      "allowedTopics": ["元组关系演算TRC", "域关系演算DRC", "安全性Safety", "活动域dom(P)", "选择下推等价变换", "取消单反例证伪"],
+      "forbiddenHints": ["直接声称真实 COOP_C 有取消单或剧透 E17 月报"]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": ["不安全", "无界", "域", "安全", "UNSAFE"],
+        "roleId": "su",
+        "answer": "只写 ¬∃u(OrderRecord(u) ∧ u.CoopID = t.CoopID) 时，任何不在订单表里的虚拟编码（哪怕根本没签约）都满足条件，结果集是无限的！必须合取正向关系约束 Cooperative(t) 把自由变量限定在有限活动域内。"
+      },
+      {
+        "keywords": ["等价", "反例", "取消单", "分叉"],
+        "roleId": "su",
+        "answer": "在极简样本上结果碰巧一样不能证明永远等价。只要构造一家只有“已取消”订单的合成测试社 COOP_TEST_CANCEL，规则甲会排除它，规则乙会保留它，一条合法反例立刻推翻伪等价！"
+      },
+      {
+        "keywords": ["选择下推", "合法", "优化"],
+        "roleId": "zhou",
+        "answer": "σ_{Status='已支付'}(C ⋈ O) 与 C ⋈ σ_{Status='已支付'}(O) 在任何合法数据上都必然等价，而且先筛选再连接能显著减少中间表行数。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e07-01",
+        "roleId": "su",
+        "actId": "act-1",
+        "text": "别光凭三行样例押咖啡，找一条能分出输赢的合法反例，再查清省略域限定为什么不安全。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  },
+  "packages": {
+    "teacherDir": "public/platform/packages/E07/teacher",
+    "studentDir": "public/platform/packages/E07/student",
+    "studentZip": "public/platform/packages/E07/E07-student-package.zip"
+  },
+  "legacyCompatibility": {
+    "runtimeType": "unified-classroom"
+  }
+}

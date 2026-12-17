@@ -1,0 +1,975 @@
+/* ==========================================================================
+   AG14 共享办公软件套件统一样式
+   覆盖：星火邮箱 (SparkMail) / 工作群聊 (WorkChat) / 值班手册 (Handbook) /
+        业务单据对比台 (BusinessViewer) / 交接验收台 (HandoffDesk)
+   适配 1920×1080、1366×768、1024×768 及窗口容器缩放
+   ========================================================================== */
+
+.ag-avatar {
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 0.46em;
+  object-fit: cover;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--pine, #0b6656);
+  font-size: 0.92em;
+}
+
+.ag-avatar-group {
+  background: #3f5ed4;
+}
+
+.ag-exec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0.14em 0.58em;
+  border-radius: 999px;
+  font-size: 0.78em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ag-exec-badge.exec-sandbox {
+  background: #e3f2ee;
+  color: #0b6656;
+  border: 1px solid #a9d9cc;
+}
+
+.ag-exec-badge.exec-sim {
+  background: #fff6dc;
+  color: #8f530a;
+  border: 1px solid #e6c67e;
+}
+
+.ag-exec-badge.exec-live {
+  background: #e7f2fb;
+  color: #0d63a5;
+  border: 1px solid #b4d4ef;
+}
+
+.ag-md-list {
+  margin: 0.35em 0 0.7em;
+  padding-left: 1.35em;
+  display: grid;
+  gap: 0.35em;
+}
+
+.ag-md-code {
+  margin: 0.5em 0;
+  padding: 0.65em 0.85em;
+  border-radius: 0.48em;
+  background: #f2f6fa;
+  border: 1px solid #d5e1ec;
+  overflow: auto;
+  font-family: var(--mono, Consolas, monospace);
+  font-size: 0.88em;
+  line-height: 1.5;
+}
+
+/* ================= 1. 星火邮箱 (SparkMail) ================= */
+.mail-app {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 10.2em clamp(14em, 28%, 19em) minmax(0, 1fr);
+  background: #ffffff;
+  color: var(--ink, #132f46);
+}
+
+.mail-app.wide {
+  grid-template-columns: 10.2em minmax(0, 1fr);
+}
+
+.mail-app aside {
+  background: #f0f5f9;
+  border-right: 1px solid #d3dfe8;
+  padding: 0.78em 0.62em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.36em;
+  min-height: 0;
+}
+
+.mail-app aside h3 {
+  margin: 0.1em 0.3em 0.45em;
+  font-size: 1em;
+}
+
+.mail-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+  text-align: left;
+  padding: 0.48em 0.66em;
+  border-radius: 0.45em;
+  font-weight: 600;
+  color: var(--ink2, #364e62);
+}
+
+.mail-btn:hover { background: #dfecf5; }
+.mail-btn.active { background: #1370b5; color: #ffffff; }
+
+.mail-unread {
+  font-style: normal;
+  min-width: 1.45em;
+  height: 1.45em;
+  padding: 0 0.36em;
+  border-radius: 999px;
+  background: #e24432;
+  color: #ffffff;
+  font-size: 0.76em;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+
+.mail-total {
+  font-size: 0.8em;
+  font-weight: 600;
+  opacity: 0.76;
+}
+
+.mail-app aside small {
+  padding: 0.45em 0.35em 0;
+  border-top: 1px solid #d5e0e8;
+  color: var(--mute, #5a6f80);
+  font-size: 0.82em;
+}
+
+.mail-app nav {
+  border-right: 1px solid #d7e2ea;
+  background: #fafcfe;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+}
+
+.find {
+  padding: 0.52em 0.58em;
+  border-bottom: 1px solid #dce5ec;
+}
+
+.find input {
+  width: 100%;
+  padding: 0.35em 0.58em;
+  border: 1px solid #c3d1dc;
+  border-radius: 0.42em;
+  background: #ffffff;
+  font-size: 0.88em;
+}
+
+.envelope {
+  text-align: left;
+  width: 100%;
+  padding: 0.68em 0.78em;
+  border-bottom: 1px solid #e4ecf2;
+  display: grid;
+  gap: 0.2em;
+}
+
+.envelope:hover { background: #edf5fb; }
+.envelope.on { background: #dcecfb; border-left: 3px solid #1370b5; }
+.envelope.new strong::before { content: "● "; color: var(--orange, #ef791d); }
+
+.envelope b {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85em;
+  color: var(--ink2, #364e62);
+}
+
+.envelope small { font-weight: 400; color: var(--mute, #5a6f80); }
+.envelope strong {
+  font-size: 0.92em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.envelope span {
+  font-size: 0.81em;
+  color: var(--mute, #5a6f80);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mail-app section {
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  padding: 1.05em 1.35em;
+}
+
+.letter h2 {
+  margin: 0 0 0.55em;
+  font-size: 1.2em;
+}
+
+.letter header {
+  display: flex;
+  align-items: center;
+  gap: 0.68em;
+  padding-bottom: 0.72em;
+  margin-bottom: 0.82em;
+  border-bottom: 1px solid #e1e9ef;
+  flex-wrap: wrap;
+}
+
+.letter header small {
+  display: block;
+  color: var(--mute, #5a6f80);
+  font-size: 0.84em;
+}
+
+.letter header button {
+  padding: 0.32em 0.78em;
+  border-radius: 0.42em;
+  border: 1px solid #bcccd8;
+  background: #ffffff;
+  font-weight: 600;
+}
+
+.letter header button:hover {
+  background: #e7f2fb;
+  color: #0d63a5;
+  border-color: #0d63a5;
+}
+
+.letter-body {
+  white-space: pre-line;
+  line-height: 1.72;
+  margin: 0.45em 0 0.95em;
+  max-width: 54em;
+}
+
+.attach-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48em;
+  margin: 0.75em 0;
+}
+
+.attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36em;
+  padding: 0.36em 0.76em;
+  border-radius: 0.45em;
+  border: 1px solid #bfd1df;
+  background: #f5f9fd;
+  font-weight: 600;
+  font-size: 0.89em;
+}
+
+.attachment:hover {
+  background: #e1effb;
+  border-color: #1370b5;
+  color: #0b4c80;
+}
+
+.mail-card-box {
+  margin: 0.95em 0;
+  padding: 0.88em 1em;
+  border-radius: 0.6em;
+  border: 1px solid #c5e2d8;
+  background: linear-gradient(180deg, #f3faf7 0%, #eef7f4 100%);
+  display: grid;
+  gap: 0.58em;
+}
+
+.mail-card-box.warn {
+  border-color: #e6c67e;
+  background: #fffaf0;
+}
+
+.mail-opt-list {
+  display: grid;
+  gap: 0.45em;
+}
+
+.mail-opt-btn {
+  text-align: left;
+  padding: 0.55em 0.82em;
+  border-radius: 0.48em;
+  border: 1px solid #bdd0da;
+  background: #ffffff;
+  font-weight: 600;
+  line-height: 1.48;
+}
+
+.mail-opt-btn:hover:not(:disabled) {
+  border-color: var(--pine, #0b6656);
+  background: #eef8f5;
+}
+
+.mail-opt-btn.selected {
+  background: var(--pine, #0b6656);
+  color: #ffffff;
+  border-color: var(--pine, #0b6656);
+}
+
+.mail-opt-btn.wrong {
+  background: #fdf0ee;
+  color: #9e2219;
+  border-color: #e2a29b;
+}
+
+.mail-feedback {
+  padding: 0.62em 0.82em;
+  border-radius: 0.48em;
+  font-size: 0.9em;
+  line-height: 1.55;
+  border-left: 4px solid var(--pine, #0b6656);
+  background: #ffffff;
+}
+
+.mail-feedback.err {
+  border-left-color: var(--red, #be2c20);
+  background: #fff6f5;
+  color: #7d1d15;
+}
+
+.mail-reply {
+  margin-top: 0.95em;
+  padding: 0.85em;
+  border: 1px solid #c9d8e2;
+  border-radius: 0.55em;
+  background: #f8fbfd;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  align-items: center;
+}
+
+.mail-reply b { width: 100%; font-size: 0.9em; }
+.mail-reply textarea {
+  width: 100%;
+  padding: 0.5em 0.65em;
+  border: 1px solid #bcccd6;
+  border-radius: 0.45em;
+  background: #ffffff;
+}
+.mail-reply button:not(.green) {
+  padding: 0.38em 0.78em;
+  border: 1px solid #bcccd6;
+  border-radius: 0.45em;
+  background: #ffffff;
+}
+
+/* ================= 2. 工作群聊 (WorkChat / IM) ================= */
+.im {
+  height: 100%;
+  display: grid;
+  grid-template-columns: clamp(13em, 26%, 18.5em) minmax(0, 1fr);
+  background: #ffffff;
+}
+
+.im aside {
+  border-right: 1px solid #d2dde6;
+  background: #f4f8fb;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  width: 100%;
+  text-align: left;
+  padding: 0.58em 0.68em;
+  border-bottom: 1px solid #e6edf2;
+}
+
+.contact:hover { background: #e8f1f8; }
+.contact.active { background: #d6e9f7; }
+
+.contact > span:not(.ag-avatar) {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+
+.contact b {
+  font-size: 0.92em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact small {
+  font-size: 0.8em;
+  color: var(--mute, #5a6f80);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact i {
+  font-style: normal;
+  min-width: 1.45em;
+  height: 1.45em;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  background: #e24432;
+  color: #ffffff;
+  font-size: 0.75em;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.im section {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.im section header {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.55em 0.95em;
+  background: #f8fbfd;
+  border-bottom: 1px solid #d6e1e9;
+  flex-wrap: wrap;
+}
+
+.im section header small { color: var(--mute, #5a6f80); font-size: 0.84em; }
+
+.chat-log {
+  overflow: auto;
+  padding: 0.95em 1.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  background: #fafcfe;
+}
+
+.speech {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6em;
+  max-width: 88%;
+}
+
+.speech.mine {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.speech > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18em;
+  min-width: 0;
+}
+
+.speech.mine > div { align-items: flex-end; }
+.speech small { font-size: 0.78em; color: var(--mute, #5a6f80); }
+
+.bubble {
+  padding: 0.54em 0.84em;
+  border-radius: 0.65em;
+  background: #eef4f8;
+  color: var(--ink, #132f46);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid #dce6ee;
+}
+
+.speech.mine .bubble {
+  background: #d6f1e6;
+  border-color: #a9dec9;
+  color: #0c352c;
+}
+
+.speech.alert .bubble {
+  background: #fff5e6;
+  border-color: #ebd0a0;
+  color: #6b3b06;
+}
+
+.ag-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.28em 0.7em;
+  border-radius: 999px;
+  background: #eef4f8;
+  color: var(--ink2, #364e62);
+  font-size: 0.84em;
+  width: fit-content;
+}
+
+.post {
+  border-top: 1px solid #d6e1e8;
+  background: #f8fbfd;
+  padding: 0.52em 0.8em 0.62em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+
+.suggestions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.36em;
+}
+
+.suggestions button {
+  padding: 0.22em 0.65em;
+  border-radius: 999px;
+  font-size: 0.84em;
+  font-weight: 600;
+  background: #ffffff;
+  border: 1px solid #bdd0da;
+  color: var(--ink2, #364e62);
+}
+
+.suggestions button:hover:not(:disabled) {
+  border-color: var(--pine, #0b6656);
+  background: var(--pine-soft, #e3f2ee);
+  color: var(--pine, #0b6656);
+}
+
+.suggestions select {
+  padding: 0.2em 0.45em;
+  border: 1px solid #b9ccd7;
+  border-radius: 0.38em;
+  background: #ffffff;
+  font-size: 0.85em;
+}
+
+.message-entry {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5em;
+}
+
+.message-entry textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  padding: 0.44em 0.65em;
+  border: 1px solid #bcccd6;
+  border-radius: 0.48em;
+  background: #ffffff;
+  line-height: 1.42;
+}
+
+.blank {
+  color: var(--mute, #5a6f80);
+  text-align: center;
+  padding: 2em 1em;
+  font-size: 0.94em;
+}
+
+/* ================= 3. 值班手册 / 业务规范 (Handbook) ================= */
+.book {
+  height: 100%;
+  display: grid;
+  grid-template-columns: clamp(13em, 25%, 17.5em) minmax(0, 1fr);
+  background: #ffffff;
+}
+
+.book aside {
+  background: #f6f8f5;
+  border-right: 1px solid #d5ded9;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.book-brand {
+  padding: 0.72em 0.82em 0.52em;
+  border-bottom: 1px solid #dde5e0;
+}
+
+.book-brand b { display: block; color: var(--pine, #0b6656); }
+.book-brand small { color: var(--mute, #5a6f80); font-size: 0.82em; }
+
+.book aside nav {
+  flex: 1;
+  overflow: auto;
+  padding: 0.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+
+.book-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+  width: 100%;
+  text-align: left;
+  padding: 0.52em 0.68em;
+  border-radius: 0.45em;
+  font-weight: 600;
+  color: var(--ink, #132f46);
+}
+
+.book-tab small { font-size: 0.78em; color: var(--mute, #5a6f80); flex: none; }
+.book-tab:hover { background: #e6f1ec; }
+.book-tab.active { background: var(--pine, #0b6656); color: #ffffff; }
+.book-tab.active small { color: #d3f2e8; }
+
+.book-body {
+  min-height: 0;
+  overflow: auto;
+  padding: 1.05em 1.25em 1.6em;
+  background: #fbfcfa;
+  display: flex;
+  flex-direction: column;
+  gap: 0.92em;
+}
+
+.book-card {
+  background: #ffffff;
+  border: 1px solid #d7e2dd;
+  border-radius: 0.65em;
+  padding: 1em 1.15em;
+  box-shadow: 0 2px 8px rgba(16, 42, 48, 0.04);
+}
+
+.book-card h3 { margin: 0 0 0.5em; font-size: 1.1em; }
+
+.book-checklist {
+  display: grid;
+  gap: 0.45em;
+  margin-top: 0.65em;
+}
+
+.book-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55em;
+  padding: 0.5em 0.72em;
+  border-radius: 0.45em;
+  background: #f8fbf9;
+  border: 1px solid #dce8e2;
+  cursor: pointer;
+}
+
+.book-check-item.done {
+  background: #eaf7f1;
+  border-color: #9dd4bc;
+}
+
+.book-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 0.7em 0;
+}
+
+.book-tl-node {
+  padding: 0.45em 0.75em;
+  border-radius: 0.48em;
+  border: 1px solid #bfd2df;
+  background: #f4f9fd;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+.book-tl-node.active {
+  background: var(--pine, #0b6656);
+  color: #ffffff;
+  border-color: var(--pine, #0b6656);
+}
+
+/* ================= 4. 业务单据与对比台 (BusinessViewer) ================= */
+.biz-app {
+  height: 100%;
+  display: grid;
+  grid-template-columns: clamp(13em, 26%, 18em) minmax(0, 1fr);
+  background: #ffffff;
+}
+
+.biz-app aside {
+  background: #f6f8fb;
+  border-right: 1px solid #d3dfe8;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.65em 0.52em;
+  gap: 0.35em;
+}
+
+.biz-item-btn {
+  text-align: left;
+  width: 100%;
+  padding: 0.58em 0.7em;
+  border-radius: 0.48em;
+  border: 1px solid transparent;
+  display: grid;
+  gap: 0.18em;
+}
+
+.biz-item-btn:hover { background: #e8f1f8; }
+.biz-item-btn.active { background: #dcecfb; border-color: #93bfe6; }
+
+.biz-kind-tag {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.74em;
+  font-weight: 700;
+  padding: 0.08em 0.46em;
+  border-radius: 999px;
+  background: #edf3f8;
+  color: #2b4e6e;
+}
+
+.biz-main {
+  min-height: 0;
+  overflow: auto;
+  padding: 1.05em 1.3em;
+  background: #fbfcfd;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+}
+
+.biz-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  flex-wrap: wrap;
+  padding-bottom: 0.6em;
+  border-bottom: 1px solid #dce6ee;
+}
+
+.biz-header h3 { margin: 0; font-size: 1.12em; }
+
+.biz-slip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17em, 1fr));
+  gap: 0.8em;
+}
+
+.biz-slip-card {
+  background: #fffdf2;
+  border: 1px solid #e2d193;
+  border-radius: 0.55em;
+  padding: 0.85em 1em;
+  box-shadow: 0 2px 8px rgba(80, 62, 12, 0.06);
+}
+
+.biz-slip-card.conflict {
+  border-color: #e49b93;
+  background: #fff7f6;
+}
+
+.biz-kv-table,
+.biz-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  background: #ffffff;
+}
+
+.biz-kv-table th,
+.biz-kv-table td,
+.biz-data-table th,
+.biz-data-table td {
+  border: 1px solid #d4dfe8;
+  padding: 0.46em 0.62em;
+  text-align: left;
+  vertical-align: top;
+}
+
+.biz-kv-table th,
+.biz-data-table th {
+  background: #eff5fa;
+  font-weight: 700;
+}
+
+.biz-note {
+  padding: 0.62em 0.85em;
+  border-radius: 0.5em;
+  background: #f1f7fc;
+  border: 1px solid #c9ddec;
+  font-size: 0.89em;
+  color: #1f486b;
+}
+
+/* ================= 5. 任务交接与证据验收台 (HandoffDesk) ================= */
+.handoff-app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fbfcfd;
+  min-height: 0;
+}
+
+.handoff-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  flex-wrap: wrap;
+  padding: 0.72em 1.15em;
+  background: #f2f7fb;
+  border-bottom: 1px solid #d4e0ea;
+}
+
+.handoff-top h3 { margin: 0; font-size: 1.08em; }
+
+.handoff-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 1em 1.25em 1.5em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95em;
+}
+
+.handoff-section {
+  background: #ffffff;
+  border: 1px solid #d5e1ea;
+  border-radius: 0.6em;
+  padding: 0.92em 1.1em;
+  display: grid;
+  gap: 0.6em;
+}
+
+.handoff-section h4 {
+  margin: 0;
+  font-size: 1em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+
+.receipt {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.receipt th,
+.receipt td {
+  border: 1px solid #d0dce6;
+  padding: 0.48em 0.65em;
+  text-align: left;
+  vertical-align: top;
+}
+
+.receipt th {
+  background: #f0f5fa;
+  white-space: nowrap;
+}
+
+.receipt td.status-ok { color: #0c6a4a; font-weight: 700; white-space: nowrap; }
+.receipt td.status-wait { color: #8f5710; font-weight: 600; white-space: nowrap; }
+
+.hand-fields {
+  display: grid;
+  gap: 0.62em;
+}
+
+.hand-fields label {
+  display: grid;
+  gap: 0.24em;
+}
+
+.hand-fields span {
+  font-size: 0.86em;
+  font-weight: 700;
+  color: var(--ink2, #364e62);
+}
+
+.hand-fields input,
+.hand-fields textarea {
+  width: 100%;
+  padding: 0.5em 0.7em;
+  border: 1px solid #bcccd6;
+  border-radius: 0.42em;
+  background: #ffffff;
+  line-height: 1.48;
+}
+
+.handoff-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.58em;
+  flex-wrap: wrap;
+  padding: 0.68em 1.15em;
+  background: #f4f8fb;
+  border-top: 1px solid #d5e0e8;
+}
+
+.handoff-footer button:not(.green) {
+  padding: 0.4em 0.85em;
+  border-radius: 0.45em;
+  border: 1px solid #bcccd6;
+  background: #ffffff;
+  font-weight: 600;
+}
+
+.handoff-ack {
+  padding: 0.85em 1.05em;
+  border-radius: 0.55em;
+  background: #e9f8f1;
+  border: 1px solid #75c6a2;
+  color: #0d5239;
+  display: grid;
+  gap: 0.35em;
+}
+
+.handoff-ack.partial {
+  background: #fff8e6;
+  border-color: #e4c173;
+  color: #6b4307;
+}
+
+.handoff-reject {
+  padding: 0.85em 1.05em;
+  border-radius: 0.55em;
+  background: #fdf0ee;
+  border: 1px solid #e0968d;
+  border-left: 4px solid #be2c20;
+  color: #841c14;
+  display: grid;
+  gap: 0.35em;
+  font-size: 0.92em;
+}
+
+.handoff-reject ul {
+  margin: 0.2em 0 0;
+  padding-left: 1.3em;
+  display: grid;
+  gap: 0.2em;
+}
+
+.handoff-ev-snippet {
+  font-family: var(--mono, Consolas, monospace);
+  font-size: 0.84em;
+  color: var(--ink2, #364e62);
+  word-break: break-word;
+}
+
+@media (max-width: 1120px) {
+  .mail-app { grid-template-columns: 8.5em 13.5em minmax(0, 1fr); }
+  .mail-app.wide { grid-template-columns: 8.5em minmax(0, 1fr); }
+  .im, .book, .biz-app { grid-template-columns: 12em minmax(0, 1fr); }
+}
+
+@media (max-width: 820px) {
+  .im, .book, .biz-app, .mail-app, .mail-app.wide { grid-template-columns: 1fr; }
+}

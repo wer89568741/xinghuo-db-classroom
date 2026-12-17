@@ -1,0 +1,887 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E11",
+    "lessonNo": 11,
+    "week": 6,
+    "title": "设计异常与函数依赖",
+    "storyTitle": "为什么一个电话要改八遍",
+    "subtitle": "从宽表里三个互相矛盾的合作社电话，解剖三类设计异常、函数依赖、最小覆盖与候选码",
+    "tickets": [
+      "T03"
+    ],
+    "knowledgePoints": [
+      "K040",
+      "K041",
+      "K042",
+      "K043",
+      "K044",
+      "K045",
+      "K046",
+      "K047",
+      "K048",
+      "K049",
+      "K050",
+      "K051"
+    ],
+    "stageId": "stage4",
+    "stageLabel": "第四阶段 · 规范化与数据操作安全",
+    "room": "教室",
+    "format": "理论",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "90分钟完整路线：COOP_A 8行3冲突电话圈注 → 复现更新/插入/删除三类异常 → 函数依赖与两大语义反例(ProductID↛UnitPrice, CustomerName↛CustomerID) → 属性闭包 X⁺、11条最小覆盖 Fm 与候选码求解",
+        "simplified": "精简保底路线：聚焦三类设计异常实演与完全/部分/传递依赖判别，演示闭包与唯一候选码结论",
+        "extended": "拓展深度路线：增加含 Barcode 的双候选码求解、自定义宽表行反例构造及 E13 2NF/3NF 拆表预判",
+        "compressed": "45分钟压缩路线：直接用工作台一键量化三类异常，重点攻克部分/传递依赖与最小覆盖 11 条推导"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "not_applicable",
+    "rationale": "本课为教室理论课，核心教学目标是复现宽表更新/插入/删除三类设计异常、判定函数依赖与反例、计算属性闭包 X⁺、最小函数依赖集 Fm 与候选码（K040–K051），由内存关系数据与函数依赖算法引擎完成实时沙盒计算，无需连接 SQL Server 实机。",
+    "sandboxLabel": "沙盒实算"
+  },
+  "opening": {
+    "page1": {
+      "badge": "第 11 课 · 第 6 周 · 工单 T03",
+      "title": "为什么一个电话要改八遍",
+      "subtitle": "老周说换个合作社电话只需两分钟，历史宽表里却躺着三个互相打架的座机号。",
+      "tagline": "三类异常实演 · 函数依赖反例 · 闭包与候选码实时演算",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "spark-office-day"
+    },
+    "page2": {
+      "heading": "本课可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E11_1",
+          "text": "在 10 行原始大宽表 RawOrderSheet 上亲手操作复现更新异常（COOP_A 8 行 3 冲突号码）、插入异常（COOP_D 无法录入）与删除异常（删 O1110 丢失 COOP_C）。",
+          "knowledgePoints": [
+            "K040",
+            "K041",
+            "K042",
+            "K043"
+          ],
+          "observableEvidence": "产出三类异常的实算数据证据（COOP_A 冲突电话数=3、COOP_D 主码空被拒、删 O1110 后 COOP_C 剩余 0 行）。"
+        },
+        {
+          "id": "OBJ_E11_2",
+          "text": "辨认并标定宽表中的完全、部分与传递函数依赖，通过数据反例证伪 ProductID → UnitPrice，通过业务语义证伪 CustomerName → CustomerID。",
+          "knowledgePoints": [
+            "K044",
+            "K045",
+            "K046",
+            "K047"
+          ],
+          "observableEvidence": "动态检测确认 P1 在 O1101(59元) 与 O1107(55元) 冲突，锁定 CoopID → CoopPhone 传递依赖链。"
+        },
+        {
+          "id": "OBJ_E11_3",
+          "text": "运用 Armstrong 公理计算任意属性闭包 X⁺，三步法化简 11 条最小覆盖 Fm，并用 L/R/LR/N 分类法求出唯一候选码 (OrderID, ProductID) 及改造依据。",
+          "knowledgePoints": [
+            "K048",
+            "K049",
+            "K050",
+            "K051"
+          ],
+          "observableEvidence": "工作台实算出 {ProductID}+=7、{OrderID}+=4、{OrderID,ProductID}+=13，最小覆盖 11 条及双候选码拓展通过。"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": {
+          "x": 0.36,
+          "y": 0.52
+        }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": {
+          "x": 0.62,
+          "y": 0.52
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "zhou",
+        "name": "老周",
+        "title": "业务对接人",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "casual"
+      },
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "两分钟的改号请求与八处冲突圈注",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "桥头合作社来电换号，老周以为改个电话两分钟搞定；{{hero.name}}与{{partner.name}}在 10 行历史宽表 RawOrderSheet 中发现 COOP_A 重复 8 处且并存 3 个互相打架的电话号码。",
+      "unlockApps": [
+        "business-viewer",
+        "chat",
+        "handbook",
+        "db.fd-norm"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "zhou",
+          "activity": "phone-call",
+          "mood": "casual"
+        },
+        {
+          "roleId": "lu",
+          "activity": "observing",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e11-1",
+          "speakerRoleId": "zhou",
+          "text": "{{hero.shortName}}、{{partner.shortName}}，桥头合作社刚来电换办公座机了，顺手把表里号码改一下，两分钟够了吧？",
+          "mood": "casual",
+          "voiceLineId": "vl-e11-01"
+        },
+        {
+          "id": "dlg-e11-2",
+          "speakerRoleId": "partner",
+          "text": "两分钟？你看 RawOrderSheet 第 1 到第 8 行全都是桥头社，里面居然躺着 0745-0000001、0000002、0000003 三个不同的电话！",
+          "mood": "alert",
+          "voiceLineId": "vl-e11-02"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "起点快照：10 行原始混合宽表 RawOrderSheet 已加载，COOP_A 占 8 行含 3 个冲突电话，COOP_B 1 行，COOP_C 1 行(O1110)。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为理论沙盒实算课，跳幕仅补齐宽表初始诊断状态，不涉及外部数据库写入。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "亲手复现更新、插入、删除三类设计异常",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "在工作台亲手操作宽表：局部分行修改 COOP_A 电话复现更新异常；尝试录入无订单新社 COOP_D 触发主码为空插入异常；删除 O1110 亲眼见证 COOP_C 资料连带永久丢失。",
+      "unlockApps": [
+        "db.fd-norm",
+        "business-viewer",
+        "chat",
+        "handbook"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "guiding-diag",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e11-3",
+          "speakerRoleId": "lu",
+          "text": "别急着怪填表同事粗心。试着在宽表里录入一家刚签约还没订单的新社 COOP_D，再删掉山南社唯一那条 O1110，看看会发生什么。",
+          "mood": "calm",
+          "voiceLineId": "vl-e11-03"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成首轮预测，进入 10 行宽表三类设计异常（更新/插入/删除）动态复现台。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯内存沙盒实算，跳幕自动补齐预测步骤。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e11_prediction"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "标定函数依赖、证伪反例与算法推导",
+      "suggestedMinutes": 35,
+      "location": "desktop",
+      "summary": "在函数依赖引擎中动态检验 ProductID → UnitPrice 反例（59元 vs 55元）与 CustomerName 语义陷阱，计算属性闭包 X⁺、11 条最小覆盖 Fm 与候选码 (OrderID, ProductID)。",
+      "unlockApps": [
+        "db.fd-norm",
+        "chat",
+        "handbook"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "fd-derivation",
+          "mood": "focused"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e11-4",
+          "speakerRoleId": "lu",
+          "text": "数据快照没撞名不代表依赖成立，比如 CustomerName 决不能推出 CustomerID；而 O1101 和 O1107 同款 P1 成交价不同，直接击穿了 ProductID → UnitPrice。",
+          "mood": "focused",
+          "voiceLineId": "vl-e11-04"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "三类异常已实证复现，进入函数依赖检验、闭包计算、最小覆盖与候选码求解阶段。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯内存沙盒实算，跳幕自动标记三类异常证据已完成。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e11_prediction",
+            "e11_core_anomalies"
+          ],
+          "labStatePatch": {
+            "updateAnomalyVerified": true,
+            "insertAnomalyVerified": true,
+            "deleteAnomalyVerified": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "宽表诊断交付与拆表改造依据",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "汇总三类异常量化数据、11 条最小覆盖与部分/传递依赖清单，向老周与陆工交付宽表改造依据，明确后续 E13/E14 拆表方向。",
+      "unlockApps": [
+        "mail",
+        "handoff-desk",
+        "handbook",
+        "db.fd-norm"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "zhou",
+          "activity": "reading-report",
+          "mood": "relieved"
+        },
+        {
+          "roleId": "lu",
+          "activity": "signing-off",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e11-5",
+          "speakerRoleId": "zhou",
+          "text": "原来不是仓库同事偷懒，是把合作社、商品、顾客全揉在一张大表里了！{{hero.shortName}}，把改造依据整理给我，下回咱把表拆清楚。",
+          "mood": "relieved",
+          "voiceLineId": "vl-e11-05"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "三类异常、函数依赖反例、闭包与 11 条最小覆盖已全部算清，进入诊断报告交付。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯内存沙盒实算，跳幕自动补齐前置推导证据。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e11_prediction",
+            "e11_core_anomalies",
+            "e11_fd_counterexample"
+          ],
+          "labStatePatch": {
+            "updateAnomalyVerified": true,
+            "insertAnomalyVerified": true,
+            "deleteAnomalyVerified": true,
+            "fdCounterexampleVerified": true,
+            "minimalCoverVerified": true,
+            "candidateKeyVerified": true
+          }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "spark-desktop-light",
+    "theme": "light-office",
+    "icons": [
+      {
+        "id": "icon-fd-norm",
+        "appId": "db.fd-norm",
+        "label": "宽表异常与函数依赖引擎",
+        "icon": "git-branch",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-business",
+        "appId": "business-viewer",
+        "label": "RawOrderSheet 原始宽表",
+        "icon": "table",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-mail",
+        "appId": "mail",
+        "label": "星火邮箱",
+        "icon": "mail",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-chat",
+        "appId": "chat",
+        "label": "项目群聊",
+        "icon": "chat",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-handbook",
+        "appId": "handbook",
+        "label": "值班手册",
+        "icon": "book",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-handoff",
+        "appId": "handoff-desk",
+        "label": "诊断交接台",
+        "icon": "check-square",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-files",
+        "appId": "file-explorer",
+        "label": "此电脑 (模拟盘 V:)",
+        "icon": "folder",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-recycle",
+        "appId": "recycle-bin",
+        "label": "回收站",
+        "icon": "trash",
+        "visibleFromAct": "act-1"
+      }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科 E11 宽表诊断工作区",
+      "folders": [
+        {
+          "path": "V:/E11/Data",
+          "label": "宽表样本"
+        },
+        {
+          "path": "V:/E11/Reports",
+          "label": "依赖诊断草稿"
+        }
+      ],
+      "files": [
+        {
+          "id": "file-e11-csv",
+          "path": "V:/E11/Data/raw_order_sheet.csv",
+          "name": "raw_order_sheet.csv",
+          "ext": "csv",
+          "sizeLabel": "1.2 KB",
+          "modifiedAt": "2026-10-12 09:00",
+          "openWith": "db.fd-norm",
+          "deletableInRecycleBin": false,
+          "isVirtual": true,
+          "content": "OrderID,ProductID,OrderTime,CustomerID,CustomerName,ProductName,CategoryID,CategoryName,CoopID,CoopName,CoopPhone,Quantity,UnitPrice\nO1101,P1,2026-10-01,C1,陈明远,黔阳冰糖橙,CAT_CJ,柑橘,COOP_A,桥头合作社,0745-0000001,2,59\nO1107,P1,2026-10-07,C1,陈明远,黔阳冰糖橙,CAT_CJ,柑橘,COOP_A,桥头合作社,0745-0000001,4,55\nO1110,P4,2026-10-10,C1,陈明远,山南生态蜜柚,CAT_MY,蜜柚,COOP_C,山南合作社,0745-0000301,1,42"
+        },
+        {
+          "id": "file-e11-note",
+          "path": "V:/E11/Reports/fd-draft.txt",
+          "name": "fd-draft.txt",
+          "ext": "txt",
+          "sizeLabel": "0.4 KB",
+          "modifiedAt": "2026-10-12 09:20",
+          "openWith": "handbook",
+          "deletableInRecycleBin": true,
+          "isVirtual": true,
+          "content": "草稿：待核实 11 条最小覆盖 Fm 与唯一候选码 (OrderID, ProductID)。"
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e11-lu-diag",
+          "fromRoleId": "lu",
+          "subject": "【工单 T03】RawOrderSheet 宽表异常诊断与拆表依据确认",
+          "timestamp": "09:40",
+          "actId": "act-4",
+          "body": "{{hero.name}}、{{partner.name}}：\n老周问为什么改一个合作社电话这么麻烦。请把你们在工作台实算出的三类异常证据、核心部分/传递依赖及最小覆盖与候选码结论整理后回复我，作为下周 E13 规范化拆表的依据。",
+          "attachments": [
+            "RawOrderSheet_10行样本.csv"
+          ],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt-e11-blame",
+              "label": "宽表结构没问题，主要是同事改电话漏改了几行，加强人工复核即可。",
+              "isCorrect": false,
+              "feedback": "陆工批注：归因错误！人工复核无法解决 COOP_D 无单插不进、删 O1110 丢 COOP_C 的结构缺陷，必须从函数依赖出发拆表。"
+            },
+            {
+              "id": "opt-e11-accurate",
+              "label": "诊断结论：宽表存在部分依赖（如 ProductID→CoopID）与传递依赖（ProductID→CoopID→CoopPhone），导致更新(COOP_A 8行3号)/插入(COOP_D主码空)/删除(删O1110丢COOP_C)三类异常；已算得 11 条最小覆盖 Fm 与唯一候选码 (OrderID,ProductID)，建议按依赖拆出独立合作社/商品/订单表。",
+              "isCorrect": true,
+              "feedback": "陆工确认：证据扎实、数学依据无懈可击！这套 11 条最小覆盖可直接作为 E13 规范化拆表的蓝图。"
+            }
+          ],
+          "requiredEvidenceKeys": [
+            "e11_core_anomalies",
+            "e11_fd_counterexample",
+            "e11_business_impact"
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        {
+          "id": "ch-e11-team",
+          "name": "工单 T03 · 宽表诊断群",
+          "members": [
+            "lu",
+            "zhou",
+            "chen",
+            "tang"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "msg-e11-1",
+          "channelId": "ch-e11-team",
+          "senderRoleId": "zhou",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "桥头社新座机发过来了，{{hero.shortName}} 帮忙改一下表就行，两分钟的事吧？",
+          "mood": "casual"
+        },
+        {
+          "id": "msg-e11-2",
+          "channelId": "ch-e11-team",
+          "senderRoleId": "lu",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e11:delete-anomaly",
+          "text": "看见没？删掉 O1110 这一条订单后，山南合作社 COOP_C 的名称和电话 0745-0000301 彻底从表里蒸发了。",
+          "mood": "focused"
+        },
+        {
+          "id": "msg-e11-3",
+          "channelId": "ch-e11-team",
+          "senderRoleId": "partner",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "e11:fd-refuted",
+          "text": "{{hero.shortName}}，引擎直接标红了 O1101(59元) 和 O1107(55元)！同款 P1 不同单成交价不同，ProductID → UnitPrice 果然不成立。",
+          "mood": "alert"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "星火数科值班手册 · 异常诊断与函数依赖篇",
+      "sections": [
+        {
+          "id": "hb-e11-1",
+          "title": "三类设计异常识别标准",
+          "content": "① 更新异常：同一事实重复存多行，改漏即矛盾；② 插入异常：非主实体因主码为空无法提前录入；③ 删除异常：删最后一条业务记录连带丢失独立实体资料。"
+        },
+        {
+          "id": "hb-e11-2",
+          "title": "函数依赖与最小覆盖三步法",
+          "content": "步骤1：右部单属性化并去平凡依赖；步骤2：消去左部多余属性（去除部分依赖冗余）；步骤3：逐条试删判断能否由其余依赖推出（去除传递冗余）。最终用 L/R/LR/N 分类法求候选码。",
+          "checklist": [
+            {
+              "id": "chk-e11-anom",
+              "label": "复现更新/插入/删除三类异常并记录量化指标",
+              "stepId": "e11_core_anomalies"
+            },
+            {
+              "id": "chk-e11-fd",
+              "label": "用反例证伪 ProductID→UnitPrice 与 CustomerName→CustomerID",
+              "stepId": "e11_fd_counterexample"
+            },
+            {
+              "id": "chk-e11-key",
+              "label": "算出属性闭包、11 条最小覆盖 Fm 与候选码 (OrderID,ProductID)",
+              "stepId": "e11_business_impact"
+            }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "RawOrderSheet 原始宽表（10 行 13 列样本）",
+      "items": [
+        {
+          "id": "bv-e11-summary",
+          "label": "宽表冗余与冲突速览",
+          "kind": "table",
+          "data": {
+            "columns": [
+              "合作社",
+              "出现行数",
+              "当前表内电话",
+              "异常风险"
+            ],
+            "rows": [
+              [
+                "COOP_A 桥头合作社",
+                "8 行 (O1101–O1108)",
+                "0745-0000001 / 002 / 003 (3个冲突号)",
+                "更新异常：改一处漏多处"
+              ],
+              [
+                "COOP_B 青溪合作社",
+                "1 行 (O1109)",
+                "0743-0000001",
+                "删 O1109 即丢失档案"
+              ],
+              [
+                "COOP_C 山南合作社",
+                "1 行 (O1110)",
+                "0745-0000301",
+                "删除异常高危样本"
+              ],
+              [
+                "COOP_D 辰溪助农社(新签)",
+                "0 行 (无订单)",
+                "0745-0000401 (插不进)",
+                "插入异常：主码为空被拒"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "工单 T03 宽表诊断与改造依据交接台",
+      "targetRoleId": "lu",
+      "exportTitle": "E11_宽表三类异常与函数依赖诊断报告",
+      "checklist": [
+        {
+          "id": "hd-e11-1",
+          "label": "1. 预测宽表删最后一条订单与新增无单合作社的后果",
+          "stepKind": "prediction",
+          "evidenceKey": "e11_prediction"
+        },
+        {
+          "id": "hd-e11-2",
+          "label": "2. 实操复现更新异常、插入异常(COOP_D)与删除异常(O1110→COOP_C丢失)",
+          "stepKind": "coreAction",
+          "evidenceKey": "e11_core_anomalies"
+        },
+        {
+          "id": "hd-e11-3",
+          "label": "3. 构造并证伪错误函数依赖（ProductID→UnitPrice），修正为完全依赖 (OrderID,ProductID)→UnitPrice",
+          "stepKind": "reproducibleErrorAndFix",
+          "evidenceKey": "e11_fd_counterexample"
+        },
+        {
+          "id": "hd-e11-4",
+          "label": "4. 计算属性闭包 X⁺、11 条最小覆盖 Fm 与候选码，给出拆表改造依据",
+          "stepKind": "businessImpact",
+          "evidenceKey": "e11_business_impact"
+        },
+        {
+          "id": "hd-e11-5",
+          "label": "5. 向陆工与老周提交宽表异常诊断与改造依据交接单",
+          "stepKind": "deliverable",
+          "evidenceKey": "e11_deliverable"
+        }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e11-predict",
+      "actId": "act-1",
+      "prompt": "在把订单、商品、客户、合作社全揉进一张宽表 RawOrderSheet 后，若删除山南合作社唯一的订单 O1110，会发生什么？",
+      "choices": [
+        {
+          "id": "pred-keep-coop",
+          "label": "只删掉订单记录，山南合作社的名称和电话会自动留在表里。",
+          "feedback": "宽表没有独立的合作社表，删除包含它的最后一行会把合作社资料一并抹掉。",
+          "isRecommended": false
+        },
+        {
+          "id": "pred-lose-coop",
+          "label": "连带丢失 COOP_C 的名称与座机号 0745-0000301（删除异常）；同时无单新社 COOP_D 也因主码为空插不进（插入异常）。",
+          "feedback": "判断准确！请进工作台亲手操作宽表并量化验证三类异常。",
+          "isRecommended": true
+        }
+      ],
+      "evidenceKey": "e11_prediction"
+    },
+    "coreAction": {
+      "id": "step-e11-core",
+      "actId": "act-2",
+      "toolId": "db.fd-norm",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在 10 行宽表工作台上依次触发更新异常（只改部分 COOP_A 行电话）、插入异常（录入无订单 COOP_D）与删除异常（删除 O1110）。",
+      "sampleValidInput": {
+        "action": "trigger_delete_anomaly",
+        "orderId": "O1110"
+      },
+      "passCriteria": "三类异常均已实算触发：COOP_A 存在冲突电话、COOP_D 因主码为空被拒、删 O1110 后 COOP_C 剩余 0 行。",
+      "evidenceKey": "e11_core_anomalies"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e11-error-fix",
+      "actId": "act-3",
+      "toolId": "db.fd-norm",
+      "errorPrompt": "检验常见误判的函数依赖 ProductID → UnitPrice（以及 CustomerName → CustomerID），观察引擎用宽表真实反例行（O1101=59 vs O1107=55）直接驳回。",
+      "errorInput": {
+        "action": "test_fd",
+        "lhs": [
+          "ProductID"
+        ],
+        "rhs": "UnitPrice"
+      },
+      "expectedErrorCode": "FD_COUNTEREXAMPLE_FOUND",
+      "fixGuidance": "订单表中的 UnitPrice 是下单瞬间的历史成交价，请将左部补全为 (OrderID, ProductID) → UnitPrice 重新校验。",
+      "fixedInput": {
+        "action": "test_fd",
+        "lhs": [
+          "OrderID",
+          "ProductID"
+        ],
+        "rhs": "UnitPrice"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e11_fd_counterexample"
+    },
+    "businessImpact": {
+      "id": "step-e11-impact",
+      "actId": "act-3",
+      "prompt": "计算关键属性闭包、化简 11 条最小覆盖 Fm 并求解候选码，解释为什么单靠员工细心无法治本，必须按依赖拆分独立实体表。",
+      "linkedResultKeys": [
+        "minimalCoverCount",
+        "candidateKeys",
+        "transitiveChains"
+      ],
+      "rubricPoints": [
+        "确认唯一候选码为 (OrderID, ProductID)，闭包覆盖全部 13 列",
+        "指出 ProductID → CoopID 属部分依赖、ProductID → CoopID → CoopPhone 属传递依赖",
+        "证明拆分后 Cooperative(CoopID, CoopName, CoopPhone) 只需维护 1 次且消除三类异常"
+      ],
+      "choicesOrPrompt": "运行闭包、最小覆盖与候选码求解，并提交拆表改造依据。",
+      "evidenceKey": "e11_business_impact"
+    },
+    "deliverable": {
+      "id": "step-e11-deliverable",
+      "actId": "act-4",
+      "kind": "fd-diagnostic-report",
+      "targetRoleId": "lu",
+      "title": "RawOrderSheet 三类异常与函数依赖诊断交接单",
+      "requiredEvidenceKeys": [
+        "e11_prediction",
+        "e11_core_anomalies",
+        "e11_fd_counterexample",
+        "e11_business_impact"
+      ],
+      "acceptanceSummary": "三类异常量化实证齐全，反例证伪清晰，11 条最小覆盖与候选码结论无误。",
+      "evidenceKey": "e11_deliverable"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.fd-norm",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "datasetVersion": "e11-wide-v1.0",
+      "attributes": [
+        "OrderID",
+        "ProductID",
+        "OrderTime",
+        "CustomerID",
+        "CustomerName",
+        "ProductName",
+        "CategoryID",
+        "CategoryName",
+        "CoopID",
+        "CoopName",
+        "CoopPhone",
+        "Quantity",
+        "UnitPrice"
+      ],
+      "defaultTestFds": [
+        {
+          "label": "反例测试：ProductID → UnitPrice",
+          "lhs": [
+            "ProductID"
+          ],
+          "rhs": "UnitPrice"
+        },
+        {
+          "label": "正例测试：(OrderID, ProductID) → UnitPrice",
+          "lhs": [
+            "OrderID",
+            "ProductID"
+          ],
+          "rhs": "UnitPrice"
+        },
+        {
+          "label": "语义陷阱：CustomerName → CustomerID",
+          "lhs": [
+            "CustomerName"
+          ],
+          "rhs": "CustomerID"
+        },
+        {
+          "label": "数据冲突：CoopID → CoopPhone（宽表已脏）",
+          "lhs": [
+            "CoopID"
+          ],
+          "rhs": "CoopPhone"
+        }
+      ],
+      "notice": "本工作台由纯算法引擎进行【沙盒实算】，改宽表行、改测试依赖或改闭包输入均会按真实关系数据与 Armstrong 公理动态重算。"
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E11《为什么一个电话要改八遍》：基于 10 行历史宽表 RawOrderSheet，复现更新/插入/删除三类异常，用数据反例和业务语义辨析函数依赖，计算属性闭包、11 条最小覆盖 Fm 与候选码 (OrderID, ProductID)。",
+      "allowedTopics": [
+        "更新异常、插入异常、删除异常的区别",
+        "完全、部分、传递函数依赖的判定",
+        "为什么快照没重名也不能写 CustomerName→CustomerID",
+        "Armstrong 公理属性闭包、最小覆盖三步法与 L/R/LR/N 候选码求解"
+      ],
+      "forbiddenHints": [
+        "不得提前泄露完整拆表 SQL 脚本或教师讲稿原文"
+      ]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": [
+          "三个",
+          "电话",
+          "更新异常",
+          "八遍"
+        ],
+        "roleId": "tang",
+        "answer": "COOP_A 在 10 行宽表里重复了 8 次，改电话时漏改几行就会留下 0745-0000001/002/003 三个冲突号码，这就是典型的更新异常。"
+      },
+      {
+        "keywords": [
+          "插入",
+          "COOP_D",
+          "删除",
+          "O1110"
+        ],
+        "roleId": "lu",
+        "answer": "宽表主码是 (OrderID, ProductID)：没订单的 COOP_D 主码为空插不进（插入异常）；删掉 COOP_C 唯一的 O1110 会连带抹掉合作社资料（删除异常）。"
+      },
+      {
+        "keywords": [
+          "UnitPrice",
+          "CustomerName",
+          "反例",
+          "依赖"
+        ],
+        "roleId": "lu",
+        "answer": "O1101 的 P1 是 59 元、O1107 的 P1 是 55 元，直接证伪 ProductID→UnitPrice；而顾客允许同名，所以即使当前 10 行没撞名，CustomerName→CustomerID 在业务语义上也不成立。"
+      },
+      {
+        "keywords": [
+          "闭包",
+          "最小覆盖",
+          "候选码",
+          "11"
+        ],
+        "roleId": "lu",
+        "answer": "三步化简去掉左部多余 OrderID 和 3 条传递冗余后，最小覆盖 Fm 精确为 11 条；L 类为 {OrderID, ProductID}，其闭包覆盖全部 13 列，故它是唯一候选码。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e11-01",
+        "roleId": "zhou",
+        "actId": "act-1",
+        "text": "桥头合作社刚来电换办公座机了，顺手把表里号码改一下，两分钟够了吧？",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e11-03",
+        "roleId": "lu",
+        "actId": "act-2",
+        "text": "试着在宽表里录入一家刚签约还没订单的新社 COOP_D，再删掉山南社唯一那条 O1110，看看会发生什么。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e11-04",
+        "roleId": "lu",
+        "actId": "act-3",
+        "text": "数据快照没撞名不代表依赖成立，而 O1101 和 O1107 同款 P1 成交价不同，直接击穿了 ProductID 决定 UnitPrice。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  },
+  "packages": {
+    "teacherDir": "/platform/packages/E11/teacher",
+    "studentDir": "/platform/packages/E11/student",
+    "studentZip": "/platform/packages/E11/E11-student-package.zip"
+  },
+  "legacyCompatibility": {
+    "runtimeType": "unified-classroom"
+  }
+}

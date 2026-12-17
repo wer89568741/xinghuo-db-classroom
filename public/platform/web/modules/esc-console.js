@@ -1387,6 +1387,11 @@ export function mountEscConsole(container, initialCtx = {}) {
     if (action === 'confirm-restart-story') {
       pendingRestartType = null;
       const course = getCourseInfo();
+      if (course.isRehearsal || !ctx.openLessonTools) {
+        ctx.restartStory?.();
+        close();
+        return;
+      }
       Promise.resolve(
         envCenter.restartStoryOnly({
           courseId: course.courseId,
@@ -1409,6 +1414,11 @@ export function mountEscConsole(container, initialCtx = {}) {
       const course = getCourseInfo();
       const envInfo = getEnvDescriptor();
       ctx.saveBeforeExit?.();
+      if (course.isRehearsal) {
+        ctx.resetSimulatedEnv?.();
+        close();
+        return;
+      }
       Promise.resolve(
         envCenter.restartExperiment({
           courseId: course.courseId,
@@ -1430,6 +1440,11 @@ export function mountEscConsole(container, initialCtx = {}) {
       const course = getCourseInfo();
       const envInfo = getEnvDescriptor();
       ctx.saveBeforeExit?.();
+      if (course.isRehearsal) {
+        ctx.resetSimulatedEnv?.();
+        close();
+        return;
+      }
       Promise.resolve(
         envCenter.restartWholeLesson({
           courseId: course.courseId,

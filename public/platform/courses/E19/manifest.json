@@ -1,0 +1,556 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E19",
+    "lessonNo": 19,
+    "week": 11,
+    "title": "游标",
+    "storyTitle": "每一家，都要算清楚",
+    "subtitle": "单步驱动游标完整生命周期、复现漏关与死循环陷阱，并与集合式 SQL 逐行核对一致性",
+    "tickets": ["T07"],
+    "knowledgePoints": ["K107", "K108"],
+    "stageId": "stage5",
+    "stageLabel": "第五阶段 · 游标机制与集合架构取舍",
+    "room": "机房",
+    "format": "理论",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "标准 90 分钟：第 1–2 幕核清跨社退货单 O1901 并单步驱动游标五步生命周期（45 分钟），第 3–4 幕复现漏尾 FETCH 死循环与 16915 漏关错误、用集合式 SQL 逐行核平并沉淀工单 08 样本（45 分钟）。",
+        "simplified": "精简 70 分钟：聚焦游标五步单步驱动、死循环/16915 修复与集合 GROUP BY 逐行一致性核对。",
+        "extended": "拓展 105 分钟：增加动态新增退货单验证双口径同步重算、比较 FAST_FORWARD/STATIC/KEYSET/DYNAMIC 四类游标与 4 场景选型辨析。",
+        "compressed": "赶课 50 分钟：单步走完 DECLARE→OPEN→FETCH→CLOSE→DEALLOCATE、复现修复漏关 16915 并完成集合对账交接。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "applicable_pending_live",
+    "rationale": "本课涉及 T-SQL 游标五步生命周期（DECLARE/OPEN/FETCH NEXT/WHILE @@FETCH_STATUS=0/CLOSE/DEALLOCATE）与集合式 LEFT JOIN + GROUP BY 对账，适用真实 SQL；本轮在沙盒实算集合对账并实现交互式游标状态机，T-SQL 游标实机执行待隔离实库验证。",
+    "sandboxLabel": "沙盒实算",
+    "liveAdapterConfig": {
+      "lessonPrefix": "XH24_T_E19_",
+      "allowWriteOps": false,
+      "precheckSummary": "只读核查隔离练习库跨社订单 O1901（157 退 39 得 118）与 O1902（147）三社基线，严禁连接受保护五库。",
+      "expectedObjects": [
+        "dbo.Cooperative",
+        "dbo.Product",
+        "dbo.Orders",
+        "dbo.OrderItem",
+        "dbo.RefundLog"
+      ]
+    }
+  },
+  "opening": {
+    "page1": {
+      "badge": "第 19 课 · 游标 · 工单 T07",
+      "title": "每一家，都要算清楚",
+      "subtitle": "游标完整生命周期单步驱动 × 集合式 SQL 替代对账",
+      "tagline": "会写游标五步只是入门，知道什么时候坚决用集合 SQL 替代游标才是工程成熟。",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "teal-cursor"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E19_01",
+          "text": "交互式单步驱动游标完整生命周期（DECLARE → OPEN → FETCH NEXT 逐行提取与 @@FETCH_STATUS 实时变化 → 终止 → CLOSE → DEALLOCATE），跟踪三社毛额、退货与净额。",
+          "knowledgePoints": ["K108"],
+          "observableEvidence": "游标状态机完整记录 COOP_A→COOP_B→COOP_C（@@FETCH_STATUS=0）至末尾（-1）并正确 CLOSE 与 DEALLOCATE。"
+        },
+        {
+          "id": "OBJ_E19_02",
+          "text": "复现漏写循环尾 FETCH NEXT 导致的死循环及漏写 CLOSE/DEALLOCATE 导致的 16915 资源残留错误，并完成规范修复。",
+          "knowledgePoints": ["K108"],
+          "observableEvidence": "提交死循环/16915 反例触发证据与补全双 FETCH / CLOSE + DEALLOCATE 后的正常释放记录。"
+        },
+        {
+          "id": "OBJ_E19_03",
+          "text": "在同一数据集上执行集合式 LEFT JOIN + GROUP BY 替代查询，逐行核对游标与集合结果 100% 一致，确立“集合优先、游标兜底”架构准则并沉淀工单 08 输入样本。",
+          "knowledgePoints": ["K107"],
+          "observableEvidence": "产出游标与集合逐行比对零差额报告（O1901: 118/0；全池: 177/0/88 合计 265）及工单 08 交接清单。"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": { "x": 0.36, "y": 0.52 }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": { "x": 0.64, "y": 0.52 }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "项目主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "zhou",
+        "name": "老周",
+        "title": "运营负责人",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "urgent"
+      },
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "测试工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "sharp"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "第 1 幕 · 跨社退货单 O1901：钱从谁账上扣？",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "老周拿来跨两家合作社的试单 O1901（买 P1 冰糖橙 118 元归 COOP_A + P2 猕猴桃 39 元归 COOP_B，随后退掉 P2 39 元），{{hero.name}}与{{partner.name}}先核清明细归社原则并预测游标循环陷阱。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook"],
+      "characterActivities": [
+        { "roleId": "zhou", "activity": "showing_order_slip", "mood": "urgent" },
+        { "roleId": "su", "activity": "questioning_rule", "mood": "sharp" }
+      ],
+      "dialogue": [
+        {
+          "id": "d19-1",
+          "speakerRoleId": "zhou",
+          "text": "{{hero.name}}、{{partner.name}}，跨社混合单 O1901 总共 157 元，顾客退了 39 元的猕猴桃，合作社想看逐家清清楚楚的对账单，怎么算才不亏待任何一家？",
+          "mood": "urgent"
+        },
+        {
+          "id": "d19-2",
+          "speakerRoleId": "su",
+          "text": "明细归社挂在 Product 上：退 P2 只能冲回 COOP_B 的 39 元，COOP_A 的 118 元一分不能动。写逐社游标前先预测一下——如果循环尾漏写 `FETCH NEXT` 会发生什么？",
+          "mood": "sharp"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "起点状态：七表结构已就绪，收到老周工单 T07 跨社退货单 O1901（157→118）与对照单 O1902（147）对账任务。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行前置脚本，请手动核查 O1901/O1902 样例数据。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "labStatePatch": { "phase": "prediction" }
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "第 2 幕 · 单步驱动游标五步生命周期",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "打开游标步进台，亲手点击 DECLARE → OPEN → 逐次 FETCH NEXT 观察指针推进与 @@FETCH_STATUS（0→0→0→-1）实时变化，再执行 CLOSE 与 DEALLOCATE 完整释放资源。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.cursor-stepper", "db.ssms"],
+      "characterActivities": [
+        { "roleId": "xu", "activity": "guiding_cursor", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "d19-3",
+          "speakerRoleId": "xu",
+          "text": "{{hero.name}}，在 {{hero.seat}} 工位一步一步点过 DECLARE、OPEN、三次 FETCH NEXT、到达末尾 @@FETCH_STATUS=-1，最后成对完成 CLOSE 和 DEALLOCATE，盯紧每一社的毛额、退货和净额。",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成跨社归属核查与课前预测，直接进入游标五步单步驱动实验台。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式请在个人练习库手动执行 02-SQLServer游标五步逐社结算模板.sql。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e19_predict_cursor_loop"],
+          "labStatePatch": { "phase": "cursor_lifecycle" }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "第 3 幕 · 复现死循环与漏关 16915 反例，再做集合式替代核对",
+      "suggestedMinutes": 28,
+      "location": "desktop",
+      "summary": "复现漏写循环尾 FETCH NEXT 导致的死循环以及漏写 CLOSE/DEALLOCATE 导致的 16915 冲突并修正；随后在同一数据集上运行集合式 LEFT JOIN + GROUP BY 替代查询，逐行核对结果 100% 一致。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.cursor-stepper", "db.ssms"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "auditing_code", "mood": "sharp" }
+      ],
+      "dialogue": [
+        {
+          "id": "d19-4",
+          "speakerRoleId": "su",
+          "text": "{{hero.name}}，把漏关游标报 16915 和漏尾 FETCH 死循环都复现并修干净！修完再用一条集合 GROUP BY 查询在同一数据集上逐行对账——看看哪套写法既简洁又高效。",
+          "mood": "sharp"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已走完游标五步完整生命周期，进入反例复现修复与集合式 SQL 逐行对账。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式请在个人练习库对照运行 01 与 03 脚本，勿触碰保护库。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e19_predict_cursor_loop", "e19_core_cursor_lifecycle"],
+          "labStatePatch": { "phase": "error_and_set_compare" }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "第 4 幕 · 集合优先架构拍板与工单 08 样本交接",
+      "suggestedMinutes": 22,
+      "location": "office",
+      "summary": "解释“集合优先、游标兜底”的性能与工程取舍，向许岚与老周提交零差额分社对账单及留待 E20 工单 08 核定的优惠分摊/尾差待确认清单。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.cursor-stepper", "db.ssms", "handoff-desk"],
+      "characterActivities": [
+        { "roleId": "xu", "activity": "accepting_handoff", "mood": "pleased" },
+        { "roleId": "zhou", "activity": "confirming_settlement", "mood": "pleased" }
+      ],
+      "dialogue": [
+        {
+          "id": "d19-5",
+          "speakerRoleId": "xu",
+          "text": "{{hero.name}}、{{partner.name}}，游标和集合两套结果逐行严丝合缝！不过我刚试分了一张 10 元跨社优惠券给三家，最后一行差了一分钱——把这份样本和待确认边界记进交接单，下节课 E20 我们用 T-SQL 数值精度拆开算！",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成游标五步、反例修复与集合式逐行一致核对，进入架构取舍解释与工单 08 交接。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式请附带集合对账与游标模板核验结论后提交交接。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e19_predict_cursor_loop", "e19_core_cursor_lifecycle", "e19_error_fix_cursor_and_set_match", "e19_business_impact_set_first"],
+          "labStatePatch": { "phase": "handoff" }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "sparktech-win11-blue",
+    "theme": "light",
+    "icons": [
+      { "id": "icon-mail", "appId": "mail", "label": "星火邮箱", "icon": "mail" },
+      { "id": "icon-chat", "appId": "chat", "label": "星火工作群", "icon": "chat" },
+      { "id": "icon-biz", "appId": "business-viewer", "label": "跨社退货单据", "icon": "folder" },
+      { "id": "icon-cursor", "appId": "db.cursor-stepper", "label": "游标生命周期与集合对账台", "icon": "cursor", "visibleFromAct": "act-2" },
+      { "id": "icon-ssms", "appId": "db.ssms", "label": "SSMS 集合查询台", "icon": "database", "visibleFromAct": "act-2" },
+      { "id": "icon-handbook", "appId": "handbook", "label": "值班手册", "icon": "book" },
+      { "id": "icon-handoff", "appId": "handoff-desk", "label": "交接验收台", "icon": "check", "visibleFromAct": "act-4" },
+      { "id": "icon-explorer", "appId": "file-explorer", "label": "此电脑", "icon": "pc" },
+      { "id": "icon-recycle", "appId": "recycle-bin", "label": "回收站", "icon": "trash" }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科实习工作区 (E19)",
+      "folders": [
+        { "path": "V:/Inbox", "label": "跨社退货工单" },
+        { "path": "V:/Labs/E19", "label": "E19 游标与集合脚本" }
+      ],
+      "files": [
+        {
+          "id": "f-e19-o1901",
+          "path": "V:/Inbox/cross-coop-o1901.json",
+          "name": "跨社退货单O1901与对照单O1902.json",
+          "ext": "json",
+          "sizeLabel": "1.0 KB",
+          "modifiedAt": "2026-11-06 09:10",
+          "content": "{\"O1901\":{\"gross\":157,\"refund\":39,\"net\":118},\"AllPool\":{\"gross\":304,\"refund\":39,\"net\":265}}",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "f-e19-buggy",
+          "path": "V:/Labs/E19/draft-leaky-cursor.sql",
+          "name": "草稿-漏关游标脚本(可移入回收站).sql",
+          "ext": "sql",
+          "sizeLabel": "0.6 KB",
+          "modifiedAt": "2026-11-06 09:15",
+          "content": "-- 反例草稿：未加 LOCAL 且漏写 CLOSE / DEALLOCATE",
+          "openWith": "db.cursor-stepper",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e19-01",
+          "fromRoleId": "zhou",
+          "subject": "工单 T07｜跨两家合作社的退货单 O1901 怎么分社结算？",
+          "timestamp": "09:10",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}：\n试单 O1901 含 P1 黔阳冰糖橙（COOP_A, 2×59=118 元）与 P2 湘西猕猴桃（COOP_B, 1×39=39 元），顾客退了 P2（39 元）；另有对照单 O1902（COOP_A 59 元 + COOP_C 88 元 = 147 元）。请完成游标逐社跟踪、排错与集合式 SQL 逐行核对！",
+          "attachments": ["V:/Inbox/cross-coop-o1901.json"],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt-item-level-settle",
+              "label": "按 OrderItem → Product → Cooperative 明细归社结算，先单步验证游标再与集合 GROUP BY 逐行核平",
+              "isCorrect": true,
+              "feedback": "口径严谨！退 P2 仅冲回 COOP_B 的 39 元，COOP_A 保持 118 元，绝不整单混算。",
+              "effects": { "unlockAct": "act-2" }
+            },
+            {
+              "id": "opt-whole-order-deduct",
+              "label": "把 O1901 整单 157 元记给 COOP_A，再把退货 39 元扣在 COOP_B 头上",
+              "isCorrect": false,
+              "feedback": "严重错账！这会让 COOP_A 虚增 39 元、COOP_B 倒挂 -39 元，必须按原明细行归社！"
+            }
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        { "id": "ch-team", "name": "湘农鲜达 · 研发一组", "members": ["xu", "zhou", "su", "chen", "tang"] }
+      ],
+      "messages": [
+        {
+          "id": "msg-e19-1",
+          "channelId": "ch-team",
+          "senderRoleId": "zhou",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "@{{hero.name}} O1901 跨两家社又退了一件，三家合作社都盯着分社对账单呢，千万别算偏！",
+          "mood": "urgent"
+        },
+        {
+          "id": "msg-e19-2",
+          "channelId": "ch-team",
+          "senderRoleId": "su",
+          "actId": "act-3",
+          "triggerOn": "act-enter",
+          "text": "@{{hero.name}} 记得把漏尾 FETCH 死循环和漏关游标 16915 都踩一遍再修好，最后拿集合 GROUP BY 逐行验平！",
+          "mood": "sharp"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "E19 值班手册 · SQL Server 游标五步与集合优先准则",
+      "sections": [
+        {
+          "id": "hb-e19-1",
+          "title": "1. 游标五步标准生命周期",
+          "content": "① DECLARE cur CURSOR LOCAL FAST_FORWARD FOR ...；② OPEN cur；③ 循环外首次 FETCH NEXT + WHILE @@FETCH_STATUS = 0 内处理并循环尾再次 FETCH NEXT；④ CLOSE cur（释放结果集与行锁）；⑤ DEALLOCATE cur（释放游标结构定义与内存）。"
+        },
+        {
+          "id": "hb-e19-2",
+          "title": "2. 集合优先、游标兜底原则",
+          "content": "汇总统计与批量更新（GROUP BY / UPDATE）坚决使用集合式 SQL，避免 RBAR（Row-By-Agonizing-Row）逐行往返与锁开销；仅在逐行调用既有存储过程或极小异常集有序编排时使用规范游标。"
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "E19 跨社订单 O1901 & O1902 分社结算台账",
+      "items": [
+        {
+          "id": "bv-e19-items",
+          "label": "订单明细与退货冲回基线",
+          "kind": "table",
+          "data": [
+            { "OrderID": "O1901", "ProductID": "P1", "ProductName": "黔阳冰糖橙", "CoopID": "COOP_A", "Gross": 118, "Refund": 0, "Net": 118 },
+            { "OrderID": "O1901", "ProductID": "P2", "ProductName": "湘西猕猴桃", "CoopID": "COOP_B", "Gross": 39, "Refund": 39, "Net": 0 },
+            { "OrderID": "O1902", "ProductID": "P1", "ProductName": "黔阳冰糖橙", "CoopID": "COOP_A", "Gross": 59, "Refund": 0, "Net": 59 },
+            { "OrderID": "O1902", "ProductID": "P3", "ProductName": "安化黑茶", "CoopID": "COOP_C", "Gross": 88, "Refund": 0, "Net": 88 }
+          ],
+          "notes": "O1901 净额 118（A=118, B=0）；两单全池三社净额 265（A=177, B=0, C=88）。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E19 工单 T07 分社对账与工单 08 输入样本交接台",
+      "targetRoleId": "xu",
+      "exportTitle": "E19_游标生命周期核验与集合对账交接单",
+      "checklist": [
+        { "id": "hd-e19-1", "label": "完成课前预测（漏写循环尾 FETCH NEXT 的后果）", "stepKind": "prediction", "evidenceKey": "e19_predict_cursor_loop" },
+        { "id": "hd-e19-2", "label": "单步驱动游标完整五步生命周期并观察 @@FETCH_STATUS（0→0→0→-1）", "stepKind": "coreAction", "evidenceKey": "e19_core_cursor_lifecycle" },
+        { "id": "hd-e19-3", "label": "复现漏关游标 16915 或死循环错误并修正，且与集合式 SQL 逐行核对 100% 一致", "stepKind": "reproducibleErrorAndFix", "evidenceKey": "e19_error_fix_cursor_and_set_match" },
+        { "id": "hd-e19-4", "label": "阐述集合优先、游标兜底的业务与性能影响", "stepKind": "businessImpact", "evidenceKey": "e19_business_impact_set_first" },
+        { "id": "hd-e19-5", "label": "向许岚与老周提交零差额对账单及工单 08 待确认边界清单", "stepKind": "deliverable", "evidenceKey": "e19_handoff_settlement_sample" }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e19-predict",
+      "actId": "act-1",
+      "prompt": "进入游标实验前先预测：打开游标并首次 FETCH NEXT 进入 `WHILE @@FETCH_STATUS = 0` 后，如果循环体末尾忘了再写一句 `FETCH NEXT`，会发生什么？",
+      "choices": [
+        {
+          "id": "pred-e19-correct",
+          "label": "@@FETCH_STATUS 永远保持 0，游标停在首行 COOP_A 陷入无限死循环",
+          "isRecommended": true,
+          "feedback": "预测准确！游标不会自动前进，循环外首读与循环尾再读必须成对出现。"
+        },
+        {
+          "id": "pred-e19-wrong",
+          "label": "SQL Server 会自动跳到下一行并在末尾自动关闭释放游标",
+          "isRecommended": false,
+          "feedback": "常见误区：游标既不会自动推进也不会自动释放，请到步进台亲手实测！"
+        }
+      ],
+      "evidenceKey": "e19_predict_cursor_loop"
+    },
+    "coreAction": {
+      "id": "step-e19-core",
+      "actId": "act-2",
+      "toolId": "db.cursor-stepper",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在游标步进台依次执行 DECLARE → OPEN → 逐行 FETCH NEXT（COOP_A→COOP_B→COOP_C→EOF -1）→ CLOSE → DEALLOCATE，完整走通游标生命周期。",
+      "sampleValidInput": {
+        "steps": ["declare", "open", "fetch_next", "fetch_next", "fetch_next", "fetch_next", "close", "deallocate"]
+      },
+      "passCriteria": "完整记录 3 次成功提取（@@FETCH_STATUS=0）与第 4 次终止（-1），并完成 CLOSE 与 DEALLOCATE 释放。",
+      "evidenceKey": "e19_core_cursor_lifecycle"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e19-error-fix",
+      "actId": "act-3",
+      "toolId": "db.cursor-stepper",
+      "errorPrompt": "复现漏关游标再次 DECLARE 触发 `SQL_16915_CURSOR_ALREADY_EXISTS`（以及漏尾 FETCH 触发 `E19_CURSOR_INFINITE_LOOP`），随后执行 CLOSE + DEALLOCATE 修复并与集合式 SQL 在同一数据集上逐行核对一致性。",
+      "errorInput": { "action": "simulate_missing_tail_fetch" },
+      "expectedErrorCode": "E19_CURSOR_INFINITE_LOOP",
+      "fixGuidance": "补全循环尾 FETCH NEXT 与成对 CLOSE/DEALLOCATE，再执行 `run_set_based_sql` 与 `compare_cursor_vs_set` 确认两套写法逐行零差额。",
+      "fixedInput": { "action": "compare_cursor_vs_set" },
+      "expectedFixOk": true,
+      "evidenceKey": "e19_error_fix_cursor_and_set_match"
+    },
+    "businessImpact": {
+      "id": "step-e19-impact",
+      "actId": "act-4",
+      "prompt": "结合游标与集合式 SQL 的逐行核对结果，解释为什么大批量汇总和状态更新应坚决优先采用集合式 SQL，以及游标仅应在何种场景作为兜底。",
+      "linkedResultKeys": ["e19_core_cursor_lifecycle", "e19_error_fix_cursor_and_set_match"],
+      "rubricPoints": [
+        "集合式 LEFT JOIN + GROUP BY 与游标逐社遍历产出完全一致的分社净额（177/0/88，合计 265），且代码更简洁。",
+        "用游标做大表批量更新会产生 RBAR 逐行往返、长事务锁竞争与资源泄漏风险。",
+        "仅在逐行调用存储过程做行级异常隔离或极小异常集有序审计时使用规范 LOCAL FAST_FORWARD 游标。"
+      ],
+      "choicesOrPrompt": "提交集合优先与游标适用边界的工程判断说明。",
+      "evidenceKey": "e19_business_impact_set_first"
+    },
+    "deliverable": {
+      "id": "step-e19-deliverable",
+      "actId": "act-4",
+      "kind": "settlement-handoff",
+      "targetRoleId": "xu",
+      "title": "工单 T07 跨社退货对账单与工单 08 输入样本清单",
+      "requiredEvidenceKeys": [
+        "e19_predict_cursor_loop",
+        "e19_core_cursor_lifecycle",
+        "e19_error_fix_cursor_and_set_match",
+        "e19_business_impact_set_first"
+      ],
+      "acceptanceSummary": "提交 O1901（157→118）与全池三社（304→265）游标/集合零差额对账单，并登记 10 元优惠分摊尾差等工单 08 待确认边界。",
+      "evidenceKey": "e19_handoff_settlement_sample"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.cursor-stepper",
+    "secondaryToolIds": ["db.ssms"],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "databaseName": "XH24_T_E19_Sandbox",
+      "initialDb": "XN_E19_Sandbox",
+      "startBlank": false,
+      "cursorName": "cur_coop_settle",
+      "cursorOptions": "LOCAL FAST_FORWARD",
+      "rows": [
+        { "id": "R1", "coop": "COOP_A 桥头合作社", "grossAmount": 177, "returnAmount": 0 },
+        { "id": "R2", "coop": "COOP_B 青溪合作社", "grossAmount": 39, "returnAmount": 39 },
+        { "id": "R3", "coop": "COOP_C 山南合作社", "grossAmount": 88, "returnAmount": 0 }
+      ],
+      "seedSql": "CREATE TABLE Cooperative (CoopID VARCHAR(10) PRIMARY KEY, CoopName NVARCHAR(40) NOT NULL);\nCREATE TABLE Product (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, CoopID VARCHAR(10) NOT NULL REFERENCES Cooperative(CoopID), Price DECIMAL(10,2) NOT NULL);\nCREATE TABLE Orders (OrderID VARCHAR(20) PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL, OrderTime TEXT NOT NULL, Status NVARCHAR(10) NOT NULL);\nCREATE TABLE OrderItem (OrderID VARCHAR(20) NOT NULL REFERENCES Orders(OrderID), ProductID VARCHAR(10) NOT NULL REFERENCES Product(ProductID), Quantity INT NOT NULL, UnitPrice DECIMAL(10,2) NOT NULL, PRIMARY KEY (OrderID, ProductID));\nCREATE TABLE RefundLog (RefundID VARCHAR(20) PRIMARY KEY, OrderID VARCHAR(20) NOT NULL REFERENCES Orders(OrderID), ProductID VARCHAR(10) NOT NULL REFERENCES Product(ProductID), RefundQty INT NOT NULL, RefundAmount DECIMAL(10,2) NOT NULL);\nINSERT INTO Cooperative VALUES ('COOP_A', N'桥头合作社'), ('COOP_B', N'青溪合作社'), ('COOP_C', N'山南合作社');\nINSERT INTO Product VALUES ('P1', N'黔阳冰糖橙', 'COOP_A', 59.00), ('P2', N'湘西猕猴桃', 'COOP_B', 39.00), ('P3', N'安化黑茶', 'COOP_C', 88.00);\nINSERT INTO Orders VALUES ('O1901', 'C2', '2026-11-05 15:00:00', N'已支付'), ('O1902', 'C1', '2026-11-05 16:20:00', N'已支付');\nINSERT INTO OrderItem VALUES ('O1901', 'P1', 2, 59.00), ('O1901', 'P2', 1, 39.00), ('O1902', 'P1', 1, 59.00), ('O1902', 'P3', 1, 88.00);\nINSERT INTO RefundLog VALUES ('RF1901', 'O1901', 'P2', 1, 39.00);",
+      "initSql": "CREATE TABLE Cooperative (CoopID VARCHAR(10) PRIMARY KEY, CoopName NVARCHAR(40) NOT NULL);\nCREATE TABLE Product (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, CoopID VARCHAR(10) NOT NULL REFERENCES Cooperative(CoopID), Price DECIMAL(10,2) NOT NULL);\nCREATE TABLE Orders (OrderID VARCHAR(20) PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL, OrderTime TEXT NOT NULL, Status NVARCHAR(10) NOT NULL);\nCREATE TABLE OrderItem (OrderID VARCHAR(20) NOT NULL REFERENCES Orders(OrderID), ProductID VARCHAR(10) NOT NULL REFERENCES Product(ProductID), Quantity INT NOT NULL, UnitPrice DECIMAL(10,2) NOT NULL, PRIMARY KEY (OrderID, ProductID));\nCREATE TABLE RefundLog (RefundID VARCHAR(20) PRIMARY KEY, OrderID VARCHAR(20) NOT NULL REFERENCES Orders(OrderID), ProductID VARCHAR(10) NOT NULL REFERENCES Product(ProductID), RefundQty INT NOT NULL, RefundAmount DECIMAL(10,2) NOT NULL);\nINSERT INTO Cooperative VALUES ('COOP_A', N'桥头合作社'), ('COOP_B', N'青溪合作社'), ('COOP_C', N'山南合作社');\nINSERT INTO Product VALUES ('P1', N'黔阳冰糖橙', 'COOP_A', 59.00), ('P2', N'湘西猕猴桃', 'COOP_B', 39.00), ('P3', N'安化黑茶', 'COOP_C', 88.00);\nINSERT INTO Orders VALUES ('O1901', 'C2', '2026-11-05 15:00:00', N'已支付'), ('O1902', 'C1', '2026-11-05 16:20:00', N'已支付');\nINSERT INTO OrderItem VALUES ('O1901', 'P1', 2, 59.00), ('O1901', 'P2', 1, 39.00), ('O1902', 'P1', 1, 59.00), ('O1902', 'P3', 1, 88.00);\nINSERT INTO RefundLog VALUES ('RF1901', 'O1901', 'P2', 1, 39.00);"
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E19 围绕跨社退货单 O1901（157 退 39 得 118）与全池两单三社结算（304 退 39 得 265），交互式单步驱动游标五步生命周期、复现死循环与 16915 漏关错误、并与集合式 SQL 逐行核对一致性。",
+      "allowedTopics": ["游标五步生命周期", "@@FETCH_STATUS 状态变化", "漏尾 FETCH 死循环与 16915 残留", "集合式 SQL 替代与 RBAR 代价", "跨社退货明细归社"],
+      "forbiddenHints": ["不得将 T-SQL 游标模拟宣称为已连接真实 SQL Server 实测"]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": ["FETCH_STATUS", "死循环", "FETCH NEXT"],
+        "roleId": "su",
+        "answer": "`@@FETCH_STATUS` 为 0 表示最近一次提取成功，-1 表示超出结果集末尾。循环末尾如果漏写 `FETCH NEXT`，指针不推进，`@@FETCH_STATUS` 永远停在 0，就会陷入无限死循环。"
+      },
+      {
+        "keywords": ["CLOSE", "DEALLOCATE", "16915", "释放"],
+        "roleId": "xu",
+        "answer": "`CLOSE` 关闭结果集并释放当前行锁，但游标名称和定义仍在；必须再执行 `DEALLOCATE` 彻底释放内存与名称，否则同一会话再次 `DECLARE` 同名游标会报 Msg 16915。"
+      },
+      {
+        "keywords": ["集合", "GROUP BY", "替代", "性能"],
+        "roleId": "zhou",
+        "answer": "像按合作社汇总毛额、退货和净额这种任务，一条集合式 `LEFT JOIN + GROUP BY` 就能算出与游标逐行完全一致的结果，还避免了逐行往返（RBAR）开销。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e19-01",
+        "roleId": "zhou",
+        "actId": "act-1",
+        "text": "跨社混合单 O1901 总共 157 元，顾客退了 39 元的猕猴桃，合作社想看逐家清清楚楚的对账单，怎么算才不亏待任何一家？",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e19-02",
+        "roleId": "su",
+        "actId": "act-3",
+        "text": "把漏关游标报 16915 和漏尾 FETCH 死循环都复现并修干净，再用一条集合 GROUP BY 在同一数据集上逐行验平！",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sparktech.local/schemas/ag14/lesson-manifest.schema.json",
+  "title": "AG14 Unified Lesson Manifest v1",
+  "description": "星火数科全学期统一单课运行清单契约 v1（零学科核心硬编码）",
+  "type": "object",
+  "required": [
+    "contractVersion",
+    "meta",
+    "realSql",
+    "opening",
+    "cast",
+    "acts",
+    "desktop",
+    "apps",
+    "fiveStepLoop",
+    "lab",
+    "aiAudio"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "ag14.lesson.v1"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "courseId",
+        "episodeId",
+        "lessonNo",
+        "week",
+        "title",
+        "storyTitle",
+        "subtitle",
+        "tickets",
+        "knowledgePoints",
+        "stageId",
+        "stageLabel",
+        "room",
+        "format",
+        "durationMinutes",
+        "pacing"
+      ],
+      "properties": {
+        "courseId": { "type": "string", "minLength": 1 },
+        "episodeId": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,15}$" },
+        "lessonNo": { "type": "integer", "minimum": 1 },
+        "week": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "storyTitle": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string", "minLength": 1 },
+        "tickets": { "type": "array", "items": { "type": "string" } },
+        "knowledgePoints": { "type": "array", "items": { "type": "string" } },
+        "stageId": { "type": "string", "minLength": 1 },
+        "stageLabel": { "type": "string", "minLength": 1 },
+        "room": { "type": "string", "minLength": 1 },
+        "format": { "type": "string", "minLength": 1 },
+        "durationMinutes": { "type": "integer", "minimum": 30, "maximum": 180 },
+        "pacing": {
+          "type": "object",
+          "required": ["firstHalfMinutes", "secondHalfMinutes", "hardCountdown", "routes"],
+          "properties": {
+            "firstHalfMinutes": { "type": "integer", "minimum": 15 },
+            "secondHalfMinutes": { "type": "integer", "minimum": 15 },
+            "hardCountdown": { "const": false },
+            "routes": {
+              "type": "object",
+              "required": ["normal", "simplified", "extended", "compressed"],
+              "properties": {
+                "normal": { "type": "string", "minLength": 1 },
+                "simplified": { "type": "string", "minLength": 1 },
+                "extended": { "type": "string", "minLength": 1 },
+                "compressed": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "realSql": {
+      "type": "object",
+      "required": ["applicability", "rationale", "sandboxLabel"],
+      "properties": {
+        "applicability": {
+          "type": "string",
+          "enum": ["not_applicable", "applicable_pending_live", "applicable_verified_live"]
+        },
+        "rationale": { "type": "string", "minLength": 4 },
+        "sandboxLabel": {
+          "type": "string",
+          "enum": ["沙盒实算", "教学模拟"]
+        },
+        "liveAdapterConfig": {
+          "type": "object",
+          "properties": {
+            "lessonPrefix": { "type": "string" },
+            "allowWriteOps": { "type": "boolean" },
+            "precheckSummary": { "type": "string" },
+            "expectedObjects": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "opening": {
+      "type": "object",
+      "required": ["page1", "page2"],
+      "properties": {
+        "page1": {
+          "type": "object",
+          "required": ["badge", "title", "subtitle"],
+          "properties": {
+            "badge": { "type": "string", "minLength": 1 },
+            "title": { "type": "string", "minLength": 1 },
+            "subtitle": { "type": "string", "minLength": 1 },
+            "tagline": { "type": "string" },
+            "heroImage": { "type": "string" },
+            "theme": { "type": "string" }
+          }
+        },
+        "page2": {
+          "type": "object",
+          "required": ["heading", "objectives"],
+          "properties": {
+            "heading": { "type": "string", "minLength": 1 },
+            "objectives": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["id", "text", "observableEvidence"],
+                "properties": {
+                  "id": { "type": "string", "minLength": 1 },
+                  "text": { "type": "string", "minLength": 4 },
+                  "knowledgePoints": { "type": "array", "items": { "type": "string" } },
+                  "observableEvidence": { "type": "string", "minLength": 2 }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cast": {
+      "type": "object",
+      "required": ["heroes", "npcs"],
+      "properties": {
+        "heroes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "seat", "deskLabel", "partnerId"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "name": { "type": "string", "minLength": 1 },
+              "shortName": { "type": "string" },
+              "seat": { "type": "string", "minLength": 1 },
+              "deskLabel": { "type": "string", "minLength": 1 },
+              "partnerId": { "type": "string" },
+              "avatar": { "type": "string" },
+              "portrait": { "type": "string" },
+              "deskCameraAnchor": {
+                "type": "object",
+                "properties": {
+                  "x": { "type": "number" },
+                  "y": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "npcs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "title", "presentInOffice"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "name": { "type": "string", "minLength": 1 },
+              "title": { "type": "string", "minLength": 1 },
+              "presentInOffice": { "type": "boolean" },
+              "phoneOnly": { "type": "boolean" },
+              "absenceReason": { "type": "string" },
+              "avatar": { "type": "string" },
+              "portrait": { "type": "string" },
+              "initialMood": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "acts": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "index", "half", "title", "suggestedMinutes", "location", "summary", "jumpInPatch"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "index": { "type": "integer", "minimum": 1 },
+          "half": { "type": "integer", "enum": [1, 2] },
+          "title": { "type": "string", "minLength": 1 },
+          "suggestedMinutes": { "type": "integer", "minimum": 2 },
+          "location": { "type": "string", "enum": ["office", "desktop", "phone", "meeting", "lab"] },
+          "summary": { "type": "string", "minLength": 1 },
+          "unlockApps": { "type": "array", "items": { "type": "string" } },
+          "characterActivities": { "type": "array", "items": { "type": "object" } },
+          "dialogue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "speakerRoleId", "text"],
+              "properties": {
+                "id": { "type": "string" },
+                "speakerRoleId": { "type": "string" },
+                "text": { "type": "string" },
+                "mood": { "type": "string" },
+                "voiceLineId": { "type": "string" }
+              }
+            }
+          },
+          "jumpInPatch": {
+            "type": "object",
+            "required": ["recapText", "allowAutoReplayInRealEnv", "simulatedStatePatch"],
+            "properties": {
+              "recapText": { "type": "string", "minLength": 1 },
+              "allowAutoReplayInRealEnv": { "const": false },
+              "realEnvNotice": { "type": "string" },
+              "simulatedStatePatch": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "desktop": {
+      "type": "object",
+      "required": ["icons", "vfs"],
+      "properties": {
+        "wallpaper": { "type": "string" },
+        "theme": { "type": "string" },
+        "icons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "appId", "label"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "appId": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1 },
+              "icon": { "type": "string" },
+              "visibleFromAct": { "type": "string" }
+            }
+          }
+        },
+        "vfs": {
+          "type": "object",
+          "required": ["virtualDriveLabel", "files"],
+          "properties": {
+            "virtualDriveLabel": { "type": "string", "minLength": 1 },
+            "folders": { "type": "array", "items": { "type": "object" } },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "path", "name"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "path": { "type": "string" },
+                  "name": { "type": "string" },
+                  "ext": { "type": "string" },
+                  "sizeLabel": { "type": "string" },
+                  "modifiedAt": { "type": "string" },
+                  "content": { "type": "string" },
+                  "openWith": { "type": "string" },
+                  "deletableInRecycleBin": { "type": "boolean" },
+                  "isVirtual": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "apps": {
+      "type": "object",
+      "required": ["mail", "chat", "handbook", "businessViewer", "handoffDesk"],
+      "properties": {
+        "mail": {
+          "type": "object",
+          "required": ["inbox"],
+          "properties": {
+            "inbox": { "type": "array", "items": { "type": "object" } }
+          }
+        },
+        "chat": {
+          "type": "object",
+          "required": ["channels", "messages"],
+          "properties": {
+            "channels": { "type": "array", "items": { "type": "object" } },
+            "messages": { "type": "array", "items": { "type": "object" } }
+          }
+        },
+        "handbook": {
+          "type": "object",
+          "required": ["title", "sections"],
+          "properties": {
+            "title": { "type": "string" },
+            "sections": { "type": "array", "items": { "type": "object" } }
+          }
+        },
+        "businessViewer": {
+          "type": "object",
+          "required": ["title", "items"],
+          "properties": {
+            "title": { "type": "string" },
+            "items": { "type": "array", "items": { "type": "object" } }
+          }
+        },
+        "handoffDesk": {
+          "type": "object",
+          "required": ["title", "targetRoleId", "checklist"],
+          "properties": {
+            "title": { "type": "string" },
+            "targetRoleId": { "type": "string" },
+            "checklist": { "type": "array", "minItems": 5, "items": { "type": "object" } },
+            "exportTitle": { "type": "string" }
+          }
+        }
+      }
+    },
+    "fiveStepLoop": {
+      "type": "object",
+      "required": ["prediction", "coreAction", "reproducibleErrorAndFix", "businessImpact", "deliverable"],
+      "properties": {
+        "prediction": {
+          "type": "object",
+          "required": ["id", "prompt", "choices", "evidenceKey"],
+          "properties": {
+            "id": { "type": "string" },
+            "actId": { "type": "string" },
+            "prompt": { "type": "string", "minLength": 4 },
+            "choices": { "type": "array", "minItems": 2 },
+            "evidenceKey": { "type": "string", "minLength": 1 }
+          }
+        },
+        "coreAction": {
+          "type": "object",
+          "required": ["id", "toolId", "executionCategory", "prompt", "evidenceKey"],
+          "properties": {
+            "id": { "type": "string" },
+            "actId": { "type": "string" },
+            "toolId": { "type": "string", "minLength": 1 },
+            "executionCategory": { "type": "string", "enum": ["sandbox-compute", "teaching-simulation"] },
+            "prompt": { "type": "string", "minLength": 4 },
+            "evidenceKey": { "type": "string", "minLength": 1 }
+          }
+        },
+        "reproducibleErrorAndFix": {
+          "type": "object",
+          "required": ["id", "toolId", "errorPrompt", "expectedErrorCode", "fixGuidance", "evidenceKey"],
+          "properties": {
+            "id": { "type": "string" },
+            "actId": { "type": "string" },
+            "toolId": { "type": "string", "minLength": 1 },
+            "errorPrompt": { "type": "string", "minLength": 4 },
+            "expectedErrorCode": { "type": "string", "minLength": 1 },
+            "fixGuidance": { "type": "string", "minLength": 4 },
+            "evidenceKey": { "type": "string", "minLength": 1 }
+          }
+        },
+        "businessImpact": {
+          "type": "object",
+          "required": ["id", "prompt", "rubricPoints", "evidenceKey"],
+          "properties": {
+            "id": { "type": "string" },
+            "actId": { "type": "string" },
+            "prompt": { "type": "string", "minLength": 4 },
+            "rubricPoints": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "evidenceKey": { "type": "string", "minLength": 1 }
+          }
+        },
+        "deliverable": {
+          "type": "object",
+          "required": ["id", "kind", "targetRoleId", "title", "requiredEvidenceKeys", "evidenceKey"],
+          "properties": {
+            "id": { "type": "string" },
+            "actId": { "type": "string" },
+            "kind": { "type": "string", "minLength": 1 },
+            "targetRoleId": { "type": "string", "minLength": 1 },
+            "title": { "type": "string", "minLength": 1 },
+            "requiredEvidenceKeys": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+            "evidenceKey": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "lab": {
+      "type": "object",
+      "required": ["pluginId", "primaryToolId", "executionCategory", "config"],
+      "properties": {
+        "pluginId": { "type": "string", "minLength": 1 },
+        "primaryToolId": { "type": "string", "minLength": 1 },
+        "secondaryToolIds": { "type": "array", "items": { "type": "string" } },
+        "executionCategory": { "type": "string", "enum": ["sandbox-compute", "teaching-simulation"] },
+        "hasLogicModule": { "type": "boolean" },
+        "config": { "type": "object" }
+      }
+    },
+    "aiAudio": {
+      "type": "object",
+      "required": ["characterContext", "localFallbackQA", "voiceLines"],
+      "properties": {
+        "characterContext": { "type": "object" },
+        "localFallbackQA": { "type": "array", "items": { "type": "object" } },
+        "voiceLines": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "packages": {
+      "type": "object",
+      "properties": {
+        "teacherDir": { "type": "string" },
+        "studentDir": { "type": "string" },
+        "studentZip": { "type": "string" }
+      }
+    },
+    "legacyCompatibility": {
+      "type": "object",
+      "properties": {
+        "runtimeType": { "type": "string", "enum": ["unified-classroom", "e24-bridge"] },
+        "e24EntryUrl": { "type": "string" }
+      }
+    }
+  }
+}

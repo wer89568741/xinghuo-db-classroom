@@ -1,0 +1,845 @@
+{
+  "schemaVersion": "ag14.asset-manifest.v1",
+  "generatedAt": "2026-12-16T03:24:15.621Z",
+  "counts": {
+    "office": 130,
+    "opening": 1,
+    "shoulder": 9,
+    "portraits": 27,
+    "keyframes": 14,
+    "voice": 24
+  },
+  "characterSpritePacks": [
+    "chen",
+    "tang",
+    "lu",
+    "su",
+    "xu"
+  ],
+  "shoulderRigs": [
+    "chen",
+    "tang"
+  ],
+  "files": [
+    {
+      "path": "keyframes\\e01_morning_arrival_slips.png",
+      "bytes": 1353837
+    },
+    {
+      "path": "keyframes\\e02_excel_chaos_desk.png",
+      "bytes": 1716176
+    },
+    {
+      "path": "keyframes\\e04_er_whiteboard.png",
+      "bytes": 1815708
+    },
+    {
+      "path": "keyframes\\e08_wrong_db_master_warning.png",
+      "bytes": 1237343
+    },
+    {
+      "path": "keyframes\\e09_warehouse_negative_stock.png",
+      "bytes": 2321444
+    },
+    {
+      "path": "keyframes\\e11_eight_phone_numbers_board.png",
+      "bytes": 1349733
+    },
+    {
+      "path": "keyframes\\e12_one_yuan_flash_alert.png",
+      "bytes": 2170222
+    },
+    {
+      "path": "keyframes\\e14_seven_table_blueprint.png",
+      "bytes": 1599620
+    },
+    {
+      "path": "keyframes\\e17_missing_third_coop.png",
+      "bytes": 2143269
+    },
+    {
+      "path": "keyframes\\e18_spinning_loader_night_tuning.png",
+      "bytes": 1355431
+    },
+    {
+      "path": "keyframes\\e20_missing_one_cent_ledger.png",
+      "bytes": 1335939
+    },
+    {
+      "path": "keyframes\\e22_double_deduction_trigger_test.png",
+      "bytes": 1347025
+    },
+    {
+      "path": "keyframes\\e23_live_stream_last_box.png",
+      "bytes": 1713153
+    },
+    {
+      "path": "keyframes\\e24_glass_door_pull_epilogue.png",
+      "bytes": 2203879
+    },
+    {
+      "path": "office\\characters\\chen\\back_a.png",
+      "bytes": 163738
+    },
+    {
+      "path": "office\\characters\\chen\\back_b.png",
+      "bytes": 163919
+    },
+    {
+      "path": "office\\characters\\chen\\coffee_brew.png",
+      "bytes": 210449
+    },
+    {
+      "path": "office\\characters\\chen\\coffee.png",
+      "bytes": 186834
+    },
+    {
+      "path": "office\\characters\\chen\\front_a.png",
+      "bytes": 187534
+    },
+    {
+      "path": "office\\characters\\chen\\front_b.png",
+      "bytes": 186377
+    },
+    {
+      "path": "office\\characters\\chen\\idle.png",
+      "bytes": 185390
+    },
+    {
+      "path": "office\\characters\\chen\\seat_look_neighbor.png",
+      "bytes": 213561
+    },
+    {
+      "path": "office\\characters\\chen\\seat_scratch_head.png",
+      "bytes": 190128
+    },
+    {
+      "path": "office\\characters\\chen\\seat_snack.png",
+      "bytes": 201790
+    },
+    {
+      "path": "office\\characters\\chen\\seat_stretch.png",
+      "bytes": 254886
+    },
+    {
+      "path": "office\\characters\\chen\\seat-slack.png",
+      "bytes": 388016
+    },
+    {
+      "path": "office\\characters\\chen\\seat-work.png",
+      "bytes": 396165
+    },
+    {
+      "path": "office\\characters\\chen\\side_a.png",
+      "bytes": 172073
+    },
+    {
+      "path": "office\\characters\\chen\\side_b.png",
+      "bytes": 155417
+    },
+    {
+      "path": "office\\characters\\chen\\stand_ask.png",
+      "bytes": 240268
+    },
+    {
+      "path": "office\\characters\\chen\\stand_rise.png",
+      "bytes": 207778
+    },
+    {
+      "path": "office\\characters\\chen\\stand_wave.png",
+      "bytes": 257519
+    },
+    {
+      "path": "office\\characters\\chen\\walk_side_0.png",
+      "bytes": 216042
+    },
+    {
+      "path": "office\\characters\\chen\\walk_side_1.png",
+      "bytes": 209741
+    },
+    {
+      "path": "office\\characters\\chen\\walk_side_2.png",
+      "bytes": 200007
+    },
+    {
+      "path": "office\\characters\\chen\\walk_side_3.png",
+      "bytes": 217962
+    },
+    {
+      "path": "office\\characters\\chen\\walk_side_4.png",
+      "bytes": 215191
+    },
+    {
+      "path": "office\\characters\\chen\\walk_side_5.png",
+      "bytes": 206465
+    },
+    {
+      "path": "office\\characters\\chen\\walk_side_6.png",
+      "bytes": 200084
+    },
+    {
+      "path": "office\\characters\\chen\\walk_side_7.png",
+      "bytes": 213707
+    },
+    {
+      "path": "office\\characters\\lu\\back_a.png",
+      "bytes": 192998
+    },
+    {
+      "path": "office\\characters\\lu\\back_b.png",
+      "bytes": 194278
+    },
+    {
+      "path": "office\\characters\\lu\\coffee_brew.png",
+      "bytes": 233135
+    },
+    {
+      "path": "office\\characters\\lu\\coffee.png",
+      "bytes": 216694
+    },
+    {
+      "path": "office\\characters\\lu\\front_a.png",
+      "bytes": 222955
+    },
+    {
+      "path": "office\\characters\\lu\\front_b.png",
+      "bytes": 222664
+    },
+    {
+      "path": "office\\characters\\lu\\idle.png",
+      "bytes": 221185
+    },
+    {
+      "path": "office\\characters\\lu\\seat_glasses.png",
+      "bytes": 248934
+    },
+    {
+      "path": "office\\characters\\lu\\seat_look_camera.png",
+      "bytes": 245178
+    },
+    {
+      "path": "office\\characters\\lu\\seat_stretch.png",
+      "bytes": 316408
+    },
+    {
+      "path": "office\\characters\\lu\\seat_think.png",
+      "bytes": 242787
+    },
+    {
+      "path": "office\\characters\\lu\\seat-slack.png",
+      "bytes": 219340
+    },
+    {
+      "path": "office\\characters\\lu\\seat-work.png",
+      "bytes": 197405
+    },
+    {
+      "path": "office\\characters\\lu\\side_a.png",
+      "bytes": 195615
+    },
+    {
+      "path": "office\\characters\\lu\\side_b.png",
+      "bytes": 175568
+    },
+    {
+      "path": "office\\characters\\lu\\stand_guide.png",
+      "bytes": 272087
+    },
+    {
+      "path": "office\\characters\\lu\\stand_rise.png",
+      "bytes": 268058
+    },
+    {
+      "path": "office\\characters\\lu\\stand_wave.png",
+      "bytes": 278542
+    },
+    {
+      "path": "office\\characters\\manifest.json",
+      "bytes": 18232
+    },
+    {
+      "path": "office\\characters\\su\\back_a.png",
+      "bytes": 148031
+    },
+    {
+      "path": "office\\characters\\su\\back_b.png",
+      "bytes": 148532
+    },
+    {
+      "path": "office\\characters\\su\\coffee_brew.png",
+      "bytes": 226147
+    },
+    {
+      "path": "office\\characters\\su\\coffee.png",
+      "bytes": 193574
+    },
+    {
+      "path": "office\\characters\\su\\front_a.png",
+      "bytes": 198924
+    },
+    {
+      "path": "office\\characters\\su\\front_b.png",
+      "bytes": 197808
+    },
+    {
+      "path": "office\\characters\\su\\idle.png",
+      "bytes": 195694
+    },
+    {
+      "path": "office\\characters\\su\\seat_headphones.png",
+      "bytes": 241670
+    },
+    {
+      "path": "office\\characters\\su\\seat_startled.png",
+      "bytes": 216517
+    },
+    {
+      "path": "office\\characters\\su\\seat_stretch.png",
+      "bytes": 277836
+    },
+    {
+      "path": "office\\characters\\su\\seat_think.png",
+      "bytes": 214522
+    },
+    {
+      "path": "office\\characters\\su\\seat-slack.png",
+      "bytes": 274606
+    },
+    {
+      "path": "office\\characters\\su\\seat-work.png",
+      "bytes": 278849
+    },
+    {
+      "path": "office\\characters\\su\\side_a.png",
+      "bytes": 168938
+    },
+    {
+      "path": "office\\characters\\su\\side_b.png",
+      "bytes": 154117
+    },
+    {
+      "path": "office\\characters\\su\\stand_peek.png",
+      "bytes": 246014
+    },
+    {
+      "path": "office\\characters\\su\\stand_rise.png",
+      "bytes": 243715
+    },
+    {
+      "path": "office\\characters\\su\\stand_wave.png",
+      "bytes": 248006
+    },
+    {
+      "path": "office\\characters\\tang\\back_a.png",
+      "bytes": 183288
+    },
+    {
+      "path": "office\\characters\\tang\\back_b.png",
+      "bytes": 180258
+    },
+    {
+      "path": "office\\characters\\tang\\coffee_brew.png",
+      "bytes": 235146
+    },
+    {
+      "path": "office\\characters\\tang\\coffee.png",
+      "bytes": 179552
+    },
+    {
+      "path": "office\\characters\\tang\\front_a.png",
+      "bytes": 186201
+    },
+    {
+      "path": "office\\characters\\tang\\front_b.png",
+      "bytes": 185960
+    },
+    {
+      "path": "office\\characters\\tang\\idle.png",
+      "bytes": 189702
+    },
+    {
+      "path": "office\\characters\\tang\\seat_drink_coffee.png",
+      "bytes": 234619
+    },
+    {
+      "path": "office\\characters\\tang\\seat_fix_hair.png",
+      "bytes": 200829
+    },
+    {
+      "path": "office\\characters\\tang\\seat_look_neighbor.png",
+      "bytes": 215693
+    },
+    {
+      "path": "office\\characters\\tang\\seat_stretch.png",
+      "bytes": 251401
+    },
+    {
+      "path": "office\\characters\\tang\\seat-slack.png",
+      "bytes": 401010
+    },
+    {
+      "path": "office\\characters\\tang\\seat-work.png",
+      "bytes": 404168
+    },
+    {
+      "path": "office\\characters\\tang\\side_a.png",
+      "bytes": 199203
+    },
+    {
+      "path": "office\\characters\\tang\\side_b.png",
+      "bytes": 185970
+    },
+    {
+      "path": "office\\characters\\tang\\stand_peek.png",
+      "bytes": 255544
+    },
+    {
+      "path": "office\\characters\\tang\\stand_rise.png",
+      "bytes": 216492
+    },
+    {
+      "path": "office\\characters\\tang\\stand_wave.png",
+      "bytes": 246230
+    },
+    {
+      "path": "office\\characters\\tang\\walk_side_0.png",
+      "bytes": 248162
+    },
+    {
+      "path": "office\\characters\\tang\\walk_side_1.png",
+      "bytes": 246146
+    },
+    {
+      "path": "office\\characters\\tang\\walk_side_2.png",
+      "bytes": 233727
+    },
+    {
+      "path": "office\\characters\\tang\\walk_side_3.png",
+      "bytes": 241099
+    },
+    {
+      "path": "office\\characters\\tang\\walk_side_4.png",
+      "bytes": 247648
+    },
+    {
+      "path": "office\\characters\\tang\\walk_side_5.png",
+      "bytes": 247943
+    },
+    {
+      "path": "office\\characters\\tang\\walk_side_6.png",
+      "bytes": 234679
+    },
+    {
+      "path": "office\\characters\\tang\\walk_side_7.png",
+      "bytes": 245334
+    },
+    {
+      "path": "office\\characters\\xu\\back_a.png",
+      "bytes": 162669
+    },
+    {
+      "path": "office\\characters\\xu\\back_b.png",
+      "bytes": 168053
+    },
+    {
+      "path": "office\\characters\\xu\\coffee_brew.png",
+      "bytes": 215633
+    },
+    {
+      "path": "office\\characters\\xu\\coffee.png",
+      "bytes": 186032
+    },
+    {
+      "path": "office\\characters\\xu\\front_a.png",
+      "bytes": 194247
+    },
+    {
+      "path": "office\\characters\\xu\\front_b.png",
+      "bytes": 195158
+    },
+    {
+      "path": "office\\characters\\xu\\idle.png",
+      "bytes": 194825
+    },
+    {
+      "path": "office\\characters\\xu\\seat_drink_coffee.png",
+      "bytes": 217009
+    },
+    {
+      "path": "office\\characters\\xu\\seat_folder.png",
+      "bytes": 225677
+    },
+    {
+      "path": "office\\characters\\xu\\seat_look_camera.png",
+      "bytes": 223715
+    },
+    {
+      "path": "office\\characters\\xu\\seat_think.png",
+      "bytes": 221315
+    },
+    {
+      "path": "office\\characters\\xu\\seat-slack.png",
+      "bytes": 389511
+    },
+    {
+      "path": "office\\characters\\xu\\seat-work.png",
+      "bytes": 349608
+    },
+    {
+      "path": "office\\characters\\xu\\side_a.png",
+      "bytes": 177741
+    },
+    {
+      "path": "office\\characters\\xu\\side_b.png",
+      "bytes": 165231
+    },
+    {
+      "path": "office\\characters\\xu\\stand_nod.png",
+      "bytes": 259995
+    },
+    {
+      "path": "office\\characters\\xu\\stand_patrol.png",
+      "bytes": 245791
+    },
+    {
+      "path": "office\\characters\\xu\\stand_rise.png",
+      "bytes": 250213
+    },
+    {
+      "path": "office\\characters\\xu\\walk_side_0.png",
+      "bytes": 233410
+    },
+    {
+      "path": "office\\characters\\xu\\walk_side_1.png",
+      "bytes": 223607
+    },
+    {
+      "path": "office\\characters\\xu\\walk_side_2.png",
+      "bytes": 210958
+    },
+    {
+      "path": "office\\characters\\xu\\walk_side_3.png",
+      "bytes": 222438
+    },
+    {
+      "path": "office\\characters\\xu\\walk_side_4.png",
+      "bytes": 234608
+    },
+    {
+      "path": "office\\characters\\xu\\walk_side_5.png",
+      "bytes": 225579
+    },
+    {
+      "path": "office\\characters\\xu\\walk_side_6.png",
+      "bytes": 210928
+    },
+    {
+      "path": "office\\characters\\xu\\walk_side_7.png",
+      "bytes": 221727
+    },
+    {
+      "path": "office\\office-stage-config.json",
+      "bytes": 4771
+    },
+    {
+      "path": "office\\props\\prop-chen_snacks.png",
+      "bytes": 25756
+    },
+    {
+      "path": "office\\props\\prop-lu_thermos.png",
+      "bytes": 20002
+    },
+    {
+      "path": "office\\props\\prop-su_headphones.png",
+      "bytes": 18153
+    },
+    {
+      "path": "office\\props\\prop-tang_mug.png",
+      "bytes": 14902
+    },
+    {
+      "path": "office\\props\\prop-xu_folder.png",
+      "bytes": 30752
+    },
+    {
+      "path": "office\\scene\\bg-clean.jpg",
+      "bytes": 676201
+    },
+    {
+      "path": "office\\scene\\chair-chen.png",
+      "bytes": 171678
+    },
+    {
+      "path": "office\\scene\\chair-lu.png",
+      "bytes": 34217
+    },
+    {
+      "path": "office\\scene\\chair-su.png",
+      "bytes": 31904
+    },
+    {
+      "path": "office\\scene\\chair-tang.png",
+      "bytes": 171134
+    },
+    {
+      "path": "office\\scene\\chair-xu.png",
+      "bytes": 113632
+    },
+    {
+      "path": "office\\scene\\desk-midground.png",
+      "bytes": 1263499
+    },
+    {
+      "path": "office\\scene\\office.jpg",
+      "bytes": 1129797
+    },
+    {
+      "path": "office\\scene\\scene-layers.json",
+      "bytes": 1512
+    },
+    {
+      "path": "opening\\opening-visual-catalog.json",
+      "bytes": 5629
+    },
+    {
+      "path": "portraits\\avatar-chen.jpg",
+      "bytes": 29183
+    },
+    {
+      "path": "portraits\\avatar-lu.jpg",
+      "bytes": 23478
+    },
+    {
+      "path": "portraits\\avatar-su.jpg",
+      "bytes": 28839
+    },
+    {
+      "path": "portraits\\avatar-tang.jpg",
+      "bytes": 35358
+    },
+    {
+      "path": "portraits\\avatar-xu.jpg",
+      "bytes": 27740
+    },
+    {
+      "path": "portraits\\avatar-zhou.jpg",
+      "bytes": 30092
+    },
+    {
+      "path": "portraits\\epilogue.png",
+      "bytes": 2203879
+    },
+    {
+      "path": "portraits\\glass-door.jpg",
+      "bytes": 739553
+    },
+    {
+      "path": "portraits\\handoff.jpg",
+      "bytes": 776630
+    },
+    {
+      "path": "portraits\\portrait-chen.jpg",
+      "bytes": 180337
+    },
+    {
+      "path": "portraits\\portrait-lu.jpg",
+      "bytes": 155073
+    },
+    {
+      "path": "portraits\\portrait-su.jpg",
+      "bytes": 159627
+    },
+    {
+      "path": "portraits\\portrait-tang.jpg",
+      "bytes": 175357
+    },
+    {
+      "path": "portraits\\portrait-xu.jpg",
+      "bytes": 154352
+    },
+    {
+      "path": "portraits\\portrait-zhou.jpg",
+      "bytes": 174398
+    },
+    {
+      "path": "portraits\\seat-chen-slack.png",
+      "bytes": 388016
+    },
+    {
+      "path": "portraits\\seat-chen.png",
+      "bytes": 396165
+    },
+    {
+      "path": "portraits\\seat-lu-slack.png",
+      "bytes": 219340
+    },
+    {
+      "path": "portraits\\seat-lu.png",
+      "bytes": 197405
+    },
+    {
+      "path": "portraits\\seat-su-slack.png",
+      "bytes": 274606
+    },
+    {
+      "path": "portraits\\seat-su.png",
+      "bytes": 278849
+    },
+    {
+      "path": "portraits\\seat-tang-slack.png",
+      "bytes": 401010
+    },
+    {
+      "path": "portraits\\seat-tang.png",
+      "bytes": 404168
+    },
+    {
+      "path": "portraits\\seat-xu-slack.png",
+      "bytes": 389511
+    },
+    {
+      "path": "portraits\\seat-xu.png",
+      "bytes": 349608
+    },
+    {
+      "path": "portraits\\spark.svg",
+      "bytes": 293
+    },
+    {
+      "path": "portraits\\xiangjiang.png",
+      "bytes": 1957302
+    },
+    {
+      "path": "shoulder\\calibration.json",
+      "bytes": 2749
+    },
+    {
+      "path": "shoulder\\chen-ots-plate.png",
+      "bytes": 1240854
+    },
+    {
+      "path": "shoulder\\chen-pov-hand.png",
+      "bytes": 646581
+    },
+    {
+      "path": "shoulder\\chen-pov-plate.png",
+      "bytes": 1441576
+    },
+    {
+      "path": "shoulder\\chen-shoulder-fg.png",
+      "bytes": 775028
+    },
+    {
+      "path": "shoulder\\tang-ots-plate.png",
+      "bytes": 1315947
+    },
+    {
+      "path": "shoulder\\tang-pov-hand.png",
+      "bytes": 593181
+    },
+    {
+      "path": "shoulder\\tang-pov-plate.png",
+      "bytes": 1096561
+    },
+    {
+      "path": "shoulder\\tang-shoulder-fg.png",
+      "bytes": 924831
+    },
+    {
+      "path": "voice\\chenCall.wav",
+      "bytes": 135574
+    },
+    {
+      "path": "voice\\chenDiff.wav",
+      "bytes": 233456
+    },
+    {
+      "path": "voice\\chenIncident.wav",
+      "bytes": 210868
+    },
+    {
+      "path": "voice\\chenStart.wav",
+      "bytes": 289926
+    },
+    {
+      "path": "voice\\kefuStart.wav",
+      "bytes": 225926
+    },
+    {
+      "path": "voice\\luCall.wav",
+      "bytes": 56634
+    },
+    {
+      "path": "voice\\luCup.wav",
+      "bytes": 64718
+    },
+    {
+      "path": "voice\\suAccess.wav",
+      "bytes": 180968
+    },
+    {
+      "path": "voice\\suEnd.wav",
+      "bytes": 302814
+    },
+    {
+      "path": "voice\\suIncident.wav",
+      "bytes": 221582
+    },
+    {
+      "path": "voice\\suPass.wav",
+      "bytes": 114506
+    },
+    {
+      "path": "voice\\suPending.wav",
+      "bytes": 177274
+    },
+    {
+      "path": "voice\\suProof.wav",
+      "bytes": 251120
+    },
+    {
+      "path": "voice\\suStart.wav",
+      "bytes": 295428
+    },
+    {
+      "path": "voice\\tangCall.wav",
+      "bytes": 134258
+    },
+    {
+      "path": "voice\\tangDiff.wav",
+      "bytes": 261014
+    },
+    {
+      "path": "voice\\tangIncident.wav",
+      "bytes": 294568
+    },
+    {
+      "path": "voice\\tangStart.wav",
+      "bytes": 346762
+    },
+    {
+      "path": "voice\\voice-registry.json",
+      "bytes": 78586
+    },
+    {
+      "path": "voice\\xuAccess.wav",
+      "bytes": 320704
+    },
+    {
+      "path": "voice\\xuIncident.wav",
+      "bytes": 364250
+    },
+    {
+      "path": "voice\\xuProof.wav",
+      "bytes": 281116
+    },
+    {
+      "path": "voice\\xuStart.wav",
+      "bytes": 395920
+    },
+    {
+      "path": "voice\\zhouStart.wav",
+      "bytes": 245072
+    }
+  ]
+}

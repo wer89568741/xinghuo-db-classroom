@@ -1,0 +1,2817 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-16T23:48:48.511Z",
+  "episodeCount": 24,
+  "isolationPolicy": {
+    "teacherPrefix": "packages/E##/teacher/",
+    "studentPrefix": "packages/E##/student/",
+    "studentZipPattern": "packages/E##/E##-student-package.zip",
+    "note": "teacher/ 仅限教师视图访问，学生接口必须拒绝返回 teacher/ 下任何文件。"
+  },
+  "auditSummary": {
+    "episodesVerified": 24,
+    "totalStudentFiles": 255,
+    "totalRelativeLinksChecked": 402,
+    "brokenLinks": 0,
+    "teacherLeaks": 0,
+    "secretLeaks": 0
+  },
+  "episodes": [
+    {
+      "episodeId": "E01",
+      "lessonNo": 1,
+      "title": "入职与工具准备",
+      "storyTitle": "差一分钟",
+      "tickets": [
+        "T01"
+      ],
+      "knowledgePoints": [
+        "K001",
+        "K002"
+      ],
+      "room": "教室",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E01/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 5377,
+            "sha256": "14e364e8e25fcad0d408b5333773a6d05449255ee484de74d4031873e975150f"
+          },
+          {
+            "path": "packages/E01/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 6144,
+            "sha256": "8c9db84c792f47ca673ff3f4cb35e430e529ffbd6a591e0c1103210ffb2616ed"
+          },
+          {
+            "path": "packages/E01/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 29223,
+            "sha256": "b46b3a3b8f21bce14316f05e7a148cedb314bafd1eab5bb751697c0b8b53f6cd"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E01/E01-student-package.zip",
+        "zipBytes": 21658,
+        "zipSha256": "1c2179c73b120f739775a3e7f193e0c4dede00fe312fe856ce8feebb45cb8426",
+        "fileCount": 10,
+        "files": [
+          {
+            "path": "packages/E01/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3508,
+            "sha256": "765e62baa1ceed4d4c4a7c30d81c85ef14417b8403127d4f42f2cee33e55f8d2"
+          },
+          {
+            "path": "packages/E01/student/lab/01-paper-slips-sample.json",
+            "name": "01-paper-slips-sample.json",
+            "bytes": 3753,
+            "sha256": "8d3fb9f186bcf589dc4dee8ac5c1e6295cade97169b36769348fe07db7cb3ab9"
+          },
+          {
+            "path": "packages/E01/student/lab/02-excel-overwrite-demo.json",
+            "name": "02-excel-overwrite-demo.json",
+            "bytes": 3056,
+            "sha256": "d864ff34c7ae3f3e5d755397d55919b126ad9147f2f4499081b78955193c3616"
+          },
+          {
+            "path": "packages/E01/student/lab/03-ssms-first-connection-samples.json",
+            "name": "03-ssms-first-connection-samples.json",
+            "bytes": 5397,
+            "sha256": "f342a0dd337b59463cc0dcb7a5b73c1cc22a20b3b6f6f2f1ab190507f1fe7de8"
+          },
+          {
+            "path": "packages/E01/student/lab/04-first-connection-check.sql",
+            "name": "04-first-connection-check.sql",
+            "bytes": 2405,
+            "sha256": "fb19df2539bab5c5cac2f68103a4309c5a347babbb10423c8dd917429e193d85"
+          },
+          {
+            "path": "packages/E01/student/lab/README.md",
+            "name": "README.md",
+            "bytes": 2455,
+            "sha256": "a7b3a56ce0b71e4dace8c8efeb5b7b1c386fdf66a0e28ca2bd297f9d9547a0cd"
+          },
+          {
+            "path": "packages/E01/student/README.md",
+            "name": "README.md",
+            "bytes": 1290,
+            "sha256": "16c418327dbaa3d517ec84c1822927cf26f39df21ad74ace4e1ffda3a6df78fd"
+          },
+          {
+            "path": "packages/E01/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 8864,
+            "sha256": "9577b021d6116164be5fa4ea0188ac3fa0720f227f8c1b742b5f1f41ea43907c"
+          },
+          {
+            "path": "packages/E01/student/student/E01-独立任务单.md",
+            "name": "E01-独立任务单.md",
+            "bytes": 4864,
+            "sha256": "d95a7d7131302442db2c211b584d8ef4b0134277a57277cb93ab604102ee2aa0"
+          },
+          {
+            "path": "packages/E01/student/student/E01-三问回信模板.md",
+            "name": "E01-三问回信模板.md",
+            "bytes": 2644,
+            "sha256": "a8fc1d06d93f9814427c3c7ac0f867f33991bd02f1f57ffa95c95d8b34fab260"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E02",
+      "lessonNo": 2,
+      "title": "数据管理与数据库系统",
+      "storyTitle": "到底听谁的 Excel",
+      "tickets": [
+        "T01"
+      ],
+      "knowledgePoints": [
+        "K003",
+        "K004",
+        "K005",
+        "K006",
+        "K007",
+        "K008",
+        "K009"
+      ],
+      "room": "教室",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E02/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 4020,
+            "sha256": "f06faaaaba9aad09ff3270ee0b708524560b001cecc0c27e164605ffe16ae8fb"
+          },
+          {
+            "path": "packages/E02/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 4312,
+            "sha256": "383a235b7adf3abb10c5e1e6a9d33a6eab750167d536075e1ca287b91c4b4c01"
+          },
+          {
+            "path": "packages/E02/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 23020,
+            "sha256": "3f5c1dc4aff81f66493db8adcfc21eb3007cc13a127d56b4fba669f0560577b8"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E02/E02-student-package.zip",
+        "zipBytes": 26735,
+        "zipSha256": "6b3b3f04a1e8dc1ef3159ee6ea43a4a3631739b56ba7add0bb3382cf5f15e901",
+        "fileCount": 14,
+        "files": [
+          {
+            "path": "packages/E02/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3360,
+            "sha256": "b213daa4af7f4fdc87c53daea9621578e9a9fcb81ccacb0dd2b82128bd1de1e2"
+          },
+          {
+            "path": "packages/E02/student/lab/compare-versions.mjs",
+            "name": "compare-versions.mjs",
+            "bytes": 7887,
+            "sha256": "5b9ba9e524d949946267e1acd2aaa2453981586f9aef529367d6022ec303859f"
+          },
+          {
+            "path": "packages/E02/student/lab/counterexamples.md",
+            "name": "counterexamples.md",
+            "bytes": 5205,
+            "sha256": "77556223e5594df42072dc91f453fe4dd389efc1cd0829d1a9e6972388f054b7"
+          },
+          {
+            "path": "packages/E02/student/lab/v1_原始台账.csv",
+            "name": "v1_原始台账.csv",
+            "bytes": 352,
+            "sha256": "9960239dd867b67edf8b45fe24c917e5829a341646795caaba39bc908241360f"
+          },
+          {
+            "path": "packages/E02/student/lab/v1_原始台账.json",
+            "name": "v1_原始台账.json",
+            "bytes": 1834,
+            "sha256": "182ea5debd0383162bec757bab7edfde8abcbf3017ccb1791bfaf56e20d3d138"
+          },
+          {
+            "path": "packages/E02/student/lab/v2_合作社改地址.csv",
+            "name": "v2_合作社改地址.csv",
+            "bytes": 382,
+            "sha256": "0f51e8ac80c6b6fd2255b42d6ab5c2d1bba9b495fe24501aafd7d8d23a5658ce"
+          },
+          {
+            "path": "packages/E02/student/lab/v2_合作社改地址.json",
+            "name": "v2_合作社改地址.json",
+            "bytes": 2532,
+            "sha256": "2f7a4f72a4b46daf892914ec9c3662b1de6c6877a4bbee0d56a70ac635b47b97"
+          },
+          {
+            "path": "packages/E02/student/lab/v3_仓库改数量_最终版.csv",
+            "name": "v3_仓库改数量_最终版.csv",
+            "bytes": 223,
+            "sha256": "6b02c6e57a2cac1a62c0b24d9246b9912b0ffe8a3d08ca45f5856a08e972ae42"
+          },
+          {
+            "path": "packages/E02/student/lab/v3_仓库改数量_最终版.json",
+            "name": "v3_仓库改数量_最终版.json",
+            "bytes": 2598,
+            "sha256": "90247336df8b97131714ebdc91aa912adb266648bb965e6316db647ecb93a5bb"
+          },
+          {
+            "path": "packages/E02/student/README.md",
+            "name": "README.md",
+            "bytes": 1668,
+            "sha256": "5ed7367b36a14dd7a562a655eb543a54a1ac8a842dd8ef1d0bec32d0616ce8a3"
+          },
+          {
+            "path": "packages/E02/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 11312,
+            "sha256": "972f957fe2d797465c701c308c646d322250a09296fc5b6975608e220cd9b342"
+          },
+          {
+            "path": "packages/E02/student/student/practice-log.md",
+            "name": "practice-log.md",
+            "bytes": 3652,
+            "sha256": "94b41d2e51368de65299f22883a83b203883c85f8d45f14cce2bd340eba52608"
+          },
+          {
+            "path": "packages/E02/student/student/submission-template.md",
+            "name": "submission-template.md",
+            "bytes": 2548,
+            "sha256": "fed36acebb413fd9a5e31e2871171c2298d133a0ad1bc83745afeace177cb973"
+          },
+          {
+            "path": "packages/E02/student/student/task-sheet.md",
+            "name": "task-sheet.md",
+            "bytes": 4653,
+            "sha256": "88e0fb92d3bd82ff18fcb7ee7d7fe586da2ee2208d850f440d6f7209ecb9bf8c"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E03",
+      "lessonNo": 3,
+      "title": "数据模型、实体与联系",
+      "storyTitle": "两位陈老师，五箱橙子",
+      "tickets": [
+        "T01"
+      ],
+      "knowledgePoints": [
+        "K010",
+        "K011",
+        "K012",
+        "K013",
+        "K014",
+        "K015",
+        "K016",
+        "K017",
+        "K018",
+        "K019",
+        "K020",
+        "K021",
+        "K022",
+        "K023",
+        "K024"
+      ],
+      "room": "教室",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E03/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 3944,
+            "sha256": "d1d3e8a73f0e12ff1aca93c23495acb8d77f74d17802c6fb86bbac0c21321f0b"
+          },
+          {
+            "path": "packages/E03/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 4523,
+            "sha256": "8ef3deb71d98d1726576c9618a9763ec683a1d9ff4807942fce6643d9f3f849f"
+          },
+          {
+            "path": "packages/E03/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 20763,
+            "sha256": "73143215f7d52f79d0e29c49a004b3eebdc90a28ffd9020ed4c3642fdf1a958a"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E03/E03-student-package.zip",
+        "zipBytes": 19534,
+        "zipSha256": "5e0e3b3b570b8d2d873e842eedcbf4c2e99bedc8358f3ea8835137529c34ab5a",
+        "fileCount": 9,
+        "files": [
+          {
+            "path": "packages/E03/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3366,
+            "sha256": "7959592a57889fe0750249e78b6b66f757fd5dac49a69bd5ffa48326771f51bb"
+          },
+          {
+            "path": "packages/E03/student/lab/counterexamples.md",
+            "name": "counterexamples.md",
+            "bytes": 3587,
+            "sha256": "b45ad4ca8dc4c54980330a9922bd4e073d45542fa570e9b7c1c4b60af90bc837"
+          },
+          {
+            "path": "packages/E03/student/lab/paper-slips-raw.json",
+            "name": "paper-slips-raw.json",
+            "bytes": 2864,
+            "sha256": "e95e204d8a690fd7960912980706324811d7aa22fa6782436c23a1dac32028da"
+          },
+          {
+            "path": "packages/E03/student/lab/verify-entities-and-price.mjs",
+            "name": "verify-entities-and-price.mjs",
+            "bytes": 5043,
+            "sha256": "d5f9e90db534c22dd06bbb000873b525e439759ee24dab0e534885b49352d3a6"
+          },
+          {
+            "path": "packages/E03/student/README.md",
+            "name": "README.md",
+            "bytes": 1124,
+            "sha256": "4de96a5d693b4aa15909c5d031d1a43513890538ddad4fda03df18a290abb9ff"
+          },
+          {
+            "path": "packages/E03/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 9449,
+            "sha256": "16495d4e421d63194fbf17252c0bff367a95886fab99878128c7d587479f54e9"
+          },
+          {
+            "path": "packages/E03/student/student/practice-log.md",
+            "name": "practice-log.md",
+            "bytes": 3498,
+            "sha256": "f201a9009a031c060210154263d213110fc630593679906f13684abec7641412"
+          },
+          {
+            "path": "packages/E03/student/student/submission-template.md",
+            "name": "submission-template.md",
+            "bytes": 1727,
+            "sha256": "90e95b12cc6db7afe438dc036d2027fdf7b1bd801866556b7e54ef74b3eb3eec"
+          },
+          {
+            "path": "packages/E03/student/student/task-sheet.md",
+            "name": "task-sheet.md",
+            "bytes": 4283,
+            "sha256": "eeb78834d4bd3ee837981a2796a253a2b3be196fb4d8c133473f308bc9bad8ae"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E04",
+      "lessonNo": 4,
+      "title": "实验一 · E-R 图转关系模型",
+      "storyTitle": "你画的是组织架构图吗",
+      "tickets": [
+        "T01"
+      ],
+      "knowledgePoints": [
+        "K171"
+      ],
+      "room": "机房",
+      "calendarFormat": "实验",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E04/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 4272,
+            "sha256": "2293d8949c3517dc0f2f39a2ac10573fffe90141d5b21f9184d823975880f43c"
+          },
+          {
+            "path": "packages/E04/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 4531,
+            "sha256": "a5e1771306aa871650a1a5213bc508b38baacb43403a85aa9ac7351461c6a103"
+          },
+          {
+            "path": "packages/E04/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 19580,
+            "sha256": "e4be70abbda3220e7ac08ce8453a34ab37761de20c25e3375eb9541a0460f8ae"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E04/E04-student-package.zip",
+        "zipBytes": 17108,
+        "zipSha256": "8de420fdb285f5c7db2aa79cf7a75befca339884edc776bd062b9ec653e68f36",
+        "fileCount": 7,
+        "files": [
+          {
+            "path": "packages/E04/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3137,
+            "sha256": "ac476d4146bc1343c77c389ca9cf0addba6370d99ab985ab6e2784ec922f7899"
+          },
+          {
+            "path": "packages/E04/student/lab/mixed-order-sample.json",
+            "name": "mixed-order-sample.json",
+            "bytes": 4564,
+            "sha256": "819db1eb1d5097e3b025b23647b6377c6198f9db61f772196d12b2bd7dc8b433"
+          },
+          {
+            "path": "packages/E04/student/lab/schema-mapping-check.mjs",
+            "name": "schema-mapping-check.mjs",
+            "bytes": 5484,
+            "sha256": "f4bd9e8d7c9a992a2627332926e3648d75669ad8a231ac6304471c3b45eaa613"
+          },
+          {
+            "path": "packages/E04/student/README.md",
+            "name": "README.md",
+            "bytes": 1255,
+            "sha256": "4de8c5cddca4191c61880714ff7904ac1e1a614120d65c6e38a17c37ad1302dd"
+          },
+          {
+            "path": "packages/E04/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 6793,
+            "sha256": "e1494d2da58f84086901eb8bec2fd79476efd4c1f51714cf85657959fa49c693"
+          },
+          {
+            "path": "packages/E04/student/student/实验一-E-R图转关系模型指导书.md",
+            "name": "实验一-E-R图转关系模型指导书.md",
+            "bytes": 7036,
+            "sha256": "206ad8b876036c1d408ebb25c5b18c7569895917dd7372947e586ca2a027bd48"
+          },
+          {
+            "path": "packages/E04/student/student/同桌互检与关系模式记录表.md",
+            "name": "同桌互检与关系模式记录表.md",
+            "bytes": 4187,
+            "sha256": "409f126cc19f24b0dba16ceaa98b3cdd806c66c9431dbbb1b5b8929a9285f71d"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E05",
+      "lessonNo": 5,
+      "title": "逻辑设计与物理设计",
+      "storyTitle": "陆工的抽屉里有什么",
+      "tickets": [
+        "T01"
+      ],
+      "knowledgePoints": [
+        "K025"
+      ],
+      "room": "教室",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E05/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 3820,
+            "sha256": "fde15bd79763889e768c93e75c15198334d87d157586e2408c88b72bf060b3d3"
+          },
+          {
+            "path": "packages/E05/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 5902,
+            "sha256": "2c86149e30639a72c9718550f67decef5f49f7ce65056721972015ebba36f968"
+          },
+          {
+            "path": "packages/E05/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 25598,
+            "sha256": "a6f654ff0f00c56b37f5d103a62bda38db4cc96eb0e2a29e42b337e935d399f6"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E05/E05-student-package.zip",
+        "zipBytes": 19457,
+        "zipSha256": "b33919228d479ba439b7dac9a65792862c94d88dca5fa05b10c73b56ce13b8d4",
+        "fileCount": 10,
+        "files": [
+          {
+            "path": "packages/E05/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 2894,
+            "sha256": "10a05639d879f2816eefae0763665b84484b1c999b58978730b608f5b67ac11c"
+          },
+          {
+            "path": "packages/E05/student/lab/change-requests-brief-e05.json",
+            "name": "change-requests-brief-e05.json",
+            "bytes": 3052,
+            "sha256": "5e9dbbe19ed45ca02239fc1444949321c4377173a25a75799356cdc278c6921e"
+          },
+          {
+            "path": "packages/E05/student/lab/change-requests-e05.json",
+            "name": "change-requests-e05.json",
+            "bytes": 7148,
+            "sha256": "9d56e442c4f3da8ab13237507f59de09b13ed464f4552d9bf3f15da76d17ade5"
+          },
+          {
+            "path": "packages/E05/student/lab/coop-signing-vs-report-e05.json",
+            "name": "coop-signing-vs-report-e05.json",
+            "bytes": 1229,
+            "sha256": "0dec4773dcd3a1322d5aee2384105b54913c579fad39d1d1dfe785f060a0ce1f"
+          },
+          {
+            "path": "packages/E05/student/lab/evaluate-changes.mjs",
+            "name": "evaluate-changes.mjs",
+            "bytes": 2611,
+            "sha256": "989cb37a5a5ac04a870c947d8dcd78a5736c8fd179892717e852741a1bdb9b53"
+          },
+          {
+            "path": "packages/E05/student/README.md",
+            "name": "README.md",
+            "bytes": 1489,
+            "sha256": "7f9ec4d0b4599dbddba8fe253055b7397cbc538fd7ca9aa3bd1d51dd854b001d"
+          },
+          {
+            "path": "packages/E05/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 7810,
+            "sha256": "df734006971de5bff6fac47a0a43f98c5f56ad12a5092740aeadac8946cf51c8"
+          },
+          {
+            "path": "packages/E05/student/student/E05-逻辑与物理变更分类记录单.md",
+            "name": "E05-逻辑与物理变更分类记录单.md",
+            "bytes": 3031,
+            "sha256": "7d543db9ce286257c5b2f993d1dd590198b60cbd71878a027898f0f235682b3e"
+          },
+          {
+            "path": "packages/E05/student/student/E05-学生任务书.md",
+            "name": "E05-学生任务书.md",
+            "bytes": 3195,
+            "sha256": "79bbe1b9d5c5deafced16d5ab67749e4b82dc91fa305f1775110cfe4ba167653"
+          },
+          {
+            "path": "packages/E05/student/student/E05-值班手册变更说明页模板.md",
+            "name": "E05-值班手册变更说明页模板.md",
+            "bytes": 2387,
+            "sha256": "e40b82375907c73ccb9bd5f0358253d45d80bf6da87fc85d6d8c0b4d7c598259"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E06",
+      "lessonNo": 6,
+      "title": "关系代数基本与组合运算",
+      "storyTitle": "名单上少了一个人",
+      "tickets": [
+        "T02"
+      ],
+      "knowledgePoints": [
+        "K026",
+        "K027",
+        "K028",
+        "K029",
+        "K030",
+        "K031",
+        "K032",
+        "K033",
+        "K034",
+        "K035"
+      ],
+      "room": "教室",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E06/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 4699,
+            "sha256": "2a9c344453b442f34ab772c27da06720ef287571121029e7fc69070af6a0e589"
+          },
+          {
+            "path": "packages/E06/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 4448,
+            "sha256": "b719b2662b3906f0a52c799d560f0ca853c992a92903c7598f376f4aeed5335c"
+          },
+          {
+            "path": "packages/E06/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 20286,
+            "sha256": "089692220669c7fcc6454a371c1bbdf352c66b8ca29c33257121ed7ed5e0a001"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E06/E06-student-package.zip",
+        "zipBytes": 25009,
+        "zipSha256": "5cdbaad68c7e137cb0fa1ab8b6f5d49e4a893afcf04620c7e203262906d64bba",
+        "fileCount": 13,
+        "files": [
+          {
+            "path": "packages/E06/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 4455,
+            "sha256": "dace26fed23bc8fda9352c0e43c058329a160b887516bfe1a5eb8fb5c00d66cc"
+          },
+          {
+            "path": "packages/E06/student/lab/cooperative.csv",
+            "name": "cooperative.csv",
+            "bytes": 203,
+            "sha256": "36f59ead83b3867d30cad1a79dc1672334ad5ed2fa40fb64a88f58d9cf303985"
+          },
+          {
+            "path": "packages/E06/student/lab/counterexamples.md",
+            "name": "counterexamples.md",
+            "bytes": 5684,
+            "sha256": "54b006ee566161480334de27b25b17ae4c1bd1737a47f82afe5c9193f86b02e7"
+          },
+          {
+            "path": "packages/E06/student/lab/order_paid.csv",
+            "name": "order_paid.csv",
+            "bytes": 217,
+            "sha256": "6a33b1a50828ee19477ad311b28e358ce496078bc55fdff5f5adaa49b8ce8b5e"
+          },
+          {
+            "path": "packages/E06/student/lab/product.csv",
+            "name": "product.csv",
+            "bytes": 341,
+            "sha256": "e6836c1ea6e1814e55ddb663dd636ce7083b9efeab8d71160c99305de52ae1ae"
+          },
+          {
+            "path": "packages/E06/student/lab/relational-algebra-engine.mjs",
+            "name": "relational-algebra-engine.mjs",
+            "bytes": 11738,
+            "sha256": "9c27dc868ba367d30e9f81653ce4935344233dd7af652c38e83fca679b79e44c"
+          },
+          {
+            "path": "packages/E06/student/lab/relations-e06.json",
+            "name": "relations-e06.json",
+            "bytes": 4892,
+            "sha256": "029a7c4990f074a4d66c24aeda909f723ef1b9a73f55a3c8d9e37501e6344280"
+          },
+          {
+            "path": "packages/E06/student/lab/req_category.csv",
+            "name": "req_category.csv",
+            "bytes": 23,
+            "sha256": "906608bc0d3d1d6d2efe1a7c17385080f2e9cffc5bab30af9f9aef123251ff96"
+          },
+          {
+            "path": "packages/E06/student/README.md",
+            "name": "README.md",
+            "bytes": 1563,
+            "sha256": "ced5f9326a23b7025228f41897cfaef621e60c1a3d65db12782a9877026b65e4"
+          },
+          {
+            "path": "packages/E06/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 8414,
+            "sha256": "e7fa669345c1d05848f6e0bfe2956012e3283820d4a0ea4c5bb8cbbd574138f9"
+          },
+          {
+            "path": "packages/E06/student/student/关系代数分步推演记录单.md",
+            "name": "关系代数分步推演记录单.md",
+            "bytes": 5400,
+            "sha256": "37fbc99811cc93b3d4ab64ea1b59140b2545989e1737a42f1e74c4e0a43f47a4"
+          },
+          {
+            "path": "packages/E06/student/student/两份名单汇报模板.md",
+            "name": "两份名单汇报模板.md",
+            "bytes": 3846,
+            "sha256": "77dfe99844688a91f20a050bf98d73e2f35f46c91563551f13b13e478b06dc18"
+          },
+          {
+            "path": "packages/E06/student/student/任务书与关系集合卡片.md",
+            "name": "任务书与关系集合卡片.md",
+            "bytes": 5070,
+            "sha256": "521fc7a3a017a123bc5c77a3fdbc2fbeadf3478546219dbc5f6e42c088a526e2"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E07",
+      "lessonNo": 7,
+      "title": "关系演算、安全性与等价性",
+      "storyTitle": "你确定这两种写法一样吗",
+      "tickets": [
+        "T02"
+      ],
+      "knowledgePoints": [
+        "K036",
+        "K037",
+        "K038",
+        "K039"
+      ],
+      "room": "教室",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E07/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 3759,
+            "sha256": "a1bcf2186649fee9c059971ccb40ccff9ca2860f192d63c95d92cab87103fc42"
+          },
+          {
+            "path": "packages/E07/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 6313,
+            "sha256": "c48a80903e5023e07d0336f9870bd9b2a2aa6d5c913c4b8b20dd52360c4c06f1"
+          },
+          {
+            "path": "packages/E07/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 26693,
+            "sha256": "83db4c92eeb83d79a5b6c51f7dfd95f6b8dcdf740f215459a5075aed510c08b4"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E07/E07-student-package.zip",
+        "zipBytes": 16418,
+        "zipSha256": "408a3cb18a7647a6408585d7a1697fe297fecad172500ba58baa0cecb3152fc8",
+        "fileCount": 8,
+        "files": [
+          {
+            "path": "packages/E07/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3264,
+            "sha256": "d8d3d2a2dfc7bef9e5a827ce452af65ec294f74adaa70d3ad6fcf04e9e6ee874"
+          },
+          {
+            "path": "packages/E07/student/lab/01-samples-e07.json",
+            "name": "01-samples-e07.json",
+            "bytes": 3749,
+            "sha256": "dfc2450fe490c5ed3f51df95131f62e1370df3d15ae1e8ac6a8178bbcb047b92"
+          },
+          {
+            "path": "packages/E07/student/lab/02-eval-calculus-e07.mjs",
+            "name": "02-eval-calculus-e07.mjs",
+            "bytes": 7853,
+            "sha256": "018f74031daea71981315b7ea7cc8882d67c9241eb0a343750ff52f40be908f1"
+          },
+          {
+            "path": "packages/E07/student/lab/03-equivalence-and-safety-counterexamples.md",
+            "name": "03-equivalence-and-safety-counterexamples.md",
+            "bytes": 2954,
+            "sha256": "31d123843126874c4c5d5b9170a9646f2e9a4887c1b3c1e20cf6f27f74863338"
+          },
+          {
+            "path": "packages/E07/student/README.md",
+            "name": "README.md",
+            "bytes": 1244,
+            "sha256": "77d8639813fde44aba4ec641eb2c05f67231368839d59dbb244f268b0ffb3f02"
+          },
+          {
+            "path": "packages/E07/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 8056,
+            "sha256": "5802285b1c4742e0d48f02c7acb83057f1c359ab8697ba4a1d88e8c5776b3fab"
+          },
+          {
+            "path": "packages/E07/student/student/E07-独立任务单.md",
+            "name": "E07-独立任务单.md",
+            "bytes": 4162,
+            "sha256": "7359ad7fc425064c04f6769314284873f2803cf9ec31290526a9eb926ecd354c"
+          },
+          {
+            "path": "packages/E07/student/student/E07-反例归档与汇报模板.md",
+            "name": "E07-反例归档与汇报模板.md",
+            "bytes": 2011,
+            "sha256": "b5646bf209be641b069b6f99d37819391656f1cdf0d32f6ef6e01c5284d97bf5"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E08",
+      "lessonNo": 8,
+      "title": "SQL Server 概述",
+      "storyTitle": "恭喜你，连错库了",
+      "tickets": [
+        "T04"
+      ],
+      "knowledgePoints": [
+        "K060",
+        "K061",
+        "K062",
+        "K063",
+        "K064",
+        "K065",
+        "K066",
+        "K067"
+      ],
+      "room": "机房",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E08/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 3983,
+            "sha256": "84ae0bacdbe8aea8108ddd88b9c6ef864cc2fcaefb53a36e59725d037cd658af"
+          },
+          {
+            "path": "packages/E08/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 5918,
+            "sha256": "4e4a3abae44448eba41707924907cc5f1d0ca8aca0b38a73bf8692abcdeecdcb"
+          },
+          {
+            "path": "packages/E08/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 26084,
+            "sha256": "19fa67d17501d811f4c39146b0c6cb5c755121c8e6a3e5f8d2f0597ed26a6848"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E08/E08-student-package.zip",
+        "zipBytes": 24172,
+        "zipSha256": "778306708e284049633f6cd399675b00282686618bec07c51a82a2f75570b10e",
+        "fileCount": 10,
+        "files": [
+          {
+            "path": "packages/E08/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3292,
+            "sha256": "fa20729b3718ea37bdf4eec9cc9d3bef5e0892e33f5141fea65eaf3ba0d6b17f"
+          },
+          {
+            "path": "packages/E08/student/lab/01-环境身份四项核对.sql",
+            "name": "01-环境身份四项核对.sql",
+            "bytes": 4942,
+            "sha256": "0763bcf09143a2632009bb5fa4fd705c49c47f4de18bb58e88cab3be035110a4"
+          },
+          {
+            "path": "packages/E08/student/lab/02-连错库与跨架构反例诊断.sql",
+            "name": "02-连错库与跨架构反例诊断.sql",
+            "bytes": 5513,
+            "sha256": "ae6f5ae75d597266edbc77b0aa93cf89a9284da87dfd6121e5a31ce82b5790a3"
+          },
+          {
+            "path": "packages/E08/student/lab/connection-snapshots.json",
+            "name": "connection-snapshots.json",
+            "bytes": 7634,
+            "sha256": "395134bbb8b15000634816de0c73578e85b537a69abccc7331c02f4eb5c4b04a"
+          },
+          {
+            "path": "packages/E08/student/lab/env-diagnostic-sim.mjs",
+            "name": "env-diagnostic-sim.mjs",
+            "bytes": 3800,
+            "sha256": "846e049bb21452213bd279262fdc84b1df02fa01c7c804d4f9d715845bd2fa02"
+          },
+          {
+            "path": "packages/E08/student/README.md",
+            "name": "README.md",
+            "bytes": 1592,
+            "sha256": "8e0548b82d9ee9454c017c48aba79063c2099e8d2ef8401f4ed7a37207c20f5e"
+          },
+          {
+            "path": "packages/E08/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 10649,
+            "sha256": "80a53af9683e25f2989fd7a5187cc31b52c48e8fb22df21b8060971656a5f1ce"
+          },
+          {
+            "path": "packages/E08/student/student/E08-脱敏连接核对记录单.md",
+            "name": "E08-脱敏连接核对记录单.md",
+            "bytes": 3344,
+            "sha256": "4a390f7187baf18ae9c7762c07a7f836fcbcd36039f0950f11f195fa55c348d7"
+          },
+          {
+            "path": "packages/E08/student/student/E08-学生任务书.md",
+            "name": "E08-学生任务书.md",
+            "bytes": 3422,
+            "sha256": "4136ec0601acc824827886d93c9f30c28d489cab6b5f17a20e524c628d6572f8"
+          },
+          {
+            "path": "packages/E08/student/student/E08-值班手册动手前核对页模板.md",
+            "name": "E08-值班手册动手前核对页模板.md",
+            "bytes": 2161,
+            "sha256": "1013abecebc44388824993515fd0bee42deb8897a4acd27872edda25c3788f63"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E09",
+      "lessonNo": 9,
+      "title": "建库、建表、完整性与数据操作",
+      "storyTitle": "仓库欠我们五箱橙子",
+      "tickets": [
+        "T04",
+        "T05"
+      ],
+      "knowledgePoints": [
+        "K068",
+        "K069",
+        "K070",
+        "K071",
+        "K072",
+        "K073",
+        "K074",
+        "K075",
+        "K076",
+        "K077",
+        "K157",
+        "K158",
+        "K159",
+        "K160",
+        "K161",
+        "K162",
+        "K078",
+        "K079",
+        "K080"
+      ],
+      "room": "机房",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E09/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 4127,
+            "sha256": "2fb586d5ac95c40b7842effd6d6b6d538ca7a70dcc3c1c2675560240ac838ec5"
+          },
+          {
+            "path": "packages/E09/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 4768,
+            "sha256": "b016c099427403c0eb0fe65e992bd299ac88a976860e966397d2283cfd40bcce"
+          },
+          {
+            "path": "packages/E09/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 22134,
+            "sha256": "53c405f013dac95eaf4a5a03c7d1e4256bcc494b1b2c52bd68847cc7b2c83399"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E09/E09-student-package.zip",
+        "zipBytes": 33356,
+        "zipSha256": "08f47cfeb08bbb98f0907309eeec549dade301d7a36910ca1efcc3a271802a2f",
+        "fileCount": 10,
+        "files": [
+          {
+            "path": "packages/E09/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3727,
+            "sha256": "082a236d1636b2a7c7cefc93bbf8fe2b7c8e9f537d6f31d0358f0fa66a400b19"
+          },
+          {
+            "path": "packages/E09/student/lab/01-无约束反例.sql",
+            "name": "01-无约束反例.sql",
+            "bytes": 9295,
+            "sha256": "8f448109f650bca76a8a7a3b0b292078bda905d656f8f1907453c0ed056f3aa9"
+          },
+          {
+            "path": "packages/E09/student/lab/02-加约束建表.sql",
+            "name": "02-加约束建表.sql",
+            "bytes": 10571,
+            "sha256": "44f87590698a31ea44a8367a55ba2c6dc88deec8e9d17168cd5e350e6b4a0d98"
+          },
+          {
+            "path": "packages/E09/student/lab/03-五组边界验证.sql",
+            "name": "03-五组边界验证.sql",
+            "bytes": 8618,
+            "sha256": "413124d053fd2a32665baab78bc0da276fadb56988c3d366e1d1c24e1a7b65c3"
+          },
+          {
+            "path": "packages/E09/student/lab/04-错误反例与恢复.sql",
+            "name": "04-错误反例与恢复.sql",
+            "bytes": 9270,
+            "sha256": "e87fbe721670aa46be351f249e05be0a01513e7a19d85a375787935be3efc23c"
+          },
+          {
+            "path": "packages/E09/student/README.md",
+            "name": "README.md",
+            "bytes": 1596,
+            "sha256": "c456021475ee18aaaecb950f395e4623ec1832b175dfc7d094b1f897771ae425"
+          },
+          {
+            "path": "packages/E09/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 16696,
+            "sha256": "1f2fab4cba19cc9d2efb46abf84c49010621b6c6f0b7f0d71ab42abe807713e7"
+          },
+          {
+            "path": "packages/E09/student/student/E09-边界预测与实操记录单.md",
+            "name": "E09-边界预测与实操记录单.md",
+            "bytes": 4242,
+            "sha256": "84188683005d2649a620688e751b9b1e31021182f9637c56edb05ccbca621af6"
+          },
+          {
+            "path": "packages/E09/student/student/E09-许岚分栏决策回报模板.md",
+            "name": "E09-许岚分栏决策回报模板.md",
+            "bytes": 2836,
+            "sha256": "cc130804db8a3e1d4756c0327c3456889d943605daa93f6e07fae8bbef09fa9c"
+          },
+          {
+            "path": "packages/E09/student/student/E09-学生任务书.md",
+            "name": "E09-学生任务书.md",
+            "bytes": 4743,
+            "sha256": "6fb157f262bfef95509ec4ebbcbd5151c25be2fbf0f5da0434500987a6cbe313"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E10",
+      "lessonNo": 10,
+      "title": "实验二 · 创建和管理数据库与表",
+      "storyTitle": "从零开始的建库生活",
+      "tickets": [
+        "T04"
+      ],
+      "knowledgePoints": [
+        "K172"
+      ],
+      "room": "机房",
+      "calendarFormat": "实验",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E10/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 4000,
+            "sha256": "2271b0c732124a9d3452c3ef541368ea001aba41698179a5c51b8845db962bad"
+          },
+          {
+            "path": "packages/E10/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 4275,
+            "sha256": "f3062679fdc614338231ddcdbafe8800f9707f5f0b4cd518eb5b9c52e565ec15"
+          },
+          {
+            "path": "packages/E10/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 15964,
+            "sha256": "a2fabfe5a54462f2f8ddc1ad403bc02ac45993b45975333eaa1ede7929800f09"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E10/E10-student-package.zip",
+        "zipBytes": 23575,
+        "zipSha256": "ec7ef51d0749b25ab9454834cff262371bc2b2fe995f9f124aff9545b917c8be",
+        "fileCount": 10,
+        "files": [
+          {
+            "path": "packages/E10/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3622,
+            "sha256": "255753f0d03b26b6b985598da839cd1cf1d268a8ca74aae95577285b95d22a66"
+          },
+          {
+            "path": "packages/E10/student/lab/00-机房环境与空库核对.sql",
+            "name": "00-机房环境与空库核对.sql",
+            "bytes": 3169,
+            "sha256": "3e06181303c461182b286900b6e64d20ee6604a3fd9f4925badc637f03906ea0"
+          },
+          {
+            "path": "packages/E10/student/lab/01-从空库建三表与合法基线.sql",
+            "name": "01-从空库建三表与合法基线.sql",
+            "bytes": 7391,
+            "sha256": "c6febc974c13eb2c10f08bc7d4e52a02bac7262a224d2118411d55fda663f0af"
+          },
+          {
+            "path": "packages/E10/student/lab/02-保留数据增产地列与边界验算.sql",
+            "name": "02-保留数据增产地列与边界验算.sql",
+            "bytes": 6695,
+            "sha256": "7ad6f377261f6b48fef8837aa66a48623cd93d626d99976c118d2c8659b051cb"
+          },
+          {
+            "path": "packages/E10/student/lab/03-交换脚本反例与同库幂等复跑.sql",
+            "name": "03-交换脚本反例与同库幂等复跑.sql",
+            "bytes": 7242,
+            "sha256": "3bbe47ff18abcb592911793847aea65878ade5cf763c533e8e083ad846285965"
+          },
+          {
+            "path": "packages/E10/student/README.md",
+            "name": "README.md",
+            "bytes": 1963,
+            "sha256": "b6ec8db78bf9e2cd8e2252a8823d06785ec542e9ecf2506a478de300b66f131d"
+          },
+          {
+            "path": "packages/E10/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 5330,
+            "sha256": "521d50ed4f8116efbacdfa56ed2f638df8d272ec85ef9f81cc67990935fe0aa4"
+          },
+          {
+            "path": "packages/E10/student/student/E10-实验二交接与订单明细迁移模板.md",
+            "name": "E10-实验二交接与订单明细迁移模板.md",
+            "bytes": 2494,
+            "sha256": "fa64d4fdcbeee9b384fb933236601431f2c65343d67a1440f6ab0673d3400ce0"
+          },
+          {
+            "path": "packages/E10/student/student/E10-学生实验任务书.md",
+            "name": "E10-学生实验任务书.md",
+            "bytes": 4264,
+            "sha256": "e037e9b2062065dcf127bbf3ada28cbbd485115e071ed53daebf60fe759ead08"
+          },
+          {
+            "path": "packages/E10/student/student/E10-异库首跑与同库复跑记录单.md",
+            "name": "E10-异库首跑与同库复跑记录单.md",
+            "bytes": 3392,
+            "sha256": "7100f57679a57f4480a3810c7b1cc360b899e21ca75d628bb5876ff852158c10"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E11",
+      "lessonNo": 11,
+      "title": "设计异常与函数依赖",
+      "storyTitle": "为什么一个电话要改八遍",
+      "tickets": [
+        "T03"
+      ],
+      "knowledgePoints": [
+        "K040",
+        "K041",
+        "K042",
+        "K043",
+        "K044",
+        "K045",
+        "K046",
+        "K047",
+        "K048",
+        "K049",
+        "K050",
+        "K051"
+      ],
+      "room": "教室",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E11/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 4668,
+            "sha256": "13fa6c76e1284b357f4af5142b77eea7f8e5382529eef94fa4eb886171586a4c"
+          },
+          {
+            "path": "packages/E11/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 4541,
+            "sha256": "1296a353784875b9a1717bc312ee2bfda6358362600c966b1b17e03462846bf4"
+          },
+          {
+            "path": "packages/E11/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 18276,
+            "sha256": "62524b00a35752e040ffc69992d1da5b59d8b810bc45d5368f9f5fb3ad4049fa"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E11/E11-student-package.zip",
+        "zipBytes": 22996,
+        "zipSha256": "a1ef10759e9946486c1f0ea275a958620f5b3b6a3f939cc0907c621eea17227e",
+        "fileCount": 10,
+        "files": [
+          {
+            "path": "packages/E11/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3806,
+            "sha256": "77e2295e9274cba2305dca87f3983359fcf41905cf308ed3e4db273b94553ad9"
+          },
+          {
+            "path": "packages/E11/student/lab/counterexamples.md",
+            "name": "counterexamples.md",
+            "bytes": 5112,
+            "sha256": "eb42a10e68f4f384fb98cf0739916cf6676a399628591990a2cc0119423d07f6"
+          },
+          {
+            "path": "packages/E11/student/lab/fd-analyzer.mjs",
+            "name": "fd-analyzer.mjs",
+            "bytes": 11051,
+            "sha256": "160d1599c6ac6af9ed9ba4019a058e0f920653faff5ca897218fc0d27a4ed902"
+          },
+          {
+            "path": "packages/E11/student/lab/raw_order_sheet.csv",
+            "name": "raw_order_sheet.csv",
+            "bytes": 1173,
+            "sha256": "671fb191a5305f1f94def8c7ec34d7fa0a774c6f496a2c39009a7a1c5dbb23df"
+          },
+          {
+            "path": "packages/E11/student/lab/raw-wide-table-e11.json",
+            "name": "raw-wide-table-e11.json",
+            "bytes": 7634,
+            "sha256": "5796d619f75aa76db5e101dc8132807e565d6665be9bfd7820d3badc7c2c7e4b"
+          },
+          {
+            "path": "packages/E11/student/README.md",
+            "name": "README.md",
+            "bytes": 1435,
+            "sha256": "eff27f6f01f90dc6b60ad7cd728d8820c763cb44739f71b924be6ede7da40466"
+          },
+          {
+            "path": "packages/E11/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 7714,
+            "sha256": "ee359f455048d64f9f901624318217fb7938e41b3224d1bea0044e4b040e3847"
+          },
+          {
+            "path": "packages/E11/student/student/宽表诊断汇报模板.md",
+            "name": "宽表诊断汇报模板.md",
+            "bytes": 2878,
+            "sha256": "ae534cb42b2ed3a718fb1957f6f148229336171e8ff2efae593f7e356b4b6371"
+          },
+          {
+            "path": "packages/E11/student/student/任务书与原始宽表样本.md",
+            "name": "任务书与原始宽表样本.md",
+            "bytes": 4580,
+            "sha256": "688dd5b1cd908442466d82064656f2e3a873aa5f2bf43c8c30d245a7274e9519"
+          },
+          {
+            "path": "packages/E11/student/student/异常诊断与函数依赖记录单.md",
+            "name": "异常诊断与函数依赖记录单.md",
+            "bytes": 4884,
+            "sha256": "c51a6bb3c7ca22c8e1bee9c2cde11c96ab169277f5e8b5c3f365e41ea8e27a78"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E12",
+      "lessonNo": 12,
+      "title": "实验三 · 表的数据操作",
+      "storyTitle": "全场一元，老板知道吗",
+      "tickets": [
+        "T05"
+      ],
+      "knowledgePoints": [
+        "K173",
+        "K078",
+        "K079",
+        "K080"
+      ],
+      "room": "机房",
+      "calendarFormat": "实验",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E12/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 4102,
+            "sha256": "f1ac7862e2818803480ddf50a6a3cf15a782a8eec7088d0782ae02fd885c08df"
+          },
+          {
+            "path": "packages/E12/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 4390,
+            "sha256": "b7ce015027e7c6b534e9a0312709ac9786a004e9cb9e3e62566b8e8a4fec7c8d"
+          },
+          {
+            "path": "packages/E12/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 16803,
+            "sha256": "bd5ac3e1f00bfc199ee4a71956216fd6158aab1a7b8ebec4e25ba901ac994e67"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E12/E12-student-package.zip",
+        "zipBytes": 21055,
+        "zipSha256": "18df6482b18755177c54056c54d5e09b362fc8b8382c06d3fe378813c07b7ada",
+        "fileCount": 10,
+        "files": [
+          {
+            "path": "packages/E12/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3002,
+            "sha256": "1cc1e008335648aa333f767e0548a8f7eebba6b2276486976eb4e5bb01982013"
+          },
+          {
+            "path": "packages/E12/student/lab/01-起点初始化与先查核验.sql",
+            "name": "01-起点初始化与先查核验.sql",
+            "bytes": 5713,
+            "sha256": "4ee0a48c21c3963362b64f11211a066b97f7aa5eb470349eb8208c65a6bf4e8e"
+          },
+          {
+            "path": "packages/E12/student/lab/02-无WHERE误改反例与回滚恢复.sql",
+            "name": "02-无WHERE误改反例与回滚恢复.sql",
+            "bytes": 3988,
+            "sha256": "d297fe5f6a9de42618744da06a3f25f0be7140eb315d1e36d0cade3809ef7245"
+          },
+          {
+            "path": "packages/E12/student/lab/03-增删改定向实操与回查验证.sql",
+            "name": "03-增删改定向实操与回查验证.sql",
+            "bytes": 5432,
+            "sha256": "2b12ea8ca546dc74b76e07c5ed58f7182452820e4f7690375fd158f6032ec4e0"
+          },
+          {
+            "path": "packages/E12/student/lab/04-常见反例与SQLite差异说明.md",
+            "name": "04-常见反例与SQLite差异说明.md",
+            "bytes": 2485,
+            "sha256": "54d55dad1938fcb70704599bcd9e423711ebfc33e421151fd252baefc311ea5e"
+          },
+          {
+            "path": "packages/E12/student/README.md",
+            "name": "README.md",
+            "bytes": 1866,
+            "sha256": "a3fddc8c2309bb1985d52bbfa864d033e6ce3b2443095ede366c3bbea0f24e8d"
+          },
+          {
+            "path": "packages/E12/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 6631,
+            "sha256": "e7cacada9d682603a237f2916d25a51c751f4d2a65d87ea33f60e0bba9a8efa7"
+          },
+          {
+            "path": "packages/E12/student/student/E12-许岚事故说明与修复回信模板.md",
+            "name": "E12-许岚事故说明与修复回信模板.md",
+            "bytes": 2222,
+            "sha256": "c3faf0cd959d3ac9cf0724f081ba386fa204946da9dbb1500e3ac540f05bdb74"
+          },
+          {
+            "path": "packages/E12/student/student/E12-学生任务书.md",
+            "name": "E12-学生任务书.md",
+            "bytes": 3933,
+            "sha256": "3f172be39ddc28449cfe1c0c70a38c765a0166581fd41114eb43b1e3c094a2de"
+          },
+          {
+            "path": "packages/E12/student/student/E12-增删改预测与实操记录单.md",
+            "name": "E12-增删改预测与实操记录单.md",
+            "bytes": 2730,
+            "sha256": "e17fe7ed28efcb6198d1c8287f0b84b0728fc21dba5846b0257be96496fe04d2"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E13",
+      "lessonNo": 13,
+      "title": "范式与候选码",
+      "storyTitle": "我们真的要推倒重来吗",
+      "tickets": [
+        "T03"
+      ],
+      "knowledgePoints": [
+        "K052",
+        "K053",
+        "K054",
+        "K055",
+        "K056"
+      ],
+      "room": "教室",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E13/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 4598,
+            "sha256": "f4b650d81e791d007f22c195ed53aa688533081456d1d4f5d20982bdc50367f6"
+          },
+          {
+            "path": "packages/E13/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 4324,
+            "sha256": "66ae00e824e5f89f6a289835b482275a2d9a736e3edce4891b36e3b77c0b128f"
+          },
+          {
+            "path": "packages/E13/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 18298,
+            "sha256": "f799bd88d4944b72473fb2d050e109936d5d4b8be5168e8b8a5391342a9c1107"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E13/E13-student-package.zip",
+        "zipBytes": 22461,
+        "zipSha256": "6da151740a832aed1f22c8b15da5edd4b529710ae3fccd1efd0078310924faa5",
+        "fileCount": 9,
+        "files": [
+          {
+            "path": "packages/E13/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3318,
+            "sha256": "3d1102b7c7dd9b62a0f7770305a5a1b9eee4439d18a15a08c92c12832f90cf81"
+          },
+          {
+            "path": "packages/E13/student/lab/01-宽表合成样例与1NF反例.json",
+            "name": "01-宽表合成样例与1NF反例.json",
+            "bytes": 5808,
+            "sha256": "787c21ec2b3a9f5e968d4b9dccfc1a46da86afc7ecce69c847d95dcd147f1822"
+          },
+          {
+            "path": "packages/E13/student/lab/02-函数依赖集与候选码推导.md",
+            "name": "02-函数依赖集与候选码推导.md",
+            "bytes": 4745,
+            "sha256": "28d23ad3f6d42f6a71eb7cf9172786ee04eccb3c009093a5170e62a6839bc7bc"
+          },
+          {
+            "path": "packages/E13/student/lab/03-1NF-2NF-3NF逐步分解与反例对照.sql",
+            "name": "03-1NF-2NF-3NF逐步分解与反例对照.sql",
+            "bytes": 12926,
+            "sha256": "d8df0087c66f595544ff9c95f19668d4398ef3d5377e00d8864756182a303964"
+          },
+          {
+            "path": "packages/E13/student/README.md",
+            "name": "README.md",
+            "bytes": 1602,
+            "sha256": "bb48259dbe0d502b26f5efba2f9412014f04e4171ec91f601e4ebbdb92bb3563"
+          },
+          {
+            "path": "packages/E13/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 8642,
+            "sha256": "dac8df43bb4064fdd0443df43070670a7a9e43e2fad80267dd23916edb0683c4"
+          },
+          {
+            "path": "packages/E13/student/student/候选码与范式诊断工作纸.md",
+            "name": "候选码与范式诊断工作纸.md",
+            "bytes": 6640,
+            "sha256": "7097907404aa64726a26f35c61eb19ca3c0817bbeaac80854d2cb984054d514e"
+          },
+          {
+            "path": "packages/E13/student/student/任务书.md",
+            "name": "任务书.md",
+            "bytes": 3371,
+            "sha256": "79021e55ff09ad2bfd4c266f182a2b51a8106621f804e9417cea45c368e2b3aa"
+          },
+          {
+            "path": "packages/E13/student/student/许岚重构评审回信模板.md",
+            "name": "许岚重构评审回信模板.md",
+            "bytes": 2722,
+            "sha256": "46a8b45805db4f067c13754cb7d020a1764046680ff5fcf6d9849b0ec8e51df2"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E14",
+      "lessonNo": 14,
+      "title": "模式分解",
+      "storyTitle": "拆散容易，拼回来呢",
+      "tickets": [
+        "T03"
+      ],
+      "knowledgePoints": [
+        "K057",
+        "K058",
+        "K059"
+      ],
+      "room": "机房",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E14/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 3689,
+            "sha256": "7c5b15f034a180a733d06ccbf5e4e45d8d57a5238d535782495d13a090c9de2e"
+          },
+          {
+            "path": "packages/E14/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 4231,
+            "sha256": "5c1fac759e2473124c1a9df904dee57557d0d225cb233c3ea870ed2be1d75685"
+          },
+          {
+            "path": "packages/E14/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 17299,
+            "sha256": "71ae5e54c6e2a88459e37cd3be2561f53f37b61ed438beb3196d4917a30dbca6"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E14/E14-student-package.zip",
+        "zipBytes": 22207,
+        "zipSha256": "a0974a7c40490b175a9da4719e68006ee4029927ffbb0d0edbdbe2d6cac7d518",
+        "fileCount": 8,
+        "files": [
+          {
+            "path": "packages/E14/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3186,
+            "sha256": "bc12e371764b3041a1b86d5a7f75ed41cb70c6a0c3c31283a3dde554ffecdf59"
+          },
+          {
+            "path": "packages/E14/student/lab/01-七表定稿与回连校验.sql",
+            "name": "01-七表定稿与回连校验.sql",
+            "bytes": 12324,
+            "sha256": "26b1cc750320f2673e3ee88782b41e40e8696124758f1e128eb944420ef4bcf1"
+          },
+          {
+            "path": "packages/E14/student/lab/lossless-join-verifier.mjs",
+            "name": "lossless-join-verifier.mjs",
+            "bytes": 8773,
+            "sha256": "75eda0791cae47d4073fa1b3a4d6e8a0823d480301543f60d371b0cefd1b710d"
+          },
+          {
+            "path": "packages/E14/student/lab/seven-table-dataset.json",
+            "name": "seven-table-dataset.json",
+            "bytes": 5652,
+            "sha256": "86deafbc3290c138db44c1aaddd8de9d5d0e113e2e5e8b1048928295e59728e1"
+          },
+          {
+            "path": "packages/E14/student/README.md",
+            "name": "README.md",
+            "bytes": 1434,
+            "sha256": "8e22e847746004c7c3aec70f9738b3710bd74e488f5b2e15bdc72e4e4d789c1b"
+          },
+          {
+            "path": "packages/E14/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 7608,
+            "sha256": "bc7a52c5b6ddad7b62035eaf16f5df732949b69880bb9d21d9d004a7e7480bb0"
+          },
+          {
+            "path": "packages/E14/student/student/七表定稿新旧对照与联合署名回信模板.md",
+            "name": "七表定稿新旧对照与联合署名回信模板.md",
+            "bytes": 2709,
+            "sha256": "0fd3d55d435efe9c389b1c0efbee842e86cd2115bec5a300e451a9966466f325"
+          },
+          {
+            "path": "packages/E14/student/student/E14-模式分解与七表回连实操单.md",
+            "name": "E14-模式分解与七表回连实操单.md",
+            "bytes": 5316,
+            "sha256": "305ba4e73e34817c9dfa2cf8aaab1e1697654a50a2ad1aa25fe98c8032276156"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E15",
+      "lessonNo": 15,
+      "title": "简单查询、连接、子查询与统计",
+      "storyTitle": "老周又来要数据了",
+      "tickets": [
+        "T05",
+        "T06"
+      ],
+      "knowledgePoints": [
+        "K081",
+        "K082",
+        "K083",
+        "K084",
+        "K085",
+        "K086",
+        "K087",
+        "K088",
+        "K089",
+        "K090",
+        "K091",
+        "K092",
+        "K093",
+        "K094",
+        "K095",
+        "K096",
+        "K097",
+        "K098",
+        "K099"
+      ],
+      "room": "机房",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E15/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 4225,
+            "sha256": "5aa8b096a32f0f8b9ef1d7323ddd16a40fbe387fb78580eddcdc8d1a561c922b"
+          },
+          {
+            "path": "packages/E15/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 6242,
+            "sha256": "fc8aed81b10f111abcad071a105b58dfe46ba4883aadb7f56d43f02114a6f0ee"
+          },
+          {
+            "path": "packages/E15/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 27784,
+            "sha256": "485a2e1d402db74bedd21b8c6847a619f5172e6ecd92f9fb7c086b1d51a45065"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E15/E15-student-package.zip",
+        "zipBytes": 18121,
+        "zipSha256": "436778da30a7ab5f70676772aee596cb518becaaf58a03f156cf618a1005ece8",
+        "fileCount": 8,
+        "files": [
+          {
+            "path": "packages/E15/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3404,
+            "sha256": "540e761edfde75b3a061f63003ed5823445c86e480b08a5292b20039c9ba361b"
+          },
+          {
+            "path": "packages/E15/student/lab/01-七表2026-10试运行起点.sql",
+            "name": "01-七表2026-10试运行起点.sql",
+            "bytes": 5550,
+            "sha256": "0fe9723c98c2f8d9ad7ec8e96dc941bc7406e1134e0006e4eb923c3e89f87cb4"
+          },
+          {
+            "path": "packages/E15/student/lab/03-TSQL专属语法TOP与SELECT_INTO对照.sql",
+            "name": "03-TSQL专属语法TOP与SELECT_INTO对照.sql",
+            "bytes": 6380,
+            "sha256": "6ab9ce5fbc7e6fe7d14cba273600f698e1146264d214766df58b650fbf554591"
+          },
+          {
+            "path": "packages/E15/student/README.md",
+            "name": "README.md",
+            "bytes": 1461,
+            "sha256": "830bdeb15434ecf4f4e8b2c91c25170051110422990f928e311e42fc4a43f9d3"
+          },
+          {
+            "path": "packages/E15/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 7730,
+            "sha256": "f5ebb50fa072e2cab13d378a0bb562b068d6723867e87bd8e4557139d4570ac6"
+          },
+          {
+            "path": "packages/E15/student/student/给老周的双口径统计说明模板.md",
+            "name": "给老周的双口径统计说明模板.md",
+            "bytes": 2220,
+            "sha256": "e10da2cedb4818fe2b2199c048d3607f8faacefd53783ef6a59bb1ddf8ab48b3"
+          },
+          {
+            "path": "packages/E15/student/student/任务书.md",
+            "name": "任务书.md",
+            "bytes": 3514,
+            "sha256": "3b3af8203418e9bae53ae9ec5bccb460facab3ed795aae8d8da3aba30541fe19"
+          },
+          {
+            "path": "packages/E15/student/student/双口径查询实操记录单.md",
+            "name": "双口径查询实操记录单.md",
+            "bytes": 3596,
+            "sha256": "129f0a7574f9751575e424e05345d084066bdbfec00b3cd9aace02ee8c3e2785"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E16",
+      "lessonNo": 16,
+      "title": "实验四 · 简单查询",
+      "storyTitle": "这份报表看起来很完美",
+      "tickets": [
+        "T05"
+      ],
+      "knowledgePoints": [
+        "K174"
+      ],
+      "room": "机房",
+      "calendarFormat": "实验",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E16/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 3629,
+            "sha256": "6c7585bd7e17cb412337a1e19941c624d531c82e6d30368c3469acb4ca1c2a40"
+          },
+          {
+            "path": "packages/E16/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 6060,
+            "sha256": "d229d0b399725e0760208fd5cc7a7dbf7dd1888c6475c1a92e79f3a3f745fbbb"
+          },
+          {
+            "path": "packages/E16/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 26895,
+            "sha256": "f0b508ab144429ac6768f22dc1b882a42e684a9519353d283681d8403f26a506"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E16/E16-student-package.zip",
+        "zipBytes": 18183,
+        "zipSha256": "8200521434ae2baa534e9018ace9fd92d2e9dbfbc552f7ac77cb894d4383a95c",
+        "fileCount": 8,
+        "files": [
+          {
+            "path": "packages/E16/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3188,
+            "sha256": "8581b26e1eee2dad8c7ae4fab370f6b1aabaf974b9c358c63a171ea91aa1320b"
+          },
+          {
+            "path": "packages/E16/student/lab/01-初始化七表与E16单表样本.sql",
+            "name": "01-初始化七表与E16单表样本.sql",
+            "bytes": 11672,
+            "sha256": "f56ac8f4654a256f0e4d36d82057f034cbbaac23d12f019fcbeba550ea9a8ad7"
+          },
+          {
+            "path": "packages/E16/student/lab/signed-coops-readonly.json",
+            "name": "signed-coops-readonly.json",
+            "bytes": 765,
+            "sha256": "3e09993b47fd5860385984bc39fe5973fe175676b730012837b736232279aada"
+          },
+          {
+            "path": "packages/E16/student/README.md",
+            "name": "README.md",
+            "bytes": 1318,
+            "sha256": "179edd3b6192ad352297e172d41a24bd8caf6d95c636375845e74ccd9a44ce77"
+          },
+          {
+            "path": "packages/E16/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 6954,
+            "sha256": "778d72e85467642350755ac46f6c34e04277563735545984b0d5c23aa7d8d683"
+          },
+          {
+            "path": "packages/E16/student/student/单表查询实操记录单.md",
+            "name": "单表查询实操记录单.md",
+            "bytes": 3025,
+            "sha256": "691166f5e01ee0b8b9452e3caa589231e8e42a57360793f354743f15a4f0c621"
+          },
+          {
+            "path": "packages/E16/student/student/任务书.md",
+            "name": "任务书.md",
+            "bytes": 4630,
+            "sha256": "edb2fca9c551860f2b68b253ad9507b8af73eadb2279dd5018eaa265bc8b3067"
+          },
+          {
+            "path": "packages/E16/student/student/月报核对回信模板.md",
+            "name": "月报核对回信模板.md",
+            "bytes": 2453,
+            "sha256": "b51271581825d363597896414ca198c15e46032eeea66e35226e0ad93919948d"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E17",
+      "lessonNo": 17,
+      "title": "实验五 · 高级查询",
+      "storyTitle": "消失的第三家合作社",
+      "tickets": [
+        "T06"
+      ],
+      "knowledgePoints": [
+        "K175"
+      ],
+      "room": "机房",
+      "calendarFormat": "实验",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E17/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 3916,
+            "sha256": "c1b92a214c0b0bbb358ab8ad0a8f81c3897f8dfe58ada9d849f563db6f874415"
+          },
+          {
+            "path": "packages/E17/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 4378,
+            "sha256": "ce9f226a483ec1a99e1f1cc3f63fba00567cabc05d1e02025c77dfd54e5d49c9"
+          },
+          {
+            "path": "packages/E17/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 19155,
+            "sha256": "8b9691ae1ac994006d185374ad2b456479a05661200e015419a236d860e0c67d"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E17/E17-student-package.zip",
+        "zipBytes": 38305,
+        "zipSha256": "273c04a6047028dd96ff28d2f0bd235bd751ea7b91bac886263b0a220f6e29ff",
+        "fileCount": 13,
+        "files": [
+          {
+            "path": "packages/E17/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3271,
+            "sha256": "0f3c1f03a9b056acc189e5973059e12e4fe1bc9e13283abbc52315385f616f2f"
+          },
+          {
+            "path": "packages/E17/student/lab/01-初始化数据.sql",
+            "name": "01-初始化数据.sql",
+            "bytes": 12776,
+            "sha256": "ce8ef7f85c59fff8f0a635429e83ef2a821cecc6c0b07bdb9d69f1507f111fde"
+          },
+          {
+            "path": "packages/E17/student/lab/02-内连接150元对比.sql",
+            "name": "02-内连接150元对比.sql",
+            "bytes": 5472,
+            "sha256": "277a2b3ad92f5a96bd6090cdba4f7f5aa44ee5db204b39e66ba737a07bd7a39a"
+          },
+          {
+            "path": "packages/E17/student/lab/03-外连接WHERE过滤陷阱反例.sql",
+            "name": "03-外连接WHERE过滤陷阱反例.sql",
+            "bytes": 7820,
+            "sha256": "56492d34c60f9037bd84a4da384a5f97430b7508eb3a8770fdf6d0acb2616486"
+          },
+          {
+            "path": "packages/E17/student/lab/04-正确外连接与子查询100元口径.sql",
+            "name": "04-正确外连接与子查询100元口径.sql",
+            "bytes": 9391,
+            "sha256": "042346c196e75784c2616c08fb10b9351a74f5bfec27caba7654afc759b46c96"
+          },
+          {
+            "path": "packages/E17/student/lab/05-核对脚本.sql",
+            "name": "05-核对脚本.sql",
+            "bytes": 6141,
+            "sha256": "ea0b61e411373994b752d875d28a706350e022d4ed27066eed482801cbb278a0"
+          },
+          {
+            "path": "packages/E17/student/lab/synthetic-dataset.json",
+            "name": "synthetic-dataset.json",
+            "bytes": 6674,
+            "sha256": "79fd9f1f4074fd869a64e91dc2a49c72d0dff593e19f24c750d906299a5a9482"
+          },
+          {
+            "path": "packages/E17/student/README.md",
+            "name": "README.md",
+            "bytes": 2028,
+            "sha256": "ce42660980e17163bf3ce88966a861b9b6d4df3a677707170751096bc632b1a5"
+          },
+          {
+            "path": "packages/E17/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 11455,
+            "sha256": "194da1263dfbf5a29a13092224116e4ee7c28abc678a2393a430bff300a60947"
+          },
+          {
+            "path": "packages/E17/student/student/2026-10-签约名单与合成订单快照.json",
+            "name": "2026-10-签约名单与合成订单快照.json",
+            "bytes": 4779,
+            "sha256": "8e78d357ce8d36b511477810332d9c2ed3223875e35b3ea93cf8bd4afbb06aa3"
+          },
+          {
+            "path": "packages/E17/student/student/口径对比记录表.md",
+            "name": "口径对比记录表.md",
+            "bytes": 4172,
+            "sha256": "a394bd1ba178c153078ef8addcdf78a7571a948044c2797a745c97d0ff12b6bf"
+          },
+          {
+            "path": "packages/E17/student/student/实验五-学生独立实验指导书.md",
+            "name": "实验五-学生独立实验指导书.md",
+            "bytes": 7177,
+            "sha256": "b1841e1df62d185bf3a4dc4dc4bdecbb88ec4810aaddf6e315ad5770ab957204"
+          },
+          {
+            "path": "packages/E17/student/student/县里月报说明模板.md",
+            "name": "县里月报说明模板.md",
+            "bytes": 3256,
+            "sha256": "532c1ffcc3ec5635cf544e19a090577e996d5bedca2144680f5101b9751c2d2b"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E18",
+      "lessonNo": 18,
+      "title": "视图与索引",
+      "storyTitle": "客户还在等那个转圈圈",
+      "tickets": [
+        "T07"
+      ],
+      "knowledgePoints": [
+        "K100",
+        "K101",
+        "K102",
+        "K103",
+        "K104",
+        "K105",
+        "K106"
+      ],
+      "room": "机房",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E18/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 3883,
+            "sha256": "032eb969881de8482b9ba6f6defd876eb551c027104582fd137c2caf70ed914d"
+          },
+          {
+            "path": "packages/E18/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 6393,
+            "sha256": "fdc3ed0e46d4b916cae242d58287c5705543dad85903c23ba81ded68e2ee199c"
+          },
+          {
+            "path": "packages/E18/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 24747,
+            "sha256": "ea5b7ebb2e9f233805c13268871b96e6efe33556c6be211b215511abfea40ce8"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E18/E18-student-package.zip",
+        "zipBytes": 28266,
+        "zipSha256": "0a7c0547dcfd400e84831d325b526a325dcb8d0412859c4f64ee4d58cac3de8d",
+        "fileCount": 11,
+        "files": [
+          {
+            "path": "packages/E18/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 4083,
+            "sha256": "b5e6ed34ed9e2f2796f02f073514ae9acf2e9c4ee77c24de67d5e8e740934d46"
+          },
+          {
+            "path": "packages/E18/student/lab/01-七表样本与运营视图.sql",
+            "name": "01-七表样本与运营视图.sql",
+            "bytes": 13407,
+            "sha256": "256cb8750b512ebd302d8f5abc132bd73bf95214c78656f2d76742fa7ed4a8db"
+          },
+          {
+            "path": "packages/E18/student/lab/02-索引创建与失效改写.sql",
+            "name": "02-索引创建与失效改写.sql",
+            "bytes": 6171,
+            "sha256": "ae93b1eb7896991d4aaf3d2142eb18dcef494cd34ed90ec39cdc0e6c7b380deb"
+          },
+          {
+            "path": "packages/E18/student/lab/counterexamples-and-recovery.md",
+            "name": "counterexamples-and-recovery.md",
+            "bytes": 2136,
+            "sha256": "fa7531cde36136712e45a051a4cca7ae87bed099baae2cb22b21dd1ee4dc38f1"
+          },
+          {
+            "path": "packages/E18/student/lab/verify-e18-sandbox.py",
+            "name": "verify-e18-sandbox.py",
+            "bytes": 8745,
+            "sha256": "1b058566ea8c7f540c4aff4f8577dd2f6018acb575a4f2b937d78d92957498ca"
+          },
+          {
+            "path": "packages/E18/student/README.md",
+            "name": "README.md",
+            "bytes": 1733,
+            "sha256": "d161fc0034c3de247dfa06e07e063718087c0a8da3868239f3dde17378970eef"
+          },
+          {
+            "path": "packages/E18/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 9328,
+            "sha256": "84ff421940b7f6b65fd5c91623b75fe4d26b322120a25f75535762c543ca615c"
+          },
+          {
+            "path": "packages/E18/student/student/任务书.md",
+            "name": "任务书.md",
+            "bytes": 3294,
+            "sha256": "109f3b446b70c2bbfd03366e5e7ef07a6cfe6cb87c3c66c43705ecd4dfbb3f90"
+          },
+          {
+            "path": "packages/E18/student/student/视图边界与索引计划对照记录单.md",
+            "name": "视图边界与索引计划对照记录单.md",
+            "bytes": 2159,
+            "sha256": "265dc9250d76e4e00a64b1793119aa8e5f03c4a1b397a661cd3ee10a91096c9c"
+          },
+          {
+            "path": "packages/E18/student/student/运营优化回信模板.md",
+            "name": "运营优化回信模板.md",
+            "bytes": 1498,
+            "sha256": "175a95ff772ed69f3213b2b0310a62a116c17043526f205e7d89405c0ec5ab61"
+          },
+          {
+            "path": "packages/E18/student/student/E18-运营慢查询原脚本-待排查.sql",
+            "name": "E18-运营慢查询原脚本-待排查.sql",
+            "bytes": 4537,
+            "sha256": "8c45f2beae6de62fb7f97d4b7db97c6a36ee7e82c56b00c629615ec4d3deb119"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E19",
+      "lessonNo": 19,
+      "title": "游标",
+      "storyTitle": "每一家，都要算清楚",
+      "tickets": [
+        "T07"
+      ],
+      "knowledgePoints": [
+        "K107",
+        "K108"
+      ],
+      "room": "机房",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E19/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 3728,
+            "sha256": "6034ee19e893fe21ef97dffcefff750df69ae051e2cc1c26eace2ec1c7630df1"
+          },
+          {
+            "path": "packages/E19/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 5856,
+            "sha256": "bb3b7b76e47937389f9d9748d2a70c3f04beef514ee953545bdf6f2af1497bdd"
+          },
+          {
+            "path": "packages/E19/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 21665,
+            "sha256": "fe8a0902b8b61e43ed5f4c5a0eddf315c502c4e46ecd146eb87c9743e2851d24"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E19/E19-student-package.zip",
+        "zipBytes": 15191,
+        "zipSha256": "62c06b43bacdfe04b9529d3c31701031fedb727790cebf731a84c52ed37eca21",
+        "fileCount": 7,
+        "files": [
+          {
+            "path": "packages/E19/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 2991,
+            "sha256": "64ce08db48e772a3cb55e1ada771d37c2f4a5e77f91427eac951c50420b811bc"
+          },
+          {
+            "path": "packages/E19/student/lab/01-跨社退货样例与集合对账.sql",
+            "name": "01-跨社退货样例与集合对账.sql",
+            "bytes": 5108,
+            "sha256": "85d5b287880c178a0c891be51d75a8dc64a5f3d55ddd90ce2e3fbafbe5ff0ba8"
+          },
+          {
+            "path": "packages/E19/student/lab/02-SQLServer游标五步逐社结算模板.sql",
+            "name": "02-SQLServer游标五步逐社结算模板.sql",
+            "bytes": 5484,
+            "sha256": "e9a69a6ca1b2434b3e490fe374fb915907863fa4bf3da14f2cf0a7f005362a17"
+          },
+          {
+            "path": "packages/E19/student/README.md",
+            "name": "README.md",
+            "bytes": 1439,
+            "sha256": "c330af609ce3cdbcdd1b153a1ff898285c7fe769d4599e346f32693dced11d29"
+          },
+          {
+            "path": "packages/E19/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 5665,
+            "sha256": "2d018f9b847ec8c105333067d6021b66c6849b8ca100ee6b5100622171ba0133"
+          },
+          {
+            "path": "packages/E19/student/student/E19-工单08试算样本与交接回信模板.md",
+            "name": "E19-工单08试算样本与交接回信模板.md",
+            "bytes": 2289,
+            "sha256": "0321645b3b23f9fcc191c0986403a22089d2e7cb89ee92ac8dae0b6373097a8f"
+          },
+          {
+            "path": "packages/E19/student/student/E19-学生任务书与对账工作纸.md",
+            "name": "E19-学生任务书与对账工作纸.md",
+            "bytes": 4331,
+            "sha256": "f32ecbd8b71a6d9862f703cec50cf724f0307e70e965a403de9338b42d9191e7"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E20",
+      "lessonNo": 20,
+      "title": "T-SQL 基础、数据类型与表达式",
+      "storyTitle": "少了一分钱",
+      "tickets": [
+        "T08A"
+      ],
+      "knowledgePoints": [
+        "K109",
+        "K110",
+        "K111",
+        "K112",
+        "K113",
+        "K114",
+        "K115",
+        "K116",
+        "K117",
+        "K118"
+      ],
+      "room": "机房",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E20/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 3771,
+            "sha256": "525b85cb0f1c79072a7d7e11c896de53ecfef581bf41154ca98d9c6ae8b6fc0c"
+          },
+          {
+            "path": "packages/E20/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 6531,
+            "sha256": "a862df0d85036e43c16ee6e7ed41619b7fa9b05f8e73c1cf5338f009edfc47f2"
+          },
+          {
+            "path": "packages/E20/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 27411,
+            "sha256": "4da8a4a902e35d22a035f61b1aed0a2854656a2f490f734b3290db859f8d1815"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E20/E20-student-package.zip",
+        "zipBytes": 28589,
+        "zipSha256": "9b4edc7d57f886749de627f9000247e2857bd1367880fd5f517cbafcbb6a60ca",
+        "fileCount": 12,
+        "files": [
+          {
+            "path": "packages/E20/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3414,
+            "sha256": "e15aed38f67e6f4cca7b43c08914d6fd644d4051464eee889cdc178cf5ef55c2"
+          },
+          {
+            "path": "packages/E20/student/lab/01-整数除法与货币浮点精度对照.sql",
+            "name": "01-整数除法与货币浮点精度对照.sql",
+            "bytes": 7321,
+            "sha256": "fec8030cd7b3368d678ed098b138b1913bf867984a8338626ca7878333cd3171"
+          },
+          {
+            "path": "packages/E20/student/lab/02-字符截断与日期时间类型核对.sql",
+            "name": "02-字符截断与日期时间类型核对.sql",
+            "bytes": 5894,
+            "sha256": "e0bba842a1be6e5eba9b5b246f2a2b743f008b51a4e123ea05573efbd4d95e21"
+          },
+          {
+            "path": "packages/E20/student/lab/03-变量赋值差异与全局变量核对.sql",
+            "name": "03-变量赋值差异与全局变量核对.sql",
+            "bytes": 6266,
+            "sha256": "9593067c8474c61196e63d17dae8db71c897d5527649e3e36f281d6d1e3e2b4c"
+          },
+          {
+            "path": "packages/E20/student/lab/04-运算符优先级与NULL防护对照.sql",
+            "name": "04-运算符优先级与NULL防护对照.sql",
+            "bytes": 5854,
+            "sha256": "6eec7ac852ea3149b81cd8c26b8c3aa564b75f28fe97f7c73a24d80ddfc25b54"
+          },
+          {
+            "path": "packages/E20/student/lab/README.md",
+            "name": "README.md",
+            "bytes": 1959,
+            "sha256": "ebd2cd7ebce195f7caddd5ef3d0d95d7beae61d5d340e87f54ba842abfda562a"
+          },
+          {
+            "path": "packages/E20/student/README.md",
+            "name": "README.md",
+            "bytes": 2210,
+            "sha256": "7c21d8fbaff4126ca3e6196c2584d06df00596488ae47c7b4022ca5466b8ecac"
+          },
+          {
+            "path": "packages/E20/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 9218,
+            "sha256": "e6d65b9016c35eb0ec1ff25c044b93147d96d705a0370557e32e626a6456213e"
+          },
+          {
+            "path": "packages/E20/student/student/E20-给许岚的0.01元尾差归属请示模板.md",
+            "name": "E20-给许岚的0.01元尾差归属请示模板.md",
+            "bytes": 2745,
+            "sha256": "617e6252d1fc0cd121b5820d947fe19026077fd92197649347bcb46bf12fbc61"
+          },
+          {
+            "path": "packages/E20/student/student/E20-截断与尾差中间值试算记录单.md",
+            "name": "E20-截断与尾差中间值试算记录单.md",
+            "bytes": 3133,
+            "sha256": "1aaa79e74f9f45e3dc6aed4eb8b1b2aef49c04599b5bd257818aebcfc2e11763"
+          },
+          {
+            "path": "packages/E20/student/student/E20-两张异常试算单-待排查.sql",
+            "name": "E20-两张异常试算单-待排查.sql",
+            "bytes": 1518,
+            "sha256": "a57005364da27b0e1a33a51d8f4b1ccba0491874c71604ef5ffc6ca27c6b74ab"
+          },
+          {
+            "path": "packages/E20/student/student/E20-学生独立实验单.md",
+            "name": "E20-学生独立实验单.md",
+            "bytes": 4113,
+            "sha256": "1ea7e2fe898a3dd9837c782bc776943e0266d0f9fea20c56562fd68726db3cd1"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E21",
+      "lessonNo": 21,
+      "title": "批处理、控制流与函数",
+      "storyTitle": "岚姐说需求只改一点点",
+      "tickets": [
+        "T08A"
+      ],
+      "knowledgePoints": [
+        "K119",
+        "K120",
+        "K121",
+        "K122",
+        "K123",
+        "K124",
+        "K125",
+        "K126",
+        "K127",
+        "K128",
+        "K129"
+      ],
+      "room": "机房",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E21/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 3646,
+            "sha256": "367965b341482cd6f4c19ba6731b8d4876c427dece8823bae03272d6e78dc9ef"
+          },
+          {
+            "path": "packages/E21/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 4767,
+            "sha256": "1bd27d5b4d58099fc1f102269b20b229f92a75ddd26e7ec9e57821bd34c4e31c"
+          },
+          {
+            "path": "packages/E21/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 19226,
+            "sha256": "ac5404e3c118fd54efbe7fe8970b3a671d5048dec7fa22bef0bd24039c1de40d"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E21/E21-student-package.zip",
+        "zipBytes": 32460,
+        "zipSha256": "3486ef05547f53b3ded7bbd232e80789af92b93460bad65b55f81a674b78f6c4",
+        "fileCount": 12,
+        "files": [
+          {
+            "path": "packages/E21/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3523,
+            "sha256": "5d15812b7128d777c060f705b6795c92ac86cec771c2e3e21dbe6f8d6d92b37e"
+          },
+          {
+            "path": "packages/E21/student/lab/01-批处理GO与变量作用域反例与修复.sql",
+            "name": "01-批处理GO与变量作用域反例与修复.sql",
+            "bytes": 6702,
+            "sha256": "744dfa033d5f1eda7c75f5bd45c22f9cc8f0f13e3bb8c6ec3d34174c754bb03f"
+          },
+          {
+            "path": "packages/E21/student/lab/02-控制流漏BEGIN_END与CASE边界反例.sql",
+            "name": "02-控制流漏BEGIN_END与CASE边界反例.sql",
+            "bytes": 7930,
+            "sha256": "5434e0bf5f0d5789b461bb17fc9f0b3f6639918294957e5df1dd31a55d711e6a"
+          },
+          {
+            "path": "packages/E21/student/lab/03-内置函数与三类自定义函数核对.sql",
+            "name": "03-内置函数与三类自定义函数核对.sql",
+            "bytes": 11320,
+            "sha256": "9706ce936fcac06cefe69289dab29897692c9ea2597e784ad96018c4fe050a53"
+          },
+          {
+            "path": "packages/E21/student/lab/04-WHILE循环边界与集合写法对照.sql",
+            "name": "04-WHILE循环边界与集合写法对照.sql",
+            "bytes": 7375,
+            "sha256": "e261215f1e6e557a13c9c7f777b9a6cb9cf2784b92f14957c480284840f3de82"
+          },
+          {
+            "path": "packages/E21/student/lab/README.md",
+            "name": "README.md",
+            "bytes": 2407,
+            "sha256": "782e8708db57622f0ad39991fef0b37b5a57f4d911aa97135094df3ba62d5c07"
+          },
+          {
+            "path": "packages/E21/student/README.md",
+            "name": "README.md",
+            "bytes": 2192,
+            "sha256": "55c5476e62b164ba8e46f3f9a4fa23c20f3a2a1c09826d10a5c62f3be8d27303"
+          },
+          {
+            "path": "packages/E21/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 9789,
+            "sha256": "b14a9266b5ee66c47321f8d36a597d064ab3a741a762594ce401102183fc5d16"
+          },
+          {
+            "path": "packages/E21/student/student/E21-边界预测与SSMS复核记录表.md",
+            "name": "E21-边界预测与SSMS复核记录表.md",
+            "bytes": 3553,
+            "sha256": "a8460c74022a7a8fc1134afc9bcd55780da511312c6913a79690d6b83b33f17b"
+          },
+          {
+            "path": "packages/E21/student/student/E21-苏瑾初版退款脚本v1-待排查.sql",
+            "name": "E21-苏瑾初版退款脚本v1-待排查.sql",
+            "bytes": 1556,
+            "sha256": "2ac82de24ec82eb467be3ca339da1f314771f1499d962fc399ff960d097220e2"
+          },
+          {
+            "path": "packages/E21/student/student/E21-苏瑾脚本漏测排查报告模板.md",
+            "name": "E21-苏瑾脚本漏测排查报告模板.md",
+            "bytes": 3919,
+            "sha256": "33ff0d7b9112d0245094bf120a19a669f2936f681a934d83e7d330c41a76aada"
+          },
+          {
+            "path": "packages/E21/student/student/E21-学生独立实验单.md",
+            "name": "E21-学生独立实验单.md",
+            "bytes": 5566,
+            "sha256": "d5524ff5f8e5d5e1806a6e6cee3a9a4b90ceb5dc16261ea64ce79f34dcb01b5e"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E22",
+      "lessonNo": 22,
+      "title": "存储过程与触发器",
+      "storyTitle": "苏瑾的最终测试",
+      "tickets": [
+        "T08B"
+      ],
+      "knowledgePoints": [
+        "K130",
+        "K131",
+        "K132",
+        "K133",
+        "K134",
+        "K135",
+        "K136",
+        "K137",
+        "K138"
+      ],
+      "room": "机房",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E22/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 3597,
+            "sha256": "b5dd90b4fb17d020abe5dc9d01d315fb472c827386f0ada95f4ab22ea9297c7a"
+          },
+          {
+            "path": "packages/E22/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 6539,
+            "sha256": "24b5dd7bb86fb454c7ef85e91e7b9b43ca4d6b42ddea1be4b20fab1ee37fd7c5"
+          },
+          {
+            "path": "packages/E22/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 28131,
+            "sha256": "863836d30708382b70d80a8a892a272803031e16d1f83c8a7127911f58d0e2eb"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E22/E22-student-package.zip",
+        "zipBytes": 26014,
+        "zipSha256": "6145848596943c1beac45db04286aeb5e9933df64dc39fd8ee1cd23d4cba6e9d",
+        "fileCount": 10,
+        "files": [
+          {
+            "path": "packages/E22/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3800,
+            "sha256": "30ff199e582a202023119866b7acfe6d3bf874cfb77b5946d4e1f13fadb0dcfe"
+          },
+          {
+            "path": "packages/E22/student/lab/01-初始化七表下单起点.sql",
+            "name": "01-初始化七表下单起点.sql",
+            "bytes": 10301,
+            "sha256": "b28ab94847463b208f5fa60e0a6280b10b0e00e13afb01452ec74640c778f104"
+          },
+          {
+            "path": "packages/E22/student/lab/02-反例-双扣库存与单行触发器.sql",
+            "name": "02-反例-双扣库存与单行触发器.sql",
+            "bytes": 7533,
+            "sha256": "a17739fe38e7404e62f757442bbad5b40220479a85553f66d5ed36114adb6763"
+          },
+          {
+            "path": "packages/E22/student/lab/05-百箱双窗测试与边界记录.sql",
+            "name": "05-百箱双窗测试与边界记录.sql",
+            "bytes": 4821,
+            "sha256": "c729a87fec26acf16a31630bf496052579769d7d1c73bb0c8ce0928b264eea0a"
+          },
+          {
+            "path": "packages/E22/student/lab/verify-e22-math.mjs",
+            "name": "verify-e22-math.mjs",
+            "bytes": 3661,
+            "sha256": "235ca18fbfe622cc9971104a3ca0d1bec2048e6111eb981560cf0e33e4767078"
+          },
+          {
+            "path": "packages/E22/student/README.md",
+            "name": "README.md",
+            "bytes": 1773,
+            "sha256": "393ce387d21f9e72446c62fbfd931d91ffa23bec8dfd2a8c0d7965b5814ddd34"
+          },
+          {
+            "path": "packages/E22/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 8413,
+            "sha256": "ca7800b29abf6f7ee49341adba0ee21714fc7bb49a004ffe4d8ca6c643be593b"
+          },
+          {
+            "path": "packages/E22/student/student/E22-测试覆盖边界与交接声明模板.md",
+            "name": "E22-测试覆盖边界与交接声明模板.md",
+            "bytes": 2892,
+            "sha256": "e0bec052657c8aa57f26cfa4e0818c7ce103a357b5cd1861ee8740646b4db8f5"
+          },
+          {
+            "path": "packages/E22/student/student/E22-存储过程与触发器实验记录单.md",
+            "name": "E22-存储过程与触发器实验记录单.md",
+            "bytes": 4468,
+            "sha256": "a18674333f9ff5daeee98b1896282984e8040130e8d8b60b1a67ff5a4d5bb464"
+          },
+          {
+            "path": "packages/E22/student/student/E22-学生任务书.md",
+            "name": "E22-学生任务书.md",
+            "bytes": 3997,
+            "sha256": "0dfee9d61afcf1a8033d394f87d1d0ccfc459a4cbdd492bbc869aac1afd263ed"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E23",
+      "lessonNo": 23,
+      "title": "事务与并发控制",
+      "storyTitle": "最后一箱冰糖橙",
+      "tickets": [
+        "T09"
+      ],
+      "knowledgePoints": [
+        "K139",
+        "K140",
+        "K141",
+        "K142",
+        "K143"
+      ],
+      "room": "机房",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E23/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 3916,
+            "sha256": "f28741094040c0997a6c5799d952aa4cbf9acda6988bf59a33a1c71a61ebf737"
+          },
+          {
+            "path": "packages/E23/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 4965,
+            "sha256": "7cf9c33cd2a32488e3ed1a69e10e288f4908573e30628da0da153f10a2743e64"
+          },
+          {
+            "path": "packages/E23/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 22578,
+            "sha256": "462a6dda3c0bf6b6b2c1639ea05068863d6f9364dc29067efcd1b217d533c326"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E23/E23-student-package.zip",
+        "zipBytes": 30793,
+        "zipSha256": "76bb1a948162f078626dbe2b34eb6d664dee9a922783c6f7f4dae20b74ebbd1e",
+        "fileCount": 10,
+        "files": [
+          {
+            "path": "packages/E23/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 3895,
+            "sha256": "ac3889e0caad2f48156a8af45274a08f5e93f5b07d99320a35f807a573ee72a0"
+          },
+          {
+            "path": "packages/E23/student/lab/01-初始化七表并发起点.sql",
+            "name": "01-初始化七表并发起点.sql",
+            "bytes": 12097,
+            "sha256": "03e8bc1bda7c7670f39ddc4bab65f458c93063772ab74c8407870091bf38c242"
+          },
+          {
+            "path": "packages/E23/student/lab/02-双会话丢失修改复现.sql",
+            "name": "02-双会话丢失修改复现.sql",
+            "bytes": 7842,
+            "sha256": "5697b45ad3d1ff4297ac4488b32e6828775288e77eb3ed5b85b8f53d572762b1"
+          },
+          {
+            "path": "packages/E23/student/lab/04-隔离级别对照演练.sql",
+            "name": "04-隔离级别对照演练.sql",
+            "bytes": 10257,
+            "sha256": "ae6caffbbc9be99e8fe2f3aa03a489307dc7b1fa66a298836e07eca236120833"
+          },
+          {
+            "path": "packages/E23/student/lab/verify-e23-math.mjs",
+            "name": "verify-e23-math.mjs",
+            "bytes": 6772,
+            "sha256": "dc6fea25739a5cdbab4a037b41416b66bc2731a2e0549587288d3914fcc3a615"
+          },
+          {
+            "path": "packages/E23/student/README.md",
+            "name": "README.md",
+            "bytes": 1635,
+            "sha256": "79c1e47b1bde14055931f8a960378b993fc9f947da4f0bc694e5952293c6a7f4"
+          },
+          {
+            "path": "packages/E23/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 12279,
+            "sha256": "128e2ed9d8351e6759aca4bfc662bea21612ba6744713d8515a895ddee274cbb"
+          },
+          {
+            "path": "packages/E23/student/student/E23-恢复建议与复盘汇报模板.md",
+            "name": "E23-恢复建议与复盘汇报模板.md",
+            "bytes": 3878,
+            "sha256": "3d7e11a859f57fe7b9a978602119b3105e2419a03bb0b7db30395a343cba09ef"
+          },
+          {
+            "path": "packages/E23/student/student/E23-双会话并发实验记录单.md",
+            "name": "E23-双会话并发实验记录单.md",
+            "bytes": 5141,
+            "sha256": "1fe7e2a7b51baeb5d0081a0ee9447aa66b99ba5acac83e188f6866de543b5c7b"
+          },
+          {
+            "path": "packages/E23/student/student/E23-学生任务书.md",
+            "name": "E23-学生任务书.md",
+            "bytes": 4445,
+            "sha256": "314b8a24840c4519f5986a7ef88b502d2d6360ed246e927379dc9fb4909950b6"
+          }
+        ]
+      }
+    },
+    {
+      "episodeId": "E24",
+      "lessonNo": 24,
+      "title": "数据库维护与安全管理",
+      "storyTitle": "陆工今天休假",
+      "tickets": [
+        "T10"
+      ],
+      "knowledgePoints": [
+        "K163",
+        "K164",
+        "K165",
+        "K166",
+        "K167",
+        "K168",
+        "K169",
+        "K170",
+        "K144",
+        "K145",
+        "K146",
+        "K147",
+        "K148",
+        "K149",
+        "K150",
+        "K151",
+        "K152",
+        "K153",
+        "K154",
+        "K155",
+        "K156"
+      ],
+      "room": "机房",
+      "calendarFormat": "理论",
+      "teacherOnly": {
+        "accessLevel": "teacher",
+        "files": [
+          {
+            "path": "packages/E24/teacher/AG13-一页纸教师讲台速查表.pdf",
+            "name": "AG13-一页纸教师讲台速查表.pdf",
+            "bytes": 203260,
+            "sha256": "056fc5fc4156da6501651750f8330230f720d037f72c34128c93ca10bf084d1f"
+          },
+          {
+            "path": "packages/E24/teacher/fallback-emergency.md",
+            "name": "fallback-emergency.md",
+            "bytes": 4540,
+            "sha256": "f0bfda129910a4cc344ece06904fa6d588f4b0068a739d25127bd1e400103185"
+          },
+          {
+            "path": "packages/E24/teacher/podium-cheatsheet.md",
+            "name": "podium-cheatsheet.md",
+            "bytes": 7985,
+            "sha256": "1286ac8088f1319caefe2df9e8e9fd855933763a95568a894354390c250b4db1"
+          },
+          {
+            "path": "packages/E24/teacher/teacher-guide-90min.md",
+            "name": "teacher-guide-90min.md",
+            "bytes": 32747,
+            "sha256": "aaa831f45bc4b561e6aeafcd7cc02dc68dfefc048f94bc61fbdf49690dc28e16"
+          }
+        ]
+      },
+      "studentPackage": {
+        "accessLevel": "student",
+        "zipPath": "packages/E24/E24-student-package.zip",
+        "zipBytes": 842002,
+        "zipSha256": "3037a0531f4e581e92204f4ae23f6efea1eb00750e7d020418dbb126d538cccc",
+        "fileCount": 26,
+        "files": [
+          {
+            "path": "packages/E24/student/第24课_SQLServer备份与还原_学生操作手册.pdf",
+            "name": "第24课_SQLServer备份与还原_学生操作手册.pdf",
+            "bytes": 865848,
+            "sha256": "d428f76bf540dcdcfe3d7018ca212cf4fab1b37e8a19bf4ea7ae0c98e2a8732d"
+          },
+          {
+            "path": "packages/E24/student/学生实验记录.html",
+            "name": "学生实验记录.html",
+            "bytes": 6573,
+            "sha256": "7746c8ebeb3dffb73ca1138712b350b56f15f6fe73a771d3401e641846f15dcf"
+          },
+          {
+            "path": "packages/E24/student/验收标准.md",
+            "name": "验收标准.md",
+            "bytes": 4675,
+            "sha256": "2879a93c8c4960ea32ad77af6468fee06c08089dbb653f221448746095d87a8b"
+          },
+          {
+            "path": "packages/E24/student/lab/00-检查环境.sql",
+            "name": "00-检查环境.sql",
+            "bytes": 756,
+            "sha256": "7edf1976221adb90a151dfac756aa8dd1777b0786dedda543966f55b077e11f6"
+          },
+          {
+            "path": "packages/E24/student/lab/01-建表与初始化.sql",
+            "name": "01-建表与初始化.sql",
+            "bytes": 2965,
+            "sha256": "1e1d027de391493939d491de0a296305973716a38db932a3e76110082901a454"
+          },
+          {
+            "path": "packages/E24/student/lab/02-李四下单.sql",
+            "name": "02-李四下单.sql",
+            "bytes": 2105,
+            "sha256": "d92ef91f0521ba9f9ee516b25fcd5687ab0a47fd3c787dbcc76bb2a66b384412"
+          },
+          {
+            "path": "packages/E24/student/lab/03-两库对比.sql",
+            "name": "03-两库对比.sql",
+            "bytes": 1475,
+            "sha256": "60f716599669edb6b796c67f42f660ed141e16278140155542bbcf07688a0278"
+          },
+          {
+            "path": "packages/E24/student/lab/04-三库对比.sql",
+            "name": "04-三库对比.sql",
+            "bytes": 2798,
+            "sha256": "dc761e8c1e0b1a4f01b4c68a429f3bec9235fcdac451c01f1b2bc0f75d6232a0"
+          },
+          {
+            "path": "packages/E24/student/lab/05-王五下单并记录时间.sql",
+            "name": "05-王五下单并记录时间.sql",
+            "bytes": 2308,
+            "sha256": "fc4833f40b85c7f2bb62bbbf314b842f919fc7c75ee270d2be5956a5abbc3395"
+          },
+          {
+            "path": "packages/E24/student/lab/06-仅限练习库模拟误改价.sql",
+            "name": "06-仅限练习库模拟误改价.sql",
+            "bytes": 1747,
+            "sha256": "98720af7368086f95ab430ee5bce02cece995a8fd95a691928cd73a050d01701"
+          },
+          {
+            "path": "packages/E24/student/lab/07-四库对比.sql",
+            "name": "07-四库对比.sql",
+            "bytes": 3423,
+            "sha256": "d4fe5da96e8f1082a1c33e53117cf72e74a4c0acba9521878b9bc9fd643b726c"
+          },
+          {
+            "path": "packages/E24/student/lab/counterexamples-and-recovery.md",
+            "name": "counterexamples-and-recovery.md",
+            "bytes": 3170,
+            "sha256": "b8459c1063a5dbd898f635e7163e59f5300bda94baf4424cbb5d0d333f040871"
+          },
+          {
+            "path": "packages/E24/student/lab/four-table-reference.json",
+            "name": "four-table-reference.json",
+            "bytes": 7312,
+            "sha256": "c3c304bb55948f706401bc07b7c077f390db06deb7a92bdf0733c490f1663775"
+          },
+          {
+            "path": "packages/E24/student/README.md",
+            "name": "README.md",
+            "bytes": 3133,
+            "sha256": "f1a5905776673e0f2def2d555f00cf378d4b6eceeee393c5b9aef1837cc86897"
+          },
+          {
+            "path": "packages/E24/student/SQL/00-检查环境.sql",
+            "name": "00-检查环境.sql",
+            "bytes": 767,
+            "sha256": "c74fd9a7d44bc395d9329699d6a04597a400777b90f5c98a7f2c56aa6e69354b"
+          },
+          {
+            "path": "packages/E24/student/SQL/01-建表与初始化.sql",
+            "name": "01-建表与初始化.sql",
+            "bytes": 3018,
+            "sha256": "6364c5933eb909a8be1ca0a0b3ff77cce114afb64caeecd238d098629b6aea60"
+          },
+          {
+            "path": "packages/E24/student/SQL/02-李四下单.sql",
+            "name": "02-李四下单.sql",
+            "bytes": 2143,
+            "sha256": "110c9018487101447c360c73a70efd946da2aa43f925bc04d6c24d1608ec618d"
+          },
+          {
+            "path": "packages/E24/student/SQL/03-两库对比.sql",
+            "name": "03-两库对比.sql",
+            "bytes": 1507,
+            "sha256": "41b5c2e5ea26edc84f3d7796f3d7244097bd4be3ddc09844c748e12431cd015e"
+          },
+          {
+            "path": "packages/E24/student/SQL/04-三库对比.sql",
+            "name": "04-三库对比.sql",
+            "bytes": 2853,
+            "sha256": "21f94a412813da47b288fbcf64d3a6e597d1615860ca92af6fbdd95a784de12d"
+          },
+          {
+            "path": "packages/E24/student/SQL/05-王五下单并记录时间.sql",
+            "name": "05-王五下单并记录时间.sql",
+            "bytes": 2349,
+            "sha256": "dfc3bae3b2d13c916a7af2fe4c8596ad4175825a86c7c9b18d27b9e4b5730d33"
+          },
+          {
+            "path": "packages/E24/student/SQL/06-仅限练习库模拟误改价.sql",
+            "name": "06-仅限练习库模拟误改价.sql",
+            "bytes": 1779,
+            "sha256": "7f3b0437efe91e568c91d448910ee7a795566608d873c5864562145119497748"
+          },
+          {
+            "path": "packages/E24/student/SQL/07-四库对比.sql",
+            "name": "07-四库对比.sql",
+            "bytes": 3490,
+            "sha256": "4f27bde5692dc506564a4095c7337edc4c45e76a91129c2a41888f981d8388c2"
+          },
+          {
+            "path": "packages/E24/student/student-handbook.md",
+            "name": "student-handbook.md",
+            "bytes": 16202,
+            "sha256": "8b5fdcac72122920a3ff03523d48a1ed2b5d247c946c26d53e5d2d0581519423"
+          },
+          {
+            "path": "packages/E24/student/student/任务书.md",
+            "name": "任务书.md",
+            "bytes": 6172,
+            "sha256": "370cf28e86ad347ffc1f508656593df4499a6501a88cb35a132a4ba2deb29be0"
+          },
+          {
+            "path": "packages/E24/student/student/四库对比与恢复实操记录单.md",
+            "name": "四库对比与恢复实操记录单.md",
+            "bytes": 3588,
+            "sha256": "836d1d16d534e72ba0034e6b3332a3282961a60894053682ab0355eb1868e2e5"
+          },
+          {
+            "path": "packages/E24/student/student/值班交接回信模板.md",
+            "name": "值班交接回信模板.md",
+            "bytes": 2498,
+            "sha256": "c33f1f319bfb6cacc61e4aeb724acb7018cb68f2ebde37837926c8800846b4a2"
+          }
+        ]
+      }
+    }
+  ]
+}

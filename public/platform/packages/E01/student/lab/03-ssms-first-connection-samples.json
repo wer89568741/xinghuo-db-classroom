@@ -1,0 +1,81 @@
+{
+  "datasetId": "LAB_E01_SSMS_CONNECTION_SAMPLES",
+  "episodeId": "E01",
+  "knowledgeId": "K002",
+  "verificationLabel": "教学模拟",
+  "disclaimer": "以下 5 组输出均为教室脱敏教学样例（静态语法核对 + 教学模拟），未连接任何真实 SQL Server 实例。个人电脑或机房的真实首次连接操作一律标注“尚待机房验证”，留待具备机房条件及 E08 上机课实测。",
+  "referenceQuery": "SELECT @@SERVERNAME AS ServerName, @@VERSION AS SqlVersion, DB_NAME() AS CurrentDb;",
+  "samples": [
+    {
+      "sampleId": "CONN_OK_01",
+      "kind": "positive_example",
+      "title": "正例：已切换到个人练习库且输出脱敏完整",
+      "simulatedOutput": {
+        "ServerName": "LAB-PC01\\SQLEXPRESS",
+        "SqlVersion": "Microsoft SQL Server 2019 (RTM-CU25) - Express Edition (64-bit) on Windows",
+        "CurrentDb": "XiangNong_Practice_Demo"
+      },
+      "isSafeForLabWork": true,
+      "diagnosis": "三列信息齐全：已明确服务器实例名（LAB-PC01\\SQLEXPRESS）、SQL Server 引擎版本号，且 CurrentDb 已脱离 master 系统库进入个人练习库，截图未露出任何登录凭据。",
+      "keyTakeaway": "判断当前在哪张库里干活，必须看 DB_NAME() 对应的 CurrentDb 列，而不是看 SqlVersion 列。"
+    },
+    {
+      "sampleId": "CONN_ERR_01",
+      "kind": "counterexample",
+      "title": "反例 1：把 @@VERSION 版本字符串误当成当前活动数据库名",
+      "simulatedOutput": {
+        "ServerName": "LAB-PC01\\SQLEXPRESS",
+        "SqlVersion": "Microsoft SQL Server 2022 (RTM) - Developer Edition (64-bit)",
+        "CurrentDb": "master"
+      },
+      "wrongStudentClaim": "“老师，我查出来写着 Microsoft SQL Server 2022，说明我连对了数据库，可以直接建表了！”",
+      "isSafeForLabWork": false,
+      "diagnosis": "混淆了引擎版本号与当前数据库名。SqlVersion 仅说明后台安装了 SQL Server 2022 引擎，而右侧 CurrentDb 明确显示仍停留在系统库 master。",
+      "correctAction": "先核对 CurrentDb 列，切忌在 master 中建表；确认或创建个人练习库后执行 USE 切换，再次运行 DB_NAME() 复查。"
+    },
+    {
+      "sampleId": "CONN_ERR_02",
+      "kind": "counterexample",
+      "title": "反例 2：默认停留在 master 系统库直接准备执行建表脚本",
+      "simulatedOutput": {
+        "ServerName": "CLASS-DEMO\\MSSQLSERVER",
+        "SqlVersion": "Microsoft SQL Server 2019 (RTM) - Standard Edition",
+        "CurrentDb": "master"
+      },
+      "wrongStudentClaim": "“新建查询窗口打开就能运行 SQL，不用管左上角下拉框和 DB_NAME()。”",
+      "isSafeForLabWork": false,
+      "diagnosis": "SSMS 新建查询默认常落入系统库 master（SQL Server 四大系统库 master/model/msdb/tempdb 之一）。直接建业务表会污染系统库，且在同桌机器复跑时极易因对象混杂导致冲突。",
+      "correctAction": "把“开工前先查 DB_NAME()”写进值班手册第一条，确保切至独立个人练习库再建表（呼应 E08 连错库主题）。"
+    },
+    {
+      "sampleId": "CONN_ERR_03",
+      "kind": "counterexample",
+      "title": "反例 3：只安装了 SSMS 客户端，未安装或未启动 SQL Server 数据库引擎服务",
+      "simulatedOutput": {
+        "ServerName": null,
+        "SqlVersion": null,
+        "CurrentDb": null,
+        "simulatedErrorSummary": "在与 SQL Server 建立连接时出现与网络相关的或特定于实例的错误。未找到或无法访问服务器（Error 2 / Error 26，教学模拟报错摘要）。"
+      },
+      "wrongStudentClaim": "“我已经把 SSMS 安装完并打开登录框了，为什么点连接老是报错？”",
+      "isSafeForLabWork": false,
+      "diagnosis": "混淆了客户端工具（SSMS）与数据库引擎（SQL Server 服务）。SSMS 只是管理操作界面，若本机未安装 SQL Server 引擎或对应 Windows 服务未启动，就无法建立连接。",
+      "correctAction": "分别核对两项：① 是否已安装 SQL Server Express/Developer 引擎；② 对应实例服务是否处于已启动状态；无条件时如实登记“待验（留至机房 E08 补验）”。"
+    },
+    {
+      "sampleId": "CONN_ERR_04",
+      "kind": "counterexample",
+      "title": "反例 4：提交环境连接证据截图时未遮挡真实登录名与口令框",
+      "simulatedOutput": {
+        "ServerName": "MY-LAPTOP\\SQLEXPRESS",
+        "SqlVersion": "Microsoft SQL Server 2019 - Express Edition",
+        "CurrentDb": "XiangNong_Practice_Demo",
+        "securityIssue": "截图完整拍入身份验证窗口中的明文登录名与口令说明文字（示例中已做脱敏处理）"
+      },
+      "wrongStudentClaim": "“为了证明真是我连上的，我把整屏登录框和连接配置文本原样截下来发群里了。”",
+      "isSafeForLabWork": false,
+      "diagnosis": "违反信息安全与凭证脱敏底线。连接证据只需体现脱敏后的实例类型、版本号和当前练习库名，绝不允许把真实账号、口令、密钥或服务器内网完整凭据发入共享群或作业附件。",
+      "correctAction": "仅截取查询结果面板（@@SERVERNAME、@@VERSION、DB_NAME()），或对敏感主机名与登录栏打码后再提交。"
+    }
+  ]
+}

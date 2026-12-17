@@ -1,0 +1,999 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E22",
+    "lessonNo": 22,
+    "week": 14,
+    "title": "存储过程与触发器",
+    "storyTitle": "苏瑾的最终测试",
+    "subtitle": "工单 T08B · 参数化存储过程、业务校验、多行集合触发器与 TRY/CATCH 事务一致性",
+    "tickets": [
+      "T08B"
+    ],
+    "knowledgePoints": [
+      "K130",
+      "K131",
+      "K132",
+      "K133",
+      "K134",
+      "K135",
+      "K136",
+      "K137",
+      "K138"
+    ],
+    "stageId": "stage5",
+    "stageLabel": "阶段五 · 数据库编程与过程化封装",
+    "room": "机房",
+    "format": "理实一体",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "45+45 完整五幕：双扣库存 36/54 排查 → usp_PlaceOrder 输入/OUTPUT 参数与业务校验 → O2201 多行 inserted 集合触发器与 TRY/CATCH 事务回滚 → DDL 封板护栏 → 100 箱测试边界声明（含 R22 彩排拦截通道）",
+        "simplified": "精简版：聚焦存储过程与触发器单一职责、O2201 多行三方对账（38/57 与 235 元）及 TRY/CATCH 事务原子回滚",
+        "extended": "拓展版：追加 DDL 触发器 EVENTDATA() 审计、ON DATABASE 卸载演练与 R22 提前彩排拦截登记",
+        "compressed": "赶课版：在沙盒中连续跑通双扣/标量漏行/中途异常部分写入三类反例并一键对比原子修复结果"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "applicable_pending_live",
+    "rationale": "本课核心为 SQL Server 存储过程（INPUT/OUTPUT 参数与 TRY/CATCH 事务）、语句级 DML 触发器（inserted 多行集合语义，区别于 SQLite 行级触发器）及库级 DDL 触发器（ON DATABASE），课堂已完成沙盒实算，原生 SQL Server 触发与报错需在隔离实库验证。",
+    "sandboxLabel": "沙盒实算",
+    "liveAdapterConfig": {
+      "lessonPrefix": "XH24_T_E22_",
+      "allowWriteOps": true,
+      "precheckSummary": "只读核验隔离前缀 XH24_T_E22_ 权限，确认不触碰受保护五库；演练 DDL 触发器后须用 ON DATABASE 清理。",
+      "expectedObjects": [
+        "dbo.usp_PlaceOrder",
+        "dbo.trg_OrderItem_AuditSettlement",
+        "trg_DB_FreezeSchema"
+      ]
+    }
+  },
+  "opening": {
+    "page1": {
+      "badge": "第 22 课 · E22 · 工单 T08B",
+      "title": "苏瑾的最终测试",
+      "subtitle": "参数化存储过程、触发器与事务一致性 · 破解双扣库存、多行漏算与中途异常部分写入",
+      "tagline": "买 2 箱 P1 和 3 箱 P2，初始 40/60 的库存为何掉成 36/54？多行下单中途出错又为何留下半截脏账？",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "final-qa-workbench"
+    },
+    "page2": {
+      "heading": "本课可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E22_1",
+          "text": "划清存储过程（唯一扣库存、业务校验、OUTPUT 参数）与触发器（事件审计流水）职责，消除双扣缺陷（K130–K134）",
+          "knowledgePoints": [
+            "K130",
+            "K131",
+            "K132",
+            "K133",
+            "K134"
+          ],
+          "observableEvidence": "调用 usp_PlaceOrder 触发缺货/非法价校验拦截，双向 OUTPUT 返回正确状态码且单次扣减"
+        },
+        {
+          "id": "OBJ_E22_2",
+          "text": "在多行订单 O2201 中复现标量触发器漏行与中途异常部分写入不一致，改用 inserted 集合聚合与 TRY/CATCH 事务回滚修复（K135、K137、K138）",
+          "knowledgePoints": [
+            "K135",
+            "K137",
+            "K138"
+          ],
+          "observableEvidence": "正常 O2201 三方对账闭合（P1=38、P2=57、COOP_A=118、COOP_B=117、合计 235）；中途异常经回滚后库存 100% 复原 40/60"
+        },
+        {
+          "id": "OBJ_E22_3",
+          "text": "验证库级 DDL 触发器防误删表与 ON DATABASE 清理，审视“起始库存 100 箱”边界并诚实交接（支持 R22 彩排拦截）（K136、K138）",
+          "knowledgePoints": [
+            "K136",
+            "K138"
+          ],
+          "observableEvidence": "DDL 拦截 DROP TABLE 生效，交接单分栏写明已测路径、隔离实库待验证与低库存并发边界"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": {
+          "x": 0.36,
+          "y": 0.52
+        }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": {
+          "x": 0.64,
+          "y": 0.52
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "测试工程师（师姐）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师（带教）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发一组主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "calm"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "第一幕 · 一次下单，库存掉了一倍",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "苏瑾投入订单 O2201（P1×2、P2×3，初态 40/60），库存却掉成 36/54。{{hero.name}} 与 {{partner.name}} 定位到存储过程与触发器重复扣减，先作职责划界预测。",
+      "characterActivities": [
+        {
+          "roleId": "su",
+          "activity": "reporting-bug",
+          "mood": "focused"
+        },
+        {
+          "roleId": "lu",
+          "activity": "guiding",
+          "mood": "calm"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已定位双扣库存现象（初始 40/60 误扣成 36/54），准备划清存储过程与触发器职责。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行初始化脚本，请手动核验隔离库 XH24_T_E22_。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "unlockedFiles": [
+            "V:/SparkTech/E22/02-反例-双扣与多行漏算.sql"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "第二幕 · 参数化存储过程、OUTPUT 与业务校验拦截",
+      "suggestedMinutes": 20,
+      "location": "computer",
+      "summary": "{{hero.name}} 调试带输入/OUTPUT 参数的 usp_PlaceOrder，验证缺货与非法价格校验拦截，核对定义与 EXEC 双向 OUTPUT 声明，消除重复扣减。",
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "reviewing",
+          "mood": "calm"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.tsql-lab",
+        "db.ssms"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已确立单一职责（库存扣减归过程、结算审计归触发器），进入 usp_PlaceOrder 调试。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下不自动创建存储过程，请在隔离库手动执行。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e22_prediction_done"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E22/02-反例-双扣与多行漏算.sql"
+          ],
+          "labStatePatch": {
+            "predictionSubmitted": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "第三幕 · 多行订单 O2201：集合触发器与 TRY/CATCH 事务回滚",
+      "suggestedMinutes": 25,
+      "location": "computer",
+      "summary": "{{hero.name}} 在 O2201 多行下单中复现标量触发器漏行（38/60）及第 2 行中途异常导致的部分写入不一致，随后改用 inserted 集合聚合 + TRY/CATCH 事务回滚，验证原子一致与 235 元三方对账。",
+      "characterActivities": [
+        {
+          "roleId": "su",
+          "activity": "testing",
+          "mood": "focused"
+        },
+        {
+          "roleId": "lu",
+          "activity": "guiding",
+          "mood": "focused"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.tsql-lab",
+        "db.ssms"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已调试通 usp_PlaceOrder 业务校验与 OUTPUT 参数，进入多行触发器与事务原子回滚验证。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下不自动执行多行下单与回滚，请在隔离库手动复现。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e22_prediction_done",
+            "e22_proc_and_multirow_ok"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E22/02-反例-双扣与多行漏算.sql",
+            "V:/SparkTech/E22/O2201三方对账记录.md"
+          ],
+          "labStatePatch": {
+            "predictionSubmitted": true,
+            "procValidated": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "第四幕 · 封板护栏：库级 DDL 触发器与安全清理",
+      "suggestedMinutes": 15,
+      "location": "computer",
+      "summary": "许岚下发直播封板通知，{{hero.name}} 演练库级 DDL 触发器拦截 DROP TABLE dbo.OrderItem，并验证演练后必须带 ON DATABASE 卸载清理。",
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "notifying",
+          "mood": "focused"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.tsql-lab",
+        "db.ssms"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已验证 O2201 三方对账与 TRY/CATCH 原子回滚，进入 DDL 封板护栏演练。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下部署 DDL 触发器后务必执行 DROP TRIGGER ... ON DATABASE 清理。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e22_prediction_done",
+            "e22_proc_and_multirow_ok",
+            "e22_tx_atomic_rollback_verified"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E22/O2201三方对账记录.md"
+          ],
+          "labStatePatch": {
+            "predictionSubmitted": true,
+            "procValidated": true,
+            "txRollbackVerified": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-5",
+      "index": 5,
+      "half": 2,
+      "title": "第五幕 · 测试单右上角“起始库存 100 箱”与诚实交接",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "苏瑾展示 100 箱双窗测试全绿单，{{hero.name}} 审视测试覆盖边界：如提前发现 1 箱并发隐患则写入彩排拦截清单交 E23 彩排验证，绝不强行捏造线上受害者。",
+      "characterActivities": [
+        {
+          "roleId": "su",
+          "activity": "reviewing",
+          "mood": "pleased"
+        },
+        {
+          "roleId": "xu",
+          "activity": "approving",
+          "mood": "calm"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.tsql-lab",
+        "handoff-desk"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已完成存储过程、集合触发器、事务回滚与 DDL 护栏验证，进入测试覆盖边界声明与交接。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下请在交接单如实标明隔离实库待验证。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e22_prediction_done",
+            "e22_proc_and_multirow_ok",
+            "e22_tx_atomic_rollback_verified",
+            "e22_business_impact_done"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E22/O2201三方对账记录.md",
+            "V:/SparkTech/E22/测试覆盖边界与交接声明.md"
+          ],
+          "labStatePatch": {
+            "predictionSubmitted": true,
+            "procValidated": true,
+            "txRollbackVerified": true,
+            "ddlGuardVerified": true
+          }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "/assets/e24/xiangjiang.png",
+    "icons": [
+      {
+        "id": "icon-mail",
+        "appId": "mail",
+        "label": "星火邮箱",
+        "icon": "mail",
+        "badgeCount": 3
+      },
+      {
+        "id": "icon-chat",
+        "appId": "chat",
+        "label": "工作群聊",
+        "icon": "chat",
+        "badgeCount": 2
+      },
+      {
+        "id": "icon-tsql-lab",
+        "appId": "db.tsql-lab",
+        "label": "存储过程与事务沙盒",
+        "icon": "terminal"
+      },
+      {
+        "id": "icon-ssms",
+        "appId": "db.ssms",
+        "label": "SSMS 工作台",
+        "icon": "database"
+      },
+      {
+        "id": "icon-biz",
+        "appId": "business-viewer",
+        "label": "O2201 对账单",
+        "icon": "file-text"
+      },
+      {
+        "id": "icon-handbook",
+        "appId": "handbook",
+        "label": "值班手册",
+        "icon": "book"
+      },
+      {
+        "id": "icon-handoff",
+        "appId": "handoff-desk",
+        "label": "交接验收台",
+        "icon": "clipboard-check"
+      },
+      {
+        "id": "icon-explorer",
+        "appId": "file-explorer",
+        "label": "此电脑",
+        "icon": "folder"
+      },
+      {
+        "id": "icon-recycle",
+        "appId": "recycle-bin",
+        "label": "回收站",
+        "icon": "trash"
+      }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科 E22 实习工作区",
+      "folders": [
+        {
+          "path": "V:/SparkTech/E22",
+          "label": "E22 下单封装联调"
+        },
+        {
+          "path": "V:/SparkTech/E22/drafts",
+          "label": "练习草稿"
+        }
+      ],
+      "files": [
+        {
+          "id": "vfs-e22-bugsql",
+          "path": "V:/SparkTech/E22/02-反例-双扣与多行漏算.sql",
+          "name": "02-反例-双扣与多行漏算.sql",
+          "ext": ".sql",
+          "sizeLabel": "2.4 KB",
+          "modifiedAt": "2026-12-02 14:15",
+          "content": "-- 反例：存储过程与触发器双重扣减库存，且触发器用标量变量接 inserted\n-- 正确：usp_PlaceOrder 内加 BEGIN TRAN / TRY...CATCH 唯一扣减，trg_OrderItem_AuditSettlement 用 inserted 集合 GROUP BY 记结算流水\n",
+          "openWith": "db.tsql-lab",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e22-reconcile",
+          "path": "V:/SparkTech/E22/O2201三方对账记录.md",
+          "name": "O2201三方对账记录.md",
+          "ext": ".md",
+          "sizeLabel": "1.0 KB",
+          "modifiedAt": "2026-12-02 14:30",
+          "content": "# O2201（P1×2@59, P2×3@39）三方对账目标\n- Product：P1 40→38，P2 60→57\n- OrderItem：118.00 + 117.00 = 235.00\n- SettlementLog：COOP_A=118.00, COOP_B=117.00, 合计=235.00\n",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e22-boundary",
+          "path": "V:/SparkTech/E22/测试覆盖边界与交接声明.md",
+          "name": "测试覆盖边界与交接声明.md",
+          "ext": ".md",
+          "sizeLabel": "0.9 KB",
+          "modifiedAt": "2026-12-02 15:20",
+          "content": "# 测试覆盖边界声明\n- 已测：单行/多行 O2201、防双扣、TRY/CATCH 事务回滚、DDL 防删表、起始库存 100 箱双窗\n- 未测/彩排拦截项：极低库存（最后 1 箱）并发争抢（交 E23 验证）\n",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e22-draft",
+          "path": "V:/SparkTech/E22/drafts/临时日志.txt",
+          "name": "临时日志.txt",
+          "ext": ".txt",
+          "sizeLabel": "0.1 KB",
+          "modifiedAt": "2026-12-02 15:22",
+          "content": "可移入回收站的练习临时文件。",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "MAIL_E22_01",
+          "fromRoleId": "su",
+          "subject": "【Bug 单 T08B-01】下单测试发现库存双扣，且多行明细 O2201 结算漏行",
+          "timestamp": "第 14 周 周三 14:15",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}：\n\n初态 P1=40@59、P2=60@39，订单 O2201 买 P1×2、P2×3，库存却掉成 36/54！且多行插入时标量触发器会漏掉一家合作社流水。请划清职责、补全 TRY/CATCH 事务回滚并核对 38/57 与 235 元对账。\n——苏瑾",
+          "attachments": [
+            "V:/SparkTech/E22/02-反例-双扣与多行漏算.sql"
+          ],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "rep-e22-split",
+              "label": "确立单一职责：库存校验与唯一扣减归 usp_PlaceOrder（加 TRY/CATCH 事务），触发器仅按 inserted 集合写结算流水",
+              "isCorrect": true,
+              "feedback": "陆工与苏瑾一致认可！请立即在沙盒中验证 OUTPUT 参数、多行集合聚合与事务回滚。",
+              "effects": {
+                "evidenceKey": "e22_prediction_done"
+              }
+            },
+            {
+              "id": "rep-e22-both",
+              "label": "过程和触发器都保留扣库存，各扣一半数量即可",
+              "isCorrect": false,
+              "feedback": "陆工提醒：职责重叠会造成双扣与维护灾难，且奇数数量无法平分，请改用单一职责方案。"
+            }
+          ]
+        },
+        {
+          "id": "MAIL_E22_02",
+          "fromRoleId": "lu",
+          "subject": "Re: 下单封装职责划界与 SQL Server 触发器语义提醒",
+          "timestamp": "第 14 周 周三 14:25",
+          "actId": "act-2",
+          "body": "{{hero.shortName}}、{{partner.shortName}}：\n\n特别提醒：SQL Server DML 触发器是语句级（inserted 可含多行），严禁用 SQLite 行级触发器冒充 SQL Server 实测；多行下单中途出错必须由 TRY/CATCH + ROLLBACK TRAN 保证原子一致。\n——陆明远",
+          "attachments": [
+            "V:/SparkTech/E22/O2201三方对账记录.md"
+          ]
+        },
+        {
+          "id": "MAIL_E22_03",
+          "fromRoleId": "xu",
+          "subject": "【封板通知】DDL 防误删表演练与测试覆盖边界签收",
+          "timestamp": "第 14 周 周三 15:20",
+          "actId": "act-4",
+          "body": "{{hero.name}}：\n\n直播前请演练库级 DDL 触发器拦截 DROP TABLE 并用 ON DATABASE 安全清理；签收苏瑾测试单时请分栏写清已测路径与未测低库存并发边界（如提前在彩排发现 1 箱风险，直接记入彩排拦截项）。\n——许岚",
+          "attachments": [
+            "V:/SparkTech/E22/测试覆盖边界与交接声明.md"
+          ],
+          "replyMode": "evidence-form",
+          "requiredEvidenceKeys": [
+            "e22_prediction_done",
+            "e22_proc_and_multirow_ok",
+            "e22_tx_atomic_rollback_verified",
+            "e22_business_impact_done"
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        {
+          "id": "ch-e22-qa",
+          "name": "T08B 下单联调验收频道",
+          "members": [
+            "su",
+            "lu",
+            "chen",
+            "tang"
+          ]
+        },
+        {
+          "id": "ch-e22-dm",
+          "name": "邻座私聊（{{hero.shortName}} / {{partner.shortName}}）",
+          "members": [
+            "chen",
+            "tang"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "im-e22-1",
+          "channelId": "ch-e22-qa",
+          "senderRoleId": "su",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "买 2 扣 4、买 3 扣 6——过程和触发器别互相抢活干，先给我一张职责清单！",
+          "mood": "focused"
+        },
+        {
+          "id": "im-e22-2",
+          "channelId": "ch-e22-qa",
+          "senderRoleId": "lu",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e22_proc_and_multirow_ok",
+          "text": "O2201 三方对账完全闭合（P1=38、P2=57、COOP_A=118、COOP_B=117、合计 235 元），零双扣、零漏社！",
+          "mood": "pleased"
+        },
+        {
+          "id": "im-e22-3",
+          "channelId": "ch-e22-dm",
+          "senderRoleId": "tang",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "e22_tx_atomic_rollback_verified",
+          "text": "{{hero.shortName}}，加上 TRY/CATCH + ROLLBACK TRAN 后，第 2 行中途报错时第 1 行库存也被原子回滚回 40 了，再也不会留半截脏账！",
+          "mood": "relieved"
+        },
+        {
+          "id": "im-e22-4",
+          "channelId": "ch-e22-qa",
+          "senderRoleId": "su",
+          "actId": "act-5",
+          "triggerOn": "event",
+          "triggerEvent": "e22_deliverable_done",
+          "text": "边界声明收到了！不拿 100 箱全绿担保最后 1 箱并发，这份诚实交接直接对接 E23 并发验证。",
+          "mood": "pleased"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "E22 存储过程、触发器与事务一致性手册",
+      "sections": [
+        {
+          "id": "hb-e22-1",
+          "title": "1. 单一职责与 OUTPUT 参数（K130–K134）",
+          "content": "库存业务校验与唯一扣减归 usp_PlaceOrder，定义与 EXEC 调用两处均须写 OUTPUT；结算审计流水归触发器，严禁重复改 Product.Stock。",
+          "checklist": [
+            {
+              "id": "chk-e22-1",
+              "label": "完成 O2201 唯一扣减与 inserted 集合聚合三方对账",
+              "stepId": "e22_proc_and_multirow_ok"
+            }
+          ]
+        },
+        {
+          "id": "hb-e22-2",
+          "title": "2. TRY/CATCH 事务回滚与 DDL 护栏（K135–K138）",
+          "content": "多行下单必须包在 BEGIN TRAN + TRY/CATCH 中，中途异常立即 ROLLBACK TRAN 保原子一致；库级 DDL 触发器须带 ON DATABASE 清理。",
+          "checklist": [
+            {
+              "id": "chk-e22-2",
+              "label": "复现部分写入不一致并用 TRY/CATCH 回滚修复",
+              "stepId": "e22_tx_atomic_rollback_verified"
+            }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "O2201 多行订单三方对账与 100 箱测试边界对照",
+      "items": [
+        {
+          "id": "biz-e22-o2201",
+          "label": "订单 O2201（P1×2@59, P2×3@39，初态 40/60）四种场景",
+          "kind": "table",
+          "data": {
+            "columns": [
+              "场景",
+              "P1 库存",
+              "P2 库存",
+              "结算流水合计",
+              "判定"
+            ],
+            "rows": [
+              [
+                "双扣缺陷",
+                "36",
+                "54",
+                "235.00",
+                "失败（虚减一倍）"
+              ],
+              [
+                "标量触发器漏行",
+                "38 或 40",
+                "60 或 57",
+                "118 或 117",
+                "失败（漏社漏扣）"
+              ],
+              [
+                "无事务中途异常",
+                "38",
+                "60",
+                "118.00",
+                "失败（部分写入脏账）"
+              ],
+              [
+                "集合触发器+事务原子修复",
+                "38 / 回滚40",
+                "57 / 回滚60",
+                "235.00 / 回滚0",
+                "通过（严丝合缝）"
+              ]
+            ]
+          },
+          "notes": "SQL Server DML 触发器为语句级（inserted 多行），不可用 SQLite 行级结果冒充。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "工单 T08B · 下单封装与测试覆盖边界交接台",
+      "targetRoleId": "xu",
+      "exportTitle": "E22_T08B_存储过程触发器复测报告与覆盖边界声明",
+      "checklist": [
+        {
+          "id": "ho-e22-1",
+          "label": "定位双扣根因并划清存储过程与触发器单一职责",
+          "stepKind": "prediction",
+          "evidenceKey": "e22_prediction_done"
+        },
+        {
+          "id": "ho-e22-2",
+          "label": "调用 usp_PlaceOrder 通过业务校验、OUTPUT 与 O2201 集合三方对账",
+          "stepKind": "coreAction",
+          "evidenceKey": "e22_proc_and_multirow_ok"
+        },
+        {
+          "id": "ho-e22-3",
+          "label": "复现多行中途异常部分写入不一致，并加 TRY/CATCH 事务回滚修复",
+          "stepKind": "reproducibleErrorAndFix",
+          "evidenceKey": "e22_tx_atomic_rollback_verified"
+        },
+        {
+          "id": "ho-e22-4",
+          "label": "解释 100 箱测试局限性与 DDL 封板护栏的业务意义（支持 R22 彩排拦截）",
+          "stepKind": "businessImpact",
+          "evidenceKey": "e22_business_impact_done"
+        },
+        {
+          "id": "ho-e22-5",
+          "label": "向许岚提交 T08B 复测报告、边界声明与“隔离实库待验证”口径",
+          "stepKind": "deliverable",
+          "evidenceKey": "e22_deliverable_done"
+        }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e22-predict",
+      "actId": "act-1",
+      "prompt": "初始库存 P1=40、P2=60，下单 P1×2、P2×3 却扣成 36/54；且一条 INSERT 插 2 行明细时，标量触发器会发生什么？",
+      "choices": [
+        {
+          "id": "pred-e22-right",
+          "label": "过程与触发器重复扣减导致双扣；SQL Server 语句级触发器只执行 1 次，标量赋值会漏掉另一行与对应合作社流水",
+          "feedback": "预测完全命中！进入沙盒依次验证存储过程校验、多行集合对账与 TRY/CATCH 事务回滚。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-e22-wrong",
+          "label": "触发器会按行自动循环 2 次，不会漏行",
+          "feedback": "注意区别 SQLite（行级）与 SQL Server（语句级）：SQL Server 一次批量 INSERT 只触发 1 次，inserted 含全部行。"
+        }
+      ],
+      "evidenceKey": "e22_prediction_done"
+    },
+    "coreAction": {
+      "id": "step-e22-core",
+      "actId": "act-2",
+      "toolId": "db.tsql-lab",
+      "executionCategory": "sandbox-compute",
+      "prompt": "调用带 INPUT/OUTPUT 参数的 usp_PlaceOrder 执行 O2201 多行下单，触发库存/价格校验并验证集合触发器三方对账（P1=38、P2=57、COOP_A=118、COOP_B=117、合计 235 元）。",
+      "sampleValidInput": {
+        "action": "exec_place_order",
+        "orderId": "O2201",
+        "customerId": "C1",
+        "items": [
+          {
+            "productId": "P1",
+            "qty": 2,
+            "unitPrice": 59
+          },
+          {
+            "productId": "P2",
+            "qty": 3,
+            "unitPrice": 39
+          }
+        ],
+        "callerIncludesOutputKeyword": true,
+        "useTryCatchTransaction": true,
+        "triggerMode": "set_audit_only"
+      },
+      "passCriteria": "库存准确扣减为 38/57，SettlementLog 按合作社聚合为 118+117=235 元且 OUTPUT 状态码为 0",
+      "evidenceKey": "e22_proc_and_multirow_ok"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e22-errfix",
+      "actId": "act-3",
+      "toolId": "db.tsql-lab",
+      "errorPrompt": "在多行下单中注入第 2 行中途异常（如缺货或校验失败），先不加事务复现第 1 行已扣、第 2 行失败的脏数据不一致，再启用 TRY/CATCH + 事务回滚修复验证原子恢复。",
+      "errorInput": {
+        "action": "exec_place_order",
+        "orderId": "O2202",
+        "customerId": "C1",
+        "items": [
+          {
+            "productId": "P1",
+            "qty": 2,
+            "unitPrice": 59
+          },
+          {
+            "productId": "P2",
+            "qty": 999,
+            "unitPrice": 39
+          }
+        ],
+        "callerIncludesOutputKeyword": true,
+        "useTryCatchTransaction": false,
+        "triggerMode": "set_audit_only"
+      },
+      "expectedErrorCode": "E22_PARTIAL_WRITE_INCONSISTENCY",
+      "fixGuidance": "将多行扣减与写入包裹在 BEGIN TRAN ... COMMIT TRAN 及 BEGIN TRY ... BEGIN CATCH ROLLBACK TRAN END CATCH 中。",
+      "fixedInput": {
+        "action": "exec_place_order",
+        "orderId": "O2202",
+        "customerId": "C1",
+        "items": [
+          {
+            "productId": "P1",
+            "qty": 2,
+            "unitPrice": 59
+          },
+          {
+            "productId": "P2",
+            "qty": 999,
+            "unitPrice": 39
+          }
+        ],
+        "callerIncludesOutputKeyword": true,
+        "useTryCatchTransaction": true,
+        "triggerMode": "set_audit_only"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e22_tx_atomic_rollback_verified"
+    },
+    "businessImpact": {
+      "id": "step-e22-impact",
+      "actId": "act-5",
+      "prompt": "结合 100 箱双窗测试单与事务回滚实验，说明部分写入不一致和未测低库存并发的业务后果（如提前识破 1 箱风险，转入彩排拦截而非捏造线上受害者）。",
+      "linkedResultKeys": [
+        "e22_proc_and_multirow_ok",
+        "e22_tx_atomic_rollback_verified"
+      ],
+      "rubricPoints": [
+        "无事务回滚会导致订单失败却扣掉部分商品库存，引发账实不符与合作社错账",
+        "100 箱双窗下单通过不能证明只剩 1 箱时不会超卖，测试结论必须限定在已测边界内",
+        "若提前发现 1 箱风险，在彩排清单拦截并移交 E23 彩排路线验证，不强行捏造线上受害者"
+      ],
+      "choicesOrPrompt": [
+        {
+          "id": "imp-e22-rehearsal",
+          "label": "提前识别 1 箱并发隐患，登记彩排拦截项移交 E23 彩排副本验证（不捏造线上受害者）",
+          "isRecommended": true
+        },
+        {
+          "id": "imp-e22-standard",
+          "label": "如实标注已测 100 箱与多行对账，将极低库存并发列为待测项交接至 E23",
+          "isRecommended": true
+        }
+      ],
+      "evidenceKey": "e22_business_impact_done"
+    },
+    "deliverable": {
+      "id": "step-e22-deliverable",
+      "actId": "act-5",
+      "kind": "handoff-memo",
+      "targetRoleId": "xu",
+      "title": "工单 T08B 下单存储过程与触发器复测报告及覆盖边界声明",
+      "requiredEvidenceKeys": [
+        "e22_prediction_done",
+        "e22_proc_and_multirow_ok",
+        "e22_tx_atomic_rollback_verified",
+        "e22_business_impact_done"
+      ],
+      "acceptanceSummary": "O2201 对账、事务原子回滚、DDL 清理语法与并发边界声明完整，标注隔离实库待验证。",
+      "evidenceKey": "e22_deliverable_done"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.tsql-lab",
+    "secondaryToolIds": [
+      "db.ssms"
+    ],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "mode": "e22_proc_trigger_tx",
+      "defaultTab": "proc",
+      "initialProducts": {
+        "P1": {
+          "name": "黔阳冰糖橙",
+          "coopId": "COOP_A",
+          "price": 59.0,
+          "stock": 40
+        },
+        "P2": {
+          "name": "麻阳冰糖橙礼盒",
+          "coopId": "COOP_B",
+          "price": 39.0,
+          "stock": 60
+        }
+      }
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E22 围绕苏瑾下单联调测试，解决存储过程与触发器双扣库存、OUTPUT 参数、多行 inserted 集合触发器、TRY/CATCH 事务回滚、DDL 封板触发器及 100 箱测试覆盖边界（支持 R22 彩排拦截）。",
+      "allowedTopics": [
+        "存储过程与触发器职责划界",
+        "OUTPUT 参数双向声明",
+        "SQL Server 语句级 inserted 多行触发器",
+        "TRY/CATCH 与 ROLLBACK TRAN 原子一致性",
+        "库级 DDL 触发器与 ON DATABASE 清理",
+        "100 箱测试单局限性与 R22 彩排拦截"
+      ],
+      "forbiddenHints": [
+        "不得将 SQLite 行级触发器冒充 SQL Server 实测",
+        "不得强行安排学生在 E22/E23 制造线上受害者"
+      ]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": [
+          "双扣",
+          "36",
+          "54",
+          "职责"
+        ],
+        "roleId": "lu",
+        "answer": "存储过程扣一次、触发器又扣一次导致库存虚减一倍。应遵守单一职责：库存校验与唯一扣减归 usp_PlaceOrder，触发器只负责按 inserted 集合写 SettlementLog 流水。"
+      },
+      {
+        "keywords": [
+          "OUTPUT",
+          "NULL",
+          "参数"
+        ],
+        "roleId": "lu",
+        "answer": "调用带 OUTPUT 参数的存储过程时，CREATE PROCEDURE 定义处与 EXEC 调用处两头都必须写 OUTPUT，少写调用侧的 OUTPUT 不会报语法错但外部变量永远是 NULL。"
+      },
+      {
+        "keywords": [
+          "事务",
+          "回滚",
+          "TRY",
+          "CATCH",
+          "部分写入",
+          "100箱"
+        ],
+        "roleId": "su",
+        "answer": "多行下单必须包在 BEGIN TRAN + TRY/CATCH 里，中途某行校验失败就 ROLLBACK TRAN 恢复原子一致。另外，100 箱双窗测试通过只能说明库存充足时不出错，不代表最后 1 箱并发安全；如果你现在就发现了 1 箱风险，直接登记进彩排拦截项，下节课 E23 走彩排验证！"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e22-01",
+        "roleId": "su",
+        "actId": "act-1",
+        "text": "买两箱扣四箱，买三箱扣六箱，存储过程和触发器谁干什么，先划清界限。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e22-02",
+        "roleId": "su",
+        "actId": "act-5",
+        "text": "绿灯一片别急着签字，看看右上角——起始库存一百箱，这能担保最后一箱也不超卖吗？",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  }
+}

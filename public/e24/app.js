@@ -623,7 +623,13 @@ function render(){
   $('#controls').inert=!R.bar
   const stage=$('#stage')
   stage.className=S.phase
-  stage.innerHTML=O.view()+`<div class="mode-hint ${R.quiet?'quiet-on':''}">${R.quiet?'安静 · F7':''}</div>`
+  if(S.phase==='desk'&&W.canUseShared?.()){
+    O.syncAudio?.()
+    W.syncSharedStage(stage)
+  }else{
+    W.unmountShared?.()
+    stage.innerHTML=O.view()+`<div class="mode-hint ${R.quiet?'quiet-on':''}">${R.quiet?'安静 · F7':''}</div>`
+  }
   stage.inert=!!(R.menu||R.dialog||R.filePopup||R.envChoice)
   movie.sync()
   const kpVals=R.menu&&R.keyPanel?['keyDeepseek','keyBailian','keyWorkspace'].map(id=>[id,$('#'+id)?.value||'']):null
@@ -719,6 +725,7 @@ function menuOpen(){
 }
 function back(fromEsc=false){
   if(R.paused)return
+  if(W.isSharedActive?.()&&W.handleEscape?.())return
   if(F.back())return
   if(R.popup){T.closePop();return}
   if(R.dialog){D.action(R.dialog.sub?'dlg-back':'dlg-x');return}
@@ -922,6 +929,7 @@ function pointer(e){
     R.drag={kind:sash.dataset.sash,resize:P.apps.get(sash.closest('[data-window]')?.dataset.window)?.resize,rect:sash.parentNode.getBoundingClientRect()}
     return
   }
+  if(W.isSharedActive?.())return
   const frame=e.target.closest('[data-window]')
   if(!frame)return
   const id=frame.dataset.window,head=e.target.closest('.frame-title')
@@ -948,9 +956,10 @@ function move(e){
 function init(){
   Object.assign(U,{
     beforeWindow,silence:A.stopSound,save,defer,render,interrupt,setPhase,openApp,goStep,advance,quiet,
-    newRun,zoom,startGroup:A.startGroup,afterLi:A.afterLi,setBar,openEnvPanel,switchEnvAction,
+    newRun,zoom,menuOpen,startGroup:A.startGroup,afterLi:A.afterLi,setBar,openEnvPanel,switchEnvAction,
     restartStoryOnly,restartExperiment,restartWholeLesson,loadExperiment,switchEnvMode,exportSnapshot
   })
+  window.addEventListener('e24:shared-ready',()=>{if(!R.paused&&S.phase==='desk')render()})
   if(g.Events24){
     g.Events24.bind?.(S,R)
     g.StoryAG13?.install?.(g.Events24,{onRender:()=>{if(!R.paused&&!R.dialog&&!R.menu&&!R.envChoice)render()}})
@@ -962,8 +971,10 @@ function init(){
     if(R.dialog?.sub?.child?.type==='picker'&&e.target.closest('[data-act=loc-file]')){D.action('sub-ok');return}
     const pick=e.target.closest('[data-act=pick-script]')
     if(R.dialog?.type==='load'&&pick){T.open(pick.dataset.v);return}
-    const frame=e.target.closest('.frame-title')
-    if(frame&&!e.target.closest('button'))W.action('maximize',frame.closest('[data-window]').dataset.window)
+    if(!W.isSharedActive?.()){
+      const frame=e.target.closest('.frame-title')
+      if(frame&&!e.target.closest('button'))W.action('maximize',frame.closest('[data-window]').dataset.window)
+    }
   })
   document.addEventListener('input',input)
   document.addEventListener('change',change)
@@ -979,7 +990,7 @@ function init(){
   })
   $('#controls').addEventListener('pointerleave',hideSoon)
   $('#controls').addEventListener('pointerenter',()=>clearTimeout(R.barTimer))
-  window.addEventListener('pagehide',()=>{save({immediateServerSync:true});interrupt()})
+  window.addEventListener('pagehide',()=>{save({immediateServerSync:true});interrupt();W.unmountShared?.()})
   window.addEventListener('resize',()=>{if(!R.paused)render()})
   ;(async()=>{
     if(g.__AG11_E24_SESSION__){

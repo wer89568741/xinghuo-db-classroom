@@ -286,7 +286,7 @@ async function ensureApp(frame, appId) {
   }
   const isFront = await frame.locator(`.frame-${appId}.front`).count()
   if (!isFront) {
-    await frame.click(`.taskbar button[data-v="${appId}"]`)
+    await frame.click(`.taskbar button[data-desk-val="${appId}"], .taskbar button[data-v="${appId}"]`)
     await frame.waitForSelector(`.frame-${appId}.front`, { timeout: 8000 })
   }
 }
@@ -762,7 +762,7 @@ async function main() {
     if (await frame.locator('.frame').count()) {
       await frame.click('[data-act="show-desk"]').catch(() => {})
     }
-    await frame.dblclick('.shortcuts [data-v="pc"]')
+    await frame.dblclick('.shortcuts [data-desk-val="pc"], .shortcuts [data-v="pc"]')
     await frame.waitForSelector('.frame-pc.front', { timeout: 8000 })
     await waitFiles(frame)
     await navigateMounted(frame, 'pc')

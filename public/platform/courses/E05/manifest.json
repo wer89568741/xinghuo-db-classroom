@@ -1,0 +1,918 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E05",
+    "lessonNo": 5,
+    "week": 3,
+    "title": "逻辑设计与物理设计",
+    "storyTitle": "陆工的抽屉里有什么",
+    "subtitle": "字段类型、长度、约束与物理存取选型：输入边界数据实时检验存储/截断/拒绝，划清逻辑与物理设计边界并交付数据字典",
+    "tickets": [
+      "T01"
+    ],
+    "knowledgePoints": [
+      "K025",
+      "K012",
+      "K013"
+    ],
+    "stageId": "stage1",
+    "stageLabel": "第一阶段 · 数据建档与概念建模",
+    "room": "教室",
+    "format": "理论",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "前半场（45分钟）：老周担忧“迁盘建索引改乱 ORD-1001”预测投票、CHG-01~CHG-06 逻辑/物理分层判定与 240 vs 275 元反例核验；后半场（45分钟）：在字段类型与边界测试台配置类型/长度/约束/索引，输入超长字符、小数截断、非法日期、负库存、NULL 实时对比存储/截断/拒绝结果，交付完整数据字典与值班手册变更说明页，客观登记三社清单缺口留待 E06。",
+        "simplified": "基础薄弱班重点实操 3 组最直观边界数据（超长商品名截断、单价用 INT 丢角分、负库存缺 CHECK）与 CHG-02/CHG-04 对照。",
+        "extended": "进度较快班可额外比较 VARCHAR 与 NVARCHAR 中文存储字节开销、FLOAT 浮点误差与 DECIMAL 精确存储的财务差异，以及 B+ 树与哈希存取在范围查询中的取舍。",
+        "compressed": "时间紧张时压缩 CHG-06 文件组讨论为口头点拨，保底完成五类边界数据实测、逻辑/物理分层、完整数据字典交付与三社名单缺口登记。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "not_applicable",
+    "rationale": "本课为第 3 周教室理论课，教学目标聚焦逻辑设计与物理设计边界（K012/K013）、存储结构与存取方法选型（K025）及字段类型/长度/约束边界取舍，通过字段边界与数据字典沙盒实时计算存储字节、截断与约束拒绝，无需连接真实 SQL Server。",
+    "sandboxLabel": "沙盒实算"
+  },
+  "opening": {
+    "page1": {
+      "badge": "第 5 课 · 工单 T01 · 教室理论课",
+      "title": "陆工的抽屉里有什么",
+      "subtitle": "逻辑设计、物理设计与数据字典（K025）",
+      "tagline": "换盘建索引不改旧订单一分钱，选错类型长度却能让账目当场截断；把规则写进数据字典和值班手册。",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "indigo-blueprint"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E05_01",
+          "text": "准确划分 CHG-01～CHG-06 的逻辑设计与物理设计变更边界，并用 ORD-1001（240 元 vs 275 元）证明物理数据独立性。",
+          "knowledgePoints": [
+            "K012",
+            "K013",
+            "K025"
+          ],
+          "observableEvidence": "6 条变更分层全对，且按日期范围查询正确选用 B+ 树索引存取而非哈希存取"
+        },
+        {
+          "id": "OBJ_E05_02",
+          "text": "在类型与边界测试台中配置字段类型、长度、精度与约束，输入超长字符、小数精度、非法日期、负库存与 NULL 实时观察存储、截断或拒绝结果。",
+          "knowledgePoints": [
+            "K025"
+          ],
+          "observableEvidence": "复现超长截断/小数丢精度/非法日期/负库存/NULL 错误，并在调整定义后全部按预期存储或拦截"
+        },
+        {
+          "id": "OBJ_E05_03",
+          "text": "交付完整可落地的《湘农鲜达数据字典》与《值班手册·变更说明页》，客观登记签约 3 社与旧报表 2 社的数量缺口（留待 E06 核查）。",
+          "knowledgePoints": [
+            "K025"
+          ],
+          "observableEvidence": "生成字段定义、字节估算与物理索引齐全的数据字典，且未对 COOP_C 缺席原因无据臆断"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": {
+          "x": 0.36,
+          "y": 0.52
+        }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "小唐",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": {
+          "x": 0.64,
+          "y": 0.52
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师 / DBA",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "质量与测试负责人",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "sharp"
+      },
+      {
+        "id": "zhou",
+        "name": "周明",
+        "title": "产品运营（老周）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "anxious"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "09:15 迁盘建索引的恐慌与六条变更单",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "老周听说下周要换数据盘并给 OrderTime 建索引，担心 ORD-1001（240 元）被改乱，发来 CHG-01～CHG-06 六条变更需求。先做课堂预测：物理迁盘建索引需要合作社重签订单吗？",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "zhou",
+          "activity": "asking",
+          "mood": "anxious"
+        },
+        {
+          "roleId": "lu",
+          "activity": "organizing",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e05-1",
+          "speakerRoleId": "zhou",
+          "text": "{{hero.name}}、{{partner.name}}，听说下周要换数据盘还要建索引，桥头社问昨天 240 块的 ORD-1001 会不会跟着变？这 6 条调整单哪几条得找合作社重签？",
+          "mood": "anxious"
+        },
+        {
+          "id": "dlg-e05-2",
+          "speakerRoleId": "lu",
+          "text": "{{hero.shortName}}，你先在 {{hero.seat}} 工位把逻辑设计和物理设计划清边界，再进数据字典测试台，用边界数据把类型、长度和约束的坑一次踩实。",
+          "mood": "calm"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "前情速览：研发一组已完成初版关系模式与历史订单样例 ORD-1001（5箱×48元=240元），老周发来 6 条待分类变更申请。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯沙盒实算理论课，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "09:30 逻辑/物理分层与边界数据压力测试",
+      "suggestedMinutes": 35,
+      "location": "desktop",
+      "summary": "在类型与边界测试台中，刻意用过窄长度（NVARCHAR(6)）、无小数类型（INT/DECIMAL(10,0)）与缺 CHECK 约束输入超长商品名、58.75 元单价、2026-02-30 非法日期、-5 负库存与 NULL，亲眼观察截断、丢精度与脏数据写入，再逐项修正配置并重新实测通过。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.type-boundary"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "su",
+          "activity": "testing",
+          "mood": "sharp"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e05-3",
+          "speakerRoleId": "su",
+          "text": "{{hero.shortName}}，别光填好听的正常数据！把 16 字商品名塞进长度 6、把 58.75 元塞进 INT、把 2026-02-30 和 -5 库存往里灌，看看系统怎么截断和拒收。",
+          "mood": "sharp"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成物理独立性初步预测，进入字段类型/长度/约束边界测试与物理存取选型实操。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯沙盒实算理论课，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e05_prediction"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "10:15 物理存取选型与数据字典定稿",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "完成 CHG-01～CHG-06 分层与 ORD-1001 反例复核（否决 CHG-02），为 OrderDate 配置 B+ 树非聚集索引，生成包含字节估算与约束规则的完整数据字典。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.type-boundary"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "reviewing",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e05-4",
+          "speakerRoleId": "lu",
+          "text": "按日期范围查订单选 B+ 树索引而不是哈希，同时记清写入维护代价。把校验通过的数据字典和变更红绿灯规则写进值班手册第一页。",
+          "mood": "calm"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成五类边界数据错误复现与类型/约束修复，现进入物理存取选型与完整数据字典生成阶段。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯沙盒实算理论课，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e05_prediction",
+            "e05_error_fix"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "10:40 交接数据字典与三社名单缺口登记",
+      "suggestedMinutes": 15,
+      "location": "desktop",
+      "summary": "向老周与陆工交付完整数据字典与值班手册变更说明页；收拾抽屉发现三社签约清单（COOP_A/B/C）与旧报表（2家）数量差异，客观登记待查项衔接 E06。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.type-boundary",
+        "handoff-desk"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "handing-over",
+          "mood": "pleased"
+        },
+        {
+          "roleId": "su",
+          "activity": "approving",
+          "mood": "pleased"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e05-5",
+          "speakerRoleId": "lu",
+          "text": "手册第一页和数据字典都很扎实，{{hero.name}}。抽屉底那份三社签约名单和旧报表少了一家山南社，先客观标“待查”，下节课拿关系代数一步步查，今天绝不瞎猜。",
+          "mood": "pleased"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成数据字典与逻辑/物理分层，进入最终交接验收与三社名单客观缺口登记。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯沙盒实算理论课，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e05_prediction",
+            "e05_error_fix",
+            "e05_core_action"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "sparktech-win11-default",
+    "theme": "light",
+    "icons": [
+      {
+        "id": "ico-mail",
+        "appId": "mail",
+        "label": "星火邮箱",
+        "icon": "mail"
+      },
+      {
+        "id": "ico-chat",
+        "appId": "chat",
+        "label": "研发一组工作群",
+        "icon": "chat"
+      },
+      {
+        "id": "ico-type-boundary",
+        "appId": "db.type-boundary",
+        "label": "类型边界与数据字典台",
+        "icon": "dictionary"
+      },
+      {
+        "id": "ico-business",
+        "appId": "business-viewer",
+        "label": "变更清单与三社名单",
+        "icon": "document"
+      },
+      {
+        "id": "ico-handbook",
+        "appId": "handbook",
+        "label": "值班手册 · E05",
+        "icon": "book"
+      },
+      {
+        "id": "ico-handoff",
+        "appId": "handoff-desk",
+        "label": "交接验收台",
+        "icon": "handoff"
+      },
+      {
+        "id": "ico-explorer",
+        "appId": "file-explorer",
+        "label": "此电脑 (V:)",
+        "icon": "folder"
+      },
+      {
+        "id": "ico-recycle",
+        "appId": "recycle-bin",
+        "label": "回收站",
+        "icon": "trash"
+      }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科 E05 数据字典与物理设计工作区",
+      "folders": [
+        {
+          "path": "V:/Inbox/E05_设计变更",
+          "label": "E05 变更单与签约名单"
+        }
+      ],
+      "files": [
+        {
+          "id": "vfs-e05-changes",
+          "path": "V:/Inbox/E05_设计变更/change-requests-e05.json",
+          "name": "change-requests-e05.json",
+          "ext": "json",
+          "sizeLabel": "3.1 KB",
+          "modifiedAt": "09:15",
+          "content": "{\"sampleOrder\":{\"orderId\":\"ORD-1001\",\"qty\":5,\"historicalUnitPrice\":48,\"historicalTotal\":240,\"nextDayCurrentPrice\":55},\"changes\":[\"CHG-01\",\"CHG-02\",\"CHG-03\",\"CHG-04\",\"CHG-05\",\"CHG-06\"]}",
+          "openWith": "db.type-boundary",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e05-coops",
+          "path": "V:/Inbox/E05_设计变更/coop-signing-vs-report-e05.json",
+          "name": "coop-signing-vs-report-e05.json",
+          "ext": "json",
+          "sizeLabel": "1.2 KB",
+          "modifiedAt": "10:25",
+          "content": "{\"signed\":[\"COOP_A 桥头合作社\",\"COOP_B 青溪合作社\",\"COOP_C 山南合作社\"],\"oldReport\":[\"COOP_A 桥头合作社\",\"COOP_B 青溪合作社\"],\"reasonKnownAtE05\":false}",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e05-draft",
+          "path": "V:/Inbox/E05_设计变更/废弃浮点草稿_可删除.txt",
+          "name": "废弃浮点草稿_可删除.txt",
+          "ext": "txt",
+          "sizeLabel": "0.2 KB",
+          "modifiedAt": "09:18",
+          "content": "练习文件：演示金额不可用 FLOAT，应使用 DECIMAL(10,2)。",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "MAIL_E05_01",
+          "fromRoleId": "zhou",
+          "subject": "换个存储位置会改掉合作社订单吗？附 6 条调整需求与字段定稿请求",
+          "timestamp": "09:15",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}：\n\n机房准备下周把订单数据文件迁到新盘并给下单日期建索引，桥头社紧张地问昨天刚核好的 ORD-1001（5箱×48元=240元）会不会变样。\n另外附上 6 条调整需求（CHG-01～CHG-06），麻烦你们：\n1. 划清逻辑设计与物理设计变更边界；\n2. 把核心字段的类型、长度、精度、约束和索引拿边界数据测一遍，交出一份正式的数据字典；\n3. 告诉大家哪些变更必须找合作社确认、哪些研发留档自验即可。",
+          "attachments": [
+            "V:/Inbox/E05_设计变更/change-requests-e05.json"
+          ],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt-panic-resign",
+              "label": "只要动了数据库就必须通知合作社停单重签，并且顺手删掉 OrderItem.UnitPrice 省硬盘",
+              "isCorrect": false,
+              "feedback": "双重大错！迁盘/建索引属于物理设计不影响 240 元旧单；而删掉历史成交单价（CHG-02）会让次日涨价至 55 元后旧单暴涨成 275 元（多出 35 元假账）！"
+            },
+            {
+              "id": "opt-separate-and-dict",
+              "label": "迁盘与建索引属物理变更不改旧单语义，否决 CHG-02；立即用边界数据实测字段类型约束并交付数据字典",
+              "isCorrect": true,
+              "feedback": "非常专业！马上进入类型边界与数据字典测试台完成五类边界压力测试。",
+              "effects": {
+                "evidenceKey": "e05_mail_triage"
+              }
+            }
+          ]
+        },
+        {
+          "id": "MAIL_E05_02",
+          "fromRoleId": "lu",
+          "subject": "抽屉归档对照：三社签约名单 vs 旧运营报表（请客观登记，勿臆断）",
+          "timestamp": "10:25",
+          "actId": "act-4",
+          "body": "{{hero.shortName}}，整理抽屉翻出三家签约合作社名单（COOP_A 桥头、COOP_B 青溪、COOP_C 山南），但老周旧报表里只有前两家。\n在还没拿完整订单做集合核查前，严禁臆断山南社为什么缺席，只客观登记“3家 vs 2家，缺 COOP_C 待 E06 核查”。",
+          "attachments": [
+            "V:/Inbox/E05_设计变更/coop-signing-vs-report-e05.json"
+          ],
+          "replyMode": "evidence-form",
+          "requiredEvidenceKeys": [
+            "e05_prediction",
+            "e05_error_fix",
+            "e05_core_action",
+            "e05_business_impact"
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        {
+          "id": "CH_E05_GROUP",
+          "name": "研发一组工作群",
+          "members": [
+            "xu",
+            "lu",
+            "su",
+            "chen",
+            "tang",
+            "zhou"
+          ]
+        },
+        {
+          "id": "CH_E05_PEER_DM",
+          "name": "邻座私聊（值班手册协作）",
+          "members": [
+            "chen",
+            "tang"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "IM_E05_01",
+          "channelId": "CH_E05_PEER_DM",
+          "senderRoleId": "partner",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "{{hero.shortName}}，陆工抽屉里那三张改过日期的休假单太扎心了。今天咱们把数据字典和值班手册变更说明页写实吧！"
+        },
+        {
+          "id": "IM_E05_02",
+          "channelId": "CH_E05_GROUP",
+          "senderRoleId": "su",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e05_boundary_caught",
+          "text": "测得漂亮！超长字符截断、INT 丢角分、2026-02-30 非法日期、负库存和 NULL 全暴露出来了，赶紧把字段定义和约束修好再重测。"
+        },
+        {
+          "id": "IM_E05_03",
+          "channelId": "CH_E05_GROUP",
+          "senderRoleId": "lu",
+          "actId": "act-4",
+          "triggerOn": "event",
+          "triggerEvent": "e05_dictionary_delivered",
+          "text": "{{hero.name}}交付的数据字典字节估算、约束边界和物理索引选型全部达标，值班手册第一页正式入档！"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "研发一组值班手册 · E05 逻辑/物理设计与数据字典规范",
+      "sections": [
+        {
+          "id": "hb-e05-boundary",
+          "title": "逻辑设计 vs 物理设计红绿灯（K012/K013/K025）",
+          "content": "- 逻辑设计变更（CHG-01/02/03）：改表结构、字段、主外键与业务口径，必须先经业务方确认并核旧单影响（CHG-02 删历史成交价须坚决否决）。\n- 物理设计变更（CHG-04/05/06）：迁数据文件、建 B+ 树索引、分盘文件组，依据物理数据独立性不改业务语义，由研发自验留档、错峰执行。",
+          "checklist": [
+            {
+              "id": "chk-e05-1",
+              "label": "输入边界数据复现截断/精度丢失/非法日期/负库存/NULL 并修正字段定义",
+              "stepId": "e05_error_fix"
+            },
+            {
+              "id": "chk-e05-2",
+              "label": "完成 6 条变更分层、物理存取选型并交付完整数据字典",
+              "stepId": "e05_core_action"
+            }
+          ]
+        },
+        {
+          "id": "hb-e05-types",
+          "title": "核心字段类型与物理存取选型原则（K025）",
+          "content": "1. 中文商品/合作社名优先用 NVARCHAR(50) 兼顾可变长度与 Unicode 安全，避免过窄截断。\n2. 金额/单价必须用 DECIMAL(10,2) 精确小数，严禁用 INT（丢角分）或 FLOAT（二进制浮点漂移）。\n3. 库存用 INT NOT NULL CHECK (Stock >= 0) 拦住负库存与空值。\n4. 下单日期用 DATE NOT NULL 并配 B+ 树非聚集索引支持日期范围查询（哈希索引不支持范围扫描）。"
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "六条变更单、ORD-1001 基准与三社签约对照",
+      "items": [
+        {
+          "id": "bv-e05-ord1001",
+          "label": "历史订单 ORD-1001 物理独立性基准",
+          "kind": "diff",
+          "data": {
+            "orderId": "ORD-1001",
+            "qty": 5,
+            "historicalUnitPrice": 48,
+            "historicalTotal": 240,
+            "nextDayCurrentPrice": 55,
+            "distortedTotalIfUnitPriceDeleted": 275,
+            "delta": 35
+          }
+        },
+        {
+          "id": "bv-e05-coops",
+          "label": "三社签约清单 vs 旧运营报表（留待 E06）",
+          "kind": "document",
+          "data": {
+            "signedCooperatives": [
+              "COOP_A 桥头合作社",
+              "COOP_B 青溪合作社",
+              "COOP_C 山南合作社"
+            ],
+            "oldOperationReport": [
+              "COOP_A 桥头合作社",
+              "COOP_B 青溪合作社"
+            ],
+            "objectiveGap": "签约 3 家 vs 旧报表 2 家，缺 COOP_C；本课不无据臆断原因，移交 E06 关系代数核查。"
+          }
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E05 数据字典与变更说明页交接验收台",
+      "targetRoleId": "lu",
+      "exportTitle": "星火数科_E05_完整数据字典与值班手册变更说明页",
+      "checklist": [
+        {
+          "id": "ho-e05-1",
+          "label": "完成物理迁盘/建索引是否改乱旧订单的预测",
+          "stepKind": "prediction",
+          "evidenceKey": "e05_prediction"
+        },
+        {
+          "id": "ho-e05-2",
+          "label": "输入边界数据复现超长截断/小数丢精度/非法日期/负库存/NULL，并修正字段定义通过复测",
+          "stepKind": "reproducibleErrorAndFix",
+          "evidenceKey": "e05_error_fix"
+        },
+        {
+          "id": "ho-e05-3",
+          "label": "完成 CHG-01～06 分层、B+ 树存取选型与完整数据字典生成",
+          "stepKind": "coreAction",
+          "evidenceKey": "e05_core_action"
+        },
+        {
+          "id": "ho-e05-4",
+          "label": "用边界存储/截断结果与 ORD-1001（240 vs 275）解释逻辑与物理设计取舍",
+          "stepKind": "businessImpact",
+          "evidenceKey": "e05_business_impact"
+        },
+        {
+          "id": "ho-e05-5",
+          "label": "向陆工与老周交付数据字典、值班手册说明页及三社名单客观待查登记",
+          "stepKind": "deliverable",
+          "evidenceKey": "e05_deliverable"
+        }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e05-predict",
+      "actId": "act-1",
+      "prompt": "下周机房把数据库文件从旧盘迁到新高速盘，并给 Orders(OrderDate) 建非聚集索引。需要通知桥头合作社重签昨天 ORD-1001（5箱×48元=240元）的订单确认单吗？",
+      "choices": [
+        {
+          "id": "pred-physical-independent",
+          "label": "不需要重签：迁盘与建索引属物理设计变更，依据物理独立性不改变 ORD-1001 的 240 元业务语义",
+          "feedback": "预测精准！物理存取优化只影响快慢和存放，不改变逻辑表结构与订单金额。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-must-resign",
+          "label": "必须停单重签：只要动了数据库磁盘和索引就可能改变订单金额",
+          "feedback": "混淆了物理设计与逻辑设计！物理独立性正是为了隔离底层存储优化与上层业务单据。",
+          "isRecommended": false
+        }
+      ],
+      "evidenceKey": "e05_prediction"
+    },
+    "coreAction": {
+      "id": "step-e05-core",
+      "actId": "act-2",
+      "toolId": "db.type-boundary",
+      "executionCategory": "sandbox-compute",
+      "prompt": "配置 ProductName、UnitPrice、Stock、OrderDate、DeliverySlot 的字段类型、长度、精度、约束与物理索引，通过五类边界数据测试，并完成 CHG-01～06 分层后交付完整数据字典。",
+      "sampleValidInput": {
+        "action": "deliver_data_dictionary",
+        "changeClassification": {
+          "CHG-01": "logical",
+          "CHG-02": "logical",
+          "CHG-03": "logical",
+          "CHG-04": "physical",
+          "CHG-05": "physical",
+          "CHG-06": "physical"
+        },
+        "rejectChg02": true,
+        "coopGapNoteObjectiveOnly": true
+      },
+      "passCriteria": "核心字段类型/长度/约束/物理索引全部安全达标、6 条变更分层精确、否决 CHG-02 且三社缺口保持客观登记，输出完整数据字典。",
+      "evidenceKey": "e05_core_action"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e05-error-fix",
+      "actId": "act-2",
+      "toolId": "db.type-boundary",
+      "errorPrompt": "使用过窄的 ProductName=NVARCHAR(6) 输入 16 字超长商品名、用 UnitPrice=INT 输入 58.75、用 OrderDate 输入 2026-02-30、输入 -5 负库存与 NULL，触发截断/丢精度/拒绝错误，再修正字段定义使合法边界数据安全存储、非法数据被精确拦截。",
+      "errorInput": {
+        "action": "test_boundary_value",
+        "fieldName": "UnitPrice",
+        "value": 58.75
+      },
+      "expectedErrorCode": "E05_DECIMAL_PRECISION_LOSS",
+      "fixGuidance": "将 UnitPrice 改为 DECIMAL(10,2) NOT NULL（CHECK > 0）、ProductName 扩至 NVARCHAR(50) NOT NULL、Stock 设为 INT NOT NULL CHECK (>= 0)、OrderDate 设为 DATE NOT NULL 并配 BTREE_NONCLUSTERED 索引。",
+      "fixedInput": {
+        "action": "configure_field",
+        "fieldName": "UnitPrice",
+        "spec": {
+          "dataType": "DECIMAL",
+          "precision": 10,
+          "scale": 2,
+          "nullable": false,
+          "checkRule": "> 0",
+          "indexType": "NONE"
+        }
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e05_error_fix"
+    },
+    "businessImpact": {
+      "id": "step-e05-impact",
+      "actId": "act-4",
+      "prompt": "结合边界实测的截断/丢角分结果（58.75→58 百箱差 75 元）与 ORD-1001（240 vs 275 元），解释字段类型约束取舍与物理索引维护代价如何影响助农业务。",
+      "linkedResultKeys": [
+        "dictionaryReady",
+        "totalEstimatedRowBytes",
+        "boundaryTestedCount",
+        "ord1001Delta"
+      ],
+      "rubricPoints": [
+        "说明 NVARCHAR(50) 与 DECIMAL(10,2) 在存储字节与业务准确性间的权衡",
+        "用 ORD-1001（240 vs 275）说明逻辑变更须业务确认、物理调优不改业务语义",
+        "说明 B+ 树索引提升日期范围查询同时带来写入维护开销，并客观登记三社 3 vs 2 待查缺口"
+      ],
+      "choicesOrPrompt": "提交字段取舍与物理设计业务影响说明",
+      "evidenceKey": "e05_business_impact"
+    },
+    "deliverable": {
+      "id": "step-e05-deliver",
+      "actId": "act-4",
+      "kind": "data-dictionary-and-handbook-page",
+      "targetRoleId": "lu",
+      "title": "湘农鲜达首版完整数据字典与值班手册变更说明页（T01-E05）",
+      "requiredEvidenceKeys": [
+        "e05_prediction",
+        "e05_error_fix",
+        "e05_core_action",
+        "e05_business_impact"
+      ],
+      "acceptanceSummary": "完整数据字典含字段名/类型/长度精度/约束/字节估算/物理索引，6 条变更分层准确，三社缺口客观留档待 E06。",
+      "evidenceKey": "e05_deliverable"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.type-boundary",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "title": "字段类型/长度/约束边界压力测试与数据字典工作台",
+      "initialFields": {
+        "ProductName": {
+          "table": "Product",
+          "label": "商品名称",
+          "dataType": "NVARCHAR",
+          "length": 6,
+          "nullable": false,
+          "checkRule": null,
+          "indexType": "NONE"
+        },
+        "UnitPrice": {
+          "table": "OrderItem",
+          "label": "历史成交单价(元)",
+          "dataType": "INT",
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "checkRule": "> 0",
+          "indexType": "NONE"
+        },
+        "Stock": {
+          "table": "Product",
+          "label": "当前库存(箱)",
+          "dataType": "INT",
+          "nullable": true,
+          "checkRule": null,
+          "indexType": "NONE"
+        },
+        "OrderDate": {
+          "table": "Orders",
+          "label": "下单日期",
+          "dataType": "DATE",
+          "nullable": false,
+          "checkRule": null,
+          "indexType": "HASH"
+        },
+        "DeliverySlot": {
+          "table": "Orders",
+          "label": "配送时段备注(CHG-01)",
+          "dataType": "NVARCHAR",
+          "length": 20,
+          "nullable": true,
+          "checkRule": null,
+          "indexType": "NONE"
+        }
+      },
+      "boundaryPresets": [
+        {
+          "id": "BP_LONG_NAME",
+          "fieldName": "ProductName",
+          "label": "超长中文商品名（16字）",
+          "value": "湘西怀化黔阳生态冰糖橙特级礼盒装"
+        },
+        {
+          "id": "BP_DECIMAL_PRICE",
+          "fieldName": "UnitPrice",
+          "label": "带角分小数单价（58.75元）",
+          "value": 58.75
+        },
+        {
+          "id": "BP_BAD_DATE",
+          "fieldName": "OrderDate",
+          "label": "非法历法日期（2026-02-30）",
+          "value": "2026-02-30"
+        },
+        {
+          "id": "BP_NEG_STOCK",
+          "fieldName": "Stock",
+          "label": "负库存异常（-5箱）",
+          "value": -5
+        },
+        {
+          "id": "BP_NULL_NAME",
+          "fieldName": "ProductName",
+          "label": "必填字段写入 NULL",
+          "value": null
+        }
+      ]
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E05《陆工的抽屉里有什么》：围绕 6 条设计变更单与五类边界数据（超长字符、小数截断、非法日期、负库存、NULL），划清逻辑设计与物理设计边界，配置类型/约束/B+树索引并交付完整数据字典。",
+      "allowedTopics": [
+        "逻辑设计与物理设计的区分及物理数据独立性",
+        "CHAR/VARCHAR/NVARCHAR 与 INT/DECIMAL/FLOAT/DATE 类型取舍",
+        "NOT NULL 与 CHECK 约束边界拦截",
+        "顺序扫描、B+树索引、哈希存取、聚簇存储的适用场景与写入代价",
+        "数据字典要素与客观登记未知项"
+      ],
+      "forbiddenHints": [
+        "严禁提前剧透或猜测 COOP_C 山南合作社在旧报表缺席的原因",
+        "不得直接代写完整交接标准答案"
+      ]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": [
+          "DECIMAL",
+          "FLOAT",
+          "INT",
+          "单价",
+          "精度"
+        ],
+        "roleId": "su",
+        "answer": "单价和金额绝对不能用 INT（直接丢掉角分，58.75 变 58）或 FLOAT（二进制浮点运算存在 0.1+0.2 精度漂移），必须用精确十进制 DECIMAL(10,2)。"
+      },
+      {
+        "keywords": [
+          "逻辑",
+          "物理",
+          "索引",
+          "迁盘",
+          "CHG-02"
+        ],
+        "roleId": "lu",
+        "answer": "判断金标准是看“改完后查出的业务字段和含义变没变”：迁盘（CHG-04）、建索引（CHG-05）、分盘（CHG-06）属于物理设计，ORD-1001 仍是 240 元；删成交单价（CHG-02）会篡改老账成 275 元，是高危逻辑变更，必须否决。"
+      },
+      {
+        "keywords": [
+          "哈希",
+          "B+",
+          "日期",
+          "范围"
+        ],
+        "roleId": "lu",
+        "answer": "哈希存取只擅长精确等值查找，不支持大于/小于范围扫描；按 OrderDate 查某周某月订单必须选 B+ 树索引，并注意记录增删改时的索引维护代价。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e05-01",
+        "roleId": "zhou",
+        "actId": "act-1",
+        "text": "换个存储位置和建索引，会不会把昨天两百四十块的订单改乱啊？",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e05-02",
+        "roleId": "su",
+        "actId": "act-2",
+        "text": "把超长商品名、五十八块七毛五、二月三十号和负库存往里灌，看看类型和约束怎么反馈！",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  },
+  "packages": {
+    "teacherDir": "public/platform/packages/E05/teacher",
+    "studentDir": "public/platform/packages/E05/student",
+    "studentZip": "public/platform/packages/E05/E05-student-package.zip"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "ag14.office-stage-config.v1",
+  "canvas": { "w": 1344, "h": 756 },
+  "slotOrder": ["chen", "tang", "lu", "su", "xu"],
+  "frontHeroSlots": {
+    "A": "chen",
+    "B": "tang"
+  },
+  "screens": {
+    "chen": { "x": 468, "y": 399, "w": 113, "h": 73 },
+    "tang": { "x": 738, "y": 399, "w": 115, "h": 72 }
+  },
+  "door": { "x": 223, "y": 122, "w": 76, "h": 374 },
+  "coffeePoint": { "x": 176, "y": 558 },
+  "coffeeExitPoint": { "x": 214, "y": 586 },
+  "restroomPoint": { "x": 262, "y": 498 },
+  "aisleSpine": [
+    { "x": 262, "y": 498 },
+    { "x": 262, "y": 734 },
+    { "x": 1252, "y": 734 },
+    { "x": 1252, "y": 582 }
+  ],
+  "backRightRoute": [
+    { "x": 752, "y": 472 },
+    { "x": 1052, "y": 472 },
+    { "x": 1252, "y": 582 }
+  ],
+  "patrolStops": [
+    { "p": { "x": 1018, "y": 726 }, "face": "left", "near": "tang" },
+    { "p": { "x": 740, "y": 738 }, "face": "back", "near": "su" },
+    { "p": { "x": 320, "y": 726 }, "face": "right", "near": "chen" }
+  ],
+  "slots": {
+    "chen": {
+      "seat": "A",
+      "seatRow": "front",
+      "phaseOffset": 0,
+      "typingSpeed": 1.18,
+      "defaultAction": "work_typing",
+      "standFeet": { "x": 422, "y": 706 },
+      "aisleEntry": { "x": 326, "y": 734 },
+      "chairSlide": { "dx": 24, "dy": 24, "rotDeg": 6 },
+      "headAnchor": { "x": 452, "y": 362 },
+      "seatSpriteAnchor": { "x": 454, "y": 690, "scale": 1.13 },
+      "typingClip": { "cx": 0.82, "cy": 0.5, "rx": 0.16, "ry": 0.09 },
+      "blinkEyes": null,
+      "deskPropKey": "chen_snacks",
+      "propHideWhenInHand": false,
+      "exitFacing": "left",
+      "visitPoint": { "p": { "x": 312, "y": 726 }, "face": "right" },
+      "neighborSlot": "tang"
+    },
+    "tang": {
+      "seat": "B",
+      "seatRow": "front",
+      "phaseOffset": 1.3,
+      "typingSpeed": 1.04,
+      "defaultAction": "work_typing",
+      "standFeet": { "x": 892, "y": 706 },
+      "aisleEntry": { "x": 978, "y": 734 },
+      "chairSlide": { "dx": -26, "dy": 24, "rotDeg": -6 },
+      "headAnchor": { "x": 858, "y": 372 },
+      "seatSpriteAnchor": { "x": 854, "y": 688, "scale": 1.13 },
+      "typingClip": { "cx": 0.14, "cy": 0.49, "rx": 0.16, "ry": 0.09 },
+      "blinkEyes": null,
+      "deskPropKey": "tang_mug",
+      "propHideWhenInHand": true,
+      "propSteam": true,
+      "exitFacing": "right",
+      "visitPoint": { "p": { "x": 1004, "y": 726 }, "face": "left" },
+      "neighborSlot": "chen"
+    },
+    "lu": {
+      "seat": "C1",
+      "seatRow": "back",
+      "phaseOffset": 2.6,
+      "typingSpeed": 0.92,
+      "defaultAction": "work_typing",
+      "standFeet": { "x": 584, "y": 472 },
+      "aisleEntry": { "x": 296, "y": 496 },
+      "chairSlide": { "dx": -12, "dy": -12, "rotDeg": -4 },
+      "headAnchor": { "x": 584, "y": 226 },
+      "seatSpriteAnchor": { "x": 584, "y": 472, "scale": 0.96 },
+      "typingClip": { "cx": 0.62, "cy": 0.88, "rx": 0.22, "ry": 0.1 },
+      "blinkEyes": { "rx1": 0.21, "ry1": 0.4, "rx2": 0.54, "ry2": 0.4, "rad": 0.07 },
+      "deskPropKey": "lu_thermos",
+      "propHideWhenInHand": true,
+      "exitFacing": "left",
+      "visitPoint": { "p": { "x": 316, "y": 494 }, "face": "right" },
+      "leaveNotePos": { "leftPct": 43.2, "topPct": 37.5 }
+    },
+    "su": {
+      "seat": "C2",
+      "seatRow": "back",
+      "phaseOffset": 3.9,
+      "typingSpeed": 1.12,
+      "defaultAction": "work_mouse",
+      "standFeet": { "x": 752, "y": 472 },
+      "aisleEntry": { "x": 1246, "y": 590 },
+      "chairSlide": { "dx": 12, "dy": -12, "rotDeg": 4 },
+      "headAnchor": { "x": 766, "y": 230 },
+      "seatSpriteAnchor": { "x": 752, "y": 474, "scale": 0.96 },
+      "typingClip": { "cx": 0.36, "cy": 0.88, "rx": 0.18, "ry": 0.1 },
+      "blinkEyes": { "rx1": 0.51, "ry1": 0.39, "rx2": 0.77, "ry2": 0.39, "rad": 0.075 },
+      "deskPropKey": "su_headphones",
+      "propHideWhenInHand": true,
+      "exitFacing": "right",
+      "useBackRightRoute": true,
+      "visitPoint": { "p": { "x": 1218, "y": 682 }, "face": "left" }
+    },
+    "xu": {
+      "seat": "HEAD",
+      "seatRow": "head",
+      "phaseOffset": 5.1,
+      "typingSpeed": 0.86,
+      "defaultAction": "work_typing",
+      "standFeet": { "x": 1184, "y": 594 },
+      "aisleEntry": { "x": 1252, "y": 650 },
+      "chairSlide": { "dx": 36, "dy": -12, "rotDeg": -7 },
+      "headAnchor": { "x": 1138, "y": 276 },
+      "seatSpriteAnchor": { "x": 1126, "y": 556, "scale": 1.03 },
+      "typingClip": { "cx": 0.14, "cy": 0.67, "rx": 0.22, "ry": 0.09 },
+      "blinkEyes": { "rx1": 0.34, "ry1": 0.34, "rx2": 0.59, "ry2": 0.35, "rad": 0.065 },
+      "deskPropKey": "xu_folder",
+      "propHideWhenInHand": true,
+      "exitFacing": "right",
+      "canPatrol": true,
+      "visitPoint": { "p": { "x": 1236, "y": 668 }, "face": "left" }
+    }
+  }
+}

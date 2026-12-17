@@ -1,0 +1,1322 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E04",
+    "lessonNo": 4,
+    "week": 2,
+    "title": "实验一 · E-R 图转关系模型",
+    "storyTitle": "你画的是组织架构图吗",
+    "subtitle": "从一张跨两家合作社的混合水果订单出发，破解多对多联系并转换为带主外键的五表关系模式",
+    "tickets": [
+      "T01"
+    ],
+    "knowledgePoints": [
+      "K171"
+    ],
+    "stageId": "stage1",
+    "stageLabel": "阶段一 · 概念与关系建模",
+    "room": "机房",
+    "format": "实验",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "第1节（0–45分）：拆解三层组织架构图误区、完成重复列预测、动手编辑四实体 E-R 图并标清 1:N 与 M:N 基数及联系属性；第2节（45–90分）：爆破重复列与漏价反例、转换为五表关系模式并校验 PK/FK 与一单多品（O0401=371元、P1=8箱）、同桌互读并单列多批发货扩展边界交差。",
+        "simplified": "基础薄弱班先由教师示范 Cooperative—Product（1:N）转换，再放手让学生在 E-R 映射工作台独立将 Orders—Product 设为 M:N 拆出 OrderItem 并完成一单多品验算。",
+        "extended": "进度较快班可额外在实验台往 O0401 动态追加第 3 种水果 P3 猕猴桃对比重复列溢出，并草拟 Shipment / ShipmentItem 扩展表头承接首车 3 箱 + 次车 2 箱多批发货。",
+        "compressed": "时间紧张时聚焦重复列反例拦截、OrderItem 复合主码 (OrderID, ProductID) 与双外码转换，确保 O0401=371 元与 P1=8 箱验算闭合，口头交代多批发货边界。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "not_applicable",
+    "rationale": "E04（实验一 · E-R 图转关系模型，K171）教学目标聚焦业务单据抽象、E-R 图绘制、1:N 与 M:N 向关系模式转换、主外键参照闭合及业务互读验证，不要求连接真实 SQL Server 执行建库建表 DDL（建库建表实操安排在阶段三 E09/E10）。",
+    "sandboxLabel": "沙盒实算"
+  },
+  "opening": {
+    "page1": {
+      "badge": "E04 · 实验一 · 工单 T01",
+      "title": "你画的是组织架构图吗",
+      "subtitle": "一张装了桥头社冰糖橙与青溪社黄桃的混合订单 O0401，当场卡死三层上下级草图",
+      "tagline": "把纸面单据画成规范 E-R 图，拆出独立关联表 OrderItem，让每一箱水果都有据可查",
+      "heroImage": "/assets/e24/handoff.jpg",
+      "theme": "spark-warm-lab"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标（K171 · 90 分钟机房实验）",
+      "objectives": [
+        {
+          "id": "OBJ_E04_01",
+          "text": "针对合作社、商品、顾客、订单四类实体独立绘制或编辑 E-R 图，准确标注供货(1:N)、下单(1:N)、包含(M:N)基数及联系属性 Quantity/UnitPrice，破除上下级组织架构图误区。",
+          "knowledgePoints": [
+            "K171"
+          ],
+          "observableEvidence": "在 E-R 工作台完成 4 实体 3 联系基数与联系属性标注，无层级从属错连。"
+        },
+        {
+          "id": "OBJ_E04_02",
+          "text": "按 1:N 合入多端、M:N 独立成表规则转换为五表关系模式，正确设置 OrderItem 复合主码 (OrderID, ProductID) 与 4 条外码参照，动态校验通过“一单多品”与“一品多单”。",
+          "knowledgePoints": [
+            "K171"
+          ],
+          "observableEvidence": "五表关系模式转换通过沙盒实算校验，成功存储 O0401（P1+P5）与 O0402（P1+P3）。"
+        },
+        {
+          "id": "OBJ_E04_03",
+          "text": "复现“订单表重复列”与“漏存成交单价 UnitPrice”反例报错并完成修复，用 O0401 历史总额 371 元（区别于现价误算 391 元）和 P1 共 8 箱解释业务影响，并诚实单列多批发货扩展边界。",
+          "knowledgePoints": [
+            "K171"
+          ],
+          "observableEvidence": "完成反例拦截与修正记录，提交含五表清单与多批发货边界说明的实验交接单。"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": {
+          "x": 0.36,
+          "y": 0.52
+        }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": {
+          "x": 0.64,
+          "y": 0.52
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师（陆工）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "zhou",
+        "name": "周明",
+        "title": "产品与合作社对接（老周）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "curious"
+      },
+      {
+        "id": "xu",
+        "name": "徐林",
+        "title": "研发一组主管（徐姐）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "第一幕 · 白板上的三层组织架构图与预测",
+      "suggestedMinutes": 18,
+      "location": "office",
+      "summary": "白板上的“合作社→商品→订单”三层树状草图遇上跨两家合作社的混合订单 O0401 当场卡壳；陆工叫停全员，要求动手前先预测把多对多直接塞进单表或单线会发生什么。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "chen",
+          "activity": "whiteboard",
+          "mood": "confident"
+        },
+        {
+          "roleId": "tang",
+          "activity": "inspecting",
+          "mood": "amused"
+        },
+        {
+          "roleId": "lu",
+          "activity": "observing",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E04_01",
+          "speakerRoleId": "chen",
+          "text": "看好了，合作社在最上面，下面挂商品，商品下面挂订单——三层结构清清楚楚，谁管谁一眼看透。",
+          "mood": "confident",
+          "voiceLineId": "VL_E04_01"
+        },
+        {
+          "id": "DLG_E04_02",
+          "speakerRoleId": "tang",
+          "text": "等一下，这画的是公司组织架构图吗？手里这张 O0401 订单，陈明远老师一单买了 5 箱桥头社冰糖橙，还拼了 2 箱青溪社永兴黄桃——按这棵树，这张单究竟归哪家合作社？",
+          "mood": "amused",
+          "voiceLineId": "VL_E04_02"
+        },
+        {
+          "id": "DLG_E04_03",
+          "speakerRoleId": "lu",
+          "text": "{{hero.shortName}}、{{partner.shortName}}，先别急着擦白板。上机画图之前，在工位上先做预测：如果直接在 Orders 表加“商品1、商品2”重复列，或者只在订单和商品间拉一条单线，买第 3 种水果和记成交价时会怎样？",
+          "mood": "calm",
+          "voiceLineId": "VL_E04_03"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "跳入第一幕：系统已载入两位同名陈老师（C1/C2）区分结论与 O0401/O0402 混合订单业务单据，直接进入组织架构图争议与动手前预测。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯沙盒建模实算课，不触碰真实 SQL Server。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "unlockedFiles": [
+            "V:/E04/mixed-order-sample.json",
+            "V:/E04/draft-org-tree-counterexample.txt"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "第二幕 · 机房绘制四实体 E-R 图与联系基数",
+      "suggestedMinutes": 27,
+      "location": "lab",
+      "summary": "{{hero.name}}坐回 {{hero.seat}} 工位进入虚拟电脑，对照 O0401 与 O0402 混合订单，在 E-R 图编辑器中拆掉层级树，理清 Cooperative、Product、Customer、Orders 四实体及 1:N、M:N 联系与联系属性。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.er-mapper",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "mentoring",
+          "mood": "calm"
+        },
+        {
+          "roleId": "chen",
+          "activity": "typing",
+          "mood": "thinking"
+        },
+        {
+          "roleId": "tang",
+          "activity": "typing",
+          "mood": "focused"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E04_04",
+          "speakerRoleId": "lu",
+          "text": "预测记录好了就开始改图。记住两条判断准绳：哪些属性属于实体本身（比如商品今日现价 CurrentPrice），哪些属性只有订单和商品成对碰头时才出现（数量 Quantity 与历史成交单价 UnitPrice）。",
+          "mood": "calm",
+          "voiceLineId": "VL_E04_04"
+        },
+        {
+          "id": "DLG_E04_05",
+          "speakerRoleId": "tang",
+          "text": "{{hero.shortName}}，{{partner.seat}} 工位这边核对好了：O0401 买了 P1 和 P5，O0402 又买了 P1，一个订单含多款商品、一款商品跨多张订单，妥妥的 M:N 联系。",
+          "mood": "focused",
+          "voiceLineId": "VL_E04_05"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "跳入第二幕：已补齐第一幕预测记录，直接打开 E-R 图转关系模式工作台编辑实体、基数与联系属性。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯沙盒建模实算课，不触碰真实 SQL Server。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e04_prediction_done"
+          ],
+          "unlockedFiles": [
+            "V:/E04/mixed-order-sample.json",
+            "V:/E04/draft-org-tree-counterexample.txt"
+          ],
+          "labStatePatch": {
+            "predictionChoiceId": "overflow_and_cross_col"
+          }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "第三幕 · 反例报错拦截、五表转换与一单多品实算",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "在工作台亲手触发“未拆 M:N / 重复列 / 漏设复合主码 / 漏存 UnitPrice”动态拦截报错，再逐项修正为五表关系模式，实算验证 O0401=371 元（区别于现价 391 元）与 P1 两单共 8 箱。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.er-mapper",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "chen",
+          "activity": "debugging",
+          "mood": "relieved"
+        },
+        {
+          "roleId": "tang",
+          "activity": "verifying",
+          "mood": "focused"
+        },
+        {
+          "roleId": "lu",
+          "activity": "reviewing",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E04_06",
+          "speakerRoleId": "chen",
+          "text": "刚试了下在 Orders 表塞 ProductID_1 和 ProductID_2 重复列，检验器直接红牌报错——加第 3 种猕猴桃根本装不下，漏存 UnitPrice 还会把 371 元算成 391 元！",
+          "mood": "flustered",
+          "voiceLineId": "VL_E04_06"
+        },
+        {
+          "id": "DLG_E04_07",
+          "speakerRoleId": "lu",
+          "text": "撞墙一次胜过背十遍定义。现在把 Orders—Product 改成 M:N 拆出独立关联表 OrderItem，设好复合主码 (OrderID, ProductID) 和四条外码，重新跑一遍一单多品动态检验。",
+          "mood": "calm",
+          "voiceLineId": "VL_E04_07"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "跳入第三幕：已补齐前置预测与初始错图，可直接触发反例拦截并修正为标准五表关系模式。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯沙盒建模实算课，不触碰真实 SQL Server。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e04_prediction_done"
+          ],
+          "unlockedFiles": [
+            "V:/E04/mixed-order-sample.json",
+            "V:/E04/draft-org-tree-counterexample.txt"
+          ],
+          "labStatePatch": {
+            "predictionChoiceId": "overflow_and_cross_col",
+            "observedErrorCodes": [
+              "ERR_MN_NOT_SPLIT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "第四幕 · 同桌互读、多批发货边界与模式交接",
+      "suggestedMinutes": 20,
+      "location": "office",
+      "summary": "{{hero.name}}与邻座{{partner.name}}交叉读图验算一单多品与一品多单，识别并单列“多批发货（首车 3 箱 + 次车 2 箱）”扩展边界，向陆工交付五表关系模式清单；尾声老周抛问存储位置变更是否改订单，自然衔接 E05。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.er-mapper",
+        "handoff-desk",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "tang",
+          "activity": "peer-review",
+          "mood": "sharp"
+        },
+        {
+          "roleId": "chen",
+          "activity": "handover",
+          "mood": "relieved"
+        },
+        {
+          "roleId": "lu",
+          "activity": "accepting",
+          "mood": "calm"
+        },
+        {
+          "roleId": "zhou",
+          "activity": "visiting",
+          "mood": "curious"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E04_08",
+          "speakerRoleId": "tang",
+          "text": "互检过关：光看这五张表就能算出 O0401 历史总额 371 元、P1 两笔单共 8 箱。不过仓库说 O0401 那 5 箱冰糖橙首车发 3 箱、次车发 2 箱，咱们五张表里没格子记分车批次。",
+          "mood": "sharp",
+          "voiceLineId": "VL_E04_08"
+        },
+        {
+          "id": "DLG_E04_09",
+          "speakerRoleId": "lu",
+          "text": "挑得准。多批发货在首期核心五表范围之外，不要硬塞重复列——在交接回信里把“需扩展 Shipment/ShipmentItem 表或另向仓库核实”单列清楚，交差才算过关。",
+          "mood": "calm",
+          "voiceLineId": "VL_E04_09"
+        },
+        {
+          "id": "DLG_E04_10",
+          "speakerRoleId": "zhou",
+          "text": "太好了，五张表我都看明白了！顺便提前问一句：以后机房要是换块硬盘、调索引或换存储位置，会不会连咱们的订单结构和字段也得重写？下节课麻烦帮我拆清楚！",
+          "mood": "curious",
+          "voiceLineId": "VL_E04_10"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "跳入第四幕：已补齐五表关系模式校验通过与反例修正记录，直接进入业务影响解释与关系模式清单交接。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯沙盒建模实算课，不触碰真实 SQL Server。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e04_prediction_done",
+            "e04_er_convert_passed",
+            "e04_counterexample_fixed"
+          ],
+          "unlockedFiles": [
+            "V:/E04/mixed-order-sample.json"
+          ],
+          "labStatePatch": {
+            "predictionChoiceId": "overflow_and_cross_col",
+            "observedErrorCodes": [
+              "ERR_MN_NOT_SPLIT",
+              "ERR_REPEAT_COLUMNS"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "/assets/e24/xiangjiang.png",
+    "theme": "spark-win11-light",
+    "icons": [
+      {
+        "id": "icon-er-mapper",
+        "appId": "db.er-mapper",
+        "label": "E-R 建模与转关系台",
+        "icon": "diagram",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-business",
+        "appId": "business-viewer",
+        "label": "混合订单单据台",
+        "icon": "receipt",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-mail",
+        "appId": "mail",
+        "label": "星火邮箱",
+        "icon": "mail",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-chat",
+        "appId": "chat",
+        "label": "星火工作群",
+        "icon": "chat",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-handbook",
+        "appId": "handbook",
+        "label": "值班与转换手册",
+        "icon": "book",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-handoff",
+        "appId": "handoff-desk",
+        "label": "关系模式交接台",
+        "icon": "clipboard-check",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-explorer",
+        "appId": "file-explorer",
+        "label": "此电脑 (V:)",
+        "icon": "folder",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-recycle",
+        "appId": "recycle-bin",
+        "label": "回收站",
+        "icon": "trash",
+        "visibleFromAct": "act-1"
+      }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科实习工作区 · E04",
+      "folders": [
+        {
+          "path": "V:/E04",
+          "label": "E04_实验一_ER转关系模型"
+        },
+        {
+          "path": "V:/E04/Drafts",
+          "label": "草稿与反例对照"
+        }
+      ],
+      "files": [
+        {
+          "id": "vfs-e04-sample",
+          "path": "V:/E04/mixed-order-sample.json",
+          "name": "mixed-order-sample.json",
+          "ext": ".json",
+          "sizeLabel": "4.5 KB",
+          "modifiedAt": "2026-09-11 08:25",
+          "content": "O0401(C1陈明远): P1黔阳冰糖橙 5箱×55元(现价59元,桥头社COOP_A) + P5永兴黄桃 2箱×48元(青溪社COOP_B) = 历史总额371元(现价误算391元)\nO0402(C2陈志强): P1黔阳冰糖橙 3箱×59元 + P3湘西高山猕猴桃 1箱×39元 = 216元\n一品多单: P1 共出现在 2 笔订单，累计 8 箱\n扩展边界: O0401 的 P1(5箱) 分 SH01 首车 3 箱(已签收) + SH02 次车 2 箱(待发运)，不在首期五表内。",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e04-draft-org",
+          "path": "V:/E04/Drafts/draft-org-tree-counterexample.txt",
+          "name": "draft-org-tree-counterexample.txt",
+          "ext": ".txt",
+          "sizeLabel": "1.1 KB",
+          "modifiedAt": "2026-09-11 08:15",
+          "content": "【已废弃白板初稿 · 反例留档】\nCooperative -> 1:N -> Product -> 1:N -> Orders\n缺陷：混合订单 O0401 同时包含 COOP_A 的 P1 与 COOP_B 的 P5，挂在单一商品/合作社下会导致 Orders 主键 OrderID 冲突。",
+          "openWith": "handbook",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "MAIL_E04_01",
+          "fromRoleId": "tang",
+          "subject": "【工单 T01 · 实验一】混合订单 O0401 装了两种水果，画 E-R 图前先核对单据",
+          "timestamp": "2026-09-11 08:25",
+          "actId": "act-1",
+          "body": "{{hero.shortName}}，刚把桥头社和青溪社拼在一起的两笔订单整理好了：\n1. O0401（顾客 C1 陈明远）：昨日活动价 5 箱 P1 黔阳冰糖橙（55 元/箱）+ 2 箱 P5 永兴黄桃（48 元/箱），历史总额 371 元；\n2. O0402（顾客 C2 陈志强）：今日现价 3 箱 P1 冰糖橙（59 元/箱）+ 1 箱 P3 猕猴桃（39 元/箱），总额 216 元。\n\n别再画成“合作社→商品→订单”上下级组织架构图了！先做预测再进工作台改 E-R 图。另外仓库提醒 O0401 那 5 箱橙子首车先发 3 箱、次车发 2 箱，注意确认它是不是五表外扩展边界。",
+          "attachments": [
+            "V:/E04/mixed-order-sample.json"
+          ],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt_mn_split",
+              "label": "收到！Orders 与 Product 是 M:N 联系，拆独立表 OrderItem(OrderID, ProductID, Quantity, UnitPrice)，多批发货单列边界说明。",
+              "isCorrect": true,
+              "feedback": "思路完全正确！请到 E-R 建模工作台实际完成转换与一单多品动态校验，再通过交接台正式提交给陆工。"
+            },
+            {
+              "id": "opt_repeat_cols",
+              "label": "直接在 Orders 表加 ProductID_1/Qty_1 和 ProductID_2/Qty_2 就够存 O0401 了，少建一张表更省事。",
+              "isCorrect": false,
+              "feedback": "唐悦秒回：那顾客加购第 3 种猕猴桃怎么办？去工作台点一下“重复列反例”看看动态检验器怎么拦你！"
+            }
+          ]
+        },
+        {
+          "id": "MAIL_E04_02",
+          "fromRoleId": "lu",
+          "subject": "Re: 【工单 T01 · 实验一】关系模式验收四项口径与多批发货边界",
+          "timestamp": "2026-09-11 08:40",
+          "actId": "act-3",
+          "body": "{{hero.name}}、{{partner.name}}，今天机房实验一聚焦概念模型转关系模式，不写建表 SQL。交付前核对四件事：\n1. E-R 图标清 1:N（供货、下单）与 M:N（包含）及联系属性 Quantity/UnitPrice；\n2. 转换为五表关系模式，OrderItem 复合主码 (OrderID, ProductID) 与 4 条外码参照闭合；\n3. 同桌互读直接算出 O0401=371 元（非现价 391 元）与 P1=8 箱；\n4. 多批发货（3+2 箱）单列为七表外扩展说明，绝不夸大核心表覆盖范围。",
+          "attachments": [],
+          "replyMode": "evidence-form",
+          "requiredEvidenceKeys": [
+            "e04_prediction_done",
+            "e04_er_convert_passed",
+            "e04_counterexample_fixed",
+            "e04_business_impact_explained",
+            "e04_handover_submitted"
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        {
+          "id": "ch_neighbor",
+          "name": "邻座私聊（{{hero.shortName}} / {{partner.shortName}}）",
+          "members": [
+            "chen",
+            "tang"
+          ]
+        },
+        {
+          "id": "ch_dev1",
+          "name": "湘农鲜达 · 研发一组",
+          "members": [
+            "chen",
+            "tang",
+            "lu",
+            "xu",
+            "zhou"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "CHAT_E04_01",
+          "channelId": "ch_neighbor",
+          "senderRoleId": "tang",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "{{hero.shortName}}，白板那张“合作社管商品、商品管订单”的草图我先拍下来当反例了，待会改完 E-R 图正好并排对比。",
+          "mood": "amused"
+        },
+        {
+          "id": "CHAT_E04_02",
+          "channelId": "ch_neighbor",
+          "senderRoleId": "chen",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "ACT_E04_PREDICTION_RECORDED",
+          "text": "想通了，往 Orders 里硬塞商品1/商品2 遇到三种水果就崩，看来必须拆独立关联表 OrderItem。",
+          "mood": "thinking"
+        },
+        {
+          "id": "CHAT_E04_03",
+          "channelId": "ch_dev1",
+          "senderRoleId": "lu",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "ACT_E04_ERROR_INTERCEPTED",
+          "text": "校验器拦得好！记住这个报错原因：漏拆 M:N、漏复合主码或漏存 UnitPrice 都会在混合订单上直接暴露。",
+          "mood": "calm"
+        },
+        {
+          "id": "CHAT_E04_04",
+          "channelId": "ch_dev1",
+          "senderRoleId": "lu",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "ACT_E04_SCHEMA_VERIFIED",
+          "text": "五表关系模式动态验算通过！O0401=371 元、P1=8 箱闭合无误。下一步去把业务影响和多批发货边界写进交接台。",
+          "mood": "calm"
+        },
+        {
+          "id": "CHAT_E04_05",
+          "channelId": "ch_dev1",
+          "senderRoleId": "zhou",
+          "actId": "act-4",
+          "triggerOn": "event",
+          "triggerEvent": "ACT_E04_HANDOVER_DONE",
+          "text": "收到五表清单啦！下节课帮我解个惑：以后换硬盘或调整存储位置，会不会连订单字段也要改？",
+          "mood": "curious"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "E04 值班与 E-R 转关系模式速查手册",
+      "sections": [
+        {
+          "id": "hb-rules",
+          "title": "三条核心转换规则（K171）",
+          "content": "1. 强实体转关系：每个实体转换为一张独立关系表，保留主码（PK）与固有属性。\n2. 1:N 联系合入多端：将“1”端实体的主码放入“N”端表中作为外码（FK）。\n3. M:N 联系独立成表：新建关联表（如 OrderItem），将两端主码合为复合主码 (OrderID, ProductID) 并分别设外码，同时携带联系属性（Quantity、UnitPrice）。",
+          "checklist": [
+            {
+              "id": "chk-er-1n",
+              "label": "供货(1:N) → Product 吸纳 CoopID[FK]",
+              "stepId": "coreAction"
+            },
+            {
+              "id": "chk-er-place",
+              "label": "下单(1:N) → Orders 吸纳 CustomerID[FK]",
+              "stepId": "coreAction"
+            },
+            {
+              "id": "chk-er-mn",
+              "label": "包含(M:N) → OrderItem(OrderID[PK,FK], ProductID[PK,FK], Quantity, UnitPrice)",
+              "stepId": "coreAction"
+            }
+          ]
+        },
+        {
+          "id": "hb-boundary",
+          "title": "价格冻结与多批发货边界",
+          "content": "- 价格冻结：Product.CurrentPrice 是商品今日标价（P1=59 元）；OrderItem.UnitPrice 是下单瞬间的历史成交价（O0401 中 P1=55 元）。省略 UnitPrice 会导致 O0401 从 371 元错算为 391 元。\n- 多批发货边界：O0401 中 5 箱冰糖橙分首车 3 箱 + 次车 2 箱发运，不属于核心五表范围，严禁在 OrderItem 硬塞重复列，应单列 Shipment/ShipmentItem 扩展说明。",
+          "checklist": [
+            {
+              "id": "chk-price",
+              "label": "验证 O0401=371 元（非 391 元）",
+              "stepId": "businessImpact"
+            },
+            {
+              "id": "chk-shipment",
+              "label": "交接单单列多批发货扩展边界",
+              "stepId": "deliverable"
+            }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "湘农鲜达 · E04 混合订单与跨社供货单据台",
+      "items": [
+        {
+          "id": "BV_O0401",
+          "label": "混合订单 O0401（一单多品 · 跨两家合作社）",
+          "kind": "slip",
+          "data": {
+            "OrderID": "O0401",
+            "Customer": "C1 陈明远（陈老师A · 麓山路 18 号）",
+            "OrderTime": "2026-09-10 14:00:00",
+            "Items": [
+              {
+                "ProductID": "P1",
+                "ProductName": "黔阳冰糖橙",
+                "Coop": "COOP_A 桥头合作社",
+                "Quantity": 5,
+                "UnitPrice": 55,
+                "CurrentPrice": 59,
+                "LineAmount": 275
+              },
+              {
+                "ProductID": "P5",
+                "ProductName": "永兴黄桃",
+                "Coop": "COOP_B 青溪合作社",
+                "Quantity": 2,
+                "UnitPrice": 48,
+                "CurrentPrice": 48,
+                "LineAmount": 96
+              }
+            ],
+            "HistoricalTotal": "371 元（若误用现价将错算为 391 元，差额 +20 元）"
+          },
+          "notes": "用于验证一单多品、跨社供货及历史成交价冻结。"
+        },
+        {
+          "id": "BV_O0402",
+          "label": "次日订单 O0402（验证一品多单 · P1 累计 8 箱）",
+          "kind": "slip",
+          "data": {
+            "OrderID": "O0402",
+            "Customer": "C2 陈志强（陈老师B · 芙蓉路 28 号）",
+            "OrderTime": "2026-09-11 09:30:00",
+            "Items": [
+              {
+                "ProductID": "P1",
+                "ProductName": "黔阳冰糖橙",
+                "Coop": "COOP_A 桥头合作社",
+                "Quantity": 3,
+                "UnitPrice": 59,
+                "CurrentPrice": 59,
+                "LineAmount": 177
+              },
+              {
+                "ProductID": "P3",
+                "ProductName": "湘西高山猕猴桃",
+                "Coop": "COOP_B 青溪合作社",
+                "Quantity": 1,
+                "UnitPrice": 39,
+                "CurrentPrice": 39,
+                "LineAmount": 39
+              }
+            ],
+            "HistoricalTotal": "216 元（与 O0401 共同验证 P1 跨 2 单累计 8 箱）"
+          },
+          "notes": "验证同名陈老师以 C1/C2 区分，且同一商品 P1 可出现在多笔订单。"
+        },
+        {
+          "id": "BV_SHIPMENT_EXT",
+          "label": "仓库分车备忘（核心五表外扩展边界）",
+          "kind": "document",
+          "data": {
+            "Target": "O0401 · P1 黔阳冰糖橙（订购 5 箱）",
+            "Batch1": "SH01 首车发运 3 箱（2026-09-10 17:30 已签收）",
+            "Batch2": "SH02 次车待发 2 箱（次日冷链补发）",
+            "DesignRule": "首期核心五表不强行塞入发货批次列，交付说明中单列 Shipment / ShipmentItem 扩展建议并向仓库核实。"
+          },
+          "notes": "诚实界定模型边界，防止硬塞重复列。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E04 实验一关系模式交接验收台（提交陆工）",
+      "targetRoleId": "lu",
+      "exportTitle": "星火数科_E04_五表关系模式与边界说明交接单",
+      "checklist": [
+        {
+          "id": "hc-1",
+          "label": "完成动手前预测（判断 Orders 塞重复列/单线的后果）",
+          "stepKind": "prediction",
+          "evidenceKey": "e04_prediction_done"
+        },
+        {
+          "id": "hc-2",
+          "label": "动手编辑 E-R 图并转换为五表关系模式（PK/FK 闭合且通过一单多品实算）",
+          "stepKind": "coreAction",
+          "evidenceKey": "e04_er_convert_passed"
+        },
+        {
+          "id": "hc-3",
+          "label": "复现未拆 M:N/重复列/漏复合主码或漏 UnitPrice 报错拦截并修正通过",
+          "stepKind": "reproducibleErrorAndFix",
+          "evidenceKey": "e04_counterexample_fixed"
+        },
+        {
+          "id": "hc-4",
+          "label": "用 371 vs 391 元、P1 共 8 箱及多批发货边界解释业务影响",
+          "stepKind": "businessImpact",
+          "evidenceKey": "e04_business_impact_explained"
+        },
+        {
+          "id": "hc-5",
+          "label": "向陆工交付五表关系模式清单与多批发货边界说明",
+          "stepKind": "deliverable",
+          "evidenceKey": "e04_handover_submitted"
+        }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e04-predict",
+      "actId": "act-1",
+      "prompt": "动手画图前先预测：混合订单 O0401 同时买了 5 箱桥头社冰糖橙和 2 箱青溪社黄桃，如果把多对多直接塞进 Orders 单表（加 ProductID_1/Qty_1、ProductID_2/Qty_2 重复列）会发生什么？",
+      "choices": [
+        {
+          "id": "overflow_and_cross_col",
+          "label": "顾客加购第 3 种水果立刻装不下（列数写死溢出），且统计 P1 总销量必须横扫多个重复列",
+          "feedback": "预测精准！多对多联系必须拆出独立关联表 OrderItem，每加一种水果纵向新增一行。",
+          "isRecommended": true
+        },
+        {
+          "id": "single_table_works",
+          "label": "两套重复列刚好能装下 O0401 和 O0402，以后再加列就行，不需要建新表",
+          "feedback": "已记下假设。稍后在工作台点开“重复列反例”并加购第 3 种水果，亲眼看表结构怎么报错。"
+        },
+        {
+          "id": "put_qty_on_product",
+          "label": "把购买数量 Quantity 和成交价 UnitPrice 直接写在 Product 商品实体上就行",
+          "feedback": "已记下假设。想想 C1 买 5 箱（55 元）和 C2 买 3 箱（59 元）同时指向 P1 时会不会互相覆盖！"
+        }
+      ],
+      "evidenceKey": "e04_prediction_done"
+    },
+    "coreAction": {
+      "id": "step-e04-convert",
+      "actId": "act-2",
+      "toolId": "db.er-mapper",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在 E-R 建模与转关系台编辑 Cooperative、Product、Customer、Orders 四实体及三条联系（供货 1:N、下单 1:N、包含 M:N 及联系属性 Quantity、UnitPrice），转换为五表关系模式并运行一单多品动态校验。",
+      "sampleValidInput": {
+        "action": "convert_er",
+        "relationshipPatch": {
+          "id": "REL_CONTAINS",
+          "from": "Orders",
+          "to": "Product",
+          "cardinality": "M:N",
+          "bridgeTable": "OrderItem",
+          "attributes": [
+            "Quantity",
+            "UnitPrice"
+          ]
+        }
+      },
+      "passCriteria": "生成 5 张关系表，OrderItem 复合主码为 (OrderID, ProductID) 且含 Quantity 与 UnitPrice，4 条外码参照闭合，动态实算 O0401=371 元、O0402=216 元、P1=8 箱。",
+      "evidenceKey": "e04_er_convert_passed"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e04-error-fix",
+      "actId": "act-3",
+      "toolId": "db.er-mapper",
+      "executionCategory": "sandbox-compute",
+      "errorPrompt": "先用初始“组织架构树（未拆 M:N）”或切换“重复列 / 漏复合主码 / 漏 UnitPrice”反例运行检验，观察检验器用 O0401 混合订单样例数据触发真实报错拦截，再逐项修正至通过。",
+      "errorInput": {
+        "action": "test_anti_pattern",
+        "presetId": "org_tree"
+      },
+      "expectedErrorCode": "ERR_MN_NOT_SPLIT",
+      "fixGuidance": "将 Orders 与 Product 的联系改为 M:N 并拆出 OrderItem(OrderID[PK,FK], ProductID[PK,FK], Quantity, UnitPrice)，重新运行校验。",
+      "fixedInput": {
+        "action": "convert_er",
+        "relationshipPatch": {
+          "id": "REL_CONTAINS",
+          "from": "Orders",
+          "to": "Product",
+          "cardinality": "M:N",
+          "bridgeTable": "OrderItem",
+          "attributes": [
+            "Quantity",
+            "UnitPrice"
+          ]
+        }
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e04_counterexample_fixed"
+    },
+    "businessImpact": {
+      "id": "step-e04-impact",
+      "actId": "act-4",
+      "prompt": "结合动态校验结果，向同事解释：五表关系模式如何保障 O0401 的 371 元历史账目不被涨价改歪、如何支撑 P1 跨单统计 8 箱，以及为什么必须单列多批发货边界？",
+      "linkedResultKeys": [
+        "o0401HistoricalTotal",
+        "o0401CurrentPriceTotal",
+        "p1TotalBoxes",
+        "multiBatchBoundary"
+      ],
+      "rubricPoints": [
+        "OrderItem.UnitPrice 冻结下单成交价，保证 O0401 历史总额 371 元不因 P1 涨价至 59 元被误算为 391 元（避免 20 元账目偏差）",
+        "OrderItem 复合主码 (OrderID, ProductID) 与双外码同时支撑一单多品（O0401 跨两社买 2 果）与一品多单（P1 跨 O0401/O0402 共 8 箱）",
+        "诚实单列多批发货（O0401 首车 3 箱 + 次车 2 箱）不在首期五表范围内，需扩展 Shipment/ShipmentItem 或向仓库核实"
+      ],
+      "choicesOrPrompt": "填写或勾选上述三条业务影响要点并提交核验。",
+      "evidenceKey": "e04_business_impact_explained"
+    },
+    "deliverable": {
+      "id": "step-e04-deliverable",
+      "actId": "act-4",
+      "kind": "schema-handover-report",
+      "targetRoleId": "lu",
+      "title": "五表关系模式清单、同桌互检结论与多批发货边界说明",
+      "requiredEvidenceKeys": [
+        "e04_prediction_done",
+        "e04_er_convert_passed",
+        "e04_counterexample_fixed",
+        "e04_business_impact_explained"
+      ],
+      "acceptanceSummary": "提交经校验通过的 5 张关系模式（含 PK/FK）、O0401=371 元与 P1=8 箱互检结论及多批发货扩展边界说明给陆工验收。",
+      "evidenceKey": "e04_handover_submitted"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.er-mapper",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "title": "混合订单 E-R 图编辑、转关系模式与一单多品动态校验台",
+      "executionLabel": "沙盒实算",
+      "initialModel": {
+        "strategy": "org_tree",
+        "entities": [
+          {
+            "id": "Cooperative",
+            "chineseName": "合作社",
+            "pk": [
+              "CoopID"
+            ],
+            "attributes": [
+              "CoopID",
+              "CoopName",
+              "County",
+              "ContactPhone"
+            ]
+          },
+          {
+            "id": "Product",
+            "chineseName": "商品",
+            "pk": [
+              "ProductID"
+            ],
+            "attributes": [
+              "ProductID",
+              "ProductName",
+              "CurrentPrice",
+              "Unit"
+            ]
+          },
+          {
+            "id": "Customer",
+            "chineseName": "顾客",
+            "pk": [
+              "CustomerID"
+            ],
+            "attributes": [
+              "CustomerID",
+              "CustomerName",
+              "Phone",
+              "Address"
+            ]
+          },
+          {
+            "id": "Orders",
+            "chineseName": "订单",
+            "pk": [
+              "OrderID"
+            ],
+            "attributes": [
+              "OrderID",
+              "OrderTime",
+              "Status"
+            ]
+          }
+        ],
+        "relationships": [
+          {
+            "id": "REL_SUPPLY",
+            "name": "供货",
+            "from": "Cooperative",
+            "to": "Product",
+            "cardinality": "1:N",
+            "attributes": [],
+            "bridgeTable": null
+          },
+          {
+            "id": "REL_PLACE",
+            "name": "下单",
+            "from": "Customer",
+            "to": "Orders",
+            "cardinality": "1:N",
+            "attributes": [],
+            "bridgeTable": null
+          },
+          {
+            "id": "REL_CONTAINS",
+            "name": "包含",
+            "from": "Product",
+            "to": "Orders",
+            "cardinality": "1:N",
+            "attributes": [
+              "Quantity"
+            ],
+            "bridgeTable": null
+          }
+        ]
+      },
+      "sampleData": {
+        "cooperatives": [
+          {
+            "CoopID": "COOP_A",
+            "CoopName": "桥头合作社",
+            "County": "黔阳县",
+            "ContactPhone": "0745-0000001"
+          },
+          {
+            "CoopID": "COOP_B",
+            "CoopName": "青溪合作社",
+            "County": "麻阳县",
+            "ContactPhone": "0745-0000002"
+          },
+          {
+            "CoopID": "COOP_C",
+            "CoopName": "山南合作社",
+            "County": "通道县",
+            "ContactPhone": "0745-0000003"
+          }
+        ],
+        "products": [
+          {
+            "ProductID": "P1",
+            "ProductName": "黔阳冰糖橙",
+            "CoopID": "COOP_A",
+            "CurrentPrice": 59,
+            "Unit": "箱"
+          },
+          {
+            "ProductID": "P3",
+            "ProductName": "湘西高山猕猴桃",
+            "CoopID": "COOP_B",
+            "CurrentPrice": 39,
+            "Unit": "箱"
+          },
+          {
+            "ProductID": "P5",
+            "ProductName": "永兴黄桃",
+            "CoopID": "COOP_B",
+            "CurrentPrice": 48,
+            "Unit": "箱"
+          }
+        ],
+        "customers": [
+          {
+            "CustomerID": "C1",
+            "CustomerName": "陈明远",
+            "PaperSlipAlias": "陈老师",
+            "Phone": "00000000001",
+            "Address": "麓山路 18 号"
+          },
+          {
+            "CustomerID": "C2",
+            "CustomerName": "陈志强",
+            "PaperSlipAlias": "陈老师",
+            "Phone": "00000000002",
+            "Address": "芙蓉路 28 号"
+          }
+        ],
+        "orders": [
+          {
+            "OrderID": "O0401",
+            "CustomerID": "C1",
+            "OrderTime": "2026-09-10 14:00:00",
+            "Status": "待发货"
+          },
+          {
+            "OrderID": "O0402",
+            "CustomerID": "C2",
+            "OrderTime": "2026-09-11 09:30:00",
+            "Status": "已支付"
+          }
+        ],
+        "orderItems": [
+          {
+            "OrderID": "O0401",
+            "ProductID": "P1",
+            "Quantity": 5,
+            "UnitPrice": 55
+          },
+          {
+            "OrderID": "O0401",
+            "ProductID": "P5",
+            "Quantity": 2,
+            "UnitPrice": 48
+          },
+          {
+            "OrderID": "O0402",
+            "ProductID": "P1",
+            "Quantity": 3,
+            "UnitPrice": 59
+          },
+          {
+            "OrderID": "O0402",
+            "ProductID": "P3",
+            "Quantity": 1,
+            "UnitPrice": 39
+          }
+        ],
+        "multiBatchShipmentExtension": {
+          "inCoreSchema": false,
+          "orderId": "O0401",
+          "productId": "P1",
+          "orderedBoxes": 5,
+          "batches": [
+            {
+              "shipmentId": "SH01",
+              "batchNo": 1,
+              "shippedQty": 3,
+              "status": "已签收"
+            },
+            {
+              "shipmentId": "SH02",
+              "batchNo": 2,
+              "shippedQty": 2,
+              "status": "待发运"
+            }
+          ]
+        }
+      },
+      "antiPatternPresets": [
+        {
+          "id": "org_tree",
+          "label": "反例 1：合作社→商品→订单层级树（未拆 M:N）"
+        },
+        {
+          "id": "repeat_columns",
+          "label": "反例 2：Orders 硬塞 ProductID_1/ProductID_2 重复列"
+        },
+        {
+          "id": "missing_unitprice",
+          "label": "反例 3：OrderItem 漏存成交单价 UnitPrice"
+        },
+        {
+          "id": "missing_composite_pk",
+          "label": "反例 4：OrderItem 仅用 OrderID 单列主码"
+        }
+      ]
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E04 实验一《你画的是组织架构图吗》：围绕湘农鲜达混合订单 O0401（P1 5箱×55元 + P5 2箱×48元 = 371元）与 O0402（P1 3箱×59元 + P3 1箱×39元 = 216元），纠偏层级草图与重复列陷阱，绘制四实体 E-R 图并转换为五表关系模式，单列多批发货扩展边界。",
+      "allowedTopics": [
+        "E-R 图实体与 1:N / M:N 基数判断",
+        "联系属性 Quantity 与 UnitPrice 归属",
+        "OrderItem 复合主码与外码参照规则",
+        "重复列反例与历史成交价冻结",
+        "多批发货作为扩展边界的诚实标注"
+      ],
+      "forbiddenHints": [
+        "严禁直接输出完整五表标准答案供学生照抄",
+        "严禁输出建表 SQL DDL 或要求连接真实 SQL Server",
+        "严禁剧透 E05–E24 后续剧情"
+      ]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": [
+          "多对多",
+          "M:N",
+          "拆表",
+          "OrderItem",
+          "重复列"
+        ],
+        "roleId": "lu",
+        "answer": "拿两笔真单据对一下：O0401 一张单买了 P1 和 P5 两种水果，P1 又出现在 O0401 和 O0402 两笔单里。双向都是“多”，如果塞进 Orders 做商品1/商品2 重复列，买第 3 种水果就会溢出；拆成独立关联表并把两端主码合起来做复合主码才能真正解决。"
+      },
+      {
+        "keywords": [
+          "复合主码",
+          "主键",
+          "PK",
+          "外键",
+          "FK"
+        ],
+        "roleId": "lu",
+        "answer": "在订单明细表里，只用 OrderID 做主码会导致同一笔 O0401 装不下第二种水果；只用 ProductID 做主码会导致 P1 只能卖出一单。把 (OrderID, ProductID) 组合为复合主码，再分别设为外码参照 Orders 与 Product，就能同时支持一单多品和一品多单。"
+      },
+      {
+        "keywords": [
+          "单价",
+          "UnitPrice",
+          "371",
+          "391",
+          "涨价",
+          "现价"
+        ],
+        "roleId": "tang",
+        "answer": "Product.CurrentPrice 是今天的标价（59 元），但陈明远老师昨天活动价买的是 55 元！如果明细表不把成交瞬间的 UnitPrice 冻结下来，今天一涨价，昨天 371 元的账就会凭空变成 391 元，多出来的 20 元谁认？"
+      },
+      {
+        "keywords": [
+          "多批发货",
+          "分车",
+          "3箱",
+          "2箱",
+          "边界",
+          "Shipment"
+        ],
+        "roleId": "lu",
+        "answer": "首期核心五表聚焦“订了什么、几箱、按什么价、归哪家社”，并不强行塞入发货批次列。把 O0401 的首车 3 箱 + 次车 2 箱单列为 Shipment/ShipmentItem 扩展建议，并注明当前向仓库核实，就是专业且诚实的建模边界。"
+      },
+      {
+        "keywords": [
+          "组织架构图",
+          "层级",
+          "白板",
+          "陈一航"
+        ],
+        "roleId": "chen",
+        "answer": "哈哈，我一开始也习惯按部门上下级把合作社→商品→订单画成树，结果唐悦拿 O0401 一问我就卡壳了——一单跨了两家合作社，实体之间不是上下级管辖，而是网状的业务联系！"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "VL_E04_01",
+        "roleId": "chen",
+        "actId": "act-1",
+        "text": "看好了，合作社在最上面，下面挂商品，商品下面挂订单——三层结构清清楚楚，谁管谁一眼看透。",
+        "wavUrl": null,
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "VL_E04_02",
+        "roleId": "tang",
+        "actId": "act-1",
+        "text": "等一下，这画的是公司组织架构图吗？手里这张 O0401 订单，陈明远老师一单买了 5 箱桥头社冰糖橙，还拼了 2 箱青溪社永兴黄桃——按这棵树，这张单究竟归哪家合作社？",
+        "wavUrl": null,
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "VL_E04_03",
+        "roleId": "lu",
+        "actId": "act-1",
+        "text": "先别急着擦白板。上机画图之前，在工位上先做预测：如果直接在 Orders 表加重复列，买第 3 种水果和记成交价时会怎样？",
+        "wavUrl": null,
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "VL_E04_04",
+        "roleId": "lu",
+        "actId": "act-2",
+        "text": "预测记录好了就开始改图。分清哪些属性属于实体本身，哪些属性只有订单和商品成对碰头时才出现。",
+        "wavUrl": null,
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "VL_E04_07",
+        "roleId": "lu",
+        "actId": "act-3",
+        "text": "撞墙一次胜过背十遍定义。现在把 Orders—Product 改成 M:N 拆出独立关联表 OrderItem，设好复合主码和四条外码，重新跑一遍一单多品动态检验。",
+        "wavUrl": null,
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "VL_E04_09",
+        "roleId": "lu",
+        "actId": "act-4",
+        "text": "挑得准。多批发货在首期核心五表范围之外，在交接回信里把需要扩展表或向仓库核实单列清楚，交差才算过关。",
+        "wavUrl": null,
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "VL_E04_10",
+        "roleId": "zhou",
+        "actId": "act-4",
+        "text": "太好了，五张表我都看明白了！以后机房要是换块硬盘、调索引或换存储位置，会不会连咱们的订单结构和字段也得重写？下节课麻烦帮我拆清楚！",
+        "wavUrl": null,
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  },
+  "packages": {
+    "teacherDir": "/api/courses/db-principles/episodes/E04/packages?view=teacher",
+    "studentDir": "/api/courses/db-principles/episodes/E04/packages?view=student",
+    "studentZip": "E04-student-package.zip"
+  },
+  "legacyCompatibility": {
+    "runtimeType": "unified-classroom"
+  }
+}

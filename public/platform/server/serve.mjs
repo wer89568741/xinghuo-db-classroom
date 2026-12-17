@@ -12,6 +12,8 @@ import { pythonSampleAdapter, PYTHON_SAMPLE_COURSE } from '../adapters/python-sa
 import { evaluateDefaultCleanupPlan, REAL_DELETE_ENABLED } from '../adapters/env-adapter-interface.js';
 import { createSaveStore } from './save-store.mjs';
 import { DEFAULT_ENV_PREFERENCES, EXP_STATUS, createSchoolReservationFields } from '../core/env-center.js';
+import { DUMMY_EXT_COURSE, dummyExtEnvAdapter } from '../plugins/dummy-ext-test/index.js';
+import { getSchoolReservationCapabilities } from '../core/school-reservation.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -22,24 +24,62 @@ const WEB_ROOT = path.join(AG11_ROOT, 'web');
 const CORE_ROOT = path.join(AG11_ROOT, 'core');
 const ADAPTERS_ROOT = path.join(AG11_ROOT, 'adapters');
 const DESIGN_ROOT = path.join(AG11_ROOT, 'design');
+const SHARED_ROOT = path.join(AG11_ROOT, 'shared');
+const CLASSROOM_ROOT = path.join(AG11_ROOT, 'classroom');
+const PLUGINS_ROOT = path.join(AG11_ROOT, 'plugins');
+const COURSES_ROOT = path.join(AG11_ROOT, 'courses');
+const PACKAGES_ROOT = path.join(AG11_ROOT, 'packages');
+const PLATFORM_ASSETS_ROOT = path.join(AG11_ROOT, 'assets');
 const AG10_ROOT = path.join(REPO_ROOT, 'work', 'antigravity', 'ag10-swarm');
 const PUBLIC_E24_ROOT = path.join(REPO_ROOT, 'public', 'e24');
 
-const HANDOUTS = {
-  'student-pkg/E24-student-package.zip': path.join(REPO_ROOT,'交付','第24课-备份恢复与安全管理-AG13版-学生SQL实验包-20261216.zip'),
-  'student-pkg/E24-manual.pdf': path.join(REPO_ROOT,'work','antigravity','ag06','学生操作手册','第24课_SQLServer备份与还原_学生操作手册.pdf')
-};
+function firstExistingPath(candidates = []) {
+  for (const p of candidates) {
+    if (p && fs.existsSync(p)) return p;
+  }
+  return candidates[0] || '';
+}
+
+function resolveHandoutPath(relPath) {
+  if (relPath === 'student-pkg/E24-student-package.zip') {
+    return firstExistingPath([
+      path.join(PACKAGES_ROOT, 'E24', 'E24-student-package.zip'),
+      path.join(REPO_ROOT, '交付', '第24课-备份恢复与安全管理-AG13版-学生SQL实验包-20261216.zip'),
+    ]);
+  }
+  if (relPath === 'student-pkg/E24-manual.pdf') {
+    return firstExistingPath([
+      path.join(PACKAGES_ROOT, 'E24', 'student', '第24课_SQLServer备份与还原_学生操作手册.pdf'),
+      path.join(REPO_ROOT, 'work', 'antigravity', 'ag06', '学生操作手册', '第24课_SQLServer备份与还原_学生操作手册.pdf'),
+    ]);
+  }
+  return null;
+}
+
+const HANDOUT_KEYS = new Set([
+  'student-pkg/E24-student-package.zip',
+  'student-pkg/E24-manual.pdf',
+]);
 
 // Only these teacher documents are available through the lesson's materials tab.
 const TEACHER_DIR = fs.existsSync(path.join(REPO_ROOT,'教师资料','AG13-一页纸教师讲台速查表.md'))
   ? path.join(REPO_ROOT,'教师资料')
   : path.join(REPO_ROOT,'交付','AG13-第24课-教师资料-20261216');
-const TEACHER_FILES = new Map([
+const TEACHER_DOC_NAMES = [
   'AG13-一页纸教师讲台速查表.md',
   'AG13-一页纸教师讲台速查表.pdf',
   'AG13-第24课-90分钟修订教师讲稿.md',
-  'AG13-操作路径变化对照表与应急手册.md'
-].map(name=>['teacher-ag13/'+name,path.join(TEACHER_DIR,name)]));
+  'AG13-操作路径变化对照表与应急手册.md',
+];
+function resolveTeacherFilePath(relPath) {
+  if (!relPath || !relPath.startsWith('teacher-ag13/')) return null;
+  const name = relPath.slice('teacher-ag13/'.length);
+  if (!TEACHER_DOC_NAMES.includes(name)) return null;
+  return firstExistingPath([
+    path.join(PACKAGES_ROOT, 'E24', 'teacher', name),
+    path.join(TEACHER_DIR, name),
+  ]);
+}
 
 const MIME_TYPES = Object.freeze({
   '.html': 'text/html; charset=utf-8',
@@ -350,61 +390,102 @@ function buildDbCourseCatalog() {
   for (let i = 1; i <= 24; i += 1) {
     const epId = `E${String(i).padStart(2, '0')}`;
     const epDir = path.join(coursesDir, epId);
+    const ag14EpDir = path.join(COURSES_ROOT, epId);
+    const ag14Manifest = safeReadJson(path.join(ag14EpDir, 'manifest.json'));
     const lesson = safeReadJson(path.join(epDir, 'lesson.json')) || {};
     const story = safeReadJson(path.join(epDir, 'story.json')) || {};
     const opening = openingMap.get(epId) || null;
 
-    const stageId = lesson.stageId || `stage${Math.ceil(i / 4)}`;
-    const stageLabel = STAGE_LABELS[stageId] || stageId;
+    const meta = ag14Manifest?.meta || {};
+    const stageId = meta.stageId || lesson.stageId || `stage${Math.ceil(i / 4)}`;
+    const stageLabel = meta.stageLabel || STAGE_LABELS[stageId] || stageId;
     if (!stageSet.has(stageId)) {
       stageSet.set(stageId, { id: stageId, label: stageLabel });
     }
 
     // E24 严禁出现陆工本人（陆工休假，仅课末电话），且优先排列双主角陈一航与唐悦
     const rawRoles = Array.isArray(lesson.roles) ? lesson.roles : ['chen', 'tang', 'xu', 'su'];
-    const cast = sortCastHeroFirst(rawRoles, epId).slice(0, 4);
-    const heroImage = AG10_GENERATED_ART[epId] || FALLBACK_ART_CYCLE[(i - 1) % FALLBACK_ART_CYCLE.length];
+    const cast = ag14Manifest?.cast
+      ? [
+          ...(ag14Manifest.cast.heroes || []).map((h) => ({
+            id: h.id,
+            name: h.name,
+            role: h.deskLabel || '实习生',
+            isHero: true,
+            portrait: h.portrait || ROLE_DIRECTORY[h.id]?.portrait || '',
+            avatar: h.avatar || ROLE_DIRECTORY[h.id]?.avatar || '',
+          })),
+          ...(ag14Manifest.cast.npcs || [])
+            .filter((n) => n.presentInOffice !== false)
+            .map((n) => ({
+              id: n.id,
+              name: n.name,
+              role: n.title || '',
+              isHero: false,
+              portrait: n.portrait || ROLE_DIRECTORY[n.id]?.portrait || '',
+              avatar: n.avatar || ROLE_DIRECTORY[n.id]?.avatar || '',
+            })),
+        ].slice(0, 4)
+      : sortCastHeroFirst(rawRoles, epId).slice(0, 4);
 
-    const acts = Array.isArray(story.acts)
-      ? story.acts.map((a, idx) => ({
+    const heroImage = ag14Manifest?.opening?.page1?.heroImage
+      || AG10_GENERATED_ART[epId]
+      || FALLBACK_ART_CYCLE[(i - 1) % FALLBACK_ART_CYCLE.length];
+
+    const acts = Array.isArray(ag14Manifest?.acts) && ag14Manifest.acts.length
+      ? ag14Manifest.acts.map((a, idx) => ({
           index: idx,
-          actId: a.actId || `act_${idx + 1}`,
-          title: a.title || `阶段 ${idx + 1}`,
-          task: a.summary || a.location || '',
+          actId: a.id || `act-${idx + 1}`,
+          title: a.title || `第 ${idx + 1} 幕`,
+          task: a.summary || '',
           location: a.location || '',
         }))
-      : [];
+      : Array.isArray(story.acts)
+        ? story.acts.map((a, idx) => ({
+            index: idx,
+            actId: a.actId || `act_${idx + 1}`,
+            title: a.title || `阶段 ${idx + 1}`,
+            task: a.summary || a.location || '',
+            location: a.location || '',
+          }))
+        : [];
+
+    const useE24Bridge = epId === 'E24' && ag14Manifest?.legacyCompatibility?.runtimeType !== 'unified-classroom';
 
     episodes.push({
       id: epId,
-      lessonNo: lesson.lessonNo || i,
-      week: lesson.week || Math.ceil(i / 2),
-      tickets: Array.isArray(lesson.tickets) ? lesson.tickets : [],
+      lessonNo: meta.lessonNo || lesson.lessonNo || i,
+      week: meta.week || lesson.week || Math.ceil(i / 2),
+      tickets: Array.isArray(meta.tickets) ? meta.tickets : (Array.isArray(lesson.tickets) ? lesson.tickets : []),
+      knowledgePoints: Array.isArray(meta.knowledgePoints) ? meta.knowledgePoints : (Array.isArray(lesson.knowledgePoints) ? lesson.knowledgePoints : []),
       stageId,
       stageLabel,
       storyTitle: epId === 'E24'
-        ? (opening?.page1?.title || '陆工休假的一天')
-        : (opening?.page1?.title || lesson.storyTitle || story.storyTitle || `第 ${i} 课`),
+        ? (ag14Manifest?.meta?.storyTitle || opening?.page1?.title || '陆工休假的一天')
+        : (meta.storyTitle || opening?.page1?.title || lesson.storyTitle || story.storyTitle || `第 ${i} 课`),
       title: epId === 'E24'
-        ? (opening?.page1?.title || '陆工休假的一天')
-        : (opening?.page1?.title || lesson.storyTitle || lesson.title || `第 ${i} 课`),
+        ? (ag14Manifest?.meta?.storyTitle || opening?.page1?.title || '陆工休假的一天')
+        : (meta.storyTitle || opening?.page1?.title || lesson.storyTitle || lesson.title || `第 ${i} 课`),
       topic: epId === 'E24'
-        ? (opening?.page1?.subtitle || '备份恢复与安全管理')
-        : (lesson.title || opening?.courseTitle || ''),
-      subtitle: lesson.subtitle || opening?.page1?.subtitle || '',
-      room: lesson.room || '教室',
-      format: lesson.calendarFormat || opening?.format || '理论',
-      durationMinutes: lesson.durationMinutes || 90,
+        ? (meta.title || opening?.page1?.subtitle || '备份恢复与安全管理')
+        : (meta.title || lesson.title || opening?.courseTitle || ''),
+      subtitle: meta.subtitle || lesson.subtitle || opening?.page1?.subtitle || '',
+      room: meta.room || lesson.room || '教室',
+      format: meta.format || lesson.calendarFormat || opening?.format || '理论',
+      durationMinutes: meta.durationMinutes || lesson.durationMinutes || 90,
       heroImage,
       launchHero: epId === 'E24' ? '/assets/e24-launch-hero.jpg' : heroImage,
       epilogueArt: epId === 'E24' ? '/assets/ag10/e24_glass_door_pull_epilogue.png' : null,
-      runtimeType: epId === 'E24' ? 'e24-iframe' : 'unified-story',
-      runtimeKind: epId === 'E24' ? 'e24-bridge' : 'unified-story',
+      runtimeType: useE24Bridge ? 'e24-iframe' : 'unified-classroom',
+      runtimeKind: useE24Bridge ? 'e24-bridge' : 'unified-classroom',
+      formalClassroom: true,
+      hasAg14Manifest: Boolean(ag14Manifest),
+      realSqlApplicability: ag14Manifest?.realSql?.applicability || null,
       luAbsentRule: epId === 'E24',
       cast,
       actCount: acts.length,
       acts,
-      openingBadge: opening?.page1?.badge || `第 ${i} 课`,
+      openingBadge: ag14Manifest?.opening?.page1?.badge || opening?.page1?.badge || `第 ${i} 课`,
     });
   }
 
@@ -458,26 +539,36 @@ function makeFileDescriptor(courseId, epId, view, relPath, meta = {}) {
 }
 
 function buildDbEpisodeBundle(epId, view) {
+  const ag14EpDir = safeResolveUnder(COURSES_ROOT, epId);
+  const ag14Manifest = ag14EpDir ? safeReadJson(path.join(ag14EpDir, 'manifest.json')) : null;
+  const ag14PkgDir = safeResolveUnder(PACKAGES_ROOT, epId);
   const epDir = safeResolveUnder(path.join(AG10_ROOT, 'courses'), epId);
-  if (!epDir || !fs.existsSync(epDir)) return null;
+  const hasAg10EpDir = Boolean(epDir && fs.existsSync(epDir));
+  const hasAg14 = Boolean(ag14Manifest || (ag14PkgDir && fs.existsSync(ag14PkgDir)));
+  if (!hasAg10EpDir && !hasAg14) return null;
 
-  const lesson = safeReadJson(path.join(epDir, 'lesson.json')) || {};
-  const story = safeReadJson(path.join(epDir, 'story.json')) || {};
-  const objectives = safeReadJson(path.join(epDir, 'objectives.json')) || null;
-  const dialogue = safeReadJson(path.join(epDir, 'dialogue.json')) || null;
-  const mail = safeReadJson(path.join(epDir, 'mail.json')) || null;
-  const im = safeReadJson(path.join(epDir, 'im.json')) || null;
+  const lesson = (hasAg10EpDir ? safeReadJson(path.join(epDir, 'lesson.json')) : null)
+    || (ag14Manifest?.meta ? { ...ag14Manifest.meta, episodeId: epId } : {});
+  const story = (hasAg10EpDir ? safeReadJson(path.join(epDir, 'story.json')) : null)
+    || (ag14Manifest ? { storyTitle: ag14Manifest.meta?.storyTitle || epId, acts: ag14Manifest.acts || [], opening: ag14Manifest.opening || null } : {});
+  const objectives = (hasAg10EpDir ? safeReadJson(path.join(epDir, 'objectives.json')) : null)
+    || (ag14Manifest?.opening?.page2 ? { objectives: ag14Manifest.opening.page2.objectives || [] } : null);
+  const dialogue = hasAg10EpDir ? (safeReadJson(path.join(epDir, 'dialogue.json')) || null) : null;
+  const mail = (hasAg10EpDir ? safeReadJson(path.join(epDir, 'mail.json')) : null) || ag14Manifest?.apps?.mail || null;
+  const im = (hasAg10EpDir ? safeReadJson(path.join(epDir, 'im.json')) : null) || ag14Manifest?.apps?.chat || null;
   const openingsData = getOpeningsData();
-  const opening = (openingsData.episodes || []).find((e) => e.id === epId) || story.opening || null;
+  const opening = ag14Manifest?.opening || (openingsData.episodes || []).find((e) => e.id === epId) || story.opening || null;
 
   const teacherOnlyList = Array.isArray(lesson.teacherOnlyFiles) ? lesson.teacherOnlyFiles : [];
-  const allEpFiles = listFilesRecursive(epDir);
+  const allEpFiles = hasAg10EpDir ? listFilesRecursive(epDir) : [];
   const files = [];
 
   if (view === 'teacher') {
     if(epId==='E24'){
-      for(const [rel,disk] of TEACHER_FILES){
-        if(!fs.existsSync(disk))continue;
+      for(const name of TEACHER_DOC_NAMES){
+        const rel = 'teacher-ag13/' + name;
+        const disk = resolveTeacherFilePath(rel);
+        if(!disk || !fs.existsSync(disk))continue;
         files.push(makeFileDescriptor('db-principles',epId,'teacher',rel,{
           name:path.basename(disk,'.md'),group:'teacher-docs',size:fs.statSync(disk).size
         }));
@@ -542,10 +633,14 @@ function buildDbEpisodeBundle(epId, view) {
       }));
     }
 
-    // 挂载 AG10 学生独立实验包 ZIP（若存在）
+    // 挂载学生独立实验包 ZIP（优先 AG14 PACKAGES_ROOT，确保独立包/内嵌包/大厅下载三方 SHA256 一致）
     const zipRel = `student-pkg/${epId}-student-package.zip`;
-    const zipDisk = HANDOUTS[zipRel] || path.join(AG10_ROOT, 'student-packages', `${epId}-student-package.zip`);
-    if (fs.existsSync(zipDisk)) {
+    const zipDisk = (epId === 'E24' ? resolveHandoutPath(zipRel) : null)
+      || firstExistingPath([
+        path.join(PACKAGES_ROOT, epId, `${epId}-student-package.zip`),
+        path.join(AG10_ROOT, 'student-packages', `${epId}-student-package.zip`),
+      ]);
+    if (zipDisk && fs.existsSync(zipDisk)) {
       const st = fs.statSync(zipDisk);
       files.push(makeFileDescriptor('db-principles', epId, 'student', zipRel, {
         name: `${epId} 学生独立实验包（ZIP）`,
@@ -583,8 +678,8 @@ function buildDbEpisodeBundle(epId, view) {
           description: '配合 14 页四表学生操作手册使用的课堂实操记录单',
         }));
       }
-      const handbookPath = HANDOUTS['student-pkg/E24-manual.pdf'];
-      if (fs.existsSync(handbookPath)) {
+      const handbookPath = resolveHandoutPath('student-pkg/E24-manual.pdf');
+      if (handbookPath && fs.existsSync(handbookPath)) {
         const st = fs.statSync(handbookPath);
         files.push(makeFileDescriptor('db-principles', epId, 'student', 'student-pkg/E24-manual.pdf', {
           name: '14 页四表学生操作手册（PDF）',
@@ -759,7 +854,280 @@ function serveStaticFile(res, filePath, { download = false, downloadName = null,
   fs.createReadStream(filePath).pipe(res);
 }
 
-async function handleApi(req, res, urlObj) {
+function readJsonBody(req, maxBytes = 65536) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let total = 0;
+    req.on('data', (chunk) => {
+      total += chunk.length;
+      if (total > maxBytes) {
+        reject(new Error('Payload too large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      try {
+        const text = Buffer.concat(chunks).toString('utf8').trim();
+        resolve(text ? JSON.parse(text) : {});
+      } catch {
+        reject(new Error('Invalid JSON payload'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+let cachedAiAgentPromise = null;
+async function getControlledAiAgent() {
+  const agentPath = path.join(SHARED_ROOT, 'ai-audio', 'server-ai-agent.mjs');
+  if (!fs.existsSync(agentPath)) return null;
+  if (!cachedAiAgentPromise) {
+    cachedAiAgentPromise = import('../shared/ai-audio/server-ai-agent.mjs').catch(() => null);
+  }
+  return cachedAiAgentPromise;
+}
+
+let cachedDbAdapterPromise = null;
+async function getControlledDbAdapter(serverCtx = null) {
+  if (serverCtx?.dbAdapter) return serverCtx.dbAdapter;
+  const adapterPath = path.join(__dirname, 'db-adapter.mjs');
+  if (!fs.existsSync(adapterPath)) return null;
+  if (serverCtx?.dbAdapterOptions || serverCtx?.liveExecutor) {
+    if (!serverCtx._customDbAdapterPromise) {
+      serverCtx._customDbAdapterPromise = import('./db-adapter.mjs').then((mod) => {
+        if (typeof mod.createDbAdapter === 'function') {
+          return mod.createDbAdapter({
+            ...(serverCtx.dbAdapterOptions || {}),
+            ...(serverCtx.liveExecutor ? { liveExecutor: serverCtx.liveExecutor } : {}),
+          });
+        }
+        return mod.default || mod;
+      }).catch(() => null);
+    }
+    return serverCtx._customDbAdapterPromise;
+  }
+  if (!cachedDbAdapterPromise) {
+    cachedDbAdapterPromise = import('./db-adapter.mjs').then((mod) => {
+      if (typeof mod.createDbAdapter === 'function') return mod.createDbAdapter({ allowLiveSql: false });
+      return mod.default || mod;
+    }).catch(() => null);
+  }
+  return cachedDbAdapterPromise;
+}
+
+function buildFallbackAg14Manifest(epId) {
+  const epDir = safeResolveUnder(path.join(AG10_ROOT, 'courses'), epId);
+  if (!epDir || !fs.existsSync(epDir)) return null;
+  const lesson = safeReadJson(path.join(epDir, 'lesson.json')) || {};
+  const story = safeReadJson(path.join(epDir, 'story.json')) || {};
+  const objectives = safeReadJson(path.join(epDir, 'objectives.json')) || {};
+  const openingsData = getOpeningsData();
+  const opening = (openingsData.episodes || []).find((e) => e.id === epId) || {};
+  const num = Number(lesson.lessonNo || String(epId).replace(/\D/g, '') || 1);
+  const heroImage = AG10_GENERATED_ART[epId] || '/assets/e24/office.jpg';
+  const rawObjs = Array.isArray(objectives.objectives) ? objectives.objectives : (Array.isArray(opening.page2?.goals) ? opening.page2.goals : []);
+  const normObjs = [0, 1, 2].map((idx) => {
+    const item = rawObjs[idx];
+    return {
+      id: `obj-${idx + 1}`,
+      text: typeof item === 'string' ? item : (item?.text || item?.title || `掌握 ${lesson.title || epId} 的核心方法（目标 ${idx + 1}）`),
+      knowledgePoints: Array.isArray(item?.knowledgePoints) ? item.knowledgePoints : (lesson.knowledgePoints || []),
+      observableEvidence: typeof item === 'object' && item?.evidence ? item.evidence : '完成课堂实操并提交交接单',
+    };
+  });
+  const rawActs = Array.isArray(story.acts) && story.acts.length >= 3 ? story.acts : [
+    { actId: 'act-1', title: '接收任务与问题预测', summary: lesson.subtitle || '明确本课核心任务并做出预测', location: 'office' },
+    { actId: 'act-2', title: '工位实操与反例修复', summary: '在虚拟电脑完成核心操作、触发并修复典型错误', location: 'desktop' },
+    { actId: 'act-3', title: '业务影响研判与交接', summary: '用实验结果解释业务影响并提交工作交接', location: 'desktop' },
+  ];
+  return {
+    contractVersion: 'ag14.lesson.v1',
+    meta: {
+      courseId: 'db-principles',
+      episodeId: epId,
+      lessonNo: num,
+      week: lesson.week || Math.ceil(num / 2),
+      title: lesson.title || epId,
+      storyTitle: lesson.storyTitle || opening.page1?.title || epId,
+      subtitle: lesson.subtitle || opening.page1?.subtitle || lesson.title || epId,
+      tickets: Array.isArray(lesson.tickets) ? lesson.tickets : [],
+      knowledgePoints: Array.isArray(lesson.knowledgePoints) ? lesson.knowledgePoints : [],
+      stageId: lesson.stageId || `stage${Math.ceil(num / 4)}`,
+      stageLabel: STAGE_LABELS[lesson.stageId] || '数据库实训阶段',
+      room: lesson.room || '教室',
+      format: lesson.calendarFormat || '理论',
+      durationMinutes: 90,
+      pacing: {
+        firstHalfMinutes: 45,
+        secondHalfMinutes: 45,
+        hardCountdown: false,
+        routes: {
+          normal: lesson.pacing90Min?.normalRoute || '前45分钟导入与核心操作，后45分钟反例修复与交接。',
+          simplified: lesson.pacing90Min?.simplifiedRoute || '聚焦主线操作与核心错误修复。',
+          extended: lesson.pacing90Min?.extendedRoute || '增加边界条件追问与跨课衔接。',
+          compressed: lesson.pacing90Min?.compressedRoute || '跳过开场直入核心任务。',
+        },
+      },
+    },
+    realSql: {
+      applicability: 'not_applicable',
+      rationale: '兼容回退清单：等待单课 manifest.json 落盘后更新精确真实 SQL 适用性。',
+      sandboxLabel: '教学模拟',
+    },
+    opening: {
+      page1: {
+        badge: opening.page1?.badge || `第 ${num} 课`,
+        title: lesson.storyTitle || opening.page1?.title || epId,
+        subtitle: lesson.title || opening.page1?.subtitle || '',
+        tagline: lesson.subtitle || '',
+        heroImage,
+      },
+      page2: {
+        heading: '本课三条可观察学习目标',
+        objectives: normObjs,
+      },
+    },
+    cast: {
+      heroes: [
+        { id: 'chen', name: '陈一航', shortName: '一航', seat: 'A', deskLabel: '研发一组 · A 工位', partnerId: 'tang', avatar: '/assets/e24/avatar-chen.jpg', portrait: '/assets/e24/portrait-chen.jpg' },
+        { id: 'tang', name: '唐悦', shortName: '唐悦', seat: 'B', deskLabel: '研发一组 · B 工位', partnerId: 'chen', avatar: '/assets/e24/avatar-tang.jpg', portrait: '/assets/e24/portrait-tang.jpg' },
+      ],
+      npcs: [
+        { id: 'xu', name: '许岚', title: '研发主管', presentInOffice: true, avatar: '/assets/e24/avatar-xu.jpg', portrait: '/assets/e24/portrait-xu.jpg' },
+        { id: 'su', name: '苏瑾', title: '测试工程师', presentInOffice: true, avatar: '/assets/e24/avatar-su.jpg', portrait: '/assets/e24/portrait-su.jpg' },
+        { id: 'lu', name: '陆明远', title: '资深工程师', presentInOffice: epId !== 'E24', phoneOnly: epId === 'E24', absenceReason: epId === 'E24' ? '陆工休假，仅结尾电话连线' : '', avatar: '/assets/e24/avatar-lu.jpg', portrait: '/assets/e24/portrait-lu.jpg' },
+      ],
+    },
+    acts: rawActs.map((a, idx) => ({
+      id: a.actId || `act-${idx + 1}`,
+      index: idx + 1,
+      half: idx < Math.ceil(rawActs.length / 2) ? 1 : 2,
+      title: a.title || `第 ${idx + 1} 幕`,
+      suggestedMinutes: Math.max(10, Math.floor(90 / rawActs.length)),
+      location: idx === 0 ? 'office' : 'desktop',
+      summary: a.summary || '',
+      jumpInPatch: {
+        recapText: `已跳至第 ${idx + 1} 幕（模拟模式已补齐前置状态）。`,
+        allowAutoReplayInRealEnv: false,
+        simulatedStatePatch: { completedSteps: [] },
+      },
+    })),
+    desktop: {
+      wallpaper: 'sparktech-win11',
+      icons: [
+        { id: 'ico-lab', appId: 'lab', label: '核心实验台', icon: '⚡' },
+        { id: 'ico-mail', appId: 'mail', label: '星火邮箱', icon: '✉️' },
+        { id: 'ico-chat', appId: 'chat', label: '工作群聊', icon: '💬' },
+        { id: 'ico-hb', appId: 'handbook', label: '值班手册', icon: '📘' },
+        { id: 'ico-biz', appId: 'business-viewer', label: '业务单据', icon: '📋' },
+        { id: 'ico-ho', appId: 'handoff-desk', label: '交接验收', icon: '✅' },
+        { id: 'ico-fs', appId: 'file-explorer', label: '此电脑', icon: '🖥️' },
+      ],
+      vfs: {
+        virtualDriveLabel: `模拟盘 (V:) · 星火数科 ${epId} 工作区`,
+        folders: [],
+        files: [],
+      },
+    },
+    apps: {
+      mail: { inbox: [] },
+      chat: { channels: [{ id: 'team', name: '湘农鲜达项目群', members: ['chen', 'tang', 'xu', 'su'] }], messages: [] },
+      handbook: { title: `${epId} 值班手册`, sections: [{ id: 's1', title: '操作说明', content: lesson.subtitle || '按本课清单执行核心实验。' }] },
+      businessViewer: { title: '业务单据台', items: [] },
+      handoffDesk: {
+        title: `${epId} 任务交接台`,
+        targetRoleId: 'xu',
+        checklist: [
+          { id: 'c1', label: '完成预测', stepKind: 'predict', evidenceKey: `${epId}_predict` },
+          { id: 'c2', label: '完成核心操作', stepKind: 'core_action', evidenceKey: `${epId}_core` },
+          { id: 'c3', label: '完成错误与修复', stepKind: 'error_fix', evidenceKey: `${epId}_errfix` },
+          { id: 'c4', label: '解释业务影响', stepKind: 'business_impact', evidenceKey: `${epId}_impact` },
+          { id: 'c5', label: '提交工作交付', stepKind: 'deliverable', evidenceKey: `${epId}_deliverable` },
+        ],
+      },
+    },
+    fiveStepLoop: {
+      prediction: { id: 'p1', prompt: '请预测本课关键操作前的风险点', choices: [{ id: 'a', label: '直接修改不做核验', feedback: '存在业务风险' }, { id: 'b', label: '先留存证据再按规范验证', isRecommended: true, feedback: '思路正确' }], evidenceKey: `${epId}_predict` },
+      coreAction: { id: 'p2', toolId: 'db.ssms', executionCategory: 'teaching-simulation', prompt: '完成本课核心操作', evidenceKey: `${epId}_core` },
+      reproducibleErrorAndFix: { id: 'p3', toolId: 'db.ssms', errorPrompt: '复现并修复典型错误', expectedErrorCode: 'DEMO_ERR', fixGuidance: '按手册修复', evidenceKey: `${epId}_errfix` },
+      businessImpact: { id: 'p4', prompt: '结合操作结果说明对业务的影响', rubricPoints: ['数据准确性', '可复现性'], evidenceKey: `${epId}_impact` },
+      deliverable: { id: 'p5', kind: 'handoff-report', targetRoleId: 'xu', title: `${epId} 工作交接单`, requiredEvidenceKeys: [`${epId}_predict`, `${epId}_core`, `${epId}_errfix`, `${epId}_impact`], evidenceKey: `${epId}_deliverable` },
+    },
+    lab: { pluginId: 'database', primaryToolId: 'db.ssms', executionCategory: 'teaching-simulation', hasLogicModule: false, config: {} },
+    aiAudio: { characterContext: { episodeSummary: lesson.subtitle || epId }, localFallbackQA: [], voiceLines: [] },
+  };
+}
+
+function buildManifestResponse(courseId, epId) {
+  if (courseId === DUMMY_EXT_COURSE.id && epId === 'D01') {
+    const manifest = safeReadJson(path.join(PLUGINS_ROOT, 'dummy-ext-test', 'manifest.json'));
+    if (!manifest) return null;
+    return {
+      source: 'ag14-plugin-package',
+      logicModuleUrl: '/plugins/dummy-ext-test/lab-logic.js',
+      manifest,
+    };
+  }
+  if (courseId === 'db-principles') {
+    const epDir = safeResolveUnder(COURSES_ROOT, epId);
+    if (epDir && fs.existsSync(path.join(epDir, 'manifest.json'))) {
+      const manifest = safeReadJson(path.join(epDir, 'manifest.json'));
+      if (manifest) {
+        const hasLogic = fs.existsSync(path.join(epDir, 'lab-logic.js'));
+        return {
+          source: 'ag14-course-package',
+          logicModuleUrl: hasLogic ? `/courses/${encodeURIComponent(epId)}/lab-logic.js` : null,
+          manifest,
+        };
+      }
+    }
+    const fallback = buildFallbackAg14Manifest(epId);
+    if (fallback) {
+      return {
+        source: 'ag10-compat-fallback',
+        logicModuleUrl: null,
+        manifest: fallback,
+      };
+    }
+  }
+  return null;
+}
+
+function listAg14PackagesForEpisode(epId, view) {
+  const pkgRoot = safeResolveUnder(PACKAGES_ROOT, epId);
+  if (!pkgRoot || !fs.existsSync(pkgRoot)) return [];
+  const files = [];
+  const subDirName = view === 'teacher' ? 'teacher' : 'student';
+  const targetDir = path.join(pkgRoot, subDirName);
+  if (fs.existsSync(targetDir)) {
+    for (const f of listFilesRecursive(targetDir)) {
+      if (view !== 'teacher' && isTeacherOnlyPath(f.rel)) continue;
+      files.push(makeFileDescriptor('db-principles', epId, view, `ag14-pkg/${subDirName}/${f.rel}`, {
+        name: path.posix.basename(f.rel),
+        group: view === 'teacher' ? 'ag14-teacher-docs' : 'ag14-student-docs',
+        ext: f.ext,
+        size: f.size,
+      }));
+    }
+  }
+  // 学生包 ZIP（位于 packages/E##/E##-student-package.zip）
+  const zipName = `${epId}-student-package.zip`;
+  const zipDisk = path.join(pkgRoot, zipName);
+  if (fs.existsSync(zipDisk)) {
+    const st = fs.statSync(zipDisk);
+    files.push(makeFileDescriptor('db-principles', epId, view, `ag14-pkg/${zipName}`, {
+      name: `${epId} AG14 学生独立资料包（ZIP）`,
+      group: 'student-package',
+      ext: '.zip',
+      size: st.size,
+    }));
+  }
+  return files;
+}
+
+async function handleApi(req, res, urlObj, serverCtx = null) {
   const pathname = urlObj.pathname;
 
   // 1. GET /api/health
@@ -767,7 +1135,8 @@ async function handleApi(req, res, urlObj) {
     return sendJson(res, 200, {
       ok: true,
       service: 'ag11-platform',
-      version: '1.0.0',
+      ag14Ready: true,
+      version: '2.0.0-ag14',
       classroomSaveVersion: 1,
       mode: 'teacher-local',
       environmentCheck: 'on-request',
@@ -775,35 +1144,180 @@ async function handleApi(req, res, urlObj) {
     });
   }
 
+  // 1b. GET /api/platform/school-reservation/capabilities
+  if (pathname === '/api/platform/school-reservation/capabilities') {
+    return sendJson(res, 200, getSchoolReservationCapabilities());
+  }
+
+  // 1c. POST /api/platform/ai/chat（委托 shared/ai-audio/server-ai-agent.mjs：绝不泄密/绝不执行 SQL/关闭后零联网）
+  if (pathname === '/api/platform/ai/chat' && req.method === 'POST') {
+    const body = await readJsonBody(req);
+    if (body.aiEnabled === false) {
+      return sendJson(res, 200, { ok: true, source: 'local-offline-ai-disabled', answer: null });
+    }
+    const aiAgent = await getControlledAiAgent();
+    if (aiAgent && typeof aiAgent.handlePlatformAiChat === 'function') {
+      const result = await aiAgent.handlePlatformAiChat({
+        question: body.question,
+        roleId: body.roleId,
+        roleProfile: body.roleProfile || { id: body.roleId, name: body.roleName || body.roleId, title: body.roleTitle || '' },
+        characterContext: body.characterContext || { episodeSummary: body.episodeSummary || '' },
+        history: body.history || [],
+      });
+      return sendJson(res, 200, { ok: true, ...result });
+    }
+    return sendJson(res, 200, { ok: true, source: 'local-fallback', answer: null, notice: '本机离线回退模式。' });
+  }
+
+  // 1c-2. POST /api/platform/audio/tts（仅阿里云百炼已授权渠道，严禁本地语音推理）
+  if (pathname === '/api/platform/audio/tts' && req.method === 'POST') {
+    const body = await readJsonBody(req);
+    const aiAgent = await getControlledAiAgent();
+    if (aiAgent && typeof aiAgent.handlePlatformBailianTts === 'function') {
+      const result = await aiAgent.handlePlatformBailianTts(body);
+      if (result?.ok && result?.audioBuffer) {
+        res.writeHead(200, { 'Content-Type': result.contentType || 'audio/wav', 'Cache-Control': 'no-store' });
+        res.end(result.audioBuffer);
+        return;
+      }
+      return sendJson(res, 200, { ok: false, fallback: 'subtitle-offline', ...(result || {}) });
+    }
+    return sendJson(res, 200, { ok: false, fallback: 'subtitle-offline', reason: 'tts-unavailable' });
+  }
+
+  // 1d-0. GET /api/platform/db/status（诚实汇报受控实库执行器状态，无执行器明确显示不可用，绝不伪装实测）
+  if (pathname === '/api/platform/db/status' && req.method === 'GET') {
+    const adapter = await getControlledDbAdapter(serverCtx);
+    if (!adapter || typeof adapter.getStatus !== 'function') {
+      return sendJson(res, 200, {
+        ok: true,
+        allowLiveSql: false,
+        hasLiveExecutor: false,
+        executionCategory: 'teaching-simulation',
+        executionLabel: '教学模拟（未接入真实 SQL 执行器）',
+        honestNotice: '本机未配置受控真实 SQL 执行器，不可执行真实 SQL Server 操作；请由教师明确使用教学模拟/沙盒实算模式。',
+      });
+    }
+    const status = await adapter.getStatus();
+    return sendJson(res, 200, { ok: true, ...status });
+  }
+
+  // 1d. POST /api/platform/db/(check|execute|files)（委托 db-sql-engine 独占的 db-adapter.mjs）
+  if ((pathname === '/api/platform/db/check' || pathname === '/api/platform/db/execute' || pathname === '/api/platform/db/files') && req.method === 'POST') {
+    const body = await readJsonBody(req);
+    const adapter = await getControlledDbAdapter(serverCtx);
+    if (!adapter) {
+      return sendJson(res, 200, {
+        ok: false,
+        executionCategory: 'teaching-simulation',
+        executionLabel: '教学模拟（实库适配器未加载）',
+        message: '当前运行于离线安全模拟模式，受控实库适配器尚未加载，不会触碰任何真实 SQL Server 库。',
+      });
+    }
+    if (pathname.endsWith('/check')) {
+      const result = typeof adapter.checkConnection === 'function'
+        ? await adapter.checkConnection(body)
+        : (typeof adapter.getStatus === 'function' ? await adapter.getStatus(body) : { ok: false });
+      return sendJson(res, 200, result);
+    }
+    if (pathname.endsWith('/files')) {
+      const result = typeof adapter.listVerifiedFiles === 'function'
+        ? await adapter.listVerifiedFiles(body)
+        : { ok: false, files: [] };
+      return sendJson(res, 200, result);
+    }
+    const result = typeof adapter.executeControlled === 'function'
+      ? await adapter.executeControlled(body)
+      : { ok: false, message: 'db-adapter 未实现 executeControlled()' };
+    return sendJson(res, 200, result);
+  }
+
   // 2. GET /api/platform/courses
   if (pathname === '/api/platform/courses') {
     const includeDevSamples = urlObj.searchParams.get('includeDevSamples') === '1';
     const dbCourse = buildDbCourseCatalog();
     return sendJson(res, 200, {
-      schemaVersion: '1.0.0',
+      schemaVersion: '2.0.0-ag14',
       platformName: '星火数科 · 沉浸式项目课程教学平台',
       hallHero: '/assets/hall-campus-hero.jpg',
       courses: [dbCourse],
       plannedCourses: PLANNED_COURSES,
-      devSamples: includeDevSamples ? [PYTHON_SAMPLE_COURSE] : [],
+      devSamples: includeDevSamples ? [DUMMY_EXT_COURSE, PYTHON_SAMPLE_COURSE] : [],
       includeDevSamples,
     });
   }
 
-  // 3. GET /api/courses/:courseId/episodes/:epId/(bundle|file|env-check)
-  const epMatch = pathname.match(/^\/api\/courses\/([^/]+)\/episodes\/([^/]+)\/(bundle|file|env-check)$/);
+  // 3. GET /api/courses/:courseId/episodes/:epId/(manifest|packages|bundle|file|env-check)
+  const epMatch = pathname.match(/^\/api\/courses\/([^/]+)\/episodes\/([^/]+)\/(manifest|packages|bundle|file|env-check)$/);
   if (epMatch) {
     const courseId = decodeURIComponent(epMatch[1]);
     const epId = decodeURIComponent(epMatch[2]);
     const action = epMatch[3];
+
+    if (action === 'manifest') {
+      const payload = buildManifestResponse(courseId, epId);
+      if (!payload) {
+        return sendJson(res, 404, { error: `Manifest not found: ${courseId}/${epId}` });
+      }
+      return sendJson(res, 200, payload);
+    }
+
+    if (action === 'packages') {
+      const view = urlObj.searchParams.get('view') === 'teacher' ? 'teacher' : 'student';
+      const files = courseId === 'db-principles' ? listAg14PackagesForEpisode(epId, view) : [];
+      return sendJson(res, 200, {
+        courseId,
+        episodeId: epId,
+        view,
+        isolated: view === 'student',
+        files,
+      });
+    }
 
     if (action === 'bundle') {
       const view = urlObj.searchParams.get('view') === 'teacher' ? 'teacher' : 'student';
       let bundle = null;
       if (courseId === 'db-principles') {
         bundle = buildDbEpisodeBundle(epId, view);
+        if (bundle) {
+          const ag14Files = listAg14PackagesForEpisode(epId, view);
+          if (ag14Files.length) {
+            const existing = Array.isArray(bundle.files) ? bundle.files : [];
+            const seenNames = new Set(
+              existing.map((f) => path.posix.basename(String(f.path || f.name || '')).toLowerCase())
+            );
+            const hasE24ManualPdf = epId === 'E24' && view === 'student' && existing.some((f) => f.path === 'student-pkg/E24-manual.pdf');
+            const deduped = ag14Files.filter((f) => {
+              const base = path.posix.basename(String(f.path || f.name || '')).toLowerCase();
+              if (!base || seenNames.has(base)) return false;
+              if (hasE24ManualPdf && f.ext === '.pdf' && /学生操作手册\.pdf$/i.test(base)) return false;
+              seenNames.add(base);
+              return true;
+            });
+            bundle.files = [...existing, ...deduped];
+          }
+        }
       } else if (courseId === PYTHON_SAMPLE_COURSE.id) {
         bundle = buildPythonSampleBundle(epId, view);
+      } else if (courseId === DUMMY_EXT_COURSE.id) {
+        const mPayload = buildManifestResponse(courseId, epId);
+        if (mPayload) {
+          bundle = {
+            courseId,
+            episodeId: epId,
+            view,
+            isolated: view === 'student',
+            devSample: true,
+            lesson: mPayload.manifest.meta,
+            opening: mPayload.manifest.opening,
+            story: { storyTitle: mPayload.manifest.meta.storyTitle, acts: mPayload.manifest.acts },
+            cast: DUMMY_EXT_COURSE.episodes[0].cast,
+            files: [],
+            envAdapterId: dummyExtEnvAdapter.id,
+            envRunModes: dummyExtEnvAdapter.getRunModes(),
+            envConsoleDescriptor: dummyExtEnvAdapter.getConsoleDescriptor(),
+          };
+        }
       }
       if (!bundle) {
         return sendJson(res, 404, { error: `Episode not found: ${courseId}/${epId}` });
@@ -840,11 +1354,18 @@ async function handleApi(req, res, urlObj) {
       }
 
       if (courseId === 'db-principles') {
+        const ag14EpDir = safeResolveUnder(COURSES_ROOT, epId);
+        const ag14PkgDir = safeResolveUnder(PACKAGES_ROOT, epId);
         const epDir = safeResolveUnder(path.join(AG10_ROOT, 'courses'), epId);
-        if (!epDir || !fs.existsSync(epDir)) {
+        const hasAnyEpSource = Boolean(
+          (ag14EpDir && fs.existsSync(ag14EpDir))
+          || (ag14PkgDir && fs.existsSync(ag14PkgDir))
+          || (epDir && fs.existsSync(epDir))
+        );
+        if (!hasAnyEpSource) {
           return sendJson(res, 404, { error: 'Episode not found' });
         }
-        const lesson = safeReadJson(path.join(epDir, 'lesson.json')) || {};
+        const lesson = (epDir && fs.existsSync(epDir)) ? (safeReadJson(path.join(epDir, 'lesson.json')) || {}) : {};
         const teacherOnlyFiles = Array.isArray(lesson.teacherOnlyFiles) ? lesson.teacherOnlyFiles : [];
 
         // 服务端强隔离：学生视图访问任何教师路径一律返回 403
@@ -853,10 +1374,16 @@ async function handleApi(req, res, urlObj) {
         }
 
         let targetDiskPath = null;
-        if(epId==='E24' && view==='teacher' && TEACHER_FILES.has(relPath)){
-          targetDiskPath=TEACHER_FILES.get(relPath);
-        } else if(epId==='E24' && Object.hasOwn(HANDOUTS,relPath)){
-          targetDiskPath=HANDOUTS[relPath];
+        if (relPath.startsWith('ag14-pkg/')) {
+          const sub = relPath.slice('ag14-pkg/'.length);
+          if (view !== 'teacher' && (sub.startsWith('teacher/') || isTeacherOnlyPath(sub, teacherOnlyFiles))) {
+            return sendJson(res, 403, { error: 'Forbidden: teacher package cannot be accessed in student view' });
+          }
+          targetDiskPath = ag14PkgDir ? safeResolveUnder(ag14PkgDir, sub) : null;
+        } else if(epId==='E24' && view==='teacher' && resolveTeacherFilePath(relPath)){
+          targetDiskPath=resolveTeacherFilePath(relPath);
+        } else if(epId==='E24' && HANDOUT_KEYS.has(relPath)){
+          targetDiskPath=resolveHandoutPath(relPath);
         } else if(epId==='E24' && view==='student' && !/^e24-public\/(?:实验记录\.html|lab\/0[0-7]-[^/\\]+\.sql)$/.test(relPath)){
           return sendJson(res,403,{error:'请使用本课学生资料清单。'});
         } else if (relPath.startsWith('e24-public/')) {
@@ -868,8 +1395,11 @@ async function handleApi(req, res, urlObj) {
         } else if (relPath.startsWith('student-pkg/')) {
           const sub = relPath.slice('student-pkg/'.length);
           if(sub!==epId+'-student-package.zip')return sendJson(res,403,{});
-          targetDiskPath = safeResolveUnder(path.join(AG10_ROOT, 'student-packages'), sub);
-        } else {
+          const ag14Zip = ag14PkgDir ? safeResolveUnder(ag14PkgDir, sub) : null;
+          targetDiskPath = (ag14Zip && fs.existsSync(ag14Zip))
+            ? ag14Zip
+            : safeResolveUnder(path.join(AG10_ROOT, 'student-packages'), sub);
+        } else if (epDir && fs.existsSync(epDir)) {
           targetDiskPath = safeResolveUnder(epDir, relPath);
         }
 
@@ -887,6 +1417,18 @@ async function handleApi(req, res, urlObj) {
       // 安全只读检测：绝不触碰真实 SQL Server，绝不读取 API Key 原文
       const aiConfigured = Boolean(process.env.DASHSCOPE_API_KEY || process.env.AG11_AI_ENDPOINT);
 
+      if (courseId === DUMMY_EXT_COURSE.id) {
+        const ep = DUMMY_EXT_COURSE.episodes.find((e) => e.id === epId);
+        const report = await dummyExtEnvAdapter.runEnvCheck({
+          courseId,
+          epId,
+          episodeTitle: ep?.title || epId,
+          localServiceOk: true,
+          aiConfigured,
+        });
+        return sendJson(res, 200, report);
+      }
+
       if (courseId === PYTHON_SAMPLE_COURSE.id) {
         const ep = PYTHON_SAMPLE_COURSE.episodes.find((e) => e.id === epId);
         const report = await pythonSampleAdapter.runEnvCheck({
@@ -900,15 +1442,19 @@ async function handleApi(req, res, urlObj) {
       }
 
       if (courseId === 'db-principles') {
+        const ag14EpDir = safeResolveUnder(COURSES_ROOT, epId);
+        const ag14Manifest = ag14EpDir ? safeReadJson(path.join(ag14EpDir, 'manifest.json')) : null;
         const epDir = safeResolveUnder(path.join(AG10_ROOT, 'courses'), epId);
-        const lesson = epDir ? safeReadJson(path.join(epDir, 'lesson.json')) : null;
-        const requiredAssets = [
-          path.join(PUBLIC_E24_ROOT, 'assets', 'office.jpg'),
-          path.join(PUBLIC_E24_ROOT, 'assets', 'portrait-chen.jpg'),
-          path.join(PUBLIC_E24_ROOT, 'assets', 'portrait-tang.jpg'),
+        const lesson = (epDir && fs.existsSync(epDir)) ? safeReadJson(path.join(epDir, 'lesson.json')) : null;
+        const assetPairs = [
+          [path.join(PLATFORM_ASSETS_ROOT, 'office', 'scene', 'office.jpg'), path.join(PUBLIC_E24_ROOT, 'assets', 'office.jpg')],
+          [path.join(PLATFORM_ASSETS_ROOT, 'portraits', 'portrait-chen.jpg'), path.join(PUBLIC_E24_ROOT, 'assets', 'portrait-chen.jpg')],
+          [path.join(PLATFORM_ASSETS_ROOT, 'portraits', 'portrait-tang.jpg'), path.join(PUBLIC_E24_ROOT, 'assets', 'portrait-tang.jpg')],
         ];
-        const missingAssets = requiredAssets.filter((p) => !fs.existsSync(p));
-        const voiceDir = path.join(PUBLIC_E24_ROOT, 'voice');
+        const missingAssets = assetPairs.filter(([p1, p2]) => !fs.existsSync(p1) && !fs.existsSync(p2));
+        const platformVoiceDir = path.join(PLATFORM_ASSETS_ROOT, 'voice');
+        const e24VoiceDir = path.join(PUBLIC_E24_ROOT, 'voice');
+        const voiceDir = fs.existsSync(platformVoiceDir) ? platformVoiceDir : e24VoiceDir;
         const audioCount = fs.existsSync(voiceDir)
           ? fs.readdirSync(voiceDir).filter((f) => f.endsWith('.wav')).length
           : 0;
@@ -916,8 +1462,8 @@ async function handleApi(req, res, urlObj) {
         const report = await dbEnvAdapter.runEnvCheck({
           courseId,
           epId,
-          episodeTitle: lesson?.storyTitle || lesson?.title || epId,
-          assetsOk: missingAssets.length === 0 && Boolean(epDir && fs.existsSync(epDir)),
+          episodeTitle: ag14Manifest?.meta?.storyTitle || ag14Manifest?.meta?.title || lesson?.storyTitle || lesson?.title || epId,
+          assetsOk: missingAssets.length === 0 && Boolean(ag14Manifest || (epDir && fs.existsSync(epDir))),
           missingAssetsCount: missingAssets.length,
           audioCount,
           localServiceOk: true,
@@ -1425,6 +1971,12 @@ export function createAg11Server(options = {}) {
   const lesson = createAppServer({qa:options.qa || process.argv.includes('--qa'),fixture:options.fixture,sql:options.sql});
   const envStore = createEnvCenterStore(options.dataDir);
   const saveStore = createSaveStore(envStore.dataDir);
+  const serverCtx = {
+    dbAdapter: options.dbAdapter || null,
+    dbAdapterOptions: options.dbAdapterOptions || null,
+    liveExecutor: options.liveExecutor || null,
+    _customDbAdapterPromise: null,
+  };
   const server = http.createServer(async (req, res) => {
     try {
       const host = req.headers.host;
@@ -1450,8 +2002,15 @@ export function createAg11Server(options = {}) {
         return;
       }
 
-      if (req.method !== 'GET' && req.method !== 'HEAD') {
-        return sendJson(res, 405, { error: 'Method Not Allowed (read-only platform server)' });
+      const allowedPostPaths = new Set([
+        '/api/platform/ai/chat',
+        '/api/platform/audio/tts',
+        '/api/platform/db/check',
+        '/api/platform/db/execute',
+        '/api/platform/db/files',
+      ]);
+      if (req.method !== 'GET' && req.method !== 'HEAD' && !(req.method === 'POST' && allowedPostPaths.has(pathname))) {
+        return sendJson(res, 405, { error: 'Method Not Allowed (controlled platform server)' });
       }
 
       if (pathname === '/favicon.ico') {
@@ -1465,7 +2024,7 @@ export function createAg11Server(options = {}) {
       }
 
       if (pathname.startsWith('/api/')) {
-        await handleApi(req, res, urlObj);
+        await handleApi(req, res, urlObj, serverCtx);
         return;
       }
 
@@ -1494,10 +2053,13 @@ export function createAg11Server(options = {}) {
         return serveStaticFile(res, target);
       }
 
-      // /assets/ag10/* -> 只读映射 work/antigravity/ag10-swarm/art/generated/ 等静态美术资产
+      // /assets/ag10/* -> 优先匹配自包含平台资产 public/platform/assets/keyframes/，兼容回退 work/antigravity/ag10-swarm/art/generated/
       if (pathname.startsWith('/assets/ag10/')) {
         const sub = pathname.slice('/assets/ag10/'.length).replace(/^generated\//, '');
-        let target = safeResolveUnder(path.join(AG10_ROOT, 'art', 'generated'), sub);
+        let target = safeResolveUnder(path.join(PLATFORM_ASSETS_ROOT, 'keyframes'), sub);
+        if (!target || !fs.existsSync(target)) {
+          target = safeResolveUnder(path.join(AG10_ROOT, 'art', 'generated'), sub);
+        }
         if (!target || !fs.existsSync(target)) {
           const fallback = safeResolveUnder(path.join(AG10_ROOT, 'art'), sub);
           if (fallback && /\.(png|jpe?g|webp|svg|gif)$/i.test(fallback) && fs.existsSync(fallback)) {
@@ -1505,6 +2067,51 @@ export function createAg11Server(options = {}) {
           }
         }
         return serveStaticFile(res, target);
+      }
+
+      // /shared/* -> public/platform/shared/
+      if (pathname.startsWith('/shared/')) {
+        const target = safeResolveUnder(SHARED_ROOT, pathname.slice('/shared/'.length));
+        return serveStaticFile(res, target);
+      }
+
+      // /classroom/* -> public/platform/classroom/
+      if (pathname.startsWith('/classroom/')) {
+        const target = safeResolveUnder(CLASSROOM_ROOT, pathname.slice('/classroom/'.length));
+        return serveStaticFile(res, target);
+      }
+
+      // /plugins/* -> public/platform/plugins/
+      if (pathname.startsWith('/plugins/')) {
+        const sub = pathname.slice('/plugins/'.length);
+        if (/(?:^|\/)verify\.mjs$/i.test(sub)) return sendJson(res, 403, { error: 'Forbidden' });
+        const target = safeResolveUnder(PLUGINS_ROOT, sub);
+        return serveStaticFile(res, target);
+      }
+
+      // /courses/* -> public/platform/courses/（仅放行运行所需脚本/清单/静态资源，隔离测试脚本与教师文件）
+      if (pathname.startsWith('/courses/')) {
+        const sub = pathname.slice('/courses/'.length);
+        if (/(?:^|\/)verify\.mjs$/i.test(sub) || isTeacherOnlyPath(sub)) {
+          return sendJson(res, 403, { error: 'Forbidden' });
+        }
+        const target = safeResolveUnder(COURSES_ROOT, sub);
+        return serveStaticFile(res, target);
+      }
+
+      // /assets/platform/* -> public/platform/assets/
+      if (pathname.startsWith('/assets/platform/')) {
+        const target = safeResolveUnder(PLATFORM_ASSETS_ROOT, pathname.slice('/assets/platform/'.length));
+        return serveStaticFile(res, target);
+      }
+
+      // /assets/* -> 优先匹配 public/platform/assets/（如 /assets/office/*、/assets/shoulder/*、/assets/portraits/*、/assets/voice/*），再回退 public/platform/web/assets/
+      if (pathname.startsWith('/assets/')) {
+        const sub = pathname.slice('/assets/'.length);
+        const platformAsset = safeResolveUnder(PLATFORM_ASSETS_ROOT, sub);
+        if (platformAsset && fs.existsSync(platformAsset) && fs.statSync(platformAsset).isFile()) {
+          return serveStaticFile(res, platformAsset);
+        }
       }
 
       // /core/* -> ag11-platform/core/

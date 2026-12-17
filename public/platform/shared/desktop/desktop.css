@@ -1,0 +1,770 @@
+/* ==========================================================================
+   AG14 共享 Windows 11 虚拟电脑桌面与窗口管理器样式
+   零课号/零学科/零路径硬编码；适配 1920×1080、1366×768、1024×768 及 --zoom/--ui-scale
+   ========================================================================== */
+
+.ag-work-desktop,
+.work-desktop {
+  --desk-zoom: var(--zoom, var(--ui-scale, 1));
+  --ui: calc(clamp(13.5px, 0.95vw, 17px) * var(--desk-zoom));
+  --ink: #132f46;
+  --ink2: #364e62;
+  --mute: #5a6f80;
+  --pine: #0b6656;
+  --pine-dark: #074f42;
+  --pine-soft: #e3f2ee;
+  --orange: #ef791d;
+  --orange-soft: #fff1e4;
+  --red: #be2c20;
+  --red-soft: #fdecea;
+  --amber: #9b5d0b;
+  --amber-soft: #fff6dc;
+  --blue: #0d63a5;
+  --blue-soft: #e7f2fb;
+  --line: #cdd9d9;
+  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+
+  font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: var(--ui);
+  line-height: 1.48;
+  color: var(--ink);
+  background: #063668;
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ag-work-desktop *,
+.ag-work-desktop *::before,
+.ag-work-desktop *::after,
+.work-desktop *,
+.work-desktop *::before,
+.work-desktop *::after {
+  box-sizing: border-box;
+}
+
+.ag-work-desktop button,
+.ag-work-desktop input,
+.ag-work-desktop select,
+.ag-work-desktop textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.ag-work-desktop button {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.ag-work-desktop button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ag-work-desktop .spacer {
+  flex: 1 1 auto;
+  min-width: 0.4em;
+}
+
+.ag-work-desktop [hidden],
+.work-desktop [hidden] {
+  display: none !important;
+}
+
+.ag-work-desktop .danger {
+  color: var(--red);
+}
+
+.ag-work-desktop button.green {
+  background: var(--pine) !important;
+  color: #fff !important;
+  border: 1px solid var(--pine) !important;
+  border-radius: 0.45em;
+  padding: 0.4em 0.95em;
+  font-weight: 700;
+}
+
+.ag-work-desktop button.green:hover:not(:disabled) {
+  background: var(--pine-dark) !important;
+  border-color: var(--pine-dark) !important;
+}
+
+.desk-symbols,
+.ag-desk-symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.d-icon,
+.d-line {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+  vertical-align: middle;
+}
+
+.d-line {
+  width: 1.12em;
+  height: 1.12em;
+}
+
+/* ================= 桌面画布与企业壁纸 ================= */
+.desktop-area {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #053464;
+  background-image:
+    var(--ag-desk-wallpaper, none),
+    radial-gradient(ellipse 72% 62% at 78% 22%, rgba(88, 186, 255, 0.34), transparent 62%),
+    radial-gradient(ellipse 66% 58% at 22% 84%, rgba(31, 166, 136, 0.28), transparent 64%),
+    linear-gradient(135deg, #06284d 0%, #0b467e 48%, #0a3663 100%);
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.wall-brand {
+  display: flex;
+  position: absolute;
+  align-items: center;
+  gap: 0.36em;
+  right: 4.1%;
+  top: 6.5%;
+  color: #ffffff;
+  font-weight: 650;
+  font-size: clamp(24px, 2.3vw, 46px);
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 10px rgba(0, 26, 56, 0.55);
+  user-select: none;
+  pointer-events: none;
+}
+
+.wall-brand img,
+.wall-brand .d-icon {
+  width: 1.36em;
+  height: 1.36em;
+  filter: drop-shadow(0 3px 8px rgba(4, 28, 69, 0.35));
+}
+
+.wall-sub {
+  position: absolute;
+  right: 4.2%;
+  top: calc(6.5% + clamp(36px, 3.6vw, 66px));
+  color: rgba(235, 246, 255, 0.86);
+  font-size: clamp(13px, 1.05vw, 18px);
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 6px rgba(0, 18, 42, 0.52);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ================= 桌面图标 ================= */
+.shortcuts {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 8px;
+  max-height: calc(100% - 20px);
+  display: flex;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  gap: 6px 8px;
+  user-select: none;
+  z-index: 1;
+  font-size: clamp(12.5px, var(--ui), 18px);
+}
+
+.shortcuts button {
+  flex: 0 0 auto;
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  gap: 0.24em;
+  width: 6.2em;
+  min-height: 5.1em;
+  max-height: 6.1em;
+  padding: 0.24em 0.16em;
+  line-height: 1.24;
+  color: #ffffff;
+  text-shadow: 0 1px 3px #001022, 0 1px 6px rgba(0, 0, 0, 0.6);
+  border: 1px solid transparent;
+  border-radius: 0.38em;
+  text-align: center;
+}
+
+.shortcuts .d-icon {
+  width: min(2.9em, 6.2vh);
+  height: min(2.9em, 6.2vh);
+  filter: drop-shadow(0 2px 3px rgba(0, 19, 51, 0.35));
+}
+
+.shortcuts button span {
+  max-width: 100%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.shortcuts button:hover,
+.shortcuts button.selected {
+  background: rgba(209, 235, 255, 0.19);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.shortcuts button.selected {
+  background: rgba(182, 227, 255, 0.32);
+}
+
+.shortcuts button:focus-visible {
+  outline: 1px dashed #ffffff;
+  outline-offset: -2px;
+}
+
+.badge-dot {
+  position: absolute;
+  top: 0.12em;
+  right: 1.08em;
+  min-width: 1.55em;
+  height: 1.55em;
+  padding: 0 0.26em;
+  border-radius: 999px;
+  background: #d82622;
+  color: #ffffff;
+  font-size: 0.76em;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #ffffff;
+  text-shadow: none;
+}
+
+/* ================= 窗口框架（四边四角缩放、拖动、双击最大化/还原、无重复全屏钮） ================= */
+.frame {
+  position: absolute;
+  width: min(74em, 91%);
+  height: min(46em, 88%);
+  min-width: 24em;
+  min-height: 18em;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #ffffff;
+  border: 1px solid rgba(23, 46, 72, 0.28);
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(16, 33, 54, 0.24);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.frame.max {
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  border: 0;
+}
+
+.frame:not(.max) {
+  overflow: visible;
+  min-width: min(500px, 96vw);
+  min-height: min(320px, 65dvh);
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.frame.frame-compact:not(.max),
+.frame.frame-shop:not(.max) {
+  width: min(28em, 48%);
+  height: min(37em, 84%);
+  min-width: min(340px, 96vw);
+}
+
+.frame:is(.frame-ssms, .frame-mail, .frame-files, .frame-handbook, .frame-im, .frame-business, .frame-handoff):not(.max) {
+  min-width: min(580px, 96vw);
+  min-height: min(360px, 65dvh);
+}
+
+.frame.front:not(.max) {
+  border-color: rgba(54, 86, 116, 0.48);
+  box-shadow: 0 14px 42px rgba(9, 23, 49, 0.38), 0 1px 6px rgba(17, 56, 88, 0.2);
+}
+
+.frame-title {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 0 0 0.75em;
+  background: #eef1f5;
+  user-select: none;
+  cursor: move;
+  color: #2c3642;
+  font-size: 0.96em;
+  min-width: 0;
+  touch-action: none;
+}
+
+.frame:not(.max) > .frame-title {
+  border-radius: 9px 9px 0 0;
+  overflow: hidden;
+}
+
+.frame.max .frame-title {
+  cursor: default;
+}
+
+.frame.front .frame-title {
+  background: #e7eff9;
+  color: #11283c;
+}
+
+.frame-title strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  margin-left: 0.56em;
+}
+
+.frame-title button {
+  width: 3.05em;
+  height: 2.42em;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.frame-title button .d-line {
+  width: 1em;
+  height: 1em;
+}
+
+.frame-title button:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.frame-title button.close:hover {
+  background: #cc2d27;
+  color: #ffffff;
+}
+
+.frame-body {
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  background: #ffffff;
+}
+
+.frame:not(.max) > .frame-body {
+  border-radius: 0 0 9px 9px;
+}
+
+/* 四边四角缩放抓手 */
+.frame > [data-edge] {
+  position: absolute;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  z-index: 49;
+}
+
+.frame > [data-edge="n"],
+.frame > [data-edge="s"] {
+  left: 8px;
+  right: 8px;
+  height: 10px;
+  cursor: ns-resize;
+}
+
+.frame > [data-edge="w"],
+.frame > [data-edge="e"] {
+  top: 8px;
+  bottom: 8px;
+  width: 10px;
+  cursor: ew-resize;
+}
+
+.frame > [data-edge^="n"] { top: -6px; }
+.frame > [data-edge^="s"] { bottom: -6px; }
+.frame > [data-edge$="w"] { left: -6px; }
+.frame > [data-edge$="e"] { right: -6px; }
+
+.frame > :is([data-edge="ne"], [data-edge="sw"], [data-edge="nw"], [data-edge="se"]) {
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+}
+
+.frame > :is([data-edge="ne"], [data-edge="sw"]) {
+  cursor: nesw-resize;
+}
+
+/* ================= 任务栏 ================= */
+.taskbar {
+  z-index: 35;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.35em;
+  padding: 3px 0;
+  border-top: 1px solid #ffffff;
+  background: linear-gradient(90deg, #eaf3ff, #f4f7fa 47%, #e5f0fb);
+  color: #142334;
+  user-select: none;
+  font-size: clamp(13.5px, var(--ui), 17.5px);
+}
+
+.desk-home,
+.desk-tray,
+.pinned {
+  display: flex;
+  align-items: center;
+  gap: 0.28em;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.desk-home {
+  padding-left: 0.65em;
+}
+
+.desk-tray {
+  justify-self: end;
+}
+
+.taskbar button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.32em;
+  min-width: 2.6em;
+  height: 2.6em;
+  border-radius: 0.34em;
+  flex: none;
+  border: 1px solid transparent;
+}
+
+.taskbar button:hover,
+.taskbar .front,
+.launch-panel button:hover {
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 1px 3px rgba(20, 54, 90, 0.1);
+  border-color: rgba(162, 179, 194, 0.22);
+}
+
+.taskbar button:active .d-icon {
+  transform: scale(0.86);
+}
+
+.taskbar .d-icon {
+  width: 1.95em;
+  height: 1.95em;
+  transition: transform 0.1s;
+}
+
+.taskbar button.running::after {
+  content: "";
+  position: absolute;
+  width: 0.54em;
+  height: 0.21em;
+  border-radius: 2px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #536679;
+}
+
+.taskbar button.front::after {
+  width: 1.25em;
+  background: #0067c0;
+}
+
+.taskbar .badge-dot {
+  top: -0.09em;
+  right: -0.19em;
+}
+
+.taskbar .home {
+  padding-inline: 0.45em;
+  font-weight: 600;
+}
+
+.taskbar .home img,
+.taskbar .home .d-icon {
+  width: 1.48em;
+  height: 1.48em;
+}
+
+/* 环境状态与安静/暂停指示徽标 */
+.desk-env-pill,
+.taskbar .source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  padding: 0.16em 0.62em;
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 700;
+  max-width: 14em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: #e7f2fb;
+  color: #0d63a5;
+  border: 1px solid #b4d4ef;
+}
+
+.desk-env-pill.sim,
+.taskbar .source.sim {
+  background: #fff6dc;
+  color: #9b5d0b;
+  border-color: #e6c67e;
+}
+
+.desk-env-pill.sandbox {
+  background: #e3f2ee;
+  color: #0b6656;
+  border-color: #a9d9cc;
+}
+
+.desk-env-pill.offline,
+.desk-env-pill.warn {
+  background: #fdecea;
+  color: #a82419;
+  border-color: #f0b6b0;
+}
+
+.tray-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0.16em 0.55em;
+  border-radius: 999px;
+  font-size: 0.78em;
+  font-weight: 700;
+  background: #fff4d1;
+  color: #7a4906;
+  border: 1px solid #e5bf6c;
+}
+
+.tray-pill.paused {
+  background: #fdecea;
+  color: #a82419;
+  border-color: #edb0aa;
+}
+
+.desk-clock {
+  text-align: right;
+  font-size: 0.84em;
+  line-height: 1.26;
+  min-width: 5.4em;
+  margin-right: 0.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+.taskbar .show-desk {
+  min-width: 1.2em;
+}
+
+.taskbar .show-desk i {
+  width: 2px;
+  height: 65%;
+  background: #a5b4bf;
+}
+
+.taskbar .show-desk:hover i {
+  background: #1d465f;
+}
+
+/* ================= 开始菜单 ================= */
+.launch-panel {
+  position: absolute;
+  bottom: 0.6em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(243, 247, 253, 0.96);
+  backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 12px;
+  z-index: 46;
+  box-shadow: 0 12px 40px rgba(6, 20, 45, 0.28);
+  overflow: hidden;
+  min-width: min(36em, 94vw);
+  max-width: 96vw;
+}
+
+.launch-panel header {
+  padding: 1.15em 1.6em 0.8em;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+}
+
+.launch-panel > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0 1.2em 1.4em;
+  gap: 0.55em;
+}
+
+.launch-panel > div button {
+  border-radius: 6px;
+  padding: 0.65em 0.4em;
+  font-size: 0.92em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.32em;
+  text-align: center;
+}
+
+.launch-panel .d-icon {
+  width: 2.5em;
+  height: 2.5em;
+  display: block;
+}
+
+.launch-panel footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.6em 1.35em;
+  background: rgba(222, 232, 246, 0.72);
+  border-top: 1px solid rgba(204, 216, 232, 0.65);
+}
+
+.launch-panel footer button {
+  padding: 0.34em 0.72em;
+  border-radius: 6px;
+  border: 1px solid rgba(130, 155, 180, 0.35);
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+.launch-panel .launch-avatar {
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 50%;
+  object-fit: cover;
+  display: inline-grid;
+  place-items: center;
+  background: var(--pine);
+  color: #fff;
+  font-weight: 700;
+  flex: none;
+}
+
+/* ================= 右上角通知 Toast（绝不遮挡 IM 发送区与状态栏） ================= */
+.desk-toast,
+.mail-toast {
+  position: absolute;
+  top: 1.1em;
+  right: 1.1em;
+  bottom: auto;
+  z-index: 48;
+  max-width: min(24em, 88vw);
+  text-align: left;
+  padding: 0.72em 0.95em;
+  border-radius: 0.65em;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #bfd3e4;
+  border-left: 4px solid var(--blue);
+  box-shadow: 0 10px 28px rgba(10, 28, 52, 0.24);
+  display: grid;
+  gap: 0.22em;
+  animation: agDeskToastIn 0.2s ease-out;
+}
+
+.desk-toast b,
+.mail-toast b {
+  font-size: 0.9em;
+  color: var(--ink);
+}
+
+.desk-toast span,
+.mail-toast span {
+  font-size: 0.84em;
+  color: var(--ink2);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes agDeskToastIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 任务栏克制提醒脉冲 */
+.im-pulse { animation: agDeskPulse 1.2s ease-in-out 3; }
+.im-pulse-urgent { animation: agDeskPulseUrgent 0.85s ease-in-out 5; }
+@keyframes agDeskPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(19, 112, 181, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(19, 112, 181, 0.35); }
+}
+@keyframes agDeskPulseUrgent {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+  50% { box-shadow: 0 0 0 5px rgba(217, 119, 6, 0.52); }
+}
+
+/* ================= 窗口窄容器与三档视口适配 (1920/1366/1024) ================= */
+@container (max-width: 910px) {
+  .frame-body :is(.im, .book, .mail-app, .biz-app, .handoff-app) {
+    font-size: min(1em, 1.98cqw);
+  }
+  .frame-body .mail-app:not(.wide) {
+    grid-template-columns: 8.5em 13.5em minmax(0, 1fr);
+  }
+  .frame-body .im,
+  .frame-body .book {
+    grid-template-columns: 12em minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1120px) {
+  .taskbar .pinned { gap: 2px; }
+  .taskbar button { min-width: 2.35em; }
+  .desk-home { padding-left: 0.25em; }
+  .desk-env-pill,
+  .taskbar .source { max-width: 9.5em; font-size: 0.74em; }
+}
+
+@media (max-width: 920px) {
+  .desk-env-pill,
+  .taskbar .source { display: none; }
+  .taskbar .d-icon { width: 1.72em; height: 1.72em; }
+  .taskbar button { min-width: 2.15em; }
+  .desk-clock { display: none; }
+}
+
+.low-perf .launch-panel {
+  backdrop-filter: none;
+  background: #f3f7fd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taskbar .d-icon { transition: none; }
+  .desk-toast, .mail-toast, .im-pulse, .im-pulse-urgent { animation: none; }
+}

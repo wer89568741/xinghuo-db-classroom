@@ -6,10 +6,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-ag16/Xinghuo-AG16-Teacher-20261217.zip"><strong>下载教师整合包</strong></a>　·　
-  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-ag16/Xinghuo-E24-Student-SQL-20261216.zip">学生 SQL 实验包</a>　·　
-  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-ag16/Xinghuo-E24-Quick-Reference-20261216.pdf">讲台速查表 PDF</a>　·　
-  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-ag16/Xinghuo-AG16-Save-Guide-20261217.pdf">存读档速查表 PDF</a>
+  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-semester/Xinghuo-Semester-Teacher-20261217.zip"><strong>下载教师整合包</strong></a>　·　
+  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-semester/Xinghuo-Semester-Students-20261217.zip">全学期学生包</a>　·　
+  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-semester/Xinghuo-E24-Student-SQL-20261217.zip">第 24 课学生包</a>　·　
+  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-semester/Xinghuo-E24-Quick-Reference-20261216.pdf">讲台速查表 PDF</a>　·　
+  <a href="https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-semester/Xinghuo-AG16-Save-Guide-20261217.pdf">存读档速查表 PDF</a>
 </p>
 
 ![第 24 课运行截图。研发一组的办公室里，唐悦提醒陈一航查看主管刚发的邮件](work/antigravity/ag13-classroom-polish/evidence/screenshots/02-office-chen.png)
@@ -40,13 +41,13 @@
 
 ## 第一次上课
 
-[当前发行版 AG14-B + AG16](https://github.com/wer89568741/xinghuo-db-classroom/releases/tag/2026.12.17-ag16) 的课程大厅收录 **24 次课**。第 24 课已接入完整办公室、虚拟电脑和数据库实训，其余 23 次课在大厅提供内容预览。可先翻阅 [全学期课程设计 PDF](work/lesson-demo/湘农鲜达-24次课设计.pdf)。
+[当前发行版 AG14-R2 + AG14-B + AG16](https://github.com/wer89568741/xinghuo-db-classroom/releases/tag/2026.12.17-semester) 已开放 **24 次课**。第 1 至 23 课可在虚拟桌面完成预测、操作、纠错、结果核对和交接导出。第 24 课保留九幕剧情、实验检查点和章节恢复。可先翻阅 [全学期课程设计 PDF](work/lesson-demo/湘农鲜达-24次课设计.pdf)。
 
 1. **教师机**　使用 Windows x64，完整解压教师整合包，双击根目录的 `双击启动课程大厅.cmd`。包内自带 Node.js。
-2. **备课**　选择第 24 课，进入「教学准备」。可先读 [90 分钟讲稿](work/antigravity/ag13-classroom-polish/docs/AG13-第24课-90分钟修订教师讲稿.md)，再按 [应急手册](work/antigravity/ag13-classroom-polish/docs/AG13-操作路径变化对照表与应急手册.md) 检查机房环境。
-3. **学生机**　只分发学生 SQL 实验包，内含 14 页图解手册、`00–07` 脚本和实验记录页。学生用自己的 SQL Server 练习实例和 SSMS 跟做。
+2. **备课**　在大厅选择当次课，进入「教学准备」查看讲稿。以第 24 课为例，可先读 [90 分钟讲稿](work/antigravity/ag13-classroom-polish/docs/AG13-第24课-90分钟修订教师讲稿.md)，再按 [应急手册](work/antigravity/ag13-classroom-polish/docs/AG13-操作路径变化对照表与应急手册.md) 检查机房环境。
+3. **学生机**　解压全学期学生包，按课次分发对应 ZIP。第 24 课学生包内含 14 页图解手册、`00–07` 脚本和实验记录页。学生用自己的 SQL Server 练习实例和 SSMS 跟做。
 
-| 教师演示方式 | 适合的场景 | 数据与文件 |
+| 第 24 课教师演示方式 | 适合的场景 | 数据与文件 |
 | --- | --- | --- |
 | **教学模拟**（默认） | 第一次体验、离线预演、机房临时切换 | 使用模拟数据与虚拟备份文件，无需安装 SQL Server 或填写 API Key |
 | **教师机 SQL Server** | 在「教学准备」完成检测后手动选择 | 在获准的独立练习环境执行 SQL，生成真实备份文件。遇到同名库请保留原库 |
@@ -55,7 +56,7 @@
 
 ### 换班、续讲与重演
 
-在「教学准备 → 实验环境」中为每个班新建实验。换班时选回该班实验，点「继续授课」。旧版大厅如仍在运行，先保存进度并关闭旧服务，再启动新版。
+在「教学准备 → 实验环境」中为每个班新建实验。同一课的不同实验分别保存进度，预演使用独立存档。换班时选回该班实验，点「继续授课」。旧版大厅如仍在运行，先保存进度并关闭旧服务，再启动新版。
 
 在第 24 课的教学模拟中按 <kbd>Esc</kbd>，选择「保存进度」给现场命名。选「章节选择 → 第六幕」会重建改价事故前的课堂，选「读取存档」则回到保存时的现场。跨电脑授课时，先导出模拟档，再到另一台电脑导入副本。真实 SQL Server 数据库和备份不会随模拟档迁移。
 

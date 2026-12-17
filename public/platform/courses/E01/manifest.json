@@ -1,0 +1,1208 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E01",
+    "lessonNo": 1,
+    "week": 1,
+    "title": "入职与工具准备",
+    "storyTitle": "差一分钟",
+    "subtitle": "报到日冲突纸单证据核查、台账覆盖痛点与 SSMS 首次连接辨认",
+    "tickets": [
+      "T01"
+    ],
+    "knowledgePoints": [
+      "K001",
+      "K002"
+    ],
+    "stageId": "stage1",
+    "stageLabel": "第一阶段 · 入职破冰与数据建模",
+    "room": "教室",
+    "format": "理论",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "第1节（0-45分）：两页开场、08:59报到选角、两张冲突纸单预测与证据圈选、三问起草与课程地图；第2节（45-90分）：桥头合作社.xlsx 覆盖重演、DBMS 四职责、SSMS 首次连接正反例辨认、给许岚三问回信与值班手册交接。",
+        "simplified": "基础薄弱班将 Excel 覆盖改为教师大屏步进演示，腾出 8 分钟重点带读 SSMS 首次连接正反例里的 CurrentDb=master 风险。",
+        "extended": "进度较快班追问：若仓库发货单漏写批次号，后续数据表应新增哪类唯一标识？自然衔接 E02 台账混乱与 E03 实体联系。",
+        "compressed": "时间紧张时跳过开场跑步分镜，用 30 秒前情速览直入纸单证据圈选、三问回信与 SSMS 三列核心辨认，66 分钟保底达成 K001/K002 证据。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "not_applicable",
+    "rationale": "E01 为全学期第 1 次教室理论与入职业务认知课（对应 K001、K002），核心教学目标是两张冲突纸单证据缺口核查、台账覆盖引出 DBMS 四职责，以及通过脱敏样例辨认 SQL Server 引擎、SSMS 客户端与首次连接查询输出（@@SERVERNAME / @@VERSION / DB_NAME()），不要求连接或操作真实 SQL Server 实例；个人实机与机房连通实测留待机房课 E08 统一完成。",
+    "sandboxLabel": "沙盒实算"
+  },
+  "opening": {
+    "page1": {
+      "badge": "E01 · 第 1 课 · 工单 T01 · K001 / K002",
+      "title": "差一分钟：入职报到与冲突纸单",
+      "subtitle": "5 箱接单纸条 vs 3 箱“本车已发完”发货登记——能凭 5 - 3 = 2 直接补发吗？",
+      "tagline": "长沙早高峰 08:59 踩点推开星火数科玻璃门，研发一组第一份工单就摆在桌前。",
+      "heroImage": "/assets/e24/glass-door.jpg",
+      "theme": "warm-morning"
+    },
+    "page2": {
+      "heading": "今天在研发一组要亲手完成的三件事",
+      "objectives": [
+        {
+          "id": "OBJ_E01_01",
+          "text": "对照桥头合作社 5 箱接单纸条与仓库 3 箱“本车已发完”发货登记，圈出缺失证据并整理 3 个回电核实问题，拒绝盲目补发 2 箱。",
+          "knowledgePoints": [
+            "K001"
+          ],
+          "observableEvidence": "纸单证据圈选记录（覆盖共同订单号、分车批次语义与收货人/签收缺口）及给主管许岚的三问回信。"
+        },
+        {
+          "id": "OBJ_E01_02",
+          "text": "步进重演桥头合作社.xlsx 两人修改覆盖过程，定位被静默丢失的字段，说出 DBMS 四项核心职责及本学期 48 学时交付标准。",
+          "knowledgePoints": [
+            "K001"
+          ],
+          "observableEvidence": "准确指出第 1 行 P1 品名“黔阳冰糖橙”被旧副本覆盖回“冰糖橙”，并完成业务影响解释。"
+        },
+        {
+          "id": "OBJ_E01_03",
+          "text": "区分 SQL Server 引擎与 SSMS 客户端分工，读懂首次连接查询的服务器名、版本号与当前活动库名，避开 master 建表与截图泄密陷阱。",
+          "knowledgePoints": [
+            "K002"
+          ],
+          "observableEvidence": "完成 5 组脱敏连接样本正反例辨认，并如实登记本课为教学模拟、真实机房连接待 E08 验证。"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": {
+          "x": 0.34,
+          "y": 0.54
+        }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": {
+          "x": 0.62,
+          "y": 0.54
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发一组主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师（带教导师）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "测试工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "sharp"
+      },
+      {
+        "id": "zhou",
+        "name": "老周",
+        "title": "助农项目产品经理",
+        "presentInOffice": false,
+        "phoneOnly": true,
+        "absenceReason": "老周驻点对接桥头合作社与仓库老赵，通过工作群与语音远程同步",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "urgent"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "08:59 踩点报到、双主角选人与认识研发一组",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "早高峰转角指错停车场、并肩拉错写着“推”字的玻璃门后，{{hero.name}}与邻座{{partner.name}}在 08:59 压线报到。主管许岚交办「湘农鲜达」首单急件，要求下班前带三个必须核实的问题回来汇报。",
+      "unlockApps": [
+        "handbook",
+        "chat"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "briefing",
+          "mood": "focused"
+        },
+        {
+          "roleId": "lu",
+          "activity": "sipping_tea",
+          "mood": "calm"
+        },
+        {
+          "roleId": "su",
+          "activity": "checking_monitor",
+          "mood": "smirk"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E01_01",
+          "speakerRoleId": "chen",
+          "text": "前台？顺着这边走，准没错。",
+          "mood": "confident"
+        },
+        {
+          "id": "DLG_E01_02",
+          "speakerRoleId": "tang",
+          "text": "我刚从那边过来。那是停车场。",
+          "mood": "amused"
+        },
+        {
+          "id": "DLG_E01_03",
+          "speakerRoleId": "xu",
+          "text": "我是许岚，研发一组的主管。{{hero.name}}、{{partner.name}}，欢迎入职。周五给合作社看第一版，陆工，两位新人交给你带。",
+          "mood": "focused"
+        },
+        {
+          "id": "DLG_E01_04",
+          "speakerRoleId": "lu",
+          "text": "吃早饭没？别紧张，我第一天也连错过库。",
+          "mood": "calm"
+        },
+        {
+          "id": "DLG_E01_05",
+          "speakerRoleId": "su",
+          "text": "陆工，那次你已经上班八年了。",
+          "mood": "smirk"
+        },
+        {
+          "id": "DLG_E01_06",
+          "speakerRoleId": "xu",
+          "text": "两位先坐工位打开电脑看工单 T01。下班前给我回信，带上三个还没弄明白、必须先向业务方核实的问题。",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已从第 1 幕起点进入：{{hero.name}}（{{hero.seat}} 工位）与邻座{{partner.name}}完成报到并入座研发一组。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为教室理论与模拟课，无需连接真实 SQL Server。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "unlockedFiles": [
+            "V:/SparkTech/Inbox/01-paper-slips-sample.json"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "工位拆单：两张冲突纸单预测、证据圈选与误判修正（K001）",
+      "suggestedMinutes": 30,
+      "location": "desktop",
+      "summary": "进入{{hero.name}}的虚拟公司电脑，查收许岚邮件与老周群聊催单。并排对照桥头合作社 5 箱接单纸条与仓库 3 箱“本车已发完”发货登记，先预测再圈选缺失证据，验证直接补发或草率结单为何出错并修正。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "db.conflict-slips",
+        "handbook",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "mentoring",
+          "mood": "calm"
+        },
+        {
+          "roleId": "su",
+          "activity": "typing",
+          "mood": "focused"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E01_07",
+          "speakerRoleId": "lu",
+          "text": "测试账号开好了。桥头合作社说还差两箱，仓库说发完了，两边都拍了照发在工单里，你们先对照看看。",
+          "mood": "calm"
+        },
+        {
+          "id": "DLG_E01_08",
+          "speakerRoleId": "chen",
+          "text": "五减三，补两箱。这题我小学就会。",
+          "mood": "impulsive"
+        },
+        {
+          "id": "DLG_E01_09",
+          "speakerRoleId": "tang",
+          "text": "先别急着点确认——你先告诉我，这两张单子，是同一单吗？",
+          "mood": "sharp"
+        },
+        {
+          "id": "DLG_E01_10",
+          "speakerRoleId": "lu",
+          "text": "先别发货。{{hero.shortName}}，把两张纸单里靠不住和缺失的地方圈出来，再决定下一通电话问什么。",
+          "mood": "calm"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "跳入第 2 幕：已完成报到进入{{hero.name}}工位电脑，星火邮箱已收到许岚的工单 T01 与两张纸单附件，等待全班预测与圈选证据。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课不执行真实数据库写操作，可安全直接进入工位核查两张纸单。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "unlockedFiles": [
+            "V:/SparkTech/Inbox/01-paper-slips-sample.json",
+            "V:/SparkTech/Inbox/02-excel-overwrite-demo.json"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "台账覆盖重演、DBMS 四职责与 SSMS 首次连接辨认（K001 + K002）",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "步进回放桥头合作社.xlsx 两人覆盖保存模拟，定位丢失的第 1 行品名“黔阳”，引出 DBMS 四职责与 48 学时交付标准；再查收陆工邮件，辨认 5 组 SSMS 首次连接脱敏输出（@@SERVERNAME / @@VERSION / DB_NAME()），避开 master 建表与截图泄密。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "db.conflict-slips",
+        "handbook",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "explaining",
+          "mood": "steady"
+        },
+        {
+          "roleId": "su",
+          "activity": "reviewing",
+          "mood": "alert"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E01_11",
+          "speakerRoleId": "lu",
+          "text": "光靠共享 Excel 也扛不住多人协作。看看桥头合作社.xlsx 的三步回放，两个人都收到保存成功，改动却丢了一半。",
+          "mood": "calm"
+        },
+        {
+          "id": "DLG_E01_12",
+          "speakerRoleId": "lu",
+          "text": "另外，下周进机房前先练会看首次连接的三列：服务器名、版本号、当前库名。看到版本号不等于连对了业务库，停在 master 里建表才是真事故。",
+          "mood": "serious"
+        },
+        {
+          "id": "DLG_E01_13",
+          "speakerRoleId": "su",
+          "text": "提醒一句：以后交环境连接截图，一定先遮挡真实登录名和密码，别把凭据贴进群里。",
+          "mood": "sharp"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "跳入第 3 幕（模拟状态已补齐）：两张冲突纸单已完成圈选并锁定“暂缓核对”，现在进入 Excel 覆盖重演与 SSMS 首次连接脱敏样本辨认。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为教室教学模拟与脱敏样本辨认，不触碰真实 SQL Server。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e01_prediction_done",
+            "e01_slips_verified"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/Inbox/01-paper-slips-sample.json",
+            "V:/SparkTech/Inbox/02-excel-overwrite-demo.json",
+            "V:/SparkTech/Inbox/03-ssms-first-connection-samples.json"
+          ],
+          "labStatePatch": {
+            "predictionChoice": "hold_and_verify",
+            "slipDecision": "hold_and_verify",
+            "slipVerified": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "三问回信交付许岚、领取值班手册与全学期起点交接",
+      "suggestedMinutes": 20,
+      "location": "desktop",
+      "summary": "{{hero.name}}与{{partner.name}}汇总业务影响依据，在星火邮箱向主管许岚发送包含事实/假设/待补字段、三个核实问题与诚实环境状态的三问回信，并接过陆工末页写着“打我电话”的《研发一组值班手册》。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "db.conflict-slips",
+        "handoff-desk",
+        "handbook",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "reviewing_folder",
+          "mood": "approving"
+        },
+        {
+          "roleId": "lu",
+          "activity": "handing_handbook",
+          "mood": "warm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E01_14",
+          "speakerRoleId": "xu",
+          "text": "这三问抓住了订单号、分车批次和签收凭据，我先收进蓝文件夹，老周马上按这三条回电合作社和仓库。",
+          "mood": "approving"
+        },
+        {
+          "id": "DLG_E01_15",
+          "speakerRoleId": "lu",
+          "text": "这本值班手册你们先拿着，最后一页现在只有四个字——打我电话。以后每修好一桩麻烦，咱们就往前面多添一页。",
+          "mood": "warm"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "跳入第 4 幕（模拟状态已补齐）：纸单核查、台账覆盖与 SSMS 首次连接辨认均已完成，请直接在邮箱与交接验收台完成三问回信与交付导出。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式不自动补跑写操作；本课交接仅导出脱敏教学记录。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e01_prediction_done",
+            "e01_slips_verified",
+            "e01_excel_overwrite_verified",
+            "e01_ssms_samples_verified"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/Inbox/01-paper-slips-sample.json",
+            "V:/SparkTech/Inbox/02-excel-overwrite-demo.json",
+            "V:/SparkTech/Inbox/03-ssms-first-connection-samples.json"
+          ],
+          "labStatePatch": {
+            "predictionChoice": "hold_and_verify",
+            "slipDecision": "hold_and_verify",
+            "slipVerified": true,
+            "excelStep": 2,
+            "excelDiffVerified": true,
+            "ssmsVerified": true
+          }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "/assets/e24/office.jpg",
+    "theme": "sparktech-win11-light",
+    "icons": [
+      {
+        "id": "icon-mail",
+        "appId": "mail",
+        "label": "星火邮箱",
+        "icon": "mail"
+      },
+      {
+        "id": "icon-chat",
+        "appId": "chat",
+        "label": "星火工作群",
+        "icon": "chat"
+      },
+      {
+        "id": "icon-slips",
+        "appId": "db.conflict-slips",
+        "label": "单据核查台",
+        "icon": "lab"
+      },
+      {
+        "id": "icon-viewer",
+        "appId": "business-viewer",
+        "label": "业务单据夹",
+        "icon": "doc"
+      },
+      {
+        "id": "icon-handbook",
+        "appId": "handbook",
+        "label": "值班手册",
+        "icon": "book"
+      },
+      {
+        "id": "icon-handoff",
+        "appId": "handoff-desk",
+        "label": "交接验收台",
+        "icon": "check"
+      },
+      {
+        "id": "icon-explorer",
+        "appId": "file-explorer",
+        "label": "此电脑 (V:)",
+        "icon": "folder"
+      },
+      {
+        "id": "icon-recycle",
+        "appId": "recycle-bin",
+        "label": "回收站",
+        "icon": "trash"
+      }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科研发一组工作区",
+      "folders": [
+        {
+          "path": "V:/SparkTech/Inbox",
+          "label": "工单 T01 附件"
+        },
+        {
+          "path": "V:/SparkTech/Drafts",
+          "label": "实习生草稿箱"
+        },
+        {
+          "path": "V:/SparkTech/Templates",
+          "label": "交接与检查模板"
+        }
+      ],
+      "files": [
+        {
+          "id": "vfs-slip-json",
+          "path": "V:/SparkTech/Inbox/01-paper-slips-sample.json",
+          "name": "桥头合作社与仓库两张纸单对照.json",
+          "ext": ".json",
+          "sizeLabel": "2.4 KB",
+          "modifiedAt": "2026-09-08 09:05",
+          "openWith": "db.conflict-slips",
+          "deletableInRecycleBin": false,
+          "isVirtual": true,
+          "content": "9月8日 桥头合作社接单纸条：黔阳冰糖橙 5 箱，收货人陈老师（缺共同订单号/客户号） vs 仓库发货登记：黔阳冰糖橙 3 箱，收货人陈老师，备注“本车已发完”（缺共同订单号/签收凭据）。"
+        },
+        {
+          "id": "vfs-excel-json",
+          "path": "V:/SparkTech/Inbox/02-excel-overwrite-demo.json",
+          "name": "桥头合作社.xlsx（覆盖模拟副本）",
+          "ext": ".json",
+          "sizeLabel": "1.8 KB",
+          "modifiedAt": "2026-09-08 09:18",
+          "openWith": "db.conflict-slips",
+          "deletableInRecycleBin": false,
+          "isVirtual": true,
+          "content": "状态0：P1冰糖橙5箱/2箱；状态1：陈一航改第1行为黔阳冰糖橙；状态2：唐悦用旧副本改第2行为4箱覆盖保存，导致第1行“黔阳”静默丢失。"
+        },
+        {
+          "id": "vfs-ssms-samples",
+          "path": "V:/SparkTech/Inbox/03-ssms-first-connection-samples.json",
+          "name": "SSMS首次连接输出脱敏正反例.json",
+          "ext": ".json",
+          "sizeLabel": "2.9 KB",
+          "modifiedAt": "2026-09-08 09:40",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true,
+          "content": "标准参考查询：SELECT @@SERVERNAME AS ServerName, @@VERSION AS SqlVersion, DB_NAME() AS CurrentDb;（教学模拟脱敏样例，非真实数据库输出）。"
+        },
+        {
+          "id": "vfs-scratch-note",
+          "path": "V:/SparkTech/Drafts/草稿-直接补发2箱备忘.txt",
+          "name": "草稿-直接补发2箱备忘.txt",
+          "ext": ".txt",
+          "sizeLabel": "0.3 KB",
+          "modifiedAt": "2026-09-08 09:12",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true,
+          "content": "【待作废草稿】5 - 3 = 2，准备直接给陈老师补发 2 箱冰糖橙。（提示：未经核对订单号与分车批次，可将此练习废稿移入回收站）"
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "MAIL_E01_01",
+          "fromRoleId": "xu",
+          "subject": "【工单 T01】欢迎入职研发一组：请先核对桥头合作社两张单据并提交三个问题",
+          "timestamp": "2026-09-08 09:05",
+          "actId": "act-2",
+          "body": "{{hero.name}}、{{partner.name}}，欢迎加入星火数科研发一组，接下来一学期我们共同负责「湘农鲜达」助农生鲜直供项目，距助农直播还有 100 天。\n\n老周刚转来两张原始纸单：一张是桥头合作社 9 月 8 日手写接单纸条（黔阳冰糖橙 5 箱，收货人陈老师）；另一张是仓库同日发货登记（3 箱，收货人陈老师，备注“本车已发完”）。合作社催着问要不要立刻补发 2 箱。\n\n先不要急着替业务方拍板发货。请先核查证据缺口，下班前给我回信写清：1 条已知事实、1 条未证实假设、1 个待补记字段，以及回电合作社和仓库前必须先核实的 3 个问题。",
+          "attachments": [
+            {
+              "name": "桥头合作社与仓库两张纸单对照.json",
+              "path": "V:/SparkTech/Inbox/01-paper-slips-sample.json"
+            },
+            {
+              "name": "桥头合作社.xlsx（覆盖模拟副本）",
+              "path": "V:/SparkTech/Inbox/02-excel-overwrite-demo.json"
+            }
+          ],
+          "replyMode": "evidence-form",
+          "replyOptions": [
+            {
+              "id": "reship_now",
+              "label": "建议立刻补发 2 箱冰糖橙，先安抚合作社",
+              "isCorrect": false,
+              "feedback": "许岚退回：两张纸单缺共同订单号和批次记录，若另 2 箱已在下一车或属同名顾客，盲目补发会造成生鲜发重损耗。"
+            },
+            {
+              "id": "close_complete",
+              "label": "仓库已写“本车已发完”，建议直接按已发完结单",
+              "isCorrect": false,
+              "feedback": "许岚退回：“本车已发完”不等于“整单已发完”，直接结单若实际漏发 2 箱将引发客户投诉。"
+            },
+            {
+              "id": "hold_and_verify",
+              "label": "暂缓补发与结单，附上事实/假设/待补字段与三个待核实问题",
+              "isCorrect": true,
+              "feedback": "许岚确认归档：三问覆盖共同订单号与同名顾客、分车批次语义及实际签收凭据，老周可据此一次回电核清。"
+            }
+          ],
+          "requiredEvidenceKeys": [
+            "e01_prediction_done",
+            "e01_slips_verified",
+            "e01_business_impact_explained"
+          ]
+        },
+        {
+          "id": "MAIL_E01_02",
+          "fromRoleId": "lu",
+          "subject": "【工具准备 · K002】SSMS 首次连接别看错列，顺便把脱敏样例收好",
+          "timestamp": "2026-09-08 09:40",
+          "actId": "act-3",
+          "body": "{{hero.name}}、{{partner.name}}，今天教室里先不直接连机房实库，但下周进机房前必须先练会看懂首次连接的查询结果。\n\n记住三条底线：\n1. SQL Server 数据库引擎（服务端）和 SSMS（客户端窗口）是两套组件；\n2. @@VERSION 只看引擎版本号，绝不代表当前业务库名，当前库名必须看 DB_NAME()；\n3. 刚连上默认常落入 master 系统库，严禁在 master 里新建练习表；提交连接截图必须先脱敏遮挡真实登录账号与口令。",
+          "attachments": [
+            {
+              "name": "SSMS首次连接输出脱敏正反例.json",
+              "path": "V:/SparkTech/Inbox/03-ssms-first-connection-samples.json"
+            }
+          ],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "ack_ssms_rules",
+              "label": "收到陆工提醒：已完成 5 组脱敏样例辨认，本机真实连接标为“待机房 E08 验证”",
+              "isCorrect": true,
+              "feedback": "陆工点赞：先把口径和习惯立住，下周进机房就不容易踩坑。"
+            }
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        {
+          "id": "ch-neighbor",
+          "name": "邻座私信（{{partner.name}}）",
+          "members": [
+            "chen",
+            "tang"
+          ]
+        },
+        {
+          "id": "ch-workgroup",
+          "name": "研发一组 · 湘农鲜达工单群",
+          "members": [
+            "xu",
+            "lu",
+            "su",
+            "zhou",
+            "chen",
+            "tang"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "IM_E01_01",
+          "channelId": "ch-neighbor",
+          "senderRoleId": "partner",
+          "actId": "act-2",
+          "triggerOn": "act-enter",
+          "text": "门的事儿，咱俩说好了别写进周报啊。顺手提醒你：许姐的工单 T01 刚到邮箱，咱们先别急着按 5-3=2 下结论。",
+          "mood": "amused"
+        },
+        {
+          "id": "IM_E01_02",
+          "channelId": "ch-workgroup",
+          "senderRoleId": "zhou",
+          "actId": "act-2",
+          "triggerOn": "act-enter",
+          "text": "桥头合作社负责人刚又发语音催问陈老师那两箱冰糖橙怎么处理，仓库老赵坚持说本车已经装完发走了。辛苦{{hero.name}}和{{partner.name}}先看附件纸单，给我三个能打回去核实的问题。",
+          "mood": "urgent"
+        },
+        {
+          "id": "IM_E01_03",
+          "channelId": "ch-workgroup",
+          "senderRoleId": "zhou",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "evt_e01_mistake_reship",
+          "text": "等等！要是另外 2 箱已经在第二辆车上或者属于另一位陈老师，现在补发两箱生鲜就会发重损耗！先核对单号和批次再拍板！",
+          "mood": "urgent"
+        },
+        {
+          "id": "IM_E01_04",
+          "channelId": "ch-neighbor",
+          "senderRoleId": "partner",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "evt_e01_mistake_close",
+          "text": "先别急着结单——仓库纸条写的是“本车已发完”，不是“整单已发完”。咱们把两张单子的缺口圈全再回信。",
+          "mood": "sharp"
+        },
+        {
+          "id": "IM_E01_05",
+          "channelId": "ch-workgroup",
+          "senderRoleId": "su",
+          "actId": "act-3",
+          "triggerOn": "act-enter",
+          "text": "提醒一句：看首次连接样例时盯紧 DB_NAME() 不是 master，以后交环境截图一定先遮挡真实登录账号和密码。",
+          "mood": "sharp"
+        },
+        {
+          "id": "IM_E01_06",
+          "channelId": "ch-workgroup",
+          "senderRoleId": "lu",
+          "actId": "act-4",
+          "triggerOn": "event",
+          "triggerEvent": "evt_e01_handover_accepted",
+          "text": "漂亮，第一份三问回信已经进了许姐的蓝文件夹。值班手册放你们桌角了，末页写着“打我电话”。下节课咱们拆老周发来的三份 Excel 台账！",
+          "mood": "warm"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "研发一组值班手册 · E01 起点页",
+      "sections": [
+        {
+          "id": "hb-1",
+          "title": "守则 1：先核证据再动业务（K001）",
+          "content": "遇到两张纸单数量不一致时，绝不凭口头心算（5-3=2）直接补发，也不把“本车已发完”偷换为“整单已发完”。必须先核清：唯一订单号、分车批次语义、收货人签收凭据。",
+          "checklist": [
+            {
+              "id": "chk-hb-1",
+              "label": "完成两张纸单预测并锁定暂缓核对",
+              "stepId": "prediction"
+            },
+            {
+              "id": "chk-hb-2",
+              "label": "圈选缺失共同订单号、“本车已发完”及签收/同名缺口",
+              "stepId": "coreAction"
+            }
+          ]
+        },
+        {
+          "id": "hb-2",
+          "title": "守则 2：为什么团队不能靠共享 Excel 记账（DBMS 四职责）",
+          "content": "共享副本先后保存会导致“同名不一致”与“后写静默覆盖前写（丢失更新）”。数据库管理系统（DBMS）提供：统一存储、并发控制、完整性约束、故障恢复四项核心能力。",
+          "checklist": [
+            {
+              "id": "chk-hb-3",
+              "label": "定位桥头合作社.xlsx 第 1 行被静默覆盖的“黔阳”二字",
+              "stepId": "businessImpact"
+            }
+          ]
+        },
+        {
+          "id": "hb-3",
+          "title": "守则 3：SQL Server 首次连接三列与脱敏红线（K002）",
+          "content": "区分 SQL Server 数据库引擎（服务端）与 SSMS（客户端）。执行 SELECT @@SERVERNAME, @@VERSION, DB_NAME() 时：@@VERSION 只看版本号，DB_NAME() 才是当前活动库名；严禁在 master 系统库建表；截图必须遮挡真实账号密码。",
+          "checklist": [
+            {
+              "id": "chk-hb-4",
+              "label": "完成 5 组首次连接脱敏样本辨认并如实登记待机房验证",
+              "stepId": "deliverable"
+            }
+          ]
+        },
+        {
+          "id": "hb-4",
+          "title": "全学期交付与考核口径（48 学时 / 10 张工单）",
+          "content": "48 学时分布：概述与关系模型 8 + 规范化设计 6 + SQL 与数据库对象 16 + 程序设计 8 + 保护技术 6 + 综合应用 4。交付三底线：独立做、换机跑（异库首跑通、同库再跑不报错）、说得清；期末闭卷综合题占 40%。"
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "工单 T01 业务单据与脱敏样本夹",
+      "items": [
+        {
+          "id": "bv-slip-coop",
+          "label": "单据 A · 桥头合作社接单纸条（9月8日）",
+          "kind": "slip",
+          "data": {
+            "日期": "9 月 8 日",
+            "来源": "桥头合作社（COOP_A）",
+            "商品": "黔阳冰糖橙（P1）",
+            "数量": "5 箱",
+            "收货人": "陈老师",
+            "共同订单号": "（空白 / 未填写）",
+            "客户唯一编号": "（空白 / 未填写）"
+          },
+          "notes": "手写折角纸条，无订单编号、无详细地址与预计发车批次数。"
+        },
+        {
+          "id": "bv-slip-wh",
+          "label": "单据 B · 仓库发货登记本（9月8日）",
+          "kind": "slip",
+          "data": {
+            "日期": "9 月 8 日",
+            "来源": "桥头合作社",
+            "商品": "黔阳冰糖橙（P1）",
+            "实发数量": "3 箱",
+            "收货人": "陈老师",
+            "备注": "本车已发完",
+            "对应订单号": "（空白 / 未填写）",
+            "签收凭据": "（未附）"
+          },
+          "notes": "注意“本车已发完”不等于“整单已发完”，且缺对应订单号与签收记录。"
+        },
+        {
+          "id": "bv-excel-diff",
+          "label": "教学模拟 · 桥头合作社.xlsx 覆盖差分",
+          "kind": "diff",
+          "data": {
+            "状态0_原始副本": "行1: P1 冰糖橙 5箱 | 行2: P1 冰糖橙 2箱（合计7箱）",
+            "状态1_陈一航保存": "行1: P1 黔阳冰糖橙 5箱 | 行2: P1 冰糖橙 2箱（同号两名）",
+            "状态2_唐悦旧副本覆盖": "行1: P1 冰糖橙 5箱（“黔阳”静默丢失！） | 行2: P1 冰糖橙 4箱（合计9箱）"
+          },
+          "notes": "两人都收到保存成功提示，但第 1 行补录的产地信息静默消失。"
+        },
+        {
+          "id": "bv-ssms-samples",
+          "label": "脱敏样本 · SSMS 首次连接查询输出（教学模拟）",
+          "kind": "document",
+          "data": {
+            "参考查询": "SELECT @@SERVERNAME AS ServerName, @@VERSION AS SqlVersion, DB_NAME() AS CurrentDb;",
+            "正例_CONN_OK_01": "LAB-PC01\\SQLEXPRESS | SQL Server 2019 Express | CurrentDb = XiangNong_Practice_Demo（安全）",
+            "反例1_CONN_ERR_01": "把 @@VERSION 版本字符串误认成当前库名（CurrentDb 实际为 master）",
+            "反例2_CONN_ERR_02": "默认停留在 master 系统库直接准备新建业务表",
+            "反例3_CONN_ERR_03": "仅装 SSMS 客户端，未装或未启动 SQL Server 引擎服务（Error 2/26）",
+            "反例4_CONN_ERR_04": "提交连接截图时未遮挡真实登录账号与口令"
+          },
+          "notes": "本课为教室教学模拟，严禁把脱敏样例冒充真实 SQL Server 实测。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E01 交接验收台 · 向主管许岚提交工单 T01 首日回信",
+      "targetRoleId": "xu",
+      "exportTitle": "星火数科-E01入职首日纸单核查与三问交接单",
+      "checklist": [
+        {
+          "id": "ho-1",
+          "label": "完成两张冲突纸单初步预测（拒绝盲目补发或草率结单）",
+          "stepKind": "prediction",
+          "evidenceKey": "e01_prediction_done"
+        },
+        {
+          "id": "ho-2",
+          "label": "在单据核查台圈选关键缺失证据并锁定“暂缓核对”",
+          "stepKind": "coreAction",
+          "evidenceKey": "e01_slips_verified"
+        },
+        {
+          "id": "ho-3",
+          "label": "复现误判补发/漏选证据触发的同事追问并完成修正",
+          "stepKind": "reproducibleErrorAndFix",
+          "evidenceKey": "e01_error_fixed"
+        },
+        {
+          "id": "ho-4",
+          "label": "结合纸单缺口与 Excel 覆盖模拟阐明业务影响及 DBMS 四职责",
+          "stepKind": "businessImpact",
+          "evidenceKey": "e01_business_impact_explained"
+        },
+        {
+          "id": "ho-5",
+          "label": "向许岚发送包含事实/假设/待补字段、三问与诚实环境登记的回信",
+          "stepKind": "deliverable",
+          "evidenceKey": "e01_handover_sent"
+        }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e01-predict",
+      "actId": "act-2",
+      "prompt": "面对桥头合作社 5 箱接单纸条与仓库 3 箱“本车已发完”发货登记，未回电核实前你建议立刻怎么处理？",
+      "choices": [
+        {
+          "id": "reship_now",
+          "label": "A. 按 5 - 3 = 2 立即补发两箱",
+          "feedback": "老周追问：没有共同订单号，若另 2 箱已在下一车或属另一位陈老师，立即补发会发重损耗！",
+          "isRecommended": false
+        },
+        {
+          "id": "close_complete",
+          "label": "B. 按仓库“已发完”备注直接结单",
+          "feedback": "{{partner.name}}追问：“本车已发完”不等于“整单已发完”，草率结单可能漏发 2 箱引发投诉！",
+          "isRecommended": false
+        },
+        {
+          "id": "hold_and_verify",
+          "label": "C. 暂缓处理，先核对共同订单号、分车批次与签收凭据",
+          "feedback": "陆工与{{partner.name}}认可：先核证据再动业务，把 A/B 作为风险反例留档对照。",
+          "isRecommended": true
+        }
+      ],
+      "evidenceKey": "e01_prediction_done"
+    },
+    "coreAction": {
+      "id": "step-e01-slips",
+      "actId": "act-2",
+      "toolId": "db.conflict-slips",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在单据核查台对照两张冲突纸单，圈出缺失的共同订单号、“本车已发完”批次语义及收货人/签收缺口，并锁定“暂缓处理，先核对”。",
+      "sampleValidInput": {
+        "action": "verify_slips",
+        "markedTokens": [
+          "coop_qty",
+          "wh_qty",
+          "coop_missing_order_id",
+          "wh_remark_truck",
+          "wh_missing_signoff"
+        ],
+        "decision": "hold_and_verify"
+      },
+      "passCriteria": "证据覆盖率 >= 75%（必须覆盖共同订单号缺失、“本车已发完”备注及同名/签收缺口）且决策为 hold_and_verify。",
+      "evidenceKey": "e01_slips_verified"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e01-error-fix",
+      "actId": "act-2",
+      "toolId": "db.conflict-slips",
+      "errorPrompt": "复现反例：在未圈选共同订单号与分车语义的情况下选择“立即补发两箱（reship_now）”或仅圈选数量字段，观察系统与同事的业务拦截反馈。",
+      "errorInput": {
+        "action": "verify_slips",
+        "markedTokens": [
+          "coop_qty",
+          "wh_qty"
+        ],
+        "decision": "reship_now"
+      },
+      "expectedErrorCode": "ERR_E01_UNVERIFIED_RESHIP",
+      "fixGuidance": "根据老周与{{partner.name}}的追问，补圈共同订单号缺失、“本车已发完”与签收凭据缺口，并将处理决策修正为 hold_and_verify 重新提交。",
+      "fixedInput": {
+        "action": "verify_slips",
+        "markedTokens": [
+          "coop_qty",
+          "wh_qty",
+          "coop_missing_order_id",
+          "wh_remark_truck",
+          "wh_missing_signoff"
+        ],
+        "decision": "hold_and_verify"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e01_error_fixed"
+    },
+    "businessImpact": {
+      "id": "step-e01-impact",
+      "actId": "act-3",
+      "prompt": "结合纸单核查结果与桥头合作社.xlsx 覆盖重演，说明盲目补发、共享 Excel 覆盖及在 master 建表分别会造成什么业务与工程后果。",
+      "linkedResultKeys": [
+        "e01_slips_verified",
+        "e01_excel_overwrite_verified",
+        "e01_ssms_samples_verified"
+      ],
+      "rubricPoints": [
+        "拒绝凭 5-3=2 心算盲目补发，避免生鲜发重损耗或漏发客诉",
+        "区分“本车已发完”与“整单已发完”，明确缺失共同订单号与签收凭据的风险",
+        "以第 1 行“黔阳”被静默覆盖为例，说明 DBMS 统一存储、并发控制、完整性约束与故障恢复四项职责",
+        "遵守首次连接核对 DB_NAME()、绝不在 master 建表及截图脱敏底线"
+      ],
+      "choicesOrPrompt": "勾选至少 2 条核心业务影响依据并写出一句给值班手册的防错提醒。",
+      "evidenceKey": "e01_business_impact_explained"
+    },
+    "deliverable": {
+      "id": "step-e01-handover",
+      "actId": "act-4",
+      "kind": "email-handover",
+      "targetRoleId": "xu",
+      "title": "致主管许岚的工单 T01 三问回信与脱敏环境登记",
+      "requiredEvidenceKeys": [
+        "e01_prediction_done",
+        "e01_slips_verified",
+        "e01_error_fixed",
+        "e01_business_impact_explained"
+      ],
+      "acceptanceSummary": "回信须包含 1 条已知事实、1 条未证实假设、1 个待补记字段、3 个覆盖单号/批次/签收的核实问题，且如实标注本课为教学模拟、真实机房连接待 E08 验证。",
+      "evidenceKey": "e01_handover_sent"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.conflict-slips",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "mode": "e01_onboarding_slips",
+      "sources": [
+        {
+          "id": "slip_coop",
+          "label": "桥头合作社接单纸条（9月8日·缺共同订单号）",
+          "role": "sales",
+          "rows": [
+            {
+              "orderId": "MISSING-ORDER-01",
+              "customer": "陈老师（无客户编号）",
+              "item": "黔阳冰糖橙",
+              "qty": 5,
+              "unitPrice": 38,
+              "status": "接单待核实"
+            }
+          ]
+        },
+        {
+          "id": "slip_wh",
+          "label": "仓库发货登记本（9月8日·本车已发完）",
+          "role": "warehouse",
+          "rows": [
+            {
+              "orderId": "MISSING-ORDER-01",
+              "customer": "陈老师（无客户编号）",
+              "item": "黔阳冰糖橙",
+              "qty": 3,
+              "unitPrice": 38,
+              "status": "本车已发完"
+            }
+          ]
+        }
+      ],
+      "paperSlips": {
+        "date": "9 月 8 日",
+        "coopName": "桥头合作社",
+        "productName": "黔阳冰糖橙",
+        "customerText": "陈老师",
+        "coopBoxes": 5,
+        "warehouseBoxes": 3,
+        "warehouseRemark": "本车已发完",
+        "sharedOrderIdPresent": false
+      },
+      "tokens": [
+        {
+          "id": "coop_qty",
+          "slip": "coop",
+          "label": "数量：5 箱"
+        },
+        {
+          "id": "coop_recipient",
+          "slip": "coop",
+          "label": "收货人：陈老师（无客户号）"
+        },
+        {
+          "id": "coop_missing_order_id",
+          "slip": "coop",
+          "label": "共同订单号：缺失"
+        },
+        {
+          "id": "wh_qty",
+          "slip": "warehouse",
+          "label": "实发数量：3 箱"
+        },
+        {
+          "id": "wh_remark_truck",
+          "slip": "warehouse",
+          "label": "备注：本车已发完"
+        },
+        {
+          "id": "wh_recipient",
+          "slip": "warehouse",
+          "label": "收货人：陈老师（同名风险）"
+        },
+        {
+          "id": "wh_missing_order_id",
+          "slip": "warehouse",
+          "label": "对应订单号：缺失"
+        },
+        {
+          "id": "wh_missing_signoff",
+          "slip": "warehouse",
+          "label": "收货人签收凭据：缺失"
+        }
+      ],
+      "excelOverwriteDemo": {
+        "fileName": "桥头合作社.xlsx",
+        "stepsCount": 3,
+        "lostCell": {
+          "rowNo": 1,
+          "column": "productName",
+          "before": "黔阳冰糖橙",
+          "after": "冰糖橙"
+        }
+      },
+      "ssmsReferenceQuery": "SELECT @@SERVERNAME AS ServerName, @@VERSION AS SqlVersion, DB_NAME() AS CurrentDb;",
+      "ssmsSamplesCount": 5
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E01 报到日，实习生陈一航与唐悦收到工单 T01：桥头合作社 5 箱接单纸条与仓库 3 箱“本车已发完”发货登记缺少共同订单号与签收凭据；随后通过桥头合作社.xlsx 覆盖重演理解 DBMS 四职责，并用脱敏样例辨认 SSMS 首次连接三列输出。",
+      "allowedTopics": [
+        "两张纸单缺失哪些关键字段",
+        "为什么不能直接按 5-3=2 补发两箱",
+        "本车已发完与整单已发完的区别",
+        "桥头合作社.xlsx 覆盖为什么丢失黔阳二字",
+        "SQL Server 引擎与 SSMS 客户端的区别",
+        "@@SERVERNAME、@@VERSION 与 DB_NAME() 的含义与 master 风险"
+      ],
+      "forbiddenHints": [
+        "直接替学生写出完整的三问回信标准答案全文",
+        "宣称本教室课已经连接真实 SQL Server 实例实测通过",
+        "输出任何真实账号密码或 API 密钥"
+      ]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": [
+          "补发",
+          "两箱",
+          "5",
+          "3",
+          "订单号"
+        ],
+        "roleId": "lu",
+        "answer": "别急着做减法。两张纸单连共同订单号都没有，也没有签收凭据。先圈出缺失单号和“本车已发完”，把要向合作社和仓库核实的三个问题列出来。"
+      },
+      {
+        "keywords": [
+          "本车",
+          "结单",
+          "发完",
+          "批次"
+        ],
+        "roleId": "tang",
+        "answer": "仓库写的是“本车已发完”，不是“整单已发完”。如果另外 2 箱排在下一车，或者这天有两位陈老师，草率补发或结单都会出事故。"
+      },
+      {
+        "keywords": [
+          "excel",
+          "台账",
+          "覆盖",
+          "黔阳",
+          "dbms"
+        ],
+        "roleId": "lu",
+        "answer": "两个人打开同一份旧副本先后保存，后保存的人会把前面已改的第 1 行“黔阳”静默覆掉。这就是为什么需要 DBMS 的统一存储、并发控制、完整性约束和故障恢复。"
+      },
+      {
+        "keywords": [
+          "ssms",
+          "master",
+          "version",
+          "db_name",
+          "连接",
+          "引擎"
+        ],
+        "roleId": "su",
+        "answer": "SQL Server 引擎是后厨数据库服务，SSMS 只是操作窗口。看当前在哪个库必须盯紧 DB_NAME()，千万别把 @@VERSION 当库名，也绝不在 master 建业务表；截图前务必遮挡账号密码。"
+      },
+      {
+        "keywords": [
+          "回信",
+          "许岚",
+          "三问",
+          "交接"
+        ],
+        "roleId": "xu",
+        "answer": "给我的回信只要四样东西：1 条白纸黑字的已知事实、1 条未证实假设、1 个待补字段，以及覆盖“同单同人、分车批次、签收凭据”的 3 个核实问题。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "VL_E01_01",
+        "roleId": "chen",
+        "actId": "act-1",
+        "text": "前台？顺着这边走，准没错。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "VL_E01_02",
+        "roleId": "tang",
+        "actId": "act-1",
+        "text": "我刚从那边过来。那是停车场。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "VL_E01_03",
+        "roleId": "xu",
+        "actId": "act-1",
+        "text": "我是许岚，研发一组的主管。下班前，你们俩来找我，带上三个还没弄明白的问题。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "VL_E01_04",
+        "roleId": "lu",
+        "actId": "act-2",
+        "text": "先别发货。下一通电话，你们打算问什么？",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "VL_E01_05",
+        "roleId": "lu",
+        "actId": "act-4",
+        "text": "这本值班手册你们先拿着，最后一页现在只有四个字——打我电话。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  }
+}

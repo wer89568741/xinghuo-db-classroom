@@ -1,0 +1,593 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E14",
+    "lessonNo": 14,
+    "week": 7,
+    "title": "模式分解",
+    "storyTitle": "拆散容易，拼回来呢",
+    "subtitle": "工单 T03 · Chase 无损连接检验、虚假元组反例、依赖保持与 3NF 七表定稿",
+    "tickets": ["T03"],
+    "knowledgePoints": ["K057", "K058", "K059"],
+    "stageId": "stage4",
+    "stageLabel": "第四阶段 · 关系规范化与七表定稿",
+    "room": "机房",
+    "format": "理论",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "45+45 完整路径：O1401 8元价差预测 → 有损拆表 2→4 行虚假元组复现 → Chase 无损与依赖保持判定 → 3NF 合成算法定稿七表并联合署名",
+        "simplified": "聚焦 2→4 行虚假元组反例、七表无损回连 149 元闭环与七表定稿署名，ShipRule BCNF 丢依赖反例作为课后思考",
+        "extended": "允许学生自由编辑子模式拆表方案，实时运行 Chase 表法与投影闭包依赖保持检验，探索有损/丢依赖边界",
+        "compressed": "跳幕直入虚假元组复现与七表 Chase 验算，15 分钟内完成核心闭环与联合署名交接"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "not_applicable",
+    "rationale": "本课核心教学目标为关系模式分解的无损连接判定（交集定理与 Chase 表法，K057）、函数依赖保持检验（K058）与 3NF 合成算法（K059），全部通过离线关系代数自然连接与 Chase 计算引擎（沙盒实算）动态重算完成，无须连接真实 SQL Server；完整七表的真实 SQL 查询与建库在 E09/E10/E15+ 承接。",
+    "sandboxLabel": "沙盒实算"
+  },
+  "opening": {
+    "page1": {
+      "badge": "E14 · 工单 T03 · 模式分解与七表定稿",
+      "title": "拆散容易，拼回来呢",
+      "subtitle": "无损连接检验、虚假元组反例、依赖保持与湘农鲜达完整七表定稿",
+      "tagline": "一张宽表拆成七张表后，怎样证明它既不会拼出虚假记录，又不会丢掉关键约束，还能一分不差还原 149 元旧账？",
+      "heroImage": "/assets/e24/handoff.jpg",
+      "theme": "teal-blueprint"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E14_01",
+          "text": "动手拆表并实时运行 Chase 无损连接检验，复现错误拆表自然连接 2 行变 4 行（2 条虚假元组）故障并修正",
+          "knowledgePoints": ["K057"],
+          "observableEvidence": "虚假元组反例输出（2→4行，标出2条跨社假元组）及修正后 Chase 全 a_j 行证明"
+        },
+        {
+          "id": "OBJ_E14_02",
+          "text": "运行依赖保持检验，识别 BCNF 强拆丢依赖反例并守住 (OrderID, ProductID)→UnitPrice（149元 vs 157元）",
+          "knowledgePoints": ["K058"],
+          "observableEvidence": "6 组核心 FD 依赖保持核验结果、ShipRule 丢依赖反例及 O1401 149元=SettlementLog 对账回执"
+        },
+        {
+          "id": "OBJ_E14_03",
+          "text": "执行 3NF 合成算法定稿完整七表结构，明晰多批发货扩展边界并完成双人联合署名交接",
+          "knowledgePoints": ["K059"],
+          "observableEvidence": "3NF 分解产物（7张核心表）、新旧版本对照及给陆工/许岚的联合署名回信"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": { "x": 0.36, "y": 0.52 }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": { "x": 0.64, "y": 0.52 }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发一组主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "zhou",
+        "name": "周明",
+        "title": "运营对接人（老周）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "friendly"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "并排两份设计与“拼回来几行”预测",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "{{hero.name}} 与 {{partner.name}} 将旧宽表与 3NF 拆表方案并排核对。针对 2 行订单-合作社-品类样本按 CategoryName 拆表再自然连接，全班先预测结果行数。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook"],
+      "characterActivities": [
+        { "roleId": "lu", "activity": "guiding", "mood": "calm" }
+      ],
+      "dialogue": [
+        {
+          "id": "d-e14-01",
+          "speakerRoleId": "lu",
+          "text": "{{hero.shortName}}、{{partner.shortName}}，上节课定了 3NF 拆表方向，今天得过两道硬关卡：无损连接和保持函数依赖。先别急着定稿，拿附件里那 2 行样本按 CategoryName 拆成两张表再拼回去，你们猜会拼出几行？",
+          "mood": "calm",
+          "voiceLineId": "vl-e14-01"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已载入旧宽表与七表目标清单、O1401（149 元闭环）及 2 行有损拆表反例样本。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线模式分解实算课，不触碰真实 SQL Server。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "unlockedFiles": ["V:/SparkTech/E14/seven-table-dataset.json"],
+          "labStatePatch": { "stage": "act-1" }
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "2 行变 4 行：虚假元组反例与 Chase 修正",
+      "suggestedMinutes": 30,
+      "location": "desktop",
+      "summary": "在分解工作台亲手运行错误拆表 R1(OrderID, CategoryName) 与 R2(CoopID, CategoryName)，亲眼看到自然连接凭空造出 2 条跨社虚假元组；再调整子模式或使用完整七表方案重新运行 Chase 算法直至严格无损。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.fd-norm"],
+      "characterActivities": [
+        { "roleId": "lu", "activity": "checking", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "d-e14-02",
+          "speakerRoleId": "lu",
+          "text": "2 行原始订单拼成了 4 行，凭空多出两笔跨合作社的假账！因为公共属性 CategoryName 既不是 R1 的超码也不是 R2 的超码。{{hero.shortName}}，现在改拆表方案重跑 Chase，直到无损且零虚假元组。",
+          "mood": "focused",
+          "voiceLineId": "vl-e14-02"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐课前预测记录，直接进入虚假元组反例复现与 Chase 无损检验。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线模式分解实算课，跳幕仅补齐模拟状态。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e14_prediction_recorded"],
+          "labStatePatch": { "predictionDone": true }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "依赖保持检验与 O1401 七表回连 149 元闭环",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "检验 ShipRule 强拆 BCNF“无损却丢依赖”反例，并检验湘农鲜达七表是否完整保持 6 组核心 FD；执行七表自然连接回拼 O1401，验证保留 UnitPrice 为 149 元（= SettlementLog）而误用现价为 157 元。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.fd-norm"],
+      "characterActivities": [
+        { "roleId": "xu", "activity": "reviewing", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "d-e14-03",
+          "speakerRoleId": "xu",
+          "text": "{{hero.name}}，无损连接过了还要看依赖保持。验证一下六组核心函数依赖有没有被拆散，再拿七表把 O1401 拼回来和 SettlementLog 对账——差一分钱都不能签字上线。",
+          "mood": "focused",
+          "voiceLineId": "vl-e14-03"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐预测与虚假元组反例修复记录，进入依赖保持检验与 O1401 149 元回连对账。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线模式分解实算课，跳幕仅补齐模拟状态。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e14_prediction_recorded", "e14_error_spurious_and_fix"],
+          "labStatePatch": { "predictionDone": true, "spuriousReproduced": true, "losslessFixed": true }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "3NF 合成算法定稿七表与双人联合署名",
+      "suggestedMinutes": 20,
+      "location": "desktop",
+      "summary": "运行 3NF 合成算法验证七表架构定稿，明确标注“多批发货仍属七表之外扩展”，由 {{hero.name}} 与 {{partner.name}} 首次联合署名回复陆工与许岚，并接过老周转来的 E15 月报需求预告。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.fd-norm", "handoff-desk"],
+      "characterActivities": [
+        { "roleId": "lu", "activity": "approving", "mood": "pleased" },
+        { "roleId": "zhou", "activity": "handoff", "mood": "friendly" }
+      ],
+      "dialogue": [
+        {
+          "id": "d-e14-04",
+          "speakerRoleId": "zhou",
+          "text": "太好了！七表一定稿，我马上把运营部和县助农办两封十月销售统计来信转给 {{hero.shortName}} 和 {{partner.shortName}}，下节课（E15）麻烦帮我把统计口径算清！",
+          "mood": "friendly",
+          "voiceLineId": "vl-e14-04"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐虚假元组反例、Chase 无损与依赖保持核验及 149 元回连证据，进入联合署名交接。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线模式分解实算课，跳幕仅补齐模拟状态。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e14_prediction_recorded", "e14_error_spurious_and_fix", "e14_core_chase_and_dep", "e14_business_impact_149"],
+          "labStatePatch": { "predictionDone": true, "spuriousReproduced": true, "losslessFixed": true, "rejoinVerified": true }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "sparktech-win11-blue",
+    "theme": "win11-light",
+    "icons": [
+      { "id": "icon-pc", "appId": "file-explorer", "label": "此电脑", "icon": "pc" },
+      { "id": "icon-mail", "appId": "mail", "label": "星火邮箱", "icon": "mail" },
+      { "id": "icon-chat", "appId": "chat", "label": "研发工作群", "icon": "chat" },
+      { "id": "icon-viewer", "appId": "business-viewer", "label": "七表蓝图对照台", "icon": "doc" },
+      { "id": "icon-decomp", "appId": "db.fd-norm", "label": "模式分解与Chase工作台", "icon": "lab" },
+      { "id": "icon-handbook", "appId": "handbook", "label": "值班手册", "icon": "book" },
+      { "id": "icon-handoff", "appId": "handoff-desk", "label": "联合署名交接台", "icon": "handoff", "visibleFromAct": "act-3" },
+      { "id": "icon-recycle", "appId": "recycle-bin", "label": "回收站", "icon": "trash" }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科实习工作区",
+      "folders": [
+        { "path": "V:/SparkTech/E14", "label": "E14_模式分解与七表定稿" },
+        { "path": "V:/SparkTech/E14/Scratch", "label": "临时草稿区" }
+      ],
+      "files": [
+        {
+          "id": "vfs-e14-data",
+          "path": "V:/SparkTech/E14/seven-table-dataset.json",
+          "name": "seven-table-dataset.json",
+          "ext": ".json",
+          "sizeLabel": "5.6 KB",
+          "modifiedAt": "2026-10-12 08:30",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true,
+          "content": "完整七表合成样本（Cooperative/Category/Product/Customer/Orders/OrderItem/SettlementLog）及 2→4 行有损分解反例。"
+        },
+        {
+          "id": "vfs-e14-bad",
+          "path": "V:/SparkTech/E14/Scratch/按CategoryName错误拆表稿.txt",
+          "name": "按CategoryName错误拆表稿.txt",
+          "ext": ".txt",
+          "sizeLabel": "0.5 KB",
+          "modifiedAt": "2026-10-12 08:40",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true,
+          "content": "废弃草稿：将 R(OrderID, CoopID, CategoryName) 拆分为 (OrderID, CategoryName) 与 (CoopID, CategoryName)，自然连接产生 2 条虚假跨社元组，可移入回收站。"
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e14-partner",
+          "fromRoleId": "lu",
+          "subject": "【工单 T03 · 模式分解】O1401 回连测试单与 2 行反例样本，今天完成七表定稿",
+          "timestamp": "2026-10-12 08:30",
+          "actId": "act-1",
+          "body": "{{hero.shortName}}、{{partner.shortName}}：\n\n请用附件中的 2 行样本先验证按非码属性 CategoryName 拆表后的自然连接结果，再用 Chase 算法与依赖保持检验验证完整七表，最后回连 O1401 核对 149.00 元历史账目与 SettlementLog 一致性。\n\n全部通过后，请两位联合署名回复定稿确认单（须注明多批发货仍属七表之外扩展）。\n\n陆明远",
+          "attachments": ["seven-table-dataset.json"],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "reply-e14-signoff",
+              "label": "联合署名定稿湘农鲜达完整七表：Chase 严格无损且保持 6 组核心 FD，O1401 回连 149.00 元 = SettlementLog，注明多批发货为七表外扩展",
+              "isCorrect": true,
+              "feedback": "陆工与许岚双签批复：数学证明与 O1401 样本回连双闭环！完整七表架构正式冻结进入第三幕试运行！"
+            },
+            {
+              "id": "reply-e14-bad",
+              "label": "直接按 CategoryName 拆表并删除 OrderItem.UnitPrice，回连时按商品今日现价计算",
+              "isCorrect": false,
+              "feedback": "陆工打回：按 CategoryName 拆表会产生 2→4 行虚假跨社元组，删掉 UnitPrice 会把 O1401 从 149 元篡改为 157 元！请先在工作台修正。"
+            }
+          ],
+          "requiredEvidenceKeys": ["e14_prediction_recorded", "e14_core_chase_and_dep", "e14_error_spurious_and_fix", "e14_business_impact_149"]
+        },
+        {
+          "id": "mail-e14-zhou-preview",
+          "fromRoleId": "zhou",
+          "subject": "【预告 · 下周月报需求】运营和县里都要 10 月合作社销售数据",
+          "timestamp": "2026-10-12 10:15",
+          "actId": "act-4",
+          "body": "恭喜 {{hero.name}} 和 {{partner.name}} 定稿完整七表！运营组要“已成交合作社平均销售额”，县助农办要“全部签约合作社（COOP_A/B/C）销售情况”，下节课 E15 拜托两位帮我把口径拆清楚！\n\n老周",
+          "attachments": []
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        { "id": "dev-group", "name": "研发一组 · 七表定稿频道", "members": ["xu", "lu", "chen", "tang", "zhou"] }
+      ],
+      "messages": [
+        {
+          "id": "chat-e14-01",
+          "channelId": "dev-group",
+          "senderRoleId": "lu",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "@{{hero.name}} @{{partner.name}} 拆表不是画框图看着顺眼就行，拼回去多一行假数据都是事故。"
+        },
+        {
+          "id": "chat-e14-02",
+          "channelId": "dev-group",
+          "senderRoleId": "lu",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e14:spurious_reproduced",
+          "text": "2 行变 4 行！凭空造出 O1401→COOP_B 和 O1402→COOP_A 两条虚假元组。现在修改分解方案让公共属性成为超码，再跑 Chase。"
+        },
+        {
+          "id": "chat-e14-03",
+          "channelId": "dev-group",
+          "senderRoleId": "xu",
+          "actId": "act-4",
+          "triggerOn": "event",
+          "triggerEvent": "e14:signoff_done",
+          "text": "恭喜 {{hero.name}} 与 {{partner.name}} 首次联合署名定稿湘农鲜达完整七表！工单 T03 圆满结项。"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "E14 值班手册 · 无损连接与依赖保持准则",
+      "sections": [
+        {
+          "id": "hb-e14-1",
+          "title": "模式分解两大质量准绳与 3NF 合成算法",
+          "content": "1) 无损连接（K057）：二元分解满足 (R1∩R2)→(R1-R2) 或 (R1∩R2)→(R2-R1)；多元分解运行 Chase 表法，出现全 a_j 行即严格无损。\n2) 保持函数依赖（K058）：原 FD 集 F 中每条依赖都能由各子模式投影 FD 集的并集逻辑推出。\n3) 3NF 合成算法（K059）：求最小依赖集 → 按左部归并成子关系 → 若无子关系含候选码则补一张候选码表。",
+          "checklist": [
+            { "id": "chk-1", "label": "完成 2 行样本拆表回连行数预测", "stepId": "prediction" },
+            { "id": "chk-2", "label": "复现有损分解 2→4 行（2条虚假元组）并修正为无损", "stepId": "reproducibleErrorAndFix" },
+            { "id": "chk-3", "label": "运行 Chase 无损检验与依赖保持检验（含 3NF 七表与 ShipRule 反例）", "stepId": "coreAction" },
+            { "id": "chk-4", "label": "验证 O1401 七表回连 149 元 = SettlementLog（对比现价 157 元）", "stepId": "businessImpact" },
+            { "id": "chk-5", "label": "双人联合署名提交七表定稿回信并完成交接", "stepId": "deliverable" }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "E14 七表定稿蓝图与反例样本台",
+      "items": [
+        {
+          "id": "bv-e14-lossy",
+          "label": "K057 有损分解 2 行原始样本",
+          "kind": "table",
+          "data": [
+            { "OrderID": "O1401", "CoopID": "COOP_A", "CategoryName": "鲜果" },
+            { "OrderID": "O1402", "CoopID": "COOP_B", "CategoryName": "鲜果" }
+          ],
+          "notes": "按非码属性 CategoryName 拆为 (OrderID, CategoryName) 与 (CoopID, CategoryName) 后，自然连接将膨胀为 4 行，产生 2 条虚假跨社元组！"
+        },
+        {
+          "id": "bv-e14-seven",
+          "label": "湘农鲜达定稿七表结构清单",
+          "kind": "document",
+          "data": {
+            "tables": ["Cooperative", "Category", "Product", "Customer", "Orders", "OrderItem", "SettlementLog"],
+            "o1401HistoricalTotal": 149,
+            "o1401SettlementSum": 149,
+            "o1401WrongCurrentPriceTotal": 157,
+            "outOfScopeNote": "多批分车发货记录仍保持为七表之外扩展，不新增第八张核心表。"
+          },
+          "notes": "六张业务基础表由 3NF 合成算法严格推导，另配分社结算日志表 SettlementLog。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E14 七表定稿联合署名交接台",
+      "targetRoleId": "lu",
+      "exportTitle": "E14_模式分解与七表定稿联合署名交接单",
+      "checklist": [
+        { "id": "ho-e14-1", "label": "完成 2 行拆表自然连接行数预测", "stepKind": "prediction", "evidenceKey": "e14_prediction_recorded" },
+        { "id": "ho-e14-2", "label": "运行 Chase 无损检验、依赖保持检验与 3NF 合成算法", "stepKind": "coreAction", "evidenceKey": "e14_core_chase_and_dep" },
+        { "id": "ho-e14-3", "label": "复现 2→4 行虚假元组反例并修正分解方案至严格无损", "stepKind": "reproducibleErrorAndFix", "evidenceKey": "e14_error_spurious_and_fix" },
+        { "id": "ho-e14-4", "label": "用 O1401 149元=SettlementLog 及 157元错账解释业务影响", "stepKind": "businessImpact", "evidenceKey": "e14_business_impact_149" },
+        { "id": "ho-e14-5", "label": "完成双人联合署名七表定稿回信并交接 E15", "stepKind": "deliverable", "evidenceKey": "e14_deliverable_signoff" }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e14-predict",
+      "actId": "act-1",
+      "prompt": "现有 2 行原始记录 (O1401, COOP_A, 鲜果) 和 (O1402, COOP_B, 鲜果)。若拆成 R1(OrderID, CategoryName) 和 R2(CoopID, CategoryName)，再用自然连接拼回来，结果会是几行？",
+      "choices": [
+        {
+          "id": "pred-4-spurious",
+          "label": "4 行（会凭空多出 2 条不存在的跨社虚假元组，因为公共属性 CategoryName 不是超码）",
+          "feedback": "精准预判！马上到分解工作台亲手运行自然连接与 Chase 验证，把 2 条虚假元组亮出来。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-2-exact",
+          "label": "2 行（一列没删、一行没丢，拼回来一定原样还原）",
+          "feedback": "直觉最容易踩的坑！马上在工作台执行自然连接，看看为什么不删列也会凭空造出假数据。"
+        },
+        {
+          "id": "pred-1-lost",
+          "label": "1 行（重复品类会被合并丢行）",
+          "feedback": "投影去重后两张表都有“鲜果”，自然连接做笛卡尔匹配反而会膨胀而不是减少！"
+        }
+      ],
+      "evidenceKey": "e14_prediction_recorded"
+    },
+    "coreAction": {
+      "id": "step-e14-core",
+      "actId": "act-3",
+      "toolId": "db.fd-norm",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在模式分解工作台对湘农鲜达六张基础表（加 SettlementLog 共七表）运行 Chase 无损连接检验、函数依赖保持检验与 3NF 合成算法。",
+      "sampleValidInput": {
+        "action": "test_lossless_decomposition",
+        "presetId": "seven_table_core"
+      },
+      "passCriteria": "Chase 算法出现全 a_j 行证明无损连接，且全部 6 组核心函数依赖均严格保持。",
+      "evidenceKey": "e14_core_chase_and_dep"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e14-errfix",
+      "actId": "act-2",
+      "toolId": "db.fd-norm",
+      "errorPrompt": "先执行错误拆表 R1(OrderID, CategoryName) + R2(CoopID, CategoryName) 复现 2→4 行虚假元组与有损判定，再修正分解方案为 R1(OrderID, CoopID) + R2(CoopID, CategoryName)（公共属性 CoopID 决定 CategoryName）直至无损且零虚假元组。",
+      "errorInput": {
+        "action": "test_lossless_decomposition",
+        "presetId": "lossy_category_split"
+      },
+      "expectedErrorCode": "E14_LOSSY_SPURIOUS_TUPLES",
+      "fixGuidance": "将连接锚点改为超码公共属性（如 CoopID 或 OrderID），重新运行自然连接与 Chase 矩阵，确认输出严格为原始 2 行、虚假元组数 = 0。",
+      "fixedInput": {
+        "action": "test_lossless_decomposition",
+        "presetId": "lossless_coop_split"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e14_error_spurious_and_fix"
+    },
+    "businessImpact": {
+      "id": "step-e14-impact",
+      "actId": "act-3",
+      "prompt": "结合虚假元组反例与七表回连 O1401 的结果，解释有损分解与丢失 UnitPrice 函数依赖分别会造成什么业务事故。",
+      "linkedResultKeys": ["spuriousCount", "o1401HistoricalTotal", "o1401WrongCurrentPriceTotal", "o1401SettlementSum"],
+      "rubricPoints": [
+        "有损分解会凭空造出跨合作社虚假订单（2行变4行），导致给错误合作社结错货款",
+        "丢失 (OrderID, ProductID)→UnitPrice 改用今日现价 59 元，会使 O1401 从 149 元错算成 157 元（偏差 +8 元），与 SettlementLog 149 元对不上账",
+        "强拆 BCNF 可能丢失跨表函数依赖（如 ShipRule），工程定稿须在无损连接与依赖保持间理性收敛到 3NF 七表"
+      ],
+      "choicesOrPrompt": "提交七表回连 149 元对账核验结果并说明虚假元组与历史价丢失的业务风险。",
+      "evidenceKey": "e14_business_impact_149"
+    },
+    "deliverable": {
+      "id": "step-e14-deliver",
+      "actId": "act-4",
+      "kind": "joint_signoff_handover",
+      "targetRoleId": "lu",
+      "title": "《湘农鲜达完整七表定稿新旧对照与双人联合署名回信》",
+      "requiredEvidenceKeys": [
+        "e14_prediction_recorded",
+        "e14_core_chase_and_dep",
+        "e14_error_spurious_and_fix",
+        "e14_business_impact_149"
+      ],
+      "acceptanceSummary": "完成无损连接证明、依赖保持核验、O1401 149元闭环与双人联合署名，注明多批发货扩展边界并交接 E15。",
+      "evidenceKey": "e14_deliverable_signoff"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.fd-norm",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "mode": "decomposition_chase_lossless",
+      "lossySample": {
+        "attributes": ["OrderID", "CoopID", "CategoryName"],
+        "fds": [
+          { "id": "FD-L1", "lhs": ["OrderID"], "rhs": ["CoopID"] },
+          { "id": "FD-L2", "lhs": ["CoopID"], "rhs": ["CategoryName"] }
+        ],
+        "originalRows": [
+          { "OrderID": "O1401", "CoopID": "COOP_A", "CategoryName": "鲜果" },
+          { "OrderID": "O1402", "CoopID": "COOP_B", "CategoryName": "鲜果" }
+        ],
+        "badSplit": [["OrderID", "CategoryName"], ["CoopID", "CategoryName"]],
+        "goodSplit": [["OrderID", "CoopID"], ["CoopID", "CategoryName"]]
+      },
+      "shipRuleSample": {
+        "attributes": ["County", "CoopID", "WarehouseCode"],
+        "fds": [
+          { "id": "FD-S1", "lhs": ["CoopID"], "rhs": ["County"] },
+          { "id": "FD-S2", "lhs": ["County", "WarehouseCode"], "rhs": ["CoopID"] }
+        ],
+        "bcnfSplit": [["CoopID", "County"], ["CoopID", "WarehouseCode"]]
+      }
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E14 工单 T03：检验关系模式分解的无损连接性（Chase 算法与 2→4 行虚假元组反例）与保持函数依赖性，用 3NF 合成算法定稿湘农鲜达完整七表，并验证 O1401 149 元闭环与双人联合署名。",
+      "allowedTopics": ["无损连接交集定理", "Chase表格算法", "虚假元组spurious tuples", "保持函数依赖", "3NF合成算法", "完整七表定稿", "O1401历史价149元"],
+      "forbiddenHints": ["严禁直接给出教师走课单完整证明原文"]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": ["虚假元组", "2行", "4行", "有损"],
+        "roleId": "lu",
+        "answer": "当公共属性（例如 CategoryName='鲜果'）在两张子表里都不是码时，自然连接会把两笔同品类的不同订单交叉拼在一起，2 行变 4 行，多出来的 2 行就是虚假元组。"
+      },
+      {
+        "keywords": ["Chase", "无损", "交集"],
+        "roleId": "lu",
+        "answer": "二元分解看交集 R1∩R2 是否决定 R1-R2 或 R2-R1；多元分解跑 Chase 矩阵，把同左部的行按函数依赖统一替换为 a_j，只要最终出现一行全为 a_j，就严格证明对所有合法数据都无损。"
+      },
+      {
+        "keywords": ["依赖保持", "ShipRule", "BCNF"],
+        "roleId": "xu",
+        "answer": "无损连接不等于保持依赖！比如 ShipRule 硬拆到 BCNF 虽然无损，但 (County, WarehouseCode)→CoopID 跨两张表被拆散了，单表约束拦不住重复分配。"
+      },
+      {
+        "keywords": ["149", "157", "七表", "SettlementLog"],
+        "roleId": "zhou",
+        "answer": "O1401 买了 2 箱 55 元冰糖橙和 1 箱 39 元猕猴桃，实付 149 元，和 SettlementLog（COOP_A 110 + COOP_B 39 = 149）严丝合缝！千万不能拿今天 59 元现价算成 157 元。"
+      }
+    ],
+    "voiceLines": [
+      { "id": "vl-e14-01", "roleId": "lu", "actId": "act-1", "text": "拆表要过无损连接和保持函数依赖两道硬关。先猜猜看，那 2 行样本按 CategoryName 拆完再拼回来会有几行？", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e14-02", "roleId": "lu", "actId": "act-2", "text": "2 行变 4 行，凭空多出两笔跨社假账！调整拆表方案重跑 Chase，直到无损且零虚假元组。", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e14-03", "roleId": "xu", "actId": "act-3", "text": "验完无损再验依赖保持，把 O1401 七表回连和结算日志核对清楚，差一分钱都不能签字。", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e14-04", "roleId": "zhou", "actId": "act-4", "text": "七表定稿太及时了，下节课 E15 拜托两位帮我把运营和县里的两份月报口径拆清楚！", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" }
+    ]
+  },
+  "packages": {
+    "teacherDir": "/platform/packages/E14/teacher",
+    "studentDir": "/platform/packages/E14/student",
+    "studentZip": "/platform/packages/E14/E14-student-package.zip"
+  },
+  "legacyCompatibility": {
+    "runtimeType": "unified-classroom"
+  }
+}

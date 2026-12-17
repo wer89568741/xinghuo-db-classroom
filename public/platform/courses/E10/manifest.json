@@ -1,0 +1,839 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E10",
+    "lessonNo": 10,
+    "week": 5,
+    "title": "实验二 · 创建和管理数据库与表",
+    "storyTitle": "从零开始的建库生活",
+    "subtitle": "空白独立环境建库建表、无损增列与跨环境复跑交接",
+    "tickets": ["T04"],
+    "knowledgePoints": ["K172"],
+    "reviewKnowledgePoints": ["K071", "K074", "K076", "K157", "K158", "K160"],
+    "stageId": "stage3",
+    "stageLabel": "第三阶段 · 试运行三表建库与约束落地",
+    "room": "机房",
+    "format": "实验",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "90分钟标准实验路线：环境核对与预测(10分) → 空库建三表与边界写入(25分) → 无损ALTER加产地列与回填(10分) → 导出脚本与邻座空库复跑比对+同库幂等修正(25分) → OrderItem迁移与交接归档(20分)。",
+        "simplified": "精简保底路线（省10分钟）：压缩边界重复手输仅保留-5与C999两条核心反例，OrderItem仅课堂完成建表与Quantity=0校验，P999反例转课后报告。",
+        "extended": "进阶拓展路线：在完成三表幂等复跑与OrderItem双反例后，追加核查系统目录sys.foreign_keys与sys.check_constraints，并尝试编写跨环境结构差异巡检SQL。",
+        "compressed": "45分钟单节应急路线：聚焦预测依赖顺序 → 空库建三表与无损增列 → 触发顺序倒置/缺列/重复建表错误并修正后在第二环境干净复跑比对 → 提交脚本交接。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "applicable_pending_live",
+    "rationale": "本课核心教学目标为在独立空白环境中用真实 DDL/DML 完成建库、建表、约束落地、无损改表与跨环境复跑比对，属于适用真实 SQL 的核心实验课；当前课堂由真实 SQL 沙盒实时解析执行，并已配置受控隔离实库前缀 XH24_T_E10_，真实机房隔离实库尚待实机验证。",
+    "sandboxLabel": "沙盒实算",
+    "liveAdapterConfig": {
+      "lessonPrefix": "XH24_T_E10_",
+      "allowWriteOps": true,
+      "precheckSummary": "课前只读检测实例名、SQL Server 版本、当前库非系统库(DB_ID()>4)且非受保护五库、白名单个人练习库(XN_E10_*/XH24_T_E10_*)建表权限及空库起点。",
+      "expectedObjects": ["dbo.Product", "dbo.Customer", "dbo.Orders", "dbo.OrderItem"]
+    }
+  },
+  "opening": {
+    "page1": {
+      "badge": "第 10 课 · 工单 T04 · 实验二",
+      "title": "从零开始的建库生活",
+      "subtitle": "空白独立环境建库建表与跨环境复跑交接",
+      "tagline": "在自己电脑上跑通不算交付；换一台空白电脑盲跑通过、同库再跑不坏，才算过关。",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "lab-blueprint"
+    },
+    "page2": {
+      "heading": "本课 90 分钟可观察交付目标（45 + 45 分钟）",
+      "objectives": [
+        {
+          "id": "OBJ_E10_01",
+          "text": "在空白独立环境中核对非系统库起点，按父子依赖顺序建立 Product、Customer、Orders 三张试运行表并写入 1/2/4 合法基线与约束验证。",
+          "knowledgePoints": ["K172"],
+          "observableEvidence": "三表结构含 PK/FK/CHECK(Stock>=0)，行数严格为 1/2/4 且 P1 库存=5；非法写入 -5 与 C999 被真实拦截。"
+        },
+        {
+          "id": "OBJ_E10_02",
+          "text": "在不丢失既有库存与订单的前提下使用 ALTER TABLE 为 Product 增加 Origin 列并定向回填“黔阳”，验证只读核查与真实改表的状态分离。",
+          "knowledgePoints": ["K172"],
+          "observableEvidence": "清晰呈现 缺列 → 加列后 Origin=NULL → 回填后 Origin='黔阳' 三态演变，三表保持 1/2/4 行与 Stock=5。"
+        },
+        {
+          "id": "OBJ_E10_03",
+          "text": "导出可复跑脚本并在另一空白独立环境（邻座环境）复跑比对，复现并修复顺序倒置、漏改表或重复建表错误，完成同库幂等再跑与交接归档。",
+          "knowledgePoints": ["K172"],
+          "observableEvidence": "导出 v2.0 幂等脚本、两环境结构与数据零差异比对报告，以及 OrderItem 迁移双反例说明与脱敏交接单。"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": { "x": 0.36, "y": 0.52 }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": { "x": 0.64, "y": 0.52 }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "测试工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "warm"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "第一幕 · “哑巴复跑”挑战与依赖顺序预测",
+      "suggestedMinutes": 10,
+      "location": "office",
+      "summary": "陆工把 {{hero.name}} 与 {{partner.name}} 的试运行脚本互换并提出“哑巴复跑”规矩；全班先核对非系统空库环境，并对建表/写入依赖顺序及加列后老行默认值做出预测。",
+      "unlockApps": ["mail", "chat", "handbook", "business-viewer"],
+      "characterActivities": [
+        { "roleId": "lu", "activity": "briefing", "mood": "calm" },
+        { "roleId": "su", "activity": "reviewing", "mood": "focused" },
+        { "roleId": "xu", "activity": "observing", "mood": "warm" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e10-01",
+          "speakerRoleId": "lu",
+          "text": "{{hero.name}}、{{partner.name}}，把你们俩准备好的试运行建表脚本换一下。今天换到空白独立库从零跑，谁写的代码谁先把嘴闭紧，不许在旁边口头救场。",
+          "mood": "calm",
+          "voiceLineId": "vl-e10-01"
+        },
+        {
+          "id": "dlg-e10-02",
+          "speakerRoleId": "su",
+          "text": "“我电脑上能跑”这六个字在测试组值班日志里连冠三年了。{{hero.shortName}}，按 F5 之前先查清楚两件事：你连的不是 master 系统库，以及三张表到底该先建谁。",
+          "mood": "focused",
+          "voiceLineId": "vl-e10-02"
+        },
+        {
+          "id": "dlg-e10-03",
+          "speakerRoleId": "hero",
+          "text": "明白！我坐 {{hero.seat}} 工位，先打开邮箱看工单要求，在动 SQL 之前先把三张表的建表先后顺序和加列预测写下来。",
+          "mood": "focused",
+          "voiceLineId": "vl-e10-03"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "前情摘要：周五试运行前夕，陆工与苏瑾要求 {{hero.name}} 从空白独立环境建好 Product/Customer/Orders 三表，并能交给 {{partner.name}} 在另一空白环境无提示复跑。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不会自动建库建表，请先手动执行只读核对脚本确认当前为个人空白练习库。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "第二幕 · 空白环境从零执行 DDL 建三表与约束验算",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "进入 {{hero.seat}} 工位电脑打开 SSMS，在空白独立环境按先父后子顺序执行 CREATE TABLE 与合法基线写入（1/2/4 行，P1=5），并检查表结构与 -5/0/8、C999/C1 约束边界。",
+      "unlockApps": ["mail", "chat", "handbook", "business-viewer", "db.ssms", "file-explorer"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "checking", "mood": "focused" },
+        { "roleId": "lu", "activity": "mentoring", "mood": "calm" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e10-04",
+          "speakerRoleId": "lu",
+          "text": "打开 SSMS 查询窗口，先确认当前库是你的空白独立环境。记住：Orders 外键引用 Customer，建表和插数据都得守父子顺序。",
+          "mood": "calm",
+          "voiceLineId": "vl-e10-04"
+        },
+        {
+          "id": "dlg-e10-05",
+          "speakerRoleId": "partner",
+          "text": "{{hero.shortName}}，建完三表别光看“命令已成功完成”，记得查一遍表结构、三表行数（1/2/4）和约束边界，免得等会儿我复跑时当场翻车。",
+          "mood": "focused",
+          "voiceLineId": "vl-e10-05"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已跳过开场预测：三表依赖顺序已明确为 Product(独立) 与 Customer(父表) 在前，Orders(子表，外键引用 Customer) 在后。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行 DDL，请手动在个人空白库运行建表语句。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e10_prediction_order"],
+          "labStatePatch": {
+            "prediction": {
+              "choiceId": "pred-correct-parent-first",
+              "isCorrect": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 1,
+      "title": "第三幕 · 保留存量数据无损加产地列并定向回填",
+      "suggestedMinutes": 10,
+      "location": "desktop",
+      "summary": "业务临时要求补充商品产地 Origin 列。先做只读结构核查确认 Origin 尚缺，再通过 ALTER TABLE 无损增列观察老行 NULL，最后定向 UPDATE 回填“黔阳”并确认三表 1/2/4 与 Stock=5 零丢失。",
+      "unlockApps": ["mail", "chat", "handbook", "business-viewer", "db.ssms", "file-explorer"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "verifying", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e10-06",
+          "speakerRoleId": "partner",
+          "text": "刚收到运营通知，要给冰糖橙补一列“产地 Origin”。要是删表重建，那 5 箱库存和 4 张订单就全没了，咱们得用 ALTER TABLE 保留老记录再回填。",
+          "mood": "thinking",
+          "voiceLineId": "vl-e10-06"
+        },
+        {
+          "id": "dlg-e10-07",
+          "speakerRoleId": "su",
+          "text": "只做 SELECT 校验三表绝不会自动多出 Origin 列。先真实执行 ALTER TABLE 看一眼 NULL，再定向 UPDATE 回填“黔阳”，把改前改后快照留好。",
+          "mood": "focused",
+          "voiceLineId": "vl-e10-07"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐前置模拟状态：空白主环境已完成三表建表（Product=1/Customer=2/Orders=4，P1 库存=5），尚无 Origin 列。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动建表，请确认三表与 1/2/4 基线已存在后再执行 ALTER TABLE。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e10_prediction_order", "e10_core_ddl_build"],
+          "labStatePatch": {
+            "seedPrimaryBaseline": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "第四幕 · 跨环境复跑排错、同库幂等修正与比对",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "导出脚本交给 {{partner.name}} 在另一空白独立环境复跑，真实复现“外键顺序倒置 / 漏写 Origin 改表步 / 同库重跑报对象已存在或主键冲突”错误，修正为 v2.0 幂等脚本后在空白第二环境与同库双双干净通过并完成结构数据比对。",
+      "unlockApps": ["mail", "chat", "handbook", "business-viewer", "db.ssms", "file-explorer", "handoff-desk"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "auditing", "mood": "sharp" },
+        { "roleId": "lu", "activity": "mentoring", "mood": "calm" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e10-08",
+          "speakerRoleId": "partner",
+          "text": "{{hero.shortName}}，我把你导出的脚本拿到我这边空白环境盲跑了——看看比对面板！先建 Orders 撞外键、漏把 ALTER TABLE 写进脚本、或者同库再按一次 F5 报错，全是实打实的交接暗雷。",
+          "mood": "serious",
+          "voiceLineId": "vl-e10-08"
+        },
+        {
+          "id": "dlg-e10-09",
+          "speakerRoleId": "lu",
+          "text": "记住：严禁用 DROP TABLE 偷懒清场把同事已有数据删掉。用正确父子顺序 + 纳入 Origin 改表回填 + 存在性守卫（IF OBJECT_ID / IF COL_LENGTH / IF NOT EXISTS），让第二环境首跑与同库再跑结果完全一致。",
+          "mood": "calm",
+          "voiceLineId": "vl-e10-09"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐前置模拟状态：主环境已完成三表建表与 Origin='黔阳' 无损回填，准备进入脚本导出与第二空白环境复跑排错。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行 DDL 或跨库复跑，请手动切换到第二空白练习库测试。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e10_prediction_order", "e10_core_ddl_build"],
+          "labStatePatch": {
+            "seedPrimaryWithOrigin": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-5",
+      "index": 5,
+      "half": 2,
+      "title": "第五幕 · 订单明细迁移、团队部署影响说明与交接归档",
+      "suggestedMinutes": 20,
+      "location": "desktop",
+      "summary": "独立迁移设计 OrderItem（复合主键、双外键、CHECK Quantity > 0）并验证双反例；向主管许岚解释可重复部署的业务价值，提交导出脚本与跨环境比对证据交接单，并触发 E11 合作社换号伏笔。",
+      "unlockApps": ["mail", "chat", "handbook", "business-viewer", "db.ssms", "file-explorer", "handoff-desk"],
+      "characterActivities": [
+        { "roleId": "xu", "activity": "accepting", "mood": "warm" },
+        { "roleId": "su", "activity": "signing", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e10-10",
+          "speakerRoleId": "su",
+          "text": "三张试运行表跨环境复跑零差异过关了！收尾前把 OrderItem 订单明细表的约束迁移和“为什么需要可重复部署脚本”的业务解释补齐，再交接给许主管。",
+          "mood": "focused",
+          "voiceLineId": "vl-e10-10"
+        },
+        {
+          "id": "dlg-e10-11",
+          "speakerRoleId": "xu",
+          "text": "{{hero.name}}，这份试运行建库脚本与两环境比对证据我收进蓝文件夹了。记得分开标清“沙盒实算”与“SQL Server 实测待验”范围——对了，合作社刚来电说换了联系电话，下节课咱们正好看看旧宽表改个号码有多头疼。",
+          "mood": "warm",
+          "voiceLineId": "vl-e10-11"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐前置模拟状态：主环境与邻座空白复跑环境均已完成 v2.0 脚本干净复跑且结构与数据零差异（1/2/4 行，Stock=5，Origin='黔阳'）。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动写入任何表，请按手册手工整理个人交接证据。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e10_prediction_order",
+            "e10_core_ddl_build",
+            "e10_error_fix_peer_replay"
+          ],
+          "labStatePatch": {
+            "seedBothEnvsSynced": true
+          }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "/assets/e24/office.jpg",
+    "theme": "spark-office-light",
+    "icons": [
+      { "id": "ico-ssms", "appId": "db.ssms", "label": "SSMS 数据库工作台", "icon": "database", "visibleFromAct": "act-1" },
+      { "id": "ico-mail", "appId": "mail", "label": "星火邮箱", "icon": "mail", "visibleFromAct": "act-1" },
+      { "id": "ico-chat", "appId": "chat", "label": "星火工作群", "icon": "chat", "visibleFromAct": "act-1" },
+      { "id": "ico-biz", "appId": "business-viewer", "label": "三表规格与比对台", "icon": "table", "visibleFromAct": "act-1" },
+      { "id": "ico-handbook", "appId": "handbook", "label": "实验二值班手册", "icon": "book", "visibleFromAct": "act-1" },
+      { "id": "ico-handoff", "appId": "handoff-desk", "label": "脚本交接验收台", "icon": "check-square", "visibleFromAct": "act-1" },
+      { "id": "ico-files", "appId": "file-explorer", "label": "此电脑 (V:)", "icon": "folder", "visibleFromAct": "act-1" },
+      { "id": "ico-recycle", "appId": "recycle-bin", "label": "回收站", "icon": "trash", "visibleFromAct": "act-1" }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科机房实习工作区",
+      "folders": [
+        { "path": "V:/E10-Lab", "label": "E10 建库与复跑实验" },
+        { "path": "V:/E10-Lab/Scripts", "label": "导出脚本与反例" },
+        { "path": "V:/E10-Lab/Exports", "label": "跨环境比对证据" }
+      ],
+      "files": [
+        {
+          "id": "vfs-e10-00",
+          "path": "V:/E10-Lab/Scripts/00-空库环境只读核对.sql",
+          "name": "00-空库环境只读核对.sql",
+          "ext": "sql",
+          "sizeLabel": "1.1 KB",
+          "modifiedAt": "2026-10-08 08:25",
+          "content": "-- 只读核对：确认当前不是系统库(master/model/msdb/tempdb)且不是受保护五库\nSELECT DB_NAME() AS CurrentDB, DB_ID() AS CurrentDbId;\n-- 预期：DB_ID() > 4，当前库名为个人空白独立环境（如 XN_E10_ENV_A）",
+          "openWith": "db.ssms",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e10-broken",
+          "path": "V:/E10-Lab/Scripts/反例脚本-顺序倒置与漏改表.sql",
+          "name": "反例脚本-顺序倒置与漏改表.sql",
+          "ext": "sql",
+          "sizeLabel": "1.6 KB",
+          "modifiedAt": "2026-10-08 08:40",
+          "content": "-- 【典型交接反例】Orders 排在 Customer 之前创建，触发外键引用顺序倒置错误\nCREATE TABLE Orders (\n  OrderID INT PRIMARY KEY,\n  CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID)\n);\nCREATE TABLE Customer (\n  CustomerID VARCHAR(10) PRIMARY KEY\n);\nCREATE TABLE Product (\n  ProductID VARCHAR(10) PRIMARY KEY,\n  ProductName NVARCHAR(50) NOT NULL,\n  Stock INT NOT NULL CHECK (Stock >= 0)\n);",
+          "openWith": "db.ssms",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e10-v2",
+          "path": "V:/E10-Lab/Scripts/E10-试运行三表幂等部署模板.sql",
+          "name": "E10-试运行三表幂等部署模板.sql",
+          "ext": "sql",
+          "sizeLabel": "2.4 KB",
+          "modifiedAt": "2026-10-08 09:15",
+          "content": "-- E10 v2.0 可移植 + 同库幂等部署脚本（支持空白第二环境首跑与同库二次复跑）\nIF OBJECT_ID('dbo.Product', 'U') IS NULL\nCREATE TABLE Product (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, Stock INT NOT NULL CHECK (Stock >= 0));\nIF OBJECT_ID('dbo.Customer', 'U') IS NULL\nCREATE TABLE Customer (CustomerID VARCHAR(10) PRIMARY KEY);\nIF OBJECT_ID('dbo.Orders', 'U') IS NULL\nCREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID));\nIF COL_LENGTH('dbo.Product', 'Origin') IS NULL\nALTER TABLE Product ADD Origin NVARCHAR(20) NULL;\nIF NOT EXISTS (SELECT 1 FROM Product WHERE ProductID = 'P1')\nINSERT INTO Product (ProductID, ProductName, Stock, Origin) VALUES ('P1', '黔阳冰糖橙', 5, '黔阳');\nELSE\nUPDATE Product SET Origin = '黔阳' WHERE ProductID = 'P1' AND Origin IS NULL;\nIF NOT EXISTS (SELECT 1 FROM Customer WHERE CustomerID = 'C1')\nINSERT INTO Customer (CustomerID) VALUES ('C1');\nIF NOT EXISTS (SELECT 1 FROM Customer WHERE CustomerID = 'C2')\nINSERT INTO Customer (CustomerID) VALUES ('C2');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 1)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (1, 'C1');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 2)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (2, 'C2');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 3)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (3, 'C1');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 4)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (4, 'C2');",
+          "openWith": "db.ssms",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e10-note",
+          "path": "V:/E10-Lab/Exports/个人草稿-可丢回收站.txt",
+          "name": "个人草稿-可丢回收站.txt",
+          "ext": "txt",
+          "sizeLabel": "0.3 KB",
+          "modifiedAt": "2026-10-08 08:30",
+          "content": "草稿提示：仅用于测试模拟回收站清理，切勿把未整理草稿当作正式交接脚本。",
+          "openWith": "handbook",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e10-01",
+          "fromRoleId": "lu",
+          "subject": "工单 T04（实验二）｜空白环境建三表与跨环境盲跑要求",
+          "timestamp": "2026-10-08 08:25",
+          "actId": "act-1",
+          "body": "{{hero.name}}：\n\n今天的目标不是在自己电脑上“点一次成功”，而是交付一份能交给 {{partner.name}} 在另一台空白独立环境直接复跑通过的试运行建库脚本：\n1. 先核对当前不是 master 系统库或受保护五库，按父子依赖顺序建立 Product、Customer、Orders 三表并写入 1/2/4 合法样本（P1 黔阳冰糖橙 5 箱，客户 C1/C2，订单 1-4）；\n2. 保留存量记录，用 ALTER TABLE 增加 Origin 列并回填“黔阳”；\n3. 导出脚本在空白第二环境复跑并做同库二次幂等验证，消除顺序倒置、漏改表、重复建表报错；\n4. 末尾完成 OrderItem 个人迁移与交接归档。\n\n—— 陆明远",
+          "attachments": ["00-空库环境只读核对.sql"],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "reply-e10-correct",
+              "label": "收到！先核对空白非系统库，按 Customer→Orders 父子顺序建表，改表保留旧数据，再导出并在第二环境与同库双复跑核验。",
+              "isCorrect": true,
+              "feedback": "陆工回复：思路清晰，记住把两环境的表结构和行数比对证据一并附在交接台。"
+            },
+            {
+              "id": "reply-e10-wrong-drop",
+              "label": "收到！我直接在脚本开头加一句 DROP DATABASE，这样换哪台电脑重复跑都不会报错。",
+              "isCorrect": false,
+              "feedback": "苏瑾拦住你：粗暴 DROP 会把同事已经录入的业务数据全清空！生产部署必须靠存在性守卫实现幂等，严禁删库重来。"
+            }
+          ]
+        },
+        {
+          "id": "mail-e10-02",
+          "fromRoleId": "su",
+          "subject": "验收提醒｜区分“沙盒实算”与“SQL Server 实测”口径",
+          "timestamp": "2026-10-08 09:05",
+          "actId": "act-4",
+          "body": "{{hero.shortName}}，提醒验收硬红线：\n1. 异库首跑验证“可移植性”，同库再跑验证“幂等性”，两项结果分开核对；\n2. 交接时必须诚实注明当前执行环境为【沙盒实算】，未在真实机房 SQL Server 执行的项一律标【隔离实库待验证】，绝不混写。\n\n—— 苏瑾",
+          "attachments": ["E10-试运行三表幂等部署模板.sql"],
+          "replyMode": "evidence-form",
+          "requiredEvidenceKeys": ["e10_error_fix_peer_replay", "e10_business_impact_deploy"]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        { "id": "ch-dev-team", "name": "#研发一组-工单T04", "members": ["lu", "su", "xu", "chen", "tang"] }
+      ],
+      "messages": [
+        {
+          "id": "chat-e10-01",
+          "channelId": "ch-dev-team",
+          "senderRoleId": "lu",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "今日实验二规则：{{hero.name}} 在 {{hero.seat}} 工位完成空库建三表与无损加列后，导出脚本给 {{partner.name}} 在空白第二环境盲跑，全程不许口头提示。",
+          "mood": "calm"
+        },
+        {
+          "id": "chat-e10-02",
+          "channelId": "ch-dev-team",
+          "senderRoleId": "su",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e10:fk_order_error",
+          "text": "抓到现行！外键引用的父表还没建好或客户记录为空时，子表 Orders 直接被挡回。这就是为什么建表和插数都必须先父后子。",
+          "mood": "sharp"
+        },
+        {
+          "id": "chat-e10-03",
+          "channelId": "ch-dev-team",
+          "senderRoleId": "su",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "e10:origin_backfilled",
+          "text": "漂亮！{{hero.shortName}} 没有删表重建，而是 ALTER TABLE 加列 + 定向 UPDATE 回填“黔阳”，1/2/4 行和 5 箱冰糖橙纹丝不动。",
+          "mood": "focused"
+        },
+        {
+          "id": "chat-e10-04",
+          "channelId": "ch-dev-team",
+          "senderRoleId": "partner",
+          "actId": "act-4",
+          "triggerOn": "event",
+          "triggerEvent": "e10:peer_replay_failed",
+          "text": "{{hero.shortName}}，我拿你的脚本在空白环境跑出差异或报错了！快看比对面板里标出的首个失败位置，修完记得再测一遍同库二次运行。",
+          "mood": "serious"
+        },
+        {
+          "id": "chat-e10-05",
+          "channelId": "ch-dev-team",
+          "senderRoleId": "xu",
+          "actId": "act-4",
+          "triggerOn": "event",
+          "triggerEvent": "e10:peer_replay_passed",
+          "text": "两环境结构与数据 100% 对齐，而且同库二次运行零报错、零重复行！可以整理业务影响说明并提交交接单了。",
+          "mood": "warm"
+        },
+        {
+          "id": "chat-e10-06",
+          "channelId": "ch-dev-team",
+          "senderRoleId": "xu",
+          "actId": "act-5",
+          "triggerOn": "act-enter",
+          "text": "【下集伏笔】刚接到合作社老周消息：他们换了新的联系电话，问“改一个号码两分钟够了吧？”——交接完今天的三表脚本，下节课咱们去查旧 Excel 宽表。",
+          "mood": "warm"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "实验二 · 空白环境建库建表与跨环境复跑值班手册",
+      "sections": [
+        {
+          "id": "hb-1",
+          "title": "1. 安全边界与独立环境代号规范",
+          "content": "严禁在系统库（master/model/msdb/tempdb）或受保护五库（XiangNong_Lab* / XN24_01）执行建表与写操作。使用脱敏代号区分本人主环境（XN_E10_ENV_A）与邻座复跑环境（XN_E10_ENV_B），不填写学生真实姓名、学号或密码。",
+          "checklist": [
+            { "id": "chk-env", "label": "确认目标环境为非系统空白独立库", "stepId": "e10_prediction_order" }
+          ]
+        },
+        {
+          "id": "hb-2",
+          "title": "2. 试运行三表规格与无损演进",
+          "content": "Product(ProductID PK, ProductName NOT NULL, Stock INT CHECK(Stock>=0)) → 1行 P1/黔阳冰糖橙/5；Customer(CustomerID PK) → 2行 C1/C2；Orders(OrderID PK, CustomerID FK→Customer) → 4行 1..4。随后用 ALTER TABLE ADD Origin NVARCHAR(20) NULL 保留旧数据加列，再定向 UPDATE 回填“黔阳”。",
+          "checklist": [
+            { "id": "chk-ddl", "label": "完成三表建表与 1/2/4 合法基线写入", "stepId": "e10_core_ddl_build" },
+            { "id": "chk-alter", "label": "完成 ALTER TABLE 增 Origin 列并回填“黔阳”", "stepId": "e10_core_ddl_build" }
+          ]
+        },
+        {
+          "id": "hb-3",
+          "title": "3. 异库首跑与同库再跑双重检验",
+          "content": "异库首跑检验脚本可移植性（无顺序错、无漏改表步、无硬编码他人库名）；同库二次执行检验脚本幂等性（靠 IF OBJECT_ID / IF COL_LENGTH / IF NOT EXISTS 守卫实现零报错、零重复行、零丢失旧数据，严禁 DROP TABLE 清场）。",
+          "checklist": [
+            { "id": "chk-err", "label": "复现错误并修正为 v2.0 幂等脚本通过双复跑比对", "stepId": "e10_error_fix_peer_replay" }
+          ]
+        },
+        {
+          "id": "hb-4",
+          "title": "4. 个人迁移 OrderItem 与口径分离",
+          "content": "独立建立 OrderItem(OrderID, ProductID, Quantity) 含复合主键、双外键及 CHECK(Quantity > 0)。注意区分库存允许售罄(Stock >= 0)与订单购买量必须大于零(Quantity > 0)。交接时明确标注【沙盒实算】与【隔离实库待验证】。",
+          "checklist": [
+            { "id": "chk-impact", "label": "完成团队可重复部署的业务影响解释", "stepId": "e10_business_impact_deploy" },
+            { "id": "chk-handoff", "label": "提交导出脚本与两环境比对交接单", "stepId": "e10_handoff_script_diff" }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "湘农鲜达 · Stage3 试运行三表规格与比对参考",
+      "items": [
+        {
+          "id": "bv-spec",
+          "label": "试运行三表需求规格（Stage 3）",
+          "kind": "table",
+          "data": {
+            "columns": ["表名", "依赖层级", "关键字段与约束", "标准基线数据"],
+            "rows": [
+              ["Product", "独立父表", "ProductID PK, ProductName NOT NULL, Stock INT CHECK(Stock>=0), 后续无损加 Origin", "1 行：('P1','黔阳冰糖橙',5,'黔阳')"],
+              ["Customer", "父表（先于Orders）", "CustomerID PK", "2 行：('C1'), ('C2')"],
+              ["Orders", "子表（引用Customer）", "OrderID PK, CustomerID NOT NULL FK→Customer(CustomerID)", "4 行：(1,'C1'),(2,'C2'),(3,'C1'),(4,'C2')"],
+              ["OrderItem（末尾迁移）", "孙表（引用Orders与Product）", "PK(OrderID,ProductID), 双 FK, Quantity INT CHECK(Quantity>0)", "合法 (1,'P1',2)；反例 Qty=0 与 P999"]
+            ]
+          },
+          "notes": "只读核查三表绝不改变表结构；所有改表与回填必须沉淀到同一份可交接部署脚本。"
+        },
+        {
+          "id": "bv-boundaries",
+          "label": "五组约束边界预期对照",
+          "kind": "table",
+          "data": {
+            "columns": ["用例", "输入值", "预期沙盒结果", "对应约束机制"],
+            "rows": [
+              ["负库存拦截", "Stock = -5", "拒绝写入，P1 保持 5", "CHECK (Stock >= 0)"],
+              ["售罄边界", "Stock = 0", "允许写入，P1=0（测后还原 5）", "CHECK (Stock >= 0) 允许 0"],
+              ["正常补货", "Stock = 8", "允许写入，P1=8（测后还原 5）", "CHECK (Stock >= 0)"],
+              ["无主订单拦截", "Order(5,'C999')", "拒绝写入，订单保持 4 单", "FOREIGN KEY CustomerID"],
+              ["合法补单", "Order(5,'C1')", "允许写入（测后还原 4 单）", "父表存在 C1"]
+            ]
+          }
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "工单 T04（实验二）脚本导出与跨环境复跑交接验收台",
+      "targetRoleId": "xu",
+      "exportTitle": "E10-空白环境建库建表与跨环境复跑交接单",
+      "checklist": [
+        { "id": "hc-1", "label": "1. 完成建表顺序与加列行为预测", "stepKind": "prediction", "evidenceKey": "e10_prediction_order" },
+        { "id": "hc-2", "label": "2. 空白主环境建三表(1/2/4)并无损加Origin回填黔阳", "stepKind": "coreAction", "evidenceKey": "e10_core_ddl_build" },
+        { "id": "hc-3", "label": "3. 复现错误并修正为v2.0幂等脚本在第二空白环境干净复跑比对", "stepKind": "reproducibleErrorAndFix", "evidenceKey": "e10_error_fix_peer_replay" },
+        { "id": "hc-4", "label": "4. 解释脚本可重复部署对团队交付的业务影响", "stepKind": "businessImpact", "evidenceKey": "e10_business_impact_deploy" },
+        { "id": "hc-5", "label": "5. 提交导出脚本、两环境比对证据与验证口径交接单", "stepKind": "deliverable", "evidenceKey": "e10_handoff_script_diff" }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e10-predict",
+      "actId": "act-1",
+      "prompt": "在空白库建立 Product、Customer、Orders 三张表，随后给已有数据的 Product 用 ALTER TABLE 增加可空列 Origin。以下哪项预测完全正确？",
+      "choices": [
+        {
+          "id": "pred-correct-parent-first",
+          "label": "必须先建并写入父表 Customer，再建并写入子表 Orders；ALTER TABLE 新增可空列 Origin 后，老记录 P1 的 Origin 为 NULL，需定向 UPDATE 回填“黔阳”。",
+          "isRecommended": true,
+          "feedback": "预测精准！外键约束决定了先父后子的创建与写入次序；DDL 加列不会自动推导业务值，必须用 DML 定向回填。"
+        },
+        {
+          "id": "pred-wrong-any-order",
+          "label": "只要在同一个 SQL 文件里，先建 Orders 再建 Customer 也能一次跑通，且加 Origin 列后老记录会自动填成“黔阳”。",
+          "isRecommended": false,
+          "feedback": "预测有误：SQL 按顺序执行 DDL，Orders 引用尚不存在的 Customer 会立即失败；新增可空列后历史行默认为 NULL。"
+        },
+        {
+          "id": "pred-wrong-drop-rebuild",
+          "label": "加 Origin 列最稳妥的办法是直接 DROP TABLE Product 再重新建表，这样省去 UPDATE 回填步骤。",
+          "isRecommended": false,
+          "feedback": "危险做法！DROP TABLE 会直接清空存量库存数据，且被其他表外键引用时还会受阻，线上演进应使用无损 ALTER TABLE。"
+        }
+      ],
+      "evidenceKey": "e10_prediction_order"
+    },
+    "coreAction": {
+      "id": "step-e10-core-ddl",
+      "actId": "act-2",
+      "toolId": "db.ssms",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在 SSMS 真实 SQL 沙盒的空白独立环境（XN_E10_ENV_A）中，按父子依赖顺序执行建表 DDL（含 PK/FK/CHECK）、写入 1/2/4 合法基线，检查表结构后执行 ALTER TABLE 增加 Origin 列并定向回填“黔阳”。",
+      "sampleValidInput": {
+        "env": "primary",
+        "sql": "CREATE TABLE Product (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, Stock INT NOT NULL CHECK (Stock >= 0));\nCREATE TABLE Customer (CustomerID VARCHAR(10) PRIMARY KEY);\nCREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID));\nINSERT INTO Product (ProductID, ProductName, Stock) VALUES ('P1', '黔阳冰糖橙', 5);\nINSERT INTO Customer (CustomerID) VALUES ('C1');\nINSERT INTO Customer (CustomerID) VALUES ('C2');\nINSERT INTO Orders (OrderID, CustomerID) VALUES (1, 'C1');\nINSERT INTO Orders (OrderID, CustomerID) VALUES (2, 'C2');\nINSERT INTO Orders (OrderID, CustomerID) VALUES (3, 'C1');\nINSERT INTO Orders (OrderID, CustomerID) VALUES (4, 'C2');\nALTER TABLE Product ADD Origin NVARCHAR(20) NULL;\nUPDATE Product SET Origin = '黔阳' WHERE ProductID = 'P1' AND Origin IS NULL;"
+      },
+      "passCriteria": "主环境存在 Product/Customer/Orders 三表及全部主外键/检查约束，行数严格为 1/2/4，P1.Stock=5 且 P1.Origin='黔阳'。",
+      "evidenceKey": "e10_core_ddl_build"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e10-error-fix",
+      "actId": "act-4",
+      "toolId": "db.ssms",
+      "errorPrompt": "先在空白第二环境复现典型交接故障：将 Orders 排在 Customer 之前建表（或漏写 ALTER TABLE Origin / 无守卫同库重复执行），观察真实错误码与比对差异。",
+      "errorInput": {
+        "mode": "clean_peer",
+        "sql": "CREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID));\nCREATE TABLE Customer (CustomerID VARCHAR(10) PRIMARY KEY);\nCREATE TABLE Product (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, Stock INT NOT NULL CHECK (Stock >= 0));"
+      },
+      "expectedErrorCode": "SQL_1767_FK_TARGET_MISSING",
+      "fixGuidance": "修正建表顺序为 Product → Customer → Orders，将 ALTER TABLE ADD Origin 与定向回填纳入脚本，并为建表/加列/种子数据加上存在性守卫（IF OBJECT_ID / IF COL_LENGTH / IF NOT EXISTS），先在空白第二环境首跑比对，再在同库二次复跑验证幂等。",
+      "fixedInput": {
+        "mode": "clean_peer_and_idempotent",
+        "sql": "IF OBJECT_ID('dbo.Product', 'U') IS NULL\nCREATE TABLE Product (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, Stock INT NOT NULL CHECK (Stock >= 0));\nIF OBJECT_ID('dbo.Customer', 'U') IS NULL\nCREATE TABLE Customer (CustomerID VARCHAR(10) PRIMARY KEY);\nIF OBJECT_ID('dbo.Orders', 'U') IS NULL\nCREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID));\nIF COL_LENGTH('dbo.Product', 'Origin') IS NULL\nALTER TABLE Product ADD Origin NVARCHAR(20) NULL;\nIF NOT EXISTS (SELECT 1 FROM Product WHERE ProductID = 'P1')\nINSERT INTO Product (ProductID, ProductName, Stock, Origin) VALUES ('P1', '黔阳冰糖橙', 5, '黔阳');\nELSE\nUPDATE Product SET Origin = '黔阳' WHERE ProductID = 'P1' AND Origin IS NULL;\nIF NOT EXISTS (SELECT 1 FROM Customer WHERE CustomerID = 'C1')\nINSERT INTO Customer (CustomerID) VALUES ('C1');\nIF NOT EXISTS (SELECT 1 FROM Customer WHERE CustomerID = 'C2')\nINSERT INTO Customer (CustomerID) VALUES ('C2');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 1)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (1, 'C1');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 2)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (2, 'C2');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 3)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (3, 'C1');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 4)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (4, 'C2');"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e10_error_fix_peer_replay"
+    },
+    "businessImpact": {
+      "id": "step-e10-impact",
+      "actId": "act-5",
+      "prompt": "结合本次跨环境复跑排错与同库再跑证据，解释为什么“可重复部署的建库脚本（有序 + 无损 + 幂等）”直接决定团队上线交付质量？",
+      "linkedResultKeys": ["e10_core_ddl_build", "e10_error_fix_peer_replay"],
+      "rubricPoints": [
+        "消除“我电脑上能跑”的环境漂移：手工改表未写进脚本会导致测试/生产环境缺列或漏约束",
+        "保护存量业务数据：使用 ALTER TABLE 演进和存在性守卫而非 DROP TABLE，防止重复部署误删线上订单与库存",
+        "降低交接与运维成本：同事在新空库盲跑一次通过、同库重跑零报错零重行，才能支撑团队持续交付"
+      ],
+      "choicesOrPrompt": [
+        {
+          "id": "impact-complete",
+          "label": "可重复部署脚本把建表顺序、无损改表和幂等守卫固化为单一事实源：新环境盲跑不缺列不漏约束，旧环境重跑不报错不丢存量数据，避免测试与生产环境漂移。",
+          "isRecommended": true
+        },
+        {
+          "id": "impact-shallow",
+          "label": "主要是为了交作业时格式好看，平时自己在图形界面点几下建表也一样。",
+          "isRecommended": false
+        }
+      ],
+      "evidenceKey": "e10_business_impact_deploy"
+    },
+    "deliverable": {
+      "id": "step-e10-handoff",
+      "actId": "act-5",
+      "kind": "sql-script-and-diff-handoff",
+      "targetRoleId": "xu",
+      "title": "导出可复跑脚本 v2.0 与跨环境比对交接单",
+      "requiredEvidenceKeys": [
+        "e10_prediction_order",
+        "e10_core_ddl_build",
+        "e10_error_fix_peer_replay",
+        "e10_business_impact_deploy"
+      ],
+      "acceptanceSummary": "提交包含 v2.0 幂等建表脚本、主环境(XN_E10_ENV_A)与邻座空白环境(XN_E10_ENV_B)零差异比对报告、同库二次执行幂等记录，以及明确区分“沙盒实算”与“SQL Server 隔离实库待验证”的脱敏交接单。",
+      "evidenceKey": "e10_handoff_script_diff"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.ssms",
+    "secondaryToolIds": ["db.instance-diag"],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "initialDb": "XN_E10_ENV_A",
+      "primaryDbName": "XN_E10_ENV_A",
+      "peerDbName": "XN_E10_ENV_B",
+      "startBlank": true,
+      "seedSql": "",
+      "initSql": "",
+      "stage": "stage3",
+      "expectedTables": ["Product", "Customer", "Orders"],
+      "expectedCounts": { "Product": 1, "Customer": 2, "Orders": 4 },
+      "expectedP1": { "ProductID": "P1", "ProductName": "黔阳冰糖橙", "Stock": 5, "Origin": "黔阳" },
+      "scripts": [
+        {
+          "id": "tab-e10-00",
+          "title": "00-空库环境核对.sql",
+          "sql": "-- 只读核对：确认当前为空白个人独立库（非 master / 非受保护五库）\nSELECT DB_NAME() AS CurrentDB;"
+        },
+        {
+          "id": "tab-e10-01",
+          "title": "01-空库按序建三表与基线.sql",
+          "sql": "-- 按父子依赖顺序建表：Product(独立) -> Customer(父表) -> Orders(子表)\nCREATE TABLE Product (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, Stock INT NOT NULL CHECK (Stock >= 0));\nCREATE TABLE Customer (CustomerID VARCHAR(10) PRIMARY KEY);\nCREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID));\nINSERT INTO Product (ProductID, ProductName, Stock) VALUES ('P1', '黔阳冰糖橙', 5);\nINSERT INTO Customer (CustomerID) VALUES ('C1');\nINSERT INTO Customer (CustomerID) VALUES ('C2');\nINSERT INTO Orders (OrderID, CustomerID) VALUES (1, 'C1');\nINSERT INTO Orders (OrderID, CustomerID) VALUES (2, 'C2');\nINSERT INTO Orders (OrderID, CustomerID) VALUES (3, 'C1');\nINSERT INTO Orders (OrderID, CustomerID) VALUES (4, 'C2');\nSELECT COUNT(*) AS ProductRows FROM Product;"
+        },
+        {
+          "id": "tab-e10-02",
+          "title": "02-无损加Origin列并回填.sql",
+          "sql": "-- 保留存量记录，无损增加产地列并定向回填“黔阳”\nALTER TABLE Product ADD Origin NVARCHAR(20) NULL;\nUPDATE Product SET Origin = '黔阳' WHERE ProductID = 'P1' AND Origin IS NULL;\nSELECT ProductID, ProductName, Stock, Origin FROM Product;"
+        },
+        {
+          "id": "tab-e10-03",
+          "title": "03-约束反例校验.sql",
+          "sql": "-- 反例校验：负库存 -5 应被 CHECK 拦截，陌生客户 C999 应被外键拦截\nUPDATE Product SET Stock = -5 WHERE ProductID = 'P1';\nINSERT INTO Orders (OrderID, CustomerID) VALUES (5, 'C999');"
+        },
+        {
+          "id": "tab-e10-04",
+          "title": "04-v2幂等复跑模板.sql",
+          "sql": "-- 修正版 v2.0 可移植 + 同库幂等部署脚本（支持第二空白库首跑与同库二次复跑）\nIF OBJECT_ID('dbo.Product', 'U') IS NULL\nCREATE TABLE Product (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, Stock INT NOT NULL CHECK (Stock >= 0));\nIF OBJECT_ID('dbo.Customer', 'U') IS NULL\nCREATE TABLE Customer (CustomerID VARCHAR(10) PRIMARY KEY);\nIF OBJECT_ID('dbo.Orders', 'U') IS NULL\nCREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID));\nIF COL_LENGTH('dbo.Product', 'Origin') IS NULL\nALTER TABLE Product ADD Origin NVARCHAR(20) NULL;\nIF NOT EXISTS (SELECT 1 FROM Product WHERE ProductID = 'P1')\nINSERT INTO Product (ProductID, ProductName, Stock, Origin) VALUES ('P1', '黔阳冰糖橙', 5, '黔阳');\nELSE\nUPDATE Product SET Origin = '黔阳' WHERE ProductID = 'P1' AND Origin IS NULL;\nIF NOT EXISTS (SELECT 1 FROM Customer WHERE CustomerID = 'C1')\nINSERT INTO Customer (CustomerID) VALUES ('C1');\nIF NOT EXISTS (SELECT 1 FROM Customer WHERE CustomerID = 'C2')\nINSERT INTO Customer (CustomerID) VALUES ('C2');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 1)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (1, 'C1');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 2)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (2, 'C2');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 3)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (3, 'C1');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 4)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (4, 'C2');"
+        }
+      ],
+      "presets": [
+        {
+          "id": "preset-01-create-baseline",
+          "label": "1. 空库按序建三表并写 1/2/4 基线",
+          "env": "primary",
+          "sql": "CREATE TABLE Product (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, Stock INT NOT NULL CHECK (Stock >= 0));\nCREATE TABLE Customer (CustomerID VARCHAR(10) PRIMARY KEY);\nCREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID));\nINSERT INTO Product (ProductID, ProductName, Stock) VALUES ('P1', '黔阳冰糖橙', 5);\nINSERT INTO Customer (CustomerID) VALUES ('C1');\nINSERT INTO Customer (CustomerID) VALUES ('C2');\nINSERT INTO Orders (OrderID, CustomerID) VALUES (1, 'C1');\nINSERT INTO Orders (OrderID, CustomerID) VALUES (2, 'C2');\nINSERT INTO Orders (OrderID, CustomerID) VALUES (3, 'C1');\nINSERT INTO Orders (OrderID, CustomerID) VALUES (4, 'C2');"
+        },
+        {
+          "id": "preset-02-alter-origin",
+          "label": "2. 无损 ALTER TABLE 增 Origin 列并回填黔阳",
+          "env": "primary",
+          "sql": "ALTER TABLE Product ADD Origin NVARCHAR(20) NULL;\nUPDATE Product SET Origin = '黔阳' WHERE ProductID = 'P1' AND Origin IS NULL;\nSELECT ProductID, ProductName, Stock, Origin FROM Product;"
+        },
+        {
+          "id": "preset-03-boundary-negative",
+          "label": "3. 反例校验：负库存 -5 与无主客户 C999",
+          "env": "primary",
+          "sql": "UPDATE Product SET Stock = -5 WHERE ProductID = 'P1';\nINSERT INTO Orders (OrderID, CustomerID) VALUES (5, 'C999');"
+        },
+        {
+          "id": "preset-04-broken-order",
+          "label": "4. 跨环境反例：Orders 排在 Customer 之前建表",
+          "env": "peer",
+          "sql": "CREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID));\nCREATE TABLE Customer (CustomerID VARCHAR(10) PRIMARY KEY);"
+        },
+        {
+          "id": "preset-05-v2-idempotent",
+          "label": "5. 修正版 v2.0 幂等部署脚本（支持空库首跑与同库再跑）",
+          "env": "peer",
+          "sql": "IF OBJECT_ID('dbo.Product', 'U') IS NULL\nCREATE TABLE Product (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, Stock INT NOT NULL CHECK (Stock >= 0));\nIF OBJECT_ID('dbo.Customer', 'U') IS NULL\nCREATE TABLE Customer (CustomerID VARCHAR(10) PRIMARY KEY);\nIF OBJECT_ID('dbo.Orders', 'U') IS NULL\nCREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID));\nIF COL_LENGTH('dbo.Product', 'Origin') IS NULL\nALTER TABLE Product ADD Origin NVARCHAR(20) NULL;\nIF NOT EXISTS (SELECT 1 FROM Product WHERE ProductID = 'P1')\nINSERT INTO Product (ProductID, ProductName, Stock, Origin) VALUES ('P1', '黔阳冰糖橙', 5, '黔阳');\nELSE\nUPDATE Product SET Origin = '黔阳' WHERE ProductID = 'P1' AND Origin IS NULL;\nIF NOT EXISTS (SELECT 1 FROM Customer WHERE CustomerID = 'C1')\nINSERT INTO Customer (CustomerID) VALUES ('C1');\nIF NOT EXISTS (SELECT 1 FROM Customer WHERE CustomerID = 'C2')\nINSERT INTO Customer (CustomerID) VALUES ('C2');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 1)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (1, 'C1');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 2)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (2, 'C2');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 3)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (3, 'C1');\nIF NOT EXISTS (SELECT 1 FROM Orders WHERE OrderID = 4)\nINSERT INTO Orders (OrderID, CustomerID) VALUES (4, 'C2');"
+        }
+      ]
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "第 10 课实验二：从空白独立环境建 Product/Customer/Orders 三张试运行表，无损 ALTER TABLE 增补 Origin 列并回填黔阳，导出脚本在第二空白环境复跑比对并完成同库幂等再跑。",
+      "allowedTopics": ["建表依赖顺序", "主键外键与CHECK约束", "ALTER TABLE无损加列与回填", "异库可移植性与同库幂等性", "OrderItem约束语义区别"],
+      "forbiddenHints": ["严禁直接给出学生个人迁移题OrderItem完整参考SQL答案", "严禁把沙盒实算结果冒充真实SQL Server已验证"]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": ["顺序", "外键", "先建", "Customer", "Orders"],
+        "roleId": "lu",
+        "answer": "看外键指向谁：Orders.CustomerID 引用 Customer.CustomerID，所以无论建表还是插入初始数据，都必须先有父表 Customer，再有子表 Orders。"
+      },
+      {
+        "keywords": ["Origin", "产地", "NULL", "ALTER", "加列"],
+        "roleId": "su",
+        "answer": "只做 SELECT 核查不会改变表结构；ALTER TABLE ADD Origin NVARCHAR(20) NULL 后老记录默认是 NULL，必须再跑一条带 WHERE 的 UPDATE 定向回填“黔阳”，并且把两步都写进导出脚本。"
+      },
+      {
+        "keywords": ["重跑", "幂等", "2714", "2627", "DROP", "已存在"],
+        "roleId": "lu",
+        "answer": "严禁用 DROP TABLE 粗暴清空已有数据！用 IF OBJECT_ID / IF COL_LENGTH / IF NOT EXISTS 做存在性守卫，就能做到新空库首跑通过、同库再跑零报错零重行。"
+      },
+      {
+        "keywords": ["OrderItem", "Quantity", "大于零", "库存", "迁移"],
+        "roleId": "su",
+        "answer": "想想业务含义：仓库商品卖光了库存可以是 0（Stock >= 0），但一张订单明细里买 0 箱没有业务意义，所以 Quantity 必须严格大于 0（CHECK Quantity > 0），同时商品号要靠外键拦截 P999。"
+      }
+    ],
+    "voiceLines": [
+      { "id": "vl-e10-01", "roleId": "lu", "actId": "act-1", "text": "把你们俩准备好的试运行建表脚本换一下。今天换到空白独立库从零跑，谁写的代码谁先把嘴闭紧。", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e10-02", "roleId": "su", "actId": "act-1", "text": "我电脑上能跑这六个字在测试组值班日志里连冠三年了。先查清楚连的不是系统库，以及三张表该先建谁。", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e10-07", "roleId": "su", "actId": "act-3", "text": "只做查询校验三表绝不会自动多出产地列。先真实执行改表看一眼空值，再定向回填黔阳。", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e10-09", "roleId": "lu", "actId": "act-4", "text": "严禁用删表偷懒清场。补齐父子顺序、改表回填和存在性守卫，让第二环境首跑与同库再跑结果完全一致。", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e10-11", "roleId": "xu", "actId": "act-5", "text": "这份试运行建库脚本与两环境比对证据我收进蓝文件夹了。记得分开标清沙盒实算与隔离实库待验证范围。", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" }
+    ]
+  },
+  "packages": {
+    "teacherDir": "/platform/packages/E10/teacher/",
+    "studentDir": "/platform/packages/E10/student/",
+    "studentZip": "/platform/packages/E10/E10-student-package.zip"
+  },
+  "legacyCompatibility": {
+    "runtimeType": "unified-classroom"
+  }
+}

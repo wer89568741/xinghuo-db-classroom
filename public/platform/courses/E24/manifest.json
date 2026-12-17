@@ -1,0 +1,1224 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E24",
+    "lessonNo": 24,
+    "week": 16,
+    "title": "备份恢复与安全管理",
+    "storyTitle": "陆工休假的一天",
+    "subtitle": "四表模型（Product/Customer/Orders/OrderItem）完整/差异/日志备份、STOPAT 时间点恢复、四库对比、最小权限核验与换手交接",
+    "tickets": [
+      "T10"
+    ],
+    "knowledgePoints": [
+      "K144",
+      "K145",
+      "K146",
+      "K147",
+      "K148",
+      "K149",
+      "K150",
+      "K151",
+      "K152",
+      "K153",
+      "K154",
+      "K155",
+      "K156",
+      "K163",
+      "K164",
+      "K165",
+      "K166",
+      "K167",
+      "K168",
+      "K169",
+      "K170"
+    ],
+    "stageId": "stage6",
+    "stageLabel": "第六阶段 · 备份恢复与安全交接",
+    "room": "机房",
+    "format": "理实一体",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "上半节（第1–4幕，45分钟）：两页开场、空工位与课前预测、00检查环境与建四表初始化（3单/4明细/155库存）、完整备份、02李四下单O24051（206元）与差异备份、此电脑核对备份文件、另库还原_Full与_Diff并运行03两库对比/04三库对比；下半节（第5–9幕，45分钟）：日志备份1、05王五下单O24052（185元）并抄录本机恢复时间、06仅限练习库误改价1元保留原库现场、日志备份2与STOPAT时间点还原_Time、07四库对比、08教师权限管理六步演示与REVERT、苏瑾换手交接与陆工结尾电话。",
+        "simplified": "基础薄弱班将另库还原_Full与_Diff合并演示，重点放慢MOVE文件重定位、NORECOVERY与RECOVERY区别及STOPAT时间点选择，保证完成四库对比与最小权限核心概念。",
+        "extended": "进度较快班进入值班手册“恢复顺序推演台”，叠加对比FULL/BULK_LOGGED/SIMPLE三种恢复模式在4327段内时间点限制与尾日志抢救场景下的恢复点差异。",
+        "compressed": "课时紧张时通过教师模拟跳幕直入第4幕三库对比与第6–8幕误改价STOPAT恢复与权限演示，65分钟内确保K144–K156与K163–K170全部核心证据闭环。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "applicable_verified_live",
+    "rationale": "E24 为全学期第 24 次机房综合实操课，涵盖 SQL Server 恢复模式、完整/差异/事务日志备份、另库 MOVE + NORECOVERY/RECOVERY + STOPAT 时间点恢复、四库对比与登录名/用户/角色/视图脱敏/GRANT/REVOKE/REVERT 安全验证。已通过 AG13 隔离实库回归（仅使用归属明确的 XN24_S* / XH24_T* 独立实验空间，严禁写入受保护五库）；本轮离线开发与浏览器回归默认使用“沙盒实算”与“教学模拟”，真实模式经明确检测与选择后方可连接本机实例并标注“SQL Server 实测”。",
+    "sandboxLabel": "沙盒实算",
+    "liveAdapterConfig": {
+      "lessonPrefix": "XN24_S",
+      "allowWriteOps": true,
+      "precheckSummary": "只读核查本机实例版本、默认备份目录权限与已有同名库；保护五库（XiangNong_Lab、XiangNong_Lab_Full、XiangNong_Lab_Diff、XiangNong_Lab_Time、XN24_01）强制只读不写入，写操作仅限新建隔离实验空间 XN24_S*。",
+      "expectedObjects": [
+        "dbo.Product",
+        "dbo.Customer",
+        "dbo.Orders",
+        "dbo.OrderItem",
+        "dbo.vw_DeliveryLookup"
+      ]
+    }
+  },
+  "legacyCompatibility": {
+    "runtimeType": "e24-iframe",
+    "standaloneLauncher": "public/e24/启动第24课.cmd",
+    "sharedModulesReused": [
+      "public/platform/shared/desktop/window-manager.js",
+      "public/platform/shared/desktop/icons.js",
+      "public/platform/shared/office/mood-controller.js",
+      "public/platform/shared/ai-audio/sfx-engine.js",
+      "public/platform/shared/apps/shared-utils.js"
+    ]
+  },
+  "opening": {
+    "page1": {
+      "badge": "E24 · 第 24 课 · 工单 T10 · 终幕值班",
+      "title": "陆工休假的一天",
+      "subtitle": "备份恢复与安全管理：用四库证据与最小权限守住最后一次独立交班",
+      "tagline": "研发一组早晨，陆工工位空着，有磕痕的保温杯旁压着一张纸质便签——今天轮到 {{hero.name}} 与 {{partner.name}} 独自值班。",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "dusk-handoff"
+    },
+    "page2": {
+      "heading": "今天要学会三件事，拿证据交班",
+      "objectives": [
+        {
+          "id": "OBJ_E24_01",
+          "text": "掌握备份策略与另库还原：分清完整、差异与事务日志备份的依赖关系，在 SSMS 完成备份与两次另库还原（_Full / _Diff），区分 NORECOVERY 与 RECOVERY 并用两库/三库对比验证李四订单 O24051（206 元）。",
+          "knowledgePoints": [
+            "K144",
+            "K145",
+            "K146",
+            "K147",
+            "K148",
+            "K149",
+            "K150"
+          ],
+          "observableEvidence": "03 两库对比与 04 三库对比实测/沙盒结果集（原库 4/6/152、_Full 3/4/155、_Diff 4/6/152 及 O24051 合计 206 元）。"
+        },
+        {
+          "id": "OBJ_E24_02",
+          "text": "完成日志链与指定时间点恢复：理解 FULL/SIMPLE/BULK_LOGGED 恢复模式对日志链的影响，面对已提交的 06 全店一元误改价事故保留原库现场，按 05 记录的服务器正常时间完成 STOPAT 时间点还原（_Time），用 07 四库对比证明四商品恢复原价且保住王五订单 O24052（185 元）。",
+          "knowledgePoints": [
+            "K151",
+            "K152",
+            "K153",
+            "K154",
+            "K155",
+            "K156"
+          ],
+          "observableEvidence": "07 四库对比结果集（原库四商品全 1.00 元，_Time 5 单/8 明细/库存 148、O24052 合计 185 元且 4 商品恢复 59/39/88/68 原价）。"
+        },
+        {
+          "id": "OBJ_E24_03",
+          "text": "落实安全层级与最小权限原则：区分登录名、数据库用户与角色，核对客服脱敏视图 vw_DeliveryLookup 允许、查底表 Customer 与改订单 Orders 拒绝（229）、权限回收后复查 229 及同连接 REVERT，并在交接回信中写清可证实范围与待仓库核实的物流边界。",
+          "knowledgePoints": [
+            "K163",
+            "K164",
+            "K165",
+            "K166",
+            "K167",
+            "K168",
+            "K169",
+            "K170"
+          ],
+          "observableEvidence": "08 六步权限矩阵核对码（0, 229, 229, 0, 229, 229）、REVERT 回 dbo 证据与苏瑾签收的工作交接回信。"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": {
+          "x": 0.39,
+          "y": 0.57
+        }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": {
+          "x": 0.59,
+          "y": 0.57
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "测试与数据安全",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "技术导师",
+        "presentInOffice": false,
+        "phoneOnly": true,
+        "absenceReason": "陆工今日休假，办公室工位空着仅留有磕痕的保温杯与便签，仅在结尾交接通过后通过电话连线出现。",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "zhou",
+        "name": "周明",
+        "title": "产品经理",
+        "presentInOffice": false,
+        "phoneOnly": false,
+        "absenceReason": "在业务侧通过星火 IM 与访客入口联系研发一组。",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "calm"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "第 1 幕 · 空着的工位与课前预测",
+      "suggestedMinutes": 10,
+      "location": "office",
+      "summary": "陆工休假，保温杯与便签留在工位。{{hero.name}} 与 {{partner.name}} 查收许岚邮件并先预测：只有昨晚完整备份时，今天新下的订单能否找回。",
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "briefing",
+          "mood": "focused"
+        },
+        {
+          "roleId": "su",
+          "activity": "reviewing",
+          "mood": "calm"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "handbook",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "jumpInPatch": {
+        "recapText": "第 1 幕起点：陆工休假，已收到许岚交班邮件与入职首日两张纸单存档。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行前置写操作，请手动核对本机环境或切换教学模拟。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "labStatePatch": {
+            "stage": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "第 2 幕 · 核对环境、四表建库与首次完整备份",
+      "suggestedMinutes": 12,
+      "location": "desktop",
+      "summary": "执行 00 检查环境，新建独立练习库并设为 FULL 恢复模式，运行 01 建 Product/Customer/Orders/OrderItem 四表（3单/4明细/155库存），完成首次完整备份。",
+      "characterActivities": [
+        {
+          "roleId": "su",
+          "activity": "watching",
+          "mood": "calm"
+        }
+      ],
+      "unlockApps": [
+        "db.backup-restore-perm",
+        "db.ssms",
+        "mail",
+        "chat",
+        "handbook",
+        "business-viewer",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐第 1 幕课前预测，进入环境检查与四表初始化建库。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下严禁自动建库或覆盖同名库，请在独立空间手动完成 00/01。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e24_prediction"
+          ],
+          "labStatePatch": {
+            "stage": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 1,
+      "title": "第 3 幕 · 李四下单 O24051、差异备份与文件核对",
+      "suggestedMinutes": 10,
+      "location": "desktop",
+      "summary": "执行 02 李四下单 O24051（冰糖橙×2 + 安化黑茶×1 = 206 元，4单/6明细/152库存），执行差异备份并在“此电脑”只读核对两份 .bak 文件大小与时间。",
+      "characterActivities": [
+        {
+          "roleId": "su",
+          "activity": "checking",
+          "mood": "calm"
+        }
+      ],
+      "unlockApps": [
+        "db.backup-restore-perm",
+        "db.ssms",
+        "mail",
+        "chat",
+        "handbook",
+        "business-viewer",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "jumpInPatch": {
+        "recapText": "模拟模式已补齐四表初始化与首次完整备份（3单/4明细/155库存）。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式不自动补跑建库与备份，请按对象资源管理器核实原库与完整备份。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e24_prediction"
+          ],
+          "labStatePatch": {
+            "stage": 3,
+            "hasFullBackup": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 1,
+      "title": "第 4 幕 · 另库还原（_Full / _Diff）与两库/三库对比",
+      "suggestedMinutes": 13,
+      "location": "desktop",
+      "summary": "使用选择设备→…→添加→逐层定位与 MOVE 重定位，依次还原 _Full（RECOVERY）与 _Diff（完整 NORECOVERY → 差异 RECOVERY），执行 03 两库对比与 04 三库对比证实李四 206 元订单找回。",
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "reviewing",
+          "mood": "focused"
+        },
+        {
+          "roleId": "su",
+          "activity": "inspecting",
+          "mood": "focused"
+        }
+      ],
+      "unlockApps": [
+        "db.backup-restore-perm",
+        "db.ssms",
+        "mail",
+        "chat",
+        "handbook",
+        "business-viewer",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "jumpInPatch": {
+        "recapText": "模拟模式已补齐完整备份、02 李四下单 O24051（206 元）与差异备份。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式不自动执行还原，请手动确认备份链与目标新库名。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e24_prediction"
+          ],
+          "labStatePatch": {
+            "stage": 4,
+            "hasFullBackup": true,
+            "hasDiffBackup": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-5",
+      "index": 5,
+      "half": 2,
+      "title": "第 5 幕 · 事务日志备份一与王五下单 O24052 记录时间",
+      "suggestedMinutes": 10,
+      "location": "desktop",
+      "summary": "备份第 1 段事务日志 Log1.trn，执行 05 王五下单 O24052（猕猴桃×3 + 花猪肉×1 = 185 元，5单/8明细/148库存）并准确抄录服务器恢复时间。",
+      "characterActivities": [
+        {
+          "roleId": "su",
+          "activity": "watching",
+          "mood": "calm"
+        }
+      ],
+      "unlockApps": [
+        "db.backup-restore-perm",
+        "db.ssms",
+        "mail",
+        "chat",
+        "handbook",
+        "business-viewer",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "jumpInPatch": {
+        "recapText": "模拟模式已补齐 _Full/_Diff 还原与 04 三库对比证据。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式不自动写入订单或记录时钟，请亲自执行 05 并抄写本机时间。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e24_prediction"
+          ],
+          "labStatePatch": {
+            "stage": 5,
+            "hasFullBackup": true,
+            "hasDiffBackup": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-6",
+      "index": 6,
+      "half": 2,
+      "title": "第 6 幕 · 全店一元误改价事故与保留现场",
+      "suggestedMinutes": 8,
+      "location": "desktop",
+      "summary": "确认记录 05 时间后仅对练习原库执行 06 模拟误改价（4 款商品全变 1.00 元）。保留原库事故现场不覆盖，工作群联动确认止损方案。",
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "alert",
+          "mood": "incident"
+        },
+        {
+          "roleId": "su",
+          "activity": "alert",
+          "mood": "incident"
+        }
+      ],
+      "unlockApps": [
+        "db.backup-restore-perm",
+        "db.ssms",
+        "mail",
+        "chat",
+        "handbook",
+        "business-viewer",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "jumpInPatch": {
+        "recapText": "模拟模式已补齐日志 1 备份与 05 王五下单 O24052（185 元）正常时间。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下严禁自动触发改价脚本，必须由教师发令并二次确认执行 06。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e24_prediction"
+          ],
+          "labStatePatch": {
+            "stage": 6,
+            "hasLog1Backup": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-7",
+      "index": 7,
+      "half": 2,
+      "title": "第 7 幕 · 事务日志备份二、STOPAT 时间点恢复与四库对比",
+      "suggestedMinutes": 11,
+      "location": "desktop",
+      "summary": "对事故原库备份第 2 段日志 Log2.trn，按 05 正常时间执行 STOPAT 另库还原至 _Time，运行 07 四库对比证明四商品恢复原价（59/39/88/68）且保住王五 185 元订单。",
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "reviewing",
+          "mood": "recovered"
+        },
+        {
+          "roleId": "su",
+          "activity": "inspecting",
+          "mood": "recovered"
+        }
+      ],
+      "unlockApps": [
+        "db.backup-restore-perm",
+        "db.ssms",
+        "mail",
+        "chat",
+        "handbook",
+        "business-viewer",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "jumpInPatch": {
+        "recapText": "模拟模式已补齐 06 全店一元误改价事故现场与安全时间点。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式不自动补跑日志备份或 STOPAT 还原，请按步骤手动操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e24_prediction"
+          ],
+          "labStatePatch": {
+            "stage": 7,
+            "hasLog1Backup": true,
+            "incidentOccurred": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-8",
+      "index": 8,
+      "half": 2,
+      "title": "第 8 幕 · 客服索要顾客表与最小权限六步核验",
+      "suggestedMinutes": 8,
+      "location": "desktop",
+      "summary": "针对客服索要整张 Customer 表的请求，运用最小权限原则演示脱敏视图 vw_DeliveryLookup、kefu_role、db_datareader 对照、229 越权拒绝、REVOKE 复查与同连接 REVERT。",
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "briefing",
+          "mood": "recovered"
+        },
+        {
+          "roleId": "su",
+          "activity": "reviewing",
+          "mood": "focused"
+        }
+      ],
+      "unlockApps": [
+        "db.backup-restore-perm",
+        "db.ssms",
+        "mail",
+        "chat",
+        "handbook",
+        "business-viewer",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "jumpInPatch": {
+        "recapText": "模拟模式已补齐 07 四库对比通过证据，进入客服最小权限六步验证。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下 08 权限演示仅限教师端整份执行以保证同连接成对 REVERT。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e24_prediction",
+            "e24_four_db_compare"
+          ],
+          "labStatePatch": {
+            "stage": 8,
+            "fourDbVerified": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-9",
+      "index": 9,
+      "half": 2,
+      "title": "第 9 幕 · 苏瑾换手签收、交接回信与陆工结尾电话",
+      "suggestedMinutes": 8,
+      "location": "office",
+      "summary": "苏瑾按值班手册换手验收，{{hero.name}} 回复许岚交接邮件写清可证实数据与待仓库核实的发货车次边界；交接签收通过后，陆工在结尾打来电话（“保温杯里还有”），推开玻璃门圆满收官。",
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "nodding",
+          "mood": "dusk"
+        },
+        {
+          "roleId": "su",
+          "activity": "reviewing",
+          "mood": "dusk"
+        }
+      ],
+      "unlockApps": [
+        "db.backup-restore-perm",
+        "db.ssms",
+        "mail",
+        "chat",
+        "handbook",
+        "business-viewer",
+        "handoff-desk",
+        "file-explorer",
+        "recycle-bin"
+      ],
+      "jumpInPatch": {
+        "recapText": "模拟模式已补齐四库对比与最小权限验证证据，进入交接签收与结尾电话环节。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式交接必须依据本轮已核验查询结果签收，绝不自动伪造通过状态。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e24_prediction",
+            "e24_four_db_compare",
+            "e24_perm_verified"
+          ],
+          "labStatePatch": {
+            "stage": 9,
+            "fourDbVerified": true,
+            "permVerified": true
+          }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "/assets/e24/xiangjiang.png",
+    "icons": [
+      {
+        "id": "ico-pc",
+        "appId": "file-explorer",
+        "label": "此电脑",
+        "icon": "pc"
+      },
+      {
+        "id": "ico-bin",
+        "appId": "recycle-bin",
+        "label": "回收站",
+        "icon": "bin"
+      },
+      {
+        "id": "ico-e24",
+        "appId": "db.backup-restore-perm",
+        "label": "备份恢复与权限台",
+        "icon": "ssms"
+      },
+      {
+        "id": "ico-ssms",
+        "appId": "db.ssms",
+        "label": "SSMS",
+        "icon": "ssms"
+      },
+      {
+        "id": "ico-mail",
+        "appId": "mail",
+        "label": "星火邮箱",
+        "icon": "mail"
+      },
+      {
+        "id": "ico-chat",
+        "appId": "chat",
+        "label": "星火 IM",
+        "icon": "im"
+      },
+      {
+        "id": "ico-handbook",
+        "appId": "handbook",
+        "label": "值班手册",
+        "icon": "files"
+      },
+      {
+        "id": "ico-shop",
+        "appId": "business-viewer",
+        "label": "湘农鲜达后台",
+        "icon": "shop"
+      },
+      {
+        "id": "ico-handoff",
+        "appId": "handoff-desk",
+        "label": "交接验收台",
+        "icon": "check"
+      }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火实训 SQL Server 工作区",
+      "folders": [
+        {
+          "path": "V:/星火实训/SQL Server/Backup",
+          "label": "备份介质目录（只读保护）"
+        },
+        {
+          "path": "V:/星火实训/课程SQL",
+          "label": "课程 SQL 脚本（00–07）"
+        },
+        {
+          "path": "V:/星火实训/练习文件",
+          "label": "虚拟练习便签"
+        }
+      ],
+      "files": [
+        {
+          "id": "e24-note-1",
+          "path": "V:/星火实训/练习文件/试写便签.txt",
+          "name": "试写便签.txt",
+          "ext": ".txt",
+          "sizeLabel": "1.0 KB",
+          "modifiedAt": "2026-12-16 08:48",
+          "content": "今天值班，先检查值班手册和备份目录，真实备份文件只读保护不能删除。",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        },
+        {
+          "id": "e24-note-2",
+          "path": "V:/星火实训/练习文件/交接草稿.txt",
+          "name": "交接草稿.txt",
+          "ext": ".txt",
+          "sizeLabel": "1.0 KB",
+          "modifiedAt": "2026-12-16 08:50",
+          "content": "练习文件，可在虚拟回收站删除并还原。",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        },
+        {
+          "id": "e24-bak-full",
+          "path": "V:/星火实训/SQL Server/Backup/XN24_S1_Full.bak",
+          "name": "XN24_S1_Full.bak",
+          "ext": ".bak",
+          "sizeLabel": "2.4 MB",
+          "modifiedAt": "2026-12-16 09:20",
+          "content": "完整备份介质（3单/4明细/155库存），受只读保护不可删除或改名。",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e24-task",
+          "fromRoleId": "xu",
+          "subject": "陆工今天休假，{{hero.name}} 与 {{partner.name}} 独立值班交班要求",
+          "timestamp": "08:48",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}：\n陆工今天休假获批，研发一组由你们独立值班。附上入职第一天的两张纸单存档。\n今天必须在独立练习库中依次验证：完整备份、差异备份、另库还原（_Full/_Diff）、事务日志 STOPAT 时间点恢复（应对已提交的一元误改价）以及客服最小权限核验。\n下班前由苏瑾换手验收并提交交接回信：数据库已证实的写清依据，发货车次等未记录事项须标注待仓库核实。",
+          "attachments": [
+            "首日两张纸单存档.txt",
+            "四表值班核对清单.md"
+          ],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "reply-e24-boundary-ok",
+              "label": "收到！先在独立练习库用四库对比证明完整/差异/STOPAT恢复与最小权限回收，交接单明确区分数据库可证范围与待仓库核实物流边界。",
+              "isCorrect": true,
+              "feedback": "许岚回复：思路清楚。苏瑾已在旁等你们交接，按证据逐项闭环，不要把未经证实的发货车次写进结论。",
+              "effects": {
+                "evidenceKey": "e24_deliverable"
+              }
+            },
+            {
+              "id": "reply-e24-overwrite-bad",
+              "label": "直接覆盖生产原库，顺便按 5-3=2 给仓库发补发指令，并把 Customer 全表导给客服。",
+              "isCorrect": false,
+              "feedback": "许岚退回：严重违规！覆盖原库会毁坏事故现场，四表不能证明分车发货，向客服发全表违反最小权限原则。"
+            }
+          ],
+          "requiredEvidenceKeys": [
+            "e24_prediction",
+            "e24_four_db_compare",
+            "e24_error_fix",
+            "e24_business_impact"
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        {
+          "id": "team",
+          "name": "研发一组值班群",
+          "members": [
+            "chen",
+            "tang",
+            "xu",
+            "su"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "msg-e24-1",
+          "channelId": "team",
+          "senderRoleId": "su",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "{{hero.name}}、{{partner.name}}，陆工今天休假，保温杯还在桌边。一会儿换我照手册接班，我只认实查证据。"
+        },
+        {
+          "id": "msg-e24-2",
+          "channelId": "team",
+          "senderRoleId": "xu",
+          "actId": "act-6",
+          "triggerOn": "act-enter",
+          "text": "先保留事故原库现场不要覆盖！告诉我：恢复后哪一笔最新正常订单（O24052）必须保住？"
+        },
+        {
+          "id": "msg-e24-3",
+          "channelId": "team",
+          "senderRoleId": "su",
+          "actId": "act-9",
+          "triggerOn": "act-enter",
+          "text": "四库对比和权限回收证据都齐了。交接通过后，办公室电话响了——是休假中的陆工打来的。"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "陆工值班手册 · 演练与项目资料",
+      "sections": [
+        {
+          "id": "sec-four-tables",
+          "title": "四表模型与标准基线（Product / Customer / Orders / OrderItem）",
+          "content": "四表练习库包含 Product（P1 黔阳冰糖橙 ¥59/40、P2 湘西猕猴桃 ¥39/60、P3 安化黑茶 ¥88/20、P4 宁乡花猪肉 ¥68/35）、Customer（张三/李四/王五）、Orders（O24048–O24050 初始 3 单，后续新增李四 O24051 206 元、王五 O24052 185 元）、OrderItem 与脱敏视图 vw_DeliveryLookup。",
+          "checklist": [
+            {
+              "id": "chk-full",
+              "label": "完整备份与 _Full 还原（3单/4明细/155库存）"
+            },
+            {
+              "id": "chk-diff",
+              "label": "差异备份与 _Diff 还原（4单/6明细/152库存，含李四 206 元）"
+            },
+            {
+              "id": "chk-time",
+              "label": "日志链 + STOPAT 还原 _Time（5单/8明细/148库存，含王五 185 元且恢复原价）"
+            },
+            {
+              "id": "chk-perm",
+              "label": "最小权限六步验证（229 拒绝、REVOKE 复查与同连接 REVERT）"
+            }
+          ]
+        },
+        {
+          "id": "sec-boundary",
+          "title": "首尾对照：数据库可证范围 vs 待仓库核实边界",
+          "content": "四表数据库可以严格证明订单号、金额、库存余额、备份恢复点与权限拦截效果；但入职第一天两张纸单涉及的分车发货车次与合作社实际装车事实不在四表记录内，交接单必须写明“待仓库核实”，绝不编造。"
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "湘农鲜达 · 四库对比与业务单据",
+      "items": [
+        {
+          "id": "bv-four-db",
+          "label": "四库对比标准基线（原库 / _Full / _Diff / _Time）",
+          "kind": "table",
+          "data": {
+            "columns": [
+              "数据库",
+              "订单数",
+              "明细数",
+              "库存总数",
+              "商品售价",
+              "关键业务事实"
+            ],
+            "rows": [
+              [
+                "原库（误改价后）",
+                5,
+                8,
+                148,
+                "全 1.00 元",
+                "保留事故现场，不覆盖"
+              ],
+              [
+                "_Full 完整还原库",
+                3,
+                4,
+                155,
+                "59/39/88/68",
+                "不含李四与王五订单"
+              ],
+              [
+                "_Diff 差异还原库",
+                4,
+                6,
+                152,
+                "59/39/88/68",
+                "找回李四 O24051（206 元）"
+              ],
+              [
+                "_Time 时间点还原库",
+                5,
+                8,
+                148,
+                "59/39/88/68",
+                "恢复原价且保住王五 O24052（185 元）"
+              ]
+            ]
+          },
+          "notes": "四库并排核对是判断备份恢复链有效性的客观依据。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E24 值班交接验收台（苏瑾换手签收）",
+      "targetRoleId": "su",
+      "checklist": [
+        {
+          "id": "ho-1",
+          "label": "完成课前备份策略预测",
+          "stepKind": "predict",
+          "evidenceKey": "e24_prediction"
+        },
+        {
+          "id": "ho-2",
+          "label": "完成完整/差异/日志备份与 STOPAT 时间点还原四库对比",
+          "stepKind": "core_action",
+          "evidenceKey": "e24_four_db_compare"
+        },
+        {
+          "id": "ho-3",
+          "label": "复现恢复链/STOPAT 或权限越权错误并按规范修正",
+          "stepKind": "error_fix",
+          "evidenceKey": "e24_error_fix"
+        },
+        {
+          "id": "ho-4",
+          "label": "解释四库业务影响与最小权限及待仓库核实边界",
+          "stepKind": "business_impact",
+          "evidenceKey": "e24_business_impact"
+        },
+        {
+          "id": "ho-5",
+          "label": "向许岚/苏瑾提交交接回信并接听陆工结尾电话",
+          "stepKind": "deliverable",
+          "evidenceKey": "e24_deliverable"
+        }
+      ],
+      "exportTitle": "星火数科_E24_陆工休假的一天_值班交接单"
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "e24-step-predict",
+      "actId": "act-1",
+      "prompt": "陆工休假当天如果只保留昨晚的完整备份，今天新下的李四（O24051）与王五（O24052）订单在故障时能靠这份完整备份找回来吗？",
+      "choices": [
+        {
+          "id": "pred-only-full",
+          "label": "只要有完整备份就能自动找回今天全部新订单",
+          "isRecommended": false,
+          "feedback": "苏瑾提示：完整备份只记录备份完成时刻的状态，之后新下的订单不会神奇出现在旧备份里，稍后看 _Full 对比结果。"
+        },
+        {
+          "id": "pred-chain-needed",
+          "label": "单靠昨晚完整备份会丢失今日新单，必须配合差异备份与连续事务日志备份（FULL 恢复模式）才能按时间点恢复",
+          "isRecommended": true,
+          "feedback": "许岚点头：判断方向正确，接下来用四表练习库与四库对比拿出实测证据。"
+        }
+      ],
+      "evidenceKey": "e24_prediction"
+    },
+    "coreAction": {
+      "id": "e24-step-core",
+      "actId": "act-7",
+      "toolId": "db.backup-restore-perm",
+      "executionCategory": "sandbox-compute",
+      "prompt": "按完整（NORECOVERY）→ 差异（NORECOVERY）→ 日志1（NORECOVERY）→ 日志2（RECOVERY + STOPAT 05 正常时间）执行时间点恢复并生成四库对比结果，同时核验 08 最小权限六步矩阵。",
+      "sampleValidInput": {
+        "action": "verify_backup_and_four_db",
+        "recoveryModel": "FULL",
+        "chain": [
+          {
+            "type": "FULL",
+            "recoveryMode": "NORECOVERY"
+          },
+          {
+            "type": "DIFF",
+            "recoveryMode": "NORECOVERY"
+          },
+          {
+            "type": "LOG",
+            "recoveryMode": "NORECOVERY"
+          },
+          {
+            "type": "LOG",
+            "recoveryMode": "RECOVERY"
+          }
+        ],
+        "order5Time": "2026-12-16 14:30:00",
+        "incidentTime": "2026-12-16 14:32:00",
+        "stopAt": "2026-12-16 14:30:30"
+      },
+      "passCriteria": "恢复链顺序与 NORECOVERY/RECOVERY 校验通过，STOPAT 落在王五下单后与 06 误改价前，_Time 库 5 单/8 明细/库存 148 且四商品售价恢复 59/39/88/68。",
+      "evidenceKey": "e24_four_db_compare"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "e24-step-errfix",
+      "actId": "act-7",
+      "toolId": "db.backup-restore-perm",
+      "errorPrompt": "复现典型恢复与权限错误：先尝试将中间步骤误设为 RECOVERY（或把 STOPAT 设在误改价之后 14:35:00），观察拦截报错，再修正为 NORECOVERY 链 + 事故前 STOPAT（14:30:30）。",
+      "errorInput": {
+        "action": "verify_backup_and_four_db",
+        "recoveryModel": "FULL",
+        "chain": [
+          {
+            "type": "FULL",
+            "recoveryMode": "RECOVERY"
+          },
+          {
+            "type": "DIFF",
+            "recoveryMode": "NORECOVERY"
+          },
+          {
+            "type": "LOG",
+            "recoveryMode": "RECOVERY"
+          }
+        ],
+        "order5Time": "2026-12-16 14:30:00",
+        "incidentTime": "2026-12-16 14:32:00",
+        "stopAt": "2026-12-16 14:35:00"
+      },
+      "expectedErrorCode": "MISSING_NORECOVERY",
+      "fixGuidance": "中间还原步骤必须使用 WITH NORECOVERY 保持 RESTORING 状态，仅最后一步使用 WITH RECOVERY，并将 STOPAT 调整为 05 提交后、06 误改价前的服务器正常时间。",
+      "fixedInput": {
+        "action": "verify_backup_and_four_db",
+        "recoveryModel": "FULL",
+        "chain": [
+          {
+            "type": "FULL",
+            "recoveryMode": "NORECOVERY"
+          },
+          {
+            "type": "DIFF",
+            "recoveryMode": "NORECOVERY"
+          },
+          {
+            "type": "LOG",
+            "recoveryMode": "NORECOVERY"
+          },
+          {
+            "type": "LOG",
+            "recoveryMode": "RECOVERY"
+          }
+        ],
+        "order5Time": "2026-12-16 14:30:00",
+        "incidentTime": "2026-12-16 14:32:00",
+        "stopAt": "2026-12-16 14:30:30"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e24_error_fix"
+    },
+    "businessImpact": {
+      "id": "e24-step-impact",
+      "actId": "act-8",
+      "prompt": "结合四库对比与 08 六步最小权限结果，说明为什么既不能用 _Diff 代替 _Time，也不能直接把 Customer 底表或 db_datareader 授给客服，并划清待仓库核实边界。",
+      "linkedResultKeys": [
+        "e24_four_db_compare",
+        "e24_perm_verified"
+      ],
+      "rubricPoints": [
+        "_Diff 缺少王五 O24052（185 元），必须靠日志链 + STOPAT 还原到 _Time 才能既恢复四商品原价又保住最新订单",
+        "客服仅需脱敏视图 vw_DeliveryLookup（000****0002），查底表与改订单均被 229 拒绝，离岗 REVOKE 后立刻失效且同连接 REVERT 回 dbo",
+        "四表无法证明第一天两张纸单的分车发货车次，交接必须标明待仓库核实"
+      ],
+      "choicesOrPrompt": "提交业务影响与安全边界说明，用于苏瑾换手复核。",
+      "evidenceKey": "e24_business_impact"
+    },
+    "deliverable": {
+      "id": "e24-step-deliverable",
+      "actId": "act-9",
+      "kind": "handoff-mail",
+      "targetRoleId": "su",
+      "title": "第 24 课值班交接回信与四库/权限证据包（触发陆工结尾电话）",
+      "requiredEvidenceKeys": [
+        "e24_prediction",
+        "e24_four_db_compare",
+        "e24_error_fix",
+        "e24_business_impact"
+      ],
+      "acceptanceSummary": "四库对比、STOPAT 修复、最小权限 6 步核验与物流边界说明全部齐全，苏瑾签收通过后触发陆工结尾电话收官。",
+      "evidenceKey": "e24_deliverable"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.backup-restore-perm",
+    "secondaryToolIds": [
+      "db.ssms"
+    ],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "fourTables": [
+        "Product",
+        "Customer",
+        "Orders",
+        "OrderItem"
+      ],
+      "viewName": "dbo.vw_DeliveryLookup",
+      "products": [
+        {
+          "id": "P1",
+          "name": "黔阳冰糖橙",
+          "price": 59,
+          "stock": 40
+        },
+        {
+          "id": "P2",
+          "name": "湘西猕猴桃",
+          "price": 39,
+          "stock": 60
+        },
+        {
+          "id": "P3",
+          "name": "安化黑茶",
+          "price": 88,
+          "stock": 20
+        },
+        {
+          "id": "P4",
+          "name": "宁乡花猪肉",
+          "price": 68,
+          "stock": 35
+        }
+      ],
+      "protectedLegacyDbs": [
+        "XiangNong_Lab",
+        "XiangNong_Lab_Full",
+        "XiangNong_Lab_Diff",
+        "XiangNong_Lab_Time",
+        "XN24_01"
+      ]
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "第 24 课《陆工休假的一天》：陆工休假，研发一组实习生 {{hero.name}} 与 {{partner.name}} 在四表练习库完成完整/差异/日志备份、另库还原、STOPAT 时间点恢复、四库对比与最小权限验证，最后由苏瑾验收交接并接听陆工结尾电话。",
+      "allowedTopics": [
+        "完整备份、差异备份与事务日志备份的依赖关系",
+        "NORECOVERY 与 RECOVERY 区别、MOVE 文件重定位与 STOPAT 时间点恢复",
+        "最小权限原则、脱敏视图、229 拒绝、REVOKE 与 REVERT",
+        "数据库可证实范围与待仓库核实发货边界"
+      ],
+      "forbiddenHints": [
+        "严禁替学生执行 SQL 或直接透露完整教师参考解",
+        "严禁让休假中的陆工在第 1–8 幕办公室现身或回复日常消息"
+      ]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": [
+          "差异",
+          "完整",
+          "区别",
+          "依赖"
+        ],
+        "roleId": "su",
+        "answer": "差异备份只记录自上次完整备份以来的变更，体量更小，但还原时必须先用完整备份 WITH NORECOVERY 打底，不能脱离完整备份单独还原。"
+      },
+      {
+        "keywords": [
+          "STOPAT",
+          "时间点",
+          "误改价",
+          "一元"
+        ],
+        "roleId": "xu",
+        "answer": "先保留事故原库现场，补做第二段日志备份，再另库按完整→差异→日志1（NORECOVERY）→日志2（RECOVERY + STOPAT 05 正常时间）还原到 _Time 核对四库。"
+      },
+      {
+        "keywords": [
+          "权限",
+          "客服",
+          "229",
+          "REVERT",
+          "脱敏"
+        ],
+        "roleId": "su",
+        "answer": "给客服建 kefu_role 只授脱敏视图 vw_DeliveryLookup 的 SELECT 权限，查 Customer 底表和改 Orders 都会被 229 拒绝；回收权限后用同一身份复查 229，且所有 EXECUTE AS 必须同连接 REVERT。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "chenStart",
+        "roleId": "chen",
+        "actId": "act-1",
+        "text": "保温杯还在，我差点把问题发给陆工。今天咱俩值班，先看岚姐那封邮件吧。",
+        "wavUrl": "/assets/voice/chenStart.wav",
+        "synthesisStatus": "reused",
+        "reviewStatus": "reviewed"
+      },
+      {
+        "id": "tangStart",
+        "roleId": "tang",
+        "actId": "act-1",
+        "text": "陆工这回真休上假了。杯子还在，人走了。岚姐刚发的邮件，你敢先点开吗？",
+        "wavUrl": "/assets/voice/tangStart.wav",
+        "synthesisStatus": "reused",
+        "reviewStatus": "reviewed"
+      },
+      {
+        "id": "xuStart",
+        "roleId": "xu",
+        "actId": "act-1",
+        "text": "今天你们值班。我下午来接手，想亲眼看看，这份备份能把生意带回哪一分钟。",
+        "wavUrl": "/assets/voice/xuStart.wav",
+        "synthesisStatus": "reused",
+        "reviewStatus": "reviewed"
+      },
+      {
+        "id": "suStart",
+        "roleId": "su",
+        "actId": "act-1",
+        "text": "等会儿换我照手册做。你们只能在旁边看，我在哪一步停住，就请你们补哪一步。",
+        "wavUrl": "/assets/voice/suStart.wav",
+        "synthesisStatus": "reused",
+        "reviewStatus": "reviewed"
+      },
+      {
+        "id": "luCall",
+        "roleId": "lu",
+        "actId": "act-9",
+        "text": "数据库怎么了？",
+        "wavUrl": "/assets/voice/luCall.wav",
+        "synthesisStatus": "reused",
+        "reviewStatus": "reviewed"
+      },
+      {
+        "id": "luCup",
+        "roleId": "lu",
+        "actId": "act-9",
+        "text": "……保温杯里还有。",
+        "wavUrl": "/assets/voice/luCup.wav",
+        "synthesisStatus": "reused",
+        "reviewStatus": "reviewed"
+      }
+    ]
+  }
+}

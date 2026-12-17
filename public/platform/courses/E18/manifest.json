@@ -1,0 +1,578 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E18",
+    "lessonNo": 18,
+    "week": 10,
+    "title": "视图与索引",
+    "storyTitle": "客户还在等那个转圈圈",
+    "subtitle": "运营汇总与脱敏视图封装、更新边界与索引访问方式对比（严分教学模拟估算与真实执行计划）",
+    "tickets": ["T07"],
+    "knowledgePoints": ["K100", "K101", "K102", "K103", "K104", "K105", "K106"],
+    "stageId": "stage5",
+    "stageLabel": "第五阶段 · 视图治理与索引调优",
+    "room": "机房",
+    "format": "理论",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "标准 90 分钟：第 1–2 幕完成运营月报/脱敏视图创建与 4406/WITH CHECK OPTION 更新限制（45 分钟），第 3–4 幕完成建索引前后访问方式对比、非 SARGable 失效改写与读写权衡交接（45 分钟）。",
+        "simplified": "精简 70 分钟：聚焦 vw_CoopMonthlySales、4406 反例、复合覆盖索引访问方式对比与 YEAR() 改写。",
+        "extended": "拓展 105 分钟：增加基表插单验证视图实时性、对比无 INCLUDE 回表与有 INCLUDE 覆盖差异、评估全列建索引写入代价。",
+        "compressed": "赶课 50 分钟：核心演练脱敏视图 + 4406 拦截 + 覆盖索引与 YEAR() 失效改写，提交读写平衡建议。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "applicable_pending_live",
+    "rationale": "本课涉及 SQL Server 视图创建（CREATE OR ALTER VIEW / WITH CHECK OPTION）与索引访问方式对比（CREATE NONCLUSTERED INDEX / INCLUDE），适用真实 SQL；本轮在沙盒实算结果等价性并以教学模拟估算访问路径，真实执行计划（Ctrl+M / SET STATISTICS IO ON）待隔离实库验证。",
+    "sandboxLabel": "沙盒实算",
+    "liveAdapterConfig": {
+      "lessonPrefix": "XH24_T_E18_",
+      "allowWriteOps": true,
+      "precheckSummary": "核查隔离练习库七表基线（COOP_A=100、COOP_B=200、COOP_C=0），仅允许在个人练习库内创建视图与非聚集索引，严禁触碰受保护五库。",
+      "expectedObjects": [
+        "dbo.vw_CoopMonthlySales",
+        "dbo.vw_CoopOrderMasked",
+        "dbo.vw_ActiveProduct",
+        "IX_Orders_Status_OrderTime",
+        "IX_OrderItem_ProductID"
+      ]
+    }
+  },
+  "opening": {
+    "page1": {
+      "badge": "第 18 课 · 视图与索引 · 工单 T07",
+      "title": "客户还在等那个转圈圈",
+      "subtitle": "运营视图封装、更新边界与索引访问方式对比",
+      "tagline": "视图管安全与逻辑封装，索引管物理查找路径——绝不把教学模拟估算冒充真实执行计划。",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "indigo-tuning"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E18_01",
+          "text": "创建运营月报视图 vw_CoopMonthlySales（100/200/0）与合作社脱敏视图 vw_CoopOrderMasked，验证视图随基表实时变化并隐藏顾客明文手机号。",
+          "knowledgePoints": ["K100", "K101", "K103"],
+          "observableEvidence": "沙盒查询两视图返回精确结果且不含明文 Phone；复现聚合视图 UPDATE 4406 拦截与 WITH CHECK OPTION 约束保护。"
+        },
+        {
+          "id": "OBJ_E18_02",
+          "text": "区分聚集、非聚集与 INCLUDE 覆盖索引，在返回行 100% 一致前提下对比建索引前后的访问方式（表扫描 vs 索引查找/估算扫描行数），严格区分教学模拟估算与真实执行计划。",
+          "knowledgePoints": ["K104", "K105"],
+          "observableEvidence": "产出建索引前后访问方式对照记录，显式标注沙盒实算、教学模拟估算与待机房实测三类口径，零虚构毫秒耗时。"
+        },
+        {
+          "id": "OBJ_E18_03",
+          "text": "复现并改写 YEAR(OrderTime)=2026 等非 SARGable 索引失效查询，结合直播录单写入代价向运营交付精简 2 索引的读写平衡方案。",
+          "knowledgePoints": ["K102", "K106"],
+          "observableEvidence": "将 YEAR()/MONTH() 改写为半开日期区间恢复 Index Seek，并提交含读写代价权衡的索引保留建议书。"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": { "x": 0.36, "y": 0.52 }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": { "x": 0.64, "y": 0.52 }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "项目主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "zhou",
+        "name": "老周",
+        "title": "运营负责人",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "urgent"
+      },
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "测试工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "sharp"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "第 1 幕 · 老周连环催单与“视图不是物理缓存”",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "山南社确认参加助农直播后，运营反复刷新三社月报一直转圈，合作社也要求查自家订单。{{hero.name}}与{{partner.name}}先拆解“逻辑封装与隐私脱敏”和“物理查找提速”两层问题。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook"],
+      "characterActivities": [
+        { "roleId": "zhou", "activity": "urging_performance", "mood": "urgent" },
+        { "roleId": "xu", "activity": "guiding_architecture", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "d18-1",
+          "speakerRoleId": "zhou",
+          "text": "{{hero.name}}、{{partner.name}}！运营每五分钟刷一次三社月报，页面一直转圈，三家合作社还想自己查订单。要不把订单表和顾客表直接开放给他们？",
+          "mood": "urgent"
+        },
+        {
+          "id": "d18-2",
+          "speakerRoleId": "xu",
+          "text": "绝不能直接开放基表——顾客手机号会泄露！{{hero.name}}，先预测一下：建个普通视图能不能隐藏敏感列，它本身又能不能自动让全表扫描变快？",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "起点状态：七表结构与三社数据（COOP_A=100、COOP_B=200、COOP_C=0）已就绪，收到老周工单 T07 视图与性能调优请求。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行任何建视图或建索引写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "labStatePatch": { "phase": "prediction" }
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "第 2 幕 · 运营视图封装与更新限制反例",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "在 SSMS 沙盒创建 vw_CoopMonthlySales（100/200/0）、vw_CoopOrderMasked（脱敏手机号）与带 WITH CHECK OPTION 的 vw_ActiveProduct，并复现聚合视图 UPDATE 报 4406 拦截。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.ssms"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "testing_views", "mood": "sharp" }
+      ],
+      "dialogue": [
+        {
+          "id": "d18-3",
+          "speakerRoleId": "su",
+          "text": "{{hero.name}}，视图建好后别忘了测边界：试试直接 `UPDATE vw_CoopMonthlySales SET PaidAmount = 200`，再测测 `vw_ActiveProduct` 漏加 `WITH CHECK OPTION` 会出什么岔子。",
+          "mood": "sharp"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成课前预测，直接进入 SSMS 沙盒创建运营视图与测试更新边界。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式下请手动执行 01-七表样本与运营视图.sql，系统不自动执行写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e18_predict_view_and_index"],
+          "labStatePatch": { "phase": "views" }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "第 3 幕 · 建索引前后访问方式对比与失效改写",
+      "suggestedMinutes": 28,
+      "location": "desktop",
+      "summary": "对比建 IX_Orders_Status_OrderTime (INCLUDE CustomerID) 前后的访问方式（Clustered Index Scan vs Index Seek 覆盖索引），复现 YEAR(OrderTime)=2026 导致的索引失效并改写为半开日期区间；严格标注“教学模拟估算”与“真实执行计划待验证”。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.ssms"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "checking_plans", "mood": "sharp" }
+      ],
+      "dialogue": [
+        {
+          "id": "d18-4",
+          "speakerRoleId": "su",
+          "text": "{{hero.name}}，先证明建索引前后返回行一字不差（沙盒实算），再看访问方式变化（教学模拟估算）——千万别编什么“从 85ms 降到 2ms”，真实执行计划要留到机房 SQL Server 用 Ctrl+M 实测！",
+          "mood": "sharp"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成运营视图创建与更新限制验证，进入索引访问方式对比与非 SARGable 改写。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式请手动创建索引并开启 SET STATISTICS IO ON 查看真实逻辑读。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e18_predict_view_and_index", "e18_core_view_and_index_plan"],
+          "labStatePatch": { "phase": "index_plan" }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "第 4 幕 · 读写权衡与优化建议交接",
+      "suggestedMinutes": 22,
+      "location": "office",
+      "summary": "评估盲目全列建索引对直播高峰 INSERT/UPDATE 的写入代价，向老周和许岚提交“2 个视图 + 2 个精准索引 + 3 条 SARGable 规范 + 严分模拟与实测口径”的正式交接建议书。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.ssms", "handoff-desk"],
+      "characterActivities": [
+        { "roleId": "xu", "activity": "reviewing_handoff", "mood": "pleased" },
+        { "roleId": "zhou", "activity": "reading_report", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "d18-5",
+          "speakerRoleId": "xu",
+          "text": "{{hero.name}}、{{partner.name}}，把“读收益 vs 写代价”讲透，把教学模拟估算和机房待实测项分栏标清，这份工单 T07 调优建议书就能安心交给老周了。",
+          "mood": "pleased"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成视图封装、覆盖索引访问对比与非 SARGable 改写，进入读写权衡与交接验收。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式请附带机房实测记录或明确标明待实测项后再提交交接。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e18_predict_view_and_index", "e18_core_view_and_index_plan", "e18_error_fix_nonsarg_and_4406", "e18_business_impact_tradeoff"],
+          "labStatePatch": { "phase": "handoff" }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "sparktech-win11-blue",
+    "theme": "light",
+    "icons": [
+      { "id": "icon-mail", "appId": "mail", "label": "星火邮箱", "icon": "mail" },
+      { "id": "icon-chat", "appId": "chat", "label": "星火工作群", "icon": "chat" },
+      { "id": "icon-biz", "appId": "business-viewer", "label": "慢查询与口径单", "icon": "folder" },
+      { "id": "icon-ssms", "appId": "db.ssms", "label": "SSMS 视图与索引台", "icon": "database", "visibleFromAct": "act-2" },
+      { "id": "icon-handbook", "appId": "handbook", "label": "值班手册", "icon": "book" },
+      { "id": "icon-handoff", "appId": "handoff-desk", "label": "交接验收台", "icon": "check", "visibleFromAct": "act-4" },
+      { "id": "icon-explorer", "appId": "file-explorer", "label": "此电脑", "icon": "pc" },
+      { "id": "icon-recycle", "appId": "recycle-bin", "label": "回收站", "icon": "trash" }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科实习工作区 (E18)",
+      "folders": [
+        { "path": "V:/Inbox", "label": "运营慢查询工单" },
+        { "path": "V:/Labs/E18", "label": "E18 视图与索引脚本" }
+      ],
+      "files": [
+        {
+          "id": "f-e18-slow",
+          "path": "V:/Inbox/ops-slow-queries.sql",
+          "name": "运营待排查慢查询原脚本.sql",
+          "ext": "sql",
+          "sizeLabel": "1.1 KB",
+          "modifiedAt": "2026-11-02 09:15",
+          "content": "SELECT OrderID, CustomerID, OrderTime FROM dbo.Orders WHERE Status = N'已支付' AND YEAR(OrderTime) = 2026 AND MONTH(OrderTime) = 10;",
+          "openWith": "db.ssms",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "f-e18-bad-idx",
+          "path": "V:/Labs/E18/draft-all-columns-index.sql",
+          "name": "草稿-全列盲目建索引方案(可移入回收站).sql",
+          "ext": "sql",
+          "sizeLabel": "0.5 KB",
+          "modifiedAt": "2026-11-02 09:20",
+          "content": "-- 反例草稿：试图给 Orders 表所有列单独建索引（高写入代价，建议废弃）",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e18-01",
+          "fromRoleId": "zhou",
+          "subject": "急件 · 直播前运营报表一直转圈，合作社也要查自家订单",
+          "timestamp": "09:15",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}：山南社已确认参加助农直播！运营现在每隔五分钟就刷一次新版三社月报，页面一直转圈；三家合作社也想查自家订单，但绝不能暴露顾客完整手机号。请今天给出视图封装与索引优化方案！",
+          "attachments": ["V:/Inbox/ops-slow-queries.sql"],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt-view-plus-index",
+              "label": "分层治理：视图做逻辑封装与脱敏，精准非聚集覆盖索引做物理查找提速，并严格区分模拟估算与真实计划",
+              "isCorrect": true,
+              "feedback": "思路清晰！视图解决好用与隐私隔离，索引解决扫描路径优化，且严守读写平衡与口径真实。",
+              "effects": { "unlockAct": "act-2" }
+            },
+            {
+              "id": "opt-view-only-fast",
+              "label": "只建一个普通视图就能缓存结果自动提速，同时把所有列都建上索引",
+              "isCorrect": false,
+              "feedback": "存在两处误区：普通视图不缓存数据不会自动提速；全列建索引会严重拖慢直播高峰录单写入！"
+            }
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        { "id": "ch-team", "name": "湘农鲜达 · 研发一组", "members": ["xu", "zhou", "su", "chen", "tang"] }
+      ],
+      "messages": [
+        {
+          "id": "msg-e18-1",
+          "channelId": "ch-team",
+          "senderRoleId": "zhou",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "@{{hero.name}} 报表还在转圈圈，合作社那边也在催看单，拜托今天一定给出稳妥方案！",
+          "mood": "urgent"
+        },
+        {
+          "id": "msg-e18-2",
+          "channelId": "ch-team",
+          "senderRoleId": "su",
+          "actId": "act-3",
+          "triggerOn": "act-enter",
+          "text": "@{{hero.name}} 铁律提醒：沙盒对比的是访问方式与教学模拟估算扫描行数，绝不能编造毫秒级实测提速数字！",
+          "mood": "sharp"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "E18 值班手册 · 视图边界与索引读写权衡",
+      "sections": [
+        {
+          "id": "hb-e18-1",
+          "title": "1. 视图本质与更新限制",
+          "content": "普通视图只存 SELECT 定义，不冗余存数据。含 GROUP BY/聚合函数/DISTINCT/派生列的视图不可直接 UPDATE（SQL Server 报 4406）；单表可写视图建议加 WITH CHECK OPTION 防止改值后行从视图消失（违约报 550）。"
+        },
+        {
+          "id": "hb-e18-2",
+          "title": "2. 索引访问方式与口径铁律",
+          "content": "每表最多 1 个聚集索引；高频筛选可建复合非聚集索引并用 INCLUDE 覆盖返回列以消除 Key Lookup。严禁在索引列上套函数（YEAR/MONTH）或用前导通配符（LIKE '%...'）。必须明确区分“沙盒实算（结果集等价）”“教学模拟估算（访问方式/估算扫描行数）”与“真实执行计划（待机房 SQL Server Ctrl+M / SET STATISTICS IO ON 实测）”。"
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "E18 运营视图与索引访问方式口径对照",
+      "items": [
+        {
+          "id": "bv-e18-plan",
+          "label": "访问方式教学模拟估算对照表（严禁冒充真实耗时）",
+          "kind": "table",
+          "data": [
+            { "Scenario": "无非聚集索引 + 范围查询", "AccessMethod": "Clustered Index Scan（全表扫描）", "EstimatedScanRows": "50,000 行（教学模拟估算）", "KeyLookup": "无", "RealPlanStatus": "待机房 SQL Server 实测" },
+            { "Scenario": "建 IX_Orders_Status_OrderTime（无 INCLUDE）", "AccessMethod": "Index Seek + Key Lookup", "EstimatedScanRows": "3,000 行（教学模拟估算）", "KeyLookup": "需回表取 CustomerID", "RealPlanStatus": "待机房 SQL Server 实测" },
+            { "Scenario": "建 IX_Orders_Status_OrderTime INCLUDE (CustomerID)", "AccessMethod": "Index Seek（覆盖索引）", "EstimatedScanRows": "3,000 行（教学模拟估算）", "KeyLookup": "已消除", "RealPlanStatus": "待机房 SQL Server 实测" },
+            { "Scenario": "已建索引但误写 YEAR(OrderTime)=2026", "AccessMethod": "Index Scan（索引失效退化）", "EstimatedScanRows": "50,000 行（教学模拟估算）", "KeyLookup": "全扫描退化", "RealPlanStatus": "待机房 SQL Server 实测" }
+          ],
+          "notes": "铁律：上表估算扫描行数仅用于说明访问方式差异（教学模拟估算），绝不伪造毫秒级实测性能提升！"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E18 工单 T07 视图治理与索引调优交接台",
+      "targetRoleId": "xu",
+      "exportTitle": "E18_视图与索引访问方式对比交接单",
+      "checklist": [
+        { "id": "hd-e18-1", "label": "完成课前预测（普通视图是否自动提速、聚合视图能否直接 UPDATE）", "stepKind": "prediction", "evidenceKey": "e18_predict_view_and_index" },
+        { "id": "hd-e18-2", "label": "创建运营月报/脱敏视图并对比建覆盖索引前后的访问方式（标明教学模拟估算）", "stepKind": "coreAction", "evidenceKey": "e18_core_view_and_index_plan" },
+        { "id": "hd-e18-3", "label": "复现聚合视图 UPDATE 4406 或 YEAR() 索引失效错误，并完成合规改写修正", "stepKind": "reproducibleErrorAndFix", "evidenceKey": "e18_error_fix_nonsarg_and_4406" },
+        { "id": "hd-e18-4", "label": "解释读收益与录单写入代价权衡，区分教学模拟估算与真实执行计划", "stepKind": "businessImpact", "evidenceKey": "e18_business_impact_tradeoff" },
+        { "id": "hd-e18-5", "label": "向许岚与老周提交 2 视图 + 2 精准索引的读写平衡建议书", "stepKind": "deliverable", "evidenceKey": "e18_handoff_tuning_proposal" }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e18-predict",
+      "actId": "act-1",
+      "prompt": "操作前先预测：① 创建普通运营视图 vw_CoopMonthlySales 后，查询会自动变快吗？② 能否直接执行 `UPDATE vw_CoopMonthlySales SET PaidAmount = 200` 修改月报数字？",
+      "choices": [
+        {
+          "id": "pred-e18-correct",
+          "label": "普通视图不会自动提速（仅封装逻辑与脱敏）；含 GROUP BY/SUM 的聚合视图禁止直接 UPDATE（报 4406）",
+          "isRecommended": true,
+          "feedback": "预测完全准确！逻辑封装与脱敏靠视图，物理查找加速靠索引。"
+        },
+        {
+          "id": "pred-e18-wrong",
+          "label": "建了视图就会把结果缓存成物理表自动变快，而且可以直接 UPDATE 改月报",
+          "isRecommended": false,
+          "feedback": "这是常见误区：普通视图只存定义不存数据，且聚合视图不可直接更新。请在沙盒中实测验证！"
+        }
+      ],
+      "evidenceKey": "e18_predict_view_and_index"
+    },
+    "coreAction": {
+      "id": "step-e18-core",
+      "actId": "act-2",
+      "toolId": "db.ssms",
+      "executionCategory": "sandbox-compute",
+      "prompt": "创建 vw_CoopMonthlySales 与 vw_CoopOrderMasked 验证三社 100/200/0 与手机号脱敏；再创建覆盖索引 IX_Orders_Status_OrderTime (INCLUDE CustomerID) 并对比建索引前后的访问方式（表扫描 vs 索引查找/估算扫描行数）。",
+      "sampleValidInput": {
+        "indexName": "IX_Orders_Status_OrderTime",
+        "table": "Orders",
+        "keyColumns": ["Status", "OrderTime"],
+        "includeColumns": ["CustomerID"]
+      },
+      "passCriteria": "两视图返回结果与脱敏要求准确闭合；建覆盖索引后在返回行 100% 一致前提下，教学模拟访问方式由 Clustered Index Scan 转为 Index Seek（无回表）。",
+      "evidenceKey": "e18_core_view_and_index_plan"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e18-error-fix",
+      "actId": "act-3",
+      "toolId": "db.ssms",
+      "errorPrompt": "复现错误：① 尝试直接 UPDATE 聚合视图 vw_CoopMonthlySales（触发 SQL_4406）；② 在已建索引的 Orders 表上执行 `WHERE Status = N'已支付' AND YEAR(OrderTime) = 2026 AND MONTH(OrderTime) = 10` 复现索引失效退化为全扫描，再用半开日期区间改写修复。",
+      "errorInput": {
+        "sql": "SELECT OrderID, CustomerID, OrderTime FROM dbo.Orders WHERE Status = N'已支付' AND YEAR(OrderTime) = 2026 AND MONTH(OrderTime) = 10;"
+      },
+      "expectedErrorCode": "E18_NON_SARGABLE_INDEX_SCAN",
+      "fixGuidance": "将 `YEAR(OrderTime) = 2026 AND MONTH(OrderTime) = 10` 改写为 `OrderTime >= '2026-10-01' AND OrderTime < '2026-11-01'`，让索引列保持裸露以恢复 Index Seek。",
+      "fixedInput": {
+        "sql": "SELECT OrderID, CustomerID, OrderTime FROM dbo.Orders WHERE Status = N'已支付' AND OrderTime >= '2026-10-01' AND OrderTime < '2026-11-01';"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e18_error_fix_nonsarg_and_4406"
+    },
+    "businessImpact": {
+      "id": "step-e18-impact",
+      "actId": "act-4",
+      "prompt": "结合沙盒等价结果与访问方式教学模拟估算，说明为什么不能给 Orders 表所有列都建索引，以及为何必须区分教学模拟估算与真实执行计划。",
+      "linkedResultKeys": ["e18_core_view_and_index_plan", "e18_error_fix_nonsarg_and_4406"],
+      "rubricPoints": [
+        "每新增一个非聚集索引都会增加直播高峰 INSERT/UPDATE 的 B+ 树维护、页分裂与锁竞争代价。",
+        "仅保留 2 个高频核心索引即可兼顾运营查询与前端下单写入。",
+        "沙盒访问方式与扫描行数为教学模拟估算，真实执行计划与逻辑读须在机房 SQL Server 开启 Ctrl+M / SET STATISTICS IO ON 实测，严禁伪造毫秒提速。"
+      ],
+      "choicesOrPrompt": "提交读写代价权衡与实测口径说明。",
+      "evidenceKey": "e18_business_impact_tradeoff"
+    },
+    "deliverable": {
+      "id": "step-e18-deliverable",
+      "actId": "act-4",
+      "kind": "tuning-proposal",
+      "targetRoleId": "xu",
+      "title": "工单 T07 运营视图封装与索引读写平衡建议书",
+      "requiredEvidenceKeys": [
+        "e18_predict_view_and_index",
+        "e18_core_view_and_index_plan",
+        "e18_error_fix_nonsarg_and_4406",
+        "e18_business_impact_tradeoff"
+      ],
+      "acceptanceSummary": "交付 2 个运营视图与 2 个精准索引方案，完成非 SARGable 改写与 4406/WITH CHECK OPTION 核验，严分教学模拟估算与待机房实测口径。",
+      "evidenceKey": "e18_handoff_tuning_proposal"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.ssms",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "databaseName": "XH24_T_E18_Sandbox",
+      "initialDb": "XN_E18_Sandbox",
+      "startBlank": false,
+      "defaultSimulatedRowScale": 50000,
+      "seedSql": "CREATE TABLE Cooperative (CoopID VARCHAR(10) NOT NULL PRIMARY KEY, CoopName NVARCHAR(40) NOT NULL, County NVARCHAR(20) NOT NULL, ContactPhone VARCHAR(15) NOT NULL);\nCREATE TABLE Category (CategoryID VARCHAR(10) NOT NULL PRIMARY KEY, CategoryName NVARCHAR(20) NOT NULL UNIQUE);\nCREATE TABLE Product (ProductID VARCHAR(10) NOT NULL PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, CoopID VARCHAR(10) NOT NULL REFERENCES Cooperative(CoopID), CategoryID VARCHAR(10) NOT NULL REFERENCES Category(CategoryID), Origin NVARCHAR(20) NULL, Price DECIMAL(10,2) NOT NULL CHECK (Price > 0), Stock INT NOT NULL CHECK (Stock >= 0));\nCREATE TABLE Customer (CustomerID VARCHAR(10) NOT NULL PRIMARY KEY, Name NVARCHAR(20) NOT NULL, Phone VARCHAR(15) NOT NULL, Address NVARCHAR(80) NOT NULL, City NVARCHAR(20) NOT NULL);\nCREATE TABLE Orders (OrderID VARCHAR(20) NOT NULL PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID), OrderTime TEXT NOT NULL, Status NVARCHAR(10) NOT NULL);\nCREATE TABLE OrderItem (OrderID VARCHAR(20) NOT NULL REFERENCES Orders(OrderID), ProductID VARCHAR(10) NOT NULL REFERENCES Product(ProductID), Quantity INT NOT NULL CHECK (Quantity > 0), UnitPrice DECIMAL(10,2) NOT NULL CHECK (UnitPrice > 0), PRIMARY KEY (OrderID, ProductID));\nCREATE TABLE SettlementLog (LogID INTEGER PRIMARY KEY AUTOINCREMENT, OrderID VARCHAR(20) NOT NULL REFERENCES Orders(OrderID), CoopID VARCHAR(10) NOT NULL REFERENCES Cooperative(CoopID), LogType NVARCHAR(10) NOT NULL, Amount DECIMAL(10,2) NOT NULL, LoggedAt TEXT NOT NULL);\nINSERT INTO Cooperative VALUES ('COOP_A', N'桥头合作社', N'黔阳县', '0745-0000001'), ('COOP_B', N'青溪合作社', N'麻阳县', '0745-0000002'), ('COOP_C', N'山南合作社', N'通道县', '0745-0000003');\nINSERT INTO Category VALUES ('CAT1', N'鲜果柑橘'), ('CAT2', N'高山果品'), ('CAT3', N'助农特产');\nINSERT INTO Product VALUES ('P1', N'黔阳冰糖橙', 'COOP_A', 'CAT1', N'黔阳', 50.00, 40), ('P2', N'麻阳冰糖橙礼盒', 'COOP_B', 'CAT1', N'麻阳', 100.00, 30), ('P3', N'湘西高山猕猴桃', 'COOP_B', 'CAT2', N'湘西', 50.00, 25), ('P4', N'山南生态蜜柚', 'COOP_C', 'CAT3', N'通道', 45.00, 35);\nINSERT INTO Customer VALUES ('C1', N'陈明远', '00000000001', N'长沙市合成测试路1号', N'长沙市'), ('C2', N'陈志强', '00000000002', N'株洲市合成测试路2号', N'株洲市'), ('C3', N'李梅', '00000000003', N'湘潭市合成测试路3号', N'湘潭市');\nINSERT INTO Orders VALUES ('O1801', 'C1', '2026-10-05T10:15:00', N'已支付'), ('O1802', 'C2', '2026-10-12T14:20:00', N'已支付'), ('O1803', 'C3', '2026-10-31T21:45:00', N'已支付'), ('O1804', 'C1', '2026-10-18T09:30:00', N'已取消'), ('O1805', 'C2', '2026-11-01T08:00:00', N'已支付');\nINSERT INTO OrderItem VALUES ('O1801', 'P1', 2, 50.00), ('O1802', 'P2', 1, 100.00), ('O1803', 'P3', 2, 50.00), ('O1804', 'P4', 1, 45.00), ('O1805', 'P4', 2, 45.00);",
+      "initSql": "CREATE TABLE Cooperative (CoopID VARCHAR(10) NOT NULL PRIMARY KEY, CoopName NVARCHAR(40) NOT NULL, County NVARCHAR(20) NOT NULL, ContactPhone VARCHAR(15) NOT NULL);\nCREATE TABLE Category (CategoryID VARCHAR(10) NOT NULL PRIMARY KEY, CategoryName NVARCHAR(20) NOT NULL UNIQUE);\nCREATE TABLE Product (ProductID VARCHAR(10) NOT NULL PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, CoopID VARCHAR(10) NOT NULL REFERENCES Cooperative(CoopID), CategoryID VARCHAR(10) NOT NULL REFERENCES Category(CategoryID), Origin NVARCHAR(20) NULL, Price DECIMAL(10,2) NOT NULL CHECK (Price > 0), Stock INT NOT NULL CHECK (Stock >= 0));\nCREATE TABLE Customer (CustomerID VARCHAR(10) NOT NULL PRIMARY KEY, Name NVARCHAR(20) NOT NULL, Phone VARCHAR(15) NOT NULL, Address NVARCHAR(80) NOT NULL, City NVARCHAR(20) NOT NULL);\nCREATE TABLE Orders (OrderID VARCHAR(20) NOT NULL PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID), OrderTime TEXT NOT NULL, Status NVARCHAR(10) NOT NULL);\nCREATE TABLE OrderItem (OrderID VARCHAR(20) NOT NULL REFERENCES Orders(OrderID), ProductID VARCHAR(10) NOT NULL REFERENCES Product(ProductID), Quantity INT NOT NULL CHECK (Quantity > 0), UnitPrice DECIMAL(10,2) NOT NULL CHECK (UnitPrice > 0), PRIMARY KEY (OrderID, ProductID));\nCREATE TABLE SettlementLog (LogID INTEGER PRIMARY KEY AUTOINCREMENT, OrderID VARCHAR(20) NOT NULL REFERENCES Orders(OrderID), CoopID VARCHAR(10) NOT NULL REFERENCES Cooperative(CoopID), LogType NVARCHAR(10) NOT NULL, Amount DECIMAL(10,2) NOT NULL, LoggedAt TEXT NOT NULL);\nINSERT INTO Cooperative VALUES ('COOP_A', N'桥头合作社', N'黔阳县', '0745-0000001'), ('COOP_B', N'青溪合作社', N'麻阳县', '0745-0000002'), ('COOP_C', N'山南合作社', N'通道县', '0745-0000003');\nINSERT INTO Category VALUES ('CAT1', N'鲜果柑橘'), ('CAT2', N'高山果品'), ('CAT3', N'助农特产');\nINSERT INTO Product VALUES ('P1', N'黔阳冰糖橙', 'COOP_A', 'CAT1', N'黔阳', 50.00, 40), ('P2', N'麻阳冰糖橙礼盒', 'COOP_B', 'CAT1', N'麻阳', 100.00, 30), ('P3', N'湘西高山猕猴桃', 'COOP_B', 'CAT2', N'湘西', 50.00, 25), ('P4', N'山南生态蜜柚', 'COOP_C', 'CAT3', N'通道', 45.00, 35);\nINSERT INTO Customer VALUES ('C1', N'陈明远', '00000000001', N'长沙市合成测试路1号', N'长沙市'), ('C2', N'陈志强', '00000000002', N'株洲市合成测试路2号', N'株洲市'), ('C3', N'李梅', '00000000003', N'湘潭市合成测试路3号', N'湘潭市');\nINSERT INTO Orders VALUES ('O1801', 'C1', '2026-10-05T10:15:00', N'已支付'), ('O1802', 'C2', '2026-10-12T14:20:00', N'已支付'), ('O1803', 'C3', '2026-10-31T21:45:00', N'已支付'), ('O1804', 'C1', '2026-10-18T09:30:00', N'已取消'), ('O1805', 'C2', '2026-11-01T08:00:00', N'已支付');\nINSERT INTO OrderItem VALUES ('O1801', 'P1', 2, 50.00), ('O1802', 'P2', 1, 100.00), ('O1803', 'P3', 2, 50.00), ('O1804', 'P4', 1, 45.00), ('O1805', 'P4', 2, 45.00);",
+      "scripts": [
+        {
+          "id": "e18-view-create",
+          "title": "01-创建运营月报视图.sql",
+          "sql": "CREATE VIEW IF NOT EXISTS vw_CoopMonthlySales AS\nSELECT c.CoopID, c.CoopName, c.County,\n  COALESCE(SUM(CASE WHEN o.Status = N'已支付' AND o.OrderTime >= '2026-10-01' AND o.OrderTime < '2026-11-01' THEN oi.Quantity * oi.UnitPrice ELSE 0 END), 0) AS PaidAmount\nFROM Cooperative c\nLEFT JOIN Product p ON p.CoopID = c.CoopID\nLEFT JOIN OrderItem oi ON oi.ProductID = p.ProductID\nLEFT JOIN Orders o ON o.OrderID = oi.OrderID\nGROUP BY c.CoopID, c.CoopName, c.County;\nSELECT CoopID, CoopName, County, PaidAmount FROM vw_CoopMonthlySales ORDER BY CoopID;"
+        },
+        {
+          "id": "e18-view-update-bug",
+          "title": "02-反例-修改聚合视图(4406).sql",
+          "sql": "UPDATE vw_CoopMonthlySales SET PaidAmount = 200 WHERE CoopID = 'COOP_C';"
+        },
+        {
+          "id": "e18-index-create",
+          "title": "03-创建索引与范围查询.sql",
+          "sql": "CREATE INDEX IF NOT EXISTS IX_Orders_Status_OrderTime ON Orders (Status, OrderTime, CustomerID);\nSELECT OrderID, CustomerID, OrderTime, Status\nFROM Orders\nWHERE Status = N'已支付'\n  AND OrderTime >= '2026-10-01'\n  AND OrderTime < '2026-11-01'\nORDER BY OrderTime;"
+        },
+        {
+          "id": "e18-nonsarg-bug",
+          "title": "04-反例-列套函数索引失效.sql",
+          "sql": "-- 反例：对索引列 OrderTime 套函数（T-SQL 为 YEAR/MONTH，沙盒等价 SUBSTR）破坏索引有序性\nSELECT OrderID, CustomerID, OrderTime, Status\nFROM Orders\nWHERE Status = N'已支付'\n  AND SUBSTR(OrderTime, 1, 7) = '2026-10'\nORDER BY OrderTime;"
+        }
+      ]
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E18 围绕直播前夜运营月报转圈与合作社脱敏查单展开，学习运营视图封装、更新限制（4406/WITH CHECK OPTION）、覆盖索引访问方式对比、非 SARGable 改写与读写代价权衡；严格区分教学模拟估算与真实执行计划，严禁编造毫秒耗时。",
+      "allowedTopics": ["普通视图与脱敏视图", "视图更新限制与 WITH CHECK OPTION", "聚集与非聚集覆盖索引", "SARGable 查询改写", "读写代价权衡与真实执行计划口径"],
+      "forbiddenHints": ["严禁编造虚假的毫秒级性能提升数据", "不得将教学模拟估算宣称为真实 SQL Server 实测"]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": ["视图", "更新", "4406", "WITH CHECK OPTION"],
+        "roleId": "su",
+        "answer": "含 GROUP BY 和 SUM 的聚合视图无法反推修改哪条订单明细，SQL Server 会报 4406 拦截；单表过滤视图加上 WITH CHECK OPTION 可以防止把价格改低后记录从视图消失（违约报 550）。"
+      },
+      {
+        "keywords": ["索引", "扫描", "查找", "毫秒", "执行计划"],
+        "roleId": "xu",
+        "answer": "建复合覆盖索引 IX_Orders_Status_OrderTime INCLUDE (CustomerID) 可在教学模拟估算中把访问方式从 Clustered Index Scan 转为 Index Seek 且消除回表；但真实逻辑读和执行计划必须留到机房 SQL Server 开启 Ctrl+M 与 SET STATISTICS IO ON 实测，绝不能伪造毫秒数字。"
+      },
+      {
+        "keywords": ["YEAR", "失效", "全列", "写入"],
+        "roleId": "zhou",
+        "answer": "对 OrderTime 套 YEAR() 会破坏 B+ 树有序性导致索引失效，要改成半开日期区间；也不能把每列都建上索引，否则直播抢购每秒大量下单写入会被索引维护拖垮。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e18-01",
+        "roleId": "zhou",
+        "actId": "act-1",
+        "text": "运营每五分钟刷一次三社月报，页面一直转圈，三家合作社还想自己查订单，今天能给出稳妥方案吗？",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e18-02",
+        "roleId": "su",
+        "actId": "act-3",
+        "text": "先证明建索引前后返回行一字不差，再看访问方式的教学模拟估算，千万别编造毫秒级实测提速！",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  }
+}

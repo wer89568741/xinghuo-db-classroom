@@ -1,0 +1,461 @@
+/* AG14 全平台统一动态办公室与过肩推镜样式 (.ag14-office-*)
+ * 适配 1920×1080 / 1366×768 / 1024×768，氛围覆盖层严格 pointer-events: none
+ */
+
+.ag14-office-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  overflow: hidden;
+  background: #e3e8e5;
+  container-type: size;
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  user-select: none;
+  box-sizing: border-box;
+  transition: background 0.55s ease;
+}
+
+.ag14-office-root *,
+.ag14-office-root *::before,
+.ag14-office-root *::after {
+  box-sizing: border-box;
+}
+
+.ag14-office-root[data-office-mood="incident"] { background: #d4dbe0; }
+.ag14-office-root[data-office-mood="recovered"] { background: #e1ece7; }
+.ag14-office-root[data-office-mood="dusk"] { background: #dfd6ca; }
+
+/* 居中 16:9 舞台世界（与 Living 画布 1344×756 严格重合） */
+.ag14-office-world {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100%, 177.7778cqh);
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  overflow: hidden;
+  background: #dce3df;
+  transition: filter 0.65s ease;
+}
+
+.ag14-office-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 四阶段克制光影过滤 */
+.ag14-office-root[data-office-mood="incident"] .ag14-office-canvas {
+  filter: saturate(0.9) contrast(1.04) brightness(0.97) hue-rotate(-5deg);
+}
+.ag14-office-root[data-office-mood="recovered"] .ag14-office-canvas {
+  filter: saturate(1.03) brightness(1.015);
+}
+.ag14-office-root[data-office-mood="dusk"] .ag14-office-canvas {
+  filter: sepia(0.15) saturate(1.08) brightness(0.96) hue-rotate(-6deg);
+}
+
+/* 氛围覆盖层：严格 pointer-events: none，不拦截任何同事或显示器点击 */
+.ag14-mood-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.ag14-mood-light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.75s ease, background 0.75s ease;
+}
+
+.ag14-mood-layer[data-mood="incident"] .ag14-mood-light {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, transparent 45%, rgba(22, 42, 66, 0.14) 100%),
+    linear-gradient(160deg, rgba(168, 200, 232, 0.1) 0%, transparent 55%);
+}
+.ag14-mood-layer[data-mood="recovered"] .ag14-mood-light {
+  opacity: 1;
+  background: linear-gradient(135deg, rgba(235, 252, 244, 0.12) 0%, transparent 55%, rgba(255, 246, 224, 0.08) 100%);
+}
+.ag14-mood-layer[data-mood="dusk"] .ag14-mood-light {
+  opacity: 1;
+  background:
+    linear-gradient(235deg, rgba(255, 178, 92, 0.24) 0%, rgba(255, 198, 128, 0.12) 38%, rgba(44, 58, 92, 0.08) 100%),
+    radial-gradient(ellipse 55% 48% at 88% 18%, rgba(255, 212, 138, 0.25), transparent 72%);
+}
+
+.ag14-screen-echo {
+  position: absolute;
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 0.45s ease, box-shadow 0.45s ease;
+}
+
+.ag14-mood-layer[data-mood="incident"] .ag14-screen-echo {
+  opacity: 1;
+  box-shadow: 0 0 1.2cqw rgba(228, 134, 42, 0.55), inset 0 0 0 1.5px rgba(244, 166, 78, 0.7);
+}
+.ag14-mood-layer[data-mood="recovered"] .ag14-screen-echo {
+  opacity: 1;
+  box-shadow: 0 0 1.1cqw rgba(46, 168, 126, 0.45), inset 0 0 0 1.5px rgba(102, 208, 168, 0.6);
+}
+
+.ag14-mood-badge {
+  position: absolute;
+  right: 1.8%;
+  top: 2.2%;
+  padding: 0.3cqw 0.85cqw;
+  border-radius: 999px;
+  font-size: max(12px, 0.94cqw);
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.88);
+  color: #243b53;
+  border: 1px solid rgba(36, 59, 83, 0.18);
+  box-shadow: 0 2px 10px rgba(15, 28, 44, 0.12);
+}
+
+.ag14-mood-layer[data-mood="incident"] .ag14-mood-badge {
+  background: rgba(255, 248, 238, 0.94);
+  color: #7c4212;
+  border-color: rgba(212, 132, 52, 0.42);
+}
+.ag14-mood-layer[data-mood="recovered"] .ag14-mood-badge {
+  background: rgba(240, 252, 246, 0.94);
+  color: #145640;
+  border-color: rgba(46, 152, 114, 0.36);
+}
+.ag14-mood-layer[data-mood="dusk"] .ag14-mood-badge {
+  background: rgba(255, 244, 228, 0.94);
+  color: #6b3d16;
+  border-color: rgba(204, 134, 68, 0.38);
+}
+
+.ag14-posture-pill {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 0.22cqw 0.65cqw;
+  border-radius: 999px;
+  font-size: max(11px, 0.88cqw);
+  font-weight: 600;
+  white-space: nowrap;
+  color: #1f3347;
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid rgba(56, 86, 118, 0.22);
+  box-shadow: 0 2px 8px rgba(20, 38, 56, 0.15);
+  transition: opacity 0.3s ease;
+}
+
+.ag14-mood-layer.is-quiet .ag14-posture-pill {
+  opacity: 0;
+}
+
+/* 交互热区层 */
+.ag14-office-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.ag14-chat-target {
+  position: absolute;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 4;
+}
+
+.ag14-chat-target span {
+  position: absolute;
+  left: 50%;
+  bottom: 102%;
+  transform: translateX(-50%);
+  display: none;
+  align-items: baseline;
+  gap: 0.4em;
+  padding: 0.26em 0.68em;
+  color: #1d354e;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(29, 53, 78, 0.16);
+  border-radius: 0.5em;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(20, 40, 60, 0.18);
+  pointer-events: none;
+  font-size: max(12px, 1.02cqw);
+  font-weight: 700;
+}
+
+.ag14-chat-target small {
+  font-weight: 500;
+  color: #54687a;
+  font-size: 0.88em;
+}
+
+.ag14-chat-target:hover span,
+.ag14-chat-target:focus-visible span,
+.ag14-chat-target.is-selected span {
+  display: flex;
+}
+
+.ag14-chat-target.is-selected span {
+  background: #154b51;
+  color: #ffffff;
+}
+.ag14-chat-target.is-selected small {
+  color: #c8ebe5;
+}
+
+/* 缺席工位便签按钮（按 manifest 驱动，仅在 NPC presentInOffice === false 且有 absenceReason 时展示） */
+.ag14-leave-note-btn {
+  position: absolute;
+  left: 43.2%;
+  top: 37.5%;
+  transform: translate(-50%, -100%);
+  z-index: 6;
+  background: #fff6a8;
+  color: #544200;
+  border: 1px solid #dfcc62;
+  border-radius: 0.48cqw;
+  padding: 0.35cqw 0.82cqw;
+  font-size: max(12px, 1.05cqw);
+  font-weight: 700;
+  box-shadow: 0 0.25cqw 0.85cqw rgba(26, 44, 56, 0.2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ag14-leave-note-btn:hover {
+  background: #ffef7d;
+}
+
+.ag14-paper-note {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 25;
+  width: min(360px, 84%);
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: #fffbe0;
+  color: #4a3b08;
+  border: 1px solid #e2cf70;
+  box-shadow: 0 18px 40px rgba(15, 25, 38, 0.28);
+}
+
+.ag14-paper-note-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  color: #6b5614;
+  cursor: pointer;
+}
+
+.ag14-paper-note strong {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.ag14-paper-note p {
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 主角工位显示器入口 */
+.ag14-monitor-target {
+  position: absolute;
+  z-index: 7;
+  background: transparent;
+  border: 2px solid rgba(12, 93, 80, 0.25);
+  border-radius: 3px;
+  padding: 0;
+  cursor: pointer;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.ag14-monitor-target:hover,
+.ag14-monitor-target:focus-visible {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 1.4cqw rgba(0, 184, 148, 0.85);
+}
+
+.ag14-monitor-cta {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.6cqw);
+  transform: translateX(-50%);
+  background: #0c5d50;
+  color: #ffffff;
+  padding: 0.36cqw 0.92cqw;
+  border-radius: 999px;
+  font-size: max(12px, 1.04cqw);
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 0.3cqw 1cqw rgba(8, 45, 43, 0.32);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  pointer-events: none;
+}
+
+.ag14-monitor-cta i {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #ff8c42;
+  display: inline-block;
+}
+
+/* 来访/远程联系人胶囊 */
+.ag14-visitor-bar {
+  position: absolute;
+  left: 2.2%;
+  top: 2.2%;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ag14-visitor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  background: rgba(248, 251, 253, 0.95);
+  border: 1px solid rgba(52, 82, 104, 0.24);
+  border-radius: 999px;
+  padding: 4px 12px 4px 6px;
+  font-size: max(12px, 1.02cqw);
+  font-weight: 700;
+  color: #1d5452;
+  box-shadow: 0 3px 12px rgba(20, 44, 60, 0.14);
+  cursor: pointer;
+}
+
+.ag14-visitor-btn img {
+  width: max(22px, 2.2cqw);
+  height: max(22px, 2.2cqw);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ag14-visitor-btn:hover {
+  background: #154b51;
+  color: #ffffff;
+}
+
+/* 底部简洁工位 HUD */
+.ag14-office-hud {
+  position: absolute;
+  left: 50%;
+  bottom: 2.4%;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(15, 28, 44, 0.86);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 28px rgba(10, 22, 36, 0.28);
+  font-size: clamp(13px, 1.05vw, 15px);
+  white-space: nowrap;
+  max-width: 94%;
+}
+
+.ag14-office-hud b {
+  color: #ffd089;
+}
+
+.ag14-office-hud-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.92em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ag14-office-hud-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.ag14-office-hud-btn.is-primary {
+  background: #0f8a73;
+  border-color: #16a388;
+}
+
+/* 过肩推镜过渡层 */
+.ag14-camera-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  background: #e6eae7;
+}
+
+.ag14-camera-overlay[hidden] {
+  display: none;
+}
+
+.ag14-camera-skip {
+  position: absolute;
+  right: 2%;
+  bottom: 2.4%;
+  z-index: 100;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(17, 37, 55, 0.82);
+  color: #ffffff;
+  font-size: clamp(13px, 1vw, 18px);
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.ag14-camera-skip:hover {
+  background: #11374e;
+}
+
+@media (max-width: 1120px) {
+  .ag14-office-hud {
+    gap: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  .ag14-office-hud-btn {
+    padding: 3px 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag14-office-root *,
+  .ag14-office-world,
+  .ag14-office-canvas {
+    transition: none !important;
+    animation: none !important;
+  }
+}

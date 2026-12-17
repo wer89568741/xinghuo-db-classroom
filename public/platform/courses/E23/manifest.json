@@ -1,0 +1,1306 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E23",
+    "lessonNo": 23,
+    "week": 15,
+    "title": "事务与并发控制",
+    "storyTitle": "最后一箱冰糖橙",
+    "subtitle": "双会话并发事务、锁阻塞、隔离级别与 1205 死锁破局",
+    "tickets": [
+      "T09"
+    ],
+    "knowledgePoints": [
+      "K139",
+      "K140",
+      "K141",
+      "K142",
+      "K143"
+    ],
+    "stageId": "stage5",
+    "stageLabel": "第五阶段 · 事务并发与上线交付",
+    "room": "机房",
+    "format": "理实一体",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "标准 90 分钟（45+45）：前半节完成最后一箱超卖预测、双会话丢失修改复现与条件扣减 + @@ROWCOUNT 事务修复三证核对；后半节完成 5箱/4单四档隔离级别对照、独立死锁 1205 实验与双分支恢复交班。",
+        "simplified": "精简 75 分钟：保留最后一箱双会话超卖复现与条件扣减修复、四档隔离级别矩阵核心结论及死锁成因与升序加锁原则，微测转课后。",
+        "extended": "拓展 105 分钟：在标准路线基础上增加“剩余 3 箱、两人各买 2 箱”动态参数压测、WITH (UPDLOCK, ROWLOCK) 对比与 LOCK_TIMEOUT 超时重试策略演练。",
+        "compressed": "赶课 60 分钟：合并 REPEATABLE READ 与 SERIALIZABLE 细步拆解为矩阵快讲，死锁实验改为教师大屏双会话演示 + 学生按序加锁修复判断，保底落齐 K139–K143 与 T09 交接单。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "applicable_pending_live",
+    "rationale": "本课涉及双会话真并发、行级 S/U/X 锁阻塞、SQL Server 四种事务隔离级别（READ UNCOMMITTED / READ COMMITTED / REPEATABLE READ / SERIALIZABLE）及 1205 死锁检测，适用真实 SQL Server 双窗口实测；本轮已完成隔离适配配置与沙盒双会话引擎实算，隔离实库待验证，严禁冒充 SQL Server 正式实测。",
+    "sandboxLabel": "沙盒实算",
+    "liveAdapterConfig": {
+      "lessonPrefix": "XH24_T_E23_",
+      "allowWriteOps": true,
+      "precheckSummary": "课前只读检测当前连接不在系统库或受保护五库中，确认目标练习库已挂载 XN_LabLesson=E23 归属标记且存在 Stage 5 七表，并验证无残留未提交事务与阻塞会话。",
+      "expectedObjects": [
+        "Cooperative",
+        "Category",
+        "Product",
+        "Customer",
+        "Orders",
+        "OrderItem",
+        "SettlementLog"
+      ]
+    }
+  },
+  "opening": {
+    "page1": {
+      "badge": "E23 · 工单 T09 · 四线汇合 · 助农直播夜",
+      "title": "第 23 课 · 事务与并发控制",
+      "subtitle": "最后一箱冰糖橙：双会话并发抢购、锁阻塞与隔离级别",
+      "tagline": "库存只剩 1 箱，两个会话同时下单——如何在高并发下守住唯一成交，又不把系统锁死？",
+      "heroImage": "/assets/ag10/e23_live_stream_last_box.png",
+      "theme": "live-night-ops"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E23_01",
+          "text": "双会话分步执行显式事务与条件扣减（WHERE Stock >= @Qty + @@ROWCOUNT），观察行锁阻塞、提交、回滚与超时释放，将最后一箱并发抢购收敛为严格 1 单。",
+          "knowledgePoints": [
+            "K139",
+            "K140"
+          ],
+          "observableEvidence": "双会话复测三证一致：P1 剩余库存 = 0、成功订单 = 1、成功通知 = 1（S1 @@ROWCOUNT=1 提交，S2 @@ROWCOUNT=0 回滚），且能演示超时退出与一键释放自有会话。"
+        },
+        {
+          "id": "OBJ_E23_02",
+          "text": "在 5 箱库存 / 4 笔起始订单统一样本下，切换 SQL Server 四种事务隔离级别并辨析脏读、不可重复读、幻读与丢失修改的拦截边界及锁代价。",
+          "knowledgePoints": [
+            "K141",
+            "K143"
+          ],
+          "observableEvidence": "准确完成四档隔离级别防护矩阵实测（含 4 笔变 5 笔幻读与 5→4→3 不可重复读对照），并说明默认选用 READ COMMITTED 而非全局 SERIALIZABLE 的业务依据。"
+        },
+        {
+          "id": "OBJ_E23_03",
+          "text": "在独立初态（P1=5、P2=5）复现双会话交叉加锁死锁（1205）并以按主键升序加锁消除死锁，按本班真实分支向陆工/许岚交付并发压测交接单。",
+          "knowledgePoints": [
+            "K142"
+          ],
+          "observableEvidence": "提交含三证复测数据、死锁消除方案、执行环境诚实标注（适用真实 SQL，隔离实库待验证）及彩排/线上双分支处置建议的并发压测交接单。"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": {
+          "x": 0.36,
+          "y": 0.52
+        }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": {
+          "x": 0.64,
+          "y": 0.52
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发一组主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深数据库工程师（本课在岗协助）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "steady"
+      },
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "测试工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "sharp"
+      },
+      {
+        "id": "zhou",
+        "name": "周明",
+        "title": "产品与合作社对接负责人",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "excited"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "20:00 C 社首单绿灯与最后一箱并发告警",
+      "suggestedMinutes": 11,
+      "location": "office",
+      "summary": "山南合作社（COOP_C）迎来 2026-12 直播期首笔有效订单 O23001；紧接着 P1 黔阳冰糖橙剩最后 1 箱时触发双成功通知告警。许岚定向暂停 P1 入口，陆工全程在岗稳住现场，并尊重本班真实分支（彩排提前拦截路线绝不虚构线上受害者）。",
+      "characterActivities": [
+        {
+          "roleId": "zhou",
+          "activity": "reporting",
+          "mood": "excited"
+        },
+        {
+          "roleId": "xu",
+          "activity": "briefing",
+          "mood": "serious"
+        },
+        {
+          "roleId": "lu",
+          "activity": "mentoring",
+          "mood": "steady"
+        },
+        {
+          "roleId": "su",
+          "activity": "monitoring",
+          "mood": "sharp"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook"
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E23_01",
+          "speakerRoleId": "zhou",
+          "mood": "excited",
+          "text": "好消息！山南合作社（COOP_C）2026-12 直播期首笔有效订单 O23001 已经实付到账！它和 10 月月报零成交分属不同期间，历史月报无需回改。",
+          "voiceLineId": "VL_E23_01"
+        },
+        {
+          "id": "DLG_E23_02",
+          "speakerRoleId": "xu",
+          "mood": "serious",
+          "text": "{{hero.name}}、{{partner.name}}，监控刚亮了 P1 黔阳冰糖橙最后 1 箱的双成功通知告警。我已定向暂停 P1 入口——若是彩排提前拦下的，就锁在彩排副本复测，不虚构线上受害者；若是正式抢购，原单与两条通知一条不许删。",
+          "voiceLineId": "VL_E23_02"
+        },
+        {
+          "id": "DLG_E23_03",
+          "speakerRoleId": "lu",
+          "mood": "steady",
+          "text": "别慌，这集我值过夜班，今天我还在岗协助你们。{{hero.shortName}}，先别急着改正式表，上工位电脑做预测，再用双会话在独立副本里把过程重放出来。",
+          "voiceLineId": "VL_E23_03"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "跳入第一幕：七表统一并发起点已就绪（P1=5 箱、P2=5 箱、4 笔起始订单 O23001/O23011/O23012/O23013），陆工在岗协助。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实 SQL Server 模式下跳幕不自动执行写操作，请先在个人练习库确认 XN_LabLesson=E23 与起始数据。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "unlockedFiles": [
+            "V:/SparkTech/E23/01-初始化七表并发起点.sql"
+          ],
+          "labStatePatch": {
+            "scenario": "last_box"
+          }
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "20:11 先预测后复现：先读后改的丢失修改",
+      "suggestedMinutes": 14,
+      "location": "desktop",
+      "summary": "{{hero.name}} 与邻座 {{partner.name}} 分工取证：先预测“库存 1 箱、双会话先 SELECT 再各自 UPDATE Stock = 0”的后果，再在双会话事务工作台逐帧复现超卖反例。",
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "observing",
+          "mood": "steady"
+        },
+        {
+          "roleId": "su",
+          "activity": "checking",
+          "mood": "sharp"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "file-explorer",
+        "db.dual-session-tx"
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E23_04",
+          "speakerRoleId": "lu",
+          "mood": "steady",
+          "text": "{{hero.shortName}}，结论先遮住。我们第 9 课加过 CHECK (Stock >= 0)，为什么两个会话各自把库存写成 0 时检查约束完全没拦住？先在预测题里选出你的判断。",
+          "voiceLineId": "VL_E23_04"
+        },
+        {
+          "id": "DLG_E23_05",
+          "speakerRoleId": "su",
+          "mood": "sharp",
+          "text": "光猜不算数，用双会话工作台按先读后改跑一遍：看清库存虽然归零，但成功订单跳成了 2 单、成功通知发出了 2 条——这就是典型的丢失修改（K141）。",
+          "voiceLineId": "VL_E23_05"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "跳入第二幕：已确认暂停 P1 抢购入口并保留原现场，准备进入双会话工作台完成预测与丢失修改复现。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实 SQL Server 模式下请手动打开两个 SSMS 查询窗口分别代表会话 A 与会话 B。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "unlockedFiles": [
+            "V:/SparkTech/E23/01-初始化七表并发起点.sql",
+            "V:/SparkTech/E23/02-双会话丢失修改复现.sql"
+          ],
+          "labStatePatch": {
+            "scenario": "last_box",
+            "p1Stock": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 1,
+      "title": "20:25 显式事务、条件扣减与行锁阻塞实操",
+      "suggestedMinutes": 20,
+      "location": "desktop",
+      "summary": "在双会话工作台分步执行 BEGIN TRAN + UPDATE ... WHERE Stock >= @Qty + @@ROWCOUNT 核验，真实观察会话 B 在行级 X 锁上的阻塞等待、会话 A 提交后会话 B 影响 0 行回滚，并演练 LOCK_TIMEOUT 超时退出与一键释放自有会话。",
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "guiding",
+          "mood": "focused"
+        },
+        {
+          "roleId": "su",
+          "activity": "verifying",
+          "mood": "sharp"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "file-explorer",
+        "db.dual-session-tx",
+        "db.ssms"
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E23_06",
+          "speakerRoleId": "lu",
+          "mood": "focused",
+          "text": "把判断和扣减合成同一条原子语句：UPDATE dbo.Product SET Stock = Stock - 1 WHERE ProductID = 'P1' AND Stock >= 1。A 未提交时 B 会在 X 锁上等待；如果等太久，记得测试超时退出或释放自有会话，绝不能让连接挂死。",
+          "voiceLineId": "VL_E23_06"
+        },
+        {
+          "id": "DLG_E23_07",
+          "speakerRoleId": "su",
+          "mood": "sharp",
+          "text": "{{hero.name}}，复测签字我要看三证齐备：剩余库存 0、成功订单 1、成功通知 1，外加两个会话各自的 @@ROWCOUNT（1 和 0）。只截图一个 Stock=0 我可不认。",
+          "voiceLineId": "VL_E23_07"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "跳入第三幕：已完成先读后改超卖预测与复现，进入条件扣减显式事务修复与阻塞/超时释放实操。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实 SQL Server 模式下跳幕不自动执行事务写入，请在个人库手动执行 03 号脚本对照。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e23_prediction_done"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E23/01-初始化七表并发起点.sql",
+            "V:/SparkTech/E23/02-双会话丢失修改复现.sql",
+            "V:/SparkTech/E23/04-隔离级别对照演练.sql"
+          ],
+          "labStatePatch": {
+            "scenario": "last_box",
+            "p1Stock": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "20:45 四种隔离级别对照（5 箱 / 4 单统一基线）",
+      "suggestedMinutes": 17,
+      "location": "desktop",
+      "summary": "复位至 5 箱库存、4 笔起始订单（O23001/O23011/O23012/O23013），依次切换 READ UNCOMMITTED / READ COMMITTED / REPEATABLE READ / SERIALIZABLE，观察脏读、不可重复读（5→4→3）与幻读（4 笔变 5 笔）的拦截边界与并发代价。",
+      "characterActivities": [
+        {
+          "roleId": "su",
+          "activity": "testing",
+          "mood": "sharp"
+        },
+        {
+          "roleId": "lu",
+          "activity": "explaining",
+          "mood": "steady"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "file-explorer",
+        "db.dual-session-tx",
+        "db.ssms"
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E23_08",
+          "speakerRoleId": "su",
+          "mood": "sharp",
+          "text": "超卖修完别急着收工：先复位回 5 箱库存、4 笔起始订单。让会话 A 插入 O23901 并连改库存，会话 B 切四档隔离级别连续查询，亲眼看脏读、不可重复读、幻读各在哪一档被拦住。",
+          "voiceLineId": "VL_E23_08"
+        },
+        {
+          "id": "DLG_E23_09",
+          "speakerRoleId": "lu",
+          "mood": "steady",
+          "text": "顺便想清楚：SERIALIZABLE 什么读异常都能挡，为什么 SQL Server 默认还是 READ COMMITTED？直播大促最怕的是全表范围锁把正常下单也堵死。",
+          "voiceLineId": "VL_E23_09"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "跳入第四幕：已完成前半节最后一箱超卖修复与三证核对，复位至 5 箱库存 / 4 笔起始订单进入四种隔离级别对照。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实 SQL Server 模式下请先手工运行 04 号脚本安全复位段，确认库存 5 箱与 4 笔订单后再切换隔离级别。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e23_prediction_done",
+            "e23_dual_tx_verified"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E23/01-初始化七表并发起点.sql",
+            "V:/SparkTech/E23/02-双会话丢失修改复现.sql",
+            "V:/SparkTech/E23/04-隔离级别对照演练.sql"
+          ],
+          "labStatePatch": {
+            "scenario": "isolation",
+            "p1Stock": 5,
+            "p2Stock": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "act-5",
+      "index": 5,
+      "half": 2,
+      "title": "21:02 独立死锁实验组与 1205 破局",
+      "suggestedMinutes": 13,
+      "location": "desktop",
+      "summary": "在独立初态（P1=5、P2=5）复现会话 A（P1→P2）与会话 B（P2→P1）交叉加锁触发循环等待与 1205 牺牲者回滚，再改为统一按 ProductID 升序加锁消除死锁。",
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "mentoring",
+          "mood": "steady"
+        },
+        {
+          "roleId": "su",
+          "activity": "verifying",
+          "mood": "focused"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "file-explorer",
+        "db.dual-session-tx",
+        "db.ssms"
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E23_10",
+          "speakerRoleId": "lu",
+          "mood": "steady",
+          "text": "加锁能防超卖，但两张混合订单如果一个先锁 P1 再要 P2、另一个先锁 P2 再要 P1，就会触发 1205 死锁。{{hero.shortName}}，在 P1=5、P2=5 的干净初态里复现它，再用统一升序加锁把它拆掉。",
+          "voiceLineId": "VL_E23_10"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "跳入第五幕：已完成四种隔离级别对照，切入 P1=5、P2=5 独立死锁实验组验证 1205 复现与升序加锁修复。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实 SQL Server 模式下 1205 报错与牺牲者裁决需在机房双窗口实测，沙盒中标注为教学模拟/沙盒实算。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e23_prediction_done",
+            "e23_dual_tx_verified"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E23/01-初始化七表并发起点.sql",
+            "V:/SparkTech/E23/02-双会话丢失修改复现.sql",
+            "V:/SparkTech/E23/04-隔离级别对照演练.sql"
+          ],
+          "labStatePatch": {
+            "scenario": "deadlock",
+            "p1Stock": 5,
+            "p2Stock": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "act-6",
+      "index": 6,
+      "half": 2,
+      "title": "21:15 业务影响解释、压测交接与陆工交班",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "向许岚与陆工提交并发压测交接单与恢复建议回信，严格区分彩排提前拦截与线上发现两条分支，诚实标注“适用真实 SQL，隔离实库待验证”。陆工在岗收尾，把第一天折过的纸单夹进值班手册：“明天我真休假了”，正式衔接 E24。",
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "reviewing",
+          "mood": "calm"
+        },
+        {
+          "roleId": "lu",
+          "activity": "handing-over",
+          "mood": "warm"
+        },
+        {
+          "roleId": "zhou",
+          "activity": "coordinating",
+          "mood": "responsible"
+        },
+        {
+          "roleId": "su",
+          "activity": "signing-off",
+          "mood": "satisfied"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "file-explorer",
+        "handoff-desk",
+        "db.dual-session-tx"
+      ],
+      "dialogue": [
+        {
+          "id": "DLG_E23_11",
+          "speakerRoleId": "xu",
+          "mood": "calm",
+          "text": "{{hero.name}}、{{partner.name}}，副本里只成交一单说明代码过关了，但正式恢复入口前还要把原单核查、顾客处置（仅限线上事故分支）和机房实测待验项分栏写进交接单。",
+          "voiceLineId": "VL_E23_11"
+        },
+        {
+          "id": "DLG_E23_12",
+          "speakerRoleId": "lu",
+          "mood": "warm",
+          "text": "（把第一天折过的桥头合作社纸单夹进值班手册）条件扣减防超卖、按主键升序防死锁，这两页写得很扎实。今晚值完这班，明天我真休假了——遇到事儿先看手册，实在拿不准再给我打电话。",
+          "voiceLineId": "VL_E23_12"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "跳入第六幕：双会话并发修复、隔离级别对照与死锁实验均已完成，进入业务影响解释与向陆工/许岚交付并发压测交接单。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实 SQL Server 模式下交接单须如实填写实测或待验证口径，严禁将沙盒结果冒充机房实测。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e23_prediction_done",
+            "e23_dual_tx_verified",
+            "e23_error_and_fix_verified"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E23/01-初始化七表并发起点.sql",
+            "V:/SparkTech/E23/02-双会话丢失修改复现.sql",
+            "V:/SparkTech/E23/04-隔离级别对照演练.sql",
+            "V:/SparkTech/E23/E23-并发压测交接单模板.md"
+          ],
+          "labStatePatch": {
+            "scenario": "last_box"
+          }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "sparktech-win11-night",
+    "theme": "sparktech-win11",
+    "icons": [
+      {
+        "id": "icon-pc",
+        "appId": "file-explorer",
+        "label": "此电脑 (模拟盘 V:)",
+        "icon": "computer"
+      },
+      {
+        "id": "icon-dual-tx",
+        "appId": "db.dual-session-tx",
+        "label": "双会话并发事务台",
+        "icon": "database-tx",
+        "visibleFromAct": "act-2"
+      },
+      {
+        "id": "icon-ssms",
+        "appId": "db.ssms",
+        "label": "SQL 事务查询台",
+        "icon": "ssms",
+        "visibleFromAct": "act-3"
+      },
+      {
+        "id": "icon-mail",
+        "appId": "mail",
+        "label": "星火邮箱",
+        "icon": "mail"
+      },
+      {
+        "id": "icon-chat",
+        "appId": "chat",
+        "label": "星火工作群",
+        "icon": "chat"
+      },
+      {
+        "id": "icon-biz",
+        "appId": "business-viewer",
+        "label": "直播监控与单据",
+        "icon": "document"
+      },
+      {
+        "id": "icon-handbook",
+        "appId": "handbook",
+        "label": "值班手册 (T09)",
+        "icon": "book"
+      },
+      {
+        "id": "icon-handoff",
+        "appId": "handoff-desk",
+        "label": "并发压测交接台",
+        "icon": "handoff",
+        "visibleFromAct": "act-6"
+      },
+      {
+        "id": "icon-recycle",
+        "appId": "recycle-bin",
+        "label": "回收站",
+        "icon": "recycle"
+      }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科 E23 并发压测工作区（非本机真实磁盘）",
+      "folders": [
+        {
+          "path": "V:/SparkTech/E23",
+          "label": "E23 事务与并发控制（T09）"
+        },
+        {
+          "path": "V:/SparkTech/E23/Scratch",
+          "label": "临时练习草稿（允许回收站清理）"
+        }
+      ],
+      "files": [
+        {
+          "id": "file-e23-init",
+          "path": "V:/SparkTech/E23/01-初始化七表并发起点.sql",
+          "name": "01-初始化七表并发起点.sql",
+          "ext": ".sql",
+          "sizeLabel": "12 KB",
+          "modifiedAt": "2026-12-15 19:25",
+          "content": "-- 统一并发起点：P1=5箱, P2=5箱, 起始订单 4 笔（O23001/O23011/O23012/O23013）\n-- 适用真实 SQL（隔离实库待验证），严禁在保护五库运行。\nSELECT ProductID, ProductName, Stock FROM dbo.Product WHERE ProductID IN ('P1','P2');\nSELECT OrderID, CustomerID, Status FROM dbo.Orders ORDER BY OrderID;",
+          "openWith": "db.ssms",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "file-e23-unsafe",
+          "path": "V:/SparkTech/E23/02-双会话丢失修改复现.sql",
+          "name": "02-双会话丢失修改复现.sql",
+          "ext": ".sql",
+          "sizeLabel": "7.8 KB",
+          "modifiedAt": "2026-12-15 20:08",
+          "content": "-- 反例：先读后改（P1=1箱时，S1/S2 先 SELECT Stock=1，再各自 UPDATE SET Stock=0 并 INSERT 订单）\n-- 预期暴露：库存 0 但成功订单 2 单（丢失修改 K141）。",
+          "openWith": "db.dual-session-tx",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "file-e23-iso",
+          "path": "V:/SparkTech/E23/04-隔离级别对照演练.sql",
+          "name": "04-隔离级别对照演练.sql",
+          "ext": ".sql",
+          "sizeLabel": "10 KB",
+          "modifiedAt": "2026-12-15 20:10",
+          "content": "-- 统一基线（库存 5 箱、起始订单 4 笔）四档隔离级别演练\n-- SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SERIALIZABLE;",
+          "openWith": "db.dual-session-tx",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "file-e23-handoff-tpl",
+          "path": "V:/SparkTech/E23/E23-并发压测交接单模板.md",
+          "name": "E23-并发压测交接单模板.md",
+          "ext": ".md",
+          "sizeLabel": "3.8 KB",
+          "modifiedAt": "2026-12-15 20:12",
+          "content": "# T09 并发压测与恢复交接单\n- 本班路线：彩排提前拦截（无线上受害者） / 直播现场发现（保全原单、C1/C2 交老周）\n- 三证复测结果：Stock=0、成功订单=1、成功通知=1（S1 @@ROWCOUNT=1, S2 @@ROWCOUNT=0）\n- 隔离级别与 1205 死锁消除规范：默认 READ COMMITTED + 条件扣减；多品按 ProductID 升序加锁\n- 执行环境声明：沙盒实算 / 适用真实 SQL，隔离实库待验证",
+          "openWith": "handoff-desk",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "file-e23-scratch",
+          "path": "V:/SparkTech/E23/Scratch/临时压测草稿.txt",
+          "name": "临时压测草稿.txt",
+          "ext": ".txt",
+          "sizeLabel": "0.6 KB",
+          "modifiedAt": "2026-12-15 20:15",
+          "content": "临时练习笔记（可放入回收站测试虚拟文件清理）",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "MAIL_E23_01",
+          "fromRoleId": "zhou",
+          "subject": "【喜报】山南合作社（COOP_C）2026-12 直播期首笔有效订单 O23001 已到账",
+          "timestamp": "2026-12-15 19:30",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}、各位：\n\n山南合作社（COOP_C）刚刚确认，2026-12 助农直播期首笔有效订单 O23001（商品 P4 山南生态蜜柚，数量 2 箱，已支付）已实付入账！\n\n口径提示：该订单属于 2026-12 直播新期间，与第 17 课 2026-10 月报中 C 社仅存取消单、有效成交 0 元各自独立，切勿回改历史月报。\n\n—— 周明（老周）",
+          "attachments": [
+            "V:/SparkTech/E23/01-初始化七表并发起点.sql"
+          ]
+        },
+        {
+          "id": "MAIL_E23_02",
+          "fromRoleId": "xu",
+          "subject": "【紧急工单 T09】P1 最后一箱并发抢购暂停处置与复测派工",
+          "timestamp": "2026-12-15 20:06",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}：\n\n监控刚触发 P1 黔阳冰糖橙最后一箱（Stock=1）双成功通知告警。我已定向暂停 P1 抢购入口，其余商品与 COOP_C 通道不受影响。\n\n请按两条红线推进：\n1. 若本班属【彩排提前拦截路线】：在彩排副本复现并修复至严格仅成交 1 单，提交放行前提，严禁虚构线上受害顾客。\n2. 若本班属【直播现场发现路线】：严禁删除原订单及两条通知，在独立副本复现修复后列清原单与 C1/C2 处置方案交老周跟进。\n\n陆工今晚在岗协助，苏瑾把关复测。请先选定止损方案，全部实验完成后回复提交并发压测交接单。\n\n—— 许岚",
+          "attachments": [
+            "V:/SparkTech/E23/E23-并发压测交接单模板.md"
+          ],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt-targeted-pause",
+              "label": "定向暂停 P1 抢购入口、保全原单与双通知，在独立测试副本复现修复（彩排拦截则仅锁彩排副本，不虚构受害者）",
+              "isCorrect": true,
+              "feedback": "许岚批复：决策稳妥！先定向止损并保留完整证据，再去独立副本做双会话压测与修复。",
+              "effects": {
+                "chatEvent": "evt_xu_approved_pause"
+              }
+            },
+            {
+              "id": "opt-delete-order",
+              "label": "直接 DELETE 掉第二笔超卖订单，把账面凑平后立刻恢复抢购入口",
+              "isCorrect": false,
+              "feedback": "许岚驳回：严禁擅自删单伪造账平！顾客已收到成功通知，删单会丢失履约证据且并发漏洞仍在。请重新选择。"
+            },
+            {
+              "id": "opt-shutdown-all",
+              "label": "立即关停整个商城并撤销 COOP_C 首单 O23001",
+              "isCorrect": false,
+              "feedback": "许岚驳回：COOP_C 首单 O23001 与 P1 抢购互不冲突，全站停服会误伤正常合作社履约。应定向暂停 P1 入口。"
+            }
+          ]
+        },
+        {
+          "id": "MAIL_E23_03",
+          "fromRoleId": "su",
+          "subject": "T09 复测清单：双会话三证、5箱/4单四档隔离级别与独立死锁组",
+          "timestamp": "2026-12-15 20:10",
+          "actId": "act-2",
+          "body": "{{hero.shortName}}、{{partner.shortName}}：\n\n拿我签字必须集齐三套证据：\n1. 最后一箱（P1=1）双会话对照：对比先读后改（0箱/2单）与显式事务条件扣减（0箱/1单/@@ROWCOUNT 1 vs 0），并验证超时退出与释放会话。\n2. 统一基线（库存 5 箱、订单 4 笔：O23001/O23011/O23012/O23013）四档隔离级别矩阵。\n3. 独立死锁实验组（P1=5、P2=5）：复现 1205 死锁并按 ProductID 升序消除。\n\n务必注明口径：沙盒实算 / 适用真实 SQL，隔离实库待验证。\n\n—— 苏瑾",
+          "attachments": [
+            "V:/SparkTech/E23/02-双会话丢失修改复现.sql",
+            "V:/SparkTech/E23/04-隔离级别对照演练.sql"
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        {
+          "id": "CH_E23_PROJ",
+          "name": "湘农鲜达研发一组项目群",
+          "members": [
+            "xu",
+            "lu",
+            "su",
+            "zhou",
+            "chen",
+            "tang"
+          ]
+        },
+        {
+          "id": "CH_E23_DM",
+          "name": "邻座私聊（{{partner.name}}）",
+          "members": [
+            "chen",
+            "tang"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "IM_E23_01",
+          "channelId": "CH_E23_PROJ",
+          "senderRoleId": "zhou",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "mood": "excited",
+          "text": "山南合作社 2026-12 首笔有效订单 O23001 已实付到账！三家签约社全部动销啦！"
+        },
+        {
+          "id": "IM_E23_02",
+          "channelId": "CH_E23_PROJ",
+          "senderRoleId": "lu",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "mood": "steady",
+          "text": "我还在工位，保温杯刚续满热水。{{hero.shortName}}、{{partner.shortName}} 别慌——先保现场做预测，再开双会话复现。"
+        },
+        {
+          "id": "IM_E23_03",
+          "channelId": "CH_E23_DM",
+          "senderRoleId": "partner",
+          "actId": "act-2",
+          "triggerOn": "act-enter",
+          "mood": "focused",
+          "text": "{{hero.shortName}}，咱俩分工：你盯双会话副本分步执行与锁阻塞，我把库存、成功订单、通知三本账和交接单分栏对齐，谁都不碰正式表。"
+        },
+        {
+          "id": "IM_E23_04",
+          "channelId": "CH_E23_PROJ",
+          "senderRoleId": "su",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "evt_e23_oversold_reproduced",
+          "mood": "sharp",
+          "text": "漂亮，反例复现成功！看清楚了：库存虽然是 0，但订单卖出了 2 单。现在换条件扣减 + @@ROWCOUNT 复测给我看。"
+        },
+        {
+          "id": "IM_E23_05",
+          "channelId": "CH_E23_PROJ",
+          "senderRoleId": "lu",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "evt_e23_conditional_passed",
+          "mood": "steady",
+          "text": "三证对齐了：库存 0、成功单 1、通知 1，A 影响 1 行提交、B 等待后影响 0 行回滚。顺手试一下超时退出与释放会话，确保线上不会长事务拖死连接池。"
+        },
+        {
+          "id": "IM_E23_06",
+          "channelId": "CH_E23_PROJ",
+          "senderRoleId": "su",
+          "actId": "act-4",
+          "triggerOn": "event",
+          "triggerEvent": "evt_e23_isolation_checked",
+          "mood": "sharp",
+          "text": "四档隔离级别矩阵核对无误！5 箱/4 单基线下脏读、不可重复读、幻读界限一清二楚。"
+        },
+        {
+          "id": "IM_E23_07",
+          "channelId": "CH_E23_PROJ",
+          "senderRoleId": "lu",
+          "actId": "act-5",
+          "triggerOn": "event",
+          "triggerEvent": "evt_e23_deadlock_fixed",
+          "mood": "warm",
+          "text": "1205 死锁环路拆得干净！统一按 ProductID 升序加锁写入值班手册后，明天我休假也能放心交班了。"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "星火数科值班手册 · 工单 T09 并发控制条目",
+      "sections": [
+        {
+          "id": "hb-acid",
+          "title": "1. 事务 ACID 与防超卖底线（K139/K140）",
+          "content": "禁止“先 SELECT 判库存再 UPDATE 写死数值”的拆分写法。必须将库存校验与扣减合并为同一显式事务内的原子条件更新（UPDATE dbo.Product SET Stock = Stock - @Qty WHERE ProductID = @Pid AND Stock >= @Qty），紧跟检查 @@ROWCOUNT = 1 后再插入订单并 COMMIT，失败立即 ROLLBACK；成功通知必须在 COMMIT 确认后发出。",
+          "checklist": [
+            {
+              "id": "chk-pred",
+              "label": "完成最后一箱先读后改结果预测",
+              "stepId": "e23_prediction_done"
+            },
+            {
+              "id": "chk-tx",
+              "label": "完成双会话条件扣减、阻塞观察与超时/释放验证",
+              "stepId": "e23_dual_tx_verified"
+            }
+          ]
+        },
+        {
+          "id": "hb-iso-deadlock",
+          "title": "2. 隔离级别选型与防死锁规范（K141/K142/K143）",
+          "content": "默认使用 SQL Server READ COMMITTED 防止脏读并兼顾并发吞吐；对热点行采用原子条件更新或 WITH (UPDLOCK, ROWLOCK) 而非全库提升至 SERIALIZABLE。涉及多商品更新的事务必须严格按 ProductID 升序（如先 P1 后 P2）加锁，配合 SET LOCK_TIMEOUT 防止长阻塞。",
+          "checklist": [
+            {
+              "id": "chk-err",
+              "label": "复现超卖/脏读/1205 死锁并验证修复通过",
+              "stepId": "e23_error_and_fix_verified"
+            },
+            {
+              "id": "chk-biz",
+              "label": "完成直播大促业务影响解释与双分支恢复判断",
+              "stepId": "e23_business_impact_explained"
+            },
+            {
+              "id": "chk-handoff",
+              "label": "向陆工/许岚提交并发压测交接单",
+              "stepId": "e23_handoff_submitted"
+            }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "湘农鲜达直播监控与统一并发基线（5 箱 / 4 单）",
+      "items": [
+        {
+          "id": "biz-coop-c",
+          "label": "COOP_C 山南合作社首单凭证（O23001）",
+          "kind": "slip",
+          "data": {
+            "orderId": "O23001",
+            "coopId": "COOP_C",
+            "coopName": "山南合作社",
+            "product": "P4 山南生态蜜柚 × 2 箱",
+            "period": "2026-12（助农直播新期间）",
+            "status": "已支付",
+            "note": "与 E17 2026-10 月报零成交分属不同会计期间，不回改历史报表。"
+          }
+        },
+        {
+          "id": "biz-baseline",
+          "label": "AG10 统一并发起点快照（5 箱 / 4 单）",
+          "kind": "table",
+          "data": {
+            "products": [
+              {
+                "productId": "P1",
+                "name": "黔阳冰糖橙",
+                "unifiedStock": 5,
+                "lastBoxLabStock": 1
+              },
+              {
+                "productId": "P2",
+                "name": "翠冠梨",
+                "unifiedStock": 5,
+                "deadlockLabStock": 5
+              }
+            ],
+            "initialOrders": [
+              "O23001",
+              "O23011",
+              "O23012",
+              "O23013"
+            ]
+          },
+          "notes": "隔离级别实验复位后严格恢复为 4 笔起始订单与 P1=5 箱库存；最后一箱专题在独立副本中将 P1 调至 1 箱。"
+        },
+        {
+          "id": "biz-alert",
+          "label": "P1 最后一箱双成功通知告警对比",
+          "kind": "diff",
+          "data": {
+            "baselineStock": 1,
+            "unsafeResult": {
+              "finalStock": 0,
+              "successOrders": 2,
+              "noticesSent": 2,
+              "oversoldQty": 1
+            },
+            "fixedResult": {
+              "finalStock": 0,
+              "successOrders": 1,
+              "noticesSent": 1,
+              "oversoldQty": 0
+            }
+          },
+          "notes": "两种写法最终库存均为 0，唯有三证齐查与 @@ROWCOUNT 可证未超卖。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "工单 T09 并发压测与恢复交接台（致许岚 / 陆工）",
+      "targetRoleId": "xu",
+      "exportTitle": "E23_T09_并发压测交接单",
+      "checklist": [
+        {
+          "id": "hd-1",
+          "label": "已完成最后一箱并发超卖预测",
+          "stepKind": "prediction",
+          "evidenceKey": "e23_prediction_done"
+        },
+        {
+          "id": "hd-2",
+          "label": "已完成双会话分步事务、阻塞观察、三证核对与超时/释放会话",
+          "stepKind": "coreAction",
+          "evidenceKey": "e23_dual_tx_verified"
+        },
+        {
+          "id": "hd-3",
+          "label": "已复现反例（丢失修改超卖 / 脏读 / 1205 死锁）并验证修复",
+          "stepKind": "reproducibleErrorAndFix",
+          "evidenceKey": "e23_error_and_fix_verified"
+        },
+        {
+          "id": "hd-4",
+          "label": "已用三证数据与隔离级别权衡解释对直播大促的业务影响",
+          "stepKind": "businessImpact",
+          "evidenceKey": "e23_business_impact_explained"
+        },
+        {
+          "id": "hd-5",
+          "label": "已按本班真实分支（彩排/线上）提交并发压测交接单并标注实库待验证",
+          "stepKind": "deliverable",
+          "evidenceKey": "e23_handoff_submitted"
+        }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "STEP_E23_PRED",
+      "actId": "act-2",
+      "prompt": "P1 黔阳冰糖橙库存只剩 1 箱。会话 A 与会话 B 在并发抢购中都先执行 SELECT Stock 读到 1，再各自执行 UPDATE SET Stock = 0 并插入订单与发送通知。已知表上有 CHECK (Stock >= 0) 约束，预测最终数据库结果是？",
+      "choices": [
+        {
+          "id": "pred-a",
+          "label": "库存为 0 箱、成功订单 2 单、CHECK 约束未报错（发生丢失修改超卖）",
+          "isRecommended": true,
+          "feedback": "预测准确！两次都把库存写成合法值 0，CHECK (Stock >= 0) 不会拦截；但两个会话各插了 1 笔订单、发出 2 条成功通知，超卖 1 箱。"
+        },
+        {
+          "id": "pred-b",
+          "label": "库存变成 -1 箱，被 CHECK (Stock >= 0) 直接拦截回滚，只成交 1 单",
+          "isRecommended": false,
+          "feedback": "再看语句：先读后改是按旧读数 1 算成 0 再覆写，不是 Stock - 1，所以库存不会变 -1，CHECK 约束挡不住。"
+        },
+        {
+          "id": "pred-c",
+          "label": "数据库自动识别抢购意图，只让会话 A 成功，会话 B 自动失败",
+          "isRecommended": false,
+          "feedback": "默认 READ COMMITTED 读完即释放共享锁，数据库不会自动把拆开的 SELECT 和 UPDATE 合并为原子判断。"
+        }
+      ],
+      "evidenceKey": "e23_prediction_done"
+    },
+    "coreAction": {
+      "id": "STEP_E23_CORE",
+      "actId": "act-3",
+      "toolId": "db.dual-session-tx",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在双会话事务工作台分步执行 Session A / Session B 显式事务（BEGIN TRAN / 条件扣减 UPDATE ... WHERE Stock >= @Qty / SELECT / 隔离级别切换 / COMMIT / ROLLBACK），观察锁等待阻塞与三证一致性，并测试超时退出（LOCK_TIMEOUT）或一键释放自有会话。",
+      "sampleValidInput": {
+        "action": "run_preset_comparison",
+        "mode": "guarded_conditional_update",
+        "initialStock": 1,
+        "qtyA": 1,
+        "qtyB": 1
+      },
+      "passCriteria": "Session A 获行级 X 锁并扣减成功（@@ROWCOUNT=1）提交，Session B 阻塞等待后重新评估 WHERE Stock >= 1 返回 @@ROWCOUNT=0 并回滚；三证为 Stock=0、成功订单=1、通知=1，且超时退出/释放会话功能验证正常。",
+      "evidenceKey": "e23_dual_tx_verified"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "STEP_E23_ERR_FIX",
+      "actId": "act-3",
+      "toolId": "db.dual-session-tx",
+      "errorPrompt": "先以“先读后改”复现最后一箱超卖（预期错误码 E23_LOST_UPDATE_OVERSOLD），并在独立初态（P1=5, P2=5）以相反顺序加锁复现 1205 死锁（E23_DEADLOCK_1205），再切换至条件扣减与按 ProductID 升序加锁完成修复复测。",
+      "errorInput": {
+        "action": "run_preset_comparison",
+        "mode": "unsafe_read_then_update",
+        "initialStock": 1,
+        "qtyA": 1,
+        "qtyB": 1
+      },
+      "expectedErrorCode": "E23_LOST_UPDATE_OVERSOLD",
+      "fixGuidance": "将拆分的 SELECT+UPDATE 合并为显式事务内的原子条件扣减 UPDATE dbo.Product SET Stock = Stock - @Qty WHERE ProductID = 'P1' AND Stock >= @Qty 并校验 @@ROWCOUNT = 1；多品事务统一按 ProductID 升序（先 P1 后 P2）加锁。",
+      "fixedInput": {
+        "action": "run_preset_comparison",
+        "mode": "guarded_conditional_update",
+        "initialStock": 1,
+        "qtyA": 1,
+        "qtyB": 1
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e23_error_and_fix_verified"
+    },
+    "businessImpact": {
+      "id": "STEP_E23_BIZ",
+      "actId": "act-6",
+      "prompt": "结合双会话三证复测、5 箱/4 单隔离级别矩阵与死锁实验结果，向许岚解释并发控制如何直接影响助农直播大促履约与入口恢复决策。",
+      "linkedResultKeys": [
+        "e23_dual_tx_verified",
+        "e23_error_and_fix_verified"
+      ],
+      "rubricPoints": [
+        "说明为何“仅看 Stock=0”不能证明未超卖，必须三证齐查（库存、成功订单数、成功通知数）与 @@ROWCOUNT",
+        "说明默认采用 READ COMMITTED + 条件扣减而非全库 SERIALIZABLE 的吞吐与锁阻塞权衡",
+        "明确区分彩排提前拦截（无线上受害者）与线上事故（保全原单、C1/C2 交老周跟进）及 C 社 O23001 独立期间口径"
+      ],
+      "choicesOrPrompt": "选择最完整的业务影响与恢复决策解释",
+      "evidenceKey": "e23_business_impact_explained"
+    },
+    "deliverable": {
+      "id": "STEP_E23_HANDOFF",
+      "actId": "act-6",
+      "kind": "concurrency_pressure_handoff",
+      "targetRoleId": "xu",
+      "title": "T09 直播并发压测与恢复交接单（致许岚 / 陆工）",
+      "requiredEvidenceKeys": [
+        "e23_prediction_done",
+        "e23_dual_tx_verified",
+        "e23_error_and_fix_verified",
+        "e23_business_impact_explained"
+      ],
+      "acceptanceSummary": "提交含三证数据、四档隔离级别选型、1205 死锁升序规范、本班真实分支处置与“适用真实 SQL，隔离实库待验证”口径的完整交接单。",
+      "evidenceKey": "e23_handoff_submitted"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.dual-session-tx",
+    "secondaryToolIds": [
+      "db.ssms"
+    ],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "initialStock": 5,
+      "initialOrders": 4,
+      "verificationNotice": "沙盒实算（改库存/数量/隔离级别/加锁顺序均实时重算）；适用真实 SQL，隔离实库待验证。",
+      "unifiedBaseline": {
+        "p1Stock": 5,
+        "p2Stock": 5,
+        "initialOrderIds": [
+          "O23001",
+          "O23011",
+          "O23012",
+          "O23013"
+        ],
+        "phantomOrderId": "O23901"
+      },
+      "lastBoxScenario": {
+        "productId": "P1",
+        "productName": "黔阳冰糖橙",
+        "initialStock": 1,
+        "defaultQtyA": 1,
+        "defaultQtyB": 1
+      },
+      "deadlockScenario": {
+        "p1Stock": 5,
+        "p2Stock": 5,
+        "errorCode": 1205,
+        "defaultOrderA": [
+          "P1",
+          "P2"
+        ],
+        "defaultOrderB": [
+          "P2",
+          "P1"
+        ],
+        "fixedOrder": [
+          "P1",
+          "P2"
+        ]
+      },
+      "supportedBranches": [
+        {
+          "id": "proactive_rehearsal",
+          "label": "彩排压测提前拦截路线（无线上受害者）"
+        },
+        {
+          "id": "live_incident",
+          "label": "直播现场应急止损路线（保全原单与 C1/C2 交老周）"
+        }
+      ],
+      "defaultLockTimeoutMs": 5000
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E23《最后一箱冰糖橙》：助农直播夜 COOP_C 首单 O23001 到账，P1 剩最后 1 箱时触发双会话并发超卖隐患。陆工全程在岗协助，许岚统筹止损与恢复边界，苏瑾负责三证与隔离级别/死锁复测，老周负责合作社与顾客沟通。",
+      "allowedTopics": [
+        "事务 ACID 特性（K139）",
+        "显式事务与条件扣减 + @@ROWCOUNT（K140）",
+        "丢失修改、脏读、不可重复读、幻读（K141）",
+        "行锁 S/U/X 锁阻塞、LOCK_TIMEOUT 超时退出、1205 死锁与升序加锁（K142）",
+        "SQL Server 四种隔离级别权衡（K143）",
+        "彩排提前拦截与线上应急双分支处置边界"
+      ],
+      "forbiddenHints": [
+        "严禁替学生执行 SQL 或直接贴出完整教师参考脚本",
+        "严禁在彩排路线虚构线上受害顾客",
+        "严禁把陆工休假提前说成已在 E23 发生",
+        "严禁将沙盒实算冒充机房 SQL Server 正式实测"
+      ]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": [
+          "CHECK",
+          "约束",
+          "非负",
+          "超卖",
+          "丢失修改"
+        ],
+        "roleId": "lu",
+        "answer": "CHECK (Stock >= 0) 只检查单次写入后的值非负。两个会话都先读到 1 再各自写成 0，每次写 0 都合法，所以约束挡不住；必须把判断和扣减合成一条原子条件 UPDATE ... WHERE Stock >= 1 并查 @@ROWCOUNT。"
+      },
+      {
+        "keywords": [
+          "库存",
+          "三证",
+          "验收",
+          "ROWCOUNT"
+        ],
+        "roleId": "su",
+        "answer": "先读后改跑完库存也是 0！复测验收必须三证齐备：剩余库存 0、成功订单 1、成功通知 1，外加两个会话各自的 @@ROWCOUNT（1 与 0）。"
+      },
+      {
+        "keywords": [
+          "隔离级别",
+          "SERIALIZABLE",
+          "READ COMMITTED",
+          "脏读",
+          "幻读"
+        ],
+        "roleId": "lu",
+        "answer": "READ COMMITTED 是 SQL Server 默认级别，能杜绝脏读同时兼顾并发；SERIALIZABLE 虽能防全部三类读异常，但范围锁代价高，容易把直播大促高并发堵死。"
+      },
+      {
+        "keywords": [
+          "死锁",
+          "1205",
+          "顺序",
+          "超时",
+          "卡死"
+        ],
+        "roleId": "lu",
+        "answer": "死锁源于交叉加锁形成循环等待（A 持 P1 等 P2、B 持 P2 等 P1），SQL Server 会回滚低代价牺牲者报 1205。根治办法是全组统一按 ProductID 升序加锁，并配合 LOCK_TIMEOUT 与释放自有会话防止长阻塞。"
+      },
+      {
+        "keywords": [
+          "彩排",
+          "受害",
+          "恢复",
+          "C社",
+          "O23001"
+        ],
+        "roleId": "xu",
+        "answer": "彩排提前拦下的班级绝不虚构线上受害者，复测通过即可核验放行；线上事故分支则必须保全原单交老周联系 C1/C2。另注意 C 社 O23001 属 2026-12 新期间，不回改 10 月月报。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "VL_E23_01",
+        "roleId": "zhou",
+        "actId": "act-1",
+        "text": "好消息！山南合作社 2026-12 直播期首笔有效订单 O23001 已经实付到账！",
+        "wavUrl": null,
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "VL_E23_02",
+        "roleId": "xu",
+        "actId": "act-1",
+        "text": "我已定向暂停 P1 入口，原单与两条通知一条不许删，彩排拦截则锁在彩排副本复测。",
+        "wavUrl": null,
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "VL_E23_03",
+        "roleId": "lu",
+        "actId": "act-1",
+        "text": "别怕，这集我值过夜班，今天我还在岗。先做预测，再开双会话把过程重放出来。",
+        "wavUrl": null,
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "VL_E23_12",
+        "roleId": "lu",
+        "actId": "act-6",
+        "text": "条件扣减防超卖、按主键升序防死锁，这两页写得很扎实。今晚值完这班，明天我真休假了。",
+        "wavUrl": null,
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  },
+  "packages": {
+    "teacherDir": "/api/courses/db-principles/episodes/E23/packages?view=teacher",
+    "studentDir": "/api/courses/db-principles/episodes/E23/packages?view=student",
+    "studentZip": "/platform/packages/E23/E23-student-package.zip"
+  },
+  "legacyCompatibility": {
+    "runtimeType": "unified-classroom"
+  }
+}

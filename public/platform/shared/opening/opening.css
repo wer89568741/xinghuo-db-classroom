@@ -1,0 +1,567 @@
+/* AG14 全平台统一两页动态开场样式 (.ag14-op-*)
+ * 首帧立即可投影、投影高对比大字号、适配 1920×1080 / 1366×768 / 1024×768
+ * 严格支持 F7 安静模式与 F8 暂停定格
+ */
+
+.ag14-op-root {
+  --op-bg: #0b1628;
+  --op-bg2: #172a46;
+  --op-accent: #ffb24d;
+  --op-accent2: #38bdf8;
+  --op-text: #f8fafc;
+  --op-muted: #cbd5e1;
+  --op-border: rgba(255, 255, 255, 0.16);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--op-bg), var(--op-bg2));
+  color: var(--op-text);
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.ag14-op-root *,
+.ag14-op-root *::before,
+.ag14-op-root *::after {
+  box-sizing: border-box;
+}
+
+.ag14-op-root[data-paused="true"] *,
+.ag14-op-root[data-paused="true"] *::before,
+.ag14-op-root[data-paused="true"] *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+.ag14-op-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ag14-op-bg-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ag14-op-bg-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  filter: saturate(0.95) brightness(0.45);
+}
+
+.ag14-op-bg-art img.is-loaded {
+  opacity: 0.44;
+}
+
+.ag14-op-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 32% 45%, rgba(8, 16, 30, 0.18) 0%, rgba(6, 12, 24, 0.72) 100%),
+    linear-gradient(180deg, rgba(6, 14, 28, 0.76) 0%, rgba(6, 14, 28, 0.28) 32%, rgba(6, 14, 28, 0.62) 78%, rgba(6, 14, 28, 0.92) 100%);
+}
+
+.ag14-op-shell {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  padding: clamp(14px, 2.4vh, 28px) clamp(20px, 3.2vw, 52px) clamp(12px, 2vh, 22px);
+  gap: clamp(10px, 1.8vh, 20px);
+}
+
+.ag14-op-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.ag14-op-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(15px, 1.3vw, 21px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.ag14-op-brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--op-accent), var(--op-accent2));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0b1628;
+  font-weight: 900;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.ag14-op-brand-sub {
+  color: var(--op-muted);
+  font-weight: 500;
+  font-size: 0.9em;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.ag14-op-status-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ag14-op-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: clamp(12px, 1.05vw, 15px);
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid var(--op-border);
+  color: var(--op-text);
+  white-space: nowrap;
+}
+
+.ag14-op-pill.is-accent {
+  border-color: var(--op-accent);
+  color: var(--op-accent);
+}
+
+.ag14-op-pill.is-paused {
+  background: #f59e0b;
+  color: #0b1424;
+  border-color: #f59e0b;
+  font-weight: 800;
+}
+
+.ag14-op-pill.is-quiet {
+  background: #0ea5e9;
+  color: #041320;
+  border-color: #0ea5e9;
+  font-weight: 700;
+}
+
+.ag14-op-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 0;
+}
+
+/* 第 1 页：课题封面 */
+.ag14-op-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.82fr);
+  gap: clamp(18px, 3vw, 44px);
+  align-items: center;
+}
+
+.ag14-op-cover.is-single-col {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 960px;
+}
+
+.ag14-op-badge-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: clamp(10px, 1.6vh, 18px);
+}
+
+.ag14-op-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: rgba(255, 178, 77, 0.16);
+  border: 1px solid var(--op-accent);
+  color: var(--op-accent);
+  font-size: clamp(13px, 1.15vw, 17px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.ag14-op-scene-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--op-accent2);
+  color: var(--op-accent2);
+  font-size: clamp(12px, 1.05vw, 15px);
+  font-weight: 600;
+}
+
+/* 不同视觉主题卡片边框差异化，提升 24 课辨识度 */
+.ag14-op-cover.is-blueprint-framed .ag14-op-cover-card {
+  border: 2px solid var(--op-accent);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.12), 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+.ag14-op-cover.is-terminal-framed .ag14-op-cover-card {
+  border: 2px solid var(--op-accent);
+  border-radius: 10px;
+  box-shadow: 0 0 28px rgba(59, 130, 246, 0.25), 0 16px 38px rgba(0, 0, 0, 0.48);
+}
+.ag14-op-cover.is-crisis-framed .ag14-op-cover-card {
+  border: 2px solid var(--op-accent);
+  box-shadow: 0 0 32px rgba(251, 113, 133, 0.28), 0 18px 42px rgba(0, 0, 0, 0.5);
+}
+.ag14-op-cover.is-lens-focus .ag14-op-cover-card {
+  border: 2px solid var(--op-accent2);
+  border-radius: 22px;
+}
+.ag14-op-cover.is-grid-framed .ag14-op-cover-card {
+  border: 2px dashed var(--op-accent);
+}
+
+.ag14-op-title {
+  margin: 0;
+  font-size: clamp(32px, 4.2vw, 66px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.42);
+}
+
+.ag14-op-subtitle {
+  margin: clamp(8px, 1.4vh, 16px) 0 0;
+  font-size: clamp(20px, 2vw, 32px);
+  font-weight: 600;
+  color: var(--op-accent);
+  line-height: 1.3;
+}
+
+.ag14-op-tagline {
+  margin: clamp(12px, 1.8vh, 22px) 0 0;
+  font-size: clamp(16px, 1.35vw, 22px);
+  line-height: 1.6;
+  color: #e2e8f0;
+  max-width: 40em;
+}
+
+.ag14-op-duty-bar {
+  margin-top: clamp(14px, 2vh, 24px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ag14-op-duty-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: clamp(14px, 1.15vw, 17px);
+  color: #f8fafc;
+}
+
+.ag14-op-duty-chip.is-hero {
+  border-color: var(--op-accent);
+  background: rgba(255, 178, 77, 0.14);
+}
+
+.ag14-op-cover-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(11, 22, 40, 0.78);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  aspect-ratio: 16 / 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.ag14-op-cover-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.ag14-op-cover-card img.is-loaded {
+  opacity: 1;
+}
+
+.ag14-op-cover-card-meta {
+  position: relative;
+  z-index: 2;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, transparent, rgba(6, 14, 28, 0.9) 65%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: clamp(13px, 1.1vw, 16px);
+  color: #f1f5f9;
+}
+
+/* 第 2 页：三条可观察学习目标 */
+.ag14-op-goals-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.55fr);
+  gap: clamp(16px, 2.6vw, 36px);
+  align-items: center;
+}
+
+.ag14-op-goals-wrap.is-no-portrait {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ag14-op-goals-heading {
+  margin: 0 0 clamp(12px, 2vh, 22px);
+  font-size: clamp(24px, 2.6vw, 40px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.24;
+}
+
+.ag14-op-goals-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.6vh, 16px);
+}
+
+.ag14-op-goal-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(12px, 1.4vw, 18px);
+  align-items: start;
+  padding: clamp(12px, 1.6vh, 18px) clamp(14px, 1.8vw, 22px);
+  border-radius: 14px;
+  background: rgba(12, 24, 44, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 4px solid var(--op-accent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.ag14-op-goal-num {
+  width: clamp(32px, 2.6vw, 42px);
+  height: clamp(32px, 2.6vw, 42px);
+  border-radius: 10px;
+  background: var(--op-accent);
+  color: #0b1628;
+  font-weight: 900;
+  font-size: clamp(16px, 1.4vw, 22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ag14-op-goal-text {
+  font-size: clamp(16px, 1.4vw, 22px);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.42;
+}
+
+.ag14-op-goal-meta {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: clamp(13px, 1.05vw, 16px);
+  color: #cbd5e1;
+}
+
+.ag14-op-goal-evidence {
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.ag14-op-k-chip {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+  font-size: 0.88em;
+  font-weight: 700;
+}
+
+.ag14-op-portrait-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(12, 24, 44, 0.8);
+  aspect-ratio: 3 / 4;
+  max-height: 460px;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 310px;
+}
+
+.ag14-op-portrait-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.ag14-op-portrait-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, transparent, rgba(6, 14, 28, 0.92) 55%);
+  color: #ffffff;
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 700;
+}
+
+.ag14-op-portrait-caption small {
+  display: block;
+  font-weight: 500;
+  color: var(--op-accent);
+  font-size: 0.86em;
+  margin-top: 2px;
+}
+
+/* 底部控制栏 */
+.ag14-op-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ag14-op-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(13px, 1.05vw, 15px);
+  color: var(--op-muted);
+}
+
+.ag14-op-progress-track {
+  width: clamp(90px, 12vw, 180px);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.ag14-op-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--op-accent), var(--op-accent2));
+  border-radius: 999px;
+}
+
+.ag14-op-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ag14-op-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: clamp(14px, 1.12vw, 17px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.ag14-op-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.ag14-op-btn.is-primary {
+  background: var(--op-accent);
+  color: #0b1628;
+  border-color: var(--op-accent);
+  font-weight: 800;
+  padding: 8px 22px;
+}
+
+.ag14-op-btn.is-primary:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 1120px) {
+  .ag14-op-cover {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 16px;
+  }
+  .ag14-op-goals-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ag14-op-portrait-card {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag14-op-root * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

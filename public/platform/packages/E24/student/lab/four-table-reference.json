@@ -1,0 +1,148 @@
+{
+  "episodeId": "E24",
+  "databaseName": "XiangNong_Lab",
+  "schemaEdition": "four_tables_manual_v1",
+  "verificationLabel": "静态语法核对",
+  "note": "本文件为四表 XiangNong_Lab 合成数据基准与预期闭环矩阵，与 public/e24/lab/01–07 及 core.js 严格一致。未连接真实 SQL Server；算术闭环由 tests/verify-e24.mjs 离线独立复算。",
+  "tables": ["Product", "Customer", "Orders", "OrderItem"],
+  "initialProducts": [
+    { "ProductID": "P1", "ProductName": "黔阳冰糖橙", "Price": 59.0, "Stock": 40 },
+    { "ProductID": "P2", "ProductName": "湘西猕猴桃", "Price": 39.0, "Stock": 60 },
+    { "ProductID": "P3", "ProductName": "安化黑茶", "Price": 88.0, "Stock": 20 },
+    { "ProductID": "P4", "ProductName": "宁乡花猪肉", "Price": 68.0, "Stock": 35 }
+  ],
+  "initialCustomers": [
+    { "CustomerID": "C1", "Name": "张三", "Phone": "00000000001", "City": "长沙市", "synthetic": true },
+    { "CustomerID": "C2", "Name": "李四", "Phone": "00000000002", "City": "株洲市", "synthetic": true },
+    { "CustomerID": "C3", "Name": "王五", "Phone": "00000000003", "City": "湘潭市", "synthetic": true }
+  ],
+  "ordersTimeline": [
+    {
+      "phase": "01_init",
+      "OrderID": "O24048",
+      "CustomerID": "C1",
+      "OrderTime": "2026-12-14 09:00:00",
+      "Status": "已完成",
+      "items": [
+        { "ProductID": "P1", "Quantity": 2, "UnitPrice": 59.0 },
+        { "ProductID": "P2", "Quantity": 1, "UnitPrice": 39.0 }
+      ],
+      "expectedAmount": 157.0,
+      "stockAlreadyDeductedInInit": true
+    },
+    {
+      "phase": "01_init",
+      "OrderID": "O24049",
+      "CustomerID": "C2",
+      "OrderTime": "2026-12-14 10:30:00",
+      "Status": "已完成",
+      "items": [
+        { "ProductID": "P3", "Quantity": 1, "UnitPrice": 88.0 }
+      ],
+      "expectedAmount": 88.0,
+      "stockAlreadyDeductedInInit": true
+    },
+    {
+      "phase": "01_init",
+      "OrderID": "O24050",
+      "CustomerID": "C3",
+      "OrderTime": "2026-12-14 15:20:00",
+      "Status": "已发货",
+      "items": [
+        { "ProductID": "P4", "Quantity": 2, "UnitPrice": 68.0 }
+      ],
+      "expectedAmount": 136.0,
+      "stockAlreadyDeductedInInit": true
+    },
+    {
+      "phase": "02_lisi_order",
+      "OrderID": "O24051",
+      "CustomerID": "C2",
+      "OrderTime": "runtime_getdate",
+      "Status": "待发货",
+      "items": [
+        { "ProductID": "P1", "Quantity": 2, "UnitPrice": 59.0 },
+        { "ProductID": "P3", "Quantity": 1, "UnitPrice": 88.0 }
+      ],
+      "expectedAmount": 206.0,
+      "stockAlreadyDeductedInInit": false
+    },
+    {
+      "phase": "05_wangwu_order",
+      "OrderID": "O24052",
+      "CustomerID": "C3",
+      "OrderTime": "runtime_getdate",
+      "Status": "待发货",
+      "items": [
+        { "ProductID": "P2", "Quantity": 3, "UnitPrice": 39.0 },
+        { "ProductID": "P4", "Quantity": 1, "UnitPrice": 68.0 }
+      ],
+      "expectedAmount": 185.0,
+      "stockAlreadyDeductedInInit": false
+    }
+  ],
+  "expectedFourDatabases": {
+    "XiangNong_Lab": {
+      "label": "事故原库（保留现场）",
+      "orderCount": 5,
+      "itemCount": 8,
+      "totalStock": 148,
+      "productStocks": { "P1": 38, "P2": 57, "P3": 19, "P4": 34 },
+      "productPrices": { "P1": 1.0, "P2": 1.0, "P3": 1.0, "P4": 1.0 },
+      "hasO24051": true,
+      "hasO24052": true
+    },
+    "XiangNong_Lab_Full": {
+      "label": "仅完整备份还原",
+      "orderCount": 3,
+      "itemCount": 4,
+      "totalStock": 155,
+      "productStocks": { "P1": 40, "P2": 60, "P3": 20, "P4": 35 },
+      "productPrices": { "P1": 59.0, "P2": 39.0, "P3": 88.0, "P4": 68.0 },
+      "hasO24051": false,
+      "hasO24052": false
+    },
+    "XiangNong_Lab_Diff": {
+      "label": "完整 + 差异还原",
+      "orderCount": 4,
+      "itemCount": 6,
+      "totalStock": 152,
+      "productStocks": { "P1": 38, "P2": 60, "P3": 19, "P4": 35 },
+      "productPrices": { "P1": 59.0, "P2": 39.0, "P3": 88.0, "P4": 68.0 },
+      "hasO24051": true,
+      "hasO24052": false
+    },
+    "XiangNong_Lab_Time": {
+      "label": "时间点 STOPAT 还原",
+      "orderCount": 5,
+      "itemCount": 8,
+      "totalStock": 148,
+      "productStocks": { "P1": 38, "P2": 57, "P3": 19, "P4": 34 },
+      "productPrices": { "P1": 59.0, "P2": 39.0, "P3": 88.0, "P4": 68.0 },
+      "hasO24051": true,
+      "hasO24052": true
+    }
+  },
+  "recoveryDrillTruthTable": [
+    { "scene": "crash_tail", "model": "FULL", "optimalTarget": "20:10", "sequence": ["F(NORECOVERY)", "D2(NORECOVERY)", "L5(NORECOVERY)", "LT(RECOVERY)"] },
+    { "scene": "crash_tail", "model": "BULK_LOGGED", "optimalTarget": "20:10", "sequence": ["F(NORECOVERY)", "D2(NORECOVERY)", "L5(NORECOVERY)", "LT(RECOVERY)"] },
+    { "scene": "crash_tail", "model": "SIMPLE", "optimalTarget": "17:00", "sequence": ["F(NORECOVERY)", "D2(RECOVERY)"] },
+    { "scene": "crash_lost", "model": "FULL", "optimalTarget": "18:00", "sequence": ["F(NORECOVERY)", "D2(NORECOVERY)", "L5(RECOVERY)"] },
+    { "scene": "crash_lost", "model": "BULK_LOGGED", "optimalTarget": "18:00", "sequence": ["F(NORECOVERY)", "D2(NORECOVERY)", "L5(RECOVERY)"] },
+    { "scene": "crash_lost", "model": "SIMPLE", "optimalTarget": "17:00", "sequence": ["F(NORECOVERY)", "D2(RECOVERY)"] },
+    { "scene": "drop", "model": "FULL", "optimalTarget": "19:54", "sequence": ["F(NORECOVERY)", "D2(NORECOVERY)", "L5(NORECOVERY,STOPAT=19:54)", "LT(RECOVERY,STOPAT=19:54)"] },
+    { "scene": "drop", "model": "BULK_LOGGED", "optimalTarget": "19:54", "sequence": ["F(NORECOVERY)", "D2(NORECOVERY)", "L5(NORECOVERY,STOPAT=19:54)", "LT(RECOVERY,STOPAT=19:54)"] },
+    { "scene": "drop", "model": "SIMPLE", "optimalTarget": "17:00", "sequence": ["F(NORECOVERY)", "D2(RECOVERY)"] },
+    { "scene": "price", "model": "FULL", "optimalTarget": "15:19", "sequence": ["F(NORECOVERY)", "D1(NORECOVERY)", "L2(NORECOVERY)", "L3(NORECOVERY)", "L4(RECOVERY,STOPAT=15:19)"] },
+    { "scene": "price", "model": "BULK_LOGGED", "optimalTarget": "14:00", "sequence": ["F(NORECOVERY)", "D1(NORECOVERY)", "L2(NORECOVERY)", "L3(RECOVERY)"] },
+    { "scene": "price", "model": "SIMPLE", "optimalTarget": "12:30", "sequence": ["F(NORECOVERY)", "D1(RECOVERY)"] }
+  ],
+  "permissionAuditMatrix": [
+    { "step": 1, "identity": "xn_kefu", "action": "SELECT vw_DeliveryLookup", "expectedCode": 0, "expectedResult": "允许：仅返回订单号、状态、城市、脱敏电话" },
+    { "step": 2, "identity": "xn_kefu", "action": "SELECT Customer", "expectedCode": 229, "expectedResult": "拒绝（消息229）" },
+    { "step": 3, "identity": "xn_kefu", "action": "UPDATE Orders（必回滚事务）", "expectedCode": 229, "expectedResult": "拒绝（消息229）" },
+    { "step": 4, "identity": "xn_audit", "action": "SELECT Customer（db_datareader）", "expectedCode": 0, "expectedResult": "允许：读全表3行，反证整库只读不等于最小权限" },
+    { "step": 5, "identity": "xn_audit", "action": "DELETE OrderItem（必回滚事务）", "expectedCode": 229, "expectedResult": "拒绝（消息229）" },
+    { "step": 6, "identity": "xn_kefu", "action": "REVOKE 后 SELECT vw_DeliveryLookup + REVERT", "expectedCode": 229, "expectedResult": "拒绝（消息229），且同连接 REVERT 回到原身份、@@TRANCOUNT=0" }
+  ]
+}

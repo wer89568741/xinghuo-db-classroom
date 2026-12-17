@@ -1,0 +1,1079 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E09",
+    "lessonNo": 9,
+    "week": 5,
+    "title": "建库、建表、完整性与数据操作",
+    "storyTitle": "仓库欠我们五箱橙子",
+    "subtitle": "绕过网页正门的批量导入防线：CHECK 边界、客户外键与分栏上线决策",
+    "tickets": [
+      "T04",
+      "T05"
+    ],
+    "knowledgePoints": [
+      "K068",
+      "K069",
+      "K070",
+      "K071",
+      "K072",
+      "K073",
+      "K074",
+      "K075",
+      "K076",
+      "K077",
+      "K157",
+      "K158",
+      "K159",
+      "K160",
+      "K161",
+      "K162",
+      "K078",
+      "K079",
+      "K080"
+    ],
+    "stageId": "stage3",
+    "stageLabel": "第三阶段 · 建表落库与数据防线",
+    "room": "机房",
+    "format": "理实一体",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "90分钟完整路线：网页正门反例导入 → 建表与主外键/CHECK规则 → 五组边界对照(-5/0/8/C999/C1) → 蓝文件夹两栏决策与OrderItem迁移验收",
+        "simplified": "精简保底路线：聚焦P1=-5与C999两组核心约束拦截对比，完成0边界辨析与两栏决策汇报",
+        "extended": "拓展深度路线：增加Stock>0错误边界实验、删父表/脏数据加约束排错演练及OrderItem独立建表脚本编写",
+        "compressed": "45分钟压缩路线：跳过建表语法逐行讲解，直接进入双副本五组对比实算与蓝文件夹分栏评审"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "applicable_pending_live",
+    "rationale": "本课涉及 CREATE DATABASE/CREATE TABLE、主键、CHECK (Stock >= 0) 与 FOREIGN KEY 约束拦截实测，适用真实 SQL Server；本轮已完成沙盒实算与受控前缀适配，隔离实库执行待机房环境接入后验证。",
+    "sandboxLabel": "沙盒实算",
+    "liveAdapterConfig": {
+      "lessonPrefix": "XH24_T_E09_",
+      "allowWriteOps": true,
+      "precheckSummary": "课前只读核查独立前缀库 XH24_T_E09_ 权限与对象存在性，严禁触碰受保护五库。",
+      "expectedObjects": [
+        "Product",
+        "Customer",
+        "Orders",
+        "OrderItem"
+      ]
+    }
+  },
+  "opening": {
+    "page1": {
+      "badge": "第 09 课 · 第 5 周 · 工单 T04 / T05",
+      "title": "仓库欠我们五箱橙子",
+      "subtitle": "网页正门守住了负数，仓库批量导入从侧门直写数据库还能拦住吗？",
+      "tagline": "五组干净起点对照 · 守住 CHECK 边界与外键底线",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "spark-office-day"
+    },
+    "page2": {
+      "heading": "本课可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E09_1",
+          "text": "按先父表后子表顺序完成试运行三表（Product、Customer、Orders）建表与主键、CHECK、FOREIGN KEY 约束声明。",
+          "knowledgePoints": [
+            "K068",
+            "K071",
+            "K074",
+            "K157",
+            "K158"
+          ],
+          "observableEvidence": "产出包含主键、CHECK (Stock >= 0) 与客户外键的合法建表结构并通过约束状态检查。"
+        },
+        {
+          "id": "OBJ_E09_2",
+          "text": "在同一干净起点（P1=5、客户C1/C2、订单1..4）完成 -5 / 0 / 8 与 C999 / C1 五组对照，用回查数据区分单列范围与跨表参照。",
+          "knowledgePoints": [
+            "K076",
+            "K159",
+            "K160",
+            "K161",
+            "K078",
+            "K079"
+          ],
+          "observableEvidence": "有约束副本拦截 -5（回查仍为5）和 C999（订单仍为4、孤儿0），合法放行 0、8 与 C1。"
+        },
+        {
+          "id": "OBJ_E09_3",
+          "text": "严格区分“写入模拟”与“真实文件导入”，在蓝文件夹中分栏回报“可以演示”与“可以上线”，并完成 OrderItem 约束迁移判断。",
+          "knowledgePoints": [
+            "K162",
+            "K080"
+          ],
+          "observableEvidence": "提交不越界的两栏上线评估单，并为 OrderItem 正确选出 CHECK (Quantity > 0) 与商品外键。"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": {
+          "x": 0.36,
+          "y": 0.52
+        }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": {
+          "x": 0.62,
+          "y": 0.52
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "测试工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "sharp"
+      },
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "zhou",
+        "name": "老周",
+        "title": "业务对接人",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "urgent"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "正门守住了，侧门呢？",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "老周催问周五能否开放仓库批量导单；{{hero.name}}与{{partner.name}}在网页测过负数并准备签字通过，苏瑾提出仓库批量导入旁路反例。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "zhou",
+          "activity": "waiting-at-door",
+          "mood": "urgent"
+        },
+        {
+          "roleId": "su",
+          "activity": "headphones-down",
+          "mood": "sharp"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e09-1",
+          "speakerRoleId": "zhou",
+          "text": "{{hero.shortName}}、{{partner.shortName}}，周五开团的演示没问题吧？合作社问能不能顺便让仓库直接导一批库存单。",
+          "mood": "urgent",
+          "voiceLineId": "vl-e09-01"
+        },
+        {
+          "id": "dlg-e09-2",
+          "speakerRoleId": "hero",
+          "text": "网页库存输入框我试了十遍，负数根本填不进去，测试清单我准备勾通过了。",
+          "mood": "confident",
+          "voiceLineId": "vl-e09-02"
+        },
+        {
+          "id": "dlg-e09-3",
+          "speakerRoleId": "su",
+          "text": "你俩守了半天网页正门。要是仓库走批量导入，直接写进底层数据库表，算不算过关？来，打开测试副本实测。",
+          "mood": "sharp",
+          "voiceLineId": "vl-e09-03"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "起点快照：Product(P1 黔阳冰糖橙=5箱)、Customer(C1,C2)、Orders(1..4)，前端网页已拦负数但未验仓库批量导单入口。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行前置建表或写入，请先按清单核对 XH24_T_E09_ 独立副本状态。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "橙子欠咱们五箱？——CHECK 约束三组对照",
+      "suggestedMinutes": 30,
+      "location": "desktop",
+      "summary": "在双副本中对照写入 -5、0、8，复现无约束写入 -5 的荒谬结果，验证 CHECK (Stock >= 0) 拦截 -5 且回查仍为 5，并辨析 0 与 8 的边界与赋值语义。",
+      "unlockApps": [
+        "db.ssms",
+        "chat",
+        "business-viewer",
+        "handbook"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "guiding",
+          "mood": "calm"
+        },
+        {
+          "roleId": "su",
+          "activity": "checking-evidence",
+          "mood": "focused"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e09-4",
+          "speakerRoleId": "lu",
+          "text": "先看无约束副本写入 -5。我以前也碰上过，仓库师傅打电话问我：负的那五箱橙子往哪儿搬？",
+          "mood": "calm",
+          "voiceLineId": "vl-e09-04"
+        },
+        {
+          "id": "dlg-e09-5",
+          "speakerRoleId": "partner",
+          "text": "{{hero.shortName}}，等等！约束不能写成 Stock > 0 吧？要是最后一箱卖空变成 0，咱们还得买一箱回来？快拿 0 和 8 也测一遍。",
+          "mood": "alert",
+          "voiceLineId": "vl-e09-05"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成导入背景与预测，进入双副本 CHECK (Stock >= 0) 三组对照（-5 / 0 / 8）。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下禁止跳幕自动建表，请手动运行建表脚本确认 P1=5 后再执行对比。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e09_prediction"
+          ],
+          "labStatePatch": {
+            "predictionDone": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "查无此人的第五单——外键约束两组对照",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "老周发来客户 C999 补单请求，对照有无 FOREIGN KEY 时插入 C999 与 C1 的订单总数与孤儿单，区分单列范围与跨表参照完整性。",
+      "unlockApps": [
+        "db.ssms",
+        "chat",
+        "mail",
+        "business-viewer"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "zhou",
+          "activity": "sending-order",
+          "mood": "urgent"
+        },
+        {
+          "roleId": "lu",
+          "activity": "reviewing-fk",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e09-6",
+          "speakerRoleId": "zhou",
+          "text": "补录第 5 单，客户编号写的是 C999，麻烦帮我赶紧插进 Orders 表！",
+          "mood": "urgent",
+          "voiceLineId": "vl-e09-06"
+        },
+        {
+          "id": "dlg-e09-7",
+          "speakerRoleId": "su",
+          "text": "Customer 表里只有 C1 和 C2。没有外键就会多出一条找不到收货人的孤儿单；加上外键后，再把 C999 改成 C1 复测。",
+          "mood": "sharp",
+          "voiceLineId": "vl-e09-07"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成 CHECK 三组对照（-5 被拒留 5，0 与 8 放行），复位至 4 单起点验证 C999 与 C1 外键对照。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下不自动回填前置记录，请先核查 Orders 表为 4 条记录后再测 C999/C1。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e09_prediction",
+            "e09_core_constraints"
+          ],
+          "labStatePatch": {
+            "checkedNegative": true,
+            "checkedZero": true,
+            "checkedRestock": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "蓝文件夹分栏评审与 OrderItem 迁移交接",
+      "suggestedMinutes": 20,
+      "location": "office",
+      "summary": "向主管许岚提交分栏汇报（区分“可以演示”与“可以上线”），说明真实文件尚未导入验证，并完成订单明细表 OrderItem 的独立约束迁移检验。",
+      "unlockApps": [
+        "mail",
+        "handoff-desk",
+        "handbook",
+        "db.ssms"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "blue-folder-review",
+          "mood": "focused"
+        },
+        {
+          "roleId": "su",
+          "activity": "signing-scope",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e09-8",
+          "speakerRoleId": "xu",
+          "text": "{{hero.name}}，你们在清单上勾了测试通过，那我明天能让仓库直接传正式单据上线了吗？把“可以演示”和“可以上线”分两栏写清楚给我。",
+          "mood": "focused",
+          "voiceLineId": "vl-e09-08"
+        },
+        {
+          "id": "dlg-e09-9",
+          "speakerRoleId": "su",
+          "text": "数据库里的两道约束过了，但真实批量导入文件还没导过一次。先把证据和边界风险交接清楚。",
+          "mood": "calm",
+          "voiceLineId": "vl-e09-09"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "五组对照（-5/0/8/C999/C1）证据已齐备，进入许岚蓝文件夹两栏评审与 OrderItem 迁移交接。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下仅展示交接清单，请先确认前五组回查截图已留存。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e09_prediction",
+            "e09_core_constraints",
+            "e09_error_and_fix"
+          ],
+          "labStatePatch": {
+            "checkedNegative": true,
+            "checkedZero": true,
+            "checkedRestock": true,
+            "checkedC999": true,
+            "checkedC1": true
+          }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "spark-desktop-light",
+    "theme": "light-office",
+    "icons": [
+      {
+        "id": "icon-ssms",
+        "appId": "db.ssms",
+        "label": "试运行库对照台 (SSMS)",
+        "icon": "database",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-mail",
+        "appId": "mail",
+        "label": "星火邮箱",
+        "icon": "mail",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-chat",
+        "appId": "chat",
+        "label": "项目群聊",
+        "icon": "chat",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-business",
+        "appId": "business-viewer",
+        "label": "工单与测试清单",
+        "icon": "clipboard",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-handbook",
+        "appId": "handbook",
+        "label": "值班手册",
+        "icon": "book",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-handoff",
+        "appId": "handoff-desk",
+        "label": "蓝文件夹交接台",
+        "icon": "check-square",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-files",
+        "appId": "file-explorer",
+        "label": "此电脑 (模拟盘 V:)",
+        "icon": "folder",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-recycle",
+        "appId": "recycle-bin",
+        "label": "回收站",
+        "icon": "trash",
+        "visibleFromAct": "act-1"
+      }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科 E09 试运行工作区",
+      "folders": [
+        {
+          "path": "V:/E09/Scripts",
+          "label": "建表与约束脚本"
+        },
+        {
+          "path": "V:/E09/Evidence",
+          "label": "五组回查证据"
+        }
+      ],
+      "files": [
+        {
+          "id": "file-e09-ddl-plain",
+          "path": "V:/E09/Scripts/01-plain-tables.sql",
+          "name": "01-plain-tables.sql",
+          "ext": "sql",
+          "sizeLabel": "1.1 KB",
+          "modifiedAt": "2026-10-08 09:05",
+          "openWith": "db.ssms",
+          "deletableInRecycleBin": false,
+          "isVirtual": true,
+          "content": "-- 无约束对照副本（仅含基本列，缺少 CHECK 与 FOREIGN KEY）\nCREATE TABLE Product (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(40), Stock INT);\nCREATE TABLE Customer (CustomerID VARCHAR(10) PRIMARY KEY, CustomerName NVARCHAR(30));\nCREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10));"
+        },
+        {
+          "id": "file-e09-ddl-guarded",
+          "path": "V:/E09/Scripts/02-guarded-tables.sql",
+          "name": "02-guarded-tables.sql",
+          "ext": "sql",
+          "sizeLabel": "1.5 KB",
+          "modifiedAt": "2026-10-08 09:10",
+          "openWith": "db.ssms",
+          "deletableInRecycleBin": false,
+          "isVirtual": true,
+          "content": "-- 有约束试运行副本（先父表后子表，含 CHECK 与 FOREIGN KEY）\nCREATE TABLE Product (\n  ProductID VARCHAR(10) PRIMARY KEY,\n  ProductName NVARCHAR(40) NOT NULL,\n  Stock INT NOT NULL CONSTRAINT CK_Product_Stock CHECK (Stock >= 0)\n);\nCREATE TABLE Customer (\n  CustomerID VARCHAR(10) PRIMARY KEY,\n  CustomerName NVARCHAR(30) NOT NULL\n);\nCREATE TABLE Orders (\n  OrderID INT PRIMARY KEY,\n  CustomerID VARCHAR(10) NOT NULL CONSTRAINT FK_Orders_Customer REFERENCES Customer(CustomerID)\n);"
+        },
+        {
+          "id": "file-e09-scratch",
+          "path": "V:/E09/Evidence/temp-note.txt",
+          "name": "temp-note.txt",
+          "ext": "txt",
+          "sizeLabel": "0.3 KB",
+          "modifiedAt": "2026-10-08 09:12",
+          "openWith": "handbook",
+          "deletableInRecycleBin": true,
+          "isVirtual": true,
+          "content": "临时草稿：记录五组回查结果（-5/0/8/C999/C1），确认真实导入文件尚未验证。"
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e09-xu-review",
+          "fromRoleId": "xu",
+          "subject": "【蓝文件夹评审】周五开团演示与仓库批量导单边界确认",
+          "timestamp": "09:15",
+          "actId": "act-4",
+          "body": "{{hero.name}}、{{partner.name}}：\n老周刚问明天能不能直接让仓库上传批量单据。请根据你们在双副本的五组测试证据，把“可以演示”和“可以上线”分开写清楚回复我，切勿把模拟写入当成真实文件已导入验收。",
+          "attachments": [
+            "T04_试运行验收清单.md"
+          ],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt-e09-overclaim",
+              "label": "数据库约束已全部通过，明天可以直接开放仓库正式批量导单上线。",
+              "isCorrect": false,
+              "feedback": "许岚批注：越界承诺！SQL 写入模拟通过不代表真实批量导入文件已测过，请拆分为“可以演示”与“暂缓正式上线”。"
+            },
+            {
+              "id": "opt-e09-accurate",
+              "label": "分栏回报：周五可以按约演示（-5 与 C999 均被约束拦截且回查无污染，0/8/C1 合法放行）；但真实导入文件尚未实测，建议暂缓正式导单上线，待下午样本实测后再放开。",
+              "isCorrect": true,
+              "feedback": "许岚确认：边界清晰、证据扎实！我已回复老周周五照常演示，正式单据待样本导入验证完再开放。"
+            }
+          ],
+          "requiredEvidenceKeys": [
+            "e09_core_constraints",
+            "e09_error_and_fix",
+            "e09_business_impact"
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        {
+          "id": "ch-e09-project",
+          "name": "湘农鲜达 · 试运行交付群",
+          "members": [
+            "xu",
+            "lu",
+            "su",
+            "zhou",
+            "chen",
+            "tang"
+          ]
+        },
+        {
+          "id": "ch-e09-dm",
+          "name": "邻座私聊",
+          "members": [
+            "chen",
+            "tang"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "msg-e09-1",
+          "channelId": "ch-e09-project",
+          "senderRoleId": "zhou",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "桥头合作社刚发消息催了，问周五演示能不能顺带让仓库传第一批库存表。{{hero.shortName}}核验完告诉我！",
+          "mood": "urgent"
+        },
+        {
+          "id": "msg-e09-2",
+          "channelId": "ch-e09-project",
+          "senderRoleId": "su",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e09:negative-tested",
+          "text": "看回查对比：无约束副本 P1 已变成 -5 箱；加了 CHECK (Stock >= 0) 后直接拒写且回查仍为 5。",
+          "mood": "sharp"
+        },
+        {
+          "id": "msg-e09-3",
+          "channelId": "ch-e09-dm",
+          "senderRoleId": "partner",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e09:negative-tested",
+          "text": "{{hero.shortName}}，提醒一下别手抖写成 Stock > 0！卖完最后一箱库存是 0，快拿 0 和 8 验证边界。",
+          "mood": "alert"
+        },
+        {
+          "id": "msg-e09-4",
+          "channelId": "ch-e09-project",
+          "senderRoleId": "lu",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "e09:fk-tested",
+          "text": "C999 不是格式错了，是客户表里查无此人——这归 FOREIGN KEY 管，不归单列 CHECK 管。再把 C999 改成 C1 复测。",
+          "mood": "calm"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "星火数科值班手册 · 数据库约束底线篇",
+      "sections": [
+        {
+          "id": "hb-e09-1",
+          "title": "为什么前端校验不能替代数据库约束",
+          "content": "网页输入框只守住单一前端入口；批量导入脚本、后台接口或运维手工 SQL 都会绕过前端直写底层表。必须在建表阶段声明 PRIMARY KEY、CHECK 与 FOREIGN KEY 守住数据底线。"
+        },
+        {
+          "id": "hb-e09-2",
+          "title": "五组边界核对清单（单一变量、干净起点）",
+          "content": "每组测试前复位至相同起点（P1=5，客户 C1/C2，订单 1..4）：① -5 拒写留 5；② 0 售罄放行；③ 8 覆盖赋值放行；④ C999 拒写留 4 单、0 孤儿；⑤ C1 放行 5 单、0 孤儿。",
+          "checklist": [
+            {
+              "id": "chk-e09-neg",
+              "label": "验证 -5 被 CHECK (Stock >= 0) 拦截且回查仍为 5",
+              "stepId": "e09_error_and_fix"
+            },
+            {
+              "id": "chk-e09-zero",
+              "label": "验证 0 与 8 合法通过且明确 >=0 与 >0 区别",
+              "stepId": "e09_core_constraints"
+            },
+            {
+              "id": "chk-e09-fk",
+              "label": "验证 C999 被外键拒绝、C1 合法通过",
+              "stepId": "e09_error_and_fix"
+            }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "工单 T04 · 试运行测试清单与五组预期对照",
+      "items": [
+        {
+          "id": "bv-e09-baseline",
+          "label": "干净起点快照（Product / Customer / Orders）",
+          "kind": "table",
+          "data": {
+            "columns": [
+              "表名",
+              "初始记录",
+              "关键指标"
+            ],
+            "rows": [
+              [
+                "Product",
+                "P1 · 黔阳冰糖橙 · Stock = 5",
+                "起始库存 5 箱"
+              ],
+              [
+                "Customer",
+                "C1 陈明远、C2 陈志强",
+                "合法客户 2 人"
+              ],
+              [
+                "Orders",
+                "OrderID 1..4（归属 C1/C2）",
+                "共 4 单，孤儿单 0 条"
+              ]
+            ]
+          },
+          "notes": "每轮测试均从完全相同的干净副本起步，严禁将上一轮脏数据带入下一轮。"
+        },
+        {
+          "id": "bv-e09-matrix",
+          "label": "五组写入对照表（无约束 vs 有约束）",
+          "kind": "diff",
+          "data": {
+            "rows": [
+              {
+                "case": "Stock = -5",
+                "plain": "写入成功 → -5（异常）",
+                "guarded": "拒绝写入 → 回查仍为 5"
+              },
+              {
+                "case": "Stock = 0",
+                "plain": "写入成功 → 0",
+                "guarded": "合法放行 → 0（售罄）"
+              },
+              {
+                "case": "Stock = 8",
+                "plain": "写入成功 → 8",
+                "guarded": "合法放行 → 8（覆盖赋值）"
+              },
+              {
+                "case": "Order(5, 'C999')",
+                "plain": "共 5 单，1 条孤儿单",
+                "guarded": "外键拒绝 → 共 4 单，0 孤儿"
+              },
+              {
+                "case": "Order(5, 'C1')",
+                "plain": "共 5 单，0 孤儿",
+                "guarded": "外键放行 → 共 5 单，0 孤儿"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "蓝文件夹分栏交接验收台",
+      "targetRoleId": "xu",
+      "exportTitle": "E09_建库建表与约束边界验收交接单",
+      "checklist": [
+        {
+          "id": "hd-e09-1",
+          "label": "1. 预测旁路导入写入 -5 在无约束与有约束副本的差异",
+          "stepKind": "prediction",
+          "evidenceKey": "e09_prediction"
+        },
+        {
+          "id": "hd-e09-2",
+          "label": "2. 验证合法边界值 0（售罄）、8（补货）与已知客户 C1 正常放行",
+          "stepKind": "coreAction",
+          "evidenceKey": "e09_core_constraints"
+        },
+        {
+          "id": "hd-e09-3",
+          "label": "3. 复现无约束写入 -5/C999 异常并在加约束后成功拦截、回查 P1=5 与 4 单",
+          "stepKind": "reproducibleErrorAndFix",
+          "evidenceKey": "e09_error_and_fix"
+        },
+        {
+          "id": "hd-e09-4",
+          "label": "4. 区分单列 CHECK 与跨表 FOREIGN KEY，完成 OrderItem 约束迁移判断",
+          "stepKind": "businessImpact",
+          "evidenceKey": "e09_business_impact"
+        },
+        {
+          "id": "hd-e09-5",
+          "label": "5. 向许岚提交“可以演示 / 可以上线”两栏汇报并标注真实导入待验",
+          "stepKind": "deliverable",
+          "evidenceKey": "e09_deliverable"
+        }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e09-predict",
+      "actId": "act-1",
+      "prompt": "网页输入框已拦住负数。若仓库走批量导入直接向无约束表执行 UPDATE Product SET Stock = -5 WHERE ProductID = 'P1'，会发生什么？",
+      "choices": [
+        {
+          "id": "pred-block-by-web",
+          "label": "数据库会自动沿用网页前端规则，拒绝写入 -5。",
+          "feedback": "网页校验仅作用于前端表单，不会自动下沉到数据库表结构。",
+          "isRecommended": false
+        },
+        {
+          "id": "pred-write-neg5",
+          "label": "无约束副本会把 P1 库存改写为 -5；只有底层加 CHECK (Stock >= 0) 才能拦住并保持 P1 为 5。",
+          "feedback": "判断准确！请进入双副本对照台用真实计算验证。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-turn-zero",
+          "label": "数据库会自动把 -5 修正为 0。",
+          "feedback": "关系数据库不会静默篡改非法值，要么无约束照单全收，要么有约束明确报错拒绝。",
+          "isRecommended": false
+        }
+      ],
+      "evidenceKey": "e09_prediction"
+    },
+    "coreAction": {
+      "id": "step-e09-core",
+      "actId": "act-2",
+      "toolId": "db.ssms",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在加约束副本完成合法边界验证：从 P1=5 起步测试库存 0（售罄）与 8（盘点覆盖），并在 4 单起点测试合法客户 C1 补单。",
+      "sampleValidInput": {
+        "action": "update_stock",
+        "productId": "P1",
+        "newStock": 0,
+        "targetCopy": "both"
+      },
+      "passCriteria": "有约束副本放行 Stock=0（回查 0）、Stock=8（回查 8）与 Order(5,'C1')（回查 5 单、0 孤儿）。",
+      "evidenceKey": "e09_core_constraints"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e09-error-fix",
+      "actId": "act-2",
+      "toolId": "db.ssms",
+      "errorPrompt": "复现非法写入：在无约束与有约束副本同时尝试写入 Stock = -5 与插入未知客户 Order(5, 'C999')，观察无约束污染与有约束拦截。",
+      "errorInput": {
+        "action": "update_stock",
+        "productId": "P1",
+        "newStock": -5,
+        "targetCopy": "guarded"
+      },
+      "expectedErrorCode": "CK_Product_Stock",
+      "fixGuidance": "为 Product 添加 CHECK (Stock >= 0)（不可误写为 > 0）并为 Orders 添加 FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID)，将非法输入更正为合法值（0/8 与 C1）后重测回查。",
+      "fixedInput": {
+        "action": "update_stock",
+        "productId": "P1",
+        "newStock": 8,
+        "targetCopy": "guarded"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e09_error_and_fix"
+    },
+    "businessImpact": {
+      "id": "step-e09-impact",
+      "actId": "act-4",
+      "prompt": "结合五组回查结果，解释为什么“数据库约束通过”不等于“仓库可以直接上线批量导单”，并完成 OrderItem 表的两项约束选型。",
+      "linkedResultKeys": [
+        "checkedNegative",
+        "checkedZero",
+        "checkedRestock",
+        "checkedC999",
+        "checkedC1"
+      ],
+      "rubricPoints": [
+        "区分单列范围检查 CHECK (Stock >= 0) 与跨表参照完整性 FOREIGN KEY",
+        "区分“允许售罄 (>= 0)”与“购买数量必须为正 (> 0)”",
+        "明确单条写入模拟不能替代真实批量导入文件验证，区分“可以演示”与“可以上线”"
+      ],
+      "choicesOrPrompt": "提交 OrderItem 迁移判断（Quantity > 0 与 ProductID 外键）及蓝文件夹两栏评估。",
+      "evidenceKey": "e09_business_impact"
+    },
+    "deliverable": {
+      "id": "step-e09-deliverable",
+      "actId": "act-4",
+      "kind": "blue-folder-handoff",
+      "targetRoleId": "xu",
+      "title": "许岚蓝文件夹两栏上线评审与五组证据交接单",
+      "requiredEvidenceKeys": [
+        "e09_prediction",
+        "e09_core_constraints",
+        "e09_error_and_fix",
+        "e09_business_impact"
+      ],
+      "acceptanceSummary": "五组回查数据完整，OrderItem 迁移判断准确，两栏决策不越界承诺真实导入上线。",
+      "evidenceKey": "e09_deliverable"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.ssms",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "datasetVersion": "db-e09.1",
+      "initialDb": "XiangNong_E09_Guarded",
+      "seedSql": "CREATE TABLE Product_Plain (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(40) NOT NULL, Stock INT NOT NULL);\nCREATE TABLE Product (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(40) NOT NULL, Stock INT NOT NULL CHECK (Stock >= 0));\nCREATE TABLE Customer (CustomerID VARCHAR(10) PRIMARY KEY, CustomerName NVARCHAR(30) NOT NULL);\nCREATE TABLE Orders_Plain (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL);\nCREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL, FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID));\nINSERT INTO Product_Plain VALUES ('P1', '黔阳冰糖橙', 5);\nINSERT INTO Product VALUES ('P1', '黔阳冰糖橙', 5);\nINSERT INTO Customer VALUES ('C1', '陈明远'), ('C2', '陈志强');\nINSERT INTO Orders_Plain VALUES (1, 'C1'), (2, 'C2'), (3, 'C1'), (4, 'C2');\nINSERT INTO Orders VALUES (1, 'C1'), (2, 'C2'), (3, 'C1'), (4, 'C2');",
+      "initSql": "CREATE TABLE Product_Plain (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(40) NOT NULL, Stock INT NOT NULL);\nCREATE TABLE Product (ProductID VARCHAR(10) PRIMARY KEY, ProductName NVARCHAR(40) NOT NULL, Stock INT NOT NULL CHECK (Stock >= 0));\nCREATE TABLE Customer (CustomerID VARCHAR(10) PRIMARY KEY, CustomerName NVARCHAR(30) NOT NULL);\nCREATE TABLE Orders_Plain (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL);\nCREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL, FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID));\nINSERT INTO Product_Plain VALUES ('P1', '黔阳冰糖橙', 5);\nINSERT INTO Product VALUES ('P1', '黔阳冰糖橙', 5);\nINSERT INTO Customer VALUES ('C1', '陈明远'), ('C2', '陈志强');\nINSERT INTO Orders_Plain VALUES (1, 'C1'), (2, 'C2'), (3, 'C1'), (4, 'C2');\nINSERT INTO Orders VALUES (1, 'C1'), (2, 'C2'), (3, 'C1'), (4, 'C2');",
+      "defaultTabTitle": "01-负库存与边界对照.sql",
+      "defaultSql": "-- 组1 反例：先在无约束副本写入 -5，再在有 CHECK (Stock >= 0) 副本写入 -5 并回查\nUPDATE Product_Plain SET Stock = -5 WHERE ProductID = 'P1';\nSELECT ProductID, ProductName, Stock FROM Product_Plain WHERE ProductID = 'P1';",
+      "scripts": [
+        {
+          "id": "e09-tab-1",
+          "title": "01-负库存与边界对照.sql",
+          "sql": "-- 组1 反例：在有 CHECK (Stock >= 0) 副本尝试写入 -5（应被 547 拦截且回查仍为 5）\nUPDATE Product SET Stock = -5 WHERE ProductID = 'P1';\nSELECT ProductID, ProductName, Stock FROM Product WHERE ProductID = 'P1';"
+        },
+        {
+          "id": "e09-tab-2",
+          "title": "02-售罄0与盘点8边界.sql",
+          "sql": "-- 组2/组3 合法边界：验证 0（售罄）与 8（盘点覆盖赋值）均被 CHECK (Stock >= 0) 放行\nUPDATE Product SET Stock = 0 WHERE ProductID = 'P1';\nSELECT ProductID, Stock FROM Product WHERE ProductID = 'P1';\nUPDATE Product SET Stock = 8 WHERE ProductID = 'P1';\nSELECT ProductID, Stock FROM Product WHERE ProductID = 'P1';"
+        },
+        {
+          "id": "e09-tab-3",
+          "title": "03-外键C999与C1对照.sql",
+          "sql": "-- 组4/组5 外键对照：先测陌生客户 C999（被 FK 拦截），再测已建档客户 C1（放行共 5 单）\nINSERT INTO Orders (OrderID, CustomerID) VALUES (5, 'C999');\nSELECT COUNT(*) AS OrderCount FROM Orders;"
+        }
+      ],
+      "initialProduct": {
+        "ProductID": "P1",
+        "ProductName": "黔阳冰糖橙",
+        "Stock": 5
+      },
+      "initialCustomers": [
+        {
+          "CustomerID": "C1",
+          "CustomerName": "陈明远"
+        },
+        {
+          "CustomerID": "C2",
+          "CustomerName": "陈志强"
+        }
+      ],
+      "initialOrders": [
+        {
+          "OrderID": 1,
+          "CustomerID": "C1"
+        },
+        {
+          "OrderID": 2,
+          "CustomerID": "C2"
+        },
+        {
+          "OrderID": 3,
+          "CustomerID": "C1"
+        },
+        {
+          "OrderID": 4,
+          "CustomerID": "C2"
+        }
+      ],
+      "presetCases": [
+        {
+          "id": "neg5",
+          "label": "组1 · 负库存反例 (-5)",
+          "sql": "UPDATE Product SET Stock = -5 WHERE ProductID = 'P1';"
+        },
+        {
+          "id": "zero",
+          "label": "组2 · 售罄边界 (0)",
+          "sql": "UPDATE Product SET Stock = 0 WHERE ProductID = 'P1';"
+        },
+        {
+          "id": "restock8",
+          "label": "组3 · 盘点补货 (8)",
+          "sql": "UPDATE Product SET Stock = 8 WHERE ProductID = 'P1';"
+        },
+        {
+          "id": "c999",
+          "label": "组4 · 未知客户补单 (C999)",
+          "sql": "INSERT INTO Orders (OrderID, CustomerID) VALUES (5, 'C999');"
+        },
+        {
+          "id": "c1",
+          "label": "组5 · 合法客户补单 (C1)",
+          "sql": "INSERT INTO Orders (OrderID, CustomerID) VALUES (5, 'C1');"
+        }
+      ],
+      "sqlNotice": "本实验台为内存双副本【沙盒实算】；SQL Server 实机报错号 Msg 547 属【SQL Server 实测（隔离实库待验证）】。"
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E09《仓库欠我们五箱橙子》：围绕仓库批量导入绕过网页表单的场景，在无约束与有约束双副本上验证 CHECK (Stock >= 0) 对 -5/0/8 的处理及 FOREIGN KEY 对 C999/C1 的拦截，最终向许岚做两栏上线评估。",
+      "allowedTopics": [
+        "为什么前端校验不能替代数据库约束",
+        "CHECK (Stock >= 0) 与 Stock > 0 的边界差异",
+        "FOREIGN KEY 参照完整性与孤儿订单",
+        "UPDATE SET Stock = 8 的赋值语义",
+        "区分可以演示与可以上线"
+      ],
+      "forbiddenHints": [
+        "不得直接代跑 SQL 或跳过预测直接给出全部验收勾选",
+        "不得泄露教师讲稿或参考答案全文"
+      ]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": [
+          "负数",
+          "-5",
+          "CHECK",
+          "前端"
+        ],
+        "roleId": "su",
+        "answer": "网页输入框只拦住了正门。批量导入直写底层表时，只有表级 CHECK (Stock >= 0) 能把 -5 拦下并让回查值稳稳留在 5。"
+      },
+      {
+        "keywords": [
+          "0",
+          "大于",
+          "边界",
+          "售罄"
+        ],
+        "roleId": "tang",
+        "answer": "最后一箱冰糖橙卖完库存就是 0，业务完全合法；如果误写成 Stock > 0，正常售罄就会被数据库报错卡死。"
+      },
+      {
+        "keywords": [
+          "C999",
+          "外键",
+          "孤儿",
+          "Customer"
+        ],
+        "roleId": "lu",
+        "answer": "C999 格式没错，错在 Customer 表里查无此人。跨表核对归属必须靠 FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID)。"
+      },
+      {
+        "keywords": [
+          "上线",
+          "演示",
+          "导入",
+          "许岚"
+        ],
+        "roleId": "xu",
+        "answer": "把“可以演示”和“可以上线”分两栏写：数据库约束通过不等于真实批量文件已验证，没跑完真实样本前不开放正式导单。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e09-01",
+        "roleId": "zhou",
+        "actId": "act-1",
+        "text": "周五开团的演示没问题吧？合作社问能不能顺便让仓库直接导一批库存单。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e09-03",
+        "roleId": "su",
+        "actId": "act-1",
+        "text": "你俩守了半天网页正门。要是仓库走批量导入，直接写进底层数据库表，算不算过关？",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e09-04",
+        "roleId": "lu",
+        "actId": "act-2",
+        "text": "我以前也碰上过，仓库师傅打电话问我：负的那五箱橙子往哪儿搬？",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e09-08",
+        "roleId": "xu",
+        "actId": "act-4",
+        "text": "把“可以演示”和“可以上线”分两栏写清楚给我。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  },
+  "packages": {
+    "teacherDir": "/platform/packages/E09/teacher",
+    "studentDir": "/platform/packages/E09/student",
+    "studentZip": "/platform/packages/E09/E09-student-package.zip"
+  },
+  "legacyCompatibility": {
+    "runtimeType": "unified-classroom"
+  }
+}

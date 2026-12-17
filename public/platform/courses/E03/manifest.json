@@ -1,0 +1,974 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E03",
+    "lessonNo": 3,
+    "week": 2,
+    "title": "数据模型、实体与联系",
+    "storyTitle": "两位陈老师，五箱橙子",
+    "subtitle": "从同名业务纸单辨认实体、属性、联系与基数，用真实样例规则实时检验错误关系并守住三类完整性",
+    "tickets": [
+      "T01"
+    ],
+    "knowledgePoints": [
+      "K010",
+      "K011",
+      "K012",
+      "K013",
+      "K014",
+      "K015",
+      "K016",
+      "K017",
+      "K018",
+      "K019",
+      "K020",
+      "K021",
+      "K022",
+      "K023",
+      "K024"
+    ],
+    "stageId": "stage1",
+    "stageLabel": "第一阶段 · 数据建档与概念建模",
+    "room": "教室",
+    "format": "理论",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "前半场（45分钟）：两位同名陈老师双纸单导入、数据模型三要素与三层抽象（K010–K013）、12 字段归类与联系基数实时样例冲突演练（1:1 误设触发冲突→改回 1:N/M:N 通过）、55→59 元 32 元涨价算账；后半场（45分钟）：关系模型术语与主外码（K017–K021）、三类完整性实时拦截测试（K022–K024）与暂缓补发物流取证交接。",
+        "simplified": "基础薄弱班重点实操“1:N 误设 1:1 触发样例冲突”、“DealUnitPrice 归属 OrderItem（440 vs 472）”与三类完整性各 1 条拦截用例。",
+        "extended": "进度较快班可讨论同一订单中先后追加同款商品时复合主码 (OrderID, ProductID) 的边界，以及代理主键与业务规则取舍。",
+        "compressed": "时间不足时压缩层次/网状模型对比为口头点睛，确保字段归类、基数冲突复现与修正、32 元涨价重算与三类完整性拦截全闭环。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "not_applicable",
+    "rationale": "本课为第 2 周教室理论课，教学目标聚焦数据模型三要素、实体/属性/联系/基数（K010–K018）及主外码与三类完整性概念（K019–K024），通过交互式模型基数与完整性规则沙盒实时验算样例数据，无需连接真实 SQL Server。",
+    "sandboxLabel": "沙盒实算"
+  },
+  "opening": {
+    "page1": {
+      "badge": "第 3 课 · 工单 T01 · 教室理论课",
+      "title": "两位陈老师，五箱橙子",
+      "subtitle": "数据模型、实体、联系与三类完整性（K010–K024）",
+      "tagline": "同名靠编号分人，关系靠基数验真，涨价靠明细锁账，异常靠三类完整性守门。",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "teal-modeling"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E03_01",
+          "text": "从两位同名陈老师的业务纸单中准确辨认顾客、商品、订单、订单明细四类实体与 12 个属性，并配置 1:N 与 M:N 联系基数。",
+          "knowledgePoints": [
+            "K010",
+            "K011",
+            "K014",
+            "K015",
+            "K016"
+          ],
+          "observableEvidence": "12/12 字段正确归位，且改动错误基数（如 1:N→1:1）时样例数据实时触发冲突并在修正后通过"
+        },
+        {
+          "id": "OBJ_E03_02",
+          "text": "通过商品调价（55→59 元）动态重算对比 440 元与 472 元（多收 32 元），论证历史成交单价与购买数量必须归属订单明细。",
+          "knowledgePoints": [
+            "K012",
+            "K015",
+            "K018"
+          ],
+          "observableEvidence": "涨价模拟器准确计算 32 元偏差并锁定 DealUnitPriceYuan 于 OrderItem"
+        },
+        {
+          "id": "OBJ_E03_03",
+          "text": "标注四表主外码并实测实体、参照、用户定义三类完整性拦截（NULL/重复主码、C999 孤儿单、负数量），同时守住物流签收取证边界。",
+          "knowledgePoints": [
+            "K019",
+            "K020",
+            "K021",
+            "K022",
+            "K023",
+            "K024"
+          ],
+          "observableEvidence": "4 组违规记录实时被对应完整性规则拦截，交接单明确暂缓盲目补发并单列 3 项待查物流事实"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": {
+          "x": 0.36,
+          "y": 0.52
+        }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "小唐",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": {
+          "x": 0.64,
+          "y": 0.52
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "zhou",
+        "name": "周明",
+        "title": "产品运营（老周）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "anxious"
+      },
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师 / DBA",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "warehouse",
+        "name": "老赵",
+        "title": "仓库值班员",
+        "presentInOffice": false,
+        "phoneOnly": false,
+        "absenceReason": "在仓库核对发车批次与签收单，等待研发提供规范订单号",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "busy"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "10:05 同名纸单与今早调价急件",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "老周确认 9 月 8 日有陈明远（5 箱）与陈志强（3 箱）两位“陈老师”，且今早冰糖橙从 55 元涨至 59 元。先做预测：只靠姓名能分清吗？调价后旧单金额该变吗？",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "zhou",
+          "activity": "reporting",
+          "mood": "anxious"
+        },
+        {
+          "roleId": "xu",
+          "activity": "briefing",
+          "mood": "focused"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e03-1",
+          "speakerRoleId": "zhou",
+          "text": "{{hero.name}}、{{partner.name}}，查清楚了！9 月 8 日有陈明远（5箱）和陈志强（3箱）两位陈老师。更急的是冰糖橙今早从 55 元涨到了 59 元，老账千万别跟着涨啊！",
+          "mood": "anxious"
+        },
+        {
+          "id": "dlg-e03-2",
+          "speakerRoleId": "xu",
+          "text": "{{hero.shortName}}，你从 {{hero.seat}} 工位进入建模校验台，把两张纸单拆出实体、属性和联系基数，再拿真实样例把错误关系撞出来看看。",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "前情速览：9月8日桥头合作社两张无编号纸单均写“陈老师”买黔阳冰糖橙（5箱 vs 3箱），回电证实为 C1 陈明远与 C2 陈志强两位同名顾客，且今早冰糖橙由 55 元涨至 59 元。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为沙盒实算理论课，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "10:20 实体拆解、基数冲突实测与涨价重算",
+      "suggestedMinutes": 30,
+      "location": "desktop",
+      "summary": "将 12 个纸单字段归位至四张候选表，刻意把“顾客—订单”基数误设为 1:1 触发真实样例数据冲突并修正为 1:N（订单—商品修正为 M:N），同时验证 55→59 元涨价引发的 32 元老账偏差。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.er-mapper"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "guiding",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e03-3",
+          "speakerRoleId": "lu",
+          "text": "{{hero.shortName}}，联系基数不是靠背的。试着把“顾客—订单”设为 1:1 跑一下真实样例校验，看看陈明远下两单时规则引擎怎么报错，再改回 1:N 和 M:N。",
+          "mood": "calm"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成同名与涨价初步预测，现进入 E-R 建模与样例规则校验工作台。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为沙盒实算理论课，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e03_prediction"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "10:55 三类完整性守门员实测（K022–K024）",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "在关系模型中配置主外码，逐条写入 NULL 主码、重复 O0301、C999 无主订单、Quantity=-2 等异常记录，实时触发实体/参照/用户定义三类完整性拦截。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.er-mapper"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "teaching",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e03-4",
+          "speakerRoleId": "lu",
+          "text": "表拆对了还得守门。用实体完整性、参照完整性和用户定义完整性三把尺子，把空主码、C999 孤儿单和负箱数全拦在门外。",
+          "mood": "calm"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成四实体归类、基数修正（1:N / M:N）与 440 vs 472 元历史价验证，现进入三类完整性守门员实测。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为沙盒实算理论课，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e03_prediction",
+            "e03_error_fix"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "11:20 暂缓补发边界与工单 T01 拆单交接",
+      "suggestedMinutes": 20,
+      "location": "desktop",
+      "summary": "辨明“5 箱减 3 箱”不能直接下令补发 2 箱，单列三项待查物流事实（对应单号、发车批次、签收凭据），向老周与许岚提交四表建模交接单。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.er-mapper",
+        "handoff-desk"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "reviewing",
+          "mood": "pleased"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e03-5",
+          "speakerRoleId": "xu",
+          "text": "做得扎实，{{hero.name}}。数据模型能把两笔账和单号理清，但不能替仓库签收。把暂缓补发依据和三项待查物流事实一起交接给老周。",
+          "mood": "pleased"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成四表字段归类、基数样例校验、历史价验证与三类完整性拦截，进入收尾交接阶段。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为沙盒实算理论课，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e03_prediction",
+            "e03_error_fix",
+            "e03_core_action"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "sparktech-win11-default",
+    "theme": "light",
+    "icons": [
+      {
+        "id": "ico-mail",
+        "appId": "mail",
+        "label": "星火邮箱",
+        "icon": "mail"
+      },
+      {
+        "id": "ico-chat",
+        "appId": "chat",
+        "label": "建模核对群",
+        "icon": "chat"
+      },
+      {
+        "id": "ico-er-mapper",
+        "appId": "db.er-mapper",
+        "label": "实体联系与基数校验台",
+        "icon": "er-diagram"
+      },
+      {
+        "id": "ico-business",
+        "appId": "business-viewer",
+        "label": "两位陈老师纸单档案",
+        "icon": "document"
+      },
+      {
+        "id": "ico-handbook",
+        "appId": "handbook",
+        "label": "值班手册 · E03",
+        "icon": "book"
+      },
+      {
+        "id": "ico-handoff",
+        "appId": "handoff-desk",
+        "label": "交接验收台",
+        "icon": "handoff"
+      },
+      {
+        "id": "ico-explorer",
+        "appId": "file-explorer",
+        "label": "此电脑 (V:)",
+        "icon": "folder"
+      },
+      {
+        "id": "ico-recycle",
+        "appId": "recycle-bin",
+        "label": "回收站",
+        "icon": "trash"
+      }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科 E03 实体联系建模工作区",
+      "folders": [
+        {
+          "path": "V:/Inbox/E03_双纸单样本",
+          "label": "E03 两位陈老师纸单"
+        }
+      ],
+      "files": [
+        {
+          "id": "vfs-e03-slips",
+          "path": "V:/Inbox/E03_双纸单样本/paper-slips-raw.json",
+          "name": "paper-slips-raw.json",
+          "ext": "json",
+          "sizeLabel": "2.8 KB",
+          "modifiedAt": "10:05",
+          "content": "{\"slips\":[{\"id\":\"SLIP_COOP_01\",\"customer\":\"陈老师\",\"item\":\"黔阳冰糖橙\",\"qty\":5,\"dealPrice\":55},{\"id\":\"SLIP_WH_01\",\"customer\":\"陈老师\",\"item\":\"黔阳冰糖橙\",\"qty\":3,\"remark\":\"本车已发完\"}],\"todayCatalogPrice\":59}",
+          "openWith": "db.er-mapper",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e03-note",
+          "path": "V:/Inbox/E03_双纸单样本/暂缓补发便签_可删除练习.txt",
+          "name": "暂缓补发便签_可删除练习.txt",
+          "ext": "txt",
+          "sizeLabel": "0.3 KB",
+          "modifiedAt": "10:08",
+          "content": "练习便签：5箱-3箱不等于直接补发2箱，须核实对应单号、发车批次与签收凭据。",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "MAIL_E03_01",
+          "fromRoleId": "zhou",
+          "subject": "两位“陈老师”地址已核实 + 今早冰糖橙调价提醒（请先拆清账单）",
+          "timestamp": "10:05",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}：\n\n刚核实完，9 月 8 日确实有两位陈老师买了黔阳冰糖橙：\n1. 陈明远（C1）：麓山南路18号，订购 5 箱；\n2. 陈志强（C2）：芙蓉路28号，订购 3 箱。\n\n急事：昨天活动价 ¥55/箱，今早刚涨到目录现价 ¥59/箱！千万别让系统一调价就把昨天两单老账（440元）跟着涨成 472 元！\n麻烦把纸单拆成顾客/商品/订单/订单明细四表，标清联系基数、主外码和完整性规则，并告诉我仓库那 3 箱现在能不能直接补发 2 箱。",
+          "attachments": [
+            "V:/Inbox/E03_双纸单样本/paper-slips-raw.json"
+          ],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt-name-pk-and-reship",
+              "label": "用顾客姓名当主码省事，订单里不存单价直接查商品现价，顺手让仓库补发 2 箱",
+              "isCorrect": false,
+              "feedback": "三连踩坑！姓名会重名撞车、查现价会让老账多算 32 元、无签收凭据盲目补发会引发重发事故。"
+            },
+            {
+              "id": "opt-split-4-tables",
+              "label": "设独立 CustomerID/OrderID，历史成交价存入 OrderItem，按 1:N 与 M:N 验真并暂缓无依据补发",
+              "isCorrect": true,
+              "feedback": "思路清晰！接下来在实体联系与基数校验台完成样例实测与三类完整性拦截。",
+              "effects": {
+                "evidenceKey": "e03_mail_triage"
+              }
+            }
+          ]
+        },
+        {
+          "id": "MAIL_E03_02",
+          "fromRoleId": "xu",
+          "subject": "工单 T01 拆单复核要求：账目模型与物流边界分开交",
+          "timestamp": "10:12",
+          "actId": "act-3",
+          "body": "{{hero.shortName}}，交接前请确保：\n1. 12 个字段归位四表，且联系基数经真实样例数据验证无冲突；\n2. 涨价模拟准确锁住 440 元历史老账（对比 472 元偏差 32 元）；\n3. 实测拦住 NULL/重复主码、C999 孤儿单、Quantity=-2；\n4. 单列待查仓库三项物流事实，坚持暂缓盲目补发。",
+          "attachments": [],
+          "replyMode": "evidence-form",
+          "requiredEvidenceKeys": [
+            "e03_prediction",
+            "e03_error_fix",
+            "e03_core_action",
+            "e03_business_impact"
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        {
+          "id": "CH_E03_PROJECT",
+          "name": "湘农鲜达 · 建模核对群",
+          "members": [
+            "xu",
+            "lu",
+            "zhou",
+            "chen",
+            "tang",
+            "warehouse"
+          ]
+        },
+        {
+          "id": "CH_E03_PEER_DM",
+          "name": "研发一组 · 邻座私聊",
+          "members": [
+            "chen",
+            "tang"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "IM_E03_01",
+          "channelId": "CH_E03_PROJECT",
+          "senderRoleId": "zhou",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "昨天 55 块今天 59 块，{{hero.shortName}}拆表时一定把昨天成交价保住，不然老客户得找我算账！"
+        },
+        {
+          "id": "IM_E03_02",
+          "channelId": "CH_E03_PEER_DM",
+          "senderRoleId": "partner",
+          "actId": "act-2",
+          "triggerOn": "act-enter",
+          "text": "{{hero.shortName}}，你把“顾客—订单”先试着改成 1:1 点校验看看，陈明远下两单的样例立刻就会报基数冲突！"
+        },
+        {
+          "id": "IM_E03_03",
+          "channelId": "CH_E03_PROJECT",
+          "senderRoleId": "lu",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e03_cardinality_fixed",
+          "text": "漂亮！真实样例把 1:1 误设撞出来，改成 1:N 和 M:N（通过 OrderItem 拆解）后一次通过，这就是概念模型贴合业务的底气。"
+        },
+        {
+          "id": "IM_E03_04",
+          "channelId": "CH_E03_PROJECT",
+          "senderRoleId": "partner",
+          "actId": "act-4",
+          "triggerOn": "event",
+          "triggerEvent": "e03_handoff_ready",
+          "text": "【下课预告】刚收到一笔同时买两种水果的混合单，下节课 E04 进机房咱们动手画完整 E-R 图并转关系模式！"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "研发一组值班手册 · E03 数据模型与三类完整性",
+      "sections": [
+        {
+          "id": "hb-e03-layers",
+          "title": "数据模型三要素与三层抽象（K010–K018）",
+          "content": "- 三要素（K010）：数据结构、数据操作、完整性约束。\n- 三层抽象：概念模型 E-R（K011）→ 逻辑模型关系模式（K012）→ 物理模型存储结构（K013）。\n- 联系基数（K015）：顾客 1:N 订单；订单 M:N 商品（转关系模式时拆出 OrderItem 订单明细，承载 Quantity 与 DealUnitPriceYuan）；合作社 1:N 商品。",
+          "checklist": [
+            {
+              "id": "chk-e03-1",
+              "label": "将顾客—订单基数误设为 1:1 触发样例冲突并修正为 1:N",
+              "stepId": "e03_error_fix"
+            },
+            {
+              "id": "chk-e03-2",
+              "label": "完成 12 字段归类、涨价 32 元复核与三类完整性拦截",
+              "stepId": "e03_core_action"
+            }
+          ]
+        },
+        {
+          "id": "hb-e03-integrity",
+          "title": "主外码与三类完整性防线（K020–K024）",
+          "content": "1. 实体完整性（K022）：主码非空且唯一（拦 NULL 主码与重复 O0301）。\n2. 参照完整性（K023）：外码必须引用父表已存在主码（拦 C999 无主孤儿单）。\n3. 用户定义完整性（K024）：业务取值边界（拦 Quantity = -2）。"
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "09-08 两位陈老师双纸单与涨价算账对照",
+      "items": [
+        {
+          "id": "bv-e03-slips",
+          "label": "原始无编号双纸单对比",
+          "kind": "slip",
+          "data": {
+            "coopSlip": {
+              "source": "桥头合作社接单纸条",
+              "customer": "陈老师（核实为 C1 陈明远）",
+              "item": "黔阳冰糖橙",
+              "qty": 5,
+              "dealPrice": 55
+            },
+            "warehouseSlip": {
+              "source": "仓库发货登记本",
+              "customer": "陈老师（核实为 C2 陈志强）",
+              "item": "黔阳冰糖橙",
+              "qty": 3,
+              "remark": "本车已发完（缺单号、批次与签收凭据）"
+            }
+          }
+        },
+        {
+          "id": "bv-e03-price",
+          "label": "55→59 元调价老账对比（440 vs 472 元）",
+          "kind": "diff",
+          "data": {
+            "yesterdayPrice": 55,
+            "todayCatalogPrice": 59,
+            "historicalTotal": 440,
+            "wrongCurrentTotal": 472,
+            "overchargeDelta": 32
+          },
+          "notes": "历史成交单价归属 OrderItem，绝不可因 Product 现价上调而篡改昨日老账。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E03 实体联系建模与完整性守门交接台",
+      "targetRoleId": "zhou",
+      "exportTitle": "星火数科_E03_四表字段归属草图与完整性规则交接单",
+      "checklist": [
+        {
+          "id": "ho-e03-1",
+          "label": "完成同名与涨价双预测",
+          "stepKind": "prediction",
+          "evidenceKey": "e03_prediction"
+        },
+        {
+          "id": "ho-e03-2",
+          "label": "复现错误基数（1:1）触发真实样例冲突，并修正为 1:N / M:N 通过校验",
+          "stepKind": "reproducibleErrorAndFix",
+          "evidenceKey": "e03_error_fix"
+        },
+        {
+          "id": "ho-e03-3",
+          "label": "完成 12 字段归类、32 元涨价重算与三类完整性拦截实测",
+          "stepKind": "coreAction",
+          "evidenceKey": "e03_core_action"
+        },
+        {
+          "id": "ho-e03-4",
+          "label": "用 440 vs 472 元与样例冲突解释模型规则对业务账目与物流边界的影响",
+          "stepKind": "businessImpact",
+          "evidenceKey": "e03_business_impact"
+        },
+        {
+          "id": "ho-e03-5",
+          "label": "向老周与许岚提交四表草图与三项待查物流事实（暂缓盲目补发）",
+          "stepKind": "deliverable",
+          "evidenceKey": "e03_deliverable"
+        }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e03-predict",
+      "actId": "act-1",
+      "prompt": "昨天两位陈老师按 55 元活动价分别买了 5 箱和 3 箱，今早冰糖橙涨到 59 元。如果系统只存商品表当前价格，今天查昨日两单总额会多出多少钱？",
+      "choices": [
+        {
+          "id": "pred-overcharge-32",
+          "label": "会多出 32 元（440 元错算成 472 元），因此历史成交单价必须固化在订单明细表",
+          "feedback": "算得太准了！(5+3)×(59-55)=32 元。接下来在建模台用真实样例检验实体、联系基数和完整性规则。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-no-change",
+          "label": "不会多算钱，商品表改价不会影响昨天已经下好的订单",
+          "feedback": "如果订单明细没独立存成交单价，查询时只能去连商品表现价，老账立刻会被篡改！快进工具验证一下。",
+          "isRecommended": false
+        }
+      ],
+      "evidenceKey": "e03_prediction"
+    },
+    "coreAction": {
+      "id": "step-e03-core",
+      "actId": "act-2",
+      "toolId": "db.er-mapper",
+      "executionCategory": "sandbox-compute",
+      "prompt": "将 12 个纸单字段归入四实体，配置正确的 1:N / M:N 联系基数并通过真实样例数据检验，同时完成涨价重算与三类完整性拦截验证。",
+      "sampleValidInput": {
+        "action": "validate_full_model",
+        "fieldAssignments": {
+          "f_cust_id": "Customer",
+          "f_cust_name": "Customer",
+          "f_cust_addr": "Customer",
+          "f_cust_phone": "Customer",
+          "f_prod_id": "Product",
+          "f_prod_name": "Product",
+          "f_prod_price": "Product",
+          "f_order_id": "Orders",
+          "f_order_cust": "Orders",
+          "f_order_date": "Orders",
+          "f_item_qty": "OrderItem",
+          "f_item_deal_price": "OrderItem"
+        },
+        "cardinalities": {
+          "rel_cust_order": "1:N",
+          "rel_order_prod": "M:N",
+          "rel_coop_prod": "1:N"
+        },
+        "keepDealPriceInOrderItem": true,
+        "newCatalogPriceYuan": 59
+      },
+      "passCriteria": "12 字段全对、全部联系基数通过真实样例规则校验、历史总额稳定保持 440 元且三类完整性守门测试全部正确拦截。",
+      "evidenceKey": "e03_core_action"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e03-error-fix",
+      "actId": "act-2",
+      "toolId": "db.er-mapper",
+      "errorPrompt": "将“顾客—订单（rel_cust_order）”错误设为 1:1（或将“订单—商品”错误设为 1:1），点击样例规则检验观察真实样例触发基数冲突并读懂原因，随后修正为 1:N / M:N 重新通过。",
+      "errorInput": {
+        "action": "set_cardinality",
+        "relationId": "rel_cust_order",
+        "cardinality": "1:1"
+      },
+      "expectedErrorCode": "E03_CARDINALITY_CONFLICT_1_TO_1",
+      "fixGuidance": "样例数据显示顾客 C1（陈明远）拥有 O0301 与 O0304 两笔订单，1:1 会导致同一顾客无法复购！将 rel_cust_order 修正为 1:N、rel_order_prod 保持 M:N 即可通过校验。",
+      "fixedInput": {
+        "action": "set_cardinality",
+        "relationId": "rel_cust_order",
+        "cardinality": "1:N"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e03_error_fix"
+    },
+    "businessImpact": {
+      "id": "step-e03-impact",
+      "actId": "act-4",
+      "prompt": "结合基数冲突样例、440 vs 472 元（多算 32 元）以及 C999/负箱数拦截结果，解释为什么不能凭 5-3=2 直接让仓库补发，列出三项待查物流事实。",
+      "linkedResultKeys": [
+        "cardinalityPassed",
+        "historicalTotal",
+        "overchargeDelta",
+        "integrityBlockedCount"
+      ],
+      "rubricPoints": [
+        "解释 1:N 与 M:N 基数如何决定复购与一单多品能力",
+        "用 440 vs 472 元说明商品现价与订单历史成交价不可混用",
+        "坚持暂缓盲目补发，单列对应单号、发车批次、顾客签收三项待查物流事实"
+      ],
+      "choicesOrPrompt": "提交业务影响与物流取证边界说明",
+      "evidenceKey": "e03_business_impact"
+    },
+    "deliverable": {
+      "id": "step-e03-deliver",
+      "actId": "act-4",
+      "kind": "schema-draft-and-logistics-checklist",
+      "targetRoleId": "zhou",
+      "title": "两位陈老师四表建模草图、完整性规则与待查物流清单（T01-E03）",
+      "requiredEvidenceKeys": [
+        "e03_prediction",
+        "e03_error_fix",
+        "e03_core_action",
+        "e03_business_impact"
+      ],
+      "acceptanceSummary": "四表字段与 PK/FK 准确、联系基数经真实样例通过、锁定 440 元历史账目、含三类完整性拦截记录与三项待查物流事实。",
+      "evidenceKey": "e03_deliverable"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.er-mapper",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "title": "实体属性归类、联系基数样例校验与完整性守门台",
+      "entityNames": [
+        "Customer",
+        "Product",
+        "Orders",
+        "OrderItem"
+      ],
+      "relations": [
+        {
+          "id": "rel_cust_order",
+          "label": "顾客 (Customer) — 订单 (Orders)",
+          "initialCardinality": "1:N",
+          "allowedOptions": [
+            "1:1",
+            "1:N",
+            "M:N"
+          ]
+        },
+        {
+          "id": "rel_order_prod",
+          "label": "订单 (Orders) — 商品 (Product)",
+          "initialCardinality": "M:N",
+          "allowedOptions": [
+            "1:1",
+            "1:N",
+            "M:N"
+          ]
+        },
+        {
+          "id": "rel_coop_prod",
+          "label": "合作社 (Cooperative) — 商品 (Product)",
+          "initialCardinality": "1:N",
+          "allowedOptions": [
+            "1:1",
+            "1:N",
+            "M:N"
+          ]
+        }
+      ],
+      "sampleDataset": {
+        "Customer": [
+          {
+            "CustomerID": "C1",
+            "CustomerName": "陈明远（陈老师A）",
+            "Address": "麓山南路18号"
+          },
+          {
+            "CustomerID": "C2",
+            "CustomerName": "陈志强（陈老师B）",
+            "Address": "芙蓉路28号"
+          }
+        ],
+        "Product": [
+          {
+            "ProductID": "P1",
+            "ProductName": "黔阳冰糖橙",
+            "CoopID": "COOP_A",
+            "YesterdayPrice": 55,
+            "CurrentPrice": 59
+          },
+          {
+            "ProductID": "P2",
+            "ProductName": "麻阳冰糖橙礼盒",
+            "CoopID": "COOP_B",
+            "YesterdayPrice": 48,
+            "CurrentPrice": 52
+          },
+          {
+            "ProductID": "P3",
+            "ProductName": "桥头高山脐橙",
+            "CoopID": "COOP_A",
+            "YesterdayPrice": 60,
+            "CurrentPrice": 62
+          }
+        ],
+        "Orders": [
+          {
+            "OrderID": "O0301",
+            "CustomerID": "C1",
+            "OrderDate": "2026-09-08"
+          },
+          {
+            "OrderID": "O0302",
+            "CustomerID": "C2",
+            "OrderDate": "2026-09-08"
+          },
+          {
+            "OrderID": "O0304",
+            "CustomerID": "C1",
+            "OrderDate": "2026-09-09"
+          }
+        ],
+        "OrderItem": [
+          {
+            "OrderID": "O0301",
+            "ProductID": "P1",
+            "Quantity": 5,
+            "DealUnitPriceYuan": 55
+          },
+          {
+            "OrderID": "O0302",
+            "ProductID": "P1",
+            "Quantity": 3,
+            "DealUnitPriceYuan": 55
+          },
+          {
+            "OrderID": "O0304",
+            "ProductID": "P1",
+            "Quantity": 2,
+            "DealUnitPriceYuan": 59
+          },
+          {
+            "OrderID": "O0304",
+            "ProductID": "P2",
+            "Quantity": 1,
+            "DealUnitPriceYuan": 52
+          }
+        ]
+      }
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E03《两位陈老师，五箱橙子》：从两位同名陈老师的纸单拆解出顾客/商品/订单/订单明细四实体，用真实样例检验 1:N/M:N 基数与 55→59 元历史价偏差，并用三类完整性拦截异常数据。",
+      "allowedTopics": [
+        "数据模型三要素与三层抽象",
+        "实体、属性、联系与 1:1 / 1:N / M:N 基数",
+        "主码、候选码与外码",
+        "实体/参照/用户定义三类完整性",
+        "历史成交价与当前目录价的区别"
+      ],
+      "forbiddenHints": [
+        "不得直接给出学生练习题全部标准答案",
+        "不得断言仓库 3 箱一定属于哪位陈老师"
+      ]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": [
+          "1:1",
+          "1:N",
+          "基数",
+          "冲突"
+        ],
+        "roleId": "lu",
+        "answer": "联系基数必须反映真实业务：样例里顾客 C1 陈明远下了 O0301 和 O0304 两笔单，如果错设为 1:1 就会立刻冲突，必须设为 1:N；一笔单能买多种水果且一种水果能被多笔单买，所以订单与商品是 M:N。"
+      },
+      {
+        "keywords": [
+          "涨价",
+          "55",
+          "59",
+          "32",
+          "成交价"
+        ],
+        "roleId": "zhou",
+        "answer": "商品表里的 59 元是今天目录现价，会随行情变；昨天两单 5+3=8 箱按 55 元成交是 440 元，若错用 59 元算就变成 472 元多收了 32 元，所以历史成交单价必须冻结在 OrderItem。"
+      },
+      {
+        "keywords": [
+          "完整性",
+          "C999",
+          "NULL",
+          "-2"
+        ],
+        "roleId": "lu",
+        "answer": "主码为空或重复违背实体完整性（K022）；C999 在顾客表找不到对应主码违背参照完整性（K023）；Quantity=-2 违背业务规则即用户定义完整性（K024）。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e03-01",
+        "roleId": "zhou",
+        "actId": "act-1",
+        "text": "查清楚了，九月八日有两位同名陈老师，而且冰糖橙今早涨到了五十九块！",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e03-02",
+        "roleId": "lu",
+        "actId": "act-2",
+        "text": "试着把顾客和订单的基数错设为一对一，让真实样例数据把冲突直接撞出来。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  },
+  "packages": {
+    "teacherDir": "public/platform/packages/E03/teacher",
+    "studentDir": "public/platform/packages/E03/student",
+    "studentZip": "public/platform/packages/E03/E03-student-package.zip"
+  }
+}

@@ -988,6 +988,10 @@ export function mountEnvCenterUI(container, initialOptions = {}) {
 
   function renderMain() {
     if (destroyed) return;
+    if (opts.isRehearsal && opts.mode !== 'preferences') {
+      rootEl.textContent = '预演进度独立保存。请返回教学准备后再管理正式实验。';
+      return;
+    }
     const isPrefsMode = opts.mode === 'preferences';
     rootEl.dataset.entry = opts.entry || 'teaching-prep';
     rootEl.dataset.mode = opts.mode || 'full';

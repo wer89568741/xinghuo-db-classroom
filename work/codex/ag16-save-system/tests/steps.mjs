@@ -115,7 +115,7 @@ async function compareDesktop(final){
   await f.locator('#sqlEditor').fill(draft)
   await f.evaluate(()=>UI24.openApp('pc'))
   await waitFiles()
-  if(await f.locator('.frame-pc.max').count()) await f.click('.frame-pc [data-act=maximize]')
+  if(await f.locator('.frame-pc.max').count()) await f.click('.frame-pc [data-desk-act=maximize], .frame-pc [data-act=maximize]')
   const grip=f.locator('.frame-pc [data-edge=se]')
   const rect=await grip.boundingBox()
   assert(rect)

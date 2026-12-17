@@ -1,0 +1,921 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E21",
+    "lessonNo": 21,
+    "week": 13,
+    "title": "批处理、控制流与函数",
+    "storyTitle": "岚姐说需求只改一点点",
+    "subtitle": "工单 T08A（下）· 排查 GO 批处理作用域、IF/CASE 边界漏洞、三类自定义函数与 WHILE 防死循环",
+    "tickets": [
+      "T08A"
+    ],
+    "knowledgePoints": [
+      "K119",
+      "K120",
+      "K121",
+      "K122",
+      "K123",
+      "K124",
+      "K125",
+      "K126",
+      "K127",
+      "K128",
+      "K129"
+    ],
+    "stageId": "stage5",
+    "stageLabel": "阶段五 · 数据库编程与过程化封装",
+    "room": "机房",
+    "format": "理实一体",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "45+45 完整五幕：审苏瑾初版脚本 → GO 跨批作用域 Msg 137 复现修复 → IF 缺 BEGIN...END 与 CASE 100.00 边界攻防 → 三类 UDF 与 WHILE 防死循环 → 提交漏测报告",
+        "simplified": "精简版：聚焦 GO 批处理作用域、100.00 等号边界与 IF BEGIN...END 修复及标量函数封装",
+        "extended": "拓展版：深入对比内联表值函数与多语句表值函数查询计划及 NULL 边界全覆盖",
+        "compressed": "赶课版：在单次沙盒连续验证 GO + 4 组边界 + WHILE 护栏并汇总交付报告"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "applicable_pending_live",
+    "rationale": "本课核心为 SQL Server 客户端 GO 批处理边界（Msg 137）、IF...ELSE/BEGIN...END/CASE/WHILE 控制流与标量/内联表值/多语句表值函数，课堂已完成沙盒实算与动态解析验证，原生 SSMS 报错与函数执行计划需在隔离实库验证。",
+    "sandboxLabel": "沙盒实算",
+    "liveAdapterConfig": {
+      "lessonPrefix": "XH24_T_E21_",
+      "allowWriteOps": true,
+      "precheckSummary": "只读检测隔离前缀 XH24_T_E21_ 权限与可创建函数权限，严禁触碰受保护五库。",
+      "expectedObjects": [
+        "dbo.fn_CalcRefundStatus",
+        "dbo.tvf_CoopPeriodSummary",
+        "dbo.mstvf_RefundAuditDetail"
+      ]
+    }
+  },
+  "opening": {
+    "page1": {
+      "badge": "第 21 课 · E21 · 工单 T08A（下）",
+      "title": "岚姐说需求只改一点点",
+      "subtitle": "批处理边界、控制流与函数 · 反手帮苏瑾找出退款脚本的三处边界漏洞",
+      "tagline": "当退款额恰好等于实付 100.00 元，而脚本里又夹着一行 GO 和缩进整齐的 IF 语句时，究竟有几个雷？",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "debug-review-desk"
+    },
+    "page2": {
+      "heading": "本课可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E21_1",
+          "text": "辨析客户端批分隔符 GO 与局部变量生命周期，动手复现并修复跨 GO 引用变量触发的 Msg 137 错误（K125）",
+          "knowledgePoints": [
+            "K125"
+          ],
+          "observableEvidence": "动态调整脚本中 GO 边界并观测批处理切分与变量作用域从报错到通过"
+        },
+        {
+          "id": "OBJ_E21_2",
+          "text": "用 0.00、30.00、100.00、100.01 与 NULL 多组输入排查并修复 IF 缺 BEGIN...END 误写日志与 CASE 漏等号边界（K126–K128）",
+          "knowledgePoints": [
+            "K126",
+            "K127",
+            "K128"
+          ],
+          "observableEvidence": "四组边界输出 100% 命中预期分支且 30.00 正常退款告警日志行数为 0"
+        },
+        {
+          "id": "OBJ_E21_3",
+          "text": "编写并调用标量、内联表值与多语句表值三类自定义函数，验证 WHILE 循环防死循环终止护栏并与集合查询对照（K119–K124、K129）",
+          "knowledgePoints": [
+            "K119",
+            "K120",
+            "K121",
+            "K122",
+            "K123",
+            "K124",
+            "K129"
+          ],
+          "observableEvidence": "沙盒实算通过三类函数测试与 WHILE 步进防死循环验证，向许岚与苏瑾提交漏测排查报告"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": {
+          "x": 0.36,
+          "y": 0.52
+        }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": {
+          "x": 0.64,
+          "y": 0.52
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "测试工程师（师姐）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师（带教）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发一组主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "calm"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "第一幕 · “只改一点点”与反客为主的测试单",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "许岚微调退款口径，苏瑾反手把自己的初版脚本交给 {{hero.name}} 与 {{partner.name}} 挑毛病。先预测中间那行 GO、缩进 IF 与缺失等号的 CASE 会出什么事。",
+      "characterActivities": [
+        {
+          "roleId": "su",
+          "activity": "challenging",
+          "mood": "focused"
+        },
+        {
+          "roleId": "xu",
+          "activity": "briefing",
+          "mood": "calm"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已收悉许岚退款口径微调与苏瑾初版退款校验脚本 v1。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行脚本，请手动核验隔离库 XH24_T_E21_。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "unlockedFiles": [
+            "V:/SparkTech/E21/苏瑾初版退款脚本v1-待排查.sql"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "第二幕 · GO 批处理边界与作用域 Msg 137 复现修复",
+      "suggestedMinutes": 20,
+      "location": "computer",
+      "summary": "{{hero.name}} 在沙盒中复现跨 GO 引用 @discountRate 触发 Msg 137 变量未声明错误，调整 GO 批处理边界合并作用域并动态核验 NetBase 计算结果。",
+      "characterActivities": [
+        {
+          "roleId": "su",
+          "activity": "observing",
+          "mood": "curious"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.tsql-lab",
+        "db.ssms"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已完成三处隐患静态预测，进入 GO 批处理作用域排雷。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下不自动执行批处理脚本，请在 SSMS 隔离库手动测试 GO。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e21_prediction_done"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E21/苏瑾初版退款脚本v1-待排查.sql"
+          ],
+          "labStatePatch": {
+            "predictionSubmitted": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 1,
+      "title": "第三幕 · IF 缩进陷阱与 CASE 100.00 等号边界攻防",
+      "suggestedMinutes": 20,
+      "location": "computer",
+      "summary": "{{hero.name}} 与 {{partner.name}} 用 0.00/30.00/100.00/100.01 四组输入击中苏瑾脚本盲区：30.00 误插告警日志、100.00 掉入 ELSE；补齐 BEGIN...END 与等号分支后全绿通过。",
+      "characterActivities": [
+        {
+          "roleId": "su",
+          "activity": "conceding",
+          "mood": "pleased"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.tsql-lab",
+        "db.ssms"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已修复 GO 跨批作用域错误，进入 IF/CASE 四组边界动态核验。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下不自动执行控制流写操作，请手动测试边界样例。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e21_prediction_done",
+            "e21_batch_scope_fixed"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E21/苏瑾初版退款脚本v1-待排查.sql",
+            "V:/SparkTech/E21/边界预测与复核记录表.md"
+          ],
+          "labStatePatch": {
+            "predictionSubmitted": true,
+            "batchScopeFixed": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "第四幕 · 三类自定义函数封装与 WHILE 防死循环",
+      "suggestedMinutes": 20,
+      "location": "computer",
+      "summary": "陆工指导 {{hero.name}} 对比标量函数、内联表值函数（保留 COOP_C 零成交行）与多语句表值函数，并复现 WHILE 漏步进死循环护栏与集合查询等价对照。",
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "guiding",
+          "mood": "focused"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.tsql-lab",
+        "db.ssms"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已完成 GO 与 IF/CASE 四组边界修复，进入函数封装与 WHILE 循环验证。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下请手动在隔离库部署三类函数并检查执行计划。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e21_prediction_done",
+            "e21_batch_scope_fixed",
+            "e21_control_flow_fixed"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E21/苏瑾初版退款脚本v1-待排查.sql",
+            "V:/SparkTech/E21/边界预测与复核记录表.md"
+          ],
+          "labStatePatch": {
+            "predictionSubmitted": true,
+            "batchScopeFixed": true,
+            "controlFlowFixed": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-5",
+      "index": 5,
+      "half": 2,
+      "title": "第五幕 · 交付排查报告与下集双扣库存钩子",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "{{hero.name}} 向许岚与苏瑾提交漏测排查报告与函数清单，收官工单 T08A。苏瑾随手甩出单笔订单扣两次库存的异常截图，直接引出 E22。",
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "approving",
+          "mood": "pleased"
+        },
+        {
+          "roleId": "su",
+          "activity": "alerting",
+          "mood": "focused"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.tsql-lab",
+        "handoff-desk"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已完成批处理、控制流、函数与 WHILE 循环全部校验，进入工单 T08A 收尾交接。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下请在交接单如实标明隔离实库待验证。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e21_prediction_done",
+            "e21_batch_scope_fixed",
+            "e21_control_flow_fixed",
+            "e21_while_and_udf_done"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E21/苏瑾初版退款脚本v1-待排查.sql",
+            "V:/SparkTech/E21/边界预测与复核记录表.md"
+          ],
+          "labStatePatch": {
+            "predictionSubmitted": true,
+            "batchScopeFixed": true,
+            "controlFlowFixed": true,
+            "whileAndUdfDone": true
+          }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "/assets/e24/xiangjiang.png",
+    "icons": [
+      {
+        "id": "icon-mail",
+        "appId": "mail",
+        "label": "星火邮箱",
+        "icon": "mail",
+        "badgeCount": 2
+      },
+      {
+        "id": "icon-chat",
+        "appId": "chat",
+        "label": "工作群聊",
+        "icon": "chat",
+        "badgeCount": 1
+      },
+      {
+        "id": "icon-tsql-lab",
+        "appId": "db.tsql-lab",
+        "label": "T-SQL 批处理与函数沙盒",
+        "icon": "terminal"
+      },
+      {
+        "id": "icon-ssms",
+        "appId": "db.ssms",
+        "label": "SSMS 工作台",
+        "icon": "database"
+      },
+      {
+        "id": "icon-biz",
+        "appId": "business-viewer",
+        "label": "苏瑾测试清单",
+        "icon": "file-text"
+      },
+      {
+        "id": "icon-handbook",
+        "appId": "handbook",
+        "label": "值班手册",
+        "icon": "book"
+      },
+      {
+        "id": "icon-handoff",
+        "appId": "handoff-desk",
+        "label": "交接验收台",
+        "icon": "clipboard-check"
+      },
+      {
+        "id": "icon-explorer",
+        "appId": "file-explorer",
+        "label": "此电脑",
+        "icon": "folder"
+      },
+      {
+        "id": "icon-recycle",
+        "appId": "recycle-bin",
+        "label": "回收站",
+        "icon": "trash"
+      }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科 E21 实习工作区",
+      "folders": [
+        {
+          "path": "V:/SparkTech/E21",
+          "label": "E21 退款脚本排查"
+        },
+        {
+          "path": "V:/SparkTech/E21/drafts",
+          "label": "练习草稿"
+        }
+      ],
+      "files": [
+        {
+          "id": "vfs-e21-sql",
+          "path": "V:/SparkTech/E21/苏瑾初版退款脚本v1-待排查.sql",
+          "name": "苏瑾初版退款脚本v1-待排查.sql",
+          "ext": ".sql",
+          "sizeLabel": "2.1 KB",
+          "modifiedAt": "2026-11-25 09:12",
+          "content": "DECLARE @discountRate DECIMAL(5,2) = 0.10;\nDECLARE @paidAmount DECIMAL(10,2) = 100.00;\nGO\nDECLARE @refundAmount DECIMAL(10,2) = 100.00;\nSELECT @paidAmount * (1 - @discountRate) AS NetBase;\n-- 缺失等号与 BEGIN...END 待排查\n",
+          "openWith": "db.tsql-lab",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e21-record",
+          "path": "V:/SparkTech/E21/边界预测与复核记录表.md",
+          "name": "边界预测与复核记录表.md",
+          "ext": ".md",
+          "sizeLabel": "1.1 KB",
+          "modifiedAt": "2026-11-25 09:15",
+          "content": "# E21 退款边界核对表（实付 100.00）\n- 0.00 -> 无效退款\n- 30.00 -> 部分退款（告警日志=0）\n- 100.00 -> 整单退款\n- 100.01 -> 超额拒绝（告警日志=1）\n",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e21-draft",
+          "path": "V:/SparkTech/E21/drafts/废弃试算.txt",
+          "name": "废弃试算.txt",
+          "ext": ".txt",
+          "sizeLabel": "0.1 KB",
+          "modifiedAt": "2026-11-25 09:16",
+          "content": "可移入回收站的练习草稿。",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "MAIL_E21_01",
+          "fromRoleId": "xu",
+          "subject": "【口径确认+微调】退款结算试算需求只改一点点，请补全边界验证",
+          "timestamp": "第 13 周 周三 09:05",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}、苏瑾：\n\n上一次 E20 的定点小数方案已确认。直播前退款结算只改一点点：请把“0 元及以下无效退款”和“退款金额恰好等于实付金额（整单退完）”单独归类并封装函数。\n——许岚",
+          "attachments": [
+            "V:/SparkTech/E21/边界预测与复核记录表.md"
+          ],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "rep-e21-catch",
+              "label": "已查出三处隐患：GO 跨批销毁局部变量、IF 缺 BEGIN...END 误写日志、CASE 漏 100.00 等号边界",
+              "isCorrect": true,
+              "feedback": "苏瑾摘下耳机点赞：一眼盯准三颗雷，快去沙盒跑出复现与修复证据！",
+              "effects": {
+                "evidenceKey": "e21_prediction_done"
+              }
+            },
+            {
+              "id": "rep-e21-miss",
+              "label": "脚本语法整洁且已有缩进，直接上线即可",
+              "isCorrect": false,
+              "feedback": "苏瑾提醒：T-SQL 不靠缩进分代码块，且 GO 会切断变量作用域，请再细查。"
+            }
+          ]
+        },
+        {
+          "id": "MAIL_E21_02",
+          "fromRoleId": "su",
+          "subject": "【换你们挑刺】我写的退款校验脚本 v1 与测试清单，请查漏测项",
+          "timestamp": "第 13 周 周三 09:12",
+          "actId": "act-1",
+          "body": "{{hero.shortName}}、{{partner.shortName}}：\n\n这回换你们审我的脚本！重点盯：1）中间那行 GO 会不会影响变量作用域；2）实付 100.00 元下，除了 30.00 和 100.01，边界 0.00 和 100.00 会怎么走。找出来算你们赢！\n——苏瑾",
+          "attachments": [
+            "V:/SparkTech/E21/苏瑾初版退款脚本v1-待排查.sql"
+          ],
+          "replyMode": "evidence-form",
+          "requiredEvidenceKeys": [
+            "e21_prediction_done",
+            "e21_batch_scope_fixed",
+            "e21_control_flow_fixed",
+            "e21_while_and_udf_done"
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        {
+          "id": "ch-e21-group",
+          "name": "湘农鲜达 · 研发一组联调群",
+          "members": [
+            "xu",
+            "lu",
+            "su",
+            "chen",
+            "tang"
+          ]
+        },
+        {
+          "id": "ch-e21-dm",
+          "name": "邻座私聊（{{hero.shortName}} / {{partner.shortName}}）",
+          "members": [
+            "chen",
+            "tang"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "im-e21-1",
+          "channelId": "ch-e21-group",
+          "senderRoleId": "su",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "脚本和测试单都发邮箱了。别一上来就跑，先看清中间那行 GO 和下面那段 IF，找到漏测算你们赢。",
+          "mood": "focused"
+        },
+        {
+          "id": "im-e21-2",
+          "channelId": "ch-e21-dm",
+          "senderRoleId": "chen",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e21_batch_scope_fixed",
+          "text": "{{hero.shortName}}，破案了！GO 一刀把脚本切成两个独立批次，前一批的变量过完 GO 就销毁了，删掉多余 GO 就通了！",
+          "mood": "pleased"
+        },
+        {
+          "id": "im-e21-3",
+          "channelId": "ch-e21-group",
+          "senderRoleId": "su",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "e21_control_flow_fixed",
+          "text": "100.00 等号边界和 IF 缺 BEGIN...END 全被你们抓出来了——这关算你们赢！",
+          "mood": "pleased"
+        },
+        {
+          "id": "im-e21-4",
+          "channelId": "ch-e21-group",
+          "senderRoleId": "su",
+          "actId": "act-5",
+          "triggerOn": "event",
+          "triggerEvent": "e21_deliverable_done",
+          "text": "【异常截图】试算函数全对上了，但这笔测试单 O2201 下单一次怎么扣了两条库存记录？下节课 E22 咱们把存储过程和触发器摊开对账！",
+          "mood": "focused"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "E21 批处理、控制流与函数排雷守则",
+      "sections": [
+        {
+          "id": "hb-e21-1",
+          "title": "1. GO 批处理边界（K125）",
+          "content": "GO 是 SSMS/sqlcmd 的客户端批处理分隔符而非 T-SQL 关键字；局部变量生命周期仅限于当前批次，跨 GO 引用必报 SQL Server Msg 137。",
+          "checklist": [
+            {
+              "id": "chk-e21-1",
+              "label": "复现跨 GO Msg 137 并合并批次修复",
+              "stepId": "e21_batch_scope_fixed"
+            }
+          ]
+        },
+        {
+          "id": "hb-e21-2",
+          "title": "2. 控制流与三类函数（K119–K129）",
+          "content": "IF 多语句必包 BEGIN...END；CASE 连续区间必验等号与 NULL；报表汇总优先内联表值函数（RETURNS TABLE）且能用集合查询就避免 WHILE 逐行循环，使用 WHILE 必加步进与最大轮次护栏。",
+          "checklist": [
+            {
+              "id": "chk-e21-2",
+              "label": "4 组退款边界与 IF 代码块全通过",
+              "stepId": "e21_control_flow_fixed"
+            }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "苏瑾初版退款边界测试清单（实付 100.00 元基准）",
+      "items": [
+        {
+          "id": "biz-e21-boundaries",
+          "label": "退款状态四组核心边界 + NULL",
+          "kind": "table",
+          "data": {
+            "columns": [
+              "用例",
+              "实付",
+              "退款",
+              "期望状态",
+              "原脚本隐患"
+            ],
+            "rows": [
+              [
+                "R0",
+                "100.00",
+                "0.00",
+                "无效退款",
+                "命中 <= 0"
+              ],
+              [
+                "R1",
+                "100.00",
+                "30.00",
+                "部分退款",
+                "IF 缺 BEGIN...END 误插异常日志"
+              ],
+              [
+                "R2",
+                "100.00",
+                "100.00",
+                "整单退款",
+                "CASE 漏写 = 穿透至 ELSE"
+              ],
+              [
+                "R3",
+                "100.00",
+                "100.01",
+                "超额拒绝",
+                "需写入超额拦截日志"
+              ]
+            ]
+          },
+          "notes": "连续数值区间必须显式验证开闭端点与空值。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "工单 T08A（下）· 苏瑾脚本漏测排查与函数封装交接台",
+      "targetRoleId": "xu",
+      "exportTitle": "E21_T08A下_退款脚本漏测排查与函数封装报告",
+      "checklist": [
+        {
+          "id": "ho-e21-1",
+          "label": "完成三处脚本隐患预测（GO / IF / CASE）",
+          "stepKind": "prediction",
+          "evidenceKey": "e21_prediction_done"
+        },
+        {
+          "id": "ho-e21-2",
+          "label": "动态调整 GO 边界修复 Msg 137 并通过三类函数/WHILE 护栏验证",
+          "stepKind": "coreAction",
+          "evidenceKey": "e21_batch_scope_fixed"
+        },
+        {
+          "id": "ho-e21-3",
+          "label": "复现并修复 IF 缺 BEGIN...END 与 CASE 100.00 等号边界漏洞",
+          "stepKind": "reproducibleErrorAndFix",
+          "evidenceKey": "e21_control_flow_fixed"
+        },
+        {
+          "id": "ho-e21-4",
+          "label": "解释边界漏测与死循环的业务风险及集合查询选型依据",
+          "stepKind": "businessImpact",
+          "evidenceKey": "e21_business_impact_done"
+        },
+        {
+          "id": "ho-e21-5",
+          "label": "向许岚与苏瑾提交漏测排查报告并标明“隔离实库待验证”",
+          "stepKind": "deliverable",
+          "evidenceKey": "e21_deliverable_done"
+        }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e21-predict",
+      "actId": "act-1",
+      "prompt": "运行苏瑾初版退款脚本前预测：第 2 批次能否读到 GO 前的 @discountRate？实付 100.00 退 100.00 会走哪条分支？",
+      "choices": [
+        {
+          "id": "pred-e21-right",
+          "label": "Batch 2 触发 Msg 137 找不到变量；100.00 因漏等号掉入 ELSE；30.00 因 IF 缺 BEGIN...END 误写日志",
+          "feedback": "三颗雷全部预判准确！进入沙盒用动态输入逐一实算验证。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-e21-wrong",
+          "label": "同一文件内变量全局可见，100.00 会自动归入整单退款",
+          "feedback": "进入沙盒跑一遍便知 GO 会切断作用域且漏写等号会穿透到 ELSE。"
+        }
+      ],
+      "evidenceKey": "e21_prediction_done"
+    },
+    "coreAction": {
+      "id": "step-e21-core",
+      "actId": "act-2",
+      "toolId": "db.tsql-lab",
+      "executionCategory": "sandbox-compute",
+      "prompt": "修改 T-SQL 脚本的 GO 批处理边界消除跨批变量失效，并测试标量/表值函数与带步进护栏的 WHILE 循环。",
+      "sampleValidInput": {
+        "action": "eval_batch_scope",
+        "script": "DECLARE @discountRate DECIMAL(5,2) = 0.10;\nDECLARE @paidAmount DECIMAL(10,2) = 100.00;\nDECLARE @refundAmount DECIMAL(10,2) = 100.00;\nSELECT @paidAmount * (1 - @discountRate) AS NetBase;",
+        "paidAmount": 100,
+        "discountRate": 0.1
+      },
+      "passCriteria": "同一批次内变量声明与引用全部合法，NetBase 准确重算",
+      "evidenceKey": "e21_batch_scope_fixed"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e21-errfix",
+      "actId": "act-3",
+      "toolId": "db.tsql-lab",
+      "errorPrompt": "用 30.00 与 100.00 复现 IF 缺 BEGIN...END 误插日志及 CASE 漏等号掉入 ELSE，再开启 BEGIN...END 与等号分支修复。",
+      "errorInput": {
+        "action": "eval_control_flow",
+        "paidAmount": 100,
+        "refundAmount": 100,
+        "hasBeginEnd": false,
+        "hasEqualBranch": false,
+        "guardNull": false
+      },
+      "expectedErrorCode": "E21_CASE_MISSING_EQUAL_BOUNDARY",
+      "fixGuidance": "补齐 BEGIN...END 代码块、补全 WHEN @RefundAmount = @PaidAmount THEN N'整单退款' 及 IS NULL 拦截。",
+      "fixedInput": {
+        "action": "eval_control_flow",
+        "paidAmount": 100,
+        "refundAmount": 100,
+        "hasBeginEnd": true,
+        "hasEqualBranch": true,
+        "guardNull": true
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e21_control_flow_fixed"
+    },
+    "businessImpact": {
+      "id": "step-e21-impact",
+      "actId": "act-5",
+      "prompt": "结合四组边界与 WHILE 死循环测试，说明“需求只改一点点”潜藏的业务风险及函数选型原则。",
+      "linkedResultKeys": [
+        "e21_batch_scope_fixed",
+        "e21_control_flow_fixed"
+      ],
+      "rubricPoints": [
+        "漏写 100.00 等号会导致整单退款全部异常挂起无法冲回货款",
+        "漏写 BEGIN...END 会让每笔正常部分退款都污染超额告警表",
+        "统计报表优先选内联表值函数和集合查询，避免无步进 WHILE 死循环拖垮会话"
+      ],
+      "choicesOrPrompt": [
+        {
+          "id": "imp-e21-ok",
+          "label": "建立四条守则：统一批次作用域、IF 必加 BEGIN...END、边界等号与 NULL 全测、优先集合与内联表值函数",
+          "isRecommended": true
+        }
+      ],
+      "evidenceKey": "e21_business_impact_done"
+    },
+    "deliverable": {
+      "id": "step-e21-deliverable",
+      "actId": "act-5",
+      "kind": "handoff-memo",
+      "targetRoleId": "xu",
+      "title": "工单 T08A（下）退款脚本漏测排查与函数封装复核报告",
+      "requiredEvidenceKeys": [
+        "e21_prediction_done",
+        "e21_batch_scope_fixed",
+        "e21_control_flow_fixed",
+        "e21_business_impact_done"
+      ],
+      "acceptanceSummary": "四组边界与函数清单齐备，如实标注沙盒实算与隔离实库待验证。",
+      "evidenceKey": "e21_deliverable_done"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.tsql-lab",
+    "secondaryToolIds": [
+      "db.ssms"
+    ],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "mode": "e21_batch_control_udf",
+      "defaultTab": "batches",
+      "defaultPaidAmount": 100.0,
+      "defaultDiscountRate": 0.1
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E21 围绕苏瑾初版退款脚本排查，掌握 GO 批处理作用域（Msg 137）、IF 缺 BEGIN...END、CASE 100.00 等号边界、三类自定义函数与 WHILE 防死循环。",
+      "allowedTopics": [
+        "GO 批处理与 Msg 137",
+        "IF BEGIN...END 缩进陷阱",
+        "CASE 边界与 NULL",
+        "标量/内联表值/多语句表值函数",
+        "WHILE 循环防死循环与集合查询"
+      ],
+      "forbiddenHints": [
+        "不得直接给出教师完整参考脚本",
+        "不得把教学模拟冒充 SQL Server 实测"
+      ]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": [
+          "GO",
+          "137",
+          "作用域",
+          "批处理"
+        ],
+        "roleId": "lu",
+        "answer": "GO 不是 T-SQL 关键字，而是 SSMS/sqlcmd 的客户端批处理分隔符。上一个批次声明的局部变量在遇到 GO 时就会销毁，下一批次直接引用会触发 SQL Server Msg 137。"
+      },
+      {
+        "keywords": [
+          "BEGIN",
+          "END",
+          "100",
+          "等号",
+          "CASE"
+        ],
+        "roleId": "su",
+        "answer": "T-SQL 不按缩进划代码块，IF 漏了 BEGIN...END 只管紧跟的第一句；CASE 划分连续金额区间时，必须把 0.00 和 100.00 这类刚好踩在线上的等号边界测透。"
+      },
+      {
+        "keywords": [
+          "表值函数",
+          "内联",
+          "多语句",
+          "WHILE",
+          "死循环"
+        ],
+        "roleId": "lu",
+        "answer": "内联表值函数（RETURNS TABLE）可被优化器直接展开，报表汇总首选；多语句表值函数适合多步复杂标注但有基数估计代价。写 WHILE 必加步进变量与最大轮次护栏，能用集合查询就别写循环。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e21-01",
+        "roleId": "su",
+        "actId": "act-1",
+        "text": "前二十集都是我给你们挑刺，今天换你们审我的退款脚本，找出漏测算你们赢。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e21-02",
+        "roleId": "su",
+        "actId": "act-3",
+        "text": "等号边界和 BEGIN END 全被你们揪出来了，这关算你们赢。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  }
+}

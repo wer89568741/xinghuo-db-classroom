@@ -37,6 +37,7 @@ export const DEFAULT_PREFS = Object.freeze({
 });
 
 const FORBIDDEN_KEY_PATTERN = /(api[_-]?key|secret|access[_-]?token|password|passwd|credential|student[_-]?id|student[_-]?name|id[_-]?card|phone|mobile|score|grade)/i;
+const FORBIDDEN_VALUE_SECRET_RE = /(?:sk-[a-zA-Z0-9_-]{16,}|Bearer\s+[a-zA-Z0-9._-]{16,}|(?:api[_-]?key|dashscope_api_key|deepseek_api_key)\s*[:=]\s*[^\s,"']+)/gi;
 
 function sanitizeSegment(val) {
   return String(val ?? 'unknown').replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -44,6 +45,9 @@ function sanitizeSegment(val) {
 
 function stripSensitive(value, depth = 0) {
   if (depth > 8 || value === null || value === undefined) return value;
+  if (typeof value === 'string') {
+    return value.replace(FORBIDDEN_VALUE_SECRET_RE, '[已脱敏]');
+  }
   if (typeof value !== 'object') return value;
   if (Array.isArray(value)) {
     return value.map((item) => stripSensitive(item, depth + 1));
@@ -193,13 +197,27 @@ export function createStorageManager(customBacking) {
     };
   }
 
-  function getOfficialSave(courseId, epId) {
-    const raw = readJson(KEYS.officialSave(courseId, epId));
+  // Keep the legacy key intact. A pointer selects the latest named experiment
+  // for hall callers that don't pass a scope. Explicit reads never fall through.
+  function officialKey(courseId, epId, scope) {
+    const base = KEYS.officialSave(courseId, epId);
+    return scope ? base + ':experiment:' + encodeURIComponent(scope) : base;
+  }
+
+  function getOfficialSave(courseId, epId, scope = undefined) {
+    const base = KEYS.officialSave(courseId, epId);
+    const id = scope === undefined ? readJson(base + ':selected') : scope;
+    let raw = readJson(officialKey(courseId, epId, id));
+    if (!raw && id) {
+      const legacy = readJson(base);
+      if (legacy?.classId === id) raw = legacy;
+    }
     return normalizeSaveRecord(raw, courseId, epId, 'official');
   }
 
   function saveOfficial(courseId, epId, snapshot, meta = {}) {
-    const prev = getOfficialSave(courseId, epId);
+    const scope = meta.classId || null;
+    const prev = getOfficialSave(courseId, epId, scope);
     const now = new Date().toISOString();
     const record = {
       schemaVersion: STORAGE_SCHEMA_VERSION,
@@ -215,7 +233,10 @@ export function createStorageManager(customBacking) {
       schoolServer: meta.schoolServer ?? prev?.schoolServer ?? null,
       snapshot: stripSensitive(snapshot || {}),
     };
-    writeJson(KEYS.officialSave(courseId, epId), record);
+    const base = KEYS.officialSave(courseId, epId);
+    if (!writeJson(officialKey(courseId, epId, scope), record)) return null;
+    if (scope) writeJson(base + ':selected', scope);
+    else backing.removeItem(base + ':selected');
     writeJson(KEYS.LAST_OFFICIAL, {
       schemaVersion: STORAGE_SCHEMA_VERSION,
       courseId,
@@ -229,9 +250,14 @@ export function createStorageManager(customBacking) {
     return record;
   }
 
-  function clearOfficialSave(courseId, epId) {
-    backing.removeItem(KEYS.officialSave(courseId, epId));
-    const last = getLastOfficial();
+  function clearOfficialSave(courseId, epId, scope = undefined) {
+    const base = KEYS.officialSave(courseId, epId);
+    const selected = readJson(base + ':selected');
+    const id = scope === undefined ? selected : scope;
+    backing.removeItem(officialKey(courseId, epId, id));
+    if (id !== selected) return;
+    backing.removeItem(base + ':selected');
+    const last = readJson(KEYS.LAST_OFFICIAL);
     if (last && last.courseId === courseId && last.epId === epId) {
       backing.removeItem(KEYS.LAST_OFFICIAL);
     }
@@ -327,6 +353,31 @@ export function createStorageManager(customBacking) {
     return { official, rehearsal };
   }
 
+  function exportHandoffBundle({ courseId, epId, mode = 'official', handoff = {} } = {}) {
+    const save = mode === 'rehearsal'
+      ? getRehearsalSave(courseId, epId)
+      : getOfficialSave(courseId, epId);
+    return stripSensitive({
+      schemaVersion: STORAGE_SCHEMA_VERSION,
+      exportedAt: new Date().toISOString(),
+      courseId,
+      episodeId: epId,
+      mode,
+      schoolReservationScope: {
+        term: save?.term ?? null,
+        classId: save?.classId ?? null,
+        workspaceId: null,
+      },
+      progress: save ? {
+        stageIndex: save.stageIndex,
+        stageTitle: save.stageTitle,
+        elapsedSeconds: save.elapsedSeconds,
+        updatedAt: save.updatedAt,
+      } : null,
+      handoff,
+    });
+  }
+
   return {
     SCHEMA_VERSION: STORAGE_SCHEMA_VERSION,
     KEYS,
@@ -345,6 +396,7 @@ export function createStorageManager(customBacking) {
     clearLastOfficial,
     getEpisodeStatus,
     listSavesForCourse,
+    exportHandoffBundle,
   };
 }
 

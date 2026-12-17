@@ -1,0 +1,854 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E20",
+    "lessonNo": 20,
+    "week": 12,
+    "title": "T-SQL 基础、数据类型与表达式",
+    "storyTitle": "少了一分钱",
+    "subtitle": "工单 T08A（上）· 拆解 10 元三等分 9.99 尾差与 60/100=0 整数除法截断双谜案",
+    "tickets": [
+      "T08A"
+    ],
+    "knowledgePoints": [
+      "K109",
+      "K110",
+      "K111",
+      "K112",
+      "K113",
+      "K114",
+      "K115",
+      "K116",
+      "K117",
+      "K118"
+    ],
+    "stageId": "stage5",
+    "stageLabel": "阶段五 · 数据库编程与过程化封装",
+    "room": "机房",
+    "format": "理实一体",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "45+45 完整四幕：双谜案预测 → INT/FLOAT/DECIMAL 类型对比 → 变量串单/NULL/优先级排雷 → 0.01 元尾差业务请示",
+        "simplified": "精简版：聚焦 60/100=0 整数除法修复、10 元三等分尾差拆解与 NULL 传播防护",
+        "extended": "拓展版：追加 VARCHAR(4) 中文截断、DATETIME2(3) 与 SET 多行 Msg 512 深度对比",
+        "compressed": "赶课版：合并第二、三幕在单次沙盒中连续复现截断/NULL/优先级并直接形成请示函"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "applicable_pending_live",
+    "rationale": "本课核心目标为 SQL Server T-SQL 数据类型（INT/DECIMAL/FLOAT/NVARCHAR/DATETIME2）、局部变量 SET/SELECT 赋值语义、@@ROWCOUNT、NULL 传播与运算符优先级，课堂已完成沙盒实算与语法核对，原生 SQL Server 报错与标度推导需在隔离实库验证。",
+    "sandboxLabel": "沙盒实算",
+    "liveAdapterConfig": {
+      "lessonPrefix": "XH24_T_E20_",
+      "allowWriteOps": true,
+      "precheckSummary": "只读核验连接可达性与个人隔离前缀 XH24_T_E20_ 权限，严禁触碰受保护五库。",
+      "expectedObjects": [
+        "XH24_T_E20_SettlementTrial",
+        "XH24_T_E20_CouponSplit"
+      ]
+    }
+  },
+  "opening": {
+    "page1": {
+      "badge": "第 20 课 · E20 · 工单 T08A（上）",
+      "title": "少了一分钱",
+      "subtitle": "T-SQL 变量、数据类型与表达式 · 拆解 9.99 尾差与 60/100=0 双谜案",
+      "tagline": "程序一行错误都没报，为什么一笔账凭空少了一分钱，另一笔实付比例干脆归了零？",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "warm-office-ledger"
+    },
+    "page2": {
+      "heading": "本课可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E20_1",
+          "text": "区分 INT 整数除法截断、FLOAT 二进制漂移与 DECIMAL 精确货币类型，动手修复 60/100=0 为 0.6000（K109–K112）",
+          "knowledgePoints": [
+            "K109",
+            "K110",
+            "K111",
+            "K112"
+          ],
+          "observableEvidence": "沙盒实算对比 60/100 在 INT 下得 0、DECIMAL(10,4) 下得 0.6000 的动态记录"
+        },
+        {
+          "id": "OBJ_E20_2",
+          "text": "复现并修复 SELECT 零行赋值残留旧值、NULL 传染清空金额及无括号 AND/OR 优先级错筛（K113–K118）",
+          "knowledgePoints": [
+            "K113",
+            "K114",
+            "K115",
+            "K116",
+            "K117",
+            "K118"
+          ],
+          "observableEvidence": "触发并修正 E20_NULL_PROPAGATION 与 E20_PRECEDENCE_LEAK 反例，输出完整实算前后对比"
+        },
+        {
+          "id": "OBJ_E20_3",
+          "text": "用中间值拆清“技术截断缺陷”与“10.00/3=9.99 业务舍入尾差”，向许岚提交含三套尾差方案的专业请示函",
+          "knowledgePoints": [
+            "K111",
+            "K115",
+            "K118"
+          ],
+          "observableEvidence": "提交分栏请示函并如实标注“沙盒实算 / 隔离实库待验证”口径"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": {
+          "x": 0.36,
+          "y": 0.52
+        }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": {
+          "x": 0.64,
+          "y": 0.52
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师（带教）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发一组主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "calm"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "第一幕 · 灯下的两张异常试算单",
+      "suggestedMinutes": 20,
+      "location": "office",
+      "summary": "陆工把两张异常结算试算单摆在 {{hero.name}} 与 {{partner.name}} 工位前：单 A 把 10 元优惠分 3 份只合 9.99 元，单 B 算 60/100 实付比例竟成了 0。全班先作预测，区分成因。",
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "briefing",
+          "mood": "focused"
+        },
+        {
+          "roleId": "xu",
+          "activity": "reviewing",
+          "mood": "calm"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已收悉陆工发来的两张异常结算试算单（10 元分 3 份合 9.99 元；60/100 比例归零）。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行前置写操作，请手动检查隔离库 XH24_T_E20_ 状态或切回沙盒模式。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "unlockedFiles": [
+            "V:/SparkTech/E20/两张异常试算单-待排查.sql"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "第二幕 · 类型精度与整数除法实算",
+      "suggestedMinutes": 25,
+      "location": "computer",
+      "summary": "{{hero.name}} 在 T-SQL 表达式沙盒中动手修改变量与数据类型（INT/FLOAT/DECIMAL），动态复现 60/100=0 与浮点漂移，再改写为 DECIMAL(10,4) 修复并拆解 10.00/3 的 0.01 元尾差。",
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "guiding",
+          "mood": "calm"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.tsql-lab",
+        "db.ssms"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已完成双谜案成因预测，进入 T-SQL 类型与表达式实算环节。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下不自动补跑 SQL，请在 SSMS 隔离库手动运行对照查询。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e20_prediction_done"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E20/两张异常试算单-待排查.sql",
+            "V:/SparkTech/E20/截断与尾差中间值试算记录单.md"
+          ],
+          "labStatePatch": {
+            "predictionSubmitted": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "第三幕 · 变量串单、NULL 传染与优先级排雷",
+      "suggestedMinutes": 25,
+      "location": "computer",
+      "summary": "{{hero.name}} 与 {{partner.name}} 逐一复现 SELECT 0 行残留旧值、100.00 - NULL 变 NULL 以及无括号 OR/AND 错筛小额订单三大反例，加入 SET 清零、COALESCE 与显式括号修复。",
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "reviewing",
+          "mood": "focused"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.tsql-lab",
+        "db.ssms"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已修复 60/100 整数除法截断（DECIMAL 得 0.6000）并算出 10.00/3 尾差 0.01 元。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下不自动执行变量与空值脚本，请手动核验。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e20_prediction_done",
+            "e20_ratio_fixed"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E20/两张异常试算单-待排查.sql",
+            "V:/SparkTech/E20/截断与尾差中间值试算记录单.md"
+          ],
+          "labStatePatch": {
+            "predictionSubmitted": true,
+            "ratioFixed": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "第四幕 · 谁来决定那一分钱？向许岚呈报请示",
+      "suggestedMinutes": 20,
+      "location": "office",
+      "summary": "{{hero.name}} 分栏梳理“技术立即修复项”与“0.01 元业务尾差确认项”，在交接台向许岚提交含三种分配方案与验证口径声明的请示函，衔接 E21 退款口径微调。",
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "approving",
+          "mood": "pleased"
+        },
+        {
+          "roleId": "lu",
+          "activity": "wrapping-up",
+          "mood": "calm"
+        }
+      ],
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.tsql-lab",
+        "handoff-desk"
+      ],
+      "jumpInPatch": {
+        "recapText": "前情补齐：已完成精度修复与 NULL/优先级排雷，进入向许岚呈报 0.01 元尾差归属请示与交接环节。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下请在交接单如实标明隔离实库待验证。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e20_prediction_done",
+            "e20_ratio_fixed",
+            "e20_null_precedence_fixed"
+          ],
+          "unlockedFiles": [
+            "V:/SparkTech/E20/两张异常试算单-待排查.sql",
+            "V:/SparkTech/E20/截断与尾差中间值试算记录单.md",
+            "V:/SparkTech/E20/给许岚的0.01元尾差归属请示模板.md"
+          ],
+          "labStatePatch": {
+            "predictionSubmitted": true,
+            "ratioFixed": true,
+            "nullPrecedenceFixed": true
+          }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "/assets/e24/xiangjiang.png",
+    "icons": [
+      {
+        "id": "icon-mail",
+        "appId": "mail",
+        "label": "星火邮箱",
+        "icon": "mail",
+        "badgeCount": 2
+      },
+      {
+        "id": "icon-chat",
+        "appId": "chat",
+        "label": "工作群聊",
+        "icon": "chat",
+        "badgeCount": 1
+      },
+      {
+        "id": "icon-tsql-lab",
+        "appId": "db.tsql-lab",
+        "label": "T-SQL 表达式沙盒",
+        "icon": "terminal",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-ssms",
+        "appId": "db.ssms",
+        "label": "SSMS 工作台",
+        "icon": "database",
+        "visibleFromAct": "act-2"
+      },
+      {
+        "id": "icon-biz",
+        "appId": "business-viewer",
+        "label": "异常试算单",
+        "icon": "file-text"
+      },
+      {
+        "id": "icon-handbook",
+        "appId": "handbook",
+        "label": "值班手册",
+        "icon": "book"
+      },
+      {
+        "id": "icon-handoff",
+        "appId": "handoff-desk",
+        "label": "交接验收台",
+        "icon": "clipboard-check"
+      },
+      {
+        "id": "icon-explorer",
+        "appId": "file-explorer",
+        "label": "此电脑",
+        "icon": "folder"
+      },
+      {
+        "id": "icon-recycle",
+        "appId": "recycle-bin",
+        "label": "回收站",
+        "icon": "trash"
+      }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科 E20 实习工作区",
+      "folders": [
+        {
+          "path": "V:/SparkTech/E20",
+          "label": "E20 结算试算排查"
+        },
+        {
+          "path": "V:/SparkTech/E20/drafts",
+          "label": "练习草稿"
+        }
+      ],
+      "files": [
+        {
+          "id": "vfs-e20-sql",
+          "path": "V:/SparkTech/E20/两张异常试算单-待排查.sql",
+          "name": "两张异常试算单-待排查.sql",
+          "ext": ".sql",
+          "sizeLabel": "1.8 KB",
+          "modifiedAt": "2026-11-18 09:05",
+          "content": "-- 异常试算单 B：整数除法截断\nDECLARE @paid INT = 60, @orig INT = 100;\nSELECT @paid / @orig AS PayRatio_Bug;\n-- 异常试算单 A：10 元优惠分 3 份\nDECLARE @coupon DECIMAL(10,2) = 10.00;\nSELECT ROUND(@coupon / 3, 2) * 3 AS SumOfThree;\n-- NULL 传播与优先级陷阱\nDECLARE @discount DECIMAL(10,2) = NULL;\nSELECT 100.00 - @discount AS PayableWithNull;\n",
+          "openWith": "db.tsql-lab",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e20-record",
+          "path": "V:/SparkTech/E20/截断与尾差中间值试算记录单.md",
+          "name": "截断与尾差中间值试算记录单.md",
+          "ext": ".md",
+          "sizeLabel": "1.2 KB",
+          "modifiedAt": "2026-11-18 09:08",
+          "content": "# E20 试算记录单\n- 60/100 (INT) = ? -> DECIMAL(10,4) = ?\n- 10.00/3 每份两位小数 = ?，三份合计 = ?，尾差 = ?\n- 100.00 - NULL = ?，COALESCE 后 = ?\n",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e20-draft",
+          "path": "V:/SparkTech/E20/drafts/临时草稿.txt",
+          "name": "临时草稿.txt",
+          "ext": ".txt",
+          "sizeLabel": "0.2 KB",
+          "modifiedAt": "2026-11-18 09:10",
+          "content": "可安全移入回收站的练习草稿文件。",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "MAIL_E20_01",
+          "fromRoleId": "lu",
+          "subject": "【工单 T08A 上】两张结算试算单对不上账：一张差一分，一张比例成了零",
+          "timestamp": "第 12 周 周三 09:08",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}：\n\n昨晚试跑合作社优惠分摊和实付比例试算，两张表都不对劲：\n1. 10.00 元优惠平分 3 份，逐行两位小数各 3.33 元，合计只有 9.99 元，少了一分钱；\n2. 实付 60 元除以原价 100 元，算出的比例直接成了 0。\n\n请先区分技术缺陷与业务口径，排查类型、变量赋值、NULL 传播和优先级，把 0.01 元尾差备选方案写请示函报许岚。\n——陆明远",
+          "attachments": [
+            "V:/SparkTech/E20/两张异常试算单-待排查.sql"
+          ],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "rep-e20-split",
+              "label": "先拆因：60/100=0 是整数除法截断（立即改 DECIMAL 修），10/3=9.99 是舍入尾差（列三方案请许岚定口径）",
+              "isCorrect": true,
+              "feedback": "陆工点赞：精准划清技术缺陷与业务分配口径，立即进入沙盒用中间值验证！",
+              "effects": {
+                "evidenceKey": "e20_prediction_done"
+              }
+            },
+            {
+              "id": "rep-e20-same",
+              "label": "两张单都是四舍五入设置问题，统一改成 FLOAT 就能同时解决",
+              "isCorrect": false,
+              "feedback": "陆工提醒：FLOAT 存在二进制精度漂移且不能消灭 10/3 无限循环小数的分位尾差，请再核对两种偏差的成因。"
+            }
+          ]
+        },
+        {
+          "id": "MAIL_E20_02",
+          "fromRoleId": "xu",
+          "subject": "【评审口径提醒】请分开写清“技术截断修复”与“业务尾差拍板项”",
+          "timestamp": "第 12 周 周三 09:15",
+          "actId": "act-4",
+          "body": "{{hero.name}}：\n\n下班前提交请示函时，请分栏列出：1）研发已修掉的类型、空值与优先级缺陷；2）0.01 元舍入尾差的三套备选方案（归首项/归末项/平台承担）；3）如实写明沙盒实算与隔离实库待验证范围。\n——许岚",
+          "attachments": [],
+          "replyMode": "evidence-form",
+          "requiredEvidenceKeys": [
+            "e20_prediction_done",
+            "e20_ratio_fixed",
+            "e20_null_precedence_fixed",
+            "e20_business_impact_done"
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        {
+          "id": "ch-e20-group",
+          "name": "湘农鲜达 · 研发一组对账群",
+          "members": [
+            "xu",
+            "lu",
+            "chen",
+            "tang"
+          ]
+        },
+        {
+          "id": "ch-e20-dm",
+          "name": "邻座私聊（{{hero.shortName}} / {{partner.shortName}}）",
+          "members": [
+            "chen",
+            "tang"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "im-e20-1",
+          "channelId": "ch-e20-group",
+          "senderRoleId": "lu",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "两张异常试算单发邮箱了。记住：没报错不等于算对了，先把中间值打出来看清楚。",
+          "mood": "focused"
+        },
+        {
+          "id": "im-e20-2",
+          "channelId": "ch-e20-dm",
+          "senderRoleId": "tang",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e20_ratio_fixed",
+          "text": "{{hero.shortName}}，把 60/100 改成 DECIMAL(10,4) 立刻算出 0.6000 了！但 10 元分 3 份的 0.01 元尾差确实得请岚姐定业务口径。",
+          "mood": "pleased"
+        },
+        {
+          "id": "im-e20-3",
+          "channelId": "ch-e20-dm",
+          "senderRoleId": "chen",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "e20_null_precedence_fixed",
+          "text": "{{hero.shortName}}太险了！100.00 - NULL 直接变 NULL，不加括号的 OR/AND 还把 20 元小单放进来了，幸好补了 COALESCE 和括号！",
+          "mood": "relieved"
+        },
+        {
+          "id": "im-e20-4",
+          "channelId": "ch-e20-group",
+          "senderRoleId": "xu",
+          "actId": "act-4",
+          "triggerOn": "event",
+          "triggerEvent": "e20_deliverable_done",
+          "text": "请示函收到，条理清晰！另外退款那边需求只改一点点——整单退、部分退、刚好退完，下次课（E21）麻烦重点验证。",
+          "mood": "pleased"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "E20 T-SQL 数据类型与表达式排雷手册",
+      "sections": [
+        {
+          "id": "hb-e20-1",
+          "title": "1. 货币与比例类型红线（K111）",
+          "content": "严禁 INT/INT 直接算比例（向零截断，60/100=0）；严禁 FLOAT 存货款（0.1+0.2≈0.30000000000000004）；货款锁定 DECIMAL(10,2)，中间比例用 DECIMAL(10,4)，中文用 NVARCHAR + N'...'。",
+          "checklist": [
+            {
+              "id": "chk-1",
+              "label": "复现 60/100=0 并改 DECIMAL(10,4) 算出 0.6000",
+              "stepId": "e20_ratio_fixed"
+            }
+          ]
+        },
+        {
+          "id": "hb-e20-2",
+          "title": "2. 变量赋值、NULL 传染与括号优先级（K113–K118）",
+          "content": "DECLARE 默认 NULL；SELECT 遇 0 行保留旧值易串单，单值优先 SET 并紧邻读 @@ROWCOUNT；可空字段必包 COALESCE；混合 AND/OR 必加显式括号（NOT > AND > OR）。",
+          "checklist": [
+            {
+              "id": "chk-2",
+              "label": "复现并修复 NULL 传播与 AND/OR 优先级反例",
+              "stepId": "e20_null_precedence_fixed"
+            }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "E20 异常结算试算单对照",
+      "items": [
+        {
+          "id": "biz-e20-slip-a",
+          "label": "异常试算单 A · 10 元优惠平分 3 份",
+          "kind": "slip",
+          "data": {
+            "couponTotal": 10.0,
+            "shares": 3,
+            "exactQuotient": "3.3333...",
+            "roundedEach": 3.33,
+            "sumOfThree": 9.99,
+            "diff": 0.01,
+            "nature": "十进制循环小数舍入尾差（需业务确认归属）"
+          },
+          "notes": "技术不可私自丢弃 0.01 元，须提供归首项/归末项/平台补贴三套方案。"
+        },
+        {
+          "id": "biz-e20-slip-b",
+          "label": "异常试算单 B · 实付比例 60/100",
+          "kind": "slip",
+          "data": {
+            "paidAmount": 60,
+            "originalAmount": 100,
+            "intDivResult": 0,
+            "decimalDivResult": 0.6,
+            "nature": "INT/INT 整数除法截断（纯技术 Bug，立即修复）"
+          },
+          "notes": "任意一方转为 DECIMAL(10,4) 即可避免截断。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "工单 T08A（上）· 结算精度修复与尾差请示交接台",
+      "targetRoleId": "xu",
+      "exportTitle": "E20_T08A上_结算类型修复与0.01元尾差请示函",
+      "checklist": [
+        {
+          "id": "ho-e20-1",
+          "label": "完成双谜案成因预测（区分截断与尾差）",
+          "stepKind": "prediction",
+          "evidenceKey": "e20_prediction_done"
+        },
+        {
+          "id": "ho-e20-2",
+          "label": "动态修改类型修复 60/100=0 为 0.6000 并核对 10/3 尾差闭合",
+          "stepKind": "coreAction",
+          "evidenceKey": "e20_ratio_fixed"
+        },
+        {
+          "id": "ho-e20-3",
+          "label": "复现并修复 NULL 传播、优先级错筛及变量串单反例",
+          "stepKind": "reproducibleErrorAndFix",
+          "evidenceKey": "e20_null_precedence_fixed"
+        },
+        {
+          "id": "ho-e20-4",
+          "label": "用中间值解释业务影响并划清技术修复与业务拍板边界",
+          "stepKind": "businessImpact",
+          "evidenceKey": "e20_business_impact_done"
+        },
+        {
+          "id": "ho-e20-5",
+          "label": "向许岚提交含三套尾差方案与“隔离实库待验证”声明的请示函",
+          "stepKind": "deliverable",
+          "evidenceKey": "e20_deliverable_done"
+        }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e20-predict",
+      "actId": "act-1",
+      "prompt": "试算单 A（10 元分 3 份得 9.99）与试算单 B（60/100=0）都没报错，它们是同一个原因造成的吗？",
+      "choices": [
+        {
+          "id": "pred-diff",
+          "label": "不是同一原因：60/100=0 是整数除法截断（技术缺陷），9.99 是循环小数两位舍入尾差（业务口径）",
+          "feedback": "预测精准！下面进入沙盒分别用动态输入验证两类机制。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-same",
+          "label": "是同一原因：都是没有开启四舍五入导致的",
+          "feedback": "实际试算会证明：60/100=0 改用 DECIMAL 可彻底消除，而 10/3 两位落账必然余 0.01 元。"
+        }
+      ],
+      "evidenceKey": "e20_prediction_done"
+    },
+    "coreAction": {
+      "id": "step-e20-core",
+      "actId": "act-2",
+      "toolId": "db.tsql-lab",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在 T-SQL 表达式沙盒中修改数据类型为 DECIMAL(10,4) 计算实付比例（如 60/100=0.6000），并为 10.00/3 选定合规尾差闭合方案。",
+      "sampleValidInput": {
+        "action": "eval_ratio",
+        "numerator": 60,
+        "denominator": 100,
+        "calcType": "DECIMAL",
+        "scale": 4
+      },
+      "passCriteria": "DECIMAL 实算无截断且 10.00/3 尾差闭合无静默丢失",
+      "evidenceKey": "e20_ratio_fixed"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e20-errfix",
+      "actId": "act-3",
+      "toolId": "db.tsql-lab",
+      "errorPrompt": "先运行无防护版本触发 NULL 传播（100.00 - NULL 变 NULL）与无括号 AND/OR 优先级错筛，再补全 COALESCE 与显式括号修复。",
+      "errorInput": {
+        "action": "eval_null_and_precedence",
+        "orderAmount": 100,
+        "couponValue": null,
+        "useCoalesce": false,
+        "coopName": "桥头社",
+        "remarkValue": null,
+        "useParentheses": false
+      },
+      "expectedErrorCode": "E20_NULL_PROPAGATION",
+      "fixGuidance": "将可空优惠券与备注包裹 COALESCE(..., 0 / '无备注')，并为 OR/AND 混合条件加上显式括号。",
+      "fixedInput": {
+        "action": "eval_null_and_precedence",
+        "orderAmount": 100,
+        "couponValue": null,
+        "useCoalesce": true,
+        "coopName": "桥头社",
+        "remarkValue": null,
+        "useParentheses": true
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e20_null_precedence_fixed"
+    },
+    "businessImpact": {
+      "id": "step-e20-impact",
+      "actId": "act-4",
+      "prompt": "结合沙盒实算结果，说明两类异常对合作社财务结算的不同业务影响及处理边界。",
+      "linkedResultKeys": [
+        "e20_ratio_fixed",
+        "e20_null_precedence_fixed"
+      ],
+      "rubricPoints": [
+        "60/100=0 导致提成和分摊直接归零，属于纯技术 Bug 必须立刻改用 DECIMAL 修复",
+        "10.00/3=3.33×3=9.99 差 0.01 元属于分位落账固有尾差，研发不可私自丢弃，须提请业务确认归首项/归末项/平台承担",
+        "NULL 传染与漏括号会静默清空应付金额或错放未达门槛订单"
+      ],
+      "choicesOrPrompt": [
+        {
+          "id": "imp-accurate",
+          "label": "立即以 DECIMAL+COALESCE+显式括号堵住技术漏洞；将 0.01 元尾差附中间值与三套方案呈报许岚由业务拍板",
+          "isRecommended": true
+        }
+      ],
+      "evidenceKey": "e20_business_impact_done"
+    },
+    "deliverable": {
+      "id": "step-e20-deliverable",
+      "actId": "act-4",
+      "kind": "handoff-memo",
+      "targetRoleId": "xu",
+      "title": "工单 T08A（上）结算精度修复与 0.01 元尾差归属请示函",
+      "requiredEvidenceKeys": [
+        "e20_prediction_done",
+        "e20_ratio_fixed",
+        "e20_null_precedence_fixed",
+        "e20_business_impact_done"
+      ],
+      "acceptanceSummary": "技术修复项与业务确认项分栏清晰，如实标注沙盒实算与隔离实库待验证。",
+      "evidenceKey": "e20_deliverable_done"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.tsql-lab",
+    "secondaryToolIds": [
+      "db.ssms"
+    ],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "mode": "e20_tsql_types_expressions",
+      "defaultTab": "precision",
+      "defaultParams": {
+        "numerator": 60,
+        "denominator": 100,
+        "couponTotal": 10.0,
+        "shares": 3,
+        "orderAmount": 100.0
+      }
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E20 围绕湘农鲜达两张异常结算试算单（10 元分 3 份得 9.99 元；60/100=0），引导学生掌握 T-SQL 数据类型、变量赋值、NULL 传播与运算优先级。",
+      "allowedTopics": [
+        "整数除法截断",
+        "FLOAT 浮点误差与 DECIMAL 定点小数",
+        "NVARCHAR 中文存储",
+        "SET 与 SELECT 赋值差异",
+        "NULL 传染与 COALESCE",
+        "AND/OR 优先级"
+      ],
+      "forbiddenHints": [
+        "不得直接替学生生成完整教师参考解脚本",
+        "不得将沙盒模拟冒充真实 SQL Server 实测"
+      ]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": [
+          "60/100",
+          "整数除法",
+          "为什么是0",
+          "截断"
+        ],
+        "roleId": "lu",
+        "answer": "在 T-SQL 里两个 INT 相除结果仍是 INT，小数会被直接向零截断，所以 60/100=0。只要把任一操作数转成 DECIMAL(10,4) 就能得出精确的 0.6000。"
+      },
+      {
+        "keywords": [
+          "9.99",
+          "尾差",
+          "一分钱",
+          "10/3"
+        ],
+        "roleId": "xu",
+        "answer": "10.00/3 是无限循环小数，人民币最小结算单位是分，逐行两位小数合起来 9.99 必然差 0.01 元。研发不要私自丢弃，把归首项、归末项、平台承担三套方案报上来，我找业务方定。"
+      },
+      {
+        "keywords": [
+          "NULL",
+          "空值",
+          "COALESCE",
+          "优先级"
+        ],
+        "roleId": "lu",
+        "answer": "NULL 参与加减或 + 拼接会把整个结果传染成 NULL，记得用 COALESCE(@coupon, 0.00)。逻辑运算里 AND 优先级高于 OR，混用时一定要加括号。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e20-01",
+        "roleId": "lu",
+        "actId": "act-1",
+        "text": "程序一行错误都没报，一张单少了一分钱，另一张比例直接归零，先看中间值别急着下结论。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e20-02",
+        "roleId": "xu",
+        "actId": "act-4",
+        "text": "技术缺陷研发直接堵死，0.01 元尾差归属带齐三种方案请示业务方拍板，这份汇报很专业。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  }
+}

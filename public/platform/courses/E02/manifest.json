@@ -1,0 +1,1068 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E02",
+    "lessonNo": 2,
+    "week": 1,
+    "title": "数据管理与数据库系统",
+    "storyTitle": "到底听谁的 Excel",
+    "subtitle": "三份“最终版”台账冲突溯源：实时复现覆盖、冗余、越权与误删，对比文件共享与 DBMS 集中治理",
+    "tickets": [
+      "T01"
+    ],
+    "knowledgePoints": [
+      "K003",
+      "K004",
+      "K005",
+      "K006",
+      "K007",
+      "K008",
+      "K009"
+    ],
+    "stageId": "stage1",
+    "stageLabel": "第一阶段 · 数据建档与概念建模",
+    "room": "教室",
+    "format": "理论",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "前半场（45分钟）：三份“最终版”冲突导入、预测投票、交互修改表格实时复现 5 类冲突与 394→150 元算术偏差；后半场（45分钟）：切换集中 DBMS 模式对比拦截效果、完成一表辨六概念（K003–K008）与五岗位最小权限配置，向许岚提交核查回信。",
+        "simplified": "基础薄弱班优先聚焦 G2 地址覆盖与 H2 越权改价（58→50）两项核心操作，再带读 C2/C3 电话冗余与 R02 整行误删。",
+        "extended": "进度较快班可额外演练“为何文件命名规范无法防止并发覆盖”与“在线协同表格仍缺哪些数据库级强约束”，延伸至工单 T01 后续规划。",
+        "compressed": "时间紧张时合并岗位权限配置为仓库/运营两条红线演练，确保三表冲突实时重算、集中管理对比、4 项待业务确认值与交接回信完整闭环。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "not_applicable",
+    "rationale": "本课为第 1 周教室理论课，教学目标聚焦数据/数据库/DBMS/DBS/DBA 基础概念（K003–K009）及文件系统与数据库管理方式对比，通过多份可编辑业务台账沙盒实算完成冲突与权限治理论证，不要求连接真实 SQL Server。",
+    "sandboxLabel": "沙盒实算"
+  },
+  "opening": {
+    "page1": {
+      "badge": "第 2 课 · 工单 T01 · 教室理论课",
+      "title": "到底听谁的 Excel",
+      "subtitle": "数据管理与数据库系统（K003–K009）",
+      "tagline": "文件名写“最终版”救不了并发覆盖；改一格算一笔账，亲眼看清为什么必须上 DBMS。",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "amber-office"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E02_01",
+          "text": "在同一份桥头合作社台账中动态定位丢失更新、电话冗余、越权改价与无日志误删，并随单元格修改实时复算冲突数与账面差额。",
+          "knowledgePoints": [
+            "K003",
+            "K004",
+            "K009"
+          ],
+          "observableEvidence": "冲突比对器动态识别 5 处异常坐标并闭合 394→150 元（差额 244 元）算术核验"
+        },
+        {
+          "id": "OBJ_E02_02",
+          "text": "对比“微信群传 Excel 文件”与“DBMS 集中管理”两种方案，实际触发权限拦截与唯一源同步，准确辨析 K003–K008 六大核心概念。",
+          "knowledgePoints": [
+            "K003",
+            "K004",
+            "K005",
+            "K006",
+            "K007",
+            "K008"
+          ],
+          "observableEvidence": "在集中模式下复现仓库改价/硬删拦截，并完成 K003–K008 台账实例配对"
+        },
+        {
+          "id": "OBJ_E02_03",
+          "text": "按最小权限原则划定五类岗位的数据读写边界，区分“技术已核实”与“待业务确认”，向研发主管许岚交付带证据的排查回信。",
+          "knowledgePoints": [
+            "K008",
+            "K009"
+          ],
+          "observableEvidence": "产出五岗位权限矩阵与含 4 项待业务确认值的正式核查交接单"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": {
+          "x": 0.36,
+          "y": 0.52
+        }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "小唐",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": {
+          "x": 0.64,
+          "y": 0.52
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "zhou",
+        "name": "周明",
+        "title": "产品运营（老周）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "anxious"
+      },
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师 / DBA",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "warehouse",
+        "name": "老赵",
+        "title": "仓库值班员",
+        "presentInOffice": false,
+        "phoneOnly": false,
+        "absenceReason": "在桥头合作社仓库现场装车值班，通过群文件与发货单协同",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "busy"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "09:22 三份“最终版”撞车入箱",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "老周把 09:10、09:15、09:18 三份都叫“最终版”的桥头合作社台账发进邮箱，先做课堂预测：直接用最新保存的 v3 会发生什么？",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "zhou",
+          "activity": "pacing",
+          "mood": "anxious"
+        },
+        {
+          "roleId": "xu",
+          "activity": "briefing",
+          "mood": "focused"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e02-1",
+          "speakerRoleId": "zhou",
+          "text": "{{hero.name}}、{{partner.name}}，救命！群里八分钟冒出三份“最终版”Excel，仓库催发车、合作社催改地址，我到底该听哪份？",
+          "mood": "anxious"
+        },
+        {
+          "id": "dlg-e02-2",
+          "speakerRoleId": "xu",
+          "text": "别急着手工拼新表。{{hero.shortName}}，你坐在 {{hero.seat}} 工位先在电脑里把三份表摊开，先预测再动手查清楚每一格到底丢了什么。",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "前情速览：9月8日桥头合作社纸单缺共同单号（接单5箱 vs 仓库3箱），次日上午老周改用群传 Excel，09:10/09:15/09:18 撞车产出三份“最终版”。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯沙盒实算理论课，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "labStatePatch": {
+            "managementMode": "file_sharing"
+          }
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "09:35 动态改表与冲突实时重算",
+      "suggestedMinutes": 30,
+      "location": "desktop",
+      "summary": "打开冲突单据比对器，先尝试盲信 v3 复现丢失更新、越权改价与整行误删错误；再亲手修改单元格观察冲突数、受影响单据与金额差额实时变化。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.conflict-slips"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "observing",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e02-3",
+          "speakerRoleId": "lu",
+          "text": "{{hero.shortName}}，别光靠肉眼扫表。在工具里试着直接采用 v3，再改改 v2 的电话或 v3 的单价，看看冲突计数和受影响单据怎么跟着实时重算。",
+          "mood": "calm"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已进入前半场核心操作：学生已完成初步预测，准备在冲突比对器中复现盲选 v3 事故并实时修改单元格核验 394→150 元（差额 244 元）。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯沙盒实算理论课，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e02_prediction"
+          ],
+          "labStatePatch": {
+            "managementMode": "file_sharing"
+          }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "10:10 文件共享 vs 集中 DBMS 治理",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "切换至集中 DBMS 模式，演练仓库越权改价与硬删订单被实时拦截，完成单源可信数据合并、K003–K008 概念配对与五岗位最小权限设定。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.conflict-slips"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "teaching",
+          "mood": "calm"
+        },
+        {
+          "roleId": "zhou",
+          "activity": "listening",
+          "mood": "thoughtful"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e02-4",
+          "speakerRoleId": "zhou",
+          "text": "要是全群规定文件名写《日期_姓名_绝不改.xlsx》还不行吗？",
+          "mood": "thoughtful"
+        },
+        {
+          "id": "dlg-e02-5",
+          "speakerRoleId": "lu",
+          "text": "人工命名拦不住并发覆盖，也拦不住仓库顺手改单价。切到集中 DBMS 模式试一次，让{{hero.name}}和{{partner.name}}把五类岗位权限和可信来源定下来。",
+          "mood": "calm"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已定位全部 5 处冲突坐标与 244 元差额，现进入下半场：切换集中 DBMS 模式对比权限拦截与单源一致性，配置五岗位权限。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯沙盒实算理论课，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e02_prediction",
+            "e02_error_fix"
+          ],
+          "labStatePatch": {
+            "managementMode": "centralized_dbms"
+          }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "10:35 业务边界交接与同名伏笔",
+      "suggestedMinutes": 20,
+      "location": "desktop",
+      "summary": "核对 4 项待业务确认值（绝不越权拍板），向主管许岚提交排查回信与交接单；老周回电爆出“两位陈老师”线索，自然衔接 E03。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook",
+        "db.conflict-slips",
+        "handoff-desk"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "reviewing",
+          "mood": "pleased"
+        },
+        {
+          "roleId": "zhou",
+          "activity": "calling",
+          "mood": "surprised"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e02-6",
+          "speakerRoleId": "xu",
+          "text": "很好，{{hero.name}}。把差异证据、岗位权限清单和 4 项待业务确认值放进交接单提交给我，记住绝不替合作社拍板。",
+          "mood": "pleased"
+        },
+        {
+          "id": "dlg-e02-7",
+          "speakerRoleId": "zhou",
+          "text": "突发回电！桥头合作社刚查完——9 月 8 日同一天居然有两位都叫“陈老师”的顾客买了黔阳冰糖橙！下节课咱们得把人和单彻底拆清楚！",
+          "mood": "surprised"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成冲突复现、集中 DBMS 对比与五岗位权限配置，现进入收尾交接阶段，汇总业务影响并向许岚提交正式回信。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为纯沙盒实算理论课，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e02_prediction",
+            "e02_error_fix",
+            "e02_core_action"
+          ],
+          "labStatePatch": {
+            "managementMode": "centralized_dbms"
+          }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "sparktech-win11-default",
+    "theme": "light",
+    "icons": [
+      {
+        "id": "ico-mail",
+        "appId": "mail",
+        "label": "星火邮箱",
+        "icon": "mail"
+      },
+      {
+        "id": "ico-chat",
+        "appId": "chat",
+        "label": "项目协同群",
+        "icon": "chat"
+      },
+      {
+        "id": "ico-conflict-slips",
+        "appId": "db.conflict-slips",
+        "label": "多表冲突比对器",
+        "icon": "table-diff"
+      },
+      {
+        "id": "ico-business",
+        "appId": "business-viewer",
+        "label": "业务台账档案",
+        "icon": "document"
+      },
+      {
+        "id": "ico-handbook",
+        "appId": "handbook",
+        "label": "值班手册 · E02",
+        "icon": "book"
+      },
+      {
+        "id": "ico-handoff",
+        "appId": "handoff-desk",
+        "label": "交接验收台",
+        "icon": "handoff"
+      },
+      {
+        "id": "ico-explorer",
+        "appId": "file-explorer",
+        "label": "此电脑 (V:)",
+        "icon": "folder"
+      },
+      {
+        "id": "ico-recycle",
+        "appId": "recycle-bin",
+        "label": "回收站",
+        "icon": "trash"
+      }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科 E02 台账冲突工作区",
+      "folders": [
+        {
+          "path": "V:/Inbox/E02_Excel冲突样本",
+          "label": "E02 三份最终版台账"
+        },
+        {
+          "path": "V:/Templates",
+          "label": "交接与权限清单模板"
+        }
+      ],
+      "files": [
+        {
+          "id": "vfs-e02-v1",
+          "path": "V:/Inbox/E02_Excel冲突样本/v1_原始台账_0910.csv",
+          "name": "v1_原始台账_0910.csv",
+          "ext": "csv",
+          "sizeLabel": "1.2 KB",
+          "modifiedAt": "09:10",
+          "content": "OrderID,Coop,CoopPhone,Item,Customer,Address,Qty,UnitPrice,Status\nR01,桥头合作社,模拟专线-0101,黔阳冰糖橙,陈老师,麓山南路18号,5,58,合作社已接单\nR02,桥头合作社,模拟专线-0101,黔阳冰糖橙礼盒,林老师,橘子洲街道9号,2,52,待下午确认",
+          "openWith": "db.conflict-slips",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e02-v2",
+          "path": "V:/Inbox/E02_Excel冲突样本/v2_合作社改地址_0915.csv",
+          "name": "v2_合作社改地址_0915.csv",
+          "ext": "csv",
+          "sizeLabel": "1.3 KB",
+          "modifiedAt": "09:15",
+          "content": "OrderID,Coop,CoopPhone,Item,Customer,Address,Qty,UnitPrice,Status\nR01,桥头合作社,模拟专线-0101,黔阳冰糖橙,陈老师,梅溪湖路66号,5,58,合作社确认新地址\nR02,桥头合作社,模拟专线-0999,黔阳冰糖橙礼盒,林老师,橘子洲街道9号,2,52,更新合作社新专线但未同步R01",
+          "openWith": "db.conflict-slips",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e02-v3",
+          "path": "V:/Inbox/E02_Excel冲突样本/v3_仓库改数量_真的最终版_0918.csv",
+          "name": "v3_仓库改数量_真的最终版_0918.csv",
+          "ext": "csv",
+          "sizeLabel": "0.8 KB",
+          "modifiedAt": "09:18",
+          "content": "OrderID,Coop,CoopPhone,Item,Customer,Address,Qty,UnitPrice,Status\nR01,桥头合作社,模拟专线-0101,黔阳冰糖橙,陈老师,麓山南路18号,3,50,本车已发完",
+          "openWith": "db.conflict-slips",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e02-scratch",
+          "path": "V:/Templates/临时命名草稿_可删除.txt",
+          "name": "临时命名草稿_可删除.txt",
+          "ext": "txt",
+          "sizeLabel": "0.2 KB",
+          "modifiedAt": "09:20",
+          "content": "练习文件：仅用于演示回收站安全删除虚拟练习文件。",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "MAIL_E02_01",
+          "fromRoleId": "zhou",
+          "subject": "急！三份“最终版”进销存台账，今天到底留哪份？",
+          "timestamp": "09:22",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}：\n\n桥头合作社（COOP_A）昨天那笔陈老师的黔阳冰糖橙单子还没对清，今天上午我把 09:10 初始底表发进群后，八分钟内撞车冒出三份“最终版”：\n1. v1（09:10）：R01 陈老师 5 箱 ¥58（麓山南路18号）+ R02 林老师 2 箱 ¥52，合计 394 元。\n2. v2（09:15）：我代合作社改了 R01 新地址“梅溪湖路66号”，并在 R02 粘了合作社新专线 0999，但漏改 R01 电话。\n3. v3（09:18）：仓库改了 R01 数量 3 箱“本车已发完”，地址却退回旧址，总额只剩 150 元！\n\n请先预测盲信 v3 的后果，再用多表冲突比对器查清全部冲突与受影响单据。",
+          "attachments": [
+            "V:/Inbox/E02_Excel冲突样本/v1_原始台账_0910.csv",
+            "V:/Inbox/E02_Excel冲突样本/v2_合作社改地址_0915.csv",
+            "V:/Inbox/E02_Excel冲突样本/v3_仓库改数量_真的最终版_0918.csv"
+          ],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt-blind-v3",
+              "label": "直接按 09:18 最晚保存的 v3 发货，文件名写着“真的最终版”最保险",
+              "isCorrect": false,
+              "feedback": "危险！直接采用 v3 会静默覆盖 v2 的新地址梅溪湖路66号、接受仓库越权改价 50 元并漏掉林老师 104 元订单，账面蒸发 244 元。"
+            },
+            {
+              "id": "opt-audit-first",
+              "label": "三份均不可整表覆盖：先逐格审计冲突与受影响单据，再转集中 DBMS 权限管控并单列待业务确认项",
+              "isCorrect": true,
+              "feedback": "判断准确！并发修改同一旧底表不能靠时间戳盲选，必须先取证再建立集中唯一源与最小权限。",
+              "effects": {
+                "evidenceKey": "e02_mail_triage"
+              }
+            }
+          ]
+        },
+        {
+          "id": "MAIL_E02_02",
+          "fromRoleId": "xu",
+          "subject": "关于三份“最终版”台账的排查要求与验收边界",
+          "timestamp": "09:26",
+          "actId": "act-3",
+          "body": "{{hero.shortName}}，下班前给我交一份正式排查交接：\n1. 单元格级冲突清单与 394→150 元（差额 244 元）算术复核；\n2. 文件共享与集中 DBMS 的治理对比及五类岗位最小权限清单（严禁仓库改单价、严禁普通岗硬删订单）；\n3. 严格区分“技术已核实”与“4 项待业务确认值”，绝不替合作社或仓库拍板。",
+          "attachments": [],
+          "replyMode": "evidence-form",
+          "requiredEvidenceKeys": [
+            "e02_prediction",
+            "e02_error_fix",
+            "e02_core_action",
+            "e02_business_impact"
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        {
+          "id": "CH_E02_PROJECT",
+          "name": "湘农鲜达 · 项目协同群",
+          "members": [
+            "xu",
+            "lu",
+            "zhou",
+            "chen",
+            "tang",
+            "warehouse"
+          ]
+        },
+        {
+          "id": "CH_E02_PEER_DM",
+          "name": "研发一组 · 邻座私聊",
+          "members": [
+            "chen",
+            "tang"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "IM_E02_01",
+          "channelId": "CH_E02_PROJECT",
+          "senderRoleId": "zhou",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "三份台账刚发邮箱了！{{hero.shortName}}你快看看，为什么 394 块一下子变成 150 块了？"
+        },
+        {
+          "id": "IM_E02_02",
+          "channelId": "CH_E02_PEER_DM",
+          "senderRoleId": "partner",
+          "actId": "act-2",
+          "triggerOn": "act-enter",
+          "text": "{{hero.shortName}}，别光盯着陈老师的地址和箱数，把 v1 和 v3 的行数、单价列也对齐改一下试试，冲突数会实时跳出来！"
+        },
+        {
+          "id": "IM_E02_03",
+          "channelId": "CH_E02_PROJECT",
+          "senderRoleId": "lu",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "e02_dbms_blocked_violation",
+          "text": "看到了吗？切到集中 DBMS 后，仓库试图改单价和整行硬删都会被权限系统直接拦下，这才是 K009 安全性与并发控制的真实威力。"
+        },
+        {
+          "id": "IM_E02_04",
+          "channelId": "CH_E02_PROJECT",
+          "senderRoleId": "xu",
+          "actId": "act-4",
+          "triggerOn": "event",
+          "triggerEvent": "e02_handoff_ready",
+          "text": "{{hero.name}}的差异清单、权限矩阵和 4 项待业务确认项非常清晰，没有越权拍板，准予通过工单 T01-E02 验收。"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "研发一组值班手册 · E02 数据管理与 DBMS 治理",
+      "sections": [
+        {
+          "id": "hb-e02-concepts",
+          "title": "一表辨六概念（K003–K008）",
+          "content": "- 数据（K003）：表中的具体值（58、3、梅溪湖路66号、模拟专线-0101）。\n- 数据库 DB（K004）：集中存储、低冗余、全团队共用一份的结构化数据集合。\n- DBMS（K005）：位于用户与操作系统之间，负责并发控制、完整性、安全性与故障恢复的软件。\n- 数据库系统 DBS（K006）与组成（K007）：DB + DBMS 及工具 + 应用程序 + DBA 与用户。\n- DBA（K008）：负责规划结构、最小权限授权、运行监控与备份恢复的专业角色。",
+          "checklist": [
+            {
+              "id": "chk-e02-1",
+              "label": "复现盲信 v3 的丢失更新与越权改价事故",
+              "stepId": "e02_error_fix"
+            },
+            {
+              "id": "chk-e02-2",
+              "label": "动态修改表单元格，观察冲突数与受影响单据实时变化",
+              "stepId": "e02_core_action"
+            }
+          ]
+        },
+        {
+          "id": "hb-e02-perm",
+          "title": "五类岗位最小权限红线（K008/K009）",
+          "content": "1. 运营（老周）：可维护客户地址与合作社资料，不可覆写仓库实发箱数。\n2. 仓库（老赵）：仅可读写发货数量与物流状态，严禁改成交单价与硬删订单。\n3. DBA（陆工）：负责模式定义、角色授权、审计日志与备份恢复。\n4. 主管（许岚）：只读审计与审批变更。\n5. 实习生（{{hero.name}}/{{partner.name}}）：只读核查与在隔离沙盒演练，不越权替业务方拍板。"
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "桥头合作社三份“最终版”台账与算术核验单",
+      "items": [
+        {
+          "id": "bv-e02-summary",
+          "label": "三版账面金额算术闭环（394 → 150 元）",
+          "kind": "diff",
+          "data": {
+            "v1TotalYuan": 394,
+            "v2TotalYuan": 394,
+            "v3TotalYuan": 150,
+            "dropTotalYuan": 244,
+            "breakdown": [
+              "R01 数量 5→3 箱（按 ¥58 计少 ¥116）",
+              "R01 剩余 3 箱单价 ¥58→¥50 越权误改（少 ¥24）",
+              "R02 林老师 2 箱礼盒（¥52/箱）整行被删（漏计 ¥104）",
+              "116 + 24 + 104 = 244 元，394 - 244 = 150 元"
+            ]
+          },
+          "notes": "算术复核为沙盒实算结果，动态修改任一表格的数量或单价均会重新计算。"
+        },
+        {
+          "id": "bv-e02-pending",
+          "label": "四项待业务确认清单（技术不可越权拍板）",
+          "kind": "document",
+          "data": {
+            "pendingConfirmations": [
+              "R01 实发数量：合作社接单 5 箱 vs 仓库实发 3 箱（移交 E03 核实同名顾客与物流凭据）",
+              "桥头合作社唯一有效电话：模拟专线-0101 vs 模拟专线-0999",
+              "R01 成交单价：书面确认恢复原价 ¥58/箱（撤销仓库误改 ¥50/箱）",
+              "R02 林老师 2 箱礼盒（¥104）：从底表找回后确认下午排车计划"
+            ]
+          }
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E02 冲突溯源与权限治理交接验收台",
+      "targetRoleId": "xu",
+      "exportTitle": "星火数科_E02_多表冲突溯源与DBMS权限治理交接单",
+      "checklist": [
+        {
+          "id": "ho-e02-1",
+          "label": "完成三份“最终版”盲选后果预测",
+          "stepKind": "prediction",
+          "evidenceKey": "e02_prediction"
+        },
+        {
+          "id": "ho-e02-2",
+          "label": "复现盲用 v3 丢失更新与仓库越权改价错误，并切换集中 DBMS 修复拦截",
+          "stepKind": "reproducibleErrorAndFix",
+          "evidenceKey": "e02_error_fix"
+        },
+        {
+          "id": "ho-e02-3",
+          "label": "动态编辑台账并完成可信源合并、冲突归零与五岗位权限配置",
+          "stepKind": "coreAction",
+          "evidenceKey": "e02_core_action"
+        },
+        {
+          "id": "ho-e02-4",
+          "label": "用 244 元账面差额与 5 类冲突解释为何需要 DBMS 及 4 项业务边界",
+          "stepKind": "businessImpact",
+          "evidenceKey": "e02_business_impact"
+        },
+        {
+          "id": "ho-e02-5",
+          "label": "向研发主管许岚提交完整核查回信与岗位权限清单",
+          "stepKind": "deliverable",
+          "evidenceKey": "e02_deliverable"
+        }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e02-predict",
+      "actId": "act-1",
+      "prompt": "09:15 老周基于 09:10 底表改了陈老师新地址（梅溪湖路66号），09:18 仓库同样基于 09:10 底表改了数量为 3 箱并保存为“真的最终版”。直接按 v3 发货，地址会是新地址还是旧地址？",
+      "choices": [
+        {
+          "id": "pred-old-lost",
+          "label": "会退回旧地址麓山南路18号——v3 覆盖丢掉了 v2 的修改，且不能盲用任一份整表覆盖",
+          "feedback": "预测正确！并发基于同一旧底表修改会产生丢失更新，接下来用比对器验证具体还藏着哪些隐患。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-new-auto",
+          "label": "会自动保留新地址梅溪湖路66号——Excel 会自动合并两个人的修改",
+          "feedback": "本地散落的 Excel 副本不会自动合并单元格修改！打开比对器亲眼验证一下 v3 里的 G2 单元格吧。",
+          "isRecommended": false
+        }
+      ],
+      "evidenceKey": "e02_prediction"
+    },
+    "coreAction": {
+      "id": "step-e02-core",
+      "actId": "act-2",
+      "toolId": "db.conflict-slips",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在多表冲突比对器中修改业务记录实时观察冲突数与受影响单据变化，切换至集中 DBMS 模式，完成可信源合并、五岗位最小权限设定与 K003–K008 概念配对。",
+      "sampleValidInput": {
+        "action": "reconcile_and_configure",
+        "mode": "centralized_dbms",
+        "trustedSelections": {
+          "R01.address": "v2",
+          "R01.unitPrice": "v1",
+          "R01.qty": "pending_confirm",
+          "R01.coopPhone": "pending_confirm",
+          "R02.row": "restore_from_v1"
+        },
+        "rolePermissions": {
+          "zhou": [
+            "address",
+            "coopPhone",
+            "unitPrice"
+          ],
+          "warehouse": [
+            "qty",
+            "status"
+          ],
+          "lu": [
+            "schema_ddl",
+            "role_grants",
+            "backup_restore"
+          ],
+          "xu": [
+            "read_audit",
+            "approve_change"
+          ],
+          "intern": [
+            "read_sandbox"
+          ]
+        }
+      },
+      "passCriteria": "技术冲突归零、R02 恢复、仓库权限严格不含 unitPrice 与 hard_delete，且 4 项待业务确认项保持显式标注。",
+      "evidenceKey": "e02_core_action"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e02-error-fix",
+      "actId": "act-2",
+      "toolId": "db.conflict-slips",
+      "errorPrompt": "模拟文件共享模式下盲目采用 v3（或以仓库身份尝试修改 R01 单价为 50 元 / 硬删 R02），触发可复现的丢失更新与越权错误。",
+      "errorInput": {
+        "action": "apply_version_blindly",
+        "versionId": "v3"
+      },
+      "expectedErrorCode": "E02_BLIND_OVERWRITE_LOSS",
+      "fixGuidance": "不要整表覆盖！切换至集中 DBMS 模式，启用列级权限拦截仓库改价/删行，并按字段级可信来源合并修复技术冲突。",
+      "fixedInput": {
+        "action": "switch_mode",
+        "mode": "centralized_dbms"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e02_error_fix"
+    },
+    "businessImpact": {
+      "id": "step-e02-impact",
+      "actId": "act-4",
+      "prompt": "结合实时算出的 244 元账面差额（116+24+104）与受影响的两笔业务单据（R01、R02），解释为什么“给文件名加日期规范”无法替代 DBMS，并说明哪 4 项必须留给业务方确认。",
+      "linkedResultKeys": [
+        "conflictCount",
+        "affectedOrders",
+        "dropTotalYuan",
+        "blockedViolations"
+      ],
+      "rubricPoints": [
+        "说清 394→150 元（差额 244 元）中箱数、越权改价、整行误删各自占比",
+        "说明文件命名规范无法提供事务并发控制、列级权限隔离与故障日志恢复（K009）",
+        "明确单列 4 项待业务确认值，坚持研发不越权拍板"
+      ],
+      "choicesOrPrompt": "提交业务影响与 DBMS 论证摘要",
+      "evidenceKey": "e02_business_impact"
+    },
+    "deliverable": {
+      "id": "step-e02-deliver",
+      "actId": "act-4",
+      "kind": "handoff-mail-and-matrix",
+      "targetRoleId": "xu",
+      "title": "三份“最终版”台账冲突排查回信与五岗位最小权限清单（T01-E02）",
+      "requiredEvidenceKeys": [
+        "e02_prediction",
+        "e02_error_fix",
+        "e02_core_action",
+        "e02_business_impact"
+      ],
+      "acceptanceSummary": "包含单元格级冲突证据、394→150 元动态算术闭环、五岗位最小权限清单与 4 项待业务确认项。",
+      "evidenceKey": "e02_deliverable"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.conflict-slips",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "title": "多份业务记录冲突实时计算与 DBMS 集中治理台",
+      "editable": true,
+      "sources": [
+        {
+          "id": "v1_base",
+          "label": "v1_原始台账 (09:10)",
+          "role": "sales",
+          "rows": [
+            {
+              "orderId": "R01",
+              "customer": "陈老师",
+              "item": "黔阳冰糖橙",
+              "qty": 5,
+              "unitPrice": 58,
+              "status": "合作社已接单"
+            },
+            {
+              "orderId": "R02",
+              "customer": "林老师",
+              "item": "黔阳冰糖橙礼盒",
+              "qty": 2,
+              "unitPrice": 52,
+              "status": "待下午确认"
+            }
+          ]
+        },
+        {
+          "id": "v3_warehouse",
+          "label": "v3_仓库改数量_最终版 (09:18)",
+          "role": "warehouse",
+          "rows": [
+            {
+              "orderId": "R01",
+              "customer": "陈老师",
+              "item": "黔阳冰糖橙",
+              "qty": 3,
+              "unitPrice": 50,
+              "status": "本车已发完"
+            },
+            {
+              "orderId": "R02",
+              "customer": "林老师",
+              "item": "黔阳冰糖橙礼盒",
+              "qty": 0,
+              "unitPrice": 52,
+              "status": "误删待找回"
+            }
+          ]
+        }
+      ],
+      "initialVersions": {
+        "v1": {
+          "label": "v1_原始台账 (09:10)",
+          "authorRole": "lu",
+          "time": "09:10",
+          "rows": [
+            {
+              "orderId": "R01",
+              "coop": "桥头合作社",
+              "coopPhone": "模拟专线-0101",
+              "item": "黔阳冰糖橙",
+              "customer": "陈老师",
+              "address": "麓山南路18号",
+              "qty": 5,
+              "unitPrice": 58,
+              "status": "合作社已接单"
+            },
+            {
+              "orderId": "R02",
+              "coop": "桥头合作社",
+              "coopPhone": "模拟专线-0101",
+              "item": "黔阳冰糖橙礼盒",
+              "customer": "林老师",
+              "address": "橘子洲街道9号",
+              "qty": 2,
+              "unitPrice": 52,
+              "status": "待下午确认"
+            }
+          ]
+        },
+        "v2": {
+          "label": "v2_合作社改地址 (09:15)",
+          "authorRole": "zhou",
+          "time": "09:15",
+          "rows": [
+            {
+              "orderId": "R01",
+              "coop": "桥头合作社",
+              "coopPhone": "模拟专线-0101",
+              "item": "黔阳冰糖橙",
+              "customer": "陈老师",
+              "address": "梅溪湖路66号",
+              "qty": 5,
+              "unitPrice": 58,
+              "status": "合作社确认新地址"
+            },
+            {
+              "orderId": "R02",
+              "coop": "桥头合作社",
+              "coopPhone": "模拟专线-0999",
+              "item": "黔阳冰糖橙礼盒",
+              "customer": "林老师",
+              "address": "橘子洲街道9号",
+              "qty": 2,
+              "unitPrice": 52,
+              "status": "更新合作社新专线但未同步R01"
+            }
+          ]
+        },
+        "v3": {
+          "label": "v3_仓库改数量_最终版 (09:18)",
+          "authorRole": "warehouse",
+          "time": "09:18",
+          "rows": [
+            {
+              "orderId": "R01",
+              "coop": "桥头合作社",
+              "coopPhone": "模拟专线-0101",
+              "item": "黔阳冰糖橙",
+              "customer": "陈老师",
+              "address": "麓山南路18号",
+              "qty": 3,
+              "unitPrice": 50,
+              "status": "本车已发完"
+            }
+          ]
+        }
+      },
+      "conceptMatching": [
+        {
+          "kId": "K003",
+          "concept": "数据（Data）",
+          "example": "58、3、梅溪湖路66号、模拟专线-0101"
+        },
+        {
+          "kId": "K004",
+          "concept": "数据库（DB）",
+          "example": "集中存储、低冗余、全团队共用一份的湘农鲜达数据集合"
+        },
+        {
+          "kId": "K005",
+          "concept": "数据库管理系统（DBMS）",
+          "example": "负责并发控制、权限管控、完整性校验与故障恢复的软件层"
+        },
+        {
+          "kId": "K006",
+          "concept": "数据库系统（DBS）",
+          "example": "硬件+OS+DBMS+数据库+业务应用+DBA与用户的完整整体"
+        },
+        {
+          "kId": "K007",
+          "concept": "数据库系统的组成",
+          "example": "DB、DBMS及开发工具、应用程序、DBA与终端用户"
+        },
+        {
+          "kId": "K008",
+          "concept": "数据库管理员（DBA）",
+          "example": "负责规划、最小权限授权、监控与恢复演练的专业岗位"
+        }
+      ]
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E02《到底听谁的 Excel》：桥头合作社三份“最终版”台账并发覆盖导致地址丢失、电话冗余、越权改价与整行误删，通过冲突实时计算与集中 DBMS 治理对比理解 K003–K009。",
+      "allowedTopics": [
+        "丢失更新与并发覆盖",
+        "数据冗余与更新不一致",
+        "数据/DB/DBMS/DBS/DBA 概念区分",
+        "最小权限原则与审计恢复",
+        "技术事实与待业务确认项的边界"
+      ],
+      "forbiddenHints": [
+        "不得直接替代学生填写最终交接评分标准答案",
+        "不得提前剧透 E17 三社具体营收数字"
+      ]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": [
+          "最终版",
+          "覆盖",
+          "地址",
+          "v3"
+        ],
+        "roleId": "lu",
+        "answer": "v2（09:15）和 v3（09:18）都是基于 09:10 的 v1 各自修改的。v3 后保存时把整张表盖上去，就把 v2 刚改好的梅溪湖路66号静默覆盖回了麓山南路18号，这就是典型的丢失更新。"
+      },
+      {
+        "keywords": [
+          "权限",
+          "单价",
+          "仓库",
+          "删除"
+        ],
+        "roleId": "xu",
+        "answer": "按最小权限原则，仓库只应读写实发箱数与物流状态，绝对不能改成交单价（H2），也不能直接硬删除订单记录（R02）。"
+      },
+      {
+        "keywords": [
+          "DBMS",
+          "Excel",
+          "区别",
+          "概念"
+        ],
+        "roleId": "lu",
+        "answer": "Excel 文件只是散落的数据副本，停留在文件系统阶段；DBMS 是能提供并发控制、集中共享、完整性约束、权限安全与故障恢复的管理软件。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e02-01",
+        "roleId": "zhou",
+        "actId": "act-1",
+        "text": "群里八分钟冒出三份最终版 Excel，我到底该听哪份？",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e02-02",
+        "roleId": "lu",
+        "actId": "act-3",
+        "text": "文件名写最终版救不了并发覆盖，切到集中 DBMS 模式看看权限拦截和唯一来源的效果。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  },
+  "packages": {
+    "teacherDir": "public/platform/packages/E02/teacher",
+    "studentDir": "public/platform/packages/E02/student",
+    "studentZip": "public/platform/packages/E02/E02-student-package.zip"
+  }
+}

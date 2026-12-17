@@ -12,9 +12,11 @@ import {REAL_DELETE_ENABLED,REAL_DELETE_LOCKED_CODE,REAL_DELETE_LOCKED_REASON,as
 import {ask,speak,setKeys,keyStatus} from './agents.mjs'
 
 const root=path.dirname(fileURLToPath(import.meta.url))
+const platformSharedRoot=path.resolve(root,'..','platform','shared')
+const platformCoreRoot=path.resolve(root,'..','platform','core')
 const PROBE_SID='00000000-0000-4000-8000-000000000000'
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
-  '.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.wav':'audio/wav','.mp3':'audio/mpeg','.txt':'text/plain; charset=utf-8'}
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
+  '.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.wav':'audio/wav','.mp3':'audio/mpeg','.txt':'text/plain; charset=utf-8'}
 
 function parseCli(argv){
   const qa=argv.includes('--qa')
@@ -286,6 +288,24 @@ export function createAppServer({qa=false,fixture=null,sql:customSql=null}={}){
     }
 
     if(req.method!=='GET'&&req.method!=='HEAD')return send(res,405,{})
+    // AG14 阶段二：独立启动（启动第24课.cmd）同样只读映射 ../platform/shared/* 与 ../platform/core/*
+    const sharedPrefix=name.startsWith('/platform/shared/')?'/platform/shared/':name.startsWith('/shared/')?'/shared/':''
+    const corePrefix=name.startsWith('/platform/core/')?'/platform/core/':name.startsWith('/core/')?'/core/':''
+    if(sharedPrefix||corePrefix){
+      const baseDir=sharedPrefix?platformSharedRoot:platformCoreRoot
+      const sub=name.slice((sharedPrefix||corePrefix).length)
+      const ext=path.extname(sub).toLowerCase()
+      const type=mime[ext]
+      if(!type||!/^[\w./-]+\.(?:js|mjs|css|json|svg|png|jpg|webp)$/.test(sub)||sub.includes('..'))return send(res,404,{})
+      const target=path.resolve(baseDir,sub)
+      if(!fs.existsSync(target)||!fs.statSync(target).isFile())return send(res,404,{})
+      const realBase=fs.realpathSync(baseDir),realTarget=fs.realpathSync(target)
+      if(!realTarget.startsWith(realBase+path.sep))return send(res,404,{})
+      res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'})
+      if(req.method==='HEAD')return res.end()
+      fs.createReadStream(realTarget).on('error',()=>res.destroy()).pipe(res)
+      return
+    }
     const rel=name==='/'?'index.html':name.slice(1)
     const type=mime[path.extname(rel)]
     const scene=/^(?:(?:opening|living|shoulder)\/host\.js|(?:opening\/assets\/(?:(?:run|meet)\/)?|living\/assets\/|shoulder\/)[\w-]+\.(?:jpg|png|svg))$/.test(rel)

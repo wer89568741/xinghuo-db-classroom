@@ -1,0 +1,210 @@
+/* 星火数科数据库篇 · AG14 专业可计算互动实验组件统一样式（支持 1024×768 ~ 1920×1080 教室投影） */
+
+.ag14-lab-card {
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color: #15202b;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 360px;
+  overflow: hidden;
+  font-size: 13.5px;
+  box-sizing: border-box;
+}
+
+.ag14-lab-card *, .ag14-lab-card *::before, .ag14-lab-card *::after {
+  box-sizing: border-box;
+}
+
+.ag14-lab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, #eff4fb 0%, #e2eaf6 100%);
+  border-bottom: 1px solid #c5d1e2;
+  flex: none;
+}
+
+.ag14-lab-head h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #10243e;
+}
+
+.ag14-lab-body {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ag14-lab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ag14-btn {
+  padding: 5px 11px;
+  border: 1px solid #9db0c8;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #162638;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ag14-btn:hover:not(:disabled) {
+  background: #e6f2ff;
+  border-color: #0078d4;
+}
+
+.ag14-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ag14-btn.primary {
+  background: #0078d4;
+  border-color: #0066b8;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ag14-btn.primary:hover:not(:disabled) {
+  background: #0062ad;
+}
+
+.ag14-btn.danger {
+  background: #fff1f0;
+  border-color: #e69a94;
+  color: #a51616;
+}
+
+.ag14-btn.warn {
+  background: #fff8e6;
+  border-color: #dfb464;
+  color: #7d4a00;
+}
+
+.ag14-input, .ag14-select, .ag14-textarea {
+  padding: 4px 8px;
+  border: 1px solid #a7b6c9;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #15202b;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.ag14-textarea {
+  width: 100%;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  min-height: 92px;
+  resize: vertical;
+}
+
+.ag14-panel {
+  background: #ffffff;
+  border: 1px solid #d5dee9;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.ag14-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.ag14-status-ok {
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #e6f4ea;
+  border: 1px solid #9fd3ae;
+  color: #115a29;
+  font-weight: 500;
+}
+
+.ag14-status-err {
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #fce8e6;
+  border: 1px solid #e6a29e;
+  color: #9b1616;
+  font-weight: 500;
+}
+
+.ag14-status-warn {
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #fef7e0;
+  border: 1px solid #ebd082;
+  color: #7c4a00;
+  font-weight: 500;
+}
+
+.ag14-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.ag14-table th, .ag14-table td {
+  border: 1px solid #d4dce6;
+  padding: 5px 8px;
+  text-align: left;
+}
+
+.ag14-table th {
+  background: #f1f5fa;
+  font-weight: 600;
+}
+
+.ag14-table tr.is-conflict td, .ag14-table tr.is-spurious td {
+  background: #fff0ee;
+}
+
+.ag14-table tr.is-active td {
+  background: #e5f3ff;
+  font-weight: 600;
+}
+
+.ag14-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #e8eef7;
+  color: #1f3b5c;
+  margin-right: 4px;
+}
+
+.ag14-chip.pk { background: #fef3c7; color: #92400e; }
+.ag14-chip.fk { background: #dbeafe; color: #1e40af; }
+.ag14-chip.lock-x { background: #fee2e2; color: #991b1b; }
+.ag14-chip.lock-s { background: #dcfce7; color: #166534; }
+
+.ag14-pre {
+  margin: 0;
+  padding: 8px 10px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 4px;
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 12px;
+  overflow: auto;
+  white-space: pre-wrap;
+}

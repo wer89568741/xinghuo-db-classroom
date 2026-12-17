@@ -1,0 +1,376 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "dummy-ext-test",
+    "episodeId": "D01",
+    "lessonNo": 1,
+    "week": 1,
+    "title": "数字逻辑门与半加器信号验证",
+    "storyTitle": "报警电路误触发排查",
+    "subtitle": "非数据库学科扩展性验证样例：组合逻辑真值表实算与错接排障",
+    "tickets": ["HW-01"],
+    "knowledgePoints": ["DL01", "DL02"],
+    "stageId": "hw-stage1",
+    "stageLabel": "硬件验证 · 组合逻辑",
+    "room": "硬件实验台",
+    "format": "理实一体",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "前45分钟完成报警逻辑预测与真值表实算，后45分钟复现错接 OR 门导致的误触发并改接 XOR+AND 半加器交付。",
+        "simplified": "直接聚焦输入组合 (1,1) 的进位与和输出对比，完成核心排障。",
+        "extended": "增加第三路传感器 Cin 扩展讨论全加器逻辑。",
+        "compressed": "跳过背景对话，直接开展误触发复现与修复验证。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "not_applicable",
+    "rationale": "本插件为数字逻辑与硬件信号学科验证样例，不涉及关系型数据库，用于证明平台核心零数据库硬编码。",
+    "sandboxLabel": "沙盒实算"
+  },
+  "opening": {
+    "page1": {
+      "badge": "扩展验证课 D01 · 非数据库学科",
+      "title": "报警电路误触发排查",
+      "subtitle": "数字逻辑门与半加器组合电路实算",
+      "tagline": "两路温控传感器同时拉高时，为什么值班指示灯没有正确区分单路与双路告警？",
+      "heroImage": "/assets/hall-campus-hero.jpg",
+      "theme": "circuit-slate"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "obj-dl1",
+          "text": "能够预测 A、B 两路信号在 AND、OR、XOR 三种逻辑门下的输出差异。",
+          "knowledgePoints": ["DL01"],
+          "observableEvidence": "完成逻辑门输出预测记录"
+        },
+        {
+          "id": "obj-dl2",
+          "text": "能够在电路沙盒中改变输入与门电路配置，复现 OR 门误判并修正为半加器（XOR+AND）。",
+          "knowledgePoints": ["DL01", "DL02"],
+          "observableEvidence": "沙盒实时重算的错误拦截与修复后四行真值表全绿证据"
+        },
+        {
+          "id": "obj-dl3",
+          "text": "能够结合真值表输出向硬件主管解释信号误触发对设备安全的影响并提交排障单。",
+          "knowledgePoints": ["DL02"],
+          "observableEvidence": "可检查的硬件排障交接单"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "lin",
+        "name": "林知夏",
+        "shortName": "知夏",
+        "seat": "L1",
+        "deskLabel": "硬件测试台 · L1 工位",
+        "partnerId": "shen",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": { "x": 0.38, "y": 0.52 }
+      },
+      {
+        "id": "shen",
+        "name": "沈宁",
+        "shortName": "沈宁",
+        "seat": "L2",
+        "deskLabel": "硬件测试台 · L2 工位",
+        "partnerId": "lin",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": { "x": 0.62, "y": 0.52 }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "chief_wu",
+        "name": "吴明德",
+        "title": "硬件测试主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "接收硬件工单与信号预测",
+      "suggestedMinutes": 20,
+      "location": "office",
+      "summary": "{{hero.name}}与邻座{{partner.name}}收到温控板误报工单，先预测两路高电平 (1,1) 时的门电路响应。",
+      "unlockApps": ["mail", "handbook", "business-viewer"],
+      "dialogue": [
+        {
+          "id": "d1",
+          "speakerRoleId": "chief_wu",
+          "text": "{{hero.shortName}}，{{partner.shortName}}在{{partner.seat}}台已经拉好测试波形了。两路传感器都为 1 时，单路警示灯和双路紧急灯混在一起了，先做预测再进实验台。"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "起始幕：已接收温控板误报工单 HW-01。",
+        "allowAutoReplayInRealEnv": false,
+        "simulatedStatePatch": { "completedSteps": [] }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "复现错接 OR 门故障并实算真值表",
+      "suggestedMinutes": 35,
+      "location": "desktop",
+      "summary": "打开逻辑电路沙盒，复现错将 Sum 门接成 OR 导致的 (1,1)->(1,1) 冲突，改为 XOR+AND 完成四组输入实算。",
+      "unlockApps": ["mail", "chat", "handbook", "business-viewer", "lab", "handoff-desk"],
+      "dialogue": [
+        {
+          "id": "d2",
+          "speakerRoleId": "chief_wu",
+          "text": "{{hero.shortName}}，先把 Sum 门设成 OR 跑一遍 (A=1, B=1) 留存故障证据，再改回 XOR 跑全四组输入。"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐预测阶段状态，直接进入逻辑电路实验台排查故障。",
+        "allowAutoReplayInRealEnv": false,
+        "simulatedStatePatch": { "completedSteps": ["d01_predict"] }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "解释设备安全影响与提交排障单",
+      "suggestedMinutes": 35,
+      "location": "desktop",
+      "summary": "用四组真值表实算证据解释为何不能用 OR 代替 XOR，并在交接台向吴主管提交排障单。",
+      "unlockApps": ["mail", "chat", "handbook", "business-viewer", "lab", "handoff-desk"],
+      "dialogue": [
+        {
+          "id": "d3",
+          "speakerRoleId": "chief_wu",
+          "text": "{{hero.name}}，把真值表核验结果写进排障交接单发给我，今天这个板子就可以签字放行了。"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐模拟实验证据，直接进入业务影响解释与排障交接。",
+        "allowAutoReplayInRealEnv": false,
+        "simulatedStatePatch": { "completedSteps": ["d01_predict", "d01_error_fix", "d01_core_action"] }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "circuit-grid",
+    "theme": "dark-slate",
+    "icons": [
+      { "id": "ico-lab", "appId": "lab", "label": "逻辑电路实验台", "icon": "⚡" },
+      { "id": "ico-mail", "appId": "mail", "label": "硬件邮箱", "icon": "✉️" },
+      { "id": "ico-chat", "appId": "chat", "label": "测试群聊", "icon": "💬" },
+      { "id": "ico-handbook", "appId": "handbook", "label": "电路规范手册", "icon": "📘" },
+      { "id": "ico-biz", "appId": "business-viewer", "label": "传感器波形单", "icon": "📋" },
+      { "id": "ico-handoff", "appId": "handoff-desk", "label": "排障交接台", "icon": "✅" },
+      { "id": "ico-files", "appId": "file-explorer", "label": "此电脑", "icon": "🖥️" }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟硬件盘 (V:) · 逻辑实验台",
+      "folders": [
+        { "path": "V:/HW-01", "label": "HW-01 波形与引脚清单" }
+      ],
+      "files": [
+        {
+          "id": "f-pinout",
+          "path": "V:/HW-01/sensor-pinout.txt",
+          "name": "sensor-pinout.txt",
+          "ext": ".txt",
+          "sizeLabel": "1.2 KB",
+          "modifiedAt": "09:05",
+          "content": "Pin A: 主温控传感器\nPin B: 备温控传感器\nOut Sum: 单路异常指示 (期望 A XOR B)\nOut Carry: 双路紧急切断 (期望 A AND B)",
+          "isVirtual": true,
+          "deletableInRecycleBin": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-hw-01",
+          "fromRoleId": "chief_wu",
+          "subject": "[工单 HW-01] 温控板双路高电平指示冲突排查",
+          "timestamp": "09:02",
+          "actId": "act-1",
+          "body": "{{hero.name}}（{{hero.seat}}）：请与{{partner.name}}协同复核温控板逻辑门接法，确认输入 (1,1) 时 Sum=0 且 Carry=1，避免单路灯与双路紧急灯同时误亮。",
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "rep-or",
+              "label": "直接用 OR 门同时驱动单路与双路灯",
+              "isCorrect": false,
+              "feedback": "错误：当 A=1 且 B=1 时，OR 门输出 1，会与双路紧急信号重叠导致误判。"
+            },
+            {
+              "id": "rep-half-adder",
+              "label": "使用 XOR 输出单路差异(Sum)，AND 输出双路告警(Carry)，并附四组真值表实测证据",
+              "isCorrect": true,
+              "feedback": "正确！请进入逻辑电路实验台先复现 OR 门错接，再验证半加器四组真值表。"
+            }
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        { "id": "hw-group", "name": "硬件测试一组", "members": ["lin", "shen", "chief_wu"] }
+      ],
+      "messages": [
+        {
+          "id": "chat-1",
+          "channelId": "hw-group",
+          "senderRoleId": "chief_wu",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "{{hero.shortName}}，实验台已通模拟电源，记得先复现 OR 错接现象，再改回 XOR。"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "组合逻辑排障规范",
+      "sections": [
+        {
+          "id": "sec-1",
+          "title": "半加器真值表验收标准",
+          "content": "输入 (A, B) 对应输出 (Sum = A XOR B, Carry = A AND B)：(0,0)->(0,0)、(0,1)->(1,0)、(1,0)->(1,0)、(1,1)->(0,1)。",
+          "checklist": [
+            { "id": "chk-1", "label": "完成 (1,1) 预测" },
+            { "id": "chk-2", "label": "复现 OR 门错接故障" },
+            { "id": "chk-3", "label": "修复为 XOR+AND 并通过四组真值表校验" }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "传感器期望响应表",
+      "items": [
+        {
+          "id": "tbl-truth",
+          "label": "温控板预期响应规格",
+          "kind": "table",
+          "data": {
+            "columns": ["A", "B", "期望单路灯(Sum)", "期望紧急灯(Carry)"],
+            "rows": [
+              [0, 0, 0, 0],
+              [0, 1, 1, 0],
+              [1, 0, 1, 0],
+              [1, 1, 0, 1]
+            ]
+          }
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "HW-01 硬件排障交接台",
+      "targetRoleId": "chief_wu",
+      "exportTitle": "HW-01_组合逻辑排障交接单",
+      "checklist": [
+        { "id": "h1", "label": "完成逻辑门输出预测", "stepKind": "predict", "evidenceKey": "d01_predict" },
+        { "id": "h2", "label": "复现 OR 错接误触发并修复为 XOR", "stepKind": "error_fix", "evidenceKey": "d01_error_fix" },
+        { "id": "h3", "label": "沙盒实算通过四组半加器真值表", "stepKind": "core_action", "evidenceKey": "d01_core_action" },
+        { "id": "h4", "label": "解释信号重叠对硬件安全的影响", "stepKind": "business_impact", "evidenceKey": "d01_impact" },
+        { "id": "h5", "label": "提交排障交接单", "stepKind": "deliverable", "evidenceKey": "d01_deliverable" }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-predict",
+      "actId": "act-1",
+      "prompt": "当两路温控传感器输入均为高电平 (A=1, B=1) 时，如果单路灯误接了 OR 门，Sum 与 Carry 会输出什么？",
+      "choices": [
+        { "id": "c1", "label": "Sum=0, Carry=1（正常区分）", "isRecommended": false, "feedback": "不对，OR(1,1) 输出为 1，而不是 0。" },
+        { "id": "c2", "label": "Sum=1, Carry=1（双灯误重叠）", "isRecommended": true, "feedback": "预测准确！OR(1,1)=1 会导致单路灯和双路紧急灯同时亮起，掩盖精确故障状态。" }
+      ],
+      "evidenceKey": "d01_predict"
+    },
+    "coreAction": {
+      "id": "step-core",
+      "actId": "act-2",
+      "toolId": "dummy.circuit-lab",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在逻辑电路实验台中配置 Sum=XOR、Carry=AND，并运行全真值表校验。",
+      "evidenceKey": "d01_core_action"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-err",
+      "actId": "act-2",
+      "toolId": "dummy.circuit-lab",
+      "errorPrompt": "先将 Sum 门设置为 OR 并执行校验，观察 (1,1) 行的误触发报错，再修改为 XOR 重新验证。",
+      "expectedErrorCode": "GATE_TRUTH_MISMATCH",
+      "fixGuidance": "将 Sum 门从 OR 改回 XOR，使 (1,1) 时 Sum=0、Carry=1。",
+      "evidenceKey": "d01_error_fix"
+    },
+    "businessImpact": {
+      "id": "step-impact",
+      "actId": "act-3",
+      "prompt": "为什么在双路温控电路里，必须严格区分单路异或(XOR)与双路与(AND)输出？",
+      "rubricPoints": ["避免单路预警与双路紧急断电信号混淆", "保证四组状态互不重叠且可溯源"],
+      "evidenceKey": "d01_impact"
+    },
+    "deliverable": {
+      "id": "step-deliver",
+      "actId": "act-3",
+      "kind": "handoff-report",
+      "targetRoleId": "chief_wu",
+      "title": "HW-01 组合逻辑门排障交接单",
+      "requiredEvidenceKeys": ["d01_predict", "d01_error_fix", "d01_core_action", "d01_impact"],
+      "evidenceKey": "d01_deliverable"
+    }
+  },
+  "lab": {
+    "pluginId": "dummy-ext-test",
+    "primaryToolId": "dummy.circuit-lab",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "defaultSumGate": "OR",
+      "defaultCarryGate": "AND",
+      "availableGates": ["XOR", "OR", "AND", "NAND", "NOR"]
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "非数据库学科扩展测试课：排查温控板半加器逻辑门误接故障。",
+      "allowedTopics": ["逻辑门", "真值表", "半加器", "异或", "与门"]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": ["异或", "XOR", "OR", "区别"],
+        "roleId": "chief_wu",
+        "answer": "当 A=1 且 B=1 时，OR 输出 1 而 XOR 输出 0，因此半加器的本位和必须使用 XOR。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "v-d01-1",
+        "roleId": "chief_wu",
+        "actId": "act-1",
+        "text": "先把两路传感器同时拉高的情况预测清楚，再去电路台实算验证。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  }
+}

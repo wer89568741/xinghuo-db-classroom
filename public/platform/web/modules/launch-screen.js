@@ -260,6 +260,12 @@ export function mountLaunchScreen(container, ctx = {}) {
     menuList.appendChild(item.li);
   }
   navEl.appendChild(menuList);
+  if (ctx.legacy && ctx.importLegacy) {
+    const old = createMenuButton({action:'recover-old',title:'读取旧版课堂',sub:'另存为独立模拟副本，保留原档',stagger:6});
+    old.btn.addEventListener('click', () => ctx.importLegacy(ctx.legacy));
+    menuList.appendChild(old.li);
+    menuItems.push(old);
+  }
 
   leftEl.append(headerEl, navEl);
   mainEl.append(leftEl, rightEl);

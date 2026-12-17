@@ -1,0 +1,944 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E12",
+    "lessonNo": 12,
+    "week": 6,
+    "title": "实验三 · 表的数据操作",
+    "storyTitle": "全场一元，老板知道吗",
+    "subtitle": "保留误改现场、独立副本显式事务回滚与“先查后改 / 先查后删”数据安全实操",
+    "tickets": [
+      "T05"
+    ],
+    "knowledgePoints": [
+      "K173",
+      "K078",
+      "K079",
+      "K080"
+    ],
+    "stageId": "stage4",
+    "stageLabel": "第四阶段 · 规范化与数据操作安全",
+    "room": "机房",
+    "format": "实验",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "90分钟完整实验：全场一元误改复盘 → 显式事务复现无WHERE影响3行并ROLLBACK复原 → 先SELECT锁定1行后定向UPDATE(1,3,4) → 显式列名INSERT P4与定向DELETE P4闭环 → 许岚四要素回信与值班手册沉淀",
+        "simplified": "精简保底路线：聚焦无WHERE误改(1,1,1)、ROLLBACK复原(2,3,4)与先查后改定向更新(1,3,4)",
+        "extended": "拓展深度路线：增加重复主键P1、负价格-2、条件过宽(Price>=2)及无WHERE DELETE全表清空事务救回演练",
+        "compressed": "45分钟压缩路线：直接进入独立副本执行事务回滚、先查后改与增删闭环，最后汇总四要素交接"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "applicable_pending_live",
+    "rationale": "本课为机房 DML 实验课，涉及显式事务 BEGIN/ROLLBACK、SELECT 预览影响行、UPDATE、INSERT 与 DELETE 实操及主键/CHECK 拦截，适用真实 SQL Server；本轮已完成沙盒实算与受控前缀适配，隔离实库执行待机房环境接入后验证。",
+    "sandboxLabel": "沙盒实算",
+    "liveAdapterConfig": {
+      "lessonPrefix": "XH24_T_E12_",
+      "allowWriteOps": true,
+      "precheckSummary": "课前只读核查独立前缀库 XH24_T_E12_ 权限与 Product 样本表状态，严禁触碰受保护五库。",
+      "expectedObjects": [
+        "Product"
+      ]
+    }
+  },
+  "opening": {
+    "page1": {
+      "badge": "第 12 课 · 第 6 周 · 工单 T05 · 机房实验三",
+      "title": "全场一元，老板知道吗",
+      "subtitle": "SQL 明明执行成功没有红色报错，却显示 3 rows affected——三款水果全变一元了！",
+      "tagline": "先预览影响行 · 显式事务止损 · 先查后改 / 先查后删",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "spark-office-day"
+    },
+    "page2": {
+      "heading": "本课可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E12_1",
+          "text": "在独立练习副本（P1=2、P2=3、P3=4）复现漏写 WHERE 或条件过宽的 UPDATE 误操作，通过影响行数（3 行）与全表回查（1,1,1）定位事故并用显式事务 ROLLBACK 复原。",
+          "knowledgePoints": [
+            "K173",
+            "K079"
+          ],
+          "observableEvidence": "事务内执行无 WHERE UPDATE 观察到 affected=3 与 (1,1,1)，执行 ROLLBACK 后精确回查恢复 (2,3,4)。"
+        },
+        {
+          "id": "OBJ_E12_2",
+          "text": "严格遵循“先查后改”铁律：先用同一 WHERE 执行 SELECT 预览确认仅命中 P1（1 行，原价 2），再执行定向 UPDATE 并回查确认价格向量为 (1,3,4)。",
+          "knowledgePoints": [
+            "K079"
+          ],
+          "observableEvidence": "预览查询返回 1 行 P1，紧随其后的定向 UPDATE 影响 1 行且全表回查 P1=1、P2=3、P3=4。"
+        },
+        {
+          "id": "OBJ_E12_3",
+          "text": "完成显式列名 INSERT 新品 P4（3→4 行）、重复主键/负价反例验证及先查后删定向 DELETE P4（4→3 行），向许岚提交四要素证据链并补录值班手册。",
+          "knowledgePoints": [
+            "K078",
+            "K080",
+            "K173"
+          ],
+          "observableEvidence": "INSERT/DELETE 各影响 1 行，异常写入被拒，最终表行数回落 3 行且价格洁净保持 (1,3,4)。"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": {
+          "x": 0.36,
+          "y": 0.52
+        }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": {
+          "x": 0.62,
+          "y": 0.52
+        }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "测试工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "sharp"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "截屏保现场：三款商品齐变一元",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "测试商城原计划只把 P1 橙子调成 1 元，执行不带 WHERE 的 UPDATE 后三款水果齐刷刷变成 1 元；{{partner.name}}按下截屏保现场，提醒{{hero.name}}先看受影响行数 3 行，绝不凭记忆乱改。",
+      "unlockApps": [
+        "mail",
+        "chat",
+        "business-viewer",
+        "handbook"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "sending-alert",
+          "mood": "focused"
+        },
+        {
+          "roleId": "lu",
+          "activity": "coaching",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e12-1",
+          "speakerRoleId": "partner",
+          "text": "{{hero.shortName}}，别急着重敲！先看终端那句 3 rows affected——三款水果全变成 1 元了，我先把现场截下来。",
+          "mood": "alert",
+          "voiceLineId": "vl-e12-01"
+        },
+        {
+          "id": "dlg-e12-2",
+          "speakerRoleId": "xu",
+          "text": "先把误改截图留好，别凭记忆手敲把 P2、P3 改回去。进个人独立副本演练事务回滚和“先查后改”，拿前后回查证据向我汇报。",
+          "mood": "focused",
+          "voiceLineId": "vl-e12-02"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "独立副本 db-e12.1 初始三款商品：P1 黔阳冰糖橙 2 元、P2 湘西猕猴桃 3 元、P3 炎陵黄桃 4 元。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行前置 DML，请先核查 XH24_T_E12_ 独立副本三行价格为 (2,3,4)。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "显式事务止损与“先查后改”定向更新",
+      "suggestedMinutes": 30,
+      "location": "desktop",
+      "summary": "开启显式事务复现无 WHERE 误改（3 行受影响 → 1,1,1），立即 ROLLBACK 精确复原 (2,3,4)；随后严格执行 SELECT 锁定 P1(1行) + 同条件 UPDATE，回查验证 (1,3,4)。",
+      "unlockApps": [
+        "db.ssms",
+        "chat",
+        "business-viewer",
+        "handbook"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "lu",
+          "activity": "guiding-tx",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e12-3",
+          "speakerRoleId": "lu",
+          "text": "高风险写操作前先 BEGIN TRANSACTION。看到影响行数等于 3 而不是预期的 1，立刻 ROLLBACK，一秒救回 (2,3,4)。",
+          "mood": "calm",
+          "voiceLineId": "vl-e12-03"
+        },
+        {
+          "id": "dlg-e12-4",
+          "speakerRoleId": "lu",
+          "text": "复原后记住铁律：先用同一个 WHERE 跑 SELECT 预览，确认只命中 P1 一行，再跑 UPDATE，最后全表回查作证。",
+          "mood": "focused",
+          "voiceLineId": "vl-e12-04"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成误改后果预测，进入独立副本显式事务回滚与先查后改实操。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下禁止自动执行事务或更新，请手动核对起点 (2,3,4)。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e12_prediction"
+          ],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "显式列名 INSERT 与先查后删定向 DELETE",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "苏瑾加入验收：在独立副本执行显式列名 INSERT 新品 P4（3→4 行），实测重复主键 P1 与负价格 -2 被拒，再先 SELECT 核对 P4 后定向 DELETE（4→3 行），并演练无 WHERE DELETE 事务救回。",
+      "unlockApps": [
+        "db.ssms",
+        "chat",
+        "handbook"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "su",
+          "activity": "qa-testing",
+          "mood": "sharp"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e12-5",
+          "speakerRoleId": "su",
+          "text": "改价稳住了，顺手把增和删也走通：显式写列名插一条新品 P4，再测一下重复主键和负价，最后按主键把 P4 干净删掉。",
+          "mood": "sharp",
+          "voiceLineId": "vl-e12-05"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成事务回滚与先查后改定向更新 P1=1（全表 1,3,4），进入 INSERT / DELETE 闭环验收。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下不自动补跑 UPDATE，请确认当前表价格为 (1,3,4) 后继续。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e12_prediction",
+            "e12_error_and_fix"
+          ],
+          "labStatePatch": {
+            "mistakePreserved": true,
+            "rollbackVerified": true,
+            "previewBeforeUpdateVerified": true,
+            "fixedUpdateVerified": true
+          }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "四要素事故复盘回信与值班手册沉淀",
+      "suggestedMinutes": 20,
+      "location": "office",
+      "summary": "向许岚提交四要素证据链（限定独立副本、诚实说明 3 行影响、先查 1 行与回查 1,3,4、增删闭环），并将《增删改四步防呆清单》正式写入值班手册。",
+      "unlockApps": [
+        "mail",
+        "handoff-desk",
+        "handbook",
+        "db.ssms"
+      ],
+      "characterActivities": [
+        {
+          "roleId": "xu",
+          "activity": "reviewing-evidence",
+          "mood": "focused"
+        },
+        {
+          "roleId": "su",
+          "activity": "confirming-checklist",
+          "mood": "calm"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e12-6",
+          "speakerRoleId": "xu",
+          "text": "{{hero.name}}，事故本身在测试副本发现是好事，关键是能不能拿前后回查证据证明范围没扩大，并把“先查后改”写进值班手册。",
+          "mood": "focused",
+          "voiceLineId": "vl-e12-06"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "增删改查与误操作回滚全套证据齐备，进入许岚四要素复盘回信与交接。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下仅展示交接台，请确保前后回查截图已留档。",
+        "simulatedStatePatch": {
+          "completedSteps": [
+            "e12_prediction",
+            "e12_core_dml",
+            "e12_error_and_fix"
+          ],
+          "labStatePatch": {
+            "mistakePreserved": true,
+            "rollbackVerified": true,
+            "previewBeforeUpdateVerified": true,
+            "fixedUpdateVerified": true,
+            "insertVerified": true,
+            "deleteVerified": true
+          }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "spark-desktop-light",
+    "theme": "light-office",
+    "icons": [
+      {
+        "id": "icon-ssms",
+        "appId": "db.ssms",
+        "label": "DML 独立副本实操台 (SSMS)",
+        "icon": "database",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-mail",
+        "appId": "mail",
+        "label": "星火邮箱",
+        "icon": "mail",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-chat",
+        "appId": "chat",
+        "label": "项目群聊",
+        "icon": "chat",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-business",
+        "appId": "business-viewer",
+        "label": "改价业务单与现场截屏",
+        "icon": "clipboard",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-handbook",
+        "appId": "handbook",
+        "label": "值班手册《改价前先查》",
+        "icon": "book",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-handoff",
+        "appId": "handoff-desk",
+        "label": "四要素交接验收台",
+        "icon": "check-square",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-files",
+        "appId": "file-explorer",
+        "label": "此电脑 (模拟盘 V:)",
+        "icon": "folder",
+        "visibleFromAct": "act-1"
+      },
+      {
+        "id": "icon-recycle",
+        "appId": "recycle-bin",
+        "label": "回收站",
+        "icon": "trash",
+        "visibleFromAct": "act-1"
+      }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科 E12 独立改价副本工作区",
+      "folders": [
+        {
+          "path": "V:/E12/Scripts",
+          "label": "DML 演练脚本"
+        },
+        {
+          "path": "V:/E12/Evidence",
+          "label": "误改截屏与回查日志"
+        }
+      ],
+      "files": [
+        {
+          "id": "file-e12-prices",
+          "path": "V:/E12/Scripts/prices.sql",
+          "name": "prices.sql",
+          "ext": "sql",
+          "sizeLabel": "0.8 KB",
+          "modifiedAt": "2026-10-15 09:05",
+          "openWith": "db.ssms",
+          "deletableInRecycleBin": false,
+          "isVirtual": true,
+          "content": "-- 初始误改草稿（漏写 WHERE 会把三款商品全改为 1 元！）\nUPDATE Product\nSET Price = 1;"
+        },
+        {
+          "id": "file-e12-safe-dml",
+          "path": "V:/E12/Scripts/safe-dml-template.sql",
+          "name": "safe-dml-template.sql",
+          "ext": "sql",
+          "sizeLabel": "1.2 KB",
+          "modifiedAt": "2026-10-15 09:15",
+          "openWith": "db.ssms",
+          "deletableInRecycleBin": false,
+          "isVirtual": true,
+          "content": "-- 先查后改标准模板\nSELECT ProductID, ProductName, Price FROM Product WHERE ProductID = 'P1';\nUPDATE Product SET Price = 1 WHERE ProductID = 'P1';\nSELECT ProductID, ProductName, Price FROM Product;"
+        },
+        {
+          "id": "file-e12-scratch",
+          "path": "V:/E12/Evidence/rollback-note.txt",
+          "name": "rollback-note.txt",
+          "ext": "txt",
+          "sizeLabel": "0.3 KB",
+          "modifiedAt": "2026-10-15 09:20",
+          "openWith": "handbook",
+          "deletableInRecycleBin": true,
+          "isVirtual": true,
+          "content": "价格轨迹记录：(2,3,4) -> 无WHERE误改(1,1,1) -> ROLLBACK(2,3,4) -> 先查后改(1,3,4)。"
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e12-xu-incident",
+          "fromRoleId": "xu",
+          "subject": "【工单 T05】测试商城“全场一元”误改复盘与四要素回执",
+          "timestamp": "09:12",
+          "actId": "act-4",
+          "body": "{{hero.name}}、{{partner.name}}：\n收到测试商城全场一元的截屏。请不要口头回复“已经改回来了”，请在独立副本完成回滚与先查后改，按四要素把范围、影响行数、回查向量和防呆规则正式回复我。",
+          "attachments": [
+            "测试商城全场一元现场截屏.png"
+          ],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt-e12-verbal",
+              "label": "已经凭记忆把 P2 和 P3 改回原价了，现在页面正常，可以直接继续。",
+              "isCorrect": false,
+              "feedback": "许岚批注：缺乏受影响行数、先查记录与前后全表回查证据，且未沉淀防呆规范，退回补充。"
+            },
+            {
+              "id": "opt-e12-four-elements",
+              "label": "四要素回执：① 限定独立测试副本 db-e12.1 未影响生产；② 诚实复盘漏写 WHERE 导致 3 rows affected (1,1,1) 并经显式事务 ROLLBACK 复原 (2,3,4)；③ 先 SELECT 锁定 P1(1行) 后定向 UPDATE 影响 1 行，全表回查 (1,3,4)，并完成 INSERT/DELETE 闭环；④ 已将《增删改四步防呆清单》写入值班手册。",
+              "isCorrect": true,
+              "feedback": "许岚确认：四要素完整、证据链无懈可击！把测试失误沉淀成团队规范，这次复盘过关。"
+            }
+          ],
+          "requiredEvidenceKeys": [
+            "e12_core_dml",
+            "e12_error_and_fix",
+            "e12_business_impact"
+          ]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        {
+          "id": "ch-e12-ops",
+          "name": "工单 T05 · 改价止损群",
+          "members": [
+            "xu",
+            "lu",
+            "su",
+            "chen",
+            "tang"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "msg-e12-1",
+          "channelId": "ch-e12-ops",
+          "senderRoleId": "partner",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "{{hero.shortName}}，测试商城页面三款水果全变 1 元了！千万别急着瞎覆盖，先看影响行数并留现场截图。",
+          "mood": "alert"
+        },
+        {
+          "id": "msg-e12-2",
+          "channelId": "ch-e12-ops",
+          "senderRoleId": "lu",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e12:overbroad-mistake",
+          "text": "看到了吧：UPDATE 漏写 WHERE 语法完全合法、不报红，直接改掉全部 3 行！如果在显式事务里，现在立刻 ROLLBACK。",
+          "mood": "calm"
+        },
+        {
+          "id": "msg-e12-3",
+          "channelId": "ch-e12-ops",
+          "senderRoleId": "su",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "e12:dml-cycle-done",
+          "text": "INSERT P4(3→4) 和定向 DELETE P4(4→3) 全过了，全表价格稳稳保持 (1,3,4)，可以给许主管发四要素回执了！",
+          "mood": "sharp"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "值班手册 · 《改价与删改前先查四步清单》",
+      "sections": [
+        {
+          "id": "hb-e12-1",
+          "title": "增删改四步防呆铁律",
+          "content": "① 高风险写操作前先开显式事务（BEGIN TRANSACTION）或使用独立副本；② UPDATE/DELETE 前必须用完全一致的 WHERE 先跑 SELECT 预览影响行数；③ 执行后立刻核对 rows affected 是否等于预期，不等则立即 ROLLBACK；④ 写完后全表或定向回查并留存前后对照证据。"
+        },
+        {
+          "id": "hb-e12-2",
+          "title": "显式列名 INSERT 与主键定向清理",
+          "content": "INSERT 必须显式写出列名列表，防止后续加列导致列序错位；测试造数清理必须按主键定向 DELETE，严禁不带 WHERE 或模糊条件删表。",
+          "checklist": [
+            {
+              "id": "chk-e12-rollback",
+              "label": "复现无 WHERE 影响 3 行 (1,1,1) 并经 ROLLBACK 复原 (2,3,4)",
+              "stepId": "e12_error_and_fix"
+            },
+            {
+              "id": "chk-e12-update",
+              "label": "先 SELECT 锁定 P1(1行) 再定向 UPDATE 达成 (1,3,4)",
+              "stepId": "e12_core_dml"
+            },
+            {
+              "id": "chk-e12-insdel",
+              "label": "完成显式 INSERT P4(3→4) 与先查后删 DELETE P4(4→3)",
+              "stepId": "e12_core_dml"
+            }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "改价业务单（db-e12.1 独立副本）与价格演变对照",
+      "items": [
+        {
+          "id": "bv-e12-products",
+          "label": "试卖商品初始价格表与目标状态",
+          "kind": "table",
+          "data": {
+            "columns": [
+              "商品编号",
+              "商品名称",
+              "初始价",
+              "无WHERE误改后",
+              "正确定向改价后"
+            ],
+            "rows": [
+              [
+                "P1",
+                "黔阳冰糖橙",
+                "2 元",
+                "1 元",
+                "1 元（目标改动）"
+              ],
+              [
+                "P2",
+                "湘西猕猴桃",
+                "3 元",
+                "1 元（误改！）",
+                "3 元（不变）"
+              ],
+              [
+                "P3",
+                "炎陵黄桃",
+                "4 元",
+                "1 元（误改！）",
+                "4 元（不变）"
+              ]
+            ]
+          },
+          "notes": "业务单明确要求：仅将 P1 黔阳冰糖橙试卖价调整为 1 元，P2、P3 价格不得变动。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "许岚四要素复盘与增删改交接台",
+      "targetRoleId": "xu",
+      "exportTitle": "E12_增删改查与误操作止损验收交接单",
+      "checklist": [
+        {
+          "id": "hd-e12-1",
+          "label": "1. 预测无 WHERE 的 UPDATE Product SET Price = 1; 的影响范围",
+          "stepKind": "prediction",
+          "evidenceKey": "e12_prediction"
+        },
+        {
+          "id": "hd-e12-2",
+          "label": "2. 完成先查后改定向 UPDATE(1,3,4)、显式 INSERT P4(3→4) 与定向 DELETE P4(4→3)",
+          "stepKind": "coreAction",
+          "evidenceKey": "e12_core_dml"
+        },
+        {
+          "id": "hd-e12-3",
+          "label": "3. 复现漏写 WHERE / 条件过宽误改（影响 3 行 → 1,1,1）并用 ROLLBACK 精确恢复 (2,3,4)",
+          "stepKind": "reproducibleErrorAndFix",
+          "evidenceKey": "e12_error_and_fix"
+        },
+        {
+          "id": "hd-e12-4",
+          "label": "4. 用影响行数与全表回查解释“无报错不等于改对范围”的业务资损风险",
+          "stepKind": "businessImpact",
+          "evidenceKey": "e12_business_impact"
+        },
+        {
+          "id": "hd-e12-5",
+          "label": "5. 向许岚提交四要素复盘回执并将防呆清单写入值班手册",
+          "stepKind": "deliverable",
+          "evidenceKey": "e12_deliverable"
+        }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e12-predict",
+      "actId": "act-1",
+      "prompt": "当前独立副本中有 P1(2元)、P2(3元)、P3(4元) 三款商品。执行漏写 WHERE 的 `UPDATE Product SET Price = 1;` 会发生什么？",
+      "choices": [
+        {
+          "id": "pred-only-p1",
+          "label": "只改 P1 一款商品（价格变为 1,3,4）。",
+          "feedback": "SQL 不会根据鼠标选中的行自动加条件，缺少 WHERE 会直接作用到整张表。",
+          "isRecommended": false
+        },
+        {
+          "id": "pred-all-three",
+          "label": "语法合法无报错，三款商品全部被改为 1 元（影响 3 行，价格变为 1,1,1）。",
+          "feedback": "判断准确！请开启显式事务复现影响 3 行并演练 ROLLBACK 止损。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-syntax-err",
+          "label": "数据库会直接报错提示缺少 WHERE 并拒绝执行。",
+          "feedback": "标准 SQL 与 SQL Server 均允许无 WHERE 的 UPDATE，这正是误改事故极具隐蔽性的原因。",
+          "isRecommended": false
+        }
+      ],
+      "evidenceKey": "e12_prediction"
+    },
+    "coreAction": {
+      "id": "step-e12-core",
+      "actId": "act-2",
+      "toolId": "db.ssms",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在独立副本严格执行先查后改（SELECT P1 → UPDATE P1=1 → 回查 1,3,4），并完成显式列名 INSERT P4（3→4 行）与先查后删定向 DELETE P4（4→3 行）。",
+      "sampleValidInput": {
+        "action": "run_sql",
+        "sql": "SELECT ProductID, ProductName, Price FROM Product WHERE ProductID = 'P1';"
+      },
+      "passCriteria": "先查命中 1 行、定向改价影响 1 行且价格向量为 (1,3,4)；INSERT/DELETE 各影响 1 行后洁净回落 3 行。",
+      "evidenceKey": "e12_core_dml"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e12-error-fix",
+      "actId": "act-2",
+      "toolId": "db.ssms",
+      "errorPrompt": "复现高危误改：开启显式事务并执行无 WHERE 的 `UPDATE Product SET Price = 1;`（或条件过宽 `WHERE Price >= 2`），观察影响 3 行与价格变为 (1,1,1)。",
+      "errorInput": {
+        "action": "run_sql",
+        "sql": "UPDATE Product SET Price = 1;"
+      },
+      "expectedErrorCode": "OVERBROAD_UPDATE_MISTAKE",
+      "fixGuidance": "发现影响行数=3（超出预期 1 行）后立即执行 `ROLLBACK TRANSACTION;` 精确恢复 (2,3,4)，再先跑 `SELECT ... WHERE ProductID = 'P1'` 预览 1 行，随后用同一 WHERE 执行定向 UPDATE。",
+      "fixedInput": {
+        "action": "run_sql",
+        "sql": "UPDATE Product SET Price = 1 WHERE ProductID = 'P1';"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e12_error_and_fix"
+    },
+    "businessImpact": {
+      "id": "step-e12-impact",
+      "actId": "act-4",
+      "prompt": "结合前后回查向量 (2,3,4)→(1,1,1)→(2,3,4)→(1,3,4) 与影响行数日志，解释为什么“执行无报错”反而可能造成更严重的生产资损。",
+      "linkedResultKeys": [
+        "mistakeAffectedRows",
+        "afterRollbackPrices",
+        "afterFixedPrices"
+      ],
+      "rubricPoints": [
+        "区分“语法无报错”与“修改范围符合业务预期”",
+        "说明显式事务 ROLLBACK 比凭记忆手工改回更安全可靠",
+        "确认先查与后改必须复用完全一致的 WHERE 条件"
+      ],
+      "choicesOrPrompt": "提交四要素复盘说明，确认值班手册《改价前先查》条款。",
+      "evidenceKey": "e12_business_impact"
+    },
+    "deliverable": {
+      "id": "step-e12-deliverable",
+      "actId": "act-4",
+      "kind": "incident-four-elements-handoff",
+      "targetRoleId": "xu",
+      "title": "许岚四要素复盘回执与《增删改四步防呆清单》",
+      "requiredEvidenceKeys": [
+        "e12_prediction",
+        "e12_core_dml",
+        "e12_error_and_fix",
+        "e12_business_impact"
+      ],
+      "acceptanceSummary": "四要素齐全，前后价格轨迹与增删行数完整可追溯，无越界声明。",
+      "evidenceKey": "e12_deliverable"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.ssms",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "datasetVersion": "db-e12.1",
+      "initialDb": "XiangNong_Stage4_PriceSandbox",
+      "seedSql": "CREATE TABLE Product (\n  ProductID VARCHAR(10) PRIMARY KEY,\n  ProductName NVARCHAR(40) NOT NULL,\n  Price INT NOT NULL CHECK (Price >= 0)\n);\nINSERT INTO Product (ProductID, ProductName, Price) VALUES ('P1', '黔阳冰糖橙', 2);\nINSERT INTO Product (ProductID, ProductName, Price) VALUES ('P2', '湘西猕猴桃', 3);\nINSERT INTO Product (ProductID, ProductName, Price) VALUES ('P3', '炎陵黄桃', 4);",
+      "initSql": "CREATE TABLE Product (\n  ProductID VARCHAR(10) PRIMARY KEY,\n  ProductName NVARCHAR(40) NOT NULL,\n  Price INT NOT NULL CHECK (Price >= 0)\n);\nINSERT INTO Product (ProductID, ProductName, Price) VALUES ('P1', '黔阳冰糖橙', 2);\nINSERT INTO Product (ProductID, ProductName, Price) VALUES ('P2', '湘西猕猴桃', 3);\nINSERT INTO Product (ProductID, ProductName, Price) VALUES ('P3', '炎陵黄桃', 4);",
+      "defaultTabTitle": "01-误改复现与事务回滚.sql",
+      "defaultSql": "-- ① 先开启显式事务，再复现漏写 WHERE 导致全店一元（影响 3 行），随后立即 ROLLBACK 复原\nBEGIN TRANSACTION;\nUPDATE Product SET Price = 1;\nSELECT ProductID, ProductName, Price FROM Product ORDER BY ProductID;",
+      "scripts": [
+        {
+          "id": "e12-tab-1",
+          "title": "01-误改复现与事务回滚.sql",
+          "sql": "-- ① 先开启显式事务，再复现漏写 WHERE 导致全店一元（影响 3 行），随后立即 ROLLBACK 复原\nBEGIN TRANSACTION;\nUPDATE Product SET Price = 1;\nSELECT ProductID, ProductName, Price FROM Product ORDER BY ProductID;"
+        },
+        {
+          "id": "e12-tab-2",
+          "title": "02-先查后改定向更新.sql",
+          "sql": "-- ② 复原 (2,3,4) 后，严格执行先 SELECT 锁定 1 行再同 WHERE 定向 UPDATE\nSELECT ProductID, ProductName, Price FROM Product WHERE ProductID = 'P1';\nUPDATE Product SET Price = 1 WHERE ProductID = 'P1';\nSELECT ProductID, ProductName, Price FROM Product ORDER BY ProductID;"
+        },
+        {
+          "id": "e12-tab-3",
+          "title": "03-显式INSERT与定向DELETE.sql",
+          "sql": "-- ③ 显式列名 INSERT 新品 P4（3->4 行）与先查后删定向 DELETE P4（4->3 行）\nINSERT INTO Product (ProductID, ProductName, Price) VALUES ('P4', '山南生态蜜柚', 5);\nSELECT ProductID, ProductName, Price FROM Product WHERE ProductID = 'P4';\nDELETE FROM Product WHERE ProductID = 'P4';\nSELECT ProductID, ProductName, Price FROM Product ORDER BY ProductID;"
+        }
+      ],
+      "initialProducts": [
+        {
+          "ProductID": "P1",
+          "ProductName": "黔阳冰糖橙",
+          "Price": 2
+        },
+        {
+          "ProductID": "P2",
+          "ProductName": "湘西猕猴桃",
+          "Price": 3
+        },
+        {
+          "ProductID": "P3",
+          "ProductName": "炎陵黄桃",
+          "Price": 4
+        }
+      ],
+      "presetScripts": [
+        {
+          "id": "begin",
+          "label": "① 开启显式事务",
+          "sql": "BEGIN TRANSACTION;"
+        },
+        {
+          "id": "mistake",
+          "label": "② 反例：漏写 WHERE 改价",
+          "sql": "UPDATE Product SET Price = 1;"
+        },
+        {
+          "id": "rollback",
+          "label": "③ 止损：ROLLBACK 复原",
+          "sql": "ROLLBACK TRANSACTION;"
+        },
+        {
+          "id": "preview_p1",
+          "label": "④ 先查：SELECT 锁定 P1",
+          "sql": "SELECT ProductID, ProductName, Price FROM Product WHERE ProductID = 'P1';"
+        },
+        {
+          "id": "fix_p1",
+          "label": "⑤ 后改：定向 UPDATE P1=1",
+          "sql": "UPDATE Product SET Price = 1 WHERE ProductID = 'P1';"
+        },
+        {
+          "id": "insert_p4",
+          "label": "⑥ 显式列名 INSERT P4",
+          "sql": "INSERT INTO Product (ProductID, ProductName, Price) VALUES ('P4', '山南生态蜜柚', 5);"
+        },
+        {
+          "id": "preview_p4",
+          "label": "⑦ 先查待删：SELECT P4",
+          "sql": "SELECT ProductID, ProductName, Price FROM Product WHERE ProductID = 'P4';"
+        },
+        {
+          "id": "delete_p4",
+          "label": "⑧ 定向 DELETE P4",
+          "sql": "DELETE FROM Product WHERE ProductID = 'P4';"
+        }
+      ],
+      "sqlNotice": "本实验台在独立副本内存状态机中进行【沙盒实算】；机房 SQL Server/SSMS 显式事务实测属【SQL Server 实测（隔离实库待验证）】。"
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E12《全场一元，老板知道吗》：在独立改价副本 db-e12.1（P1=2,P2=3,P3=4）中复现漏写 WHERE 导致三款商品全变 1 元的误操作，演练显式事务 ROLLBACK 复原、“先查后改”定向 UPDATE(1,3,4) 以及显式列名 INSERT 与定向 DELETE 闭环。",
+      "allowedTopics": [
+        "UPDATE 与 DELETE 漏写 WHERE 或条件过宽的危害",
+        "显式事务 BEGIN / ROLLBACK / COMMIT 止损原理",
+        "为什么先 SELECT 与后 UPDATE/DELETE 必须复用一致的 WHERE",
+        "显式列名 INSERT 与主键/CHECK 约束拦截"
+      ],
+      "forbiddenHints": [
+        "不得替学生直接提交改价结果或跳过先查后改校验"
+      ]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": [
+          "WHERE",
+          "3",
+          "一元",
+          "全改"
+        ],
+        "roleId": "lu",
+        "answer": "UPDATE 不写 WHERE 在 SQL 里完全合法不会报错，默认改掉整张表所有行。每次写操作后第一时间看受影响行数，超过预期立刻 ROLLBACK。"
+      },
+      {
+        "keywords": [
+          "先查",
+          "SELECT",
+          "预览"
+        ],
+        "roleId": "tang",
+        "answer": "先用完全相同的 WHERE 跑一遍 SELECT，数清楚只命中 1 行 P1 再改价，最后全表回查确认 P2=3、P3=4 纹丝未动。"
+      },
+      {
+        "keywords": [
+          "INSERT",
+          "DELETE",
+          "P4",
+          "主键"
+        ],
+        "roleId": "su",
+        "answer": "INSERT 要显式写出列名防止表加列后错位；重复插入 P1 会触发主键冲突，插负价会触发 CHECK 拦截；删测试数据必须按主键先查后删。"
+      },
+      {
+        "keywords": [
+          "许岚",
+          "四要素",
+          "回执"
+        ],
+        "roleId": "xu",
+        "answer": "回执必须写清四要素：限定独立副本、诚实说明 3 行误改与回滚、附上先查 1 行与回查 (1,3,4) 证据、把防呆清单写入值班手册。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e12-01",
+        "roleId": "tang",
+        "actId": "act-1",
+        "text": "别急着重敲！先看终端那句 3 rows affected——三款水果全变成 1 元了，我先把现场截下来。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e12-03",
+        "roleId": "lu",
+        "actId": "act-2",
+        "text": "高风险写操作前先 BEGIN TRANSACTION。看到影响行数等于 3 而不是预期的 1，立刻 ROLLBACK，一秒救回。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e12-06",
+        "roleId": "xu",
+        "actId": "act-4",
+        "text": "关键是能不能拿前后回查证据证明范围没扩大，并把先查后改写进值班手册。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  },
+  "packages": {
+    "teacherDir": "/platform/packages/E12/teacher",
+    "studentDir": "/platform/packages/E12/student",
+    "studentZip": "/platform/packages/E12/E12-student-package.zip"
+  },
+  "legacyCompatibility": {
+    "runtimeType": "unified-classroom"
+  }
+}

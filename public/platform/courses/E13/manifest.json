@@ -1,0 +1,671 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E13",
+    "lessonNo": 13,
+    "week": 7,
+    "title": "范式与候选码",
+    "storyTitle": "我们真的要推倒重来吗",
+    "subtitle": "工单 T03 · 属性闭包、候选码枚举与 1NF/2NF/3NF/BCNF 逐级判定",
+    "tickets": ["T03"],
+    "knowledgePoints": ["K052", "K053", "K054", "K055", "K056"],
+    "stageId": "stage4",
+    "stageLabel": "第四阶段 · 关系规范化与七表定稿",
+    "room": "教室",
+    "format": "理论",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "45+45 完整路径：1NF 核查 → 属性闭包与候选码证伪 → 2NF/3NF 逐级拆解与 O1301 149元对账 → 冷链专仓 BCNF 辨析 → 提交评审回信",
+        "simplified": "聚焦 RawOrderSheet 候选码 (OrderID, ProductID) 与 1NF→2NF→3NF 拆表改动行数对比，BCNF 冷链专仓转为课后阅读",
+        "extended": "增加自定义函数依赖集测试：让学生修改 FD 观察候选码数量变化，并对比 BCNF 拆解与 3NF 依赖保持权衡",
+        "compressed": "跳幕直入候选码闭包验算台与 O1301 改动范围对比，15 分钟内完成核心闭环与向许岚回信"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "not_applicable",
+    "rationale": "本课聚焦关系模式规范化理论（K052–K056）：属性闭包 X+、候选码极小性检验、1NF/2NF/3NF/BCNF 逐级判定与函数依赖异常量化，全部通过离线关系理论计算引擎（沙盒实算）动态重算完成，无须连接真实 SQL Server 实例；拆表后的实体建库与回连查询在 E14/E15 承接。",
+    "sandboxLabel": "沙盒实算"
+  },
+  "opening": {
+    "page1": {
+      "badge": "E13 · 工单 T03 · 第二幕",
+      "title": "我们真的要推倒重来吗",
+      "subtitle": "范式与候选码：从宽表重构争议到 1NF / 2NF / 3NF / BCNF 判定",
+      "tagline": "改一个合作社电话要改八遍——靠“把主键拼更长”能治好，还是必须按范式拆表？",
+      "heroImage": "/assets/e24/handoff.jpg",
+      "theme": "amber-debate"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E13_01",
+          "text": "核查 1NF 原子性，动态计算属性闭包 X+ 并求解唯一候选码 (OrderID, ProductID)，证伪非极小超码",
+          "knowledgePoints": ["K052", "K051"],
+          "observableEvidence": "闭包推导步骤记录、真子集证伪结果及对三列主键非极小性的拦截回执"
+        },
+        {
+          "id": "OBJ_E13_02",
+          "text": "按部分依赖与传递依赖逐级判定 1NF→2NF→3NF，量化对比改动行数并守住 O1301 历史成交价 149 元",
+          "knowledgePoints": ["K053", "K054"],
+          "observableEvidence": "COOP_A 改电话 8行→1行、C1 改电话 6行→4行→1行及 149元 vs 157元 对照证据"
+        },
+        {
+          "id": "OBJ_E13_03",
+          "text": "用湘农冷链专仓表辨析 3NF 与 BCNF 边界，指出非超码决定因素 WarehouseID → CategoryID 并交付评审回信",
+          "knowledgePoints": ["K055", "K056"],
+          "observableEvidence": "冷链专仓双候选码与 BCNF 违规判定回执 + 给许岚的架构评审交接单"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": { "x": 0.36, "y": 0.52 }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": { "x": 0.64, "y": 0.52 }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发一组主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "zhou",
+        "name": "周明",
+        "title": "运营对接人（老周）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "anxious"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "工位争执、1NF 起点与预测投票",
+      "suggestedMinutes": 20,
+      "location": "office",
+      "summary": "老周催促直播前定稿数据结构，{{hero.name}} 与 {{partner.name}} 就“保守加长主键”还是“按范式拆表”产生分歧。陆工拿出混合订单 O1301 与 10 行宽表，要求先校准 1NF 原子性并做预测。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook"],
+      "characterActivities": [
+        { "roleId": "lu", "activity": "briefing", "mood": "calm" },
+        { "roleId": "zhou", "activity": "waiting", "mood": "anxious" },
+        { "roleId": "xu", "activity": "reviewing", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "d-e13-01",
+          "speakerRoleId": "zhou",
+          "text": "{{hero.shortName}}、{{partner.shortName}}，助农直播倒计时了！桥头合作社（COOP_A）电话刚确认统一为 0745-0000003，别再让仓库看到三个冲突号码，另外昨天 O1301 的 55 元活动价千万别被今天 59 元现价盖掉！",
+          "mood": "anxious",
+          "voiceLineId": "vl-e13-01"
+        },
+        {
+          "id": "d-e13-02",
+          "speakerRoleId": "lu",
+          "text": "别光在工位上争工期和完美主义。{{hero.name}}，你和{{partner.name}}先看 RawOrderSheet 的 10 行样本，回答一个问题：不动手拆表、只把主键拉长到三列，能不能消灭 8 处重复修改？",
+          "mood": "calm",
+          "voiceLineId": "vl-e13-02"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已载入 RawOrderSheet 10 行合成宽表、O1301 混合订单纸单及保守/规范两套争议草图。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线规范化理论实算课，不触碰真实 SQL Server。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "unlockedFiles": ["V:/SparkTech/E13/RawOrderSheet_10rows.json"],
+          "labStatePatch": { "stage": "act-1" }
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "属性闭包 X+ 与候选码真伪校验",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "在范式诊断工作台输入不同属性集动态计算闭包 X+，尝试用单列 OrderID 或三列 (OrderID, ProductID, CoopID) 作为候选码触发反例报错，再收敛到唯一候选码 (OrderID, ProductID)。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.fd-norm"],
+      "characterActivities": [
+        { "roleId": "lu", "activity": "guiding", "mood": "calm" }
+      ],
+      "dialogue": [
+        {
+          "id": "d-e13-03",
+          "speakerRoleId": "lu",
+          "text": "{{hero.shortName}}，打开规范化诊断工作台。先试着把三列 (OrderID, ProductID, CoopID) 当候选码提交，看看系统怎么按定义拦截；再算出 (OrderID)+、(ProductID)+ 和 (OrderID, ProductID)+ 的闭包。",
+          "mood": "calm",
+          "voiceLineId": "vl-e13-03"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐预测投票记录，直接进入属性闭包与候选码验证环节。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线规范化理论实算课，跳幕仅补齐前端模拟状态。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e13_prediction_recorded"],
+          "unlockedFiles": ["V:/SparkTech/E13/RawOrderSheet_10rows.json", "V:/SparkTech/E13/FD_Set_Minimal.md"],
+          "labStatePatch": { "predictionDone": true }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "1NF→2NF→3NF 逐级诊断与 O1301 业务算账",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "逐级识别部分依赖与传递依赖，动态对比宽表、2NF 三表与 3NF 六表在改电话、新签合作社、删除订单时的行数变化，并验证删掉 UnitPrice 会把 O1301 从 149 元算错成 157 元。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.fd-norm"],
+      "characterActivities": [
+        { "roleId": "xu", "activity": "reviewing", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "d-e13-04",
+          "speakerRoleId": "xu",
+          "text": "{{hero.name}}，{{partner.name}}把 3NF 六表草图发我了。你们用 10 行宽表把改 COOP_A 电话、改 C1 电话的影响行数算出来，同时务必核实 O1301 的 149 元历史单价有没有被误删。",
+          "mood": "focused",
+          "voiceLineId": "vl-e13-04"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐预测与候选码 (OrderID, ProductID) 闭包推导证据，进入 2NF/3NF 与业务影响对比。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线规范化理论实算课，跳幕仅补齐前端模拟状态。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e13_prediction_recorded", "e13_core_closure_and_key"],
+          "labStatePatch": { "predictionDone": true, "candidateKeyVerified": true }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "冷链专仓 BCNF 边界辨析与评审回信交接",
+      "suggestedMinutes": 20,
+      "location": "desktop",
+      "summary": "在工作台载入冷链专仓分配表 CoopWarehouseDispatch(County, CategoryID, WarehouseID)，动态验证其达到 3NF 但因 WarehouseID → CategoryID 违反 BCNF；向许岚提交架构评审回信并移交 E14 无损回连待办。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.fd-norm", "handoff-desk"],
+      "characterActivities": [
+        { "roleId": "xu", "activity": "approving", "mood": "pleased" },
+        { "roleId": "lu", "activity": "closing", "mood": "calm" }
+      ],
+      "dialogue": [
+        {
+          "id": "d-e13-05",
+          "speakerRoleId": "lu",
+          "text": "最后看一眼冷链专仓表：全属性都是主属性，所以稳稳满足 3NF，但 WarehouseID 不是超码却决定了 CategoryID。把这个 BCNF 反例结论写进给许岚的回信，剩下的无损回连留到下节课 E14 机房验。",
+          "mood": "calm",
+          "voiceLineId": "vl-e13-05"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐候选码、反例修复与 3NF 业务算账证据，进入 BCNF 辨析与交接回信。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线规范化理论实算课，跳幕仅补齐前端模拟状态。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e13_prediction_recorded", "e13_core_closure_and_key", "e13_error_and_fix", "e13_business_impact"],
+          "labStatePatch": { "predictionDone": true, "candidateKeyVerified": true, "errorFixed": true, "impactExplained": true }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "sparktech-win11-blue",
+    "theme": "win11-light",
+    "icons": [
+      { "id": "icon-pc", "appId": "file-explorer", "label": "此电脑", "icon": "pc" },
+      { "id": "icon-mail", "appId": "mail", "label": "星火邮箱", "icon": "mail" },
+      { "id": "icon-chat", "appId": "chat", "label": "研发工作群", "icon": "chat" },
+      { "id": "icon-viewer", "appId": "business-viewer", "label": "业务单据台", "icon": "doc" },
+      { "id": "icon-fd", "appId": "db.fd-norm", "label": "范式与闭包工作台", "icon": "lab", "visibleFromAct": "act-1" },
+      { "id": "icon-handbook", "appId": "handbook", "label": "值班手册", "icon": "book" },
+      { "id": "icon-handoff", "appId": "handoff-desk", "label": "交接验收台", "icon": "handoff", "visibleFromAct": "act-3" },
+      { "id": "icon-recycle", "appId": "recycle-bin", "label": "回收站", "icon": "trash" }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科实习工作区",
+      "folders": [
+        { "path": "V:/SparkTech/E13", "label": "E13_范式评审工作区" },
+        { "path": "V:/SparkTech/E13/Scratch", "label": "临时草稿区" }
+      ],
+      "files": [
+        {
+          "id": "vfs-e13-raw",
+          "path": "V:/SparkTech/E13/RawOrderSheet_10rows.json",
+          "name": "RawOrderSheet_10rows.json",
+          "ext": ".json",
+          "sizeLabel": "5.7 KB",
+          "modifiedAt": "2026-10-10 15:10",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true,
+          "content": "湘农鲜达 10 行合成订单宽表（COOP_A 出现 8 行含 3 个冲突电话，O1301 历史总额 149 元）。"
+        },
+        {
+          "id": "vfs-e13-fd",
+          "path": "V:/SparkTech/E13/FD_Set_Minimal.md",
+          "name": "FD_Set_Minimal.md",
+          "ext": ".md",
+          "sizeLabel": "2.4 KB",
+          "modifiedAt": "2026-10-10 15:20",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true,
+          "content": "6 组核心函数依赖：FD1 (OrderID,ProductID)->Quantity,UnitPrice；FD2 OrderID->OrderTime,CustomerID；FD3 CustomerID->CustomerName,CustomerPhone；FD4 ProductID->ProductName,CategoryID,CoopID；FD5 CategoryID->CategoryName；FD6 CoopID->CoopName,CoopPhone。"
+        },
+        {
+          "id": "vfs-e13-scratch",
+          "path": "V:/SparkTech/E13/Scratch/保守加长主键废弃稿.txt",
+          "name": "保守加长主键废弃稿.txt",
+          "ext": ".txt",
+          "sizeLabel": "0.6 KB",
+          "modifiedAt": "2026-10-10 15:25",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true,
+          "content": "临时练习废弃草稿：将 CoopID 拼入主键为 (OrderID, ProductID, CoopID)。经闭包检验非极小超码且无法消除更新异常，可移入回收站。"
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e13-xu",
+          "fromRoleId": "xu",
+          "subject": "【工单 T03 评审】关于订单宽表是否拆表的两套草图对比要求",
+          "timestamp": "第 7 周 · 周二 08:50",
+          "actId": "act-1",
+          "body": "{{hero.shortName}}、{{partner.shortName}}：\n\n研发一组不做情绪表决。请拿同一笔混合订单 O1301 和 10 行宽表算清三件事：\n1. 唯一候选码是什么？只换三列长主键或加自增行号能否消掉更新异常？\n2. 按 1NF→2NF→3NF 拆解后，为何必须保留 OrderItem.UnitPrice（149 元 vs 157 元）？\n3. 改 COOP_A 与 C1 电话各影响几行？并附冷链专仓表 3NF/BCNF 判定依据。\n\n许岚",
+          "attachments": ["RawOrderSheet_10rows.json", "FD_Set_Minimal.md"],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "reply-e13-good",
+              "label": "提交 3NF 规范拆表评审结论：唯一候选码 (OrderID,ProductID)，保留历史价 UnitPrice(149元)，COOP_A 改电话 8行→1行，附冷链专仓 BCNF 辨析并移交 E14 无损验证",
+              "isCorrect": true,
+              "feedback": "许岚批复：论据扎实、改动行数清晰、历史成交价与 E14 验证边界都交代清楚了，同意按 3NF 方向推进并在下节课做无损回连验证！"
+            },
+            {
+              "id": "reply-e13-bad-key",
+              "label": "建议保工期不拆表，直接把 CoopID 拼入主键凑成三列主键，同时删掉 UnitPrice 统一读商品现价",
+              "isCorrect": false,
+              "feedback": "许岚打回：三列主键不是候选码（非极小），依然无法消除 COOP_A 8 行重复修改；且删掉 UnitPrice 会让 O1301 从 149 元错算成 157 元，财务账目直接失真！请重新验算。"
+            }
+          ],
+          "requiredEvidenceKeys": ["e13_prediction_recorded", "e13_core_closure_and_key", "e13_error_and_fix", "e13_business_impact"]
+        },
+        {
+          "id": "mail-e13-zhou",
+          "fromRoleId": "zhou",
+          "subject": "转发：桥头合作社最新座机确认 + 直播前别把历史订单金额改乱了",
+          "timestamp": "第 7 周 · 周二 09:05",
+          "actId": "act-1",
+          "body": "{{hero.shortName}}、{{partner.shortName}}：\n\n桥头合作社（COOP_A）唯一有效座机确认为 0745-0000003。另外昨天 O1301 买黔阳冰糖橙是 55 元活动价，今天商品原价已恢复 59 元，拆表千万别把实付 149 元算成 157 元！\n\n老周",
+          "attachments": []
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        { "id": "dev-group", "name": "研发一组 · 工单 T03 频道", "members": ["xu", "lu", "chen", "tang", "zhou"] }
+      ],
+      "messages": [
+        {
+          "id": "chat-e13-01",
+          "channelId": "dev-group",
+          "senderRoleId": "zhou",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "@{{hero.name}} @{{partner.name}} 仓库刚又把桥头合作社电话打错成 0000001 了，结构定稿今天能拍板吗？"
+        },
+        {
+          "id": "chat-e13-02",
+          "channelId": "dev-group",
+          "senderRoleId": "lu",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e13:error_reproduced",
+          "text": "看到了吧，把 CoopID 拼进三列主键根本不是极小候选码，COOP_A 电话照样重复 8 次。改用最小候选码 (OrderID, ProductID) 再验一次。"
+        },
+        {
+          "id": "chat-e13-03",
+          "channelId": "dev-group",
+          "senderRoleId": "xu",
+          "actId": "act-4",
+          "triggerOn": "event",
+          "triggerEvent": "e13:deliverable_submitted",
+          "text": "收到 {{hero.name}} 的评审回信，3NF 六表 + 结算日志预留方案立项通过！下节课 E14 机房验无损连接。"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "E13 值班手册 · 四步范式判定法",
+      "sections": [
+        {
+          "id": "hb-e13-1",
+          "title": "标准化四步范式判定流程（K056）",
+          "content": "第1步查 1NF（列原子不可再分）→ 第2步按 L/LR/R 分类与属性闭包 X+ 求全部候选码并区分主/非主属性 → 第3步查非主属性是否存在部分依赖（2NF）与传递依赖（3NF）→ 第4步查所有非平凡 FD 左部是否均为超码（BCNF）。",
+          "checklist": [
+            { "id": "chk-1", "label": "完成预测：加长主键能否消除更新异常", "stepId": "prediction" },
+            { "id": "chk-2", "label": "动态求解闭包与唯一候选码 (OrderID, ProductID)", "stepId": "coreAction" },
+            { "id": "chk-3", "label": "复现三列主键非极小/删 UnitPrice 错账反例并修正", "stepId": "reproducibleErrorAndFix" },
+            { "id": "chk-4", "label": "量化对比 1NF/2NF/3NF 改动行数与 BCNF 边界", "stepId": "businessImpact" },
+            { "id": "chk-5", "label": "提交许岚评审回信并完成交接验收", "stepId": "deliverable" }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "工单 T03 业务单据与宽表样本台",
+      "items": [
+        {
+          "id": "bv-e13-non1nf",
+          "label": "非 1NF 原始接单记录（单格多品反例）",
+          "kind": "slip",
+          "data": {
+            "OrderID": "O1301",
+            "OrderTime": "2026-10-08 10:00",
+            "CustomerComposite": "C1 | 陈明远 | 00000000001",
+            "ItemsSummary": "P1:黔阳冰糖橙×2箱@55元; P2:麻阳冰糖橙礼盒×1箱@39元",
+            "CoopComposite": "COOP_A:桥头合作社(0745-0000001); COOP_B:青溪合作社(0745-0000011)"
+          },
+          "notes": "违反第一范式原子性：必须拆分为 14 列原子字段 RawOrderSheet。"
+        },
+        {
+          "id": "bv-e13-o1301",
+          "label": "混合订单 O1301 历史账目基准",
+          "kind": "document",
+          "data": {
+            "OrderID": "O1301",
+            "Lines": [
+              { "ProductID": "P1", "Name": "黔阳冰糖橙", "Qty": 2, "HistoricalUnitPrice": 55, "CurrentCatalogPrice": 59, "Subtotal": 110 },
+              { "ProductID": "P2", "Name": "麻阳冰糖橙礼盒", "Qty": 1, "HistoricalUnitPrice": 39, "CurrentCatalogPrice": 39, "Subtotal": 39 }
+            ],
+            "HistoricalTotal": 149,
+            "WrongCurrentPriceTotal": 157,
+            "Drift": 8
+          },
+          "notes": "OrderItem.UnitPrice 完全依赖于 (OrderID, ProductID)，绝不可删除。"
+        },
+        {
+          "id": "bv-e13-bcnf",
+          "label": "湘农冷链专仓表（3NF 非 BCNF 进阶案例）",
+          "kind": "table",
+          "data": [
+            { "County": "黔阳县", "CategoryID": "FR", "WarehouseID": "WH_01" },
+            { "County": "麻阳县", "CategoryID": "FR", "WarehouseID": "WH_01" },
+            { "County": "通道县", "CategoryID": "TE", "WarehouseID": "WH_02" }
+          ],
+          "notes": "FD: (County, CategoryID)->WarehouseID 且 WarehouseID->CategoryID。全为主属性故满足 3NF，但 WarehouseID 非超码故违反 BCNF。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E13 工单 T03 范式评审交接台",
+      "targetRoleId": "xu",
+      "exportTitle": "E13_范式与候选码评审交接单",
+      "checklist": [
+        { "id": "ho-e13-1", "label": "完成加长主键能否消除异常的课前预测", "stepKind": "prediction", "evidenceKey": "e13_prediction_recorded" },
+        { "id": "ho-e13-2", "label": "动态算出 (OrderID, ProductID)+ 闭包并确认唯一候选码", "stepKind": "coreAction", "evidenceKey": "e13_core_closure_and_key" },
+        { "id": "ho-e13-3", "label": "复现三列主键非极小/违规依赖反例并修正至 3NF", "stepKind": "reproducibleErrorAndFix", "evidenceKey": "e13_error_and_fix" },
+        { "id": "ho-e13-4", "label": "用 8行→1行、149元 vs 157元及 BCNF 反例解释业务影响", "stepKind": "businessImpact", "evidenceKey": "e13_business_impact" },
+        { "id": "ho-e13-5", "label": "向许岚提交评审回信并移交 E14 无损回连待办", "stepKind": "deliverable", "evidenceKey": "e13_deliverable_handover" }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e13-predict",
+      "actId": "act-1",
+      "prompt": "在不拆表的前提下，如果把 CoopID 也拼进主键做成三列联合主键 (OrderID, ProductID, CoopID)，或者加一个自增行号 RowID，能否消除桥头合作社电话改 8 遍的更新异常？",
+      "choices": [
+        {
+          "id": "pred-cannot",
+          "label": "不能：冗余根源在于部分依赖与传递依赖，换更长主键或加行号反而引入非极小超码或新传递依赖",
+          "feedback": "预判精准！接下来我们在工作台用属性闭包 X+ 与函数依赖严格证明这一点。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-can-long-key",
+          "label": "可以：主键里包含 CoopID 后，每家合作社电话就只存一次了",
+          "feedback": "这是一个很典型的误区！稍后把 (OrderID, ProductID, CoopID) 输入工作台，看看系统如何按极小性证伪它。"
+        },
+        {
+          "id": "pred-can-rowid",
+          "label": "可以：加上自增 RowID 当单列主键就能自动满足 2NF/3NF",
+          "feedback": "加单列代理键虽然避开了“对复合码的部分依赖”，但 CoopID → CoopPhone 仍构成严重的传递依赖，8 行冗余一行没少！"
+        }
+      ],
+      "evidenceKey": "e13_prediction_recorded"
+    },
+    "coreAction": {
+      "id": "step-e13-core",
+      "actId": "act-2",
+      "toolId": "db.fd-norm",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在范式与闭包工作台对 RawOrderSheet（14 列、6 组 FD）执行属性闭包与候选码求解，并对宽表与冷链专仓表运行 1NF/2NF/3NF/BCNF 逐步判定。",
+      "sampleValidInput": {
+        "action": "verify_candidate_key",
+        "proposedKey": ["OrderID", "ProductID"]
+      },
+      "passCriteria": "成功求出唯一候选码 (OrderID, ProductID)（闭包覆盖全部 14 列且真子集均不覆盖），并完成 1NF/2NF/3NF/BCNF 诊断。",
+      "evidenceKey": "e13_core_closure_and_key"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e13-errfix",
+      "actId": "act-2",
+      "toolId": "db.fd-norm",
+      "errorPrompt": "先提交错误候选码 (OrderID, ProductID, CoopID) 复现“非极小超码”拦截，再验证 RawOrderSheet 违反 2NF/3NF 的具体部分依赖与传递依赖，并修正为规范 3NF 六表与唯一候选码 (OrderID, ProductID)。",
+      "errorInput": {
+        "action": "verify_candidate_key",
+        "proposedKey": ["OrderID", "ProductID", "CoopID"]
+      },
+      "expectedErrorCode": "E13_KEY_NOT_MINIMAL",
+      "fixGuidance": "移除冗余属性 CoopID，确认真子集 (OrderID, ProductID)+ 已覆盖全部 14 列，并按部分/传递依赖将宽表拆分至 3NF 且保留 OrderItem.UnitPrice。",
+      "fixedInput": {
+        "action": "verify_candidate_key",
+        "proposedKey": ["OrderID", "ProductID"]
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e13_error_and_fix"
+    },
+    "businessImpact": {
+      "id": "step-e13-impact",
+      "actId": "act-3",
+      "prompt": "结合 10 行合成宽表与 O1301 混合订单的计算结果，说明按 3NF 拆表对基层维护与账目准确性的业务影响，并说明冷链专仓表为何停留在 3NF 需警惕 BCNF 异常。",
+      "linkedResultKeys": ["coopAWideRows", "c1RowsIn3NF", "o1301HistoricalTotal", "bcnfViolation"],
+      "rubricPoints": [
+        "修改 COOP_A 电话从宽表 8 行（3 个冲突号）降为 3NF 1 行；修改 C1 电话从 6 行（2NF 4 行）降为 1 行",
+        "必须保留 OrderItem.UnitPrice（完全依赖复合码），保证 O1301 历史账目 149 元不被现价 59 元篡改为 157 元",
+        "冷链专仓表因 WarehouseID → CategoryID（非超码决定因素）违反 BCNF，强拆会丢依赖，交由 E14 权衡"
+      ],
+      "choicesOrPrompt": "选择或提交包含改动行数、149 元历史单价底线与 BCNF 边界的业务影响结论。",
+      "evidenceKey": "e13_business_impact"
+    },
+    "deliverable": {
+      "id": "step-e13-deliver",
+      "actId": "act-4",
+      "kind": "review_reply_and_handover",
+      "targetRoleId": "xu",
+      "title": "《湘农鲜达宽表候选码与 3NF 拆表评审回信》及 E14 移交清单",
+      "requiredEvidenceKeys": [
+        "e13_prediction_recorded",
+        "e13_core_closure_and_key",
+        "e13_error_and_fix",
+        "e13_business_impact"
+      ],
+      "acceptanceSummary": "完成 1NF/2NF/3NF/BCNF 诊断、O1301 149元核对与向许岚回信，明确将无损回连校验移交 E14。",
+      "evidenceKey": "e13_deliverable_handover"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.fd-norm",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "mode": "closure_key_nf",
+      "defaultSchemaId": "raw_order_sheet",
+      "schemas": {
+        "raw_order_sheet": {
+          "name": "RawOrderSheet（原始订单宽表 · 1NF）",
+          "is1NF": true,
+          "attributes": [
+            "OrderID", "ProductID", "OrderTime", "CustomerID", "CustomerName", "CustomerPhone",
+            "ProductName", "CategoryID", "CategoryName", "CoopID", "CoopName", "CoopPhone",
+            "Quantity", "UnitPrice"
+          ],
+          "fds": [
+            { "id": "FD1", "lhs": ["OrderID", "ProductID"], "rhs": ["Quantity", "UnitPrice"] },
+            { "id": "FD2", "lhs": ["OrderID"], "rhs": ["OrderTime", "CustomerID"] },
+            { "id": "FD3", "lhs": ["CustomerID"], "rhs": ["CustomerName", "CustomerPhone"] },
+            { "id": "FD4", "lhs": ["ProductID"], "rhs": ["ProductName", "CategoryID", "CoopID"] },
+            { "id": "FD5", "lhs": ["CategoryID"], "rhs": ["CategoryName"] },
+            { "id": "FD6", "lhs": ["CoopID"], "rhs": ["CoopName", "CoopPhone"] }
+          ]
+        },
+        "order_with_customer_2nf": {
+          "name": "OrderWithCustomer（2NF 中间态订单表）",
+          "is1NF": true,
+          "attributes": ["OrderID", "OrderTime", "CustomerID", "CustomerName", "CustomerPhone"],
+          "fds": [
+            { "id": "FD2", "lhs": ["OrderID"], "rhs": ["OrderTime", "CustomerID"] },
+            { "id": "FD3", "lhs": ["CustomerID"], "rhs": ["CustomerName", "CustomerPhone"] }
+          ]
+        },
+        "order_item_3nf": {
+          "name": "OrderItem（3NF/BCNF 订单明细表）",
+          "is1NF": true,
+          "attributes": ["OrderID", "ProductID", "Quantity", "UnitPrice"],
+          "fds": [
+            { "id": "FD1", "lhs": ["OrderID", "ProductID"], "rhs": ["Quantity", "UnitPrice"] }
+          ]
+        },
+        "coop_warehouse_dispatch": {
+          "name": "CoopWarehouseDispatch（湘农冷链专仓分配表 · 3NF 非 BCNF 反例）",
+          "is1NF": true,
+          "attributes": ["County", "CategoryID", "WarehouseID"],
+          "fds": [
+            { "id": "FD-A", "lhs": ["County", "CategoryID"], "rhs": ["WarehouseID"] },
+            { "id": "FD-B", "lhs": ["WarehouseID"], "rhs": ["CategoryID"] }
+          ]
+        }
+      },
+      "currentCatalogPrices": { "P1": 59, "P2": 39, "P4": 68 },
+      "rawOrderSheet1NF": [
+        { "OrderID": "O1301", "ProductID": "P1", "OrderTime": "2026-10-08 10:00", "CustomerID": "C1", "CustomerName": "陈明远", "CustomerPhone": "00000000001", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000001", "Quantity": 2, "UnitPrice": 55 },
+        { "OrderID": "O1301", "ProductID": "P2", "OrderTime": "2026-10-08 10:00", "CustomerID": "C1", "CustomerName": "陈明远", "CustomerPhone": "00000000001", "ProductName": "麻阳冰糖橙礼盒", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_B", "CoopName": "青溪合作社", "CoopPhone": "0745-0000011", "Quantity": 1, "UnitPrice": 39 },
+        { "OrderID": "O1302", "ProductID": "P1", "OrderTime": "2026-10-08 14:20", "CustomerID": "C2", "CustomerName": "陈志强", "CustomerPhone": "00000000002", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000001", "Quantity": 1, "UnitPrice": 59 },
+        { "OrderID": "O1303", "ProductID": "P1", "OrderTime": "2026-10-09 09:15", "CustomerID": "C3", "CustomerName": "李梅", "CustomerPhone": "00000000003", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000002", "Quantity": 3, "UnitPrice": 59 },
+        { "OrderID": "O1304", "ProductID": "P1", "OrderTime": "2026-10-09 11:30", "CustomerID": "C1", "CustomerName": "陈明远", "CustomerPhone": "00000000001", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000002", "Quantity": 1, "UnitPrice": 59 },
+        { "OrderID": "O1305", "ProductID": "P1", "OrderTime": "2026-10-09 16:45", "CustomerID": "C2", "CustomerName": "陈志强", "CustomerPhone": "00000000002", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000003", "Quantity": 2, "UnitPrice": 59 },
+        { "OrderID": "O1306", "ProductID": "P1", "OrderTime": "2026-10-10 08:30", "CustomerID": "C3", "CustomerName": "李梅", "CustomerPhone": "00000000003", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000003", "Quantity": 1, "UnitPrice": 59 },
+        { "OrderID": "O1307", "ProductID": "P1", "OrderTime": "2026-10-10 10:10", "CustomerID": "C1", "CustomerName": "陈明远", "CustomerPhone": "00000000001", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000001", "Quantity": 4, "UnitPrice": 55 },
+        { "OrderID": "O1308", "ProductID": "P1", "OrderTime": "2026-10-10 15:00", "CustomerID": "C1", "CustomerName": "陈明远", "CustomerPhone": "00000000001", "ProductName": "黔阳冰糖橙", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_A", "CoopName": "桥头合作社", "CoopPhone": "0745-0000002", "Quantity": 2, "UnitPrice": 55 },
+        { "OrderID": "O1308", "ProductID": "P4", "OrderTime": "2026-10-10 15:00", "CustomerID": "C1", "CustomerName": "陈明远", "CustomerPhone": "00000000001", "ProductName": "山南生态蜜柚", "CategoryID": "FR", "CategoryName": "鲜果", "CoopID": "COOP_C", "CoopName": "山南合作社", "CoopPhone": "0745-0000021", "Quantity": 1, "UnitPrice": 68 }
+      ]
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E13 工单 T03：围绕湘农鲜达 14 列订单宽表 RawOrderSheet 的重构争议，通过属性闭包、候选码求解与 1NF/2NF/3NF/BCNF 逐级判定得出 3NF 六表核心方案，并辨析冷链专仓表的 BCNF 边界。",
+      "allowedTopics": ["第一范式原子性", "属性闭包计算", "候选码与超码极小性", "部分函数依赖与2NF", "传递函数依赖与3NF", "BCNF决定因素", "保留历史成交价UnitPrice"],
+      "forbiddenHints": ["严禁直接给出完整回信标准全文", "严禁泄露教师走课单参考答案"]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": ["闭包", "候选码", "超码", "极小"],
+        "roleId": "lu",
+        "answer": "求候选码先按 L/LR/R 分类：只在左部出现的 L 类属性一定在候选码里。算出闭包 X+ 覆盖全部属性后，还要检验去掉任意一个属性是否还能覆盖——能覆盖就说明不是极小超码，不是候选码。"
+      },
+      {
+        "keywords": ["2NF", "部分依赖", "3NF", "传递依赖"],
+        "roleId": "lu",
+        "answer": "2NF 消的是“非主属性对复合候选码真子集的部分依赖”；3NF 消的是“非主属性通过另一个非主属性传递依赖于候选码”。先抓部分依赖再抓传递依赖，顺序别反。"
+      },
+      {
+        "keywords": ["BCNF", "冷链", "专仓", "WarehouseID"],
+        "roleId": "xu",
+        "answer": "冷链专仓表三个字段全在候选码里，没有非主属性，所以满足 3NF；但 WarehouseID → CategoryID 的左部不是超码，因此违反 BCNF。是否继续拆要看下节课的无损与依赖保持权衡。"
+      },
+      {
+        "keywords": ["UnitPrice", "55", "59", "149", "157", "历史"],
+        "roleId": "zhou",
+        "answer": "O1301 昨天买冰糖橙是 55 元活动价，今天商品表恢复 59 元了！OrderItem 里必须留住 UnitPrice，不然昨天实付 149 元的账就变成 157 元了。"
+      }
+    ],
+    "voiceLines": [
+      { "id": "vl-e13-01", "roleId": "zhou", "actId": "act-1", "text": "助农直播倒计时了，桥头合作社电话刚统一成 0745-0000003，别再让仓库打错电话，昨天 55 元活动价也千万别改乱！", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e13-02", "roleId": "lu", "actId": "act-1", "text": "别光争工期和完美主义，先用属性闭包验证：只把主键拉长到三列，能不能消灭 8 处重复修改？", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e13-03", "roleId": "lu", "actId": "act-2", "text": "打开范式与闭包工作台，先试试三列主键反例，再算出唯一候选码的完整闭包。", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e13-04", "roleId": "xu", "actId": "act-3", "text": "把 10 行宽表改电话的影响行数算清，务必确认 O1301 的 149 元历史单价没有被误删。", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e13-05", "roleId": "lu", "actId": "act-4", "text": "把冷链专仓表的 BCNF 辨析写进给许岚的回信，剩下的无损回连验证留到 E14 机房。", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" }
+    ]
+  },
+  "packages": {
+    "teacherDir": "/platform/packages/E13/teacher",
+    "studentDir": "/platform/packages/E13/student",
+    "studentZip": "/platform/packages/E13/E13-student-package.zip"
+  },
+  "legacyCompatibility": {
+    "runtimeType": "unified-classroom"
+  }
+}

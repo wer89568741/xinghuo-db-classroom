@@ -1,0 +1,703 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E06",
+    "lessonNo": 6,
+    "week": 3,
+    "title": "关系代数基本与组合运算",
+    "storyTitle": "名单上少了一个人",
+    "subtitle": "从三家签约合作社与运营成交表的差集，追踪“哪一步让编号消失”",
+    "tickets": ["T02"],
+    "knowledgePoints": [
+      "K026",
+      "K027",
+      "K028",
+      "K029",
+      "K030",
+      "K031",
+      "K032",
+      "K033",
+      "K034",
+      "K035"
+    ],
+    "stageId": "stage2",
+    "stageLabel": "第二阶段 · 关系模型与代数演算",
+    "room": "教室",
+    "format": "理论",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "标准 90 分钟：45 分钟完成任务一（σ/π/⋈ 与笛卡尔积反例）+ 45 分钟完成任务二/三（差集找回 COOP_C、并相容性纠错、并/交/除/左外连接与交付回信）。",
+        "simplified": "精简版：聚焦核心三连（σ→⋈→π、AllCoops − DealCoops 找回 COOP_C、并相容性报错修复与左外连接对照），除运算留作课后拓展。",
+        "extended": "拓展版：追加基本运算等价展开（交运算两次差集验证、除运算基本运算展开）与自定义筛选县区/品类动态试算。",
+        "compressed": "赶课版：跳过任务一纸面演练，直接运行关系代数分步推演器演示 COOP_C 消失节点、并相容性拦截修复与双名单交付。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "not_applicable",
+    "rationale": "本课教学目标为关系代数十类形式化运算（σ/π/∪/∩/−/×/⋈_θ/⋈/÷/⟕）的集合语义、中间关系推演与并相容性规则，属于纯关系代数理论与沙盒推演课，使用离线内存关系代数引擎即可完整达成验证目标，不适用 SQL Server 实机执行。",
+    "sandboxLabel": "沙盒实算"
+  },
+  "opening": {
+    "page1": {
+      "badge": "E06 · 第 3 周 · 工单 T02 · 关系代数",
+      "title": "名单上少了一个人",
+      "subtitle": "三家签约合作社在运营成交表里只剩两家，用关系代数逐步查清 COOP_C 在哪一步消失",
+      "tagline": "我们从哪一个集合开始数，决定了谁会被统计口径看见",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "algebra-blue"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E06_01",
+          "text": "组合选择（σ）、投影（π）与自然连接（⋈）提取指定县在售商品，并对比等值连接与笛卡尔积（×）错配反例",
+          "knowledgePoints": ["K029", "K030", "K031", "K032", "K033"],
+          "observableEvidence": "在关系代数推演器输出黔阳县在售商品 2 行清单（P1、P6）及各步中间表行数"
+        },
+        {
+          "id": "OBJ_E06_02",
+          "text": "追踪悬浮元组在自然连接中消失的过程，复现并修复并相容性报错与投影去重，用差运算（−）找回零成交社 COOP_C",
+          "knowledgePoints": ["K027", "K030", "K033"],
+          "observableEvidence": "触发 UNION_INCOMPATIBLE 报错后修正为 π_{CoopID}(Cooperative) − π_{CoopID}(Product ⋈ OrderPaid) = {COOP_C}"
+        },
+        {
+          "id": "OBJ_E06_03",
+          "text": "完成并（∪）复原、交（∩）等价验证、除（÷）全品类筛选与左外连接（⟕）保留 NULL 对照，并交付查询推导链",
+          "knowledgePoints": ["K026", "K028", "K034", "K035"],
+          "observableEvidence": "向老周提交含双名单、完整推导链与“样品无成交≠确认从未下单”边界声明的交接单"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": { "x": 0.36, "y": 0.52 }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": { "x": 0.64, "y": 0.52 }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "zhou",
+        "name": "老周",
+        "title": "运营主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "urgent"
+      },
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "高级测试工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "xu",
+        "name": "徐总",
+        "title": "项目总监",
+        "presentInOffice": false,
+        "phoneOnly": false,
+        "absenceReason": "今日在县助农办对接回访安排",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "老周急单：三家签约社怎么只剩两家",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "老周带来县助农办的回访需求，运营成交表只有 COOP_A 和 COOP_B；{{hero.name}}与{{partner.name}}翻出三家签约通讯录，发现通道县山南合作社（COOP_C）不见了。全班先预测“从订单表出发能否找全零成交合作社”。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook"],
+      "characterActivities": [
+        { "roleId": "zhou", "activity": "briefing", "mood": "urgent" },
+        { "roleId": "su", "activity": "observing", "mood": "calm" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e06-1",
+          "speakerRoleId": "zhou",
+          "text": "{{hero.shortName}}、{{partner.shortName}}，县助农办下午要回访还没成交的签约合作社，顺便要一份黔阳县在售商品清单。我从运营成交表拉了三遍，只看见桥头社和青溪社，可通讯录明明签了三家！",
+          "mood": "urgent"
+        },
+        {
+          "id": "dlg-e06-2",
+          "speakerRoleId": "su",
+          "text": "先别急着写查询，{{hero.shortName}}，你们先判断一下：如果直接从已支付订单表 OrderPaid 顺着往外连，能把没卖出一箱货的 COOP_C 查出来吗？",
+          "mood": "calm"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "起点状态：老周已发来三张样本表（Cooperative 3行、Product 6行、OrderPaid 4行），待核查黔阳县在售商品及失踪的 COOP_C。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为关系代数离线沙盒实算课，不涉及真实 SQL Server 写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "labStatePatch": {}
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "任务一实操：σ/π/⋈ 提取黔阳县在售商品与笛卡尔积警报",
+      "suggestedMinutes": 30,
+      "location": "desktop",
+      "summary": "在关系代数分步推演器中依次执行选择 σ（县区=黔阳县、状态=在售）、自然连接 ⋈ 与投影 π，逐步查看每步中间表行数，并对比等值连接与笛卡尔积 15 行错配反例。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.rel-algebra"],
+      "characterActivities": [
+        { "roleId": "zhou", "activity": "waiting", "mood": "focused" },
+        { "roleId": "su", "activity": "reviewing", "mood": "calm" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e06-3",
+          "speakerRoleId": "su",
+          "text": "{{hero.shortName}}，先做任务一：在推演器里组合 σ、⋈、π 拉出黔阳县在售商品。记得试试漏写连接条件跑一次笛卡尔积，看看 3×5 会冒出多少条张冠李戴的错配行。",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐预测步骤，进入关系代数分步推演器执行任务一（σ/π/⋈/×）。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线沙盒实算，跳幕仅补齐模拟学习状态。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e06_prediction"],
+          "labStatePatch": { "predictionDone": true }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "任务二破案：触发并相容性报错、投影去重与差集找回 COOP_C",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "复现 Cooperative − OrderPaid 触发的并相容性报错（目数与属性域不匹配）及 π_{CoopID} 去重（4行→2行），修正为并相容的单列差集 AllCoops − DealCoops，精准定位 COOP_C 在 Product ⋈ OrderPaid 中作为悬浮元组消失。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.rel-algebra"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "guiding", "mood": "focused" },
+        { "roleId": "zhou", "activity": "checking", "mood": "curious" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e06-4",
+          "speakerRoleId": "su",
+          "text": "如果直接拿 Cooperative 减 OrderPaid，系统立刻会报并相容性错误——列数和域都对不上。先各自投影到 CoopID（顺便观察 π 自动去重），再做差集，看看 COOP_C 会不会现身。",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐任务一推导链，进入任务二：复现并相容性报错并修正为 AllCoops − DealCoops 找回 COOP_C。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线沙盒实算，跳幕仅补齐模拟学习状态。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e06_prediction", "e06_core_derivation"],
+          "labStatePatch": { "task1Completed": true }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "扩展闭环与交接：并/交/除/左外连接与双名单汇报",
+      "suggestedMinutes": 20,
+      "location": "desktop",
+      "summary": "验证并 ∪ 复原全集、交 ∩ 两次差集等价、除 ÷ 筛选全品类社及左外连接 ⟕ 保留 COOP_C（NULL 占位），解释业务影响并向老周提交含推导链与待核边界声明的工作交接单。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.rel-algebra", "handoff-desk"],
+      "characterActivities": [
+        { "roleId": "zhou", "activity": "receiving", "mood": "relieved" },
+        { "roleId": "su", "activity": "questioning", "mood": "calm" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e06-5",
+          "speakerRoleId": "zhou",
+          "text": "太清楚了！原来 COOP_C 山南合作社不是没上架，而是在自然连接里因为没有已支付记录成了悬浮元组。把两份清单和推导链发我，我马上转给县助农办！",
+          "mood": "relieved"
+        },
+        {
+          "id": "dlg-e06-6",
+          "speakerRoleId": "su",
+          "text": "等等，{{hero.shortName}}，交接前在报告里写清楚一条边界：我们只证明了 COOP_C 在“近期已支付样本表”里没出现，这和“从未下过单”是不是一回事？下节课我们用关系演算来证伪。",
+          "mood": "calm"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐任务一、任务二与并相容性纠错记录，进入扩展运算验证与双名单交接汇报。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "本课为离线沙盒实算，跳幕仅补齐模拟学习状态。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e06_prediction", "e06_core_derivation", "e06_error_and_fix"],
+          "labStatePatch": { "task1Completed": true, "errorFixed": true, "task2Completed": true }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "/assets/e24/office.jpg",
+    "theme": "spark-win11-light",
+    "icons": [
+      { "id": "ico-rel-algebra", "appId": "db.rel-algebra", "label": "关系代数推演器", "icon": "algebra", "visibleFromAct": "act-1" },
+      { "id": "ico-mail", "appId": "mail", "label": "星火邮箱", "icon": "mail", "visibleFromAct": "act-1" },
+      { "id": "ico-chat", "appId": "chat", "label": "研发工作群", "icon": "chat", "visibleFromAct": "act-1" },
+      { "id": "ico-biz", "appId": "business-viewer", "label": "业务样本表", "icon": "table", "visibleFromAct": "act-1" },
+      { "id": "ico-handbook", "appId": "handbook", "label": "值班手册", "icon": "book", "visibleFromAct": "act-1" },
+      { "id": "ico-handoff", "appId": "handoff-desk", "label": "交接验收台", "icon": "handoff", "visibleFromAct": "act-1" },
+      { "id": "ico-explorer", "appId": "file-explorer", "label": "此电脑 (V:)", "icon": "folder", "visibleFromAct": "act-1" },
+      { "id": "ico-recycle", "appId": "recycle-bin", "label": "回收站", "icon": "trash", "visibleFromAct": "act-1" }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科实习工作区",
+      "folders": [
+        { "path": "V:/E06_T02_数据样本", "label": "E06 工单 T02 样本关系表" },
+        { "path": "V:/E06_草稿箱", "label": "个人推演草稿（可移入回收站）" }
+      ],
+      "files": [
+        {
+          "id": "vfs-e06-coop",
+          "path": "V:/E06_T02_数据样本/Cooperative.csv",
+          "name": "Cooperative.csv",
+          "ext": "csv",
+          "sizeLabel": "0.3 KB",
+          "modifiedAt": "2026-09-18 08:40",
+          "content": "CoopID,CoopName,County,Leader,SignedDate\nCOOP_A,桥头合作社,黔阳县,李建国,2026-09-01\nCOOP_B,青溪合作社,麻阳县,周秀兰,2026-09-03\nCOOP_C,山南合作社,通道县,赵明辉,2026-09-05",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e06-prod",
+          "path": "V:/E06_T02_数据样本/Product.csv",
+          "name": "Product.csv",
+          "ext": "csv",
+          "sizeLabel": "0.4 KB",
+          "modifiedAt": "2026-09-18 08:42",
+          "content": "ProductID,ProductName,CoopID,Category,UnitPrice,SaleStatus\nP1,黔阳冰糖橙,COOP_A,柑橘,48,在售\nP2,麻阳冰糖橙礼盒,COOP_B,柑橘,68,在售\nP3,湘西高山猕猴桃,COOP_B,鲜果,56,在售\nP4,山南生态蜜柚,COOP_C,柑橘,42,在售\nP5,黔阳早熟脐橙,COOP_A,柑橘,45,已下架\nP6,黔阳高山黄桃,COOP_A,鲜果,58,在售",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e06-order",
+          "path": "V:/E06_T02_数据样本/OrderPaid.csv",
+          "name": "OrderPaid.csv",
+          "ext": "csv",
+          "sizeLabel": "0.3 KB",
+          "modifiedAt": "2026-09-18 08:45",
+          "content": "OrderID,ProductID,CustomerID,Qty,Amount,PayStatus,OrderDate\nORD_01,P1,C1,2,96,已支付,2026-09-15\nORD_02,P1,C2,1,48,已支付,2026-09-16\nORD_03,P2,C1,1,68,已支付,2026-09-17\nORD_04,P3,C3,2,112,已支付,2026-09-18",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e06-scratch",
+          "path": "V:/E06_草稿箱/废弃错配草稿.txt",
+          "name": "废弃错配草稿.txt",
+          "ext": "txt",
+          "sizeLabel": "0.1 KB",
+          "modifiedAt": "2026-09-18 09:05",
+          "content": "错误尝试：Cooperative × Product（漏写连接条件，产生 15 行错配，已弃用）",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e06-zhou-req",
+          "fromRoleId": "zhou",
+          "subject": "【急】县助农办回访名单：请核查黔阳县在售商品与失踪的签约社",
+          "timestamp": "09:02",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}：\n县助农办下午要回访尚未成交的签约合作社，顺便核对一份黔阳县当前在售商品清单。\n但我从运营已支付订单表拉出来的结果里只有 COOP_A 和 COOP_B，通讯录上明明签了三家（还有通道县山南合作社 COOP_C）。\n请用关系代数逐步查清 COOP_C 在哪一步丢了，回复给我两份核准名单和推导链！",
+          "attachments": ["Cooperative.csv", "Product.csv", "OrderPaid.csv"],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt-e06-wrong-order-only",
+              "label": "直接按 OrderPaid 汇总汇报，回复县里目前只有两家合作社",
+              "isCorrect": false,
+              "feedback": "老周退回：这样直接把零成交的 COOP_C 漏报了！助农回访最需要联系的恰恰是没有成交记录的合作社。"
+            },
+            {
+              "id": "opt-e06-correct-two-lists",
+              "label": "提交黔阳县在售清单（P1/P6）+ 差集找回的 COOP_C 回访名单，并注明样本边界",
+              "isCorrect": true,
+              "feedback": "老周确认收件：推导链每一步行数清晰，既找回了山南合作社赵明辉，也诚实标明了“样本无已支付记录≠确认从未下单”的核查边界！",
+              "effects": { "evidenceKey": "e06_deliverable_chain" }
+            }
+          ],
+          "requiredEvidenceKeys": ["e06_core_derivation", "e06_error_and_fix", "e06_business_impact"]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        { "id": "rd-team", "name": "湘农鲜达 · 研发一组", "members": ["zhou", "su", "chen", "tang"] }
+      ],
+      "messages": [
+        {
+          "id": "chat-e06-1",
+          "channelId": "rd-team",
+          "senderRoleId": "zhou",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "@{{hero.name}} @{{partner.name}} 样本 CSV 已发到邮箱和 V 盘，急需两份清单，尤其是查明 COOP_C 怎么不见了！"
+        },
+        {
+          "id": "chat-e06-2",
+          "channelId": "rd-team",
+          "senderRoleId": "su",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "e06:union-error-triggered",
+          "text": "很好，报错 `UNION_INCOMPATIBLE` 就是集合运算的并相容性底线！先把左右两边都投影到单列 CoopID，再执行差运算。"
+        },
+        {
+          "id": "chat-e06-3",
+          "channelId": "rd-team",
+          "senderRoleId": "su",
+          "actId": "act-4",
+          "triggerOn": "event",
+          "triggerEvent": "e06:coop-c-recovered",
+          "text": "COOP_C 找回来了！记住：自然连接丢弃了悬浮元组 P4，必须以签约全集为被减数做差（或用左外连接 ⟕ 保留 NULL）才能看见它。"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "星火数科研发一组 · 关系代数推演速查手册",
+      "sections": [
+        {
+          "id": "hb-e06-basic",
+          "title": "五种基本运算（σ / π / ∪ / − / ×）",
+          "content": "选择 σ 按行筛选；投影 π 按列选取且自动去重（集合语义）；并 ∪ 与差 − 要求两关系并相容（列数相同且对应属性域相容）；差运算不满足交换律（A − B ≠ B − A）；笛卡尔积 × 不带连接条件会产生 m×n 行错配。",
+          "checklist": [
+            { "id": "chk-e06-1", "label": "确认筛选条件（σ）后再做连接（⋈），避免笛卡尔积膨胀", "stepId": "e06_core_derivation" },
+            { "id": "chk-e06-2", "label": "集合运算（∪/∩/−）前先投影对齐列数与域（并相容性）", "stepId": "e06_error_and_fix" }
+          ]
+        },
+        {
+          "id": "hb-e06-comb",
+          "title": "组合与扩展运算（∩ / ⋈_θ / ⋈ / ÷ / ⟕）",
+          "content": "交 A ∩ B ≡ A − (A − B)；自然连接 ⋈ 自动按同名列等值匹配并合并重复列，但会丢弃无匹配的悬浮元组；除运算 R ÷ S 用于筛选覆盖全部目标集合的对象；左外连接 ⟕ 保留左表全部元组并在右侧无匹配列补 NULL。",
+          "checklist": [
+            { "id": "chk-e06-3", "label": "查找“零成交/缺失对象”必须从全集出发做差集或左外连接", "stepId": "e06_business_impact" }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "工单 T02 · 助农样本关系表对照",
+      "items": [
+        {
+          "id": "bv-e06-coop",
+          "label": "签约合作社通讯录（Cooperative · 3行）",
+          "kind": "table",
+          "data": {
+            "columns": ["CoopID", "CoopName", "County", "Leader", "SignedDate"],
+            "rows": [
+              { "CoopID": "COOP_A", "CoopName": "桥头合作社", "County": "黔阳县", "Leader": "李建国", "SignedDate": "2026-09-01" },
+              { "CoopID": "COOP_B", "CoopName": "青溪合作社", "County": "麻阳县", "Leader": "周秀兰", "SignedDate": "2026-09-03" },
+              { "CoopID": "COOP_C", "CoopName": "山南合作社", "County": "通道县", "Leader": "赵明辉", "SignedDate": "2026-09-05" }
+            ]
+          },
+          "notes": "三家已签约合作社全集，COOP_C 负责人赵明辉。"
+        },
+        {
+          "id": "bv-e06-prod",
+          "label": "平台登记商品表（Product · 6行）",
+          "kind": "table",
+          "data": {
+            "columns": ["ProductID", "ProductName", "CoopID", "Category", "UnitPrice", "SaleStatus"],
+            "rows": [
+              { "ProductID": "P1", "ProductName": "黔阳冰糖橙", "CoopID": "COOP_A", "Category": "柑橘", "UnitPrice": 48, "SaleStatus": "在售" },
+              { "ProductID": "P2", "ProductName": "麻阳冰糖橙礼盒", "CoopID": "COOP_B", "Category": "柑橘", "UnitPrice": 68, "SaleStatus": "在售" },
+              { "ProductID": "P3", "ProductName": "湘西高山猕猴桃", "CoopID": "COOP_B", "Category": "鲜果", "UnitPrice": 56, "SaleStatus": "在售" },
+              { "ProductID": "P4", "ProductName": "山南生态蜜柚", "CoopID": "COOP_C", "Category": "柑橘", "UnitPrice": 42, "SaleStatus": "在售" },
+              { "ProductID": "P5", "ProductName": "黔阳早熟脐橙", "CoopID": "COOP_A", "Category": "柑橘", "UnitPrice": 45, "SaleStatus": "已下架" },
+              { "ProductID": "P6", "ProductName": "黔阳高山黄桃", "CoopID": "COOP_A", "Category": "鲜果", "UnitPrice": 58, "SaleStatus": "在售" }
+            ]
+          },
+          "notes": "注意 P5 为已下架商品；COOP_C 的 P4 处于在售状态。"
+        },
+        {
+          "id": "bv-e06-order",
+          "label": "近期已支付订单表（OrderPaid · 4行）",
+          "kind": "table",
+          "data": {
+            "columns": ["OrderID", "ProductID", "CustomerID", "Qty", "Amount", "PayStatus", "OrderDate"],
+            "rows": [
+              { "OrderID": "ORD_01", "ProductID": "P1", "CustomerID": "C1", "Qty": 2, "Amount": 96, "PayStatus": "已支付", "OrderDate": "2026-09-15" },
+              { "OrderID": "ORD_02", "ProductID": "P1", "CustomerID": "C2", "Qty": 1, "Amount": 48, "PayStatus": "已支付", "OrderDate": "2026-09-16" },
+              { "OrderID": "ORD_03", "ProductID": "P2", "CustomerID": "C1", "Qty": 1, "Amount": 68, "PayStatus": "已支付", "OrderDate": "2026-09-17" },
+              { "OrderID": "ORD_04", "ProductID": "P3", "CustomerID": "C3", "Qty": 2, "Amount": 112, "PayStatus": "已支付", "OrderDate": "2026-09-18" }
+            ]
+          },
+          "notes": "全部 4 笔订单仅覆盖 P1、P2、P3，不含 P4（COOP_C）。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E06 工单 T02 · 关系代数推导链与双名单交接台",
+      "targetRoleId": "zhou",
+      "checklist": [
+        { "id": "hd-e06-1", "label": "完成初始预测：判断从订单表出发能否找全零成交合作社", "stepKind": "prediction", "evidenceKey": "e06_prediction" },
+        { "id": "hd-e06-2", "label": "执行 σ/π/⋈/− 组合推演并查看各步中间关系表，找回 COOP_C", "stepKind": "coreAction", "evidenceKey": "e06_core_derivation" },
+        { "id": "hd-e06-3", "label": "复现并相容性报错（或属性缺失）与投影去重，并修正为合法差集", "stepKind": "reproducibleErrorAndFix", "evidenceKey": "e06_error_and_fix" },
+        { "id": "hd-e06-4", "label": "用自然连接悬浮元组机制解释漏报原因并声明样本统计边界", "stepKind": "businessImpact", "evidenceKey": "e06_business_impact" },
+        { "id": "hd-e06-5", "label": "向老周交付核准双名单与完整查询推导链", "stepKind": "deliverable", "evidenceKey": "e06_deliverable_chain" }
+      ],
+      "exportTitle": "E06_关系代数双名单与推导链交接报告"
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e06-predict",
+      "actId": "act-1",
+      "prompt": "只从运营已支付订单表 OrderPaid 出发一路连接商品表与合作社表，能否把尚未有成交记录的 COOP_C（山南合作社）找出来？",
+      "choices": [
+        {
+          "id": "pred-cannot",
+          "label": "不能：OrderPaid 里没有 P4 的记录，自然连接会把 COOP_C 当作悬浮元组丢弃，必须从签约全集 Cooperative 出发做差集或左外连接",
+          "feedback": "精准预判！我们接下来在关系代数推演器中逐步验证 COOP_C 在哪一步消失，并检验正反差集与并相容性边界。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-can",
+          "label": "可以：把 OrderPaid 与 Product、Cooperative 连起来后筛选金额为 0 的行即可",
+          "feedback": "这是最常见的直觉误区。在关系代数自然连接中，无匹配行不会变成 0，而是直接被丢弃。进入推演器亲眼看一次中间表！"
+        }
+      ],
+      "evidenceKey": "e06_prediction"
+    },
+    "coreAction": {
+      "id": "step-e06-core",
+      "actId": "act-2",
+      "toolId": "db.rel-algebra",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在关系代数分步推演器中运行 σ/π/⋈/∪/∩/− 组合链路，提取黔阳县在售商品清单（P1、P6）并通过差集 AllCoops − DealCoops 找回 COOP_C，逐一步查看中间关系表与去重统计。",
+      "sampleValidInput": {
+        "pipelineName": "task2_recover_zero_deal",
+        "countyFilter": "黔阳县",
+        "saleStatusFilter": "在售"
+      },
+      "passCriteria": "成功产出每步中间关系表，任务一返回 {P1, P6}，任务二投影去重 4→2 行且差集找回 {COOP_C}。",
+      "evidenceKey": "e06_core_derivation"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e06-errfix",
+      "actId": "act-3",
+      "toolId": "db.rel-algebra",
+      "errorPrompt": "尝试直接对列数不同的关系执行集合运算（如 Cooperative − OrderPaid 或 Cooperative ∪ Product），观察系统触发并相容性报错。",
+      "errorInput": {
+        "op": "difference",
+        "left": "Cooperative",
+        "right": "OrderPaid"
+      },
+      "expectedErrorCode": "UNION_INCOMPATIBLE",
+      "fixGuidance": "先使用投影 π_{CoopID} 将签约社表与成交关联结果都投影为单列 CoopID（满足目数相同、域相容且自动去重），再执行 AllCoops − DealCoops。",
+      "fixedInput": {
+        "op": "difference",
+        "left": "AllCoops",
+        "right": "DealCoops"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e06_error_and_fix"
+    },
+    "businessImpact": {
+      "id": "step-e06-impact",
+      "actId": "act-4",
+      "prompt": "结合自然连接悬浮元组与左外连接（⟕）结果，解释为什么运营表会漏掉山南合作社（COOP_C），以及本次汇报必须守住什么结论边界？",
+      "linkedResultKeys": ["e06_core_derivation", "e06_error_and_fix"],
+      "rubricPoints": [
+        "COOP_C 的商品 P4 在售但无已支付订单，在 Product ⋈ OrderPaid 步骤作为悬浮元组被自然连接丢弃",
+        "统计口径从订单表出发会系统性漏掉零成交帮扶对象，必须从签约全集出发用差集或左外连接保留 NULL",
+        "当前证据仅证明 COOP_C 在近期已支付样本表中未出现，不等同于确认其从未下过单（留待 E07 关系演算检验）"
+      ],
+      "choicesOrPrompt": "选择或撰写业务影响结论并绑定推导链证据",
+      "evidenceKey": "e06_business_impact"
+    },
+    "deliverable": {
+      "id": "step-e06-deliver",
+      "actId": "act-4",
+      "kind": "derivation_chain_report",
+      "targetRoleId": "zhou",
+      "title": "工单 T02 · 黔阳县在售清单与零成交社回访推导链报告",
+      "requiredEvidenceKeys": [
+        "e06_prediction",
+        "e06_core_derivation",
+        "e06_error_and_fix",
+        "e06_business_impact"
+      ],
+      "acceptanceSummary": "已通过 σ/π/∪/∩/−/⋈/÷/⟕ 沙盒实算核验，复现并修正并相容性报错，交付核准双名单与完整推导链。",
+      "evidenceKey": "e06_deliverable_chain"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.rel-algebra",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "datasetVersion": "e06-rel-v1.0",
+      "relations": {
+        "Cooperative": {
+          "label": "签约合作社通讯录",
+          "columns": ["CoopID", "CoopName", "County", "Leader", "SignedDate"],
+          "columnDomains": { "CoopID": "id_coop", "CoopName": "text", "County": "text", "Leader": "text", "SignedDate": "date" },
+          "rows": [
+            { "CoopID": "COOP_A", "CoopName": "桥头合作社", "County": "黔阳县", "Leader": "李建国", "SignedDate": "2026-09-01" },
+            { "CoopID": "COOP_B", "CoopName": "青溪合作社", "County": "麻阳县", "Leader": "周秀兰", "SignedDate": "2026-09-03" },
+            { "CoopID": "COOP_C", "CoopName": "山南合作社", "County": "通道县", "Leader": "赵明辉", "SignedDate": "2026-09-05" }
+          ]
+        },
+        "Product": {
+          "label": "平台登记商品表",
+          "columns": ["ProductID", "ProductName", "CoopID", "Category", "UnitPrice", "SaleStatus"],
+          "columnDomains": { "ProductID": "id_product", "ProductName": "text", "CoopID": "id_coop", "Category": "text", "UnitPrice": "number", "SaleStatus": "text" },
+          "rows": [
+            { "ProductID": "P1", "ProductName": "黔阳冰糖橙", "CoopID": "COOP_A", "Category": "柑橘", "UnitPrice": 48, "SaleStatus": "在售" },
+            { "ProductID": "P2", "ProductName": "麻阳冰糖橙礼盒", "CoopID": "COOP_B", "Category": "柑橘", "UnitPrice": 68, "SaleStatus": "在售" },
+            { "ProductID": "P3", "ProductName": "湘西高山猕猴桃", "CoopID": "COOP_B", "Category": "鲜果", "UnitPrice": 56, "SaleStatus": "在售" },
+            { "ProductID": "P4", "ProductName": "山南生态蜜柚", "CoopID": "COOP_C", "Category": "柑橘", "UnitPrice": 42, "SaleStatus": "在售" },
+            { "ProductID": "P5", "ProductName": "黔阳早熟脐橙", "CoopID": "COOP_A", "Category": "柑橘", "UnitPrice": 45, "SaleStatus": "已下架" },
+            { "ProductID": "P6", "ProductName": "黔阳高山黄桃", "CoopID": "COOP_A", "Category": "鲜果", "UnitPrice": 58, "SaleStatus": "在售" }
+          ]
+        },
+        "OrderPaid": {
+          "label": "近期已支付成交记录表",
+          "columns": ["OrderID", "ProductID", "CustomerID", "Qty", "Amount", "PayStatus", "OrderDate"],
+          "columnDomains": { "OrderID": "id_order", "ProductID": "id_product", "CustomerID": "id_customer", "Qty": "number", "Amount": "number", "PayStatus": "text", "OrderDate": "date" },
+          "rows": [
+            { "OrderID": "ORD_01", "ProductID": "P1", "CustomerID": "C1", "Qty": 2, "Amount": 96, "PayStatus": "已支付", "OrderDate": "2026-09-15" },
+            { "OrderID": "ORD_02", "ProductID": "P1", "CustomerID": "C2", "Qty": 1, "Amount": 48, "PayStatus": "已支付", "OrderDate": "2026-09-16" },
+            { "OrderID": "ORD_03", "ProductID": "P2", "CustomerID": "C1", "Qty": 1, "Amount": 68, "PayStatus": "已支付", "OrderDate": "2026-09-17" },
+            { "OrderID": "ORD_04", "ProductID": "P3", "CustomerID": "C3", "Qty": 2, "Amount": 112, "PayStatus": "已支付", "OrderDate": "2026-09-18" }
+          ]
+        },
+        "ReqCategory": {
+          "label": "助农专场要求全覆盖的主推品类",
+          "columns": ["Category"],
+          "columnDomains": { "Category": "text" },
+          "rows": [
+            { "Category": "柑橘" },
+            { "Category": "鲜果" }
+          ]
+        },
+        "CoopSalesSummary": {
+          "label": "有成交合作社汇总简表",
+          "columns": ["CoopID", "OrderCount", "TotalAmount"],
+          "columnDomains": { "CoopID": "id_coop", "OrderCount": "number", "TotalAmount": "number" },
+          "rows": [
+            { "CoopID": "COOP_A", "OrderCount": 2, "TotalAmount": 144 },
+            { "CoopID": "COOP_B", "OrderCount": 2, "TotalAmount": 180 }
+          ]
+        }
+      },
+      "presets": [
+        { "id": "task1_qianyang", "label": "任务一：黔阳县在售商品（σ → σ → ⋈ → π）" },
+        { "id": "counter_cartesian", "label": "反例一：漏写连接条件（Cooperative × 在售Product）" },
+        { "id": "task2_zero_deal", "label": "任务二：差运算找回零成交社（AllCoops − DealCoops）" },
+        { "id": "counter_union_incompat", "label": "反例二：并相容性报错（Cooperative − OrderPaid）" },
+        { "id": "task3_extensions", "label": "任务三：并复原、交等价、除运算与左外连接（⟕）" }
+      ]
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "星火数科实习生正在协助运营主管老周和高测苏瑾，通过关系代数（选择、投影、集合运算、连接、除运算、外连接）核查黔阳县在售商品清单，并找出在运营成交表中失踪的零成交签约合作社 COOP_C。",
+      "allowedTopics": ["关系代数", "选择σ", "投影π去重", "并相容性", "差运算", "自然连接悬浮元组", "笛卡尔积", "除运算", "外连接"],
+      "forbiddenHints": ["直接给出全部最终答案列表而不引导学生推演", "提前剧透 E17 十月真实月报数据"]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": ["并相容", "报错", "列数", "不匹配", "UNION_INCOMPATIBLE"],
+        "roleId": "su",
+        "answer": "并（∪）、交（∩）、差（−）要求左右两个关系的列数相同且对应属性域相容。先分别用投影 π_{CoopID} 抽出单列编号集合，再做集合运算就不会报错。"
+      },
+      {
+        "keywords": ["去重", "投影", "重复"],
+        "roleId": "su",
+        "answer": "关系是集合，集合中不允许重复元组。执行投影 π_{CoopID} 时，即使 4 条成交记录里 COOP_A 和 COOP_B 各出现两次，投影结果也会自动去重为 2 行。"
+      },
+      {
+        "keywords": ["消失", "COOP_C", "山南", "悬浮"],
+        "roleId": "zhou",
+        "answer": "山南合作社的 P4 在售，但在 OrderPaid 里没有已支付记录。做 Product ⋈ OrderPaid 自然连接时，没有匹配右表元组的 P4 成了悬浮元组被直接丢弃，所以必须从签约全集做差集或用左外连接 ⟕ 把它找回来！"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e06-01",
+        "roleId": "zhou",
+        "actId": "act-1",
+        "text": "县助农办下午要回访还没成交的签约合作社，可运营成交表里只剩两家，第三家山南合作社去哪儿了？",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e06-02",
+        "roleId": "su",
+        "actId": "act-3",
+        "text": "并相容性是集合运算的硬前提，先投影对齐再做差集，看看 COOP_C 是在哪一步消失的。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  },
+  "packages": {
+    "teacherDir": "public/platform/packages/E06/teacher",
+    "studentDir": "public/platform/packages/E06/student",
+    "studentZip": "public/platform/packages/E06/E06-student-package.zip"
+  },
+  "legacyCompatibility": {
+    "runtimeType": "unified-classroom"
+  }
+}

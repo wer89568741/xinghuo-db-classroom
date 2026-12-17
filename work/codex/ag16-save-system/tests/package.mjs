@@ -29,6 +29,25 @@ try{
   assert.equal(student.filter(f=>f.ext==='.sql').length,8)
   assert(!student.some(f=>f.path.startsWith('teacher-ag13/')||/\/(08|99)-/.test(f.path)))
   assert.equal(teacher.filter(f=>f.path.startsWith('teacher-ag13/')).length,4)
+  if (process.argv.includes('--semester')) {
+    for (let i=1; i<=24; i++) {
+      const ep='E'+String(i).padStart(2,'0')
+      const api=origin+'/api/courses/db-principles/episodes/'+ep
+      const filename=ep+'-student-package.zip'
+      const expected=readFileSync(join(cwd,'public/platform/packages',ep,filename))
+      assert.equal((await fetch(api+'/manifest')).status,200,ep)
+      for (const source of ['ag14-pkg','student-pkg']) {
+        const reply=await fetch(api+'/file?view=student&path='+source+'/'+filename)
+        assert.equal(reply.status,200,ep+' '+source)
+        assert.deepEqual(Buffer.from(await reply.arrayBuffer()),expected,ep+' '+source)
+      }
+      assert.equal((await fetch(api+'/file?view=student&path=ag14-pkg/teacher/teacher-guide-90min.md')).status,403,ep)
+    }
+    console.log('PASS 24 manifests, 48 student downloads and 24 teacher-access boundaries')
+    execFileSync(process.execPath,['work/antigravity/ag14-r2/tests/e2e-ag14-r2-full144.mjs',
+      '--packaged','--port','4376','--lessons','all','--heroes','chen','--viewports','1366x768',
+      '--concurrency','4','--tag','packed'],{stdio:'inherit',windowsHide:true})
+  }
   process.env.AG16_PACKAGE='1'
   await import('./menu.mjs')
 }finally{

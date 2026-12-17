@@ -1,0 +1,673 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E08",
+    "lessonNo": 8,
+    "week": 4,
+    "title": "SQL Server 实例与对象诊断",
+    "storyTitle": "恭喜你，连错库了",
+    "subtitle": "动手前先看窗口连在哪里：实例、数据库、架构对象定位与错误上下文诊断",
+    "tickets": ["T04"],
+    "knowledgePoints": [
+      "K060",
+      "K061",
+      "K062",
+      "K063",
+      "K064",
+      "K065",
+      "K066",
+      "K067"
+    ],
+    "stageId": "stage3",
+    "stageLabel": "第三阶段 · SQL Server 环境与建库建模",
+    "room": "机房",
+    "format": "理论",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "标准 90 分钟：45 分钟完成双窗口冲突预测、SQL Server 四层门牌（实例/系统库/用户库/架构）与配置管理器排查 + 45 分钟完成连到 master 报错复现、切回 XiangNong_Try 只读查表、5 组双窗口归因与环境巡检单交付。",
+        "simplified": "精简版：聚焦默认/命名实例隔离、复现 master 上下文对象名无效报错并 USE 切库修正、交付四步环境巡检单。",
+        "extended": "拓展版：追加全部 5 组脱敏双窗口快照诊断（含跨架构 staging 与浏览器沙盒混用）及 DTA 定位辨析。",
+        "compressed": "赶课版：在实例与对象诊断器中快速演练四项只读元数据查询、复现 master 报错与切库修复，直接生成环境巡检单。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "applicable_pending_live",
+    "rationale": "适用真实 SQL，隔离实库待验证：本课涉及的 SQL Server 实例识别、四大系统库核查与只读系统元数据查询（@@SERVERNAME、DB_NAME()、SUSER_SNAME()、SCHEMA_NAME()、sys.databases、sys.tables）适用于机房真实 SQL Server 只读诊断；本轮采用离线教学模拟环境完整演练，实库验证尚待机房独立授权环境复测。",
+    "sandboxLabel": "教学模拟",
+    "liveAdapterConfig": {
+      "lessonPrefix": "XH24_T_E08_",
+      "allowWriteOps": false,
+      "precheckSummary": "仅执行只读四项连接身份查询（@@SERVERNAME / DB_NAME() / SUSER_SNAME() / SCHEMA_NAME()）与 sys.databases / sys.tables 目录核对，零写操作，严禁触碰受保护五库。",
+      "expectedObjects": ["dbo.Product", "dbo.v_OnSaleProduct"]
+    }
+  },
+  "opening": {
+    "page1": {
+      "badge": "E08 · 第 4 周 · 工单 T04 · SQL Server 环境诊断",
+      "title": "恭喜你，连错库了",
+      "subtitle": "同事宣称建好了商品表，自己刷新三次却一片空白——动手前先查清实例、数据库上下文与架构对象",
+      "tagline": "把每一条语句的落点看清楚再执行，绝不把业务表误建进系统库 master",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "sqlserver-slate"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E08_01",
+          "text": "识别 SQL Server 版本、服务、默认/命名实例隔离、身份验证与配置管理器排错要点，厘清四大系统库禁区与 DTA 边界",
+          "knowledgePoints": ["K060", "K061", "K062", "K063", "K064", "K067"],
+          "observableEvidence": "在实例与对象诊断器中准确区分实例、系统库与用户库，完成双窗口差异归因"
+        },
+        {
+          "id": "OBJ_E08_02",
+          "text": "完成连接检查、对象定位（架构/表/视图）与只读查询，复现并诊断“连到 master 导致对象名无效”的错误上下文",
+          "knowledgePoints": ["K065", "K066"],
+          "observableEvidence": "在 master 上下文复现 INVALID_OBJECT_NAME_WRONG_DB 报错，切回 XiangNong_Try 后只读查出 dbo.Product"
+        },
+        {
+          "id": "OBJ_E08_03",
+          "text": "汇总脱敏四项连接身份与排错结论，交付标注“适用真实 SQL，隔离实库待验证”的环境巡检单",
+          "knowledgePoints": ["K063", "K065", "K066"],
+          "observableEvidence": "向苏瑾提交零敏感信息的《E08 环境巡检单》并补齐值班手册动手前核对页"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": { "x": 0.36, "y": 0.52 }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": { "x": 0.64, "y": 0.52 }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "高级测试工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "calm"
+      },
+      {
+        "id": "zhou",
+        "name": "老周",
+        "title": "运营主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "urgent"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "刷新三遍还是空的？双窗口同名库谜案",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "「湘农鲜达」进入 V2.0 试运行启动阶段。{{hero.name}}与{{partner.name}}在各自的 SSMS 窗口里都看着名为 XiangNong_Try 的数据库，一边能看见 dbo.Product，另一边刷新三次却一片空白。苏瑾拦住两人，让全班先预测根源。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "briefing", "mood": "calm" },
+        { "roleId": "zhou", "activity": "waiting", "mood": "urgent" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e08-1",
+          "speakerRoleId": "su",
+          "text": "{{hero.shortName}}、{{partner.shortName}}，先别狂点 F5 刷新了！两台窗口的数据库名字一模一样，为什么一边有 dbo.Product，另一边一片空白？先停下来猜一猜最可能的原因。",
+          "mood": "calm"
+        },
+        {
+          "id": "dlg-e08-2",
+          "speakerRoleId": "zhou",
+          "text": "周五就要演示试运行商品页了，先把环境门牌号查清楚，别到时候演示一半发现连错库！",
+          "mood": "urgent"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "起点状态：V2.0 试运行启动，双窗口同名库刷新结果不一致，待完成初始预测与连接排查。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行任何写操作，仅允许手动执行只读四项核对查询。",
+        "simulatedStatePatch": { "completedSteps": [], "labStatePatch": {} }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "连接检查与复现“误停 master 导致对象名无效”",
+      "suggestedMinutes": 30,
+      "location": "desktop",
+      "summary": "打开实例与对象诊断器，检查实例、系统库与用户库层级，在默认停留在 master 的查询窗口中尝试只读查询 dbo.Product，复现并诊断“错误数据库上下文（对象名无效）”错误，并学习配置管理器排查要点。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.instance-diag", "db.ssms"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "guiding", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e08-3",
+          "speakerRoleId": "su",
+          "text": "新建查询默认常常落在系统库 master。{{hero.shortName}}，先在 master 上下文下试着跑一次 `SELECT * FROM dbo.Product;` 看看报错，再查清 @@SERVERNAME 与 DB_NAME()。",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐初始预测，进入实例与对象诊断器执行连接检查与 master 错误上下文复现。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式下跳幕不自动执行任何写操作，请手动执行只读元数据核对。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e08_prediction"],
+          "labStatePatch": { "predictionDone": true }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "切回正确库上下文修正与五组双窗口排错实战",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "执行 USE XiangNong_Try; 切回正确实例（LAB-HOST\\XN_DEV_01）与用户库上下文，重新只读定位架构/表/视图并查出 dbo.Product；随后逐一诊断 5 组脱敏双窗口快照（不同实例/误落 master/跨架构 staging/沙盒混用/对齐成功）。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.instance-diag", "db.ssms"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "reviewing", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e08-4",
+          "speakerRoleId": "su",
+          "text": "切回 LAB-HOST\\XN_DEV_01 的 XiangNong_Try 之后，dbo.Product 和视图 dbo.v_OnSaleProduct 立刻就出现了。别忘了顺手排查不同实例、跨架构 staging 和浏览器沙盒混用这几类经典坑。",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已复现 master 报错，进入切库修正、只读对象查询与双窗口排错诊断。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式下跳幕不自动执行任何写操作，请手动 USE 切换目标练习库。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e08_prediction", "e08_context_error_fix"],
+          "labStatePatch": { "wrongContextTriggered": true, "contextFixed": true }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "交付脱敏环境巡检单与值班手册核对页",
+      "suggestedMinutes": 20,
+      "location": "desktop",
+      "summary": "用排查结果说明系统库红线、最小权限认证与 DTA 正确定位，向苏瑾提交零敏感信息的《E08 环境巡检单》（明确标注“适用真实 SQL，隔离实库待验证”）。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.instance-diag", "db.ssms", "handoff-desk"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "receiving", "mood": "relieved" },
+        { "roleId": "zhou", "activity": "confirming", "mood": "calm" }
+      ],
+      "dialogue": [
+        {
+          "id": "dlg-e08-5",
+          "speakerRoleId": "su",
+          "text": "巡检单写得很规范，{{hero.shortName}}！记住四步口诀：辨工具、看实例、核库名、明架构。而且一定要如实写明“适用真实 SQL，隔离实库待验证”，不虚报实机通过。",
+          "mood": "relieved"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成连接检查、对象定位、错误上下文修复与双窗口诊断，进入环境巡检单交付。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式下跳幕不自动执行任何写操作。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e08_prediction", "e08_core_diag", "e08_context_error_fix"],
+          "labStatePatch": { "connectionChecked": true, "objectsLocated": true, "wrongContextTriggered": true, "contextFixed": true }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "/assets/e24/office.jpg",
+    "theme": "spark-win11-light",
+    "icons": [
+      { "id": "ico-instance-diag", "appId": "db.instance-diag", "label": "实例与对象诊断器", "icon": "server", "visibleFromAct": "act-1" },
+      { "id": "ico-ssms", "appId": "db.ssms", "label": "SSMS 查询台（只读）", "icon": "database", "visibleFromAct": "act-1" },
+      { "id": "ico-mail", "appId": "mail", "label": "星火邮箱", "icon": "mail", "visibleFromAct": "act-1" },
+      { "id": "ico-chat", "appId": "chat", "label": "研发工作群", "icon": "chat", "visibleFromAct": "act-1" },
+      { "id": "ico-biz", "appId": "business-viewer", "label": "脱敏窗口快照", "icon": "table", "visibleFromAct": "act-1" },
+      { "id": "ico-handbook", "appId": "handbook", "label": "值班手册", "icon": "book", "visibleFromAct": "act-1" },
+      { "id": "ico-handoff", "appId": "handoff-desk", "label": "交接验收台", "icon": "handoff", "visibleFromAct": "act-1" },
+      { "id": "ico-explorer", "appId": "file-explorer", "label": "此电脑 (V:)", "icon": "folder", "visibleFromAct": "act-1" },
+      { "id": "ico-recycle", "appId": "recycle-bin", "label": "回收站", "icon": "trash", "visibleFromAct": "act-1" }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科实习工作区",
+      "folders": [
+        { "path": "V:/E08_环境诊断脚本", "label": "E08 只读环境核对脚本" },
+        { "path": "V:/E08_草稿箱", "label": "个人草稿（可移入回收站）" }
+      ],
+      "files": [
+        {
+          "id": "vfs-e08-checksql",
+          "path": "V:/E08_环境诊断脚本/01-环境身份四项核对.sql",
+          "name": "01-环境身份四项核对.sql",
+          "ext": "sql",
+          "sizeLabel": "1.2 KB",
+          "modifiedAt": "2026-09-24 08:50",
+          "content": "-- 只读四项身份核对（适用真实 SQL，隔离实库待验证）\nSELECT @@SERVERNAME AS ServerAndInstance, DB_NAME() AS CurrentDatabase, SUSER_SNAME() AS LoginName, SCHEMA_NAME() AS DefaultSchema;\nSELECT name AS DatabaseName FROM sys.databases;\nSELECT s.name + '.' + t.name AS TwoPartName FROM sys.tables t JOIN sys.schemas s ON t.schema_id = s.schema_id;",
+          "openWith": "db.ssms",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "vfs-e08-draft",
+          "path": "V:/E08_草稿箱/废弃无脱敏笔记.txt",
+          "name": "废弃无脱敏笔记.txt",
+          "ext": "txt",
+          "sizeLabel": "0.1 KB",
+          "modifiedAt": "2026-09-24 09:05",
+          "content": "提醒：交接记录严禁写入明文密码、真实主机 IP 或 sa 凭据，本草稿已废弃。",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e08-su-diag",
+          "fromRoleId": "su",
+          "subject": "工单 T04：请排查“同名库找不到表”并提交脱敏环境巡检单",
+          "timestamp": "09:00",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}：\nV2.0 试运行环境刚开放，就有同事反馈“在 XiangNong_Try 建好表，另一边刷新三次却一片空白”。\n请用实例与对象诊断器完成：\n1）连接检查与对象（架构/表/视图）定位；\n2）复现并诊断连到 master 导致对象名无效的错误上下文，切回正确库修正；\n3）提交脱敏《环境巡检单》（标注“适用真实 SQL，隔离实库待验证”）。",
+          "attachments": ["01-环境身份四项核对.sql"],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt-e08-wrong-dta",
+              "label": "直接运行数据库引擎优化顾问（DTA）自动修复连错库问题，并附带 sa 密码给同事登录",
+              "isCorrect": false,
+              "feedback": "苏瑾退回：两个严重错误！①DTA 用于索引/查询性能调优，不解决连错实例或库的问题；②严禁共享 sa 账户或暴露明文密码。"
+            },
+            {
+              "id": "opt-e08-correct-report",
+              "label": "提交四步环境巡检单（辨工具/看实例/核库名/明架构）、master 上下文修复记录与“适用真实 SQL，隔离实库待验证”声明",
+              "isCorrect": true,
+              "feedback": "苏瑾签收：实例与库上下文核对彻底、零敏感信息泄露、实库验证状态标注诚实清晰，已合入值班手册！",
+              "effects": { "evidenceKey": "e08_deliverable_report" }
+            }
+          ],
+          "requiredEvidenceKeys": ["e08_core_diag", "e08_context_error_fix", "e08_business_impact"]
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        { "id": "rd-team", "name": "湘农鲜达 · 研发一组", "members": ["su", "zhou", "chen", "tang"] }
+      ],
+      "messages": [
+        {
+          "id": "chat-e08-1",
+          "channelId": "rd-team",
+          "senderRoleId": "su",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "@{{hero.name}} @{{partner.name}} 先打开“实例与对象诊断器”，核对当前实例名和数据库上下文，别在 master 里乱跑查询！"
+        },
+        {
+          "id": "chat-e08-2",
+          "channelId": "rd-team",
+          "senderRoleId": "su",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e08:wrong-db-reproduced",
+          "text": "精准复现了！当前窗口停在系统库 master，所以 `SELECT * FROM dbo.Product` 直接报对象名无效（Msg 208）。马上执行 `USE XiangNong_Try;` 或切换库上下文再重查！"
+        },
+        {
+          "id": "chat-e08-3",
+          "channelId": "rd-team",
+          "senderRoleId": "zhou",
+          "actId": "act-3",
+          "triggerOn": "event",
+          "triggerEvent": "e08:context-fixed",
+          "text": "好家伙，切回 LAB-HOST\\XN_DEV_01 的 XiangNong_Try 立刻就查出 dbo.Product 了！赶紧把巡检清单写进值班手册。"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "星火数科研发一组 · SQL Server 动手前核对页",
+      "sections": [
+        {
+          "id": "hb-e08-four-steps",
+          "title": "动手前四步自检（辨工具 → 看实例 → 核库名 → 明架构）",
+          "content": "1. 辨工具：确认是机房 SSMS 还是课堂离线沙盒；2. 看实例：核对 @@SERVERNAME（区分默认实例与命名实例）；3. 核库名：核对 DB_NAME()，严禁在 master/model/msdb/tempdb 四大系统库建业务表；4. 明架构：用 sys.tables 关联 sys.schemas 查清两段式对象名（如 dbo.Product vs staging.Product_Draft）。",
+          "checklist": [
+            { "id": "chk-e08-1", "label": "完成连接四项元数据只读核对与对象（架构/表/视图）定位", "stepId": "e08_core_diag" },
+            { "id": "chk-e08-2", "label": "复现 master 错误上下文报错并切回 XiangNong_Try 修正通过", "stepId": "e08_context_error_fix" }
+          ]
+        },
+        {
+          "id": "hb-e08-sysdb-dta",
+          "title": "四大系统库红线、配置管理器与 DTA 边界",
+          "content": "master（系统目录/登录）、model（新库模板）、msdb（作业与备份历史）、tempdb（临时区重启清空）均严禁建业务表。连不上命名实例时打开 SQL Server 配置管理器查数据库引擎服务、SQL Server Browser 与 TCP/IP 协议端口。DTA 仅用于索引与查询性能调优，不解决连错库问题。",
+          "checklist": [
+            { "id": "chk-e08-3", "label": "说明系统库红线、最小权限认证与 DTA 正确职责", "stepId": "e08_business_impact" }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "五组脱敏双窗口连接对比快照",
+      "items": [
+        {
+          "id": "bv-e08-cases",
+          "label": "五组双窗口排错案例总览（教学模拟）",
+          "kind": "table",
+          "data": {
+            "columns": ["CaseID", "现象描述", "WindowA上下文", "WindowB上下文", "归因码"],
+            "rows": [
+              { "CaseID": "DIAG_E08_01", "现象描述": "同名库刷新为空", "WindowA上下文": "XN_DEV_01 / XiangNong_Try", "WindowB上下文": "SQLEXPRESS / XiangNong_Try", "归因码": "DIFFERENT_INSTANCE" },
+              { "CaseID": "DIAG_E08_02", "现象描述": "未切库误落系统库", "WindowA上下文": "XN_DEV_01 / master", "WindowB上下文": "XN_DEV_01 / XiangNong_Try", "归因码": "SYSTEM_DATABASE_POLLUTION" },
+              { "CaseID": "DIAG_E08_03", "现象描述": "同库按 dbo 查不到", "WindowA上下文": "XiangNong_Try / staging", "WindowB上下文": "XiangNong_Try / dbo", "归因码": "SCHEMA_MISMATCH" },
+              { "CaseID": "DIAG_E08_04", "现象描述": "网页沙盒建表去 SSMS 找", "WindowA上下文": "BROWSER_SQLITE_SANDBOX", "WindowB上下文": "SSMS / XN_DEV_01", "归因码": "SANDBOX_VS_REAL_ENGINE_CONFUSION" },
+              { "CaseID": "DIAG_E08_05", "现象描述": "四项完全对齐", "WindowA上下文": "XN_DEV_01 / XiangNong_Try / dbo", "WindowB上下文": "XN_DEV_01 / XiangNong_Try / dbo", "归因码": "ALIGNED_OK" }
+            ]
+          },
+          "notes": "全部为脱敏合成连接快照，用于离线教学模拟与自动归因演练。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E08 工单 T04 · SQL Server 环境巡检单交接台",
+      "targetRoleId": "su",
+      "checklist": [
+        { "id": "hd-e08-1", "label": "完成初始预测：判断同名数据库刷新为空的可能根源", "stepKind": "prediction", "evidenceKey": "e08_prediction" },
+        { "id": "hd-e08-2", "label": "识别实例/库/架构/表/视图，完成连接检查与只读元数据查询", "stepKind": "coreAction", "evidenceKey": "e08_core_diag" },
+        { "id": "hd-e08-3", "label": "复现“连到 master 导致对象名无效”错误并切回 XiangNong_Try 修正", "stepKind": "reproducibleErrorAndFix", "evidenceKey": "e08_context_error_fix" },
+        { "id": "hd-e08-4", "label": "解释系统库污染风险、配置管理器排查顺序与 DTA 职责边界", "stepKind": "businessImpact", "evidenceKey": "e08_business_impact" },
+        { "id": "hd-e08-5", "label": "交付脱敏《E08 环境巡检单》（标明“适用真实 SQL，隔离实库待验证”）", "stepKind": "deliverable", "evidenceKey": "e08_deliverable_report" }
+      ],
+      "exportTitle": "E08_SQLServer环境巡检单_脱敏版"
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e08-predict",
+      "actId": "act-1",
+      "prompt": "两个 SSMS 查询窗口都显示数据库名为 XiangNong_Try，但一边能看到 dbo.Product，另一边刷新三次依然为空。最可能的根本原因是什么？",
+      "choices": [
+        {
+          "id": "pred-context-mismatch",
+          "label": "两窗口连到了不同的 SQL Server 实例，或一端误停在 master/不同架构/浏览器沙盒中，必须先查 @@SERVERNAME 与 DB_NAME()",
+          "feedback": "直击要害！数据库名相同不代表同一个物理库，先核对“工具→实例→库名→架构”四层门牌号。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-ui-lag",
+          "label": "只是 SSMS 界面刷新缓存延迟，或者需要运行数据库引擎优化顾问（DTA）修复",
+          "feedback": "连错实例或库时刷一百次也不会出现，DTA 也只做性能调优。打开诊断器核对四项连接身份！"
+        }
+      ],
+      "evidenceKey": "e08_prediction"
+    },
+    "coreAction": {
+      "id": "step-e08-core",
+      "actId": "act-2",
+      "toolId": "db.instance-diag",
+      "executionCategory": "teaching-simulation",
+      "prompt": "在实例与对象诊断器中检查实例列表与连接四项身份（@@SERVERNAME / DB_NAME / SUSER_SNAME / SCHEMA_NAME），定位 XiangNong_Try 下的架构、表（dbo.Product）与视图（dbo.v_OnSaleProduct），并执行只读查询。",
+      "sampleValidInput": {
+        "action": "run_readonly_query",
+        "instance": "LAB-HOST\\XN_DEV_01",
+        "database": "XiangNong_Try",
+        "sql": "SELECT @@SERVERNAME, DB_NAME(), SUSER_SNAME(), SCHEMA_NAME();"
+      },
+      "passCriteria": "完成连接检查、成功定位架构/表/视图并完成至少一次双窗口快照归因与只读查表。",
+      "evidenceKey": "e08_core_diag"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e08-errfix",
+      "actId": "act-2",
+      "toolId": "db.instance-diag",
+      "errorPrompt": "保持当前查询上下文停留在系统库 `master`，执行只读查询 `SELECT * FROM dbo.Product;`，复现并诊断“错误数据库上下文导致对象名无效”错误。",
+      "errorInput": {
+        "action": "run_readonly_query",
+        "instance": "LAB-HOST\\XN_DEV_01",
+        "database": "master",
+        "sql": "SELECT * FROM dbo.Product;"
+      },
+      "expectedErrorCode": "INVALID_OBJECT_NAME_WRONG_DB",
+      "fixGuidance": "执行 `USE XiangNong_Try;` 或在连接面板切换到正确用户库 `XiangNong_Try`（实例 `LAB-HOST\\XN_DEV_01`），再次执行 `SELECT * FROM dbo.Product;` 验证通过。",
+      "fixedInput": {
+        "action": "run_readonly_query",
+        "instance": "LAB-HOST\\XN_DEV_01",
+        "database": "XiangNong_Try",
+        "sql": "USE XiangNong_Try; SELECT * FROM dbo.Product;"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e08_context_error_fix"
+    },
+    "businessImpact": {
+      "id": "step-e08-impact",
+      "actId": "act-4",
+      "prompt": "说明误在 master 建表、混淆命名实例以及滥用 sa/DTA 对团队试运行环境会造成什么后果，并写出动手前四步检查规范。",
+      "linkedResultKeys": ["e08_core_diag", "e08_context_error_fix"],
+      "rubricPoints": [
+        "在 master 等四大系统库误建业务表会污染系统元数据并导致后续环境迁移与排错混乱",
+        "同主机不同命名实例（如 XN_DEV_01 与 SQLEXPRESS）完全隔离，同名数据库互不可见",
+        "坚持最小权限与脱敏交接（禁用 sa 做日常练习、不泄露密码），DTA 仅用于性能调优而非排错连库"
+      ],
+      "choicesOrPrompt": "选择或撰写环境治理影响说明与四步巡检口诀",
+      "evidenceKey": "e08_business_impact"
+    },
+    "deliverable": {
+      "id": "step-e08-deliver",
+      "actId": "act-4",
+      "kind": "env_inspection_report",
+      "targetRoleId": "su",
+      "title": "E08 脱敏环境巡检单（适用真实 SQL，隔离实库待验证）",
+      "requiredEvidenceKeys": [
+        "e08_prediction",
+        "e08_core_diag",
+        "e08_context_error_fix",
+        "e08_business_impact"
+      ],
+      "acceptanceSummary": "已完成连接检查、对象定位、master 错误上下文复现与切库修复、双窗口排错归因，交付脱敏环境巡检单并标注“适用真实 SQL，隔离实库待验证”。",
+      "evidenceKey": "e08_deliverable_report"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.instance-diag",
+    "secondaryToolIds": ["db.ssms"],
+    "executionCategory": "teaching-simulation",
+    "hasLogicModule": true,
+    "config": {
+      "verificationNotice": "适用真实 SQL，隔离实库待验证（当前运行为离线教学模拟环境，零真实数据库写操作）",
+      "systemDatabases": ["master", "model", "msdb", "tempdb"],
+      "instances": {
+        "LAB-HOST\\XN_DEV_01": {
+          "edition": "Developer Edition (64-bit)",
+          "productVersion": "16.0.1000.6",
+          "services": { "mssqlEngine": "Running", "sqlBrowser": "Running", "tcpIpEnabled": true, "tcpPort": 51433 },
+          "databases": {
+            "master": {
+              "category": "system",
+              "schemas": { "dbo": { "tables": {}, "views": {} } }
+            },
+            "model": {
+              "category": "system",
+              "schemas": { "dbo": { "tables": {}, "views": {} } }
+            },
+            "msdb": {
+              "category": "system",
+              "schemas": { "dbo": { "tables": {}, "views": {} } }
+            },
+            "tempdb": {
+              "category": "system",
+              "schemas": { "dbo": { "tables": {}, "views": {} } }
+            },
+            "XiangNong_Try": {
+              "category": "user",
+              "schemas": {
+                "dbo": {
+                  "tables": {
+                    "Product": [
+                      { "ProductID": "P1", "ProductName": "黔阳冰糖橙", "CoopID": "COOP_A", "UnitPrice": 48, "SaleStatus": "在售" },
+                      { "ProductID": "P2", "ProductName": "麻阳冰糖橙礼盒", "CoopID": "COOP_B", "UnitPrice": 68, "SaleStatus": "在售" },
+                      { "ProductID": "P4", "ProductName": "山南生态蜜柚", "CoopID": "COOP_C", "UnitPrice": 42, "SaleStatus": "在售" }
+                    ],
+                    "Cooperative": [
+                      { "CoopID": "COOP_A", "CoopName": "桥头合作社", "County": "黔阳县" },
+                      { "CoopID": "COOP_B", "CoopName": "青溪合作社", "County": "麻阳县" },
+                      { "CoopID": "COOP_C", "CoopName": "山南合作社", "County": "通道县" }
+                    ]
+                  },
+                  "views": {
+                    "v_OnSaleProduct": [
+                      { "ProductID": "P1", "ProductName": "黔阳冰糖橙", "UnitPrice": 48 },
+                      { "ProductID": "P2", "ProductName": "麻阳冰糖橙礼盒", "UnitPrice": 68 },
+                      { "ProductID": "P4", "ProductName": "山南生态蜜柚", "UnitPrice": 42 }
+                    ]
+                  }
+                },
+                "staging": {
+                  "tables": {
+                    "Product_Draft": [
+                      { "ProductID": "P9", "ProductName": "试运行草稿样品", "CoopID": "COOP_A", "UnitPrice": 39, "SaleStatus": "草稿" }
+                    ]
+                  },
+                  "views": {}
+                }
+              }
+            }
+          }
+        },
+        "LAB-HOST\\SQLEXPRESS": {
+          "edition": "Express Edition (64-bit)",
+          "productVersion": "16.0.1000.6",
+          "services": { "mssqlEngine": "Running", "sqlBrowser": "Running", "tcpIpEnabled": true, "tcpPort": 52433 },
+          "databases": {
+            "master": { "category": "system", "schemas": { "dbo": { "tables": {}, "views": {} } } },
+            "model": { "category": "system", "schemas": { "dbo": { "tables": {}, "views": {} } } },
+            "msdb": { "category": "system", "schemas": { "dbo": { "tables": {}, "views": {} } } },
+            "tempdb": { "category": "system", "schemas": { "dbo": { "tables": {}, "views": {} } } },
+            "XiangNong_Try": {
+              "category": "user",
+              "schemas": { "dbo": { "tables": {}, "views": {} } }
+            }
+          }
+        }
+      },
+      "diagnosticCases": [
+        {
+          "caseId": "DIAG_E08_01_DIFF_INSTANCE",
+          "windowA": { "tool": "SSMS", "serverInstance": "LAB-HOST\\XN_DEV_01", "currentDatabase": "XiangNong_Try", "defaultSchema": "dbo" },
+          "windowB": { "tool": "SSMS", "serverInstance": "LAB-HOST\\SQLEXPRESS", "currentDatabase": "XiangNong_Try", "defaultSchema": "dbo" },
+          "expectedRootCauseCode": "DIFFERENT_INSTANCE"
+        },
+        {
+          "caseId": "DIAG_E08_02_SYSTEM_DB_MASTER",
+          "windowA": { "tool": "SSMS", "serverInstance": "LAB-HOST\\XN_DEV_01", "currentDatabase": "master", "defaultSchema": "dbo" },
+          "windowB": { "tool": "SSMS", "serverInstance": "LAB-HOST\\XN_DEV_01", "currentDatabase": "XiangNong_Try", "defaultSchema": "dbo" },
+          "expectedRootCauseCode": "SYSTEM_DATABASE_POLLUTION"
+        },
+        {
+          "caseId": "DIAG_E08_03_SCHEMA_MISMATCH",
+          "windowA": { "tool": "SSMS", "serverInstance": "LAB-HOST\\XN_DEV_01", "currentDatabase": "XiangNong_Try", "defaultSchema": "staging" },
+          "windowB": { "tool": "SSMS", "serverInstance": "LAB-HOST\\XN_DEV_01", "currentDatabase": "XiangNong_Try", "defaultSchema": "dbo" },
+          "expectedRootCauseCode": "SCHEMA_MISMATCH"
+        },
+        {
+          "caseId": "DIAG_E08_04_SANDBOX_VS_SSMS",
+          "windowA": { "tool": "BROWSER_SQLITE_SANDBOX", "serverInstance": "IN-MEMORY-SQLJS", "currentDatabase": "memory", "defaultSchema": "main" },
+          "windowB": { "tool": "SSMS", "serverInstance": "LAB-HOST\\XN_DEV_01", "currentDatabase": "XiangNong_Try", "defaultSchema": "dbo" },
+          "expectedRootCauseCode": "SANDBOX_VS_REAL_ENGINE_CONFUSION"
+        },
+        {
+          "caseId": "DIAG_E08_05_ALIGNED_OK",
+          "windowA": { "tool": "SSMS", "serverInstance": "LAB-HOST\\XN_DEV_01", "currentDatabase": "XiangNong_Try", "defaultSchema": "dbo" },
+          "windowB": { "tool": "SSMS", "serverInstance": "LAB-HOST\\XN_DEV_01", "currentDatabase": "XiangNong_Try", "defaultSchema": "dbo" },
+          "expectedRootCauseCode": "ALIGNED_OK"
+        }
+      ]
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "星火数科实习生正在高测苏瑾的指导下排查 SQL Server 同名数据库找不到表的问题，核对实例、四大系统库、架构对象并复现修正连到 master 导致对象名无效的错误上下文。",
+      "allowedTopics": ["SQL Server版本", "默认实例与命名实例", "配置管理器", "SSMS状态栏", "四大系统库", "架构与两段式对象名", "DTA定位"],
+      "forbiddenHints": ["建议学生使用 sa 账户", "声称离线模拟结果已在真实机房 SQL Server 实测通过"]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": ["master", "对象名无效", "208", "连错库", "USE"],
+        "roleId": "su",
+        "answer": "报对象名 'dbo.Product' 无效，十有八九是当前查询窗口还停在系统库 master！先跑 SELECT @@SERVERNAME, DB_NAME() 确认落点，再执行 USE XiangNong_Try; 切回正确练习库。"
+      },
+      {
+        "keywords": ["实例", "SQLEXPRESS", "同名", "空白"],
+        "roleId": "su",
+        "answer": "同一台主机上可以装多个 SQL Server 实例（如 XN_DEV_01 和 SQLEXPRESS），它们的数据完全隔离。哪怕库名都叫 XiangNong_Try，连错了实例就绝对看不到另一边的表。"
+      },
+      {
+        "keywords": ["DTA", "优化顾问", "配置管理器"],
+        "roleId": "su",
+        "answer": "DTA（数据库引擎优化顾问）只负责分析查询工作负载并建议索引，修不了连错库或连不上服务的问题；查服务运行状态、SQL Server Browser 和 TCP/IP 端口请用 SQL Server 配置管理器。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e08-01",
+        "roleId": "su",
+        "actId": "act-1",
+        "text": "两台窗口数据库同名却一边空白？别再狂点刷新了，先查清楚工具、实例、库名和架构四层门牌号！",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  },
+  "packages": {
+    "teacherDir": "public/platform/packages/E08/teacher",
+    "studentDir": "public/platform/packages/E08/student",
+    "studentZip": "public/platform/packages/E08/E08-student-package.zip"
+  },
+  "legacyCompatibility": {
+    "runtimeType": "unified-classroom"
+  }
+}

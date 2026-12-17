@@ -9,6 +9,7 @@ import { mountE24Bridge } from './e24-bridge.js';
 import { audioFx } from './audio-fx.js';
 import { envCenter } from '/core/env-center.js';
 import { platformBus } from '/core/platform-bus.js';
+import { mountUnifiedClassroom } from '/classroom/unified-classroom.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -110,6 +111,7 @@ export function mountClassroomShell(container, ctx = {}) {
     quiet = false,
     paused = false,
     prefs = {},
+    shortcutManager = null,
     onStateChange = () => {},
     onRequestEscConsole = () => {},
     onRequestToggleQuiet = () => {},
@@ -329,6 +331,28 @@ export function mountClassroomShell(container, ctx = {}) {
         bridge.destroy();
       },
     };
+  }
+
+  // 1b. AG14 统一正式课堂运行壳（E01–E24 与多学科扩展插件统一共用）
+  if (episode?.runtimeType === 'unified-classroom' || episode?.formalClassroom) {
+    return mountUnifiedClassroom(container, {
+      course,
+      episode,
+      bundle,
+      mode,
+      startMode,
+      initialSnapshot,
+      initialStage,
+      quiet,
+      paused,
+      prefs,
+      shortcutManager,
+      onStateChange,
+      onRequestEscConsole,
+      onRequestToggleQuiet,
+      onRequestTogglePause,
+      onExitToLaunch,
+    });
   }
 
   // 2. 全平台通用课堂运行器（适配其余全部课次与多学科扩展样例）

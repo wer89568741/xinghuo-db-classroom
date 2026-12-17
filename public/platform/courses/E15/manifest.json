@@ -1,0 +1,614 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E15",
+    "lessonNo": 15,
+    "week": 8,
+    "title": "简单查询、连接、子查询与统计",
+    "storyTitle": "老周又来要数据了",
+    "subtitle": "跨工单 T05/T06 · 真实 SQL 沙盒对比 JOIN、子查询与聚合，定位漏行与重复统计翻倍",
+    "tickets": ["T05", "T06"],
+    "knowledgePoints": [
+      "K081", "K082", "K083", "K084", "K085", "K086", "K087", "K088",
+      "K089", "K090", "K091", "K092", "K093", "K094", "K095", "K096",
+      "K097", "K098", "K099"
+    ],
+    "stageId": "stage5",
+    "stageLabel": "第五阶段 · 数据查询与双口径统计",
+    "room": "机房",
+    "format": "理论",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "45+45 完整路径：双口径来信与分母预测 → 单表 NULL/WHERE/HAVING 实算 → INNER vs LEFT JOIN 漏行与一对多 SUM 翻倍复现及修复 → 子查询/UNION 对比 → 交付双口径说明",
+        "simplified": "聚焦运营 150 元（INNER JOIN）与县里 100 元（LEFT JOIN + 预聚合）双口径对照、漏行与 SUM 翻倍修正，TOP/SELECT INTO 转为阅读",
+        "extended": "增加 Product 自连接 6 对价差、NOT IN 遇 NULL 陷阱 vs NOT EXISTS、相关子查询与 UNION 全名单合并实测",
+        "compressed": "跳幕直入真实 SQL 沙盒对比 INNER/LEFT JOIN 漏行与一对多重复统计翻倍，15 分钟完成修复与双口径回信"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "applicable_pending_live",
+    "rationale": "本课涵盖标准 SQL 单表查询、聚合分组、内外连接、自连接、四类子查询与 UNION（K081–K097，已在离线真实 SQL 沙盒实算），并涉及 SQL Server 专属方言 TOP (n) 与 SELECT INTO（K098–K099），适用真实 SQL Server 独立练习库；本轮已完成受控隔离适配配置，实库尚待机房验证。",
+    "sandboxLabel": "沙盒实算",
+    "liveAdapterConfig": {
+      "lessonPrefix": "XH24_T_E15_",
+      "allowWriteOps": false,
+      "precheckSummary": "课前只读检测七张试运行表（Cooperative/Category/Product/Customer/Orders/OrderItem/SettlementLog）及归属标记 XN_LabLesson=E15；严禁触碰受保护五库。",
+      "expectedObjects": ["Cooperative", "Category", "Product", "Customer", "Orders", "OrderItem", "SettlementLog"]
+    }
+  },
+  "opening": {
+    "page1": {
+      "badge": "E15 · 跨工单 T05/T06 · 第三幕开篇",
+      "title": "老周又来要数据了",
+      "subtitle": "连接、子查询与聚合对比：150 元 vs 100 元双口径与漏行/翻倍排错",
+      "tagline": "运营和县里，能共用同一个平均数吗？为什么多表直接 JOIN 一汇总，山南社消失了、青溪社金额还翻倍了？",
+      "heroImage": "/assets/e24/handoff.jpg",
+      "theme": "indigo-query"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E15_01",
+          "text": "在真实 SQL 沙盒对比 INNER JOIN、LEFT JOIN、子查询与聚合查询，厘清 150 元（分母=2）与 100 元（分母=3）两套口径",
+          "knowledgePoints": ["K086", "K087", "K088", "K089", "K090"],
+          "observableEvidence": "三种写法在七表 2026-10 样本上的实时 SQL 执行结果对照（COOP_A=100、COOP_B=200、COOP_C=0）"
+        },
+        {
+          "id": "OBJ_E15_02",
+          "text": "复现并定位“漏行（LEFT JOIN + WHERE 退化）”与“重复统计（一对多直接 SUM 翻倍 200→400）”故障，修正后核对结果",
+          "knowledgePoints": ["K083", "K090", "K093", "K094", "K096"],
+          "observableEvidence": "错误 SQL 实跑截获回执（漏行 2 行 / 翻倍 400 元）与先聚合再左连接/相关子查询修正回执"
+        },
+        {
+          "id": "OBJ_E15_03",
+          "text": "用双口径数据向老周提交统计说明并单独列出零成交社 COOP_C，诚实标注 SQL Server 专属语法尚待机房实测",
+          "knowledgePoints": ["K097", "K098", "K099"],
+          "observableEvidence": "含双口径数字、COOP_C 名单及“沙盒实算 vs 隔离实库待验证”声明的交接回信"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": { "x": 0.36, "y": 0.52 }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": { "x": 0.64, "y": 0.52 }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "zhou",
+        "name": "周明",
+        "title": "运营对接人（老周）",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "anxious"
+      },
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "研发一组主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "lu",
+        "name": "陆明远",
+        "title": "资深工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-lu.jpg",
+        "portrait": "/assets/e24/portrait-lu.jpg",
+        "initialMood": "calm"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "两封加急来信与“一数两用”预测",
+      "suggestedMinutes": 15,
+      "location": "office",
+      "summary": "老周把运营部（已成交社均值）和县助农办（全部签约社销售情况）两封来信一起甩给 {{hero.name}} 和 {{partner.name}}，想算一个平均数同时回复。许岚圈出“全部”二字，引导全班先做分母与漏行预测。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook"],
+      "characterActivities": [
+        { "roleId": "zhou", "activity": "briefing", "mood": "anxious" },
+        { "roleId": "xu", "activity": "reviewing", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "d-e15-01",
+          "speakerRoleId": "zhou",
+          "text": "{{hero.shortName}}、{{partner.shortName}}，十月试运行数据录好了！运营部和县助农办都要合作社月均销售额，帮我按已支付订单算一个数，我一封信两边一起回行不行？",
+          "mood": "anxious",
+          "voiceLineId": "vl-e15-01"
+        },
+        {
+          "id": "d-e15-02",
+          "speakerRoleId": "xu",
+          "text": "老周先别急！看县里来信上的“全部签约合作社”五个字。{{hero.name}}，如果直接从已支付订单表查起，没卖出货的山南合作社会变成 0，还是直接从报表里消失？",
+          "mood": "focused",
+          "voiceLineId": "vl-e15-02"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已载入七表 2026-10 试运行样本（COOP_A=100、COOP_B=200、COOP_C 仅取消单 60）及两封月报来信。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实 SQL Server 模式下跳幕不自动执行任何写操作，请手动确认个人练习库 XN_LabLesson=E15。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "unlockedFiles": ["V:/SparkTech/E15/01-七表2026-10试运行起点.sql"],
+          "labStatePatch": { "stage": "act-1" }
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "复现“漏行”与“一对多 SUM 翻倍”两大查询事故",
+      "suggestedMinutes": 30,
+      "location": "desktop",
+      "summary": "在 SSMS SQL 沙盒亲手运行两类高发错写法：① LEFT JOIN 后把 o.Status='已支付' 放进 WHERE 导致退化漏掉 COOP_C；② SettlementLog 与 OrderItem 一对多直接 JOIN 后 SUM(sl.Amount) 导致 O1502 被重复统计翻倍成 400 元。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.ssms"],
+      "characterActivities": [
+        { "roleId": "lu", "activity": "guiding", "mood": "calm" }
+      ],
+      "dialogue": [
+        {
+          "id": "d-e15-03",
+          "speakerRoleId": "lu",
+          "text": "{{hero.shortName}}，打开 SSMS 查询沙盒。先跑一遍 LEFT JOIN 加 WHERE 退化，再跑一遍 SettlementLog 直接连接 OrderItem 做 SUM——亲眼看看漏行和翻倍是怎么把报表算歪的！",
+          "mood": "calm",
+          "voiceLineId": "vl-e15-03"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐双口径分母预测记录，直接进入 SQL 沙盒复现漏行与重复统计翻倍。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行前置 SQL，请确认只读连接正常。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e15_prediction_recorded"],
+          "labStatePatch": { "predictionDone": true }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 2,
+      "title": "JOIN、子查询与聚合三种写法同题对比与修正",
+      "suggestedMinutes": 25,
+      "location": "desktop",
+      "summary": "用“先聚合派生表再 LEFT JOIN + COALESCE”、“相关子查询 + NOT EXISTS”和“GROUP BY / HAVING 聚合”三种正确写法在真实 SQL 沙盒同题验算，严格核对运营口径 150 元与县里口径 100 元（100/200/0）。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.ssms"],
+      "characterActivities": [
+        { "roleId": "lu", "activity": "checking", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "d-e15-04",
+          "speakerRoleId": "lu",
+          "text": "修完之后别停在一种写法：把预聚合 LEFT JOIN、相关子查询、NOT EXISTS 找零成交社和 UNION 合并全名单并排跑一遍，看看结果是不是完全一致。",
+          "mood": "focused",
+          "voiceLineId": "vl-e15-04"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐预测与漏行/翻倍反例复现记录，进入三种查询写法同题对比与修正。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行前置 SQL。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e15_prediction_recorded", "e15_error_and_fix"],
+          "labStatePatch": { "predictionDone": true, "missingRowReproduced": true, "sumInflationReproduced": true }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "向老周提交双口径统计说明与边界交接",
+      "suggestedMinutes": 20,
+      "location": "desktop",
+      "summary": "整理 150 元（分母=2）与 100 元（分母=3）双口径说明，单列零成交待回访合作社 COOP_C（山南合作社），诚实标注 TOP/SELECT INTO 尚待机房 SQL Server 实测，完成交接。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.ssms", "handoff-desk"],
+      "characterActivities": [
+        { "roleId": "xu", "activity": "approving", "mood": "pleased" },
+        { "roleId": "zhou", "activity": "closing", "mood": "friendly" }
+      ],
+      "dialogue": [
+        {
+          "id": "d-e15-05",
+          "speakerRoleId": "xu",
+          "text": "漂亮！{{hero.name}}，光报平均数看不出谁没开单，单独把山南合作社（COOP_C）标出来，再注明哪些是沙盒实算、哪些 SQL Server 专属语法待机房复验，发给老周吧。",
+          "mood": "pleased",
+          "voiceLineId": "vl-e15-05"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已补齐查询对比、漏行/翻倍修复与双口径业务解释证据，进入交接回信。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行前置 SQL。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e15_prediction_recorded", "e15_core_compare_queries", "e15_error_and_fix", "e15_business_impact_dual_avg"],
+          "labStatePatch": { "predictionDone": true, "compareDone": true, "errorFixed": true }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "sparktech-win11-blue",
+    "theme": "win11-light",
+    "icons": [
+      { "id": "icon-pc", "appId": "file-explorer", "label": "此电脑", "icon": "pc" },
+      { "id": "icon-mail", "appId": "mail", "label": "星火邮箱", "icon": "mail" },
+      { "id": "icon-chat", "appId": "chat", "label": "研发工作群", "icon": "chat" },
+      { "id": "icon-viewer", "appId": "business-viewer", "label": "月报口径单据台", "icon": "doc" },
+      { "id": "icon-ssms", "appId": "db.ssms", "label": "SSMS 查询工作台", "icon": "ssms" },
+      { "id": "icon-handbook", "appId": "handbook", "label": "值班手册", "icon": "book" },
+      { "id": "icon-handoff", "appId": "handoff-desk", "label": "双口径交接台", "icon": "handoff", "visibleFromAct": "act-3" },
+      { "id": "icon-recycle", "appId": "recycle-bin", "label": "回收站", "icon": "trash" }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科实习工作区",
+      "folders": [
+        { "path": "V:/SparkTech/E15", "label": "E15_双口径月报查询" },
+        { "path": "V:/SparkTech/E15/Scratch", "label": "临时草稿区" }
+      ],
+      "files": [
+        {
+          "id": "vfs-e15-seed",
+          "path": "V:/SparkTech/E15/01-七表2026-10试运行起点.sql",
+          "name": "01-七表2026-10试运行起点.sql",
+          "ext": ".sql",
+          "sizeLabel": "5.4 KB",
+          "modifiedAt": "2026-10-20 08:40",
+          "openWith": "db.ssms",
+          "deletableInRecycleBin": false,
+          "isVirtual": true,
+          "content": "七表 2026-10 试运行样本：COOP_A(O1501=100)、COOP_B(O1502=120+80=200, Remark=NULL)、COOP_C(O1503 已取消=60)。"
+        },
+        {
+          "id": "vfs-e15-badsql",
+          "path": "V:/SparkTech/E15/Scratch/一数两用错误草稿.sql",
+          "name": "一数两用错误草稿.sql",
+          "ext": ".sql",
+          "sizeLabel": "0.4 KB",
+          "modifiedAt": "2026-10-20 08:50",
+          "openWith": "db.ssms",
+          "deletableInRecycleBin": true,
+          "isVirtual": true,
+          "content": "-- 错误草稿：LEFT JOIN 后在 WHERE 写 o.Status = '已支付'，导致 COOP_C 被吞掉！可移入回收站。"
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e15-zhou",
+          "fromRoleId": "zhou",
+          "subject": "【急】运营部 + 县助农办两封月报来信，帮我出一个统一平均数",
+          "timestamp": "第 8 周 · 周二 08:45",
+          "actId": "act-1",
+          "body": "{{hero.shortName}}、{{partner.shortName}}：\n\n刚同时收到两封要 2026-10 数据的邮件：\n1. 运营组：“请统计本月已成交合作社的平均销售额。”\n2. 县助农办：“请报送本月全部签约合作社的销售情况与社均销售额，便于安排未开单帮扶。”\n\n能不能算一个社均数我一起回复？\n\n老周",
+          "attachments": ["01-七表2026-10试运行起点.sql"],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "reply-e15-dual",
+              "label": "提交双口径说明：运营口径 150.00 元（分母=2 已成交社），县里口径 100.00 元（分母=3 全部签约社），单列零成交社 COOP_C（山南合作社），注明 TOP/SELECT INTO 待机房实测",
+              "isCorrect": true,
+              "feedback": "老周与许岚一致点赞：两套分母清清楚楚，山南合作社也没漏掉，沙盒实算与机房待验边界也标得明明白白！"
+            },
+            {
+              "id": "reply-e15-single",
+              "label": "统一按 150.00 元同时回复运营部和县助农办，不再单列未成交合作社",
+              "isCorrect": false,
+              "feedback": "许岚拦截：把 150 元报给县助农办等于把山南合作社（COOP_C）从报表里隐身了，专项帮扶会直接漏对象！请按双口径重算并单列零成交社。"
+            }
+          ],
+          "requiredEvidenceKeys": ["e15_prediction_recorded", "e15_core_compare_queries", "e15_error_and_fix", "e15_business_impact_dual_avg"]
+        },
+        {
+          "id": "mail-e15-xu",
+          "fromRoleId": "xu",
+          "subject": "回复：【急】先别合并回复！圈出县里来信的“全部”二字",
+          "timestamp": "第 8 周 · 周二 08:55",
+          "actId": "act-1",
+          "body": "{{hero.shortName}}、{{partner.shortName}}：\n\n请先在 SQL 沙盒对比 INNER JOIN、LEFT JOIN（防 WHERE 退化）、一对多避免 SUM 翻倍与相关子查询，再把两套分母和零成交名单写清楚给老周。\n\n许岚",
+          "attachments": []
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        { "id": "dev-group", "name": "研发一组 · 2026-10 月报频道", "members": ["xu", "lu", "chen", "tang", "zhou"] }
+      ],
+      "messages": [
+        {
+          "id": "chat-e15-01",
+          "channelId": "dev-group",
+          "senderRoleId": "zhou",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "@{{hero.name}} @{{partner.name}} 两封月报邮件都标急件了，150 元能不能两边一起发？"
+        },
+        {
+          "id": "chat-e15-02",
+          "channelId": "dev-group",
+          "senderRoleId": "lu",
+          "actId": "act-2",
+          "triggerOn": "event",
+          "triggerEvent": "e15:sql_trap_reproduced",
+          "text": "抓到现行了！LEFT JOIN 加 WHERE 过滤右表会吞掉 COOP_C；一对多直接 JOIN 汇总会把 O1502 的 200 元翻倍算成 400 元。改用先聚合派生表或相关子查询再跑！"
+        },
+        {
+          "id": "chat-e15-03",
+          "channelId": "dev-group",
+          "senderRoleId": "xu",
+          "actId": "act-4",
+          "triggerOn": "event",
+          "triggerEvent": "e15:deliverable_submitted",
+          "text": "收到 {{hero.name}} 的双口径统计说明：150 元（分母=2）与 100 元（分母=3）及 COOP_C 待回访名单全部核对无误！"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "E15 值班手册 · 多表连接与聚合避坑清单",
+      "sections": [
+        {
+          "id": "hb-e15-1",
+          "title": "查询排错四条铁律（K081–K099）",
+          "content": "1) 判空只能用 IS NULL / IS NOT NULL，= NULL 永远返回 UNKNOWN（0 行）。\n2) WHERE 在分组前筛单行，HAVING 在 GROUP BY 之后筛分组汇总。\n3) LEFT JOIN 严禁在 WHERE 中直接过滤右表非空条件，否则退化为 INNER JOIN 吞掉零成交行；应先对右表按维度聚合再左连接 + COALESCE 补 0。\n4) 一对多连接（如 1 条 SettlementLog 关联 2 条 OrderItem）严禁直接 SUM 主表金额，否则金额翻倍；必须先按唯一粒度聚合或使用子查询隔离。",
+          "checklist": [
+            { "id": "chk-1", "label": "完成零成交社是否会消失的课前预测", "stepId": "prediction" },
+            { "id": "chk-2", "label": "复现 LEFT JOIN 漏行与一对多 SUM 翻倍（200→400）并修正", "stepId": "reproducibleErrorAndFix" },
+            { "id": "chk-3", "label": "用真实 SQL 沙盒同题对比 JOIN、子查询与聚合查询", "stepId": "coreAction" },
+            { "id": "chk-4", "label": "用 150 元 vs 100 元与 COOP_C 解释双口径业务影响", "stepId": "businessImpact" },
+            { "id": "chk-5", "label": "提交双口径统计说明回信并标注 SQL Server 实库待验证", "stepId": "deliverable" }
+          ]
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "2026-10 试运行样本与双口径对照台",
+      "items": [
+        {
+          "id": "bv-e15-coops",
+          "label": "三家签约合作社 2026-10 成交真值基准",
+          "kind": "table",
+          "data": [
+            { "CoopID": "COOP_A", "CoopName": "桥头合作社", "Orders": "O1501 (已支付)", "PaidSales": 100, "Note": "P1×2×50" },
+            { "CoopID": "COOP_B", "CoopName": "青溪合作社", "Orders": "O1502 (已支付, Remark=NULL)", "PaidSales": 200, "Note": "P2×1×120 + P3×2×40（2条明细，专防一对多翻倍）" },
+            { "CoopID": "COOP_C", "CoopName": "山南合作社", "Orders": "O1503 (已取消 60元)", "PaidSales": 0, "Note": "有效成交=0，严禁被 INNER JOIN 吞掉" }
+          ],
+          "notes": "运营口径（分母=2）社均 = 150.00 元；县助农办口径（分母=3）全社均 = 100.00 元。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E15 双口径统计交接验收台",
+      "targetRoleId": "zhou",
+      "exportTitle": "E15_2026-10双口径统计说明与SQL排错交接单",
+      "checklist": [
+        { "id": "ho-e15-1", "label": "完成“零成交社是否隐身”与双口径分母预测", "stepKind": "prediction", "evidenceKey": "e15_prediction_recorded" },
+        { "id": "ho-e15-2", "label": "在真实 SQL 沙盒同题运行并对比 JOIN、子查询与聚合查询", "stepKind": "coreAction", "evidenceKey": "e15_core_compare_queries" },
+        { "id": "ho-e15-3", "label": "复现漏行（LEFT JOIN 退化）与重复统计（SUM 翻倍 400）并修正", "stepKind": "reproducibleErrorAndFix", "evidenceKey": "e15_error_and_fix" },
+        { "id": "ho-e15-4", "label": "用 150元(分母2) vs 100元(分母3) 与 COOP_C 说明业务影响", "stepKind": "businessImpact", "evidenceKey": "e15_business_impact_dual_avg" },
+        { "id": "ho-e15-5", "label": "向老周提交双口径统计说明并注明 SQL Server 实库待验证", "stepKind": "deliverable", "evidenceKey": "e15_deliverable_handover" }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e15-predict",
+      "actId": "act-1",
+      "prompt": "从已支付订单表出发按合作社统计 2026-10 销售额时，仅有取消单的山南合作社（COOP_C）会以 0 元出现在结果里，还是直接从报表里消失？",
+      "choices": [
+        {
+          "id": "pred-vanish",
+          "label": "直接消失（内连接或单查已支付订单只会返回 COOP_A 与 COOP_B，均额算出 150 元而非全社 100 元）",
+          "feedback": "预判精准！接下来我们在真实 SQL 沙盒同时复现“漏行”与“一对多 SUM 翻倍”两大陷阱并逐一修正。",
+          "isRecommended": true
+        },
+        {
+          "id": "pred-zero",
+          "label": "会自动变成 0 元显示出来，所以运营和县里可以共用同一个平均数",
+          "feedback": "订单表里根本没有 COOP_C 的已支付行，GROUP BY 不会凭空补出 0 元！马上进 SQL 沙盒实跑验证。"
+        },
+        {
+          "id": "pred-60",
+          "label": "会把已取消的 60 元算进成交额里",
+          "feedback": "过滤 Status='已支付' 后取消单不会计入成交额，但如果不以 Cooperative 做左连接主表，COOP_C 会整行消失。"
+        }
+      ],
+      "evidenceKey": "e15_prediction_recorded"
+    },
+    "coreAction": {
+      "id": "step-e15-core",
+      "actId": "act-3",
+      "toolId": "db.ssms",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在真实 SQL 沙盒中针对 2026-10 七表数据分别执行并对比 JOIN（预聚合 LEFT JOIN）、相关子查询（COALESCE+SELECT SUM / NOT EXISTS）与聚合统计查询。",
+      "sampleValidInput": {
+        "action": "compare_query_methods"
+      },
+      "passCriteria": "三种写法在真实 SQL 沙盒中均返回严格一致的三社结果（COOP_A=100、COOP_B=200、COOP_C=0，全社均值 100.00），并与运营口径 INNER JOIN（均值 150.00）清晰对照。",
+      "evidenceKey": "e15_core_compare_queries"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e15-errfix",
+      "actId": "act-2",
+      "toolId": "db.ssms",
+      "errorPrompt": "在真实 SQL 沙盒分别复现：① LEFT JOIN 后在 WHERE 写 o.Status='已支付' 导致退化漏掉 COOP_C；② SettlementLog 与 OrderItem 一对多直接 JOIN 后 SUM(sl.Amount) 导致 COOP_B 从 200 翻倍为 400；随后改写为先聚合再左连接并核对正确结果。",
+      "errorInput": {
+        "action": "run_sql",
+        "checkMode": "county_all_coops",
+        "sql": "SELECT c.CoopID, c.CoopName, SUM(oi.Quantity * oi.UnitPrice) AS PaidSales FROM Cooperative c LEFT JOIN Product p ON c.CoopID = p.CoopID LEFT JOIN OrderItem oi ON p.ProductID = oi.ProductID LEFT JOIN Orders o ON oi.OrderID = o.OrderID WHERE o.Status = '已支付' GROUP BY c.CoopID, c.CoopName ORDER BY c.CoopID;"
+      },
+      "expectedErrorCode": "E15_MISSING_ROW_ZERO_COOP",
+      "fixGuidance": "将右表已支付订单先在子查询/CTE 中按 CoopID 聚合后再与 Cooperative 做 LEFT JOIN + COALESCE(..., 0)，避免 WHERE 过滤退化与一对多行膨胀。",
+      "fixedInput": {
+        "action": "run_sql",
+        "checkMode": "county_all_coops",
+        "sql": "WITH PaidAgg AS (SELECT p.CoopID, SUM(oi.Quantity * oi.UnitPrice) AS PaidSales FROM Orders o INNER JOIN OrderItem oi ON o.OrderID = oi.OrderID INNER JOIN Product p ON oi.ProductID = p.ProductID WHERE o.Status = '已支付' GROUP BY p.CoopID) SELECT c.CoopID, c.CoopName, COALESCE(pa.PaidSales, 0.0) AS PaidSales FROM Cooperative c LEFT JOIN PaidAgg pa ON c.CoopID = pa.CoopID ORDER BY c.CoopID;"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e15_error_and_fix"
+    },
+    "businessImpact": {
+      "id": "step-e15-impact",
+      "actId": "act-3",
+      "prompt": "用真实 SQL 沙盒的对比结果解释“漏行（150元冒充全社均值）”与“重复统计（SUM 翻倍 400元）”对助农帮扶决策与财务对账造成的业务后果。",
+      "linkedResultKeys": ["opsAvg", "countyAvg", "missingCoop", "inflatedCoopB"],
+      "rubricPoints": [
+        "运营口径（INNER JOIN，分母=2）社均 150.00 元仅衡量已成交社效率；县助农办口径（LEFT JOIN，分母=3）全社均 100.00 元覆盖全部签约社",
+        "若用 INNER JOIN 或退化 LEFT JOIN 报给县里，山南合作社（COOP_C）会彻底隐身，错失专项帮扶",
+        "若在一对多关系上直接 JOIN 求和，O1502（2条明细）会使 COOP_B 结算额从 200 元虚增翻倍至 400 元，导致财务虚报"
+      ],
+      "choicesOrPrompt": "提交包含双口径数字、COOP_C 名单及翻倍原因的业务影响说明。",
+      "evidenceKey": "e15_business_impact_dual_avg"
+    },
+    "deliverable": {
+      "id": "step-e15-deliver",
+      "actId": "act-4",
+      "kind": "dual_metric_report_handover",
+      "targetRoleId": "zhou",
+      "title": "《2026-10 合作社销售统计双口径说明（运营 vs 县助农办）》及 COOP_C 待回访名单",
+      "requiredEvidenceKeys": [
+        "e15_prediction_recorded",
+        "e15_core_compare_queries",
+        "e15_error_and_fix",
+        "e15_business_impact_dual_avg"
+      ],
+      "acceptanceSummary": "并列给出 150 元（分母=2）与 100 元（分母=3）、单列 COOP_C，并明确标注 SQL Server 专属语法尚待机房实测。",
+      "evidenceKey": "e15_deliverable_handover"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.ssms",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "databaseName": "XiangNong_Stage5_QueryLab",
+      "initialDb": "XiangNong_Stage5_QueryLab",
+      "startBlank": false,
+      "defaultTabTitle": "01-双口径对比与排错.sql",
+      "defaultSql": "-- E15 2026-10 双口径月报查询（七表试运行数据已自动初始化）\nWITH PaidAgg AS (\n  SELECT p.CoopID, SUM(oi.Quantity * oi.UnitPrice) AS PaidSales\n  FROM Orders o\n  INNER JOIN OrderItem oi ON o.OrderID = oi.OrderID\n  INNER JOIN Product p ON oi.ProductID = p.ProductID\n  WHERE o.Status = '已支付'\n  GROUP BY p.CoopID\n)\nSELECT c.CoopID, c.CoopName, COALESCE(pa.PaidSales, 0.0) AS PaidSales\nFROM Cooperative c\nLEFT JOIN PaidAgg pa ON c.CoopID = pa.CoopID\nORDER BY c.CoopID;",
+      "scripts": [
+        {
+          "id": "e15-tab-degraded",
+          "title": "01-反例_LEFT_JOIN退化漏行.sql",
+          "sql": "-- 【反例1：漏行】LEFT JOIN 后在 WHERE 直接写 o.Status = '已支付' 导致退化吞掉 COOP_C\nSELECT c.CoopID, c.CoopName, SUM(oi.Quantity * oi.UnitPrice) AS PaidSales\nFROM Cooperative c\nLEFT JOIN Product p ON c.CoopID = p.CoopID\nLEFT JOIN OrderItem oi ON p.ProductID = oi.ProductID\nLEFT JOIN Orders o ON oi.OrderID = o.OrderID\nWHERE o.Status = '已支付'\nGROUP BY c.CoopID, c.CoopName\nORDER BY c.CoopID;"
+        },
+        {
+          "id": "e15-tab-inflated",
+          "title": "02-反例_一对多SUM翻倍.sql",
+          "sql": "-- 【反例2：重复统计翻倍】SettlementLog 与 OrderItem 一对多直接 JOIN，O1502 被算两次导致 COOP_B=400\nSELECT sl.CoopID, SUM(sl.Amount) AS InflatedAmount\nFROM SettlementLog sl\nINNER JOIN OrderItem oi ON sl.OrderID = oi.OrderID\nGROUP BY sl.CoopID\nORDER BY sl.CoopID;"
+        },
+        {
+          "id": "e15-tab-fixed",
+          "title": "03-修正_预聚合LEFT_JOIN.sql",
+          "sql": "-- 【修正】先按 CoopID 聚合已支付明细，再与 Cooperative 做 LEFT JOIN + COALESCE 补零（100/200/0，均100）\nWITH PaidAgg AS (\n  SELECT p.CoopID, SUM(oi.Quantity * oi.UnitPrice) AS PaidSales\n  FROM Orders o\n  INNER JOIN OrderItem oi ON o.OrderID = oi.OrderID\n  INNER JOIN Product p ON oi.ProductID = p.ProductID\n  WHERE o.Status = '已支付'\n  GROUP BY p.CoopID\n)\nSELECT c.CoopID, c.CoopName, COALESCE(pa.PaidSales, 0.0) AS PaidSales\nFROM Cooperative c\nLEFT JOIN PaidAgg pa ON c.CoopID = pa.CoopID\nORDER BY c.CoopID;"
+        },
+        {
+          "id": "e15-tab-subquery",
+          "title": "04-对比_相关子查询与NOT_EXISTS.sql",
+          "sql": "-- 【对比写法】相关子查询逐社核对（结果与预聚合 LEFT JOIN 严格一致：100/200/0）\nSELECT c.CoopID, c.CoopName,\n  COALESCE((\n    SELECT SUM(oi.Quantity * oi.UnitPrice)\n    FROM Product p\n    INNER JOIN OrderItem oi ON p.ProductID = oi.ProductID\n    INNER JOIN Orders o ON oi.OrderID = o.OrderID\n    WHERE p.CoopID = c.CoopID AND o.Status = '已支付'\n  ), 0.0) AS PaidSales\nFROM Cooperative c\nORDER BY c.CoopID;"
+        }
+      ],
+      "seedSql": "PRAGMA foreign_keys = ON; CREATE TABLE Cooperative (CoopID TEXT PRIMARY KEY, CoopName TEXT NOT NULL, County TEXT NOT NULL, ContactPhone TEXT NOT NULL); CREATE TABLE Category (CategoryID TEXT PRIMARY KEY, CategoryName TEXT NOT NULL UNIQUE); CREATE TABLE Product (ProductID TEXT PRIMARY KEY, ProductName TEXT NOT NULL, CoopID TEXT NOT NULL REFERENCES Cooperative(CoopID), CategoryID TEXT NOT NULL REFERENCES Category(CategoryID), Price REAL NOT NULL CHECK (Price > 0), Stock INTEGER NOT NULL CHECK (Stock >= 0)); CREATE TABLE Customer (CustomerID TEXT PRIMARY KEY, Name TEXT NOT NULL, Phone TEXT NOT NULL, City TEXT NOT NULL); CREATE TABLE Orders (OrderID TEXT PRIMARY KEY, CustomerID TEXT NOT NULL REFERENCES Customer(CustomerID), OrderTime TEXT NOT NULL, Status TEXT NOT NULL, Remark TEXT NULL); CREATE TABLE OrderItem (OrderID TEXT NOT NULL REFERENCES Orders(OrderID), ProductID TEXT NOT NULL REFERENCES Product(ProductID), Quantity INTEGER NOT NULL CHECK (Quantity > 0), UnitPrice REAL NOT NULL CHECK (UnitPrice > 0), PRIMARY KEY (OrderID, ProductID)); CREATE TABLE SettlementLog (LogID INTEGER PRIMARY KEY AUTOINCREMENT, OrderID TEXT NOT NULL REFERENCES Orders(OrderID), CoopID TEXT NOT NULL REFERENCES Cooperative(CoopID), LogType TEXT NOT NULL, Amount REAL NOT NULL, LoggedAt TEXT NOT NULL); INSERT INTO Cooperative VALUES ('COOP_A','桥头合作社','黔阳县','0745-0000003'),('COOP_B','青溪合作社','麻阳县','0745-0000011'),('COOP_C','山南合作社','通道县','0745-0000021'); INSERT INTO Category VALUES ('FR','鲜果'); INSERT INTO Product VALUES ('P1','黔阳冰糖橙','COOP_A','FR',50.00,40),('P2','麻阳冰糖橙礼盒','COOP_B','FR',100.00,30),('P3','湘西高山猕猴桃','COOP_B','FR',40.00,50),('P4','山南生态蜜柚','COOP_C','FR',60.00,20); INSERT INTO Customer VALUES ('C1','陈明远','00000000001','长沙市'),('C2','陈志强','00000000002','株洲市'),('C3','李梅','00000000003','湘潭市'); INSERT INTO Orders VALUES ('O1501','C1','2026-10-05 10:00:00','已支付','正常发货'),('O1502','C2','2026-10-12 14:30:00','已支付',NULL),('O1503','C3','2026-10-19 16:00:00','已取消','客户改期取消'); INSERT INTO OrderItem VALUES ('O1501','P1',2,50.00),('O1502','P2',1,120.00),('O1502','P3',2,40.00),('O1503','P4',1,60.00); INSERT INTO SettlementLog (OrderID, CoopID, LogType, Amount, LoggedAt) VALUES ('O1501','COOP_A','成交',100.00,'2026-10-05 10:05:00'),('O1502','COOP_B','成交',200.00,'2026-10-12 14:35:00');",
+      "presets": {
+        "degraded_left_join": "SELECT c.CoopID, c.CoopName, SUM(oi.Quantity * oi.UnitPrice) AS PaidSales FROM Cooperative c LEFT JOIN Product p ON c.CoopID = p.CoopID LEFT JOIN OrderItem oi ON p.ProductID = oi.ProductID LEFT JOIN Orders o ON oi.OrderID = o.OrderID WHERE o.Status = '已支付' GROUP BY c.CoopID, c.CoopName ORDER BY c.CoopID;",
+        "inflated_sum_join": "SELECT sl.CoopID, SUM(sl.Amount) AS InflatedAmount FROM SettlementLog sl INNER JOIN OrderItem oi ON sl.OrderID = oi.OrderID GROUP BY sl.CoopID ORDER BY sl.CoopID;",
+        "fixed_left_join": "WITH PaidAgg AS (SELECT p.CoopID, SUM(oi.Quantity * oi.UnitPrice) AS PaidSales FROM Orders o INNER JOIN OrderItem oi ON o.OrderID = oi.OrderID INNER JOIN Product p ON oi.ProductID = p.ProductID WHERE o.Status = '已支付' GROUP BY p.CoopID) SELECT c.CoopID, c.CoopName, COALESCE(pa.PaidSales, 0.0) AS PaidSales FROM Cooperative c LEFT JOIN PaidAgg pa ON c.CoopID = pa.CoopID ORDER BY c.CoopID;",
+        "correlated_subquery": "SELECT c.CoopID, c.CoopName, COALESCE((SELECT SUM(oi.Quantity * oi.UnitPrice) FROM Product p INNER JOIN OrderItem oi ON p.ProductID = oi.ProductID INNER JOIN Orders o ON oi.OrderID = o.OrderID WHERE p.CoopID = c.CoopID AND o.Status = '已支付'), 0.0) AS PaidSales FROM Cooperative c ORDER BY c.CoopID;",
+        "not_exists_zero_coop": "SELECT c.CoopID, c.CoopName FROM Cooperative c WHERE NOT EXISTS (SELECT 1 FROM Product p INNER JOIN OrderItem oi ON p.ProductID = oi.ProductID INNER JOIN Orders o ON oi.OrderID = o.OrderID WHERE p.CoopID = c.CoopID AND o.Status = '已支付') ORDER BY c.CoopID;"
+      }
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E15 跨工单 T05/T06：在湘农鲜达七表 2026-10 试运行库中用真实 SQL 沙盒对比 JOIN、子查询与聚合，定位 LEFT JOIN 退化漏行与一对多 SUM 翻倍原因，厘清运营 150 元与县里 100 元双口径。",
+      "allowedTopics": ["INNER JOIN与LEFT JOIN区别", "LEFT JOIN加WHERE退化", "一对多JOIN导致SUM翻倍", "WHERE与HAVING执行顺序", "IS NULL与=NULL", "IN/NOT IN/EXISTS/相关子查询", "UNION合并", "SQL Server TOP与SELECT INTO"],
+      "forbiddenHints": ["严禁泄露教师专用演示脚本全文", "严禁把沙盒实算冒充 SQL Server 实机通过"]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": ["漏行", "LEFT JOIN", "退化", "COOP_C", "山南"],
+        "roleId": "lu",
+        "answer": "LEFT JOIN 之后如果把右表条件（如 o.Status='已支付'）写在 WHERE 里，左连接补出的 NULL 行会被 WHERE 过滤掉，退化成 INNER JOIN，COOP_C 就消失了！应先把右表已支付明细按 CoopID 聚合后再左连接。"
+      },
+      {
+        "keywords": ["翻倍", "重复统计", "400", "一对多", "SUM"],
+        "roleId": "lu",
+        "answer": "O1502 在 SettlementLog 里只有 1 条 200 元记录，但在 OrderItem 里有 2 条商品明细。直接 INNER JOIN 会把 200 元复制成 2 行，SUM 直接翻倍成 400 元！必须先按订单/合作社粒度聚合再连接。"
+      },
+      {
+        "keywords": ["150", "100", "平均", "分母", "口径"],
+        "roleId": "xu",
+        "answer": "运营看的是已成交合作社的效率，分母=2，社均 (100+200)/2=150 元；县助农办看全部签约社覆盖面，分母=3，社均 (100+200+0)/3=100 元，还要单列零成交社 COOP_C。"
+      },
+      {
+        "keywords": ["TOP", "SELECT INTO", "SQL Server", "实测"],
+        "roleId": "lu",
+        "answer": "SELECT TOP (n) 与 SELECT ... INTO 是 SQL Server 专属 T-SQL 语法，本课标注为【适用真实 SQL，隔离实库待验证】，在机房 SQL Server 个人练习库上机复验前严禁宣称实机通过。"
+      }
+    ],
+    "voiceLines": [
+      { "id": "vl-e15-01", "roleId": "zhou", "actId": "act-1", "text": "运营部和县助农办都要合作社月均销售额，帮我算一个数两边一起回行不行？", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e15-02", "roleId": "xu", "actId": "act-1", "text": "看县里来信的“全部”二字！直接从已支付订单表查，山南合作社会变成 0 还是直接消失？", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e15-03", "roleId": "lu", "actId": "act-2", "text": "先在 SQL 沙盒亲手跑一遍退化左连接和一对多直接 SUM，看看漏行和翻倍怎么把报表算歪。", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e15-04", "roleId": "lu", "actId": "act-3", "text": "把预聚合 LEFT JOIN、相关子查询和 NOT EXISTS 并排跑一遍，核对三社结果是否完全一致。", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" },
+      { "id": "vl-e15-05", "roleId": "xu", "actId": "act-4", "text": "把 150 元和 100 元双口径、山南社待回访名单以及实库待验证说明一并发给老周吧！", "synthesisStatus": "unsynthesized", "reviewStatus": "unreviewed" }
+    ]
+  },
+  "packages": {
+    "teacherDir": "/platform/packages/E15/teacher",
+    "studentDir": "/platform/packages/E15/student",
+    "studentZip": "/platform/packages/E15/E15-student-package.zip"
+  },
+  "legacyCompatibility": {
+    "runtimeType": "unified-classroom"
+  }
+}

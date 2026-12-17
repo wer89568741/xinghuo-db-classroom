@@ -1,0 +1,688 @@
+{
+  "contractVersion": "ag14.lesson.v1",
+  "meta": {
+    "courseId": "db-principles",
+    "episodeId": "E16",
+    "lessonNo": 16,
+    "week": 8,
+    "title": "实验四 · 简单查询",
+    "storyTitle": "这份报表看起来很完美",
+    "subtitle": "月报发送前，独立完成筛选、排序、空值、边界条件与 WHERE/HAVING 核验",
+    "tickets": ["T05"],
+    "knowledgePoints": ["K174"],
+    "stageId": "stage5",
+    "stageLabel": "第五阶段 · 简单查询与统计边界",
+    "room": "机房",
+    "format": "实验",
+    "durationMinutes": 90,
+    "pacing": {
+      "firstHalfMinutes": 45,
+      "secondHalfMinutes": 45,
+      "hardCountdown": false,
+      "routes": {
+        "normal": "标准 90 分钟：第 1–3 幕完成基础单表筛选与三类 NULL/LIKE/COUNT 反例（45 分钟），第 4–5 幕完成 WHERE vs HAVING 对照、商品分组迁移与口径回信交接（45 分钟）。",
+        "simplified": "精简 70 分钟：聚焦 10 月已支付边界、Origin = NULL vs IS NULL 反例、WHERE vs HAVING 对比与月报范围声明交接。",
+        "extended": "拓展 105 分钟：增加 AND/OR 优先级错乱复现、BETWEEN 闭区间与半开区间对比及 Product 表多条件 HAVING 迁移练习。",
+        "compressed": "赶课 50 分钟：直入核心沙盒验证 4 笔已支付边界、= NULL 归零复现修复与 WHERE/HAVING 差异，直接导出核对回信。"
+      }
+    }
+  },
+  "realSql": {
+    "applicability": "applicable_pending_live",
+    "rationale": "本课为机房 SQL Server/SSMS 单表简单查询实验（SELECT/DISTINCT/WHERE/ORDER BY/TOP/IS NULL/BETWEEN/LIKE/GROUP BY/HAVING），适用真实 SQL，本轮已完成沙盒实算与隔离适配，隔离实库待验证。",
+    "sandboxLabel": "沙盒实算",
+    "liveAdapterConfig": {
+      "lessonPrefix": "XH24_T_E16_",
+      "allowWriteOps": false,
+      "precheckSummary": "只读核查隔离练习库内 3 家合作社、6 款商品（含 2 条 Origin IS NULL）与 8 笔订单（含 4 笔 10 月已支付、3 笔异常单、1 笔 9 月跨月单），严禁连接受保护五库。",
+      "expectedObjects": [
+        "dbo.Cooperative",
+        "dbo.Category",
+        "dbo.Product",
+        "dbo.Customer",
+        "dbo.Orders",
+        "dbo.OrderItem",
+        "dbo.SettlementLog"
+      ]
+    }
+  },
+  "opening": {
+    "page1": {
+      "badge": "第 16 课 · 实验四 · 工单 T05",
+      "title": "这份报表看起来很完美",
+      "subtitle": "实验四 · 简单查询：筛选、排序、空值与边界条件核验",
+      "tagline": "数字逐笔对得上，不等于边界没有漏单、口径覆盖全部签约社。",
+      "heroImage": "/assets/e24/office.jpg",
+      "theme": "amber-lab"
+    },
+    "page2": {
+      "heading": "本课三条可观察学习目标",
+      "objectives": [
+        {
+          "id": "OBJ_E16_01",
+          "text": "独立编写 SELECT/DISTINCT/WHERE/BETWEEN/IN/LIKE/ORDER BY/TOP 单表查询，准确筛出 10 月已支付订单 4 笔（300 元）与异常单 3 笔，排除 9 月跨月单 O1608。",
+          "knowledgePoints": ["K174"],
+          "observableEvidence": "SSMS 沙盒返回 4 笔已支付明细（合计 300.00 元）及 3 笔异常单，对照业务清单逐项勾核通过。"
+        },
+        {
+          "id": "OBJ_E16_02",
+          "text": "实测复现并修正 WHERE Origin = NULL 返回 0 行、AND/OR 优先级错乱、BETWEEN 边界差异与 COUNT(*) vs COUNT(Origin) 计数偏差。",
+          "knowledgePoints": ["K174"],
+          "observableEvidence": "提交反例触发记录（0 行/跨月漏单）与修正后结果（IS NULL 命中 P5/P6 共 2 行，COUNT(*)=6 vs COUNT(Origin)=4）。"
+        },
+        {
+          "id": "OBJ_E16_03",
+          "text": "对比 WHERE OrderAmount >= 100 与 HAVING SUM(OrderAmount) >= 100 的结果分叉，并向主管书面声明单表查询无法列全零成交签约社 COOP_C 的统计边界。",
+          "knowledgePoints": ["K174"],
+          "observableEvidence": "提交 WHERE/HAVING 对比结论与带统计范围声明的月报核对交接单。"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "heroes": [
+      {
+        "id": "chen",
+        "name": "陈一航",
+        "shortName": "一航",
+        "seat": "A",
+        "deskLabel": "研发一组 · A 工位",
+        "partnerId": "tang",
+        "avatar": "/assets/e24/avatar-chen.jpg",
+        "portrait": "/assets/e24/portrait-chen.jpg",
+        "deskCameraAnchor": { "x": 0.36, "y": 0.52 }
+      },
+      {
+        "id": "tang",
+        "name": "唐悦",
+        "shortName": "唐悦",
+        "seat": "B",
+        "deskLabel": "研发一组 · B 工位",
+        "partnerId": "chen",
+        "avatar": "/assets/e24/avatar-tang.jpg",
+        "portrait": "/assets/e24/portrait-tang.jpg",
+        "deskCameraAnchor": { "x": 0.64, "y": 0.52 }
+      }
+    ],
+    "npcs": [
+      {
+        "id": "xu",
+        "name": "许岚",
+        "title": "项目主管",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-xu.jpg",
+        "portrait": "/assets/e24/portrait-xu.jpg",
+        "initialMood": "focused"
+      },
+      {
+        "id": "zhou",
+        "name": "老周",
+        "title": "运营负责人",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-zhou.jpg",
+        "portrait": "/assets/e24/portrait-zhou.jpg",
+        "initialMood": "urgent"
+      },
+      {
+        "id": "su",
+        "name": "苏瑾",
+        "title": "测试工程师",
+        "presentInOffice": true,
+        "phoneOnly": false,
+        "absenceReason": "",
+        "avatar": "/assets/e24/avatar-su.jpg",
+        "portrait": "/assets/e24/portrait-su.jpg",
+        "initialMood": "sharp"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "half": 1,
+      "title": "第 1 幕 · 发送键前的急刹",
+      "suggestedMinutes": 12,
+      "location": "office",
+      "summary": "10 月已支付单表月报草稿（总额 300 元、两家合作社逐笔对平）即将发送，{{partner.name}}把三家签约合作社名单发到群里，提醒{{hero.name}}先暂缓发送并核对边界与空值。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook"],
+      "characterActivities": [
+        { "roleId": "zhou", "activity": "urging_report", "mood": "urgent" },
+        { "roleId": "su", "activity": "checking_list", "mood": "sharp" }
+      ],
+      "dialogue": [
+        {
+          "id": "d16-1",
+          "speakerRoleId": "zhou",
+          "text": "{{hero.name}}、{{partner.name}}，运营组和县助农办都在等 10 月份的助农月报！草稿合计 300 元我看每笔都对得上，能直接发吗？",
+          "mood": "urgent"
+        },
+        {
+          "id": "d16-2",
+          "speakerRoleId": "su",
+          "text": "先别急着点发送。{{hero.name}}，你对照一下三家签约合作社名单——草稿里只有两家，而且表里还有空值产地、跨月订单和异常单，先在 SSMS 沙盒逐项预测并实测再说。",
+          "mood": "sharp"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "起点状态：七表结构已就绪，收到老周工单 T05 邮件与三社签约对照清单，待暂缓发送月报并进入单表核查。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实数据库模式下跳幕不自动执行任何写操作，请确认当前处于只读个人练习库后再执行查询。",
+        "simulatedStatePatch": {
+          "completedSteps": [],
+          "labStatePatch": { "phase": "prediction" }
+        }
+      }
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "half": 1,
+      "title": "第 2 幕 · 单表基础核查与日期/区间边界",
+      "suggestedMinutes": 18,
+      "location": "desktop",
+      "summary": "进入 SSMS 真实沙盒，独立编写 WHERE/ORDER BY/TOP/BETWEEN/IN/DISTINCT 查询，精准筛出 10 月已支付 4 笔（300 元）与 3 笔异常单，对照业务清单逐项核验。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.ssms"],
+      "characterActivities": [
+        { "roleId": "xu", "activity": "observing", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "d16-3",
+          "speakerRoleId": "xu",
+          "text": "{{hero.name}}，你在 {{hero.seat}} 工位先跑 10 月已支付明细、异常单清单、价格 BETWEEN 40 AND 60 与 TOP 3 高价商品，确认每一行都和业务台账对得上。",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已暂缓发送月报并完成课前预测，直接进入 SSMS 沙盒编写基础单表查询。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式不自动补跑前置操作，请先用只读 SELECT 检查表行数（Product=6, Orders=8）。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e16_predict_null_where_having"],
+          "labStatePatch": { "phase": "core_queries" }
+        }
+      }
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "half": 1,
+      "title": "第 3 幕 · 苏瑾的三道单表暗礁与错误复现",
+      "suggestedMinutes": 15,
+      "location": "desktop",
+      "summary": "复现常见错误：WHERE Origin = NULL 查不到空值（返回 0 行）、AND/OR 优先级错乱漏入 9 月单、LIKE '%橙%' 混入果干、COUNT(Origin) 少算 2 款新品，并逐一修正验证。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.ssms"],
+      "characterActivities": [
+        { "roleId": "su", "activity": "reviewing_bugs", "mood": "sharp" }
+      ],
+      "dialogue": [
+        {
+          "id": "d16-4",
+          "speakerRoleId": "su",
+          "text": "{{hero.name}}，别只看绿勾！把 `WHERE Origin = NULL` 跑一遍看看返回几行，再改成 `IS NULL` 对比；顺手把 `COUNT(*)` 和 `COUNT(Origin)` 的差值也揪出来。",
+          "mood": "sharp"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成基础筛选查询（10 月已支付 4 笔 300 元），进入反例复现与修复环节。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式请直接运行正反例只读 SELECT 对比，不修改基础表数据。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e16_predict_null_where_having", "e16_core_boundary_queries"],
+          "labStatePatch": { "phase": "counterexamples" }
+        }
+      }
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "half": 2,
+      "title": "第 4 幕 · WHERE 与 HAVING 的正面交锋",
+      "suggestedMinutes": 22,
+      "location": "desktop",
+      "summary": "老周要看“满百元合作社”，实测对比 WHERE OrderAmount >= 100（仅剩 COOP_B=120）与 HAVING SUM(OrderAmount) >= 100（COOP_A=100、COOP_B=200），用 4 笔明细自证执行顺序差异。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.ssms"],
+      "characterActivities": [
+        { "roleId": "zhou", "activity": "checking_numbers", "mood": "focused" }
+      ],
+      "dialogue": [
+        {
+          "id": "d16-5",
+          "speakerRoleId": "zhou",
+          "text": "怪了，同样是筛“满 100 元”，怎么一版报表里桥头社直接没了、青溪社还从 200 缩成 120 了？{{hero.name}} 你快帮我查清！",
+          "mood": "urgent"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成 NULL/LIKE/COUNT 反例修复，进入 WHERE 与 HAVING 分组边界对比。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式请按提示手动执行 WHERE 与 HAVING 两组只读分组查询。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e16_predict_null_where_having", "e16_core_boundary_queries", "e16_error_fix_null_and_where"],
+          "labStatePatch": { "phase": "where_vs_having" }
+        }
+      }
+    },
+    {
+      "id": "act-5",
+      "index": 5,
+      "half": 2,
+      "title": "第 5 幕 · 核清统计边界与回信交接",
+      "suggestedMinutes": 23,
+      "location": "office",
+      "summary": "完成业务影响解释（单查 Orders 表永远无法凭空补出零有效成交的 COOP_C），通过交接台向许岚和老周提交带统计范围声明的核对回信，引出 E17 多表联查。",
+      "unlockApps": ["mail", "chat", "business-viewer", "handbook", "db.ssms", "handoff-desk"],
+      "characterActivities": [
+        { "roleId": "xu", "activity": "accepting_handoff", "mood": "pleased" }
+      ],
+      "dialogue": [
+        {
+          "id": "d16-6",
+          "speakerRoleId": "xu",
+          "text": "{{hero.name}}、{{partner.name}}，县里邮件写的是“全部签约社”。你们在交接回信里把明细核验、反例修正和“单表仅覆盖已成交 2 社、COOP_C 待下课多表联查补全”的口径声明写清楚，就算扎实过关。",
+          "mood": "focused"
+        }
+      ],
+      "jumpInPatch": {
+        "recapText": "已完成全部单表筛选、反例修复与 WHERE/HAVING 对比，进入业务解释与工作交接。",
+        "allowAutoReplayInRealEnv": false,
+        "realEnvNotice": "真实环境模式请先核对前面只读查询结果后再填写交接单。",
+        "simulatedStatePatch": {
+          "completedSteps": ["e16_predict_null_where_having", "e16_core_boundary_queries", "e16_error_fix_null_and_where", "e16_business_impact_scope"],
+          "labStatePatch": { "phase": "handoff" }
+        }
+      }
+    }
+  ],
+  "desktop": {
+    "wallpaper": "sparktech-win11-blue",
+    "theme": "light",
+    "icons": [
+      { "id": "icon-mail", "appId": "mail", "label": "星火邮箱", "icon": "mail" },
+      { "id": "icon-chat", "appId": "chat", "label": "星火工作群", "icon": "chat" },
+      { "id": "icon-biz", "appId": "business-viewer", "label": "业务核对清单", "icon": "folder" },
+      { "id": "icon-ssms", "appId": "db.ssms", "label": "SSMS 查询工作台", "icon": "database", "visibleFromAct": "act-2" },
+      { "id": "icon-handbook", "appId": "handbook", "label": "值班手册", "icon": "book" },
+      { "id": "icon-handoff", "appId": "handoff-desk", "label": "交接验收台", "icon": "check", "visibleFromAct": "act-5" },
+      { "id": "icon-explorer", "appId": "file-explorer", "label": "此电脑", "icon": "pc" },
+      { "id": "icon-recycle", "appId": "recycle-bin", "label": "回收站", "icon": "trash" }
+    ],
+    "vfs": {
+      "virtualDriveLabel": "模拟盘 (V:) · 星火数科实习工作区 (E16)",
+      "folders": [
+        { "path": "V:/Inbox", "label": "收件箱附件" },
+        { "path": "V:/Labs/E16", "label": "E16 单表查询脚本" },
+        { "path": "V:/Drafts", "label": "月报草稿与临时文件" }
+      ],
+      "files": [
+        {
+          "id": "f-e16-coops",
+          "path": "V:/Inbox/signed-coops-readonly.json",
+          "name": "三家签约合作社只读对照清单.json",
+          "ext": "json",
+          "sizeLabel": "1.2 KB",
+          "modifiedAt": "2026-10-31 09:05",
+          "content": "[{\"CoopID\":\"COOP_A\",\"CoopName\":\"桥头合作社\",\"County\":\"黔阳县\"},{\"CoopID\":\"COOP_B\",\"CoopName\":\"青溪合作社\",\"County\":\"麻阳县\"},{\"CoopID\":\"COOP_C\",\"CoopName\":\"山南合作社\",\"County\":\"通道县\"}]",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": false,
+          "isVirtual": true
+        },
+        {
+          "id": "f-e16-draft",
+          "path": "V:/Drafts/october-report-draft-unverified.txt",
+          "name": "待核验-10月月报初稿(可移入回收站).txt",
+          "ext": "txt",
+          "sizeLabel": "0.6 KB",
+          "modifiedAt": "2026-10-31 08:55",
+          "content": "未核验草稿：COOP_A=100元，COOP_B=200元，已成交社均150元（尚未声明缺少COOP_C）。",
+          "openWith": "business-viewer",
+          "deletableInRecycleBin": true,
+          "isVirtual": true
+        }
+      ]
+    }
+  },
+  "apps": {
+    "mail": {
+      "inbox": [
+        {
+          "id": "mail-e16-01",
+          "fromRoleId": "zhou",
+          "subject": "【工单 T05】2026-10 助农月报发送前，请核准单表订单明细与异常单",
+          "timestamp": "09:05",
+          "actId": "act-1",
+          "body": "{{hero.name}}、{{partner.name}}：\n运营组等着看 10 月份已支付订单明细、异常状态订单（待支付/已取消/已退款）和“满 100 元”合作社汇总。县助农办也在催“全部签约合作社”月报，发送前请先核清口径。",
+          "attachments": ["V:/Inbox/signed-coops-readonly.json"],
+          "replyMode": "options",
+          "replyOptions": [
+            {
+              "id": "opt-hold-verify",
+              "label": "暂缓发送：先在 SSMS 核对日期边界、空值、WHERE/HAVING 与三社签约名单缺口",
+              "isCorrect": true,
+              "feedback": "判断准确！先核清边界与缺口，避免把“已成交 2 社月报”误当成“全部 3 社月报”发给县里。",
+              "effects": { "unlockAct": "act-2" }
+            },
+            {
+              "id": "opt-send-now",
+              "label": "直接发送：4 笔已支付合计 300 元分毫不差，先交差再说",
+              "isCorrect": false,
+              "feedback": "拦截警告：只看 300 元无误就发送，会掩盖零成交的签约社 COOP_C，且尚未排查空值与异常单！"
+            }
+          ]
+        },
+        {
+          "id": "mail-e16-02",
+          "fromRoleId": "su",
+          "subject": "测试组提醒：单表查询先过我这三道暗礁（= NULL / LIKE / COUNT）",
+          "timestamp": "09:20",
+          "actId": "act-3",
+          "body": "{{hero.name}}，Product 表有 2 款新品 Origin 为 NULL，Orders 表有 2 笔 DispatchNote 为 NULL。请在 SSMS 沙盒复现 `WHERE Origin = NULL` 返回 0 行的坑，再用 `IS NULL` 修正，并核对 `COUNT(*)` 与 `COUNT(Origin)` 的差值。",
+          "attachments": []
+        }
+      ]
+    },
+    "chat": {
+      "channels": [
+        { "id": "ch-team", "name": "湘农鲜达 · 研发一组", "members": ["xu", "zhou", "su", "chen", "tang"] }
+      ],
+      "messages": [
+        {
+          "id": "msg-e16-1",
+          "channelId": "ch-team",
+          "senderRoleId": "zhou",
+          "actId": "act-1",
+          "triggerOn": "act-enter",
+          "text": "@{{hero.name}} 10 月月报草稿我看总额 300 元很整齐，确认没问题就发了吧？",
+          "mood": "urgent"
+        },
+        {
+          "id": "msg-e16-2",
+          "channelId": "ch-team",
+          "senderRoleId": "su",
+          "actId": "act-3",
+          "triggerOn": "act-enter",
+          "text": "@{{hero.name}} 测试暗礁已就位：试试 `WHERE Origin = NULL` 和 `WHERE Origin IS NULL`，别被 0 行骗了。",
+          "mood": "sharp"
+        },
+        {
+          "id": "msg-e16-3",
+          "channelId": "ch-team",
+          "senderRoleId": "xu",
+          "actId": "act-5",
+          "triggerOn": "act-enter",
+          "text": "@{{hero.name}} 请在交接台汇总明细核验、反例修正、WHERE/HAVING 结论及 COOP_C 单表边界声明。",
+          "mood": "focused"
+        }
+      ]
+    },
+    "handbook": {
+      "title": "E16 值班手册 · 单表查询与 SQL 三值逻辑",
+      "sections": [
+        {
+          "id": "hb-e16-1",
+          "title": "1. SQL 逻辑执行顺序",
+          "content": "FROM → WHERE（行级过滤）→ GROUP BY → HAVING（组级聚合过滤）→ SELECT → DISTINCT → ORDER BY → TOP/LIMIT。",
+          "checklist": [
+            { "id": "chk-1", "label": "用左闭右开日期区间 [2026-10-01, 2026-11-01) 排除 9 月跨月单 O1608" },
+            { "id": "chk-2", "label": "判空一律使用 IS NULL / IS NOT NULL，严禁 = NULL" }
+          ]
+        },
+        {
+          "id": "hb-e16-2",
+          "title": "2. 常见边界与反例对照",
+          "content": "BETWEEN a AND b 为闭区间 [a, b]；AND 优先级高于 OR，混用必须加括号；COUNT(*) 计全行，COUNT(col) 自动忽略 NULL；单表查询 Orders 无法补出无有效成交记录的签约社 COOP_C。"
+        }
+      ]
+    },
+    "businessViewer": {
+      "title": "E16 业务核对清单（3 社 · 6 商品 · 8 订单）",
+      "items": [
+        {
+          "id": "bv-coops",
+          "label": "三家签约合作社只读全集",
+          "kind": "table",
+          "data": [
+            { "CoopID": "COOP_A", "CoopName": "桥头合作社", "County": "黔阳县", "Status": "签约在售" },
+            { "CoopID": "COOP_B", "CoopName": "青溪合作社", "County": "麻阳县", "Status": "签约在售" },
+            { "CoopID": "COOP_C", "CoopName": "山南合作社", "County": "通道县", "Status": "签约在售（10月仅1笔取消单）" }
+          ],
+          "notes": "县助农办要求关注全部 3 家签约合作社，单查已支付 Orders 仅会出现 2 家。"
+        },
+        {
+          "id": "bv-orders",
+          "label": "Orders 业务原始台账（8 笔）",
+          "kind": "table",
+          "data": [
+            { "OrderID": "O1601", "CoopID": "COOP_A", "OrderDate": "2026-10-03", "OrderAmount": 60, "Status": "已支付", "DispatchNote": "已出库" },
+            { "OrderID": "O1602", "CoopID": "COOP_A", "OrderDate": "2026-10-08", "OrderAmount": 40, "Status": "已支付", "DispatchNote": "已出库" },
+            { "OrderID": "O1603", "CoopID": "COOP_B", "OrderDate": "2026-10-10", "OrderAmount": 120, "Status": "已支付", "DispatchNote": "已出库" },
+            { "OrderID": "O1604", "CoopID": "COOP_B", "OrderDate": "2026-10-14", "OrderAmount": 80, "Status": "已支付", "DispatchNote": null },
+            { "OrderID": "O1605", "CoopID": "COOP_C", "OrderDate": "2026-10-19", "OrderAmount": 60, "Status": "已取消", "DispatchNote": "客户取消" },
+            { "OrderID": "O1606", "CoopID": "COOP_A", "OrderDate": "2026-10-21", "OrderAmount": 150, "Status": "待支付", "DispatchNote": null },
+            { "OrderID": "O1607", "CoopID": "COOP_B", "OrderDate": "2026-10-25", "OrderAmount": 50, "Status": "已退款", "DispatchNote": "售后退回" },
+            { "OrderID": "O1608", "CoopID": "COOP_A", "OrderDate": "2026-09-28", "OrderAmount": 90, "Status": "已支付", "DispatchNote": "上月已结" }
+          ],
+          "notes": "核对要点：10 月已支付 4 笔（300 元），10 月异常 3 笔，9 月跨月 1 笔（O1608）。"
+        }
+      ]
+    },
+    "handoffDesk": {
+      "title": "E16 工单 T05 单表核对与月报口径交接台",
+      "targetRoleId": "xu",
+      "exportTitle": "E16_单表查询核验与月报口径交接单",
+      "checklist": [
+        { "id": "hd-1", "label": "完成课前预测（= NULL / COUNT 差值 / WHERE vs HAVING）", "stepKind": "prediction", "evidenceKey": "e16_predict_null_where_having" },
+        { "id": "hd-2", "label": "在 SSMS 沙盒完成 10 月已支付明细、异常单、BETWEEN 与 TOP 3 查询核验", "stepKind": "coreAction", "evidenceKey": "e16_core_boundary_queries" },
+        { "id": "hd-3", "label": "复现 = NULL 查零行与 WHERE 错滤满百反例，并完成修正验证", "stepKind": "reproducibleErrorAndFix", "evidenceKey": "e16_error_fix_null_and_where" },
+        { "id": "hd-4", "label": "结合结果解释单表查询为何漏掉零成交签约社 COOP_C", "stepKind": "businessImpact", "evidenceKey": "e16_business_impact_scope" },
+        { "id": "hd-5", "label": "向许岚与老周提交带统计范围声明的月报核对回信", "stepKind": "deliverable", "evidenceKey": "e16_handoff_report_reply" }
+      ]
+    }
+  },
+  "fiveStepLoop": {
+    "prediction": {
+      "id": "step-e16-predict",
+      "actId": "act-1",
+      "prompt": "运行查询前先预测：在 Product 表（6 行，其中 P5/P6 的 Origin 为 NULL）中，执行 `WHERE Origin = NULL` 返回几行？`COUNT(*)` 与 `COUNT(Origin)` 各是多少？",
+      "choices": [
+        {
+          "id": "pred-correct",
+          "label": "Origin = NULL 返回 0 行；COUNT(*)=6，COUNT(Origin)=4",
+          "isRecommended": true,
+          "feedback": "预测准确！SQL 三值逻辑中 = NULL 恒得 UNKNOWN（被 WHERE 丢弃），且 COUNT(列名) 自动忽略 NULL。"
+        },
+        {
+          "id": "pred-wrong-eq",
+          "label": "Origin = NULL 返回 2 行；COUNT(*)=6，COUNT(Origin)=6",
+          "isRecommended": false,
+          "feedback": "常见误区：NULL 不能用 = 比较，且 COUNT(列名) 不会统计 NULL 行。请到 SSMS 沙盒实测验证！"
+        }
+      ],
+      "evidenceKey": "e16_predict_null_where_having"
+    },
+    "coreAction": {
+      "id": "step-e16-core",
+      "actId": "act-2",
+      "toolId": "db.ssms",
+      "executionCategory": "sandbox-compute",
+      "prompt": "在 SSMS 沙盒执行 2026-10 已支付订单明细查询（左闭右开日期边界）、价格 BETWEEN 40 AND 60 及 TOP 3 排序查询，对照业务清单核验行数与金额。",
+      "sampleValidInput": {
+        "sql": "SELECT OrderID, CoopID, OrderDate, OrderAmount, Status FROM dbo.Orders WHERE Status = N'已支付' AND OrderDate >= '2026-10-01' AND OrderDate < '2026-11-01' ORDER BY OrderDate ASC, OrderID ASC;"
+      },
+      "passCriteria": "精准返回 4 笔 10 月已支付订单（O1601–O1604），合计 300.00 元，成功排除 9 月跨月单 O1608。",
+      "evidenceKey": "e16_core_boundary_queries"
+    },
+    "reproducibleErrorAndFix": {
+      "id": "step-e16-error-fix",
+      "actId": "act-3",
+      "toolId": "db.ssms",
+      "errorPrompt": "先执行反例 `SELECT ProductID, ProductName, Origin FROM dbo.Product WHERE Origin = NULL;` 复现空值查零行错误（或复现 `WHERE OrderAmount >= 100` 错滤满百社），再改写修正。",
+      "errorInput": {
+        "sql": "SELECT ProductID, ProductName, Origin FROM dbo.Product WHERE Origin = NULL;"
+      },
+      "expectedErrorCode": "E16_NULL_EQ_ZERO_ROWS",
+      "fixGuidance": "将 `= NULL` 改写为 `IS NULL`；将整月合计满百条件从 `WHERE OrderAmount >= 100` 移至 `HAVING SUM(OrderAmount) >= 100`。",
+      "fixedInput": {
+        "sql": "SELECT ProductID, ProductName, Origin FROM dbo.Product WHERE Origin IS NULL ORDER BY ProductID ASC;"
+      },
+      "expectedFixOk": true,
+      "evidenceKey": "e16_error_fix_null_and_where"
+    },
+    "businessImpact": {
+      "id": "step-e16-impact",
+      "actId": "act-4",
+      "prompt": "结合沙盒实算结果解释：① 漏写日期范围或误把满百写进 WHERE 会对月报造成什么业务失真？② 为什么单查 Orders 表无法列全三家签约合作社？",
+      "linkedResultKeys": ["e16_core_boundary_queries", "e16_error_fix_null_and_where"],
+      "rubricPoints": [
+        "漏写日期边界会混入 9 月 O1608（90 元），导致 10 月总额虚增至 390 元。",
+        "WHERE OrderAmount >= 100 在分组前删掉单笔小于 100 的订单，导致 COOP_A（60+40=100）消失、COOP_B 错算为 120 元。",
+        "COOP_C 在 10 月仅有 1 笔取消单 O1605，单查已支付 Orders 表不存在 COOP_C 行，须留待 E17 多表 LEFT JOIN 补全。"
+      ],
+      "choicesOrPrompt": "选择或填写符合业务口径的解释结论。",
+      "evidenceKey": "e16_business_impact_scope"
+    },
+    "deliverable": {
+      "id": "step-e16-deliverable",
+      "actId": "act-5",
+      "kind": "handoff-report",
+      "targetRoleId": "xu",
+      "title": "2026-10 助农月报单表自查与统计范围声明回信",
+      "requiredEvidenceKeys": [
+        "e16_predict_null_where_having",
+        "e16_core_boundary_queries",
+        "e16_error_fix_null_and_where",
+        "e16_business_impact_scope"
+      ],
+      "acceptanceSummary": "明细 4 笔（300 元）与异常单 3 笔核清，= NULL / WHERE vs HAVING 反例修复留痕，并明示仅覆盖已成交 2 社、COOP_C 待 E17 联表补全。",
+      "evidenceKey": "e16_handoff_report_reply"
+    }
+  },
+  "lab": {
+    "pluginId": "database",
+    "primaryToolId": "db.ssms",
+    "secondaryToolIds": [],
+    "executionCategory": "sandbox-compute",
+    "hasLogicModule": true,
+    "config": {
+      "databaseName": "XH24_T_E16_Sandbox",
+      "initialDb": "XN_E16_Sandbox",
+      "startBlank": false,
+      "seedSql": "CREATE TABLE Cooperative (CoopID VARCHAR(10) NOT NULL PRIMARY KEY, CoopName NVARCHAR(40) NOT NULL, County NVARCHAR(20) NOT NULL, ContactPhone VARCHAR(15) NOT NULL);\nCREATE TABLE Category (CategoryID VARCHAR(10) NOT NULL PRIMARY KEY, CategoryName NVARCHAR(20) NOT NULL UNIQUE);\nCREATE TABLE Product (ProductID VARCHAR(10) NOT NULL PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, CoopID VARCHAR(10) NOT NULL REFERENCES Cooperative(CoopID), CategoryID VARCHAR(10) NOT NULL REFERENCES Category(CategoryID), Origin NVARCHAR(20) NULL, Price DECIMAL(10,2) NOT NULL CHECK (Price > 0), Stock INT NOT NULL CHECK (Stock >= 0));\nCREATE TABLE Customer (CustomerID VARCHAR(10) NOT NULL PRIMARY KEY, CustomerName NVARCHAR(20) NOT NULL, Phone VARCHAR(15) NOT NULL, City NVARCHAR(20) NOT NULL);\nCREATE TABLE Orders (OrderID VARCHAR(20) NOT NULL PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID), CoopID VARCHAR(10) NOT NULL REFERENCES Cooperative(CoopID), OrderDate DATE NOT NULL, OrderAmount DECIMAL(10,2) NOT NULL CHECK (OrderAmount > 0), Status NVARCHAR(10) NOT NULL, DispatchNote NVARCHAR(60) NULL);\nCREATE TABLE OrderItem (OrderID VARCHAR(20) NOT NULL REFERENCES Orders(OrderID), ProductID VARCHAR(10) NOT NULL REFERENCES Product(ProductID), Quantity INT NOT NULL CHECK (Quantity > 0), UnitPrice DECIMAL(10,2) NOT NULL CHECK (UnitPrice > 0), PRIMARY KEY (OrderID, ProductID));\nCREATE TABLE SettlementLog (LogID INTEGER PRIMARY KEY AUTOINCREMENT, OrderID VARCHAR(20) NOT NULL REFERENCES Orders(OrderID), CoopID VARCHAR(10) NOT NULL REFERENCES Cooperative(CoopID), LogType NVARCHAR(10) NOT NULL, Amount DECIMAL(10,2) NOT NULL, LoggedAt TEXT NOT NULL);\nINSERT INTO Cooperative VALUES ('COOP_A', N'桥头合作社', N'黔阳县', '0745-0000001'), ('COOP_B', N'青溪合作社', N'麻阳县', '0745-0000002'), ('COOP_C', N'山南合作社', N'通道县', '0745-0000003');\nINSERT INTO Category VALUES ('FR', N'鲜果'), ('DR', N'果干');\nINSERT INTO Product VALUES ('P1', N'黔阳冰糖橙', 'COOP_A', 'FR', N'黔阳', 50.00, 40), ('P2', N'麻阳冰糖橙礼盒', 'COOP_B', 'FR', N'麻阳', 80.00, 25), ('P3', N'湘西高山猕猴桃', 'COOP_B', 'FR', N'永顺', 40.00, 60), ('P4', N'山南生态蜜柚', 'COOP_C', 'FR', N'通道', 60.00, 30), ('P5', N'黔阳脐橙尝鲜装', 'COOP_A', 'FR', NULL, 50.00, 15), ('P6', N'湘南红心橙干', 'COOP_A', 'DR', NULL, 35.00, 0);\nINSERT INTO Customer VALUES ('C1', N'陈明远', '00000000001', N'长沙市'), ('C2', N'陈志强', '00000000002', N'株洲市'), ('C3', N'李梅', '00000000003', N'湘潭市');\nINSERT INTO Orders VALUES ('O1601', 'C1', 'COOP_A', '2026-10-03', 60.00, N'已支付', N'已出库'), ('O1602', 'C2', 'COOP_A', '2026-10-08', 40.00, N'已支付', N'已出库'), ('O1603', 'C1', 'COOP_B', '2026-10-10', 120.00, N'已支付', N'已出库'), ('O1604', 'C3', 'COOP_B', '2026-10-14', 80.00, N'已支付', NULL), ('O1605', 'C2', 'COOP_C', '2026-10-19', 60.00, N'已取消', N'客户取消'), ('O1606', 'C3', 'COOP_A', '2026-10-21', 150.00, N'待支付', NULL), ('O1607', 'C1', 'COOP_B', '2026-10-25', 50.00, N'已退款', N'售后退回'), ('O1608', 'C2', 'COOP_A', '2026-09-28', 90.00, N'已支付', N'上月已结');\nINSERT INTO OrderItem VALUES ('O1601', 'P1', 1, 60.00), ('O1602', 'P5', 1, 40.00), ('O1603', 'P3', 3, 40.00), ('O1604', 'P2', 1, 80.00), ('O1605', 'P4', 1, 60.00), ('O1606', 'P1', 3, 50.00), ('O1607', 'P3', 1, 50.00), ('O1608', 'P1', 2, 45.00);\nINSERT INTO SettlementLog (OrderID, CoopID, LogType, Amount, LoggedAt) VALUES ('O1601', 'COOP_A', N'成交', 60.00, '2026-10-03 10:15:00'), ('O1602', 'COOP_A', N'成交', 40.00, '2026-10-08 14:20:00'), ('O1603', 'COOP_B', N'成交', 120.00, '2026-10-10 09:40:00'), ('O1604', 'COOP_B', N'成交', 80.00, '2026-10-14 16:05:00'), ('O1608', 'COOP_A', N'成交', 90.00, '2026-09-28 11:00:00');",
+      "initSql": "CREATE TABLE Cooperative (CoopID VARCHAR(10) NOT NULL PRIMARY KEY, CoopName NVARCHAR(40) NOT NULL, County NVARCHAR(20) NOT NULL, ContactPhone VARCHAR(15) NOT NULL);\nCREATE TABLE Category (CategoryID VARCHAR(10) NOT NULL PRIMARY KEY, CategoryName NVARCHAR(20) NOT NULL UNIQUE);\nCREATE TABLE Product (ProductID VARCHAR(10) NOT NULL PRIMARY KEY, ProductName NVARCHAR(50) NOT NULL, CoopID VARCHAR(10) NOT NULL REFERENCES Cooperative(CoopID), CategoryID VARCHAR(10) NOT NULL REFERENCES Category(CategoryID), Origin NVARCHAR(20) NULL, Price DECIMAL(10,2) NOT NULL CHECK (Price > 0), Stock INT NOT NULL CHECK (Stock >= 0));\nCREATE TABLE Customer (CustomerID VARCHAR(10) NOT NULL PRIMARY KEY, CustomerName NVARCHAR(20) NOT NULL, Phone VARCHAR(15) NOT NULL, City NVARCHAR(20) NOT NULL);\nCREATE TABLE Orders (OrderID VARCHAR(20) NOT NULL PRIMARY KEY, CustomerID VARCHAR(10) NOT NULL REFERENCES Customer(CustomerID), CoopID VARCHAR(10) NOT NULL REFERENCES Cooperative(CoopID), OrderDate DATE NOT NULL, OrderAmount DECIMAL(10,2) NOT NULL CHECK (OrderAmount > 0), Status NVARCHAR(10) NOT NULL, DispatchNote NVARCHAR(60) NULL);\nCREATE TABLE OrderItem (OrderID VARCHAR(20) NOT NULL REFERENCES Orders(OrderID), ProductID VARCHAR(10) NOT NULL REFERENCES Product(ProductID), Quantity INT NOT NULL CHECK (Quantity > 0), UnitPrice DECIMAL(10,2) NOT NULL CHECK (UnitPrice > 0), PRIMARY KEY (OrderID, ProductID));\nCREATE TABLE SettlementLog (LogID INTEGER PRIMARY KEY AUTOINCREMENT, OrderID VARCHAR(20) NOT NULL REFERENCES Orders(OrderID), CoopID VARCHAR(10) NOT NULL REFERENCES Cooperative(CoopID), LogType NVARCHAR(10) NOT NULL, Amount DECIMAL(10,2) NOT NULL, LoggedAt TEXT NOT NULL);\nINSERT INTO Cooperative VALUES ('COOP_A', N'桥头合作社', N'黔阳县', '0745-0000001'), ('COOP_B', N'青溪合作社', N'麻阳县', '0745-0000002'), ('COOP_C', N'山南合作社', N'通道县', '0745-0000003');\nINSERT INTO Category VALUES ('FR', N'鲜果'), ('DR', N'果干');\nINSERT INTO Product VALUES ('P1', N'黔阳冰糖橙', 'COOP_A', 'FR', N'黔阳', 50.00, 40), ('P2', N'麻阳冰糖橙礼盒', 'COOP_B', 'FR', N'麻阳', 80.00, 25), ('P3', N'湘西高山猕猴桃', 'COOP_B', 'FR', N'永顺', 40.00, 60), ('P4', N'山南生态蜜柚', 'COOP_C', 'FR', N'通道', 60.00, 30), ('P5', N'黔阳脐橙尝鲜装', 'COOP_A', 'FR', NULL, 50.00, 15), ('P6', N'湘南红心橙干', 'COOP_A', 'DR', NULL, 35.00, 0);\nINSERT INTO Customer VALUES ('C1', N'陈明远', '00000000001', N'长沙市'), ('C2', N'陈志强', '00000000002', N'株洲市'), ('C3', N'李梅', '00000000003', N'湘潭市');\nINSERT INTO Orders VALUES ('O1601', 'C1', 'COOP_A', '2026-10-03', 60.00, N'已支付', N'已出库'), ('O1602', 'C2', 'COOP_A', '2026-10-08', 40.00, N'已支付', N'已出库'), ('O1603', 'C1', 'COOP_B', '2026-10-10', 120.00, N'已支付', N'已出库'), ('O1604', 'C3', 'COOP_B', '2026-10-14', 80.00, N'已支付', NULL), ('O1605', 'C2', 'COOP_C', '2026-10-19', 60.00, N'已取消', N'客户取消'), ('O1606', 'C3', 'COOP_A', '2026-10-21', 150.00, N'待支付', NULL), ('O1607', 'C1', 'COOP_B', '2026-10-25', 50.00, N'已退款', N'售后退回'), ('O1608', 'C2', 'COOP_A', '2026-09-28', 90.00, N'已支付', N'上月已结');\nINSERT INTO OrderItem VALUES ('O1601', 'P1', 1, 60.00), ('O1602', 'P5', 1, 40.00), ('O1603', 'P3', 3, 40.00), ('O1604', 'P2', 1, 80.00), ('O1605', 'P4', 1, 60.00), ('O1606', 'P1', 3, 50.00), ('O1607', 'P3', 1, 50.00), ('O1608', 'P1', 2, 45.00);\nINSERT INTO SettlementLog (OrderID, CoopID, LogType, Amount, LoggedAt) VALUES ('O1601', 'COOP_A', N'成交', 60.00, '2026-10-03 10:15:00'), ('O1602', 'COOP_A', N'成交', 40.00, '2026-10-08 14:20:00'), ('O1603', 'COOP_B', N'成交', 120.00, '2026-10-10 09:40:00'), ('O1604', 'COOP_B', N'成交', 80.00, '2026-10-14 16:05:00'), ('O1608', 'COOP_A', N'成交', 90.00, '2026-09-28 11:00:00');",
+      "scripts": [
+        {
+          "id": "e16-q1",
+          "title": "01-10月已支付明细.sql",
+          "sql": "SELECT OrderID, CoopID, OrderDate, OrderAmount, Status\nFROM dbo.Orders\nWHERE Status = N'已支付'\n  AND OrderDate >= '2026-10-01'\n  AND OrderDate < '2026-11-01'\nORDER BY OrderDate ASC, OrderID ASC;"
+        },
+        {
+          "id": "e16-q2-bug",
+          "title": "02-反例-Origin等于NULL.sql",
+          "sql": "SELECT ProductID, ProductName, Origin\nFROM dbo.Product\nWHERE Origin = NULL;"
+        },
+        {
+          "id": "e16-q2-fix",
+          "title": "03-修正-Origin_IS_NULL.sql",
+          "sql": "SELECT ProductID, ProductName, Origin\nFROM dbo.Product\nWHERE Origin IS NULL\nORDER BY ProductID ASC;"
+        },
+        {
+          "id": "e16-q5-having",
+          "title": "04-WHERE与HAVING对比.sql",
+          "sql": "SELECT CoopID, COUNT(*) AS OrderCount, SUM(OrderAmount) AS TotalAmount\nFROM dbo.Orders\nWHERE Status = N'已支付'\n  AND OrderDate >= '2026-10-01'\n  AND OrderDate < '2026-11-01'\nGROUP BY CoopID\nHAVING SUM(OrderAmount) >= 100\nORDER BY CoopID ASC;"
+        }
+      ],
+      "presets": [
+        {
+          "id": "q1-oct-paid",
+          "label": "正例 · 10 月已支付明细（4 笔 300 元）",
+          "sql": "SELECT OrderID, CoopID, OrderDate, OrderAmount, Status FROM dbo.Orders WHERE Status = N'已支付' AND OrderDate >= '2026-10-01' AND OrderDate < '2026-11-01' ORDER BY OrderDate ASC, OrderID ASC;"
+        },
+        {
+          "id": "q2-null-bug",
+          "label": "反例 · WHERE Origin = NULL（查零行）",
+          "sql": "SELECT ProductID, ProductName, Origin FROM dbo.Product WHERE Origin = NULL;"
+        },
+        {
+          "id": "q2-null-fix",
+          "label": "修正 · WHERE Origin IS NULL（2 款新品）",
+          "sql": "SELECT ProductID, ProductName, Origin FROM dbo.Product WHERE Origin IS NULL ORDER BY ProductID ASC;"
+        },
+        {
+          "id": "q3-between",
+          "label": "边界 · 价格 BETWEEN 40 AND 60",
+          "sql": "SELECT ProductID, ProductName, CoopID, Price FROM dbo.Product WHERE Price BETWEEN 40 AND 60 ORDER BY Price ASC, ProductID ASC;"
+        },
+        {
+          "id": "q4-top3",
+          "label": "排序 · 高价商品 TOP 3",
+          "sql": "SELECT TOP 3 ProductID, ProductName, Price, Stock FROM dbo.Product ORDER BY Price DESC, ProductID ASC;"
+        },
+        {
+          "id": "q5-where-bug",
+          "label": "反例 · WHERE OrderAmount >= 100 错滤满百社",
+          "sql": "SELECT CoopID, COUNT(*) AS OrderCount, SUM(OrderAmount) AS TotalAmount FROM dbo.Orders WHERE Status = N'已支付' AND OrderDate >= '2026-10-01' AND OrderDate < '2026-11-01' AND OrderAmount >= 100 GROUP BY CoopID ORDER BY CoopID ASC;"
+        },
+        {
+          "id": "q5-having-fix",
+          "label": "修正 · HAVING SUM(OrderAmount) >= 100",
+          "sql": "SELECT CoopID, COUNT(*) AS OrderCount, SUM(OrderAmount) AS TotalAmount FROM dbo.Orders WHERE Status = N'已支付' AND OrderDate >= '2026-10-01' AND OrderDate < '2026-11-01' GROUP BY CoopID HAVING SUM(OrderAmount) >= 100 ORDER BY CoopID ASC;"
+        }
+      ]
+    }
+  },
+  "aiAudio": {
+    "characterContext": {
+      "episodeSummary": "E16 围绕 2026-10 助农月报发送前的单表查询核验展开，重点区分日期边界、IS NULL、BETWEEN、LIKE、COUNT(*) vs COUNT(col) 与 WHERE/HAVING 差异，并界定单表无法补全零成交签约社 COOP_C。",
+      "allowedTopics": ["单表查询语法", "SQL 三值逻辑与 IS NULL", "BETWEEN 闭区间与半开日期区间", "WHERE 与 HAVING 执行顺序", "单表统计口径边界"],
+      "forbiddenHints": ["不得直接输出整套教师标准参考解脚本", "不得虚构已连接真实 SQL Server"]
+    },
+    "localFallbackQA": [
+      {
+        "keywords": ["NULL", "空值", "= NULL", "IS NULL"],
+        "roleId": "su",
+        "answer": "SQL 中 NULL 表示未知，任何值与 NULL 做 `=` 比较结果都是 UNKNOWN，WHERE 只保留 TRUE，所以 `Origin = NULL` 必返回 0 行；判空必须写 `IS NULL`。"
+      },
+      {
+        "keywords": ["WHERE", "HAVING", "满百", "分组"],
+        "roleId": "xu",
+        "answer": "WHERE 在 GROUP BY 之前过滤单行，会把 60 元和 40 元的订单先删掉；HAVING 在分组之后过滤聚集结果，才能筛出整月合计满 100 元的合作社。"
+      },
+      {
+        "keywords": ["COOP_C", "山南", "三家", "边界"],
+        "roleId": "zhou",
+        "answer": "COOP_C 山南合作社 10 月只有 1 笔已取消订单 O1605，单查已支付 Orders 表里压根没有它的行，得在回信里标明统计口径，下课再用多表 LEFT JOIN 补齐。"
+      }
+    ],
+    "voiceLines": [
+      {
+        "id": "vl-e16-01",
+        "roleId": "zhou",
+        "actId": "act-1",
+        "text": "运营组和县助农办都在等 10 月份的助农月报！草稿合计 300 元我看每笔都对得上，能直接发吗？",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e16-02",
+        "roleId": "su",
+        "actId": "act-3",
+        "text": "别只看绿勾！把 WHERE Origin = NULL 跑一遍看看返回几行，再改成 IS NULL 对比。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      },
+      {
+        "id": "vl-e16-03",
+        "roleId": "xu",
+        "actId": "act-5",
+        "text": "县里邮件写的是全部签约社，把单表统计范围和待 E17 联表核查的 COOP_C 写进交接回信才算过关。",
+        "synthesisStatus": "unsynthesized",
+        "reviewStatus": "unreviewed"
+      }
+    ]
+  }
+}
