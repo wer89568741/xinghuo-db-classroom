@@ -69,6 +69,8 @@ export function isClassroomBackupName(filename,{qa=false,root='',knownFiles=null
   for(const sysDb of SYSTEM_DB_NAMES){
     if(lowerStem===sysDb||lowerStem.startsWith(sysDb+'_')||lowerStem.startsWith(sysDb+'-')||lowerStem.startsWith(sysDb+'.'))return false
   }
+  // QA runs share a host directory with teachers. Only this exact run can supply media.
+  if(qa && /^XH24_T[A-F0-9]{12}$/i.test(root) && !QA_LEFTOVER_RE.test(filename))return false
   if(QA_LEFTOVER_RE.test(filename)){
     if(!qa||!root||!QA_LEFTOVER_RE.test(root))return false
     return new RegExp('^'+root+'(?:[._-][A-Za-z0-9._-]{1,64})?\\.(?:bak|trn)$','i').test(filename)

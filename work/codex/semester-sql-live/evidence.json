@@ -1,0 +1,174 @@
+{
+  "base": "bb252e423064d34d700bc92bf2e38a2146c8c1af",
+  "sql": "SQL Server 2019 Developer 15.0.2000.5",
+  "inventoriesChecked": 12,
+  "sources": {
+    "public/e24/app.js": "df1263b5c3eb80e406b6861b52a84d01e6c3af225416df190634c59ca3e4a8f8",
+    "public/e24/core.js": "1d5a5c0c3a10a2ee67f6a26e8923f83d7f8150dfc4140a61104f6e43a2fa0661",
+    "public/e24/engine.mjs": "6cf9ea81bfad9256693dc7b82b7ebe566af14f761db5ddd0863ea5be4adbb61a",
+    "public/e24/file-service.mjs": "e0c4b5cf9b90376c893d9ab77c6bf571bdd1bb0708aa68fd1698d0f715c1158a",
+    "public/e24/handbook.js": "cbabf63874b002db6b9491815f153aef20803551cd08a554e721b06926da882e",
+    "public/platform/adapters/db-env-adapter.js": "7b62645a273012837f57bd5978fa3bddfc63e3f415cf135f0e48c3953f03804b",
+    "public/platform/core/env-center.js": "f9a0690f4c4e4064abec58d03881ad78a5fde922dd002229f263cefe0a84d04c",
+    "public/platform/core/experiment-scope.js": "3e0124dc1d2352ed491f423c2fd373b68cd78708edf9db1beaceaffa66e1c6d5",
+    "public/platform/plugins/database/verify.mjs": "5a506d7ef2d2a47f2ac009bf85d05178f4b5fa93c3d92d57bd857148156e3618",
+    "public/platform/server/db-adapter.mjs": "67132755532ba0aeea6f0da58a3330c100d604df7d71771d97deefadfb35b8c2",
+    "public/platform/server/serve.mjs": "3771c42c6e03befa001f9609a2a2b7e7736c1401d1b7abdbff4b15a1c49e182e"
+  },
+  "tests": {
+    "lessons-final": {
+      "logSha256": "a152022b5b829b95376ce39fb655feb507ea230d95713b3e9e06425fb54b6e8e",
+      "checks": [
+        "BASELINE 12 ccd16001c81f2cfce3107a806a72609ebcfb9b3755e5f6e39476844f51bcf165",
+        "PASS E08 A/B/A, restart, scope, database identity, teaching probe",
+        "PASS E09 A/B/A, restart, scope, database identity, teaching probe",
+        "PASS E10 A/B/A, restart, scope, database identity, teaching probe",
+        "PASS E12 A/B/A, restart, scope, database identity, teaching probe",
+        "PASS E15 A/B/A, restart, scope, database identity, teaching probe",
+        "PASS E16 A/B/A, restart, scope, database identity, teaching probe",
+        "PASS E17 A/B/A, restart, scope, database identity, teaching probe",
+        "PASS E18 A/B/A, restart, scope, database identity, teaching probe",
+        "PASS E19 A/B/A, restart, scope, database identity, teaching probe",
+        "PASS E20 A/B/A, restart, scope, database identity, teaching probe",
+        "PASS E21 A/B/A, restart, scope, database identity, teaching probe",
+        "PASS E22 A/B/A, restart, scope, database identity, teaching probe",
+        "PASS E23 A/B/A, restart, scope, database identity, teaching probe",
+        "PASS 13 lessons / 26 isolated databases, live calls 93",
+        "UNCHANGED ccd16001c81f2cfce3107a806a72609ebcfb9b3755e5f6e39476844f51bcf165"
+      ]
+    },
+    "browser-final": {
+      "logSha256": "237b64f40749e9ebb034360ed62b62ca6cf1d02e4c7daaa41ebf3dc1be6d2c69",
+      "checks": [
+        "BASELINE 12 ccd16001c81f2cfce3107a806a72609ebcfb9b3755e5f6e39476844f51bcf165",
+        "Connected [ 'B', 'local' ] 9 0",
+        "PASS live B -> simulation C chapter 6, save -> 3 -> reload 6; zero real SQL during recovery; sentinel intact",
+        "UNCHANGED ccd16001c81f2cfce3107a806a72609ebcfb9b3755e5f6e39476844f51bcf165"
+      ]
+    },
+    "e24d": {
+      "logSha256": "758b1a538fdb3e0a28b9359a4a040e42f6107dfdc365695889b6490b3b25a5e6",
+      "checks": [
+        "BASELINE 12 ccd16001c81f2cfce3107a806a72609ebcfb9b3755e5f6e39476844f51bcf165",
+        "PASS 1 00 ",
+        "PASS 2 create ",
+        "PASS 3 model ",
+        "PASS 4 01 ",
+        "PASS 5 D D",
+        "PASS 6 02 D",
+        "PASS 7 I DI",
+        "PASS 8 _Full DI",
+        "PASS 9 03 DI",
+        "PASS 10 _Diff DI",
+        "PASS 11 _Diff DI",
+        "PASS 12 04 DI",
+        "PASS 13 L DIL",
+        "PASS 14 05 DIL",
+        "PASS 15 06 DIL",
+        "PASS 16 L DILL",
+        "PASS 17 _Time DILL",
+        "PASS 18 07 DILL",
+        "PASS 19 08 DILL",
+        "PASS 4 databases, price rollback, order 185, reopened backup chain, wrong target blocked",
+        "UNCHANGED ccd16001c81f2cfce3107a806a72609ebcfb9b3755e5f6e39476844f51bcf165"
+      ],
+      "selectedBackupCount": 3
+    },
+    "e24-final": {
+      "logSha256": "a2e722724820c32df77fa73bc619f6c2ca454ef4f92d15eb64636229422d7fff",
+      "checks": [
+        "BASELINE 12 ccd16001c81f2cfce3107a806a72609ebcfb9b3755e5f6e39476844f51bcf165",
+        "PASS 1 00 ",
+        "PASS 2 create ",
+        "PASS 3 model ",
+        "PASS 4 01 ",
+        "PASS 5 D D",
+        "PASS 6 02 D",
+        "PASS 7 I DI",
+        "PASS 8 _Full DI",
+        "PASS 9 03 DI",
+        "PASS 10 _Diff DI",
+        "PASS 11 _Diff DI",
+        "PASS 12 04 DI",
+        "PASS 13 L DIL",
+        "PASS 14 05 DIL",
+        "PASS 15 06 DIL",
+        "PASS 16 L DILL",
+        "PASS 17 _Time DILL",
+        "PASS 18 07 DILL",
+        "PASS 19 08 DILL",
+        "PASS 4 databases, price rollback, order 185, reopened backup chain, wrong target blocked",
+        "UNCHANGED ccd16001c81f2cfce3107a806a72609ebcfb9b3755e5f6e39476844f51bcf165"
+      ],
+      "selectedBackupCount": 4
+    },
+    "offline-final": {
+      "logSha256": "fa6a76722a4ba31795302af94b2a76ff8f59126e059052b4e16db82e90a60b7d",
+      "checks": [
+        "PASS 24 lessons A/B/A, local reopen, rehearsal isolation, simulation/real boundaries",
+        "PASS server refusal, QA media, real space aliases and adapter default deny"
+      ]
+    },
+    "compat": {
+      "logSha256": "a20a66e03869e1eb7c0feef1e5d6879a64016471117f2c510571178c4d72ca7e",
+      "checks": [
+        "PASS I-01/I-02 current-only vs all, file properties, version and history",
+        "PASS G-01/G-02 readable new space, legacy naming and protected five"
+      ]
+    },
+    "classes": {
+      "logSha256": "d62c396ab746219698a67b64065b40d48194364d1a3782aee134635950006c4a",
+      "checks": [
+        "PASS original slot, A/B, rehearsal, fresh and clear",
+        "PASS A班 陈一航 created",
+        "PASS B班 唐悦 created",
+        "PASS A班 陈一航 resumed",
+        "PASS B班 唐悦 resumed",
+        "PASS A班 陈一航 resumed",
+        "PASS E24 A班 chen created",
+        "PASS E24 B班 tang created",
+        "PASS E24 A班 chen resumed",
+        "PASS E24 B班 tang resumed",
+        "PASS E24 A班 chen resumed"
+      ]
+    },
+    "steps": {
+      "logSha256": "e98927d32d9b6dc5acccdae107d605efede9183c54164e306ff3ac0a9c40743a"
+    },
+    "e2e-ag14-b": {
+      "logSha256": "eade4489cb8c29ada16c3a9b242376a9c988d3fa311b5716df1cb3231bfcfb8a"
+    },
+    "integration": {
+      "logSha256": "2a047b51fdf5dc4ad65ab8acd5c82ed746479f20cfe2e6c7d1f84a56f6e5bb8c"
+    },
+    "chapters": {
+      "logSha256": "8045fd9da4ca5ac70eb86354a753342fe8417966d80ffb2e79085c40d26fb95b"
+    },
+    "guard": {
+      "logSha256": "e50e09118b42dc6df589dc909bdb0113d3f1b2b47f31dab48ad25567d6dfd021"
+    },
+    "store": {
+      "logSha256": "a9ccf831a848124d6dabaa0a7e1858e5b7f7ed7ae45469f33362cf964c73ad9b"
+    },
+    "menu": {
+      "logSha256": "d65757597a20e3a3215ef2a851195ae9c8726337ca4aef315ef7840643cc4cd7"
+    },
+    "center-current": {
+      "logSha256": "51d54aa90af1cf0da978a43f6600150958dbde58ab9709dc23a9df70efce10d9"
+    },
+    "plugin-current": {
+      "logSha256": "f9f05ab99a172773589ae8e549f0fa552c5db910e6bbe5df23114c4a00beaca8"
+    }
+  },
+  "ag12": {
+    "passed": 20,
+    "total": 24,
+    "legacyFailures": [
+      "G-01",
+      "G-02",
+      "I-01",
+      "I-02"
+    ],
+    "matchesBaseline": true
+  }
+}

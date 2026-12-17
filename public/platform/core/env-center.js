@@ -9,6 +9,7 @@
  * - 真实实验资源删除默认永久锁定关闭（REAL_DELETE_ENABLED = false），不可被参数绕过
  */
 
+import { belongsToExperiment } from './experiment-scope.js';
 import { platformBus } from './platform-bus.js';
 import { pluginRegistry } from './plugin-registry.js';
 import {
@@ -343,7 +344,10 @@ export function createEnvCenter(options = {}) {
       now,
     });
 
-    const expId = opts.id || generateExperimentId();
+    const expId = String(opts.id || '').trim() ||
+      (mode === 'real' ? crypto.randomUUID() : generateExperimentId());
+    if (state.experiments.some(e => e.id === expId)) throw new Error('实验编号已存在。');
+    if (!belongsToExperiment({id:expId, courseId, episodeId, mode}, opts.simSnapshot)) throw new Error('快照与实验环境不匹配。');
     const existingSpaces = state.experiments
       .filter((e) => e.courseId === courseId && e.workspace?.spaceId)
       .map((e) => e.workspace.spaceId);
@@ -375,11 +379,9 @@ export function createEnvCenter(options = {}) {
     if (opts.autoSaveCurrent !== false && prevActiveId) {
       const prev = state.experiments.find((e) => e.id === prevActiveId);
       if (prev) {
-        if (prev.status === EXP_STATUS.ACTIVE) {
-          prev.status = EXP_STATUS.PRESERVED;
-        }
-        prev.updatedAt = nowIso;
         previousExperiment = deepClone(prev);
+        if (previousExperiment.status === EXP_STATUS.ACTIVE) previousExperiment.status = EXP_STATUS.PRESERVED;
+        previousExperiment.updatedAt = nowIso;
       }
     }
 
@@ -421,6 +423,8 @@ export function createEnvCenter(options = {}) {
       autoSaveCurrent: opts.autoSaveCurrent !== false,
     });
 
+    if (!serverRes.ok && !serverRes.offline) throw new Error(serverRes.data?.message || '创建实验失败。');
+    if (serverRes.offline && previousExperiment) upsertLocalExperiment(previousExperiment);
     const finalExp = (serverRes.ok && serverRes.data?.experiment) ? serverRes.data.experiment : record;
     if (serverRes.ok && serverRes.data?.previousExperiment) {
       upsertLocalExperiment(serverRes.data.previousExperiment);
@@ -598,7 +602,9 @@ export function createEnvCenter(options = {}) {
 
   async function patchExperiment(experimentId, patch, actionName) {
     const target = state.experiments.find((e) => e.id === experimentId);
+    if (target && !belongsToExperiment(target, patch.simSnapshot)) throw new Error('快照与实验环境不匹配。');
     const serverRes = await requestServer('PATCH', `/experiments/${encodeURIComponent(experimentId)}`, patch);
+    if (!serverRes.ok && !serverRes.offline) throw new Error(serverRes.data?.message || '保存实验失败。');
 
     let updated = serverRes.ok && serverRes.data?.experiment ? serverRes.data.experiment : null;
     if (!updated) {
@@ -672,7 +678,7 @@ export function createEnvCenter(options = {}) {
     const targetMode = String(mode || 'simulation');
 
     let result;
-    if (opts.createNew !== false) {
+    if (opts.createNew !== false || getActiveExperiment(courseId, episodeId)?.mode !== targetMode) {
       result = await createExperiment({
         ...opts,
         courseId,

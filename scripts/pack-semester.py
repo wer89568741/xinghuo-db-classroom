@@ -15,7 +15,7 @@ GUIDES = Path('work/codex/ag16-save-system')
 LESSONS = Path('public/platform/packages')
 OFFICE = Path('public/e24/living')
 LABEL = '20261217'
-TEACHER = f'Xinghuo-Semester-Teacher-{LABEL}.zip'
+TEACHER = f'Xinghuo-Semester-Teacher-{LABEL}-R1.zip'
 STUDENTS = f'Xinghuo-Semester-Students-{LABEL}.zip'
 README = r"""星火数科 · 数据库原理与应用 · 全学期教师整合包
 
@@ -24,6 +24,8 @@ README = r"""星火数科 · 数据库原理与应用 · 全学期教师整合�
 2. 选择第 1 至 24 课。课前打开“教学准备”，查阅讲稿，按班级新建或选择实验。
    开始新进度时点“开始授课”。续讲请选回原实验，点“继续授课”。预演使用独立进度。
 3. 第 24 课教学模拟中按 Esc 可命名存档、读档、选章、返回检查点。第六幕可重演改价。
+   使用真实 SQL Server 时，选章会另建模拟副本，保留原库。真实恢复实验请还原到新库并核对备份链。
+   若旧版实库实验提示编号无效，保留原实验并新建独立实验。勿同时用多个窗口修改同一实验。
    详见根目录《教师存读档速查表》和教师资料中的实验环境管理手册。
 4. 保留原平台本机数据目录 %LOCALAPPDATA%\XinghuoPlatform 和浏览器数据。
    教学模拟可离线使用。模拟档不能迁移真实 SQL Server 数据库和备份。
@@ -68,7 +70,17 @@ def collect(node_dir, inventory):
         if p.name in {'verify.mjs', '启动第24课.cmd'}:
             continue
         add(p)
-    host = (OFFICE / 'host.js').read_text('utf8')
+    required = {
+        'public/platform/core/experiment-scope.js',
+        'public/platform/core/env-center.js',
+        'public/platform/server/db-adapter.mjs',
+        'public/platform/server/save-store.mjs',
+        'public/e24/class-saves.js',
+        'public/e24/chapters.js',
+    }
+    if required - files.keys():
+        raise ValueError(f'Missing classroom modules: {sorted(required - files.keys())}')
+    host = files[(OFFICE / 'host.js').as_posix()].decode('utf8')
     assets = set(re.findall(r'assets/[\w.-]+\.(?:png|jpg|webp)', host))
     if not assets:
         raise ValueError('Office has no assets')
@@ -112,7 +124,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--runtime', type=Path, default=Path('交付/01-本机试讲/runtime'))
     parser.add_argument('--manifest', type=Path, help='SHA256 per public file from regression')
-    parser.add_argument('--output', type=Path, default=Path('交付/全学期主线-20261217'))
+    parser.add_argument('--output', type=Path, default=Path('交付/全学期主线-20261217-R1'))
     parser.add_argument('--check-only', action='store_true')
     args = parser.parse_args()
     inventory = json.loads(args.manifest.read_text('utf8')) if args.manifest else None

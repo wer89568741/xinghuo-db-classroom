@@ -214,6 +214,8 @@ async function connect(fallback){
       protectedLegacyDetected:false,protectedDbsPresent:[],canCreateSpace:false,
       recommendedActions:['use_simulation'],checks:[]
     }
+    // An explicitly selected real experiment must never acquire a simulation snapshot.
+    if (S.envChosen || new URLSearchParams(location.search).get('practice')==='real') fallback=false
     if(fallback){
       S.path='C';S.envMode='simulation';S.viewMode='simulation';S.spaceId='simulation'
       lab.synchronize(S,{meta:lab.initial(S.sid)})
@@ -438,12 +440,13 @@ async function loadExperiment(experimentId,opts={}){
   if(!next&&service&&!g.__AG11_E24_SESSION__?.rehearsal){
     const res=await P.envCenterApi.getExperiment(experimentId)
     serverExp=res?.experiment||res||null
-    if(serverExp?.simSnapshot){
+    if(serverExp?.mode==='simulation'&&opts.mode!=='real'&&serverExp.simSnapshot){
       next=hydrateSnapshot(serverExp.simSnapshot,experimentId,{...opts,name:opts.name||serverExp.name})
       hydrated=!!next
     }
   }
   if(next&&opts.mode==='simulation'&&next.path!=='C')next=null
+  if(next&&opts.mode==='real'&&next.path==='C')next=null
   if(!next){
     const mode=opts.mode||serverExp?.mode||'simulation'
     const path=mode==='real'?(service?'B':'C'):'C'
@@ -1004,7 +1007,7 @@ function init(){
     const spaceParam=params.get('spaceId')||''
     if(expParam){
       const localExp=read(':run:'+expParam)
-      if(localExp&&(service||localExp.path==='C')&&(practiceParam!=='simulation'||localExp.path==='C')){
+      if(localExp&&(service||localExp.path==='C')&&(practiceParam!=='simulation'||localExp.path==='C')&&(practiceParam!=='real'||localExp.path!=='C')){
         await start(hydrateSnapshot(localExp,expParam,{name:expNameParam}))
       }else{
         await loadExperiment(expParam,{

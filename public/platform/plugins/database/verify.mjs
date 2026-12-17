@@ -484,6 +484,7 @@ await checkAsync('15-db-adapter-security-gates-and-f8', async () => {
   let finishInFlight;
   const mockLive = createDbAdapter({
     allowLiveSql: true,
+    liveExecutorKind: 'offline-test-double',
     liveExecutor: ({ sql }) => new Promise((resolve) => {
       finishInFlight = () => resolve({ ok: true, results: [{ columns: ['Len'], rows: [[sql.length]] }], messages: [{ kind: 'info', text: 'ok' }] });
     }),
@@ -502,7 +503,8 @@ await checkAsync('15-db-adapter-security-gates-and-f8', async () => {
   const completed = await inFlightP;
   assert.equal(completed.ok, true);
   assert.equal(completed.completedDuringPause, true);
-  assert.equal(completed.executionCategory, 'sqlserver-live');
+  assert.equal(completed.executionCategory, 'teaching-simulation');
+  assert.equal(completed.isTestDouble, true);
 
   const resumed = mockLive.setPaused('s1', false);
   assert.equal(resumed.paused, false);

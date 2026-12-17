@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // 课程大厅和本机课堂共用回环端口。E24 请求沿用课件服务的原始验证和生命周期。
+import { belongsToExperiment } from '../core/experiment-scope.js';
 import {createAppServer} from '../../e24/server.mjs';
 import {spawn} from 'node:child_process';
 import http from 'node:http';
@@ -1688,6 +1689,16 @@ async function handleEnvCenterApi(req, res, urlObj, store) {
     const adapter = getCourseEnvAdapter(courseId);
     const mode = String(body.mode || store.data.preferences.defaultEnvMode || adapter?.defaultRunMode || 'simulation');
 
+    const expId = typeof body.id === 'string' && body.id.trim()
+      ? body.id.trim()
+      : mode === 'real' ? crypto.randomUUID()
+        : `exp_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+    if (store.data.experiments.some(e => e.id === expId)) {
+      return sendJson(res, 409, {ok:false, message:'实验编号已存在，请选择继续授课或新建独立实验。'});
+    }
+    if (!belongsToExperiment({id:expId, courseId, episodeId, mode}, body.simSnapshot)) {
+      return sendJson(res, 409, {ok:false, message:'快照与实验环境不匹配。'});
+    }
     let previousExperiment = null;
     const prevId = store.data.activeByScope[scope];
     if (body.autoSaveCurrent !== false && prevId) {
@@ -1698,10 +1709,6 @@ async function handleEnvCenterApi(req, res, urlObj, store) {
         previousExperiment = { ...prev };
       }
     }
-
-    const expId = typeof body.id === 'string' && body.id.trim()
-      ? body.id.trim()
-      : `exp_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 
     const existingSpaces = store.data.experiments
       .filter((e) => e.courseId === courseId && e.workspace?.spaceId)
@@ -1755,12 +1762,7 @@ async function handleEnvCenterApi(req, res, urlObj, store) {
       }),
     };
 
-    const existingIdx = store.data.experiments.findIndex((e) => e.id === record.id);
-    if (existingIdx >= 0) {
-      store.data.experiments[existingIdx] = record;
-    } else {
-      store.data.experiments.unshift(record);
-    }
+    store.data.experiments.unshift(record);
     store.data.activeByScope[scope] = record.id;
     store.save();
 
@@ -1886,8 +1888,11 @@ async function handleEnvCenterApi(req, res, urlObj, store) {
 
     if (!subAction && method === 'PATCH') {
       const body = stripSensitiveFields(await parseJsonBody(req));
+      if ((body.mode !== undefined && body.mode !== target.mode) || !belongsToExperiment(target, body.simSnapshot)) {
+        return sendJson(res, 409, {ok:false, message:'实验模式或快照归属不匹配，请新建独立实验。'});
+      }
       const allowedFields = [
-        'name', 'autoNamed', 'mode', 'modeLabel', 'status',
+        'name', 'autoNamed', 'modeLabel', 'status',
         'important', 'archived', 'hidden', 'lastAccessedAt',
         'progress', 'workspace', 'simSnapshot', 'reservation',
       ];

@@ -689,7 +689,7 @@ export function engine({qa=false,query:customQuery,io:customIo,fixture=null,inst
     if(qa)return 'qa'
     const explicit=typeof opts==='string'?opts:(opts?.spaceId||'')
     if(explicit){
-      if(explicit==='default')return 'default'
+      if(explicit==='default'||explicit===globalThis.Course24.database)return 'default'
       const canonical=canonicalizeSpaceId(explicit)
       assert(canonical&&SPACE_PREFIX_RE.test(canonical),'独立实验空间编号无效：'+explicit)
       return canonical

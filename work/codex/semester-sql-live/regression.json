@@ -1,0 +1,1192 @@
+{
+  "runtimeSHA256": "36b4fb3f08786e88dbfd11ab198c6e09c7f673ab5f6b59c02a9c43bf2a4be9d7",
+  "firstReportSHA256": "8de5d4fa35e0def599fb622c6c69538b88440a97465adcffce4eab92fe92d707",
+  "finalReportSHA256": "d971f9a3d4b7f0042fec24d441283722bd2066d2098b903f31895b3d1ba8dfeb",
+  "browser": "Microsoft Edge (channel: msedge)",
+  "nodeVersion": "v24.14.0",
+  "firstRun": {
+    "totalCombinations": 144,
+    "passedCombinations": 144,
+    "failedCombinations": 0,
+    "dimensions": {
+      "entryFlow": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "windowManager": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "shortcuts": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "coreFlow": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "handoffExport": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "reloadResume": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "isolation": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "screenshots": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "runtimeHygiene": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      }
+    }
+  },
+  "final": {
+    "totalCombinations": 144,
+    "passedCombinations": 144,
+    "failedCombinations": 0,
+    "dimensions": {
+      "entryFlow": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "windowManager": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "shortcuts": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "coreFlow": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "handoffExport": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "reloadResume": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "isolation": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "screenshots": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "runtimeHygiene": {
+        "executed": 144,
+        "passed": 144,
+        "failed": 0,
+        "blocked": 0,
+        "untested": 0
+      }
+    }
+  },
+  "crossLessonIsolation": {
+    "ok": true,
+    "trace": [
+      {
+        "episode": "E01",
+        "classrooms": 1,
+        "e24Frames": 0,
+        "playingAudio": 0,
+        "ok": true
+      },
+      {
+        "episode": "E17",
+        "classrooms": 1,
+        "e24Frames": 0,
+        "playingAudio": 0,
+        "ok": true
+      },
+      {
+        "episode": "E24",
+        "classrooms": 0,
+        "e24Frames": 1,
+        "playingAudio": 0,
+        "ok": true
+      },
+      {
+        "episode": "E01",
+        "classrooms": 1,
+        "e24Frames": 0,
+        "playingAudio": 0,
+        "ok": true
+      }
+    ]
+  },
+  "screenshots": 418,
+  "exports": 144,
+  "combinations": [
+    {
+      "id": "E01_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 8,
+      "exportSHA256": "b203e5dd2beeb2ce4b60516fc3c726c6f5050cb45f57a87b77b5f510a9be90ae"
+    },
+    {
+      "id": "E01_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "94e8eee03d8838a766a36134bf134a7f08e21b3287646d30a29540f694cc4cad"
+    },
+    {
+      "id": "E01_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "e31684cbdb14cad423bb424548dceb4b97ecd47fae7ea3883e0b872df2939b33"
+    },
+    {
+      "id": "E01_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 3,
+      "exportSHA256": "4c5cbb98971720c76d9158c81a9e40a80e02fd23264911e901fa268024aa2c08"
+    },
+    {
+      "id": "E01_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "27e696ebfdd4871d9a107578e9bbf15a8491092f0cdc2c9a77622816be62c2e8"
+    },
+    {
+      "id": "E01_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "1431779cc6e308fade30fbec72dfd85cbeeda2f0eba5b0e73bd4a08ba251b661"
+    },
+    {
+      "id": "E02_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "8fd1ba81d89af2f0d1fa4eecbf7621e0df392a2544e4075677cb5dfade9cdef5"
+    },
+    {
+      "id": "E02_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "da1d53675723acf4c716c60fb11d863164c274866f799c316382436e235cdb5c"
+    },
+    {
+      "id": "E02_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "bd91d16e00427dfa61a78b9ef9d4263dbb550ebbea9c7269bd033c6cf2b67092"
+    },
+    {
+      "id": "E02_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "9b2fc6d2de0d688abbf2d42d66f05108f8fc0cbc332b576ee1abab8941672db5"
+    },
+    {
+      "id": "E02_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "65bf977bca0705ee2d9196334d95baae6e0e3afa5489ec5b70524fcb5b1fcaf0"
+    },
+    {
+      "id": "E02_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "155f3fdc7a19227fe4870fcab43bca149ce687f0c6ded66103401a15565801de"
+    },
+    {
+      "id": "E03_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "fbf40be11198eb3c06eda004e5012dc15b777212e3eae2d1002e62257bfa3820"
+    },
+    {
+      "id": "E03_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "f012e3c559c4305a246836a4a82842345cfdba074aa3643c7aa98058d3a01b9c"
+    },
+    {
+      "id": "E03_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "2bff3bef5cb6f8d85aad2d5f4562006ed23bb1b4107b00d90374fc64f41b765b"
+    },
+    {
+      "id": "E03_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "5c1a991463c0d7755cc5d0ff4ecf511f0113359b11cc597473c9b6f5d866d354"
+    },
+    {
+      "id": "E03_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "16c88b97f1a414818f02333559e21c44fa4269b76e79baa4d68aa877178dcbed"
+    },
+    {
+      "id": "E03_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "b1c794155b564ba8baa36aa7861ab7c7a4eb7d55247dcefc5971ebc928720572"
+    },
+    {
+      "id": "E04_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "47155636ecee37e74ca452a4f559cff8de94e41f75e7ca101a8d61146877acd7"
+    },
+    {
+      "id": "E04_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "44c106069c2ced63495922c9162c8859ba9204c546367eb5b36cd2fee9d7aebb"
+    },
+    {
+      "id": "E04_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "30f87a79ed2b848dfcfc070e0b0e19d8f53b8e89fe4c6063b89ee9ae666cfdb6"
+    },
+    {
+      "id": "E04_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "62c9ba2cf5bb8fe3991e8d6c435592d1ea77e2062f72210a60a32349ebfd4413"
+    },
+    {
+      "id": "E04_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "7854826ef0358d7489dc5640c562bd52fda77ac37d22fc32dea9b59abc65ec94"
+    },
+    {
+      "id": "E04_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "4033b2e38387d3c264f8030f34734e59c927082d867c1e230ba5a92453e527a1"
+    },
+    {
+      "id": "E05_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "827f26ffdee6091f8bf33836e53d77c8a5e6b4c30a8e15d391045b02b44417f9"
+    },
+    {
+      "id": "E05_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "a6f2b8a4b9de8b6d9fb76705f20587bb1d220fbafa9bc77b5f49b93a5773a8ec"
+    },
+    {
+      "id": "E05_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "f32a234f30a271327f474b7ba72363652950352491ad5a273a0f4d55104d17d7"
+    },
+    {
+      "id": "E05_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "327260847127eaf3816345025751749e5005061b20afc1d5eb5fc51b9e2254b2"
+    },
+    {
+      "id": "E05_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "c21d52f702448df9cb9fe341f843688471b7003be15abf626f01fe47579c961b"
+    },
+    {
+      "id": "E05_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "aed677106756b4d41ac35e81dcdd04435ad1cbf870da112a3723db077a686635"
+    },
+    {
+      "id": "E06_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "a14e3d397e353cb77d428f93eaba270c734cb815f6e8e1465151c545f1918021"
+    },
+    {
+      "id": "E06_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "b10a3bfd26fe7a8dafca81dd49ff9d0d9e7cab4cc484151890e1086da525fc42"
+    },
+    {
+      "id": "E06_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "91bc04fb87b5623de2d62084e5666b04f7033ff1e4b0690afdc41b095d77c3d9"
+    },
+    {
+      "id": "E06_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "ddf0c6c326a1082ec85d64efe98ddeef20d827821cfe4a57ba7f5b4e806a658c"
+    },
+    {
+      "id": "E06_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "ac663025db9acfbebead95f1cc1eaf8dcd68d9fd7192e831827e3ad2f1bf73df"
+    },
+    {
+      "id": "E06_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "2e22f86f1604954cb4f7e52ecc81ab3b32d9f443f893071c65baa31676619062"
+    },
+    {
+      "id": "E07_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "a62cefbac572b7958748bafe61fda80cbcca4b913226affc5454c1b57392efec"
+    },
+    {
+      "id": "E07_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "2e36a360d5beb531b0a87e82704950a611443b7da0d4d621d09f490c39071932"
+    },
+    {
+      "id": "E07_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "4a589e70c68458e05316c05add9369026c61566938c3ee22443be4f95c876468"
+    },
+    {
+      "id": "E07_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "c53b59e7e8d8f996a5c4c2b9175febf6ce3d721c3b5b03b035166a83ac12d981"
+    },
+    {
+      "id": "E07_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "b4c06a065a75dc6739244c223dbc06c3a728d33f100b331eb3048aa12a30d593"
+    },
+    {
+      "id": "E07_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "39a70d259304b9ec4e552c27595442d820f5eb9484c42e0cfee7bb0728e6ec89"
+    },
+    {
+      "id": "E08_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "b4ec3f01d309c8bb76283a72ea9f486ca579999e3f1473fbcdccebb22f38de62"
+    },
+    {
+      "id": "E08_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "87c787279dbeaf8fe63dd3d4666719ab938144b8572adac3ced3f05e4aeea26c"
+    },
+    {
+      "id": "E08_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "926bd51a2fbce5e79b439e7aa3b5cc0b5eb52c59ccfd9480c0986304448e30c3"
+    },
+    {
+      "id": "E08_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "2433b5e0131a26eb2779cb6ed32a4c73a51e27c746be7d2c5f0d1ebd6d54bf04"
+    },
+    {
+      "id": "E08_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "c65f9b85b76a8a4e4ace0650758f3951967359a49bc198e234c353ebda4b739c"
+    },
+    {
+      "id": "E08_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "ed5c8bd407b2ceec5121772f4be2461975034e94fb15531d04093573a13a1e5b"
+    },
+    {
+      "id": "E09_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "100db2a4064a4c5827cbe4672b32bcfac4678ad6750dc51b2c91c76a0dd61761"
+    },
+    {
+      "id": "E09_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "c83c452f702901f4a0d8eda14387789943b6192b128b36678a95056ef18d50f2"
+    },
+    {
+      "id": "E09_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "e6f544fa1588bcabf2b48f48e613fb3009783c19bbb1cdd9990acc4dcd258970"
+    },
+    {
+      "id": "E09_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "aac90e7a111c3f208e828065e5b19cf5b5c4856944ea14e69e71348e8e8cdc14"
+    },
+    {
+      "id": "E09_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "7e5021e295b7bf1c25c40c6ed3ee18ba6d5961945ebf1d9cfea7edbbe345bb3e"
+    },
+    {
+      "id": "E09_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "1693023bbdac07140bd10af955bebda3fe168b66b4c03a9b61aa6e74b7019717"
+    },
+    {
+      "id": "E10_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 8,
+      "exportSHA256": "dac0664dcc442341e25d1103c280fd5852b6e9d675fbbbaacfcd66e7503e6824"
+    },
+    {
+      "id": "E10_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "262ff0989e5f2f096856330a14314b11003a3b9be335f7a9faa4c52dad00528c"
+    },
+    {
+      "id": "E10_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "8e3bab21192558a5bdfec69ec488af394022e9cf9ecf1147ff3aec40b6193a25"
+    },
+    {
+      "id": "E10_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 3,
+      "exportSHA256": "791c3051f7842fd06a709011792380f0eb7b80ddf09358aa4e7adb2c3a4b29d9"
+    },
+    {
+      "id": "E10_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "f3b26c815be218aaa44bab3f96942f3958a47a97dcb41c14f7ee4d099b08150a"
+    },
+    {
+      "id": "E10_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "f0192275d349f1bb5b823bbd52294d50118bb8b6e33aebca0597a6351c992512"
+    },
+    {
+      "id": "E11_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "fc3af5a2b5fe24f8be443e1fbd2230176526e93d8c18d1f2549835636fa182d9"
+    },
+    {
+      "id": "E11_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "093a84f2b0c6b047cd71af2d4d278fdd08c06fc778371d08438e698c554cec30"
+    },
+    {
+      "id": "E11_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "b55007d902c46f069afabf7897115da04bbdb56b8387defb2a74e3743a6da16b"
+    },
+    {
+      "id": "E11_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "05a6cd884610122ce3ce16551eb04944f369b0861794d84465e9545c63f4efe5"
+    },
+    {
+      "id": "E11_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "a05f6e7cb585b3bc9dfcdb3034101ba4447da46a80e8c09d36ee1b8e0758756f"
+    },
+    {
+      "id": "E11_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "7061071cd7fb71a462004b5df56282c0ca2487576665754d8f654b0474d630e2"
+    },
+    {
+      "id": "E12_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "d92a9c6a9d27846a3a8921b5b452db461d49da33c435bf9037bfb8091c9e32a7"
+    },
+    {
+      "id": "E12_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "e6b037843178801944f4daed131e5d925b7ccf2ba5c6a061423d6d939f61bd16"
+    },
+    {
+      "id": "E12_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "af54504d16403b4bda01c83d9163873d3bb9d394d53d9b2a54b052ebecf38882"
+    },
+    {
+      "id": "E12_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "11ce99c0f0099343cb4ea0d518044fd1e9605ed6aa18de1e7872682de362f3ff"
+    },
+    {
+      "id": "E12_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "dbe6b4f70e9a38d73c73d4265686f3f17f6542086debe3c341a3868eb19f2fe4"
+    },
+    {
+      "id": "E12_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "6283e9fe3c287cbdd2403ca1e118a1e7091875a0c7543817b77de6076e3c055c"
+    },
+    {
+      "id": "E13_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "54230b954a455cc8187f525e5c7e17272e0df34e61dfd0911d109d8c256306ae"
+    },
+    {
+      "id": "E13_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "d37eea72b57370d4f03dbc7f84b44c5b52dac571d315249f1ed3f928823e8ecc"
+    },
+    {
+      "id": "E13_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "13fe939a18356ca45fdc754b45a5e609f0788eee949c509e4ab6aded1b175fe9"
+    },
+    {
+      "id": "E13_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "29b0369465bb75b98ec1ff01cdd6e716740f19f25f3b05b0b6a923f0f8b5e673"
+    },
+    {
+      "id": "E13_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "7858b3c5bcb31bf8c67308111397b4efb02169b818922d009f3dd4d816d29345"
+    },
+    {
+      "id": "E13_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "1392bf7bdb98dba7f57329b220061cbad0f374774a4909ba6434e3c78ebd2360"
+    },
+    {
+      "id": "E14_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "92433f097d9e26400612f2b9594d37b1f53855d7eb6b6ee25e2d904ffd7c8dd0"
+    },
+    {
+      "id": "E14_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "728f51695519d82937102adce7b8a4dfba15880408ed971f73a8254e6c31c6ef"
+    },
+    {
+      "id": "E14_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "d44082b9a60c2749a29739cd6e434cd03cb040d2592b38ab5f650d7f6c344c77"
+    },
+    {
+      "id": "E14_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "72c99764a482360f4af942fb2c02c7b13291c4fe0f67148de4891c7b195867bd"
+    },
+    {
+      "id": "E14_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "40c4b7983e13533a531eaaa16c6e47cbfef322dcf4e798142070926ed90b9d04"
+    },
+    {
+      "id": "E14_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "19a706e090f0de2fc1b85c209162ccb1e453fcb2d59fa9409a3a66052f64aeb8"
+    },
+    {
+      "id": "E15_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "328c3057711dc6d0757d409ee9edc1bc911772b751503c618433826ba853a00a"
+    },
+    {
+      "id": "E15_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "4825b27c0d439a27212f1802fc923f92a9f949ab08a4991c9036486d77c6b862"
+    },
+    {
+      "id": "E15_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "92c314083112cbf2cf8d244b5f86ea426bdc9ae0ebb7af88fea9c37903683267"
+    },
+    {
+      "id": "E15_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "9c31f43b20851c4b66648d32b19c05f8cb356914e5a69c505ae390b9a7648e92"
+    },
+    {
+      "id": "E15_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "613651c4017e3d3177876e15fec7b396da95e9d640d19bbc62ed9ed3af165e57"
+    },
+    {
+      "id": "E15_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "03d7619e3311ada8f14affbd6b75135e762f2f45fc54b8e1866bda2186e20787"
+    },
+    {
+      "id": "E16_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "77123a4c5430ebfc443a123344ef33b773e7a62373361e4539b3bddc31faa932"
+    },
+    {
+      "id": "E16_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "320be349df19a6a46239398806b24c37937df431d1941a139924a3b24e3766f8"
+    },
+    {
+      "id": "E16_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "8809492e51bf956d773e4e30167a7227df26b9aa57df805e3c039a9e3a3901b0"
+    },
+    {
+      "id": "E16_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "094efa59fdd47a22184202eba88cfd8df001dd46f5501cc85cab8af355064e9b"
+    },
+    {
+      "id": "E16_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "c61dd62914f29b3f47d56b6613995656da362f813ba222a3b59d39605e107915"
+    },
+    {
+      "id": "E16_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "fad29483bb95101e8577bc1a1ccec1e39107910fb091585086b05996a7600fa0"
+    },
+    {
+      "id": "E17_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 8,
+      "exportSHA256": "80c15cf7d2be6716dbcfaa90e8913538f672c7b9d729342433e6075c0450efd1"
+    },
+    {
+      "id": "E17_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "44c7092a091ca6d3d0c126674cfb25e6fc6e269d2871bfe1b3118e2706bc3c2f"
+    },
+    {
+      "id": "E17_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "2e80abeffbac9986fc39272e67054f57916852e7ca39f4b19a9cd5de5c3e4d76"
+    },
+    {
+      "id": "E17_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 3,
+      "exportSHA256": "a28910bdf2eac70a9085409ff6f3eff628e571c5fb66adb5fcc93c544a2e3f55"
+    },
+    {
+      "id": "E17_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "c530be4ea78ae41b79ff0a8a3da964c8f0bf6ca8eaa0ccb0651389e991b4f9ef"
+    },
+    {
+      "id": "E17_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "df899ddefb31b907b1a6e84bbc3233c473940479283c654906f57e6525b22f51"
+    },
+    {
+      "id": "E18_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "6a1b7a9b2e592271d5bcac06ea39c977ee9693d4388d24d45e0f423db0388ba8"
+    },
+    {
+      "id": "E18_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "a7531e466b9b4f4bfb2e974bdf7f48d71780b0df6791b74a6b389ad3d5df3c79"
+    },
+    {
+      "id": "E18_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "849ddebf8d5b28b372cbfc3e7816edf748ee7a740b4257c0db0583de878a05e3"
+    },
+    {
+      "id": "E18_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "c3842f25eb303a6c6b5ef939b30148043faf77452b46a6e933dfb0fe20296452"
+    },
+    {
+      "id": "E18_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "56df4baa4361efb2a2c56ee289aaf0b4b29a7d82b86c4c175a12e3e47827eb2d"
+    },
+    {
+      "id": "E18_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "babf966b68a8c4774c27ecc46b2cc73c396d3d8f724b0d33a561ce37153b2f27"
+    },
+    {
+      "id": "E19_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "e91f5a79e7509abf5d2b7aab9a96c478c1e93d76fc725f5f0c3713f935690c5c"
+    },
+    {
+      "id": "E19_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "b71ba41a04948a8367e4b70537c8ee15159b7c51d523c96319a56f0a552a8e3c"
+    },
+    {
+      "id": "E19_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "1ff205e3423ee7a9f462de2ad5fcdd338ddef58c5bf627c2914a73328df83642"
+    },
+    {
+      "id": "E19_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "a14ac666bf8c764c7a81c78c9211e2c1a5174efbfb44da6681b07343e3e9ae0d"
+    },
+    {
+      "id": "E19_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "a96e09c1fa7fb844e6279e8825eb8bc24986a99aae20ff31ee8af67d91adc145"
+    },
+    {
+      "id": "E19_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "5f307e45ab9a7e39a25f0b2c03ac5bd5456ee06cfa143827174a22fa0db2e2f2"
+    },
+    {
+      "id": "E20_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "ac36f36bd73f158db66ee328bdeea5bb6a7c567078363d70611f641aed2dbc1f"
+    },
+    {
+      "id": "E20_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "628bf1d4ccec6ccbe2e8573054946682641b06dafa6da6c67224827b30ac944b"
+    },
+    {
+      "id": "E20_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "27c4ded15d2dd693f7ba05a8a61fc82dbacc8b2b38039c5a6b22a4abf41ec773"
+    },
+    {
+      "id": "E20_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "c78771af492205e2e990853105c67d6cfe7197ecc37b0bfbae4e875062498bad"
+    },
+    {
+      "id": "E20_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "ab8f48254149d6cd3d1c7e0f0e8cc4fa8e6d71b639bbc3ad42871210acfe8ea2"
+    },
+    {
+      "id": "E20_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "6fc9726342eb9fdc0eceb19feb0f88fd517872c5d337f224d1d0da84e62218f7"
+    },
+    {
+      "id": "E21_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "2ba63cb485cadf3ca8f69228ef2fcd1e694e3c9de9161442bddcfafe859486ac"
+    },
+    {
+      "id": "E21_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "3a1d096c8177224eb30ef38e4e0cd68b321752b54fbbf212bc72a3ca9f65aa7c"
+    },
+    {
+      "id": "E21_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "4a00728cf4144b204ac041b55dc4dbd20c4a2d0a125647b8db9c8424f21a5827"
+    },
+    {
+      "id": "E21_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "3112f4a784138f6106837b0ccf3c3e45a10309375e002ffff212aadd5671f15c"
+    },
+    {
+      "id": "E21_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "4b7e00af6bb2a9332d313435eccbd61ac97dbdc9e4431a24470e57ccfafc801e"
+    },
+    {
+      "id": "E21_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "f735ce3177b84ca23727d5aa06c35d2621ae74fda44a02cf323ede2e25835b8a"
+    },
+    {
+      "id": "E22_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 7,
+      "exportSHA256": "061dff07d8c47601a201a2733c645739ed935c5a2727f890f1368e8c6ce297c9"
+    },
+    {
+      "id": "E22_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "d7350e4e0102b59b611cf1714792e0bf73e614709fd7d395d2dc9dd28f6da2b6"
+    },
+    {
+      "id": "E22_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "c9d1dd7319643bb04e4de186a4c13b5cd01df5b17d711a73e741fc7753b003bf"
+    },
+    {
+      "id": "E22_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "910e382c3e0c0681ab6518291a9e5f1efe5be265fe32cca0811315573430053e"
+    },
+    {
+      "id": "E22_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "3f7b20e28a655e74d8532950346ebb3b797b5655e40995eb15e4258ba1d5fe7c"
+    },
+    {
+      "id": "E22_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "202b0aae8fe4b4e63eba6541fb08bf464b83e8fb543973f6ed3e107a1abbfeca"
+    },
+    {
+      "id": "E23_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 8,
+      "exportSHA256": "8c944eca35751bb7b94c11f0faa80eef43a2b1d92b8f8b8ae25ea4c4a6b5aa9d"
+    },
+    {
+      "id": "E23_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "2811a192b7f8e541b6faa22e012c6c82ca5cb228d53050a9f60383064f5040d8"
+    },
+    {
+      "id": "E23_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "be0851ef449ba4dea74e3a5e46c108c2001536005ccb869650e3e613eb13b614"
+    },
+    {
+      "id": "E23_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 3,
+      "exportSHA256": "9d675a01f2d4d204dbcc5ebaaa362be67aaf397cd6eb11bb9fceab037f6e796d"
+    },
+    {
+      "id": "E23_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "46d70861b08e538727694b4a2ed9d3ac8642009f9771717f13d92222027d9f3a"
+    },
+    {
+      "id": "E23_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "c2ce69798ad44aace6e117f33803b1366ee9f18f13017e8da5df1ab85a3f3c15"
+    },
+    {
+      "id": "E24_chen_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 8,
+      "exportSHA256": "ad8c54f84a822b13b2f775c6a5ff2ba92f515cb7ef827fc8a55b479536c11a12"
+    },
+    {
+      "id": "E24_chen_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "82f0eaedad4664cf1371977562a71d892bfcb135c0c99f8a4feaae4511bb39a2"
+    },
+    {
+      "id": "E24_chen_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "a6637d03442d35907bad319960356128556f1c8686786b5c8bdd624cea3723ba"
+    },
+    {
+      "id": "E24_tang_1920x1080",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 3,
+      "exportSHA256": "fab8cdf07014c80653f700b7293e337e57d022b831eda767688f4cb18702ccbf"
+    },
+    {
+      "id": "E24_tang_1366x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "b0954339369adce91206cc4e9f5d6476c5e172b9e90de5e89d01ea18456a4e6c"
+    },
+    {
+      "id": "E24_tang_1024x768",
+      "initial": "PASS",
+      "status": "PASS",
+      "screenshots": 2,
+      "exportSHA256": "8111755a3ee823f920cce214748c025d095fbc050a19ae9f1810bdb9c816ef1a"
+    }
+  ]
+}

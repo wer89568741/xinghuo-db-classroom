@@ -356,6 +356,7 @@ export function createOfflineTestDoubleExecutor(scenario = 'connected_ok', opts 
  * @param {object} options
  * @param {boolean} [options.allowLiveSql=false] - 默认严格关闭，严禁擅自连接教师机 SQL Server
  * @param {string} [options.approvedBackupRoot=''] - 获准只读扫描的备份根目录
+ * @param {Function} [options.authorizeLiveTarget] - 服务端同步核验实验、课次、目标库与本次操作，明确返回 true 才放行实库
  * @param {Function} [options.liveExecutor=null] - 受控实库或测试替身执行器（仅在 allowLiveSql=true 时调用）
  * @param {string} [options.liveExecutorKind] - 'none' | 'offline-test-double' | 'controlled-live'
  * @param {number} [options.timeoutMs=15000] - 受控执行超时上限（毫秒）
@@ -387,14 +388,32 @@ export function createDbAdapter(options = {}) {
     return inFlightBySession.get(normSession(sessionId))?.size || 0;
   }
 
+  const configured = () => Boolean(allowLiveSql && liveExecutor &&
+    (liveExecutorKind === 'offline-test-double' || typeof options.authorizeLiveTarget === 'function'));
+
+  function deniedTarget(req, episodeId, targetDb, kind) {
+    if (!allowLiveSql || !liveExecutor || liveExecutorKind === 'offline-test-double') return null;
+    const sessionId = normSession(req.sessionId);
+    const experimentId = String(req.experimentId || '').trim();
+    if (Object.hasOwn(LESSON_LIVE_SQL_APPLICABILITY, episodeId) && targetDb && experimentId &&
+        sessionId !== 'default-session' && configured()) {
+      try {
+        if (options.authorizeLiveTarget({kind, sessionId, experimentId, episodeId, targetDb,
+            sql: kind === 'execute' ? String(req.sql || '') : ''}) === true) return null;
+      } catch { /* Unavailable authorization must fail closed. */ }
+    }
+    return withExecutionEnvelope({ok:false, connected:false, httpStatus:403, code:'LIVE_SCOPE_MISMATCH',
+      message:'真实实验、课次或目标库未获授权。请核对所选实验。'}, EXECUTION_CATEGORIES.TEACHING_SIMULATION);
+  }
+
   function resolveLiveCategory() {
-    if (!allowLiveSql || !liveExecutor) return EXECUTION_CATEGORIES.TEACHING_SIMULATION;
+    if (!configured()) return EXECUTION_CATEGORIES.TEACHING_SIMULATION;
     if (liveExecutorKind === 'offline-test-double') return EXECUTION_CATEGORIES.TEACHING_SIMULATION;
     return EXECUTION_CATEGORIES.SQLSERVER_LIVE;
   }
 
   function resolveLiveLabel() {
-    if (!allowLiveSql || !liveExecutor) return '教学模拟（真实实库未接入）';
+    if (!configured()) return '教学模拟（真实实库未接入）';
     if (liveExecutorKind === 'offline-test-double') return '教学模拟（受控测试替身）';
     return 'SQL Server 实测';
   }
@@ -459,7 +478,7 @@ export function createDbAdapter(options = {}) {
   }
 
   function getStatus() {
-    const available = Boolean(allowLiveSql && liveExecutor);
+    const available = configured();
     const isDouble = available && liveExecutorKind === 'offline-test-double';
     return {
       adapterId: 'ag14-db-adapter',
@@ -515,6 +534,8 @@ export function createDbAdapter(options = {}) {
       }, EXECUTION_CATEGORIES.SANDBOX_COMPUTE);
     }
 
+    const denied = deniedTarget(lessonCtx, epId, targetDb, 'preflight');
+    if (denied) return denied;
     // 真实模式前置检查
     if (targetDb) {
       const dbCheck = evaluateDatabaseAccess(targetDb, { write: Boolean(applicability?.allowWriteOps), episodeId: epId });
@@ -547,7 +568,8 @@ export function createDbAdapter(options = {}) {
 
     try {
       const probe = await runWithTimeout(
-        liveExecutor({ kind: 'preflight', episodeId: epId, targetDb }),
+        liveExecutor({ kind: 'preflight', episodeId: epId, targetDb,
+          sessionId: normSession(lessonCtx.sessionId), experimentId: String(lessonCtx.experimentId || '').trim() }),
         lessonCtx.timeoutMs || defaultTimeoutMs,
       );
       const isDouble = liveExecutorKind === 'offline-test-double';
@@ -637,6 +659,11 @@ export function createDbAdapter(options = {}) {
       }, EXECUTION_CATEGORIES.TEACHING_SIMULATION);
     }
 
+    if (runMode === 'real') {
+      const denied = deniedTarget(req, epId, targetDb, 'execute');
+      if (denied) return denied;
+    }
+
     // 5. 登记在途任务（确保执行期间若教师按 F8 暂停，本任务仍自然完成并暂存待恢复同步）
     jobSeq += 1;
     const jobId = `job-${jobSeq}`;
@@ -650,6 +677,8 @@ export function createDbAdapter(options = {}) {
         rawResult = await runWithTimeout(
           liveExecutor({
             kind: 'execute',
+            sessionId: sid,
+            experimentId: String(req.experimentId || '').trim(),
             jobId,
             episodeId: epId,
             targetDb,
@@ -752,7 +781,7 @@ export function createDbAdapter(options = {}) {
       episodeId,
       ...info,
       liveVerified: false,
-      liveAvailableNow: Boolean(allowLiveSql && liveExecutor && liveExecutorKind !== 'offline-test-double'),
+      liveAvailableNow: Boolean(configured() && liveExecutorKind !== 'offline-test-double'),
     }));
   }
 

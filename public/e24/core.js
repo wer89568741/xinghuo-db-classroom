@@ -445,7 +445,15 @@ function validate(meta,r,scripts) {
   if(slot===3){
     assert(r.source==='history','时间点恢复请在“源”选择数据库，选本轮原库后打开时间线。')
     assert(r.recover,'本课 _Time 由完整、差异和连续日志一次另库还原，最后须选择 RECOVERY。')
-    assert(result.diff&&result.seq.filter(h=>h.type==='L').length>=2,'请按本轮时间线核对完整、差异和两段连续日志。')
+    const logs=result.seq.filter(h=>h.type==='L')
+    // SQL Server can finish the first log exactly at the differential's LastLSN.
+    // recommend() then correctly omits it. Require proof of that boundary, not a gap.
+    const inc=result.seq.find(h=>h.type==='I')
+    const covered=inc&&logs.length===1&&logs[0].first===inc.last&&meta.history.some(h=>
+      h.type==='L'&&h.source==='msdb'&&h.isCurrentRun&&!h.copy&&!h.damaged&&
+      h.databaseName===base&&h.family===inc.family&&h.fork===inc.fork&&
+      h.last===inc.last&&decimal(h.first)>0n&&decimal(h.first)<decimal(h.last)&&h.finish<r.point)
+    assert(result.diff&&(logs.length>=2||covered),'请按本轮时间线核对完整、差异和连续日志。仅当首段已由差异备份覆盖时才可省略。')
   }else{
     assert(r.source==='device','请用“设备 → … → 添加”定位本轮备份文件，再逐层确定。')
     assert(r.ids.length===1,'本课分两次还原。每次选择一份设备文件和一个备份集。')

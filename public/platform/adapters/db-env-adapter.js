@@ -57,14 +57,14 @@ export function allocateReadableDbSpaceName(existingNames = []) {
   const existing = new Set(
     (Array.isArray(existingNames) ? existingNames : []).map((n) => String(n || '').trim().toLowerCase())
   );
-  if (!existing.has('xiangnong_lab')) {
+  if (!existing.has('xiangnong_lab') && !existing.has('default')) {
     return {
       rootDb: 'XiangNong_Lab',
       databases: ['XiangNong_Lab', 'XiangNong_Lab_Full', 'XiangNong_Lab_Diff', 'XiangNong_Lab_Time'],
       isStandardPrimary: true,
     };
   }
-  for (let idx = 2; idx <= 99; idx += 1) {
+  for (let idx = 2; idx <= 9999; idx += 1) {
     const suffix = String(idx).padStart(2, '0');
     const rootDb = `XiangNong_Lab_${suffix}`;
     if (!existing.has(rootDb.toLowerCase())) {
@@ -75,12 +75,7 @@ export function allocateReadableDbSpaceName(existingNames = []) {
       };
     }
   }
-  const fallback = `XiangNong_Lab_${Date.now().toString().slice(-4)}`;
-  return {
-    rootDb: fallback,
-    databases: [fallback, `${fallback}_Full`, `${fallback}_Diff`, `${fallback}_Time`],
-    isStandardPrimary: false,
-  };
+  throw new Error('未找到可用的独立实验库编号，已有空间保持不变。');
 }
 
 export function isProtectedDbResourceName(name) {
