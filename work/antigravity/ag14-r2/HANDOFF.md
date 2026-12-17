@@ -1,3 +1,11 @@
+## 2026-12-17 13:56 +08 · AG14-R2 全学期主线发行 · 已完成 · Codex → 教师与整合人
+
+- 交付入口｜[教师整合包](https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-semester/Xinghuo-Semester-Teacher-20261217.zip)，在 Windows x64 完整解压，先保存旧版进度并关闭旧大厅，双击「双击启动课程大厅.cmd」。学生按课领取[学生合集](https://github.com/wer89568741/xinghuo-db-classroom/releases/download/2026.12.17-semester/Xinghuo-Semester-Students-20261217.zip)中的单课 ZIP。两份速查表与第 24 课单独包见[正式发行页](https://github.com/wer89568741/xinghuo-db-classroom/releases/tag/2026.12.17-semester)。
+- 目标与现场｜按用户授权将 AG14-R2 接入 main，保留 AG14-B、AG16 和并行成果。原基线 b6b9c1a8，[发布提交 93e0f4e4](https://github.com/wer89568741/xinghuo-db-classroom/commit/93e0f4e441b4a01dd76cbbed45145e074c6046ec) 与标签 2026.12.17-semester 已推送。提交白名单 716 项，经差异对照一致。此交接单独提交。原 R2 工作树未改，PRD、并行美术等未纳入提交。教师包仍随附验收过的高清办公室素材，源码树保留原已提交的办公室版本。
+- 已完成与决定｜解决五文件八处冲突，正式档按实验隔离、保留旧进度与预演，恢复第 24 课实验管理、章节、检查点、存读档和保护逻辑。每班使用独立实验，勿同时在多个窗口编辑同一实验。改动涵盖 public/platform、public/e24、打包与测试脚本、README、本任务目录，详见[回归与回退说明](REGRESSION.md)。
+- 验证｜首轮 137/144，复测三课 18/18，最终[144/144 组](results.json)，审计 0 违规。三组逐课自测 176/176，主线单测 88/88，界面 49/49（默认时限漫画测试超时，完整重跑使用 150 秒）。教师包解压验收 24/24，三分辨率菜单通过，24 个学生包内容一致。GitHub 公共 latest 接口已核验六个附件均已上传，SHA256 全部匹配。本机交付目录为 交付/全学期主线-20261217，教师 ZIP 摘要见[校验清单](SHA256SUMS.txt)。
+- 下一步｜本次接入和发布无遗留项。真实 SQL Server、真人 90 分钟授课、物理断电与机房投影未实测。
+
 ## 2026-12-17 13:53 +08 · AG14-R2 发行验收 · 进行中 · Codex → 整合人
 
 - 交付入口｜本机 交付/全学期主线-20261217 下的 Xinghuo-Semester-Teacher-20261217.zip，完整解压后双击「双击启动课程大厅.cmd」。保留旧版数据，关闭原服务后再启动。学生按课分发合集里的独立 ZIP。
